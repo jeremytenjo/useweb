@@ -1,5 +1,5 @@
 /* eslint-disable react/no-unknown-property */
-import Icon from '../../'
+import Icon from '../../src'
 
 export default (props) => (
   <Icon {...props} customChildren={props.children} isStroke>
