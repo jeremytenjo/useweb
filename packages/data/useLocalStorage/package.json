@@ -1,0 +1,26 @@
+{
+  "name": "@useweb/use-local-storage",
+  "version": "1.0.0",
+  "main": "./build/index.js",
+  "author": "Jeremy Tenjo",
+  "types": "./build/types/index.d.ts",
+  "files": [
+    "build"
+  ],
+  "scripts": {
+    "build": "node ./node_modules/@useweb/compiler/build",
+    "build:watch": "node ./node_modules/@useweb/compiler/build --watch",
+    "deploy": "npm run build && npm publish --access public"
+  },
+  "peerDependencies": {
+    "react": "^17.0.0",
+    "@capacitor/storage": "^1.2.3",
+    "@useweb/compiler": "1.1.5",
+    "swr": "^1.1.0"
+  },
+  "devDependencies": {
+    "@capacitor/storage": "^1.2.3",
+    "@useweb/compiler": "1.1.5",
+    "swr": "^1.1.0"
+  }
+}
