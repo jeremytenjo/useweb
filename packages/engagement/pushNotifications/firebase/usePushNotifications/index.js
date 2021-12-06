@@ -24,7 +24,7 @@ export const PushNotificationsProvider = ({
       const hasPermission = Notification.permission === 'granted'
 
       if (hasPermission) {
-        registerServiceWroker()
+        registerServiceWorker()
         setNotificationListener()
         setInitialized(true)
       }
@@ -55,7 +55,7 @@ export const PushNotificationsProvider = ({
     return forceSupport || result
   }
 
-  const registerServiceWroker = () => {
+  const registerServiceWorker = () => {
     if (forceSupport || isProductionApp) {
       navigator.serviceWorker.register(serviceWorkerFileName)
     }
@@ -78,7 +78,7 @@ export const PushNotificationsProvider = ({
       const token = await messaging.getToken()
       token && setFcmRegistrationToken(token)
       messaging.onMessage((payload) => setMessage(payload))
-//Todo handle messaging unsubscribe
+      //Todo handle messaging unsubscribe
     } catch (error) {
       setError(error)
     } finally {
