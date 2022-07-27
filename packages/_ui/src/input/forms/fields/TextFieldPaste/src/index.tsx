@@ -6,7 +6,7 @@ import TextField from '../../Textfield/src'
 import PasteButton from '../../../../PasteButton/src'
 
 export type TextFieldPasteProps = {
-  onPaste: (clipboardData: { clipboardData: any }) => any
+  onPaste?: (clipboardData: { clipboardData: any }) => any
   name: string
   placeholder: string
   required?: string
@@ -17,7 +17,7 @@ export type TextFieldPasteProps = {
 }
 
 export default function TextFieldPaste({
-  onPaste,
+  onPaste = () => null,
   required,
   name,
   placeholder,
