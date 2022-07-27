@@ -176,6 +176,7 @@ export default function TextField({
           sx={{
             color: 'error.main',
             mt: 2,
+            fontSize: '14px',
             ...errorSx,
           }}
         />

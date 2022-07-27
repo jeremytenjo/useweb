@@ -46,6 +46,7 @@ export default function PasteButton({
         mb: 2,
         justifySelf: 'center',
         width: '100%',
+        fontSize: '13px',
         ...sx,
       }}
     >

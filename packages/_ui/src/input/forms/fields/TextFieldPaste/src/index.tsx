@@ -30,8 +30,8 @@ export default function TextFieldPaste({
 
   const getLinkFromClipboard = ({ clipboardData, updateTextFieldValue }) => {
     try {
-      onPaste({ clipboardData })
       updateTextFieldValue(clipboardData)
+      onPaste({ clipboardData })
     } catch (error) {
       console.log(error)
     }
