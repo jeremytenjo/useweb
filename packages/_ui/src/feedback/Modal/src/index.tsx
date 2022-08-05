@@ -1,6 +1,5 @@
 import React, { type ReactNode, useState } from 'react'
 import Box, { type BoxProps } from '@mui/material/Box'
-import Button from '@mui/material/Button'
 import Backdrop from '@mui/material/Backdrop'
 import MuiModal from '@mui/material/Modal'
 import Fade from '@mui/material/Fade'
@@ -10,24 +9,22 @@ export type ModalProps = {
   onClose?: any | undefined
   children: any
   sx?: BoxProps['sx']
-  trigger?: ReactNode
-  triggerSx?: BoxProps['sx']
+  Trigger?: (props: { onClick: any }) => any
 }
 
 export default function Modal({
   open = false,
   onClose = () => null,
   children,
-  trigger,
+  Trigger,
   sx = {},
-  triggerSx = {},
   ...rest
 }: ModalProps) {
   const [internalOpen, setInternalOpen] = useState(open)
-  const show = trigger ? internalOpen : open
+  const show = Trigger ? internalOpen : open
 
   const handleClose = () => {
-    if (trigger) {
+    if (Trigger) {
       setInternalOpen(false)
     }
 
@@ -36,17 +33,7 @@ export default function Modal({
 
   return (
     <>
-      {trigger && (
-        <Button
-          name='open modal button'
-          onClick={() => setInternalOpen(true)}
-          sx={{
-            ...triggerSx,
-          }}
-        >
-          {trigger}
-        </Button>
-      )}
+      {Trigger && <Trigger onClick={() => setInternalOpen(true)} />}
 
       <MuiModal
         data-id='Modal'
