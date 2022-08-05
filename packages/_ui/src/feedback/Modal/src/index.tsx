@@ -35,7 +35,7 @@ export default function Modal({
 
   return (
     <>
-      {Trigger && <Trigger showModal={() => setInternalOpen(true)} {...triggerProps} />}
+      {Trigger && <Trigger {...triggerProps} showModal={() => setInternalOpen(true)} />}
 
       <MuiModal
         data-id='Modal'
