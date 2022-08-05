@@ -12,7 +12,7 @@ export type ModalProps = {
   sx?: BoxProps['sx']
   trigger?: ReactNode
   triggerSx?: BoxProps['sx']
-} & MuiModalProps
+} & Omit<MuiModalProps, 'open'>
 
 export default function Modal({
   open = false,
