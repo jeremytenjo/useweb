@@ -168,7 +168,7 @@ export default function TextField(defaultProps: TextfieldProps) {
         )}
       </Box>
 
-      {error && error.type === 'required' && value === '' && (
+      {error && (
         <Text
           text={error.message}
           sx={{

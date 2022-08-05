@@ -39,9 +39,31 @@ export const Default = {
   },
 }
 
-// const variantArgs: TextfieldProps = {
-//  name: 'World',
-// }
+const variantArgs: TextfieldProps = {
+  name: 'World',
+  registerProps: {
+    pattern: {
+      value:
+        /https?:\/\/(www\.)?[-a-zA-Z0-9@:%._\+~#=]{1,256}\.[a-zA-Z0-9()]{1,6}\b([-a-zA-Z0-9()@:%_\+.~#?&//=]*)/,
+      message: 'Invalid link, please try another one.',
+    },
+  },
+}
+
+export const Validate = {
+  ...Default,
+  args: variantArgs,
+}
+
+const RequiredArgs: TextfieldProps = {
+  name: 'World',
+  required: 'required field',
+}
+
+export const Required = {
+  ...Default,
+  args: RequiredArgs,
+}
 
 // export const Variant = {
 //  ...Default,
