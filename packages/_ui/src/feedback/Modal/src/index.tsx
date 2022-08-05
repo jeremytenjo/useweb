@@ -10,6 +10,7 @@ export type ModalProps = {
   children: any
   sx?: BoxProps['sx']
   Trigger?: (props: { showModal: any }) => any
+  triggerProps?: object
 }
 
 export default function Modal({
@@ -17,6 +18,7 @@ export default function Modal({
   onClose = () => null,
   children,
   Trigger,
+  triggerProps = {},
   sx = {},
   ...rest
 }: ModalProps) {
@@ -33,7 +35,7 @@ export default function Modal({
 
   return (
     <>
-      {Trigger && <Trigger showModal={() => setInternalOpen(true)} />}
+      {Trigger && <Trigger showModal={() => setInternalOpen(true)} {...triggerProps} />}
 
       <MuiModal
         data-id='Modal'
