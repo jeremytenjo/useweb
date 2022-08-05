@@ -53,7 +53,7 @@ export type ComponentsProps = {
   Modal?: ComponentProps
   MenuItem?: ComponentProps
   Select?: ComponentProps
-  Textfield?: ComponentProps
+  TextField?: ComponentProps
   Link?: ComponentProps
   Textarea?: ComponentProps
 }
@@ -70,5 +70,5 @@ const muiComponents = [
   'Modal',
   'MenuItem',
   'Select',
-  'Textfield',
+  'TextField',
 ]

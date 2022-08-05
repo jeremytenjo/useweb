@@ -22,6 +22,9 @@ const ButtonDefaults = {
 }
 
 const TextfieldDefaults = {
+  defaultProps: {
+    testdefaultProps: true,
+  },
   styleOverrides: {
     root: {
       borderRadius: '10px',
@@ -43,7 +46,7 @@ const theme = createTheme({
   typography,
   components: {
     Button: ButtonDefaults,
-    Textfield: TextfieldDefaults,
+    TextField: TextfieldDefaults,
   },
 })
 
