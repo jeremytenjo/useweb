@@ -2,7 +2,7 @@ import React, { type ReactNode, useState } from 'react'
 import Box, { type BoxProps } from '@mui/material/Box'
 import Button from '@mui/material/Button'
 import Backdrop from '@mui/material/Backdrop'
-import MuiModal, { type ModalProps as MuiModalProps } from '@mui/material/Modal'
+import MuiModal from '@mui/material/Modal'
 import Fade from '@mui/material/Fade'
 
 export type ModalProps = {
@@ -12,7 +12,7 @@ export type ModalProps = {
   sx?: BoxProps['sx']
   trigger?: ReactNode
   triggerSx?: BoxProps['sx']
-} & Omit<MuiModalProps, 'open'>
+}
 
 export default function Modal({
   open = false,
