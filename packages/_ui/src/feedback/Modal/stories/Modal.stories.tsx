@@ -21,14 +21,14 @@ export default {
   },
 }
 
-const Template = (args) => {
+const Template = (props) => {
   const [open, setOpen] = useState(false)
 
   return (
     <>
-      <button onClick={() => setOpen((s) => !s)}>Toggle</button>
+      {!props.trigger && <button onClick={() => setOpen((s) => !s)}>Toggle</button>}
 
-      <Modal {...args} open={open} onClose={() => setOpen(false)} />
+      <Modal {...props} open={open} onClose={() => setOpen(false)} />
     </>
   )
 }
@@ -37,6 +37,21 @@ export const Default = {
   render: (args) => {
     return <Template {...args} />
   },
+}
+
+const Hleoo = () => {
+  return <div>open modal</div>
+}
+
+const variantArgs: ModalProps = {
+  open: false,
+  onClose: undefined,
+  trigger: <Hleoo />,
+}
+
+export const WithButton = {
+  ...Default,
+  args: variantArgs,
 }
 
 // const variantArgs: ModalProps = {
