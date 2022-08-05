@@ -2,6 +2,7 @@ import React, { useRef } from 'react'
 import Box, { type BoxProps } from '@mui/material/Box'
 import IconButton from '@mui/material/IconButton'
 import { useFormContext } from 'react-hook-form'
+import useUiTheme from '@useweb/ui-theme'
 
 import Text from '../../../../../dataDisplay/Text/src'
 
@@ -26,23 +27,17 @@ export type TextfieldProps = {
  * @example
  * <Textfield name='recipeQuery' placeholder='Search recipe' />
  */
-export default function TextField({
-  name,
-  sx = {},
-  innerSx = {},
-  inputProps = {},
-  errorSx = {},
-  placeholder,
-  id,
-  required,
-  onChange = () => null,
-  onInputClear = () => null,
-  LeftIcon,
-  resetIcon,
-  clearComponent,
-  type,
-}: TextfieldProps) {
+export default function TextField(defaultProps: TextfieldProps) {
   const inputRef = useRef<any>(null)
+  const uiTheme = useUiTheme()
+  const themeStyleOverrides: any =
+    uiTheme?.theme?.components?.MuiTextField?.styleOverrides?.root || {}
+  const themeDefaultProps: any =
+    uiTheme?.theme?.components?.MuiTextField?.defaultProps || {}
+  const props: TextfieldProps = {
+    ...themeDefaultProps,
+    ...defaultProps,
+  }
 
   const {
     register,
@@ -51,17 +46,17 @@ export default function TextField({
     formState: { errors = {} },
     getValues,
   } = useFormContext()
-  const { ref, ...restRegister } = register(name, {
-    required,
-    onChange: () => onChange(getValues(name)),
+  const { ref, ...restRegister } = register(props.name, {
+    required: props.required,
+    onChange: () => props.onChange && props.onChange(getValues(props.name)),
   })
-  const value = watch(name)
-  const error = errors[name]
+  const value = watch(props.name)
+  const error = errors[props.name]
 
   const clearInput = () => {
-    setValue(name, '', { shouldValidate: true })
+    setValue(props.name, '', { shouldValidate: true })
     inputRef.current && inputRef.current.focus()
-    onInputClear()
+    props?.onInputClear && props.onInputClear()
   }
 
   return (
@@ -69,11 +64,12 @@ export default function TextField({
       sx={{
         display: 'grid',
         width: 'fit-content',
-        ...sx,
+        ...themeStyleOverrides,
+        ...(props.sx || {}),
       }}
     >
       <Box
-        id={id}
+        id={props.id}
         sx={{
           display: 'grid',
           backgroundColor: 'white.main',
@@ -87,17 +83,17 @@ export default function TextField({
           gridAutoFlow: 'column',
           justifyContent: 'space-between',
           alignItems: 'center',
-          gridTemplateColumns: LeftIcon
+          gridTemplateColumns: props.LeftIcon
             ? 'fit-content(100%) 1fr fit-content(100%)'
             : '1fr fit-content(100%)',
           gap: 1,
           '&:focus': {
             borderColor: 'primary.main',
           },
-          ...innerSx,
+          ...(props.innerSx || {}),
         }}
       >
-        {LeftIcon && (
+        {props.LeftIcon && (
           <Box
             sx={{
               pl: '9px',
@@ -109,36 +105,36 @@ export default function TextField({
               },
             }}
           >
-            {LeftIcon}
+            {props.LeftIcon}
           </Box>
         )}
 
         <Box
           component='input'
-          placeholder={placeholder || name}
+          placeholder={props.placeholder || props.name}
           {...restRegister}
           ref={(e) => {
             ref(e)
             inputRef.current = e
           }}
-          type={type}
+          type={props.type}
           sx={{
             outline: 'none',
             border: 'none',
             fontSize: '16px',
             minWidth: 'fill-available',
           }}
-          {...inputProps}
+          {...(props.inputProps || {})}
         />
 
-        {clearComponent ? (
+        {props.clearComponent ? (
           <Box
             onClick={clearInput}
             sx={{
               visibility: !!value ? 'visible' : 'hidden',
             }}
           >
-            {clearComponent}
+            {props.clearComponent}
           </Box>
         ) : (
           <IconButton
@@ -155,7 +151,7 @@ export default function TextField({
               p: '0px',
             }}
           >
-            {resetIcon || (
+            {props.resetIcon || (
               <svg
                 xmlns='http://www.w3.org/2000/svg'
                 width='18'
@@ -177,7 +173,7 @@ export default function TextField({
             color: 'error.main',
             mt: 2,
             fontSize: '14px',
-            ...errorSx,
+            ...(props.errorSx || {}),
           }}
         />
       )}
