@@ -1,7 +1,7 @@
 import React, { useRef } from 'react'
 import Box, { type BoxProps } from '@mui/material/Box'
 import IconButton from '@mui/material/IconButton'
-import { useFormContext } from 'react-hook-form'
+import { useFormContext, type RegisterOptions } from 'react-hook-form'
 import useUiTheme from '@useweb/ui-theme'
 
 import Text from '../../../../../dataDisplay/Text/src'
@@ -21,6 +21,7 @@ export type TextfieldProps = {
   resetIcon?: any
   clearComponent?: any
   type?: string
+  registerProps?: RegisterOptions
 }
 
 /**
@@ -49,6 +50,7 @@ export default function TextField(defaultProps: TextfieldProps) {
   const { ref, ...restRegister } = register(props.name, {
     required: props.required,
     onChange: () => props.onChange && props.onChange(getValues(props.name)),
+    ...(props.registerProps || {}),
   })
   const value = watch(props.name)
   const error = errors[props.name]
