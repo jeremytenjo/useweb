@@ -5,8 +5,8 @@ import MuiModal from '@mui/material/Modal'
 import Fade from '@mui/material/Fade'
 
 export type ModalProps = {
-  open?: boolean | undefined
-  onClose?: any | undefined
+  open: boolean | undefined
+  onClose: any | undefined
   children: any
   sx?: BoxProps['sx']
 }
