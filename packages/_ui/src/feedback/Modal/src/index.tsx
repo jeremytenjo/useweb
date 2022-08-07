@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React from 'react'
 import Box, { type BoxProps } from '@mui/material/Box'
 import Backdrop from '@mui/material/Backdrop'
 import MuiModal from '@mui/material/Modal'
@@ -9,39 +9,26 @@ export type ModalProps = {
   onClose?: any | undefined
   children: any
   sx?: BoxProps['sx']
-  Trigger?: (props: { showModal: any }) => any
-  triggerProps?: object
 }
 
 export default function Modal({
   open = false,
   onClose = () => null,
   children,
-  Trigger,
-  triggerProps = {},
   sx = {},
   ...rest
 }: ModalProps) {
-  const [internalOpen, setInternalOpen] = useState(open)
-  const show = Trigger ? internalOpen : open
-
   const handleClose = () => {
-    if (Trigger) {
-      setInternalOpen(false)
-    }
-
     onClose()
   }
 
   return (
     <>
-      {Trigger && <Trigger {...triggerProps} showModal={() => setInternalOpen(true)} />}
-
       <MuiModal
         data-id='Modal'
         aria-labelledby='transition-modal-title'
         aria-describedby='transition-modal-description'
-        open={show}
+        open={open}
         onClose={handleClose}
         closeAfterTransition
         BackdropComponent={Backdrop}
@@ -60,7 +47,7 @@ export default function Modal({
         }}
         {...rest}
       >
-        <Fade in={show}>
+        <Fade in={open}>
           <Box
             sx={{
               position: 'fixed',
