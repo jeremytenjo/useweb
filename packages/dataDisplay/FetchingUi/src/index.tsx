@@ -30,7 +30,13 @@ export default function FetchingUi({ onClick, loading, error, result }: Fetching
       <Button
         name='Execute Button'
         onClick={onClick}
-        sx={{ mb: 2, color: 'black.main', backgroundColor: 'white.main' }}
+        sx={{
+          mb: 2,
+          color: 'black.main',
+          backgroundColor: 'white.main',
+          boxShadow:
+            '0px 17px 80px rgba(0, 0, 0, 0.07), 0px 2.12866px 10.0172px rgba(0, 0, 0, 0.035)',
+        }}
         variant='contained'
       >
         Execute
