@@ -18,8 +18,8 @@ export type FetchingUiProps = {
 export default function FetchingUi({ onClick, loading, error, result }: FetchingUiProps) {
   const [value, setValue] = React.useState(0)
 
-  const isResultObject = typeof result === 'object' && !Array.isArray(result)
-  const showTSTypesTab = result && isResultObject
+  const isResultObject = typeof result === 'object'
+  const showTSTypesTab = result && isResultObject && !Array.isArray(result)
 
   const handleChange = (_: React.SyntheticEvent, newValue: number) => {
     setValue(newValue)
