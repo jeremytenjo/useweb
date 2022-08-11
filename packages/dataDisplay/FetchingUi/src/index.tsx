@@ -18,7 +18,7 @@ export type FetchingUiProps = {
 export default function FetchingUi({ onClick, loading, error, result }: FetchingUiProps) {
   const [value, setValue] = React.useState(0)
 
-  const isResultObject = typeof result === 'object'
+  const isResultObject = typeof result === 'object' && !Array.isArray(result)
   const showTSTypesTab = result && isResultObject
 
   const handleChange = (_: React.SyntheticEvent, newValue: number) => {
@@ -36,6 +36,10 @@ export default function FetchingUi({ onClick, loading, error, result }: Fetching
           backgroundColor: 'white.main',
           boxShadow:
             '0px 17px 80px rgba(0, 0, 0, 0.07), 0px 2.12866px 10.0172px rgba(0, 0, 0, 0.035)',
+          '&:hover': {
+            boxShadow:
+              '0px 17px 80px rgba(0, 0, 0, 0.07), 0px 2.12866px 10.0172px rgba(0, 0, 0, 0.035)',
+          },
         }}
         variant='contained'
       >
