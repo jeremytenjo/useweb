@@ -1,9 +1,10 @@
 import { useState, useCallback, useEffect } from 'react'
 
 export type UseAsyncProps = {
-  fn: (result: any) => void
+  fn: (result: any) => any | ((result: any) => Promise<any>)
   autoExec?: boolean
   defaultData?: any
+  defaultPayload?: any
   onResult?: (result: any) => void
   onError?: (error: any) => void
   onLoading?: (loading: boolean) => void
@@ -26,6 +27,7 @@ export default function useAsync({
   fn,
   autoExec,
   defaultData,
+  defaultPayload,
   onResult,
   onError,
   onLoading,
@@ -43,7 +45,7 @@ export default function useAsync({
         onLoading && onLoading(true)
         setResult(defaultData)
         setError(null)
-        const res = await fn(payload)
+        const res = await fn(payload || defaultPayload)
         setResult(res)
         onResult && onResult(res)
         return res
