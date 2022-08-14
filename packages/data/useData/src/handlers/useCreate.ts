@@ -24,7 +24,9 @@ export type ExecProps = {
 }
 
 export type CreateOptions = {
-  creator?: (data: Creator) => { newItem: Creator['newItem'] }
+  creator?: (
+    data: Creator,
+  ) => { newItem: Creator['newItem'] } | Promise<{ newItem: Creator['newItem'] }>
   onCreate?: (result: any) => any
   onCreateError?: (error: any) => any
   onCreateLoading?: (loading: boolean) => any

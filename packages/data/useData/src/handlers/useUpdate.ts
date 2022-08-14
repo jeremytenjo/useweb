@@ -7,6 +7,7 @@ import type { HandlerPayloadType } from '..'
 type Updater = {
   updatedItem: any
   latestData: object[]
+  payload?: object
 }
 
 export type ExecProps = {
@@ -15,10 +16,11 @@ export type ExecProps = {
 }
 
 export type UpdateOptions = {
-  updater?: (data: Updater) => any
-  onUpdate?: (result: any) => void
-  onUpdateError?: (error: any) => void
-  onUpdateLoading?: (loading: boolean) => void
+  updater?: (data: Updater) => any | Promise<any>
+  onUpdate?: (result: any) => any
+  onUpdateError?: (error: any) => any
+  onUpdateLoading?: (loading: boolean) => any
+  updaterPayload?: object
   idKey?: string
 }
 
@@ -36,6 +38,7 @@ export default function useUpdate(
     onUpdateError = () => null,
     onUpdateLoading = () => null,
     idKey,
+    updaterPayload = {},
   }: UpdateOptions = {},
 ): UpdateReturn {
   const fetcher = async ({
@@ -48,7 +51,7 @@ export default function useUpdate(
       idKey,
     })
 
-    const returnData = { updatedItem, latestData }
+    const returnData = { updatedItem, latestData, payload: updaterPayload }
 
     await updater(returnData)
 

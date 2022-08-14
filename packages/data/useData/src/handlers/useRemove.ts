@@ -7,6 +7,7 @@ import type { HandlerPayloadType } from '..'
 type RemoverReturn = {
   removedItemId: ExecProps['id']
   latestData: object[]
+  payload?: object
 }
 
 export type ExecProps = {
@@ -14,10 +15,11 @@ export type ExecProps = {
 }
 
 export type RemoveOptions = {
-  remover?: (data?: RemoverReturn) => any
-  onRemove?: (result: any) => void
-  onRemoveError?: (error: any) => void
-  onRemoveLoading?: (loading: boolean) => void
+  remover?: (data?: RemoverReturn) => any | Promise<any>
+  onRemove?: (result: any) => any
+  onRemoveError?: (error: any) => any
+  onRemoveLoading?: (loading: boolean) => any
+  removerPayload?: object
   idKey?: string
 }
 
@@ -35,6 +37,7 @@ export default function useRemove(
     onRemoveError = () => null,
     onRemoveLoading = () => null,
     idKey,
+    removerPayload = {},
   }: RemoveOptions = {},
 ): RemoveReturn {
   const fetcher = async ({ id: removedItemId }: ExecProps): Promise<RemoverReturn> => {
@@ -43,7 +46,7 @@ export default function useRemove(
       idKey,
     })
 
-    const returnData = { removedItemId, latestData }
+    const returnData = { removedItemId, latestData, payload: removerPayload }
 
     await remover(returnData)
 
