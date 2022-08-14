@@ -6,7 +6,7 @@ import useRemove, { type RemoveOptions, type RemoveReturn } from './handlers/use
 export { default as prefetch } from './helpers/prefetch/prefetch'
 
 export type HandlerPayloadType = {
-  id: string
+  id: string | undefined
   defaultData: any
   onlyLocalStorage: boolean | undefined
   data: any
