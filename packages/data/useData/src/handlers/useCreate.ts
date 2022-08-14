@@ -28,6 +28,7 @@ export type CreateOptions = {
   onCreate?: (result: any) => any
   onCreateError?: (error: any) => any
   onCreateLoading?: (loading: boolean) => any
+  creatorPayload?: object
   insertMethod?: 'push' | 'unshift'
   ifExists?: AddTypes['ifExists']
 }
@@ -47,6 +48,7 @@ export default function useCreate(
     onCreateLoading = () => null,
     insertMethod,
     ifExists,
+    creatorPayload = {},
   }: CreateOptions = {},
 ): CreateReturn {
   const fetcher = async ({ value }: ExecProps): Promise<CreatorReturn> => {
@@ -54,7 +56,13 @@ export default function useCreate(
 
     if (creator) {
       // creator returns new item with id set by database
-      const { newItem } = await creator({ value, latestData: allData })
+      const { newItem } = await creator({
+        value: {
+          ...(value || {}),
+          ...(creatorPayload || {}),
+        },
+        latestData: allData,
+      })
       createdItem = newItem
     }
 
