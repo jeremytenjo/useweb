@@ -1,6 +1,6 @@
 {
   "name": "@useweb/use-data",
-  "version": "9.3.4",
+  "version": "9.3.8",
   "main": "./build/index.js",
   "author": "Jeremy Tenjo",
   "types": "./build/types/index.d.ts",
