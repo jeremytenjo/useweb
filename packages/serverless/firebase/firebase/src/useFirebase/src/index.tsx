@@ -16,6 +16,7 @@ export type AuthOptions = {
 
 export type DBOptions = {
   dbEmulatorPort?: number
+  manualEmulator?: any
 }
 
 type MessagingProps = {
@@ -70,14 +71,16 @@ export const FirebaseProvider = (props: FirebaseProviderProps) => {
   setFirebaseData(props)
 
   useEffect(() => {
-    startFirebaseEmulators({
-      auth: props.auth,
-      authOptions: props.authOptions,
-      db: props.db,
-      dbOptions: props.dbOptions,
-      functions: props.functions,
-      enable: props.envIsDev,
-    })
+    if (typeof window !== 'undefined') {
+      startFirebaseEmulators({
+        auth: props.auth,
+        authOptions: props.authOptions,
+        db: props.db,
+        dbOptions: props.dbOptions,
+        functions: props.functions,
+        enable: props.envIsDev,
+      })
+    }
   }, [props.envIsDev])
 
   return props.children
