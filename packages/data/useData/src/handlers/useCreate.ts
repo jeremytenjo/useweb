@@ -28,8 +28,8 @@ export type CreateOptions = {
     data: Creator,
   ) =>
     | { newItem: Creator['newItem'] }
-    | Promise<{ newItem: Creator['newItem'] }>
-    | undefined
+    | Promise<{ newItem: Creator['newItem'] | undefined }>
+
   onCreate?: (result: any) => any
   onCreateError?: (error: any) => any
   onCreateLoading?: (loading: boolean) => any
@@ -69,7 +69,7 @@ export default function useCreate(
         latestData: allData,
       })
 
-      if (creatorRes) {
+      if (creatorRes && creatorRes.newItem) {
         createdItem = creatorRes.newItem
       }
     }
