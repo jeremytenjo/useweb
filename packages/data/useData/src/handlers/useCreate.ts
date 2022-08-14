@@ -25,9 +25,9 @@ export type ExecProps = {
 
 export type CreateOptions = {
   creator?: (data: Creator) => { newItem: Creator['newItem'] }
-  onCreate?: (result: any) => void
-  onCreateError?: (error: any) => void
-  onCreateLoading?: (loading: boolean) => void
+  onCreate?: (result: any) => any
+  onCreateError?: (error: any) => any
+  onCreateLoading?: (loading: boolean) => any
   insertMethod?: 'push' | 'unshift'
   ifExists?: AddTypes['ifExists']
 }
