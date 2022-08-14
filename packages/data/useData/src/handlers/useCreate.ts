@@ -29,6 +29,7 @@ export type CreateOptions = {
   ) =>
     | { newItem: Creator['newItem'] | undefined }
     | Promise<{ newItem: Creator['newItem'] | undefined }>
+    | undefined
 
   onCreate?: (result: any) => any
   onCreateError?: (error: any) => any
