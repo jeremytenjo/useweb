@@ -8,7 +8,6 @@ export { default as prefetch } from './helpers/prefetch/prefetch'
 export type HandlerPayloadType = {
   id: string
   defaultData: any
-  localStorageDefaultId: string
   onlyLocalStorage: boolean | undefined
   data: any
   updateData: (newData: any) => void
@@ -17,7 +16,6 @@ export type HandlerPayloadType = {
 
 export type UseDataProps = {
   id: string
-  localStorageDefaultId: string
   defaultData?: any
   onlyLocalStorage?: boolean | undefined
   onChange?: (latestData: any) => any
@@ -36,7 +34,6 @@ export type UseDataReturn = {
 
 export default function useData({
   id,
-  localStorageDefaultId,
   defaultData,
   onChange = () => null,
   onlyLocalStorage,
@@ -47,7 +44,6 @@ export default function useData({
 }: UseDataProps): UseDataReturn {
   const handlerPayload: HandlerPayloadType = {
     id,
-    localStorageDefaultId,
     defaultData,
     updateData: () => null,
     onChange,

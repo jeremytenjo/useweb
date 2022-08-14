@@ -9,6 +9,7 @@ export type LocalStorageOptionsTypes = {
   getterFunction?: (options: { key: string }) => any
   setterFunction?: (options: { key: string; data: any }) => void
   removeFunction?: (options: { key: string }) => void
+  disableLocalstorage?: boolean | undefined
 }
 
 export type GetOptions = {
@@ -31,13 +32,7 @@ export type GetReturn = {
 }
 
 export default function useGet(
-  {
-    id,
-    localStorageDefaultId,
-    defaultData = [],
-    onChange = () => null,
-    onlyLocalStorage,
-  }: HandlerPayloadType,
+  { id, defaultData = [], onChange = () => null, onlyLocalStorage }: HandlerPayloadType,
   {
     fetcher = () => [],
     fetcherPayload = {},
@@ -51,7 +46,9 @@ export default function useGet(
   // SWR
   const swrKey = (prefix = '') => (getOnMount && id ? formatKey(prefix + id) : null)
 
-  const localStorageKey = () => formatKey('localStorage' + localStorageDefaultId)
+  const localStorageKey = !localStorageOptions?.disableLocalstorage
+    ? () => formatKey('localStorage_' + id)
+    : () => undefined
 
   // https://swr.vercel.app/docs/mutation
   const { mutate: globalMutate, cache } = useSWRConfig()

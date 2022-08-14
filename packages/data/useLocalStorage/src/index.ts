@@ -46,11 +46,16 @@ const defaultRemoveFunction = ({ key }: RemoveType) => {
  * @example
  * const getLocalTimers = useLocalStorage('timers')
  */
-export default function useLocalStorage(key: string, options?: Options): Return {
-  const [updating, setUpdating] = useState(null)
-  const [error, setError] = useState(null)
+export default function useLocalStorage(
+  key: string | undefined,
+  options?: Options,
+): Return {
+  const [updating, setUpdating] = useState<boolean>(false)
+  const [error, setError] = useState<boolean>(false)
 
   const fetcher = async () => {
+    if (!key) return null
+
     const getterFunction =
       options?.localStorageOptions?.getterFunction || defaultGetterFunction
     const localStorageData = await getterFunction({ key })
@@ -71,6 +76,8 @@ export default function useLocalStorage(key: string, options?: Options): Return 
   })
 
   const update = async (newData) => {
+    if (!key) return null
+
     setError(false)
     setUpdating(true)
 
@@ -89,6 +96,8 @@ export default function useLocalStorage(key: string, options?: Options): Return 
   }
 
   const remove = async () => {
+    if (!key) return null
+
     const removeFunction =
       options?.localStorageOptions?.removeFunction || defaultRemoveFunction
     await removeFunction({ key })
