@@ -6,12 +6,16 @@ declare global {
   }
 }
 
-export default function startFirestoreEmulator({ db, dbEmulatorPort }) {
+export default function startFirestoreEmulator({
+  db,
+  dbEmulatorPort,
+  disableEmulatorConnection,
+}) {
   if (!db) {
     throw new Error('Missing `db` key in `FirebaseProvider`')
   }
 
-  if (!window.firebase_firestore_emulator_connected) {
+  if (!window.firebase_firestore_emulator_connected && !disableEmulatorConnection) {
     connectFirestoreEmulator(db, 'localhost', dbEmulatorPort)
     window.firebase_firestore_emulator_connected = true
   }

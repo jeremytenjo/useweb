@@ -32,8 +32,9 @@ export default function startFirebaseEmulators({
 
   const authEmulatorPort = authOptions?.authEmulatorPort
   const dbEmulatorPort = dbOptions?.dbEmulatorPort
+  const disableEmulatorConnection = dbOptions?.disableEmulatorConnection
 
   auth && startAuthEmulator({ auth, authEmulatorPort, ...authOptions })
-  db && startFirestoreEmulator({ db, dbEmulatorPort })
+  db && startFirestoreEmulator({ db, dbEmulatorPort, disableEmulatorConnection })
   styleEmulatorWarning()
 }

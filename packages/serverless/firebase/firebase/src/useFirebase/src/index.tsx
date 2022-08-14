@@ -16,7 +16,7 @@ export type AuthOptions = {
 
 export type DBOptions = {
   dbEmulatorPort?: number
-  manualEmulator?: any
+  disableEmulatorConnection?: boolean
 }
 
 type MessagingProps = {
