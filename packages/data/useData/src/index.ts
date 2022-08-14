@@ -15,10 +15,10 @@ export type HandlerPayloadType = {
 }
 
 export type UseDataProps = {
-  id: string
-  defaultData?: any
-  onlyLocalStorage?: boolean | undefined
-  onChange?: (latestData: any) => any
+  id: HandlerPayloadType['id']
+  defaultData?: HandlerPayloadType['defaultData']
+  onlyLocalStorage?: HandlerPayloadType['onlyLocalStorage']
+  onChange?: HandlerPayloadType['onChange']
   get?: GetOptions
   create?: CreateOptions
   remove?: RemoveOptions
