@@ -26,7 +26,10 @@ export type ExecProps = {
 export type CreateOptions = {
   creator?: (
     data: Creator,
-  ) => { newItem: Creator['newItem'] } | Promise<{ newItem: Creator['newItem'] }>
+  ) =>
+    | { newItem: Creator['newItem'] }
+    | Promise<{ newItem: Creator['newItem'] }>
+    | undefined
   onCreate?: (result: any) => any
   onCreateError?: (error: any) => any
   onCreateLoading?: (loading: boolean) => any
@@ -58,14 +61,17 @@ export default function useCreate(
 
     if (creator) {
       // creator returns new item with id set by database
-      const { newItem } = await creator({
+      const creatorRes = await creator({
         value: {
           ...(value || {}),
           ...(creatorPayload || {}),
         },
         latestData: allData,
       })
-      createdItem = newItem
+
+      if (creatorRes) {
+        createdItem = creatorRes.newItem
+      }
     }
 
     const latestData = arrayDB.add(allData, { data: createdItem, insertMethod, ifExists })

@@ -16,7 +16,7 @@ export type ExecProps = {
 }
 
 export type UpdateOptions = {
-  updater?: (data: Updater) => any | Promise<any>
+  updater?: (data: Updater) => any | Promise<any> | undefined
   onUpdate?: (result: any) => any
   onUpdateError?: (error: any) => any
   onUpdateLoading?: (loading: boolean) => any

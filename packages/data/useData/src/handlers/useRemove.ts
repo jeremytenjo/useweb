@@ -15,7 +15,7 @@ export type ExecProps = {
 }
 
 export type RemoveOptions = {
-  remover?: (data?: RemoverReturn) => any | Promise<any>
+  remover?: (data?: RemoverReturn) => any | Promise<any> | undefined
   onRemove?: (result: any) => any
   onRemoveError?: (error: any) => any
   onRemoveLoading?: (loading: boolean) => any
