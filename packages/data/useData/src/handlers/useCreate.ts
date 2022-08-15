@@ -71,7 +71,7 @@ export default function useCreate(
         latestData: allData,
       })
 
-      // if creator returns new value, add it to cache
+      // if creator returns new value, add it to cache, if creator return nothing, add nothing to cache
       if (creatorRes && creatorRes.newItem) {
         const latestData = arrayDB.add(allData, {
           data: creatorRes.newItem,
@@ -80,17 +80,9 @@ export default function useCreate(
         })
 
         returnData = { createdItem: creatorRes.newItem, latestData }
-        // if creator doese not return new value, add raw payload to cache
-      } else {
-        const latestData = arrayDB.add(allData, {
-          data: createdItem,
-          insertMethod,
-          ifExists,
-        })
-        returnData = { createdItem, latestData }
       }
-      // if no creator, add raw payload to cache
     } else {
+      // if no creator, add raw payload to cache
       const latestData = arrayDB.add(allData, {
         data: createdItem,
         insertMethod,
