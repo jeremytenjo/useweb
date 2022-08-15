@@ -9,7 +9,6 @@ export type LocalStorageOptionsTypes = {
   getterFunction?: (options: { key: string }) => any
   setterFunction?: (options: { key: string; data: any }) => void
   removeFunction?: (options: { key: string }) => void
-  disableLocalstorage?: boolean | undefined
 }
 
 export type GetOptions = {
@@ -19,7 +18,6 @@ export type GetOptions = {
   onGetError?: (error: any) => void
   getOnMount?: boolean
   localStorageOptions?: LocalStorageOptionsTypes
-  enableLocalStorage?: boolean
 }
 
 export type GetReturn = {
@@ -32,7 +30,13 @@ export type GetReturn = {
 }
 
 export default function useGet(
-  { id, defaultData = [], onChange = () => null, onlyLocalStorage }: HandlerPayloadType,
+  {
+    id,
+    defaultData = [],
+    onChange = () => null,
+    onlyLocalStorage,
+    enableLocalStorage = true,
+  }: HandlerPayloadType,
   {
     fetcher = () => [],
     fetcherPayload = {},
@@ -40,13 +44,12 @@ export default function useGet(
     onGetError = () => null,
     getOnMount = true,
     localStorageOptions,
-    enableLocalStorage = true,
   }: GetOptions = {},
 ): GetReturn {
   // SWR
   const swrKey = (prefix = '') => (getOnMount && id ? formatKey(prefix + id) : null)
 
-  const localStorageKey = !localStorageOptions?.disableLocalstorage
+  const localStorageKey = enableLocalStorage
     ? () => formatKey('localStorage_' + id)
     : () => undefined
 

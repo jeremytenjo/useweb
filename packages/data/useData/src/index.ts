@@ -5,20 +5,12 @@ import useRemove, { type RemoveOptions, type RemoveReturn } from './handlers/use
 
 export { default as prefetch } from './helpers/prefetch/prefetch'
 
-export type HandlerPayloadType = {
-  id: string | undefined
-  defaultData: any
-  onlyLocalStorage: boolean | undefined
-  data: any
-  updateData: (newData: any) => void
-  onChange?: (latestData: any) => any
-}
-
 export type UseDataProps = {
-  id: HandlerPayloadType['id']
-  defaultData?: HandlerPayloadType['defaultData']
-  onlyLocalStorage?: HandlerPayloadType['onlyLocalStorage']
-  onChange?: HandlerPayloadType['onChange']
+  id: string | undefined
+  defaultData?: any
+  onlyLocalStorage?: boolean | undefined
+  enableLocalStorage?: boolean | undefined
+  onChange?: (latestData: any) => any
   get?: GetOptions
   create?: CreateOptions
   remove?: RemoveOptions
@@ -32,11 +24,22 @@ export type UseDataReturn = {
   remove: RemoveReturn
 }
 
+export type HandlerPayloadType = {
+  id: UseDataProps['id']
+  defaultData: UseDataProps['defaultData']
+  onlyLocalStorage: UseDataProps['onlyLocalStorage']
+  enableLocalStorage: UseDataProps['enableLocalStorage']
+  data: any
+  updateData: (newData: any) => void
+  onChange?: UseDataProps['onChange']
+}
+
 export default function useData({
   id,
   defaultData,
   onChange = () => null,
   onlyLocalStorage,
+  enableLocalStorage,
   get: getOptions,
   create: createOptions,
   update: updateOptions,
@@ -48,6 +51,7 @@ export default function useData({
     updateData: () => null,
     onChange,
     onlyLocalStorage,
+    enableLocalStorage,
     data: [],
   }
 
