@@ -5,9 +5,7 @@ import arrayDB, { type AddTypes } from '@useweb/array-db'
 import type { HandlerPayloadType } from '..'
 
 type Creator = {
-  value: {
-    [key: string]: any
-  }
+  value: any
   latestData: object[]
   newItem?: any
 }
