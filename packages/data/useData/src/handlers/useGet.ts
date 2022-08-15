@@ -49,9 +49,8 @@ export default function useGet(
   // SWR
   const swrKey = (prefix = '') => (getOnMount && id ? formatKey(prefix + id) : null)
 
-  const localStorageKey = enableLocalStorage
-    ? () => formatKey('localStorage_' + id)
-    : () => undefined
+  const localStorageKey =
+    enableLocalStorage && id ? () => formatKey('localStorage_' + id) : () => undefined
 
   // https://swr.vercel.app/docs/mutation
   const { mutate: globalMutate, cache } = useSWRConfig()
