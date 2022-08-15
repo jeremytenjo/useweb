@@ -58,7 +58,8 @@ export default function useCreate(
   }: CreateOptions = {},
 ): CreateReturn {
   const fetcher = async ({ value }: ExecProps): Promise<CreatorReturn> => {
-    let createdItem = value
+    const createdItem = value
+    let returnData = { createdItem, latestData: allData }
 
     if (creator) {
       // creator returns new item with id set by database
@@ -71,12 +72,22 @@ export default function useCreate(
       })
 
       if (creatorRes && creatorRes.newItem) {
-        createdItem = creatorRes.newItem
-      }
-    }
+        const latestData = arrayDB.add(allData, {
+          data: creatorRes.newItem,
+          insertMethod,
+          ifExists,
+        })
 
-    const latestData = arrayDB.add(allData, { data: createdItem, insertMethod, ifExists })
-    const returnData = { createdItem, latestData }
+        returnData = { createdItem: creatorRes.newItem, latestData }
+      }
+    } else {
+      const latestData = arrayDB.add(allData, {
+        data: createdItem,
+        insertMethod,
+        ifExists,
+      })
+      returnData = { createdItem, latestData }
+    }
 
     return returnData
   }
