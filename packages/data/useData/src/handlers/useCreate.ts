@@ -79,6 +79,13 @@ export default function useCreate(
         })
 
         returnData = { createdItem: creatorRes.newItem, latestData }
+      } else {
+        const latestData = arrayDB.add(allData, {
+          data: createdItem,
+          insertMethod,
+          ifExists,
+        })
+        returnData = { createdItem, latestData }
       }
     } else {
       const latestData = arrayDB.add(allData, {
