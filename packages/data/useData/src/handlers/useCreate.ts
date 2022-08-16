@@ -6,7 +6,7 @@ import type { HandlerPayloadType } from '..'
 
 export type CreatorProps = {
   value: any
-  latestData: object[]
+  latestData?: object[]
   newItem?: any
 }
 
