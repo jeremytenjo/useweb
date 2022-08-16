@@ -41,6 +41,7 @@ export default function useAsync({
   const exec = useCallback(
     async (payload?: any) => {
       if (loading) return null
+      setLoading(true)
 
       const payloadFull =
         payload || additionalPayload
@@ -48,7 +49,6 @@ export default function useAsync({
           : defaultPayload
 
       try {
-        setLoading(true)
         onLoading && onLoading(true)
         setResult(defaultData)
         setError(null)
