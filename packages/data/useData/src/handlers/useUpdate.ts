@@ -4,7 +4,7 @@ import arrayDB from '@useweb/array-db'
 
 import type { HandlerPayloadType } from '..'
 
-type Updater = {
+export type UpdaterProps = {
   updatedItem: any
   latestData: object[]
   payload?: object
@@ -16,7 +16,7 @@ export type ExecProps = {
 }
 
 export type UpdateOptions = {
-  updater?: (data: Updater) => any | Promise<any> | undefined
+  updater?: (data: UpdaterProps) => any | Promise<any> | undefined
   onUpdate?: (result: any) => any
   onUpdateError?: (error: any) => any
   onUpdateLoading?: (loading: boolean) => any
@@ -44,7 +44,7 @@ export default function useUpdate(
   const fetcher = async ({
     id: dataId,
     value: updatedItem,
-  }: ExecProps): Promise<Updater> => {
+  }: ExecProps): Promise<UpdaterProps> => {
     const latestData = arrayDB.update(allData, {
       data: updatedItem,
       id: dataId,
@@ -60,7 +60,7 @@ export default function useUpdate(
 
   const update = useAsync({
     fn: fetcher,
-    onResult: (result: Updater) => {
+    onResult: (result: UpdaterProps) => {
       updateData(result.latestData)
       onUpdate(result)
       onChange(result.latestData)

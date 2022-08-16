@@ -1,12 +1,23 @@
 import useGet, { type GetOptions, type GetReturn } from './handlers/useGet'
-import useCreate, { type CreateOptions, type CreateReturn } from './handlers/useCreate'
-import useUpdate, { type UpdateOptions, type UpdateReturn } from './handlers/useUpdate'
-import useRemove, { type RemoveOptions, type RemoveReturn } from './handlers/useRemove'
+import useCreate, {
+  type CreateOptions,
+  type CreateReturn,
+  type CreatorProps as Creator,
+} from './handlers/useCreate'
+import useUpdate, {
+  type UpdateOptions,
+  type UpdateReturn,
+  type UpdaterProps as Updater,
+} from './handlers/useUpdate'
+import useRemove, {
+  type RemoveOptions,
+  type RemoveReturn,
+  type RemoverProps as Remover,
+} from './handlers/useRemove'
 
-export type GetOptionsProps = GetOptions
-export type CreateOptionsProps = CreateOptions
-export type UpdateOptionsProps = UpdateOptions
-export type RemoveOptionsProps = RemoveOptions
+export type UpdaterProps = Updater
+export type CreatorProps = Creator
+export type RemoverProps = Remover
 
 export { default as prefetch } from './helpers/prefetch/prefetch'
 

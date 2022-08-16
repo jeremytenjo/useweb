@@ -4,7 +4,7 @@ import arrayDB, { type AddTypes } from '@useweb/array-db'
 
 import type { HandlerPayloadType } from '..'
 
-type Creator = {
+export type CreatorProps = {
   value: any
   latestData: object[]
   newItem?: any
@@ -18,15 +18,15 @@ type CreatorReturn = {
 }
 
 export type ExecProps = {
-  value: Creator['value']
+  value: CreatorProps['value']
 }
 
 export type CreateOptions = {
   creator?: (
-    data: Creator,
+    data: CreatorProps,
   ) =>
-    | { newItem: Creator['newItem'] | undefined }
-    | Promise<{ newItem: Creator['newItem'] | undefined } | undefined>
+    | { newItem: CreatorProps['newItem'] | undefined }
+    | Promise<{ newItem: CreatorProps['newItem'] | undefined } | undefined>
     | undefined
 
   onCreate?: (result: any) => any
@@ -94,7 +94,7 @@ export default function useCreate(
 
   const create = useAsync({
     fn: fetcher,
-    onResult: (result: Creator) => {
+    onResult: (result: CreatorProps) => {
       updateData(result.latestData)
       onCreate(result)
       onChange(result.latestData)

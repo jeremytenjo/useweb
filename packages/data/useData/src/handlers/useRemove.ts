@@ -4,7 +4,7 @@ import arrayDB from '@useweb/array-db'
 
 import type { HandlerPayloadType } from '..'
 
-type RemoverReturn = {
+export type RemoverProps = {
   removedItemId: ExecProps['id']
   latestData: object[]
   payload?: object
@@ -15,7 +15,7 @@ export type ExecProps = {
 }
 
 export type RemoveOptions = {
-  remover?: (data?: RemoverReturn) => any | Promise<any> | undefined
+  remover?: (data?: RemoverProps) => any | Promise<any> | undefined
   onRemove?: (result: any) => any
   onRemoveError?: (error: any) => any
   onRemoveLoading?: (loading: boolean) => any
@@ -40,7 +40,7 @@ export default function useRemove(
     removerPayload = {},
   }: RemoveOptions = {},
 ): RemoveReturn {
-  const fetcher = async ({ id: removedItemId }: ExecProps): Promise<RemoverReturn> => {
+  const fetcher = async ({ id: removedItemId }: ExecProps): Promise<RemoverProps> => {
     const latestData = arrayDB.remove(data, {
       id: removedItemId,
       idKey,
@@ -55,7 +55,7 @@ export default function useRemove(
 
   const remove = useAsync({
     fn: fetcher,
-    onResult: (result: RemoverReturn) => {
+    onResult: (result: RemoverProps) => {
       updateData(result.latestData)
       onRemove(result)
       onChange(result.latestData)
