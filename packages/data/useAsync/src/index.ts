@@ -35,12 +35,12 @@ export default function useAsync({
   onLoading,
 }: UseAsyncProps): UseAsyncReturn {
   const [result, setResult] = useState(defaultData)
-  const [loading, setLoading] = useState(false)
+  const [loading, setLoading] = useState(Boolean(autoExec))
   const [error, setError] = useState(null)
 
   const exec = useCallback(
     async (payload?: any) => {
-      if (loading) return null
+      if (!autoExec && loading) return null
       setLoading(true)
 
       const payloadFull =
