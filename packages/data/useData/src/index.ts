@@ -3,6 +3,11 @@ import useCreate, { type CreateOptions, type CreateReturn } from './handlers/use
 import useUpdate, { type UpdateOptions, type UpdateReturn } from './handlers/useUpdate'
 import useRemove, { type RemoveOptions, type RemoveReturn } from './handlers/useRemove'
 
+export type GetOptionsProps = GetOptions
+export type CreateOptionsProps = CreateOptions
+export type UpdateOptionsProps = UpdateOptions
+export type RemoveOptionsProps = RemoveOptions
+
 export { default as prefetch } from './helpers/prefetch/prefetch'
 
 export type UseDataProps = {
