@@ -60,7 +60,7 @@ export default function useUpdate(
 
   const update = useAsync({
     fn: fetcher,
-    onResult: (result) => {
+    onResult: (result: Updater) => {
       updateData(result.latestData)
       onUpdate(result)
       onChange(result.latestData)

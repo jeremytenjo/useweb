@@ -94,7 +94,7 @@ export default function useCreate(
 
   const create = useAsync({
     fn: fetcher,
-    onResult: (result) => {
+    onResult: (result: Creator) => {
       updateData(result.latestData)
       onCreate(result)
       onChange(result.latestData)
