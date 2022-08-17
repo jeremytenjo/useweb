@@ -6,7 +6,7 @@ import type { HandlerPayloadType } from '..'
 
 export type UpdaterProps = {
   updatedItem: any
-  latestData: object[]
+  latestData: any[]
   payload?: any
 }
 
