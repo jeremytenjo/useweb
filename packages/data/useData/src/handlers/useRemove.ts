@@ -6,8 +6,8 @@ import type { HandlerPayloadType } from '..'
 
 export type RemoverProps = {
   removedItemId: ExecProps['id']
-  latestData: object[]
-  payload?: object
+  latestData: any[]
+  payload?: any
 }
 
 export type ExecProps = {
