@@ -119,9 +119,28 @@ export default function useGet(
     return dataIsEmpty
   }
 
+  const getFetching = () => {
+    const fetching = false
+
+    if (
+      !swr.data &&
+      !swr.error &&
+      !localStorageData.data &&
+      !localStorageData.error &&
+      !localStorageData.data?.length
+    ) {
+      return true
+    }
+
+    return fetching
+  }
+
   // Return values
-  const fetching =
-    !swr.data && !swr.error && !localStorageData.data && !localStorageData.error
+
+  const fetching = useMemo(
+    () => getFetching(),
+    [swr.data, swr.error, localStorageData.data, localStorageData.error],
+  )
 
   const data = useMemo(
     () => getReturnData(),
