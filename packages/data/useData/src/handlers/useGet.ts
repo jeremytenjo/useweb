@@ -27,6 +27,7 @@ export type GetReturn = {
   error: Error
   exec: () => void
   update: (newData: any) => void
+  fetchingNewData: boolean
 }
 
 export default function useGet(
@@ -151,6 +152,9 @@ export default function useGet(
 
   const dataIsEmpty = useMemo(() => getDatsIsEmpty(), [cache.get(swrKey())])
 
+  // is fetching from fetcher, a way to show a loading state if local storage returns data but fetcher is still loading
+  const fetchingNewData = !swr.data && !swr.error
+
   return {
     exec,
     data,
@@ -158,5 +162,6 @@ export default function useGet(
     fetching,
     error,
     update,
+    fetchingNewData,
   }
 }
