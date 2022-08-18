@@ -120,12 +120,16 @@ export default function useGet(
   }
 
   // Return values
-  const fetching = !swr.data && !swr.error
+  const fetching =
+    !swr.data && !swr.error && !localStorageData.data && !localStorageData.error
+
   const data = useMemo(
     () => getReturnData(),
     [swr.data, localStorageData.data, defaultData],
   )
-  const error = swr.error
+
+  const error = swr.error || localStorageData.error
+
   const dataIsEmpty = useMemo(() => getDatsIsEmpty(), [cache.get(swrKey())])
 
   return {
