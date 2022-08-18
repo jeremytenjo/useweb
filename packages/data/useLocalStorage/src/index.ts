@@ -11,14 +11,14 @@ export type LocalStorageOptionsTypes = {
   removeFunction?: (options: RemoveType) => void
 }
 
-type Options = {
+type UseLocalStorageOptions = {
   onGet?: (result: any) => void
   onUpdate?: (result: any) => void
   onError?: (error: any) => void
   localStorageOptions?: LocalStorageOptionsTypes
 }
 
-type Return = {
+type UseLocalStorageReturn = {
   data: any
   error: any
   updating: boolean
@@ -48,8 +48,8 @@ const defaultRemoveFunction = ({ key }: RemoveType) => {
  */
 export default function useLocalStorage(
   key: string | undefined,
-  options?: Options,
-): Return {
+  options?: UseLocalStorageOptions,
+): UseLocalStorageReturn {
   const [updating, setUpdating] = useState<boolean>(false)
   const [error, setError] = useState<boolean>(false)
 
