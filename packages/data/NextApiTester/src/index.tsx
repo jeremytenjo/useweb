@@ -7,7 +7,7 @@ export type NextApiTesterProps = { name: string; payload?: RequestProps; port?: 
 export default function NextApiTester({
   name,
   payload,
-  port = 3000,
+  port = 3001,
 }: NextApiTesterProps) {
   const url = `http://localhost:${port}/api/${name}`
 
