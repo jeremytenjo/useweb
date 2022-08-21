@@ -2,7 +2,7 @@ import useAsync, { type UseAsyncProps } from '@useweb/use-async'
 
 import useFirebase from '../../useFirebase/src'
 
-export type Props = {
+export type UseFirebaseFunctionProps = {
   name: string
   // eslint-disable-next-line no-undef
   fetchOptions?: RequestInit
@@ -32,39 +32,61 @@ export default function useFirebaseFunction({
   onResult = () => null,
   onError = () => null,
   onLoading = () => null,
-}: Props) {
+}: UseFirebaseFunctionProps) {
   const firebase = useFirebase()
 
-  const fetcher = async (options?: FetchProps) => {
-    const port = firebase?.functionsOptions?.port || 5002
-    const region = firebase?.functionsOptions?.region || 'us-central1'
-    const url = firebase.envIsDev
-      ? `http://localhost:${port}/${firebase.firebaseConfig.projectId}/${region}/${name}`
-      : `https://${region}-${firebase.firebaseConfig.projectId}.cloudfunctions.net/${name}`
-
-    let data: any = await fetch(url, {
-      method: 'post',
-      body: JSON.stringify(options?.data || {}),
-      ...fetchOptions,
-    })
-
-    data = await data.json()
-
-    if (data?.error) throw new Error(data.error)
-
-    return data
-  }
-
   const cloudFunction = useAsync({
-    fn: fetcher,
+    fn: googleCloudFunction,
     onResult,
     onError,
     onLoading,
   })
 
   const exec = (options?: FetchProps) => {
-    cloudFunction.exec(options)
+    cloudFunction.exec({ options, firebase, fetchOptions, name })
   }
 
-  return { ...cloudFunction, fetcher, exec }
+  return { ...cloudFunction, fetcher: googleCloudFunction, exec }
+}
+
+export type GoogleCloudFunctionProps = {
+  name: string
+  options?: FetchProps
+  firebase: {
+    firebaseConfig: {
+      projectId: string
+    }
+    envIsDev: boolean
+    functionsOptions?: {
+      port?: number
+      region?: string
+    }
+  }
+  // eslint-disable-next-line no-undef
+  fetchOptions?: RequestInit
+}
+
+export const googleCloudFunction = async ({
+  options,
+  firebase,
+  fetchOptions,
+  name,
+}: GoogleCloudFunctionProps) => {
+  const port = firebase?.functionsOptions?.port || 5002
+  const region = firebase?.functionsOptions?.region || 'us-central1'
+  const url = firebase.envIsDev
+    ? `http://localhost:${port}/${firebase.firebaseConfig.projectId}/${region}/${name}`
+    : `https://${region}-${firebase.firebaseConfig.projectId}.cloudfunctions.net/${name}`
+
+  let data: any = await fetch(url, {
+    method: 'post',
+    body: JSON.stringify(options?.data || {}),
+    ...(fetchOptions || {}),
+  })
+
+  data = await data.json()
+
+  if (data?.error) throw new Error(data.error)
+
+  return data
 }

@@ -28,7 +28,7 @@ type MessagingProps = {
   onFcmRegistrationToken?: (fcmRegistrationToken: string) => any
 }
 
-type FirebaseConfig = {
+export type FirebaseConfig = {
   apiKey?: string
   authDomain?: string
   projectId?: string
