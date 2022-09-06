@@ -1,17 +1,28 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 
-import fileReader from '..'
+import fileReader, { type FileReaderProps } from '..'
 
-export default function useFileReader() {
+export default function useFileReader(props?: FileReaderProps) {
   const [progress, setprogress] = useState(0)
+  const [fileData, setFileData] = useState<any>(null)
 
-  const readFile = async (props) => {
+  useEffect(() => {
+    if (props?.file) {
+      readFile({ file: props.file })
+    }
+  }, [])
+
+  const readFile = async (props: FileReaderProps) => {
     const getProgress = (percent) => {
       setprogress(percent)
     }
-    const data = await fileReader(props, getProgress)
-    return data
+
+    const _fileData = await fileReader({ ...props, getProgress })
+
+    setFileData(_fileData)
+
+    return _fileData
   }
 
-  return { readFile, progress }
+  return { readFile, progress, fileData }
 }
