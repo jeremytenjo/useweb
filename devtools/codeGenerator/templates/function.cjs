@@ -6,7 +6,8 @@ const files = [
       const upperName = helpers.changeCase.capitalCase(name)
       const upperNameNoSpace = upperName.split(' ').join('')
       const propsName = `${upperNameNoSpace}Props`
-      const returnName = `Use${upperNameNoSpace}Return`
+      const returnName = `${upperNameNoSpace}Return`
+      const useReturnName = `Use${returnName}`
 
       return `import { Object as TSObject } from 'ts-toolbelt'
     import useAsync, { type UseAsyncReturn } from '@useweb/use-async'
@@ -22,16 +23,16 @@ const files = [
     }
 
 
-type ${returnName}1 = TSObject.P.Update<UseAsyncReturn, ['result'],${returnName}>
+type ${useReturnName}1 = TSObject.P.Update<UseAsyncReturn, ['result'],${returnName}>
 
-export type ${returnName} = TSObject.P.Update<
-  ${returnName}1,
+export type ${useReturnName} = TSObject.P.Update<
+  ${useReturnName}1,
   ['exec'],
   (props: ${propsName}) => any
 >  
  
 
-export const use${upperNameNoSpace} = (props: ${propsName}): ${returnName} => {
+export const use${upperNameNoSpace} = (props: ${propsName}): ${useReturnName} => {
   const data = useAsync({
     fn: ${name},
     additionalPayload: props,
