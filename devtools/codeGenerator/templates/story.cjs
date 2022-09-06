@@ -26,20 +26,19 @@ const docsTemplate = () => {
   }
 }
 
-const getStoryTemplate = ({ name, type = 'component', helpers }) => {
+const getStoryTemplate = ({ name, type = 'component', helpers, folderPath }) => {
   const isFunction = type === 'function'
   const propsName = `${helpers.changeCase.capitalCase(name).split(' ').join('')}Props`
+  let storyPrefix = folderPath.split('src')
+  storyPrefix = storyPrefix.pop()
+  storyPrefix = storyPrefix.substring(1)
 
   return `//https://storybook.js.org/docs/react/writing-docs/docs-page
 import React from 'react'
+${isFunction ? `import AsyncTester from '@useweb/async-tester'` : ''}
 
-${
-  isFunction
-    ? `import AsyncTester from '../../lib/components/data/AsyncTester/AsyncTester'`
-    : ''
-}
+import ${name}, { type ${propsName} } from '../src/index'
 
-import { ${name}, type ${propsName} } from './component'
 import Docs from './${name}.docs'
 
 const defaultArgs: ${propsName} = {
@@ -47,7 +46,7 @@ const defaultArgs: ${propsName} = {
 }
 
 export default {
-  title: '${name}',
+  title: '${storyPrefix}/${name}',
   args: defaultArgs,
   // https://storybook.js.org/docs/react/writing-docs/docs-page#remixing-docspage-using-doc-blocks
   parameters: {
@@ -57,7 +56,7 @@ export default {
   },
 }
 
-const Template = (args) => {
+const Template = (args: ${propsName}) => {
   ${isFunction ? `const fn = async () => ${name}(args)` : ''}
 
   return (
@@ -87,29 +86,12 @@ export const Default = {
 const componentStory = ({ type }) => {
   return {
     path: ({ name }) => `stories/${name}.stories.tsx`,
-    template: ({ name, helpers }) => getStoryTemplate({ name, type, helpers }),
+    template: ({ name, helpers, folderPath }) =>
+      getStoryTemplate({ name, type, helpers, folderPath }),
   }
 }
 
-const componentStoryFiles = [
-  docsTemplate(),
-  componentStory({ type: 'component' }),
-  {
-    path: () => 'stories/component.tsx',
-    template: ({ name, helpers }) => {
-      const propsName = `${helpers.changeCase.capitalCase(name).split(' ').join('')}Props`
-
-      return `
-  import Component, { type ${propsName} as ComponentProps }  from '../src'
-
-  // export const in order to automatically populate argtypes table https://storybook.js.org/docs/react/api/argtypes
-  export const ${helpers.changeCase.pascalCase(name)} = Component
-
-  export type ${propsName} = ComponentProps
-`
-    },
-  },
-]
+const componentStoryFiles = [docsTemplate(), componentStory({ type: 'component' })]
 const functionStoryFiles = [docsTemplate(), componentStory({ type: 'function' })]
 
 module.exports = {

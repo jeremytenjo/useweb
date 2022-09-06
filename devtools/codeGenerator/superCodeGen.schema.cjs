@@ -61,10 +61,12 @@ exports.old = [
 const componentPackage = require('./templates/componentPackage.cjs')
 const muiComponentPackage = require('./templates/muiComponent.cjs')
 const functions = require('./templates/function.cjs')
+const functionPackage = require('./templates/functionPackage.cjs')
 const script = require('./templates/script.cjs')
 
 module.exports = [
   componentPackage.template,
+  functionPackage.template,
   functions.template,
   muiComponentPackage.template,
   script.template,

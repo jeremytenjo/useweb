@@ -1,11 +1,16 @@
 module.exports = function getPackageJsonCommon({
   peerDependencies = [],
   addMuiPeerDeps,
+  addFunctionPeerDeps,
 }) {
   let peerDeps = peerDependencies
 
   if (addMuiPeerDeps) {
     peerDeps = [...peerDeps, ...muiPeerDeps]
+  }
+
+  if (addFunctionPeerDeps) {
+    peerDeps = [...peerDeps, ...functionPackagePeerDeps]
   }
 
   const devDependenciesString = getDevDependencies({ peerDependencies: peerDeps })
@@ -48,4 +53,10 @@ const muiPeerDeps = [
   '"@mui/material": "^5.0.0"',
   '"@emotion/react": "^11.0.0"',
   '"@emotion/styled": "^11.0.0"',
+]
+
+const functionPackagePeerDeps = [
+  '"ts-toolbelt": "latest"',
+  '"@useweb/use-async": "latest"',
+  '"@useweb/async-tester": "latest"',
 ]

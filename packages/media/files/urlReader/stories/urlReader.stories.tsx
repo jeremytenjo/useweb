@@ -2,8 +2,8 @@
 import React from 'react'
 
 import ReactJson from '../src/ReactJson/ReactJson'
+import { useUrlReader, type UrlReaderProps } from '../src'
 
-import { useUrlReader, type UrlReaderProps } from './method'
 import Docs from './urlReader.docs'
 
 const defaultArgs: UrlReaderProps = {

@@ -1,17 +1,44 @@
 // https://github.com/jeremytenjo/super-code-generator/tree/master#component-type-properties
 const files = [
   {
-    path: ({ name }) => `${name}.ts`,
+    path: () => `src/index.ts`,
     template: ({ name, helpers }) => {
-      const propsName = `${helpers.changeCase.capitalCase(name).split(' ').join('')}Props`
+      const upperName = helpers.changeCase.capitalCase(name)
+      const upperNameNoSpace = upperName.split(' ').join('')
+      const propsName = `${upperNameNoSpace}Props`
+      const returnName = `${upperNameNoSpace}Return`
 
-      return `export type ${propsName} = {name: string}
+      return `import { Object as TSObject } from 'ts-toolbelt'
+    import useAsync, { type UseAsyncReturn } from '@useweb/use-async'
+      
+    export type ${propsName} = {name: string}
+
+    export type ${returnName} = {data: string}
     
-    export default function ${name}({name}: ${propsName}) {
+    export default function ${name}(props: ${propsName}): ${returnName} {
       const data = 'hi'
       
-      return data
-    }`
+      return {data}
+    }
+
+export type Use${returnName} = TSObject.P.Update<
+  UseAsyncReturn,
+  ['result'],
+  ${returnName}
+>
+
+export const use${upperNameNoSpace} = (props: ${propsName}): Use${returnName} => {
+  const data = useAsync({
+    fn: ${name},
+    additionalPayload: props,
+    autoExec: true,
+  })
+
+  return data
+}
+    
+    
+    `
     },
   },
 ]
