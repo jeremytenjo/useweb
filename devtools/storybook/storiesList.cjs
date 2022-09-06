@@ -36,7 +36,7 @@ module.exports = [
   '../../packages/dataDisplay/IconSpecial/ShareButton/stories/sb.stories.tsx',
   '../../packages/dates/calendar/stories/sb.stories.tsx',
   '../../packages/feedback/drawer/stories/sb.stories.tsx',
-  '../../packages/hellYou/stories/hellYou.stories.tsx',
+  '../../packages/heyYou/stories/heyYou.stories.tsx',
   '../../packages/Introduction/stories/intro.stories.tsx',
   '../../packages/media/files/fileInput/stories/FileInput.stories.tsx',
   '../../packages/media/files/urlReader/stories/urlReader.stories.tsx',

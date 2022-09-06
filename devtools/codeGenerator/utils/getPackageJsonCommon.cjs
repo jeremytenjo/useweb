@@ -1,3 +1,6 @@
+const packageJson = require('../../../package.json')
+const compilerPackageJson = require('../../../packages/devtools/compiler/package.json')
+
 module.exports = function getPackageJsonCommon({
   peerDependencies = [],
   addMuiPeerDeps,
@@ -33,7 +36,7 @@ module.exports = function getPackageJsonCommon({
     ${peerDependenciesString}
   },
   "devDependencies": {
-    "@useweb/compiler": "latest",
+    "@useweb/compiler": "${compilerPackageJson.version}",
     ${devDependenciesString}
   }`
 }
@@ -48,15 +51,15 @@ const getDevDependencies = ({ peerDependencies }) => {
 }
 
 const muiPeerDeps = [
-  '"react": "^18.0.0"',
-  '"react-dom": "^18.0.0"',
-  '"@mui/material": "^5.0.0"',
-  '"@emotion/react": "^11.0.0"',
-  '"@emotion/styled": "^11.0.0"',
+  `"react": "${packageJson.dependencies['react']}"`,
+  `"react-dom": "${packageJson.dependencies['react-dom']}"`,
+  `"@mui/material": "${packageJson.dependencies['@mui/material']}"`,
+  `"@emotion/react": "${packageJson.dependencies['@emotion/react']}"`,
+  `"@emotion/styled": "${packageJson.dependencies['@emotion/styled']}"`,
 ]
 
 const functionPackagePeerDeps = [
-  '"ts-toolbelt": "latest"',
-  '"@useweb/use-async": "latest"',
-  '"@useweb/async-tester": "latest"',
+  `"ts-toolbelt": "${packageJson.devDependencies['ts-toolbelt']}"`,
+  `"@useweb/use-async": "${packageJson.devDependencies['@useweb/use-async']}"`,
+  `"@useweb/async-tester": "${packageJson.devDependencies['@useweb/async-tester']}"`,
 ]
