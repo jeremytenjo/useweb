@@ -186,10 +186,6 @@ export default function ClickToComponent({ editor = 'vscode' }) {
 
   return html`
     <style key="click-to-component-style">
-      [data-click-to-component] * {
-        pointer-events: auto !important;
-      }
-
       [data-click-to-component-target] {
         cursor: var(--click-to-component-cursor, context-menu) !important;
         outline: var(

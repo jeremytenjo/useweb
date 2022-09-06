@@ -4,9 +4,13 @@ import React from 'react'
 import { PixelPerfect, type PixelPerfectProps } from './component'
 import Docs from './PixelPerfect.docs'
 import designImage from './Home-Page-Mobile.png'
+import designImageDesktop from './Home-Page-Desktop.png'
 
 const defaultArgs: PixelPerfectProps = {
   designImage,
+  mediaQueryImages: {
+    1200: designImageDesktop,
+  },
 }
 
 export default {
@@ -24,6 +28,7 @@ const Template = (args) => {
   return (
     <>
       <PixelPerfect {...args} />
+      hello
     </>
   )
 }
