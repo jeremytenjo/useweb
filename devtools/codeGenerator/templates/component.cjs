@@ -9,10 +9,10 @@ const files = [
 
     export type ${propsName} = { name: string }
   
-    export default function ${namePascalCase}({ name = 'Hello' }: ${propsName}) {
+    export default function ${namePascalCase}(props: ${propsName}) {
       return (
         <Wrapper>
-          {name}
+          {props.name}
         </Wrapper>
       );
     }

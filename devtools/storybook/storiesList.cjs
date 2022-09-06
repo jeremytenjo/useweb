@@ -38,6 +38,7 @@ module.exports = [
   '../../packages/feedback/drawer/stories/sb.stories.tsx',
   '../../packages/Introduction/stories/intro.stories.tsx',
   '../../packages/media/files/fileInput/stories/FileInput.stories.tsx',
+  '../../packages/media/files/urlReader/stories/urlReader.stories.tsx',
   '../../packages/media/images/Image/stories/Image.stories.tsx',
   '../../packages/navigation/ClickToComponent/stories/stories.tsx',
   '../../packages/serverless/firebase/firebase/src/useFirebaseAuth/stories/stories.tsx',

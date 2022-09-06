@@ -1,10 +1,20 @@
 import React from 'react'
 import Box from '@mui/material/Box'
 
+import { useUrlReader } from '../../../../media/files/urlReader/src'
+
 export type PixelPerfectProps = { designImage: string }
 
 export default function PixelPerfect(props: PixelPerfectProps) {
-  return <Wrapper>asdf</Wrapper>
+  const file = useUrlReader({
+    url: props.designImage,
+  })
+
+  return (
+    <>
+      <Wrapper>{file.result?.file && <img src={file.result.file} />}</Wrapper>
+    </>
+  )
 }
 
 const Wrapper = ({ children }) => {
