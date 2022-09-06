@@ -1,6 +1,6 @@
 {
   "name": "@useweb/pixel-perfect",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "main": "./build/index.js",
   "author": "Jeremy Tenjo",
   "types": "./build/types/index.d.ts",
@@ -13,16 +13,10 @@
     "deploy": "npm run build && npm publish --access public"
   },
   "peerDependencies": {
-    "@emotion/react": "^11.0.0",
-    "@emotion/styled": "^11.0.0",
-    "@mui/material": "^5.0.0",
     "react": "^18.0.0",
     "react-dom": "^18.0.0"
   },
   "devDependencies": {
-    "@emotion/react": "^11.0.0",
-    "@emotion/styled": "^11.0.0",
-    "@mui/material": "^5.0.0",
     "@useweb/compiler": "latest",
     "react": "^18.0.0",
     "react-dom": "^18.0.0"

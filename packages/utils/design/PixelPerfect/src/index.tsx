@@ -1,11 +1,10 @@
 import React, { useEffect, useMemo, useState } from 'react'
-import Box, { type BoxProps } from '@mui/material/Box'
 import { useUrlReader } from '@useweb/url-reader'
 import useEventListener from '@useweb/use-event-listener'
 
 export type PixelPerfectProps = {
   designImage: string
-  sx?: BoxProps['sx']
+  style?: any
   mediaQueryImages?: {
     size: number
     url: string
@@ -50,9 +49,9 @@ export default function PixelPerfect(props: PixelPerfectProps) {
       {props.children}
 
       {!props.hideOverlay ? (
-        <Box
+        <div
           data-id='PixelPerfect'
-          sx={{
+          style={{
             opacity: '0.2',
             position: 'fixed',
             pointerEvents: 'none',
@@ -61,11 +60,11 @@ export default function PixelPerfect(props: PixelPerfectProps) {
             left: '1rem',
             zIndex: 2,
 
-            ...(props.sx || {}),
+            ...(props.style || {}),
           }}
         >
           {file.result?.file && <img src={file.result.file} />}
-        </Box>
+        </div>
       ) : null}
     </>
   )
