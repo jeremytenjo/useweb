@@ -4,27 +4,29 @@ import useAsync, { type UseAsyncReturn } from '@useweb/use-async'
 export type UrlReaderProps = { url: string }
 
 export type UrlReaderReturn = {
-  file: string
+  file: string | undefined
 }
 
 export default async function urlReader(props: UrlReaderProps): Promise<UrlReaderReturn> {
-  const file = await fetch(props.url)
+  const file = await fetch(props?.url)
   const fileBlob = await file.blob()
   const fileSrc = URL.createObjectURL(fileBlob)
 
   return { file: fileSrc }
 }
 
+type UseUrlReaderReturn1 = TSObject.P.Update<UseAsyncReturn, ['result'], UrlReaderReturn>
+
 export type UseUrlReaderReturn = TSObject.P.Update<
-  UseAsyncReturn,
-  ['result'],
-  UrlReaderReturn
+  UseUrlReaderReturn1,
+  ['exec'],
+  (props: UrlReaderProps) => any
 >
 
-export const useUrlReader = (props: UrlReaderProps): UseUrlReaderReturn => {
+export const useUrlReader = (props?: UrlReaderProps): UseUrlReaderReturn => {
   const file = useAsync({
     fn: urlReader,
-    additionalPayload: props,
+    additionalPayload: props || {},
     autoExec: true,
   })
 

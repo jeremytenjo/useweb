@@ -15,8 +15,12 @@
     "isolatedModules": true,
     "noImplicitAny": false,
     "noEmit": true,
-    "jsx": "react-jsx"
+    "jsx": "react-jsx",
+    "baseUrl": "./",
+    "paths": {
+      "*": ["devtools/ts/declaredModules/*"]
+    }
   },
-  "include": ["./devtools/**/*", "./scripts/**/*"],
+  "include": ["./devtools/**/*", "./scripts/**/*", "devtools/ts/declaredModules/*"],
   "exclude": ["node_modules"]
 }

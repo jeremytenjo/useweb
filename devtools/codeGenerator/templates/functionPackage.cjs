@@ -2,6 +2,7 @@ const shell = require('child_process')
 
 const getPackageJsonCommon = require('../utils/getPackageJsonCommon.cjs')
 const getReadme = require('../utils/getReadme.cjs')
+const getNpmrc = require('../utils/getNpmrc.cjs')
 
 const method = require('./function.cjs')
 const story = require('./story.cjs')
@@ -33,6 +34,7 @@ const template = {
       },
     },
     getReadme(),
+    getNpmrc(),
   ],
 }
 

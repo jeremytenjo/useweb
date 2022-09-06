@@ -1,41 +1,72 @@
-import React, { useState } from 'react'
+import React, { useEffect, useMemo, useState } from 'react'
 import Box, { type BoxProps } from '@mui/material/Box'
-
-import { useUrlReader } from '../../../../media/files/urlReader/src'
-import useEventListener from '../../../browser/useEventListener/src'
+import { useUrlReader } from '@useweb/url-reader'
+import useEventListener from '@useweb/use-event-listener'
 
 export type PixelPerfectProps = {
   designImage: string
   sx?: BoxProps['sx']
-  mediaQueryImages?: any
+  mediaQueryImages?: {
+    size: number
+    url: string
+  }[]
+  children: any
+  hideOverlay?: boolean
 }
 
 export default function PixelPerfect(props: PixelPerfectProps) {
-  const [windowWith, setWindowWith] = useState(window.innerWidth)
+  const [windowWidth, setWindowWidth] = useState(window.innerWidth)
 
   useEventListener('resize', () => {
-    setWindowWith(window.innerWidth)
+    setWindowWidth(window.innerWidth)
   })
 
-  console.log(windowWith)
-  console.log(props)
+  const url = useMemo(() => {
+    let url = props.designImage
 
-  const file = useUrlReader({
-    url: props.designImage,
-  })
+    if (props.mediaQueryImages) {
+      let urlToUse = props.designImage
+
+      props.mediaQueryImages.forEach((mqImage) => {
+        if (windowWidth >= mqImage.size) {
+          urlToUse = mqImage.url
+        }
+      })
+
+      url = urlToUse
+    }
+
+    return url
+  }, [props.designImage, props.mediaQueryImages, windowWidth])
+
+  const file = useUrlReader()
+
+  useEffect(() => {
+    file.exec({ url })
+  }, [url])
 
   return (
-    <Box
-      sx={{
-        opacity: '0.2',
-        position: 'fixed',
-        pointerEvents: 'none',
-        userSelect: 'none',
+    <>
+      {props.children}
 
-        ...(props.sx || {}),
-      }}
-    >
-      {file.result?.file && <img src={file.result.file} />}
-    </Box>
+      {!props.hideOverlay ? (
+        <Box
+          data-id='PixelPerfect'
+          sx={{
+            opacity: '0.2',
+            position: 'fixed',
+            pointerEvents: 'none',
+            userSelect: 'none',
+            top: '1rem',
+            left: '1rem',
+            zIndex: 2,
+
+            ...(props.sx || {}),
+          }}
+        >
+          {file.result?.file && <img src={file.result.file} />}
+        </Box>
+      ) : null}
+    </>
   )
 }

@@ -8,9 +8,13 @@ import designImageDesktop from './Home-Page-Desktop.png'
 
 const defaultArgs: PixelPerfectProps = {
   designImage,
-  mediaQueryImages: {
-    1200: designImageDesktop,
-  },
+  children: 'hello',
+  mediaQueryImages: [
+    {
+      size: 1200,
+      url: designImageDesktop,
+    },
+  ],
 }
 
 export default {
@@ -28,7 +32,6 @@ const Template = (args) => {
   return (
     <>
       <PixelPerfect {...args} />
-      hello
     </>
   )
 }
