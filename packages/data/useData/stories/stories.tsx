@@ -20,7 +20,7 @@ export default {
 type DataSchema = {
   id: number
   name: string
-}[]
+}
 
 const fetcher = async () => {
   const data = [
@@ -33,7 +33,7 @@ const fetcher = async () => {
   return data
 }
 
-const creator = async ({ newItem, latestData }) => {
+const creator: any = async ({ newItem, latestData }) => {
   // make database call here
   console.log(newItem, latestData)
   return {
@@ -81,7 +81,7 @@ const Template = () => {
         </button>
         <button
           onClick={() =>
-            latestMovies.update.exec({ id: 1, value: { name: 'New Jeremy' } })
+            latestMovies.update.exec({ id: 1, value: { id: 1, name: 'New Jeremy' } })
           }
         >
           Update

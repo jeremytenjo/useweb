@@ -50,7 +50,7 @@ export type HandlerPayloadType<DataSchema> = {
   onChange?: UseDataProps<DataSchema>['onChange']
 }
 
-export default function useData<DataSchema>({
+export default function useData<DataSchema extends object>({
   id,
   defaultData,
   onChange = () => null,
