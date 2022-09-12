@@ -17,6 +17,11 @@ export default {
   },
 }
 
+type DataSchema = {
+  id: number
+  name: string
+}[]
+
 const fetcher = async () => {
   const data = [
     {
@@ -28,12 +33,11 @@ const fetcher = async () => {
   return data
 }
 
-const creator: any = async ({ createdItem, latestData }) => {
+const creator = async ({ newItem, latestData }) => {
   // make database call here
-  console.log(createdItem, latestData)
+  console.log(newItem, latestData)
   return {
     newItem: '',
-    createdItem: '',
   }
 }
 
@@ -43,14 +47,14 @@ const updater = async ({ updatedItem, latestData }) => {
   return ''
 }
 
-const remover = ({ removedItem, latestData }) => {
+const remover = ({ removedItemId, latestData }) => {
   // make database call here
-  console.log(removedItem, latestData)
-  return { removedItem, latestData }
+  console.log(removedItemId, latestData)
+  return { removedItemId, latestData }
 }
 
 const useLatestMovies = () => {
-  const latestMovies = useData({
+  const latestMovies = useData<DataSchema>({
     id: 'latestMovies',
     get: { fetcher },
     create: { creator },

@@ -4,9 +4,9 @@ import arrayDB from '@useweb/array-db'
 
 import type { HandlerPayloadType } from '..'
 
-export type RemoverProps = {
+export type RemoverProps<DataSchema> = {
   removedItemId: ExecProps['id']
-  latestData: any[]
+  latestData: DataSchema[]
   payload?: any
 }
 
@@ -14,8 +14,8 @@ export type ExecProps = {
   id: string | number
 }
 
-export type RemoveOptions = {
-  remover?: (data?: RemoverProps) => any | Promise<any> | undefined
+export type RemoveOptions<DataSchema> = {
+  remover?: (data: RemoverProps<DataSchema>) => any | Promise<any> | undefined
   onRemove?: (result: any) => any
   onRemoveError?: (error: any) => any
   onRemoveLoading?: (loading: boolean) => any
@@ -29,7 +29,7 @@ export type RemoveReturn = Object.P.Update<
   (props: ExecProps) => any
 >
 
-export default function useRemove(
+export default function useRemove<DataSchema>(
   { data = [], updateData, onChange = () => null }: HandlerPayloadType,
   {
     remover = () => null,
@@ -38,10 +38,12 @@ export default function useRemove(
     onRemoveLoading = () => null,
     idKey,
     removerPayload = {},
-  }: RemoveOptions = {},
+  }: RemoveOptions<DataSchema> = {},
 ): RemoveReturn {
-  const fetcher = async ({ id: removedItemId }: ExecProps): Promise<RemoverProps> => {
-    const latestData = arrayDB.remove(data, {
+  const fetcher = async ({
+    id: removedItemId,
+  }: ExecProps): Promise<RemoverProps<DataSchema>> => {
+    const latestData = arrayDB.remove<DataSchema>(data, {
       id: removedItemId,
       idKey,
     })
@@ -55,7 +57,7 @@ export default function useRemove(
 
   const remove = useAsync({
     fn: fetcher,
-    onResult: (result: RemoverProps) => {
+    onResult: (result: RemoverProps<DataSchema>) => {
       updateData(result.latestData)
       onRemove(result)
       onChange(result.latestData)

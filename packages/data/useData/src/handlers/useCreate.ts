@@ -4,29 +4,27 @@ import arrayDB, { type AddTypes } from '@useweb/array-db'
 
 import type { HandlerPayloadType } from '..'
 
-export type CreatorProps = {
-  value: any
-  latestData?: object[]
-  newItem?: any
+export type CreatorProps<DataSchema> = {
+  value: DataSchema
+  latestData?: DataSchema[]
+  newItem?: DataSchema
 }
 
-type CreatorReturn = {
-  createdItem: {
-    [key: string]: any
-  }
-  latestData: object[]
+type CreatorReturn<DataSchema> = {
+  createdItem: DataSchema
+  latestData: DataSchema[]
 }
 
-export type ExecProps = {
-  value: CreatorProps['value']
+export type ExecProps<DataSchema> = {
+  value: CreatorProps<DataSchema>['value']
 }
 
-export type CreateOptions = {
+export type CreateOptions<DataSchema> = {
   creator?: (
-    data: CreatorProps,
+    data: CreatorProps<DataSchema>,
   ) =>
-    | { newItem: CreatorProps['newItem'] | undefined }
-    | Promise<{ newItem: CreatorProps['newItem'] | undefined } | undefined>
+    | { newItem: CreatorProps<DataSchema>['newItem'] | undefined }
+    | Promise<{ newItem: CreatorProps<DataSchema>['newItem'] | undefined } | undefined>
     | undefined
 
   onCreate?: (result: any) => any
@@ -37,13 +35,13 @@ export type CreateOptions = {
   ifExists?: AddTypes['ifExists']
 }
 
-export type CreateReturn = Object.P.Update<
+export type CreateReturn<DataSchema> = Object.P.Update<
   UseAsyncReturn,
   ['exec'],
-  (props: ExecProps) => any
+  (props: ExecProps<DataSchema>) => any
 >
 
-export default function useCreate(
+export default function useCreate<DataSchema>(
   { updateData, data: allData = [], onChange = () => null }: HandlerPayloadType,
   {
     creator,
@@ -53,9 +51,11 @@ export default function useCreate(
     insertMethod,
     ifExists,
     creatorPayload = {},
-  }: CreateOptions = {},
-): CreateReturn {
-  const fetcher = async ({ value }: ExecProps): Promise<CreatorReturn> => {
+  }: CreateOptions<DataSchema> = {},
+): CreateReturn<DataSchema> {
+  const fetcher = async ({
+    value,
+  }: ExecProps<DataSchema>): Promise<CreatorReturn<DataSchema>> => {
     const createdItem = value
     let returnData = { createdItem, latestData: allData }
 
@@ -65,7 +65,7 @@ export default function useCreate(
         value: {
           ...(value || {}),
           ...(creatorPayload || {}),
-        },
+        } as any,
         latestData: allData,
       })
 
@@ -94,7 +94,7 @@ export default function useCreate(
 
   const create = useAsync({
     fn: fetcher,
-    onResult: (result: CreatorProps) => {
+    onResult: (result: CreatorProps<DataSchema>) => {
       updateData(result.latestData)
       onCreate(result)
       onChange(result.latestData)

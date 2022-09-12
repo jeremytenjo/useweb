@@ -20,8 +20,8 @@ export type GetOptions = {
   localStorageOptions?: LocalStorageOptionsTypes
 }
 
-export type GetReturn = {
-  data: any
+export type GetReturn<DataSchema> = {
+  data: DataSchema
   dataIsEmpty: boolean
   fetching: boolean
   error: Error
@@ -30,7 +30,7 @@ export type GetReturn = {
   fetchingNewData: boolean
 }
 
-export default function useGet(
+export default function useGet<DataSchema>(
   {
     id,
     defaultData = [],
@@ -46,7 +46,7 @@ export default function useGet(
     getOnMount = true,
     localStorageOptions,
   }: GetOptions = {},
-): GetReturn {
+): GetReturn<DataSchema> {
   // SWR
   const swrKey = (prefix = '') => (getOnMount && id ? formatKey(prefix + id) : null)
 

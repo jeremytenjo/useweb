@@ -4,33 +4,33 @@ import arrayDB from '@useweb/array-db'
 
 import type { HandlerPayloadType } from '..'
 
-export type UpdaterProps = {
-  updatedItem: any
-  latestData: any[]
-  payload?: any
+export type UpdaterProps<DataSchema> = {
+  updatedItem: DataSchema
+  latestData: DataSchema[]
+  payload?: DataSchema
 }
 
-export type ExecProps = {
+export type ExecProps<DataSchema> = {
   id: string | number
-  value: any
+  value: DataSchema
 }
 
-export type UpdateOptions = {
-  updater?: (data: UpdaterProps) => any | Promise<any> | undefined
+export type UpdateOptions<DataSchema> = {
+  updater?: (data: UpdaterProps<DataSchema>) => any | Promise<any> | undefined
   onUpdate?: (result: any) => any
   onUpdateError?: (error: any) => any
   onUpdateLoading?: (loading: boolean) => any
-  updaterPayload?: object
+  updaterPayload?: any
   idKey?: string
 }
 
-export type UpdateReturn = Object.P.Update<
+export type UpdateReturn<DataSchema> = Object.P.Update<
   UseAsyncReturn,
   ['exec'],
-  (props: ExecProps) => any
+  (props: ExecProps<DataSchema>) => any
 >
 
-export default function useUpdate(
+export default function useUpdate<DataSchema>(
   { data: allData = [], updateData, onChange = () => null }: HandlerPayloadType,
   {
     updater = () => null,
@@ -39,14 +39,14 @@ export default function useUpdate(
     onUpdateLoading = () => null,
     idKey,
     updaterPayload = {},
-  }: UpdateOptions = {},
-): UpdateReturn {
+  }: UpdateOptions<DataSchema> = {},
+): UpdateReturn<DataSchema> {
   const fetcher = async ({
     id: dataId,
     value: updatedItem,
-  }: ExecProps): Promise<UpdaterProps> => {
-    const latestData = arrayDB.update(allData, {
-      data: updatedItem,
+  }: ExecProps<DataSchema>): Promise<UpdaterProps<DataSchema>> => {
+    const latestData = arrayDB.update<DataSchema>(allData, {
+      data: updatedItem as any,
       id: dataId,
       idKey,
     })
@@ -60,7 +60,7 @@ export default function useUpdate(
 
   const update = useAsync({
     fn: fetcher,
-    onResult: (result: UpdaterProps) => {
+    onResult: (result: UpdaterProps<DataSchema>) => {
       updateData(result.latestData)
       onUpdate(result)
       onChange(result.latestData)

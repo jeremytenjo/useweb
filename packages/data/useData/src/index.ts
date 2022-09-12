@@ -15,42 +15,42 @@ import useRemove, {
   type RemoverProps as Remover,
 } from './handlers/useRemove'
 
-export type UpdaterProps = Updater
-export type CreatorProps = Creator
-export type RemoverProps = Remover
+export type UpdaterProps<DataSchema> = Updater<DataSchema>
+export type CreatorProps<DataSchema> = Creator<DataSchema>
+export type RemoverProps<DataSchema> = Remover<DataSchema>
 
 export { default as prefetch } from './helpers/prefetch/prefetch'
 
-export type UseDataProps = {
+export type UseDataProps<DataSchema> = {
   id: string | undefined
   defaultData?: any
   onlyLocalStorage?: boolean | undefined
   enableLocalStorage?: boolean | undefined
   onChange?: (latestData: any) => any
   get?: GetOptions
-  create?: CreateOptions
-  remove?: RemoveOptions
-  update?: UpdateOptions
+  create?: CreateOptions<DataSchema>
+  remove?: RemoveOptions<DataSchema>
+  update?: UpdateOptions<DataSchema>
 }
 
-export type UseDataReturn = {
-  get: GetReturn
-  create: CreateReturn
-  update: UpdateReturn
+export type UseDataReturn<DataSchema> = {
+  get: GetReturn<DataSchema>
+  create: CreateReturn<DataSchema>
+  update: UpdateReturn<DataSchema>
   remove: RemoveReturn
 }
 
-export type HandlerPayloadType = {
-  id: UseDataProps['id']
-  defaultData: UseDataProps['defaultData']
-  onlyLocalStorage: UseDataProps['onlyLocalStorage']
-  enableLocalStorage: UseDataProps['enableLocalStorage']
+export type HandlerPayloadType<DataSchema> = {
+  id: UseDataProps<DataSchema>['id']
+  defaultData: UseDataProps<DataSchema>['defaultData']
+  onlyLocalStorage: UseDataProps<DataSchema>['onlyLocalStorage']
+  enableLocalStorage: UseDataProps<DataSchema>['enableLocalStorage']
   data: any
   updateData: (newData: any) => void
-  onChange?: UseDataProps['onChange']
+  onChange?: UseDataProps<DataSchema>['onChange']
 }
 
-export default function useData({
+export default function useData<DataSchema>({
   id,
   defaultData,
   onChange = () => null,
@@ -60,8 +60,8 @@ export default function useData({
   create: createOptions,
   update: updateOptions,
   remove: removeOptions,
-}: UseDataProps): UseDataReturn {
-  const handlerPayload: HandlerPayloadType = {
+}: UseDataProps<DataSchema>): UseDataReturn<DataSchema> {
+  const handlerPayload: HandlerPayloadType<DataSchema> = {
     id,
     defaultData,
     updateData: () => null,
@@ -71,14 +71,14 @@ export default function useData({
     data: [],
   }
 
-  const get = useGet(handlerPayload, getOptions)
+  const get = useGet<DataSchema>(handlerPayload, getOptions)
 
   handlerPayload.updateData = get.update
   handlerPayload.data = get.data
 
-  const create = useCreate(handlerPayload, createOptions)
-  const update = useUpdate(handlerPayload, updateOptions)
-  const remove = useRemove(handlerPayload, removeOptions)
+  const create = useCreate<DataSchema>(handlerPayload, createOptions)
+  const update = useUpdate<DataSchema>(handlerPayload, updateOptions)
+  const remove = useRemove<DataSchema>(handlerPayload, removeOptions)
 
   return {
     get,

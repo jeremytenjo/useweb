@@ -4,12 +4,13 @@ const validate = (item, options = { validate: 'item' }) => {
 
 export type AddTypes = {
   data: any
+  idKey?: string
   insertMethod?: 'push' | 'unshift'
   ifExists?: 'add' | 'replace' | 'remove'
 }
 
-export type UpdateTypes = {
-  data: object
+export type UpdateTypes<ArrayDataSchema> = {
+  data: ArrayDataSchema
   id: string | number
   idKey?: string
 }
@@ -20,23 +21,23 @@ export type RemoveTypes = {
 }
 
 export default {
-  add: (
-    array: object[] = [],
-    { data, insertMethod = 'push', ifExists = 'replace' }: AddTypes,
+  add: <ArrayDataSchema>(
+    array: ArrayDataSchema[] = [],
+    { data, idKey = 'id', insertMethod = 'push', ifExists = 'replace' }: AddTypes,
   ) => {
     validate(data)
     let newData = array.slice() as any
-    const exists = newData.some((cItem) => cItem.id === data.id)
+    const exists = newData.some((cItem) => cItem[idKey] === data[idKey])
 
     if (!exists) {
       newData[insertMethod](data)
     } else {
       if (ifExists === 'replace') {
-        newData = newData.map((item) => (item.id === data.id ? data : item))
+        newData = newData.map((item: any) => (item[idKey] === data[idKey] ? data : item))
       }
 
       if (ifExists === 'remove') {
-        newData = newData.filter((item) => item.id !== data.id)
+        newData = newData.filter((item: any) => item[idKey] !== data[idKey])
       }
 
       if (ifExists === 'add') {
@@ -47,7 +48,10 @@ export default {
     return newData
   },
 
-  update: (array: object[] = [], { data, id, idKey = 'id' }: UpdateTypes) => {
+  update: <ArrayDataSchema>(
+    array: ArrayDataSchema[] = [],
+    { data, id, idKey = 'id' }: UpdateTypes<ArrayDataSchema>,
+  ) => {
     validate(data)
     validate(id, { validate: 'id' })
     const newData = array.slice()
@@ -57,7 +61,10 @@ export default {
     return newData
   },
 
-  remove: (array: object[] = [], { id, idKey = 'id' }: RemoveTypes) => {
+  remove: <ArrayDataSchema>(
+    array: ArrayDataSchema[] = [],
+    { id, idKey = 'id' }: RemoveTypes,
+  ) => {
     validate(id, { validate: 'id' })
     let newData = array.slice()
     newData = newData.filter((item) => item[idKey] !== id)
