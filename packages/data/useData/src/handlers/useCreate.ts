@@ -42,7 +42,11 @@ export type CreateReturn<DataSchema> = Object.P.Update<
 >
 
 export default function useCreate<DataSchema>(
-  { updateData, data: allData = [], onChange = () => null }: HandlerPayloadType,
+  {
+    updateData,
+    data: allData = [],
+    onChange = () => null,
+  }: HandlerPayloadType<DataSchema>,
   {
     creator,
     onCreate = () => null,

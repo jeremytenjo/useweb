@@ -31,7 +31,11 @@ export type UpdateReturn<DataSchema> = Object.P.Update<
 >
 
 export default function useUpdate<DataSchema>(
-  { data: allData = [], updateData, onChange = () => null }: HandlerPayloadType,
+  {
+    data: allData = [],
+    updateData,
+    onChange = () => null,
+  }: HandlerPayloadType<DataSchema>,
   {
     updater = () => null,
     onUpdate = () => null,
