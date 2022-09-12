@@ -45,7 +45,7 @@ export type HandlerPayloadType<DataSchema> = {
   defaultData: UseDataProps<DataSchema>['defaultData']
   onlyLocalStorage: UseDataProps<DataSchema>['onlyLocalStorage']
   enableLocalStorage: UseDataProps<DataSchema>['enableLocalStorage']
-  data: any
+  data: DataSchema[]
   updateData: (newData: any) => void
   onChange?: UseDataProps<DataSchema>['onChange']
 }

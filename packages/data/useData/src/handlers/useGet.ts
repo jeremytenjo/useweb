@@ -21,7 +21,7 @@ export type GetOptions = {
 }
 
 export type GetReturn<DataSchema> = {
-  data: DataSchema
+  data: DataSchema[]
   dataIsEmpty: boolean
   fetching: boolean
   error: Error
