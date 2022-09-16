@@ -10,6 +10,7 @@ export type PixelPerfectProps = {
     url: string
   }[]
   hideOverlay?: boolean
+  viewportWidth?: boolean
 }
 
 export default function PixelPerfect(props: PixelPerfectProps) {
@@ -43,20 +44,24 @@ export default function PixelPerfect(props: PixelPerfectProps) {
     file.exec({ url })
   }, [url])
 
-  return !props.hideOverlay ? (
-    <div
-      data-id='PixelPerfect'
-      style={{
-        opacity: '0.2',
-        position: 'fixed',
-        pointerEvents: 'none',
-        userSelect: 'none',
-        zIndex: 2,
+  const wrapperStyles = {
+    opacity: '0.2',
+    position: 'fixed',
+    pointerEvents: 'none',
+    userSelect: 'none',
+    zIndex: 2,
+    ...(props.viewportWidth ? { width: '100%' } : {}),
+    ...(props.style || {}),
+  }
+  const imgStyles = {
+    pointerEvents: 'none',
+    userSelect: 'none',
+    ...(props.viewportWidth ? { width: '100%' } : {}),
+  }
 
-        ...(props.style || {}),
-      }}
-    >
-      {file.result?.file && <img src={file.result.file} />}
+  return !props.hideOverlay ? (
+    <div data-id='PixelPerfect' style={wrapperStyles}>
+      {file.result?.file && <img src={file.result.file} style={imgStyles} />}
     </div>
   ) : null
 }
