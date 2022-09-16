@@ -1,6 +1,6 @@
 {
   "name": "@useweb/pixel-perfect",
-  "version": "2.2.0",
+  "version": "2.2.1",
   "main": "./build/index.js",
   "author": "Jeremy Tenjo",
   "types": "./build/types/index.d.ts",
@@ -22,7 +22,7 @@
     "react-dom": "^18.0.0"
   },
   "dependencies": {
-    "@useweb/url-reader": "^1.1.0",
+    "@useweb/url-reader": "^1.2.0",
     "@useweb/use-event-listener": "^1.2.0"
   }
 }

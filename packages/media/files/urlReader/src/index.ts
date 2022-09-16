@@ -4,7 +4,7 @@ import useAsync, { type UseAsyncReturn } from '@useweb/use-async'
 export type UrlReaderProps = { url: string }
 
 export type UrlReaderReturn = {
-  file: string | undefined
+  src: string | undefined
 }
 
 export default async function urlReader(props: UrlReaderProps): Promise<UrlReaderReturn> {
@@ -12,7 +12,7 @@ export default async function urlReader(props: UrlReaderProps): Promise<UrlReade
   const fileBlob = await file.blob()
   const fileSrc = URL.createObjectURL(fileBlob)
 
-  return { file: fileSrc }
+  return { src: fileSrc }
 }
 
 type UseUrlReaderReturn1 = TSObject.P.Update<UseAsyncReturn, ['result'], UrlReaderReturn>

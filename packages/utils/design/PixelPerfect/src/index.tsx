@@ -61,7 +61,7 @@ export default function PixelPerfect(props: PixelPerfectProps) {
 
   return !props.hideOverlay ? (
     <div data-id='PixelPerfect' style={wrapperStyles}>
-      {file.result?.file && <img src={file.result.file} style={imgStyles} />}
+      {file.result?.src && <img src={file.result.src} style={imgStyles} />}
     </div>
   ) : null
 }
