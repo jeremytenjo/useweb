@@ -51,8 +51,6 @@ export default function PixelPerfect(props: PixelPerfectProps) {
         position: 'fixed',
         pointerEvents: 'none',
         userSelect: 'none',
-        top: '1rem',
-        left: '1rem',
         zIndex: 2,
 
         ...(props.style || {}),
