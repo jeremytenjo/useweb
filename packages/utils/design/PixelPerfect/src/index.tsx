@@ -8,9 +8,10 @@ export type PixelPerfectProps = {
   mediaQueryImages?: {
     width: number
     url: string
+    fillViewportWidth?: boolean
   }[]
   hideOverlay?: boolean
-  viewportWidth?: boolean
+  fillViewportWidth?: boolean
 }
 
 export default function PixelPerfect(props: PixelPerfectProps) {
@@ -50,13 +51,13 @@ export default function PixelPerfect(props: PixelPerfectProps) {
     pointerEvents: 'none',
     userSelect: 'none',
     zIndex: 2,
-    ...(props.viewportWidth ? { width: '100%' } : {}),
+    ...(props.fillViewportWidth ? { width: '100%' } : {}),
     ...(props.style || {}),
   }
   const imgStyles = {
     pointerEvents: 'none',
     userSelect: 'none',
-    ...(props.viewportWidth ? { width: '100%' } : {}),
+    ...(props.fillViewportWidth ? { width: '100%' } : {}),
   }
 
   return !props.hideOverlay ? (
