@@ -6,7 +6,7 @@ export type PixelPerfectProps = {
   designImage: string
   style?: any
   mediaQueryImages?: {
-    size: number
+    width: number
     url: string
   }[]
   hideOverlay?: boolean
@@ -27,7 +27,7 @@ export default function PixelPerfect(props: PixelPerfectProps) {
       let urlToUse = props.designImage
 
       props.mediaQueryImages.forEach((mqImage) => {
-        if (windowWidth >= mqImage.size) {
+        if (windowWidth >= mqImage.width) {
           urlToUse = mqImage.url
         }
       })
