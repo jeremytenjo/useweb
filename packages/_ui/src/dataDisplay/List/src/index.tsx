@@ -1,25 +1,29 @@
 import React, { Fragment } from 'react'
 import Box, { type BoxProps } from '@mui/material/Box'
 
-type ListItemProps = (props: { itemData: any; index: number; listItemProps: any }) => any
+type ListItemProps<DataItemType> = (props: {
+  itemData: DataItemType
+  index: number
+  listItemProps: any
+}) => any
 
-export type ListProps = {
+export type ListProps<DataItemType> = {
   data: any[]
-  ListItemComponent: ListItemProps
+  ListItemComponent: ListItemProps<DataItemType>
   listItemProps?: any
   sx?: BoxProps['sx']
   onItemClick?: (data: { data: any }) => any
-  AdjacentItem?: ListItemProps
+  AdjacentItem?: ListItemProps<DataItemType>
 }
 
-export default function List({
+export default function List<DataItemType>({
   data = [],
   ListItemComponent,
   listItemProps = {},
   sx = {},
   onItemClick = () => null,
   AdjacentItem,
-}: ListProps) {
+}: ListProps<DataItemType>) {
   return (
     <Wrapper sx={sx as any} data-id='List'>
       <Items
@@ -33,7 +37,7 @@ export default function List({
   )
 }
 
-const Wrapper = ({ children, sx = {} as ListProps['sx'] }) => {
+function Wrapper<DataItemType>({ children, sx = {} as ListProps<DataItemType>['sx'] }) {
   return (
     <Box
       component='ul'
@@ -44,15 +48,15 @@ const Wrapper = ({ children, sx = {} as ListProps['sx'] }) => {
   )
 }
 
-const Items = ({
+function Items({
   data,
   ListItemComponent,
   listItemProps = {},
   onItemClick,
   AdjacentItem,
-}) => {
+}) {
   return data.map((item, index) => {
-    const key = String(item?.id) + Math.random() + index
+    const key = String(item?.id as any) + Math.random() + index
 
     return (
       <Fragment key={key}>
