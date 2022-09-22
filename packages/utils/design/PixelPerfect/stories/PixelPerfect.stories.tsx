@@ -7,10 +7,13 @@ import designImage from './Home-Page-Mobile.png'
 import designImageDesktop from './Home-Page-Desktop.png'
 
 const defaultArgs: PixelPerfectProps = {
-  designImage,
-  mediaQueryImages: [
+  assets: [
     {
-      size: 1200,
+      width: 0,
+      url: designImage,
+    },
+    {
+      width: 1200,
       url: designImageDesktop,
     },
   ],

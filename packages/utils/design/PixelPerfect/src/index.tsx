@@ -3,13 +3,11 @@ import { useUrlReader } from '@useweb/url-reader'
 import useEventListener from '@useweb/use-event-listener'
 
 export type PixelPerfectProps = {
-  designImage: string
-  style?: any
-  mediaQueryImages?: {
+  assets: {
     width: number
     url: string
-    fillViewportWidth?: boolean
   }[]
+  style?: any
   hideOverlay?: boolean
   fillViewportWidth?: boolean
 }
@@ -22,22 +20,16 @@ export default function PixelPerfect(props: PixelPerfectProps) {
   })
 
   const url = useMemo(() => {
-    let url = props.designImage
+    let urlToUse = props.assets[0].url
 
-    if (props.mediaQueryImages) {
-      let urlToUse = props.designImage
+    props.assets.forEach((mqImage) => {
+      if (windowWidth >= mqImage.width) {
+        urlToUse = mqImage.url
+      }
+    })
 
-      props.mediaQueryImages.forEach((mqImage) => {
-        if (windowWidth >= mqImage.width) {
-          urlToUse = mqImage.url
-        }
-      })
-
-      url = urlToUse
-    }
-
-    return url
-  }, [props.designImage, props.mediaQueryImages, windowWidth])
+    return urlToUse
+  }, [props.assets, windowWidth])
 
   const file = useUrlReader()
 
@@ -62,7 +54,7 @@ export default function PixelPerfect(props: PixelPerfectProps) {
 
   return !props.hideOverlay ? (
     <div data-id='PixelPerfect' style={wrapperStyles}>
-      {file.result?.src && <img src={file.result.src} style={imgStyles} />}
+      {file.result?.src && <img src={file.result.src} style={imgStyles as any} />}
     </div>
   ) : null
 }
