@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useState } from 'react'
 import { useUrlReader } from '@useweb/url-reader'
 import useEventListener from '@useweb/use-event-listener'
+import useKeyPress from '@useweb/use-key-press'
 
 export type PixelPerfectProps = {
   assets: {
@@ -8,12 +9,15 @@ export type PixelPerfectProps = {
     url: string
   }[]
   style?: any
-  hideOverlay?: boolean
+  hide?: boolean
   fillViewportWidth?: boolean
 }
 
 export default function PixelPerfect(props: PixelPerfectProps) {
   const [windowWidth, setWindowWidth] = useState(window.innerWidth)
+  const [hide, setHide] = useState(props.hide)
+
+  useKeyPress('p', () => setHide((c) => !c))
 
   useEventListener('resize', () => {
     setWindowWidth(window.innerWidth)
@@ -52,7 +56,7 @@ export default function PixelPerfect(props: PixelPerfectProps) {
     ...(props.fillViewportWidth ? { width: '100%' } : {}),
   }
 
-  return !props.hideOverlay ? (
+  return !hide ? (
     <div data-id='PixelPerfect' style={wrapperStyles}>
       {file.result?.src && <img src={file.result.src} style={imgStyles as any} />}
     </div>
