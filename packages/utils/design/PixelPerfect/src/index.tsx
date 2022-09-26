@@ -2,13 +2,14 @@ import React, { useEffect, useMemo, useState } from 'react'
 import { useUrlReader } from '@useweb/url-reader'
 import useEventListener from '@useweb/use-event-listener'
 import useKeyPress from '@useweb/use-key-press'
+import Box, { type BoxProps } from '@mui/material/Box'
 
 export type PixelPerfectProps = {
   assets: {
     width: number
     url: string
   }[]
-  style?: any
+  sx?: BoxProps['sx']
   hide?: boolean
   fillViewportWidth?: boolean
 }
@@ -48,7 +49,7 @@ export default function PixelPerfect(props: PixelPerfectProps) {
     userSelect: 'none',
     zIndex: 2,
     ...(props.fillViewportWidth ? { width: '100%' } : {}),
-    ...(props.style || {}),
+    ...(props.sx || {}),
   }
   const imgStyles = {
     pointerEvents: 'none',
@@ -57,8 +58,8 @@ export default function PixelPerfect(props: PixelPerfectProps) {
   }
 
   return !hide ? (
-    <div data-id='PixelPerfect' style={wrapperStyles}>
+    <Box data-id='PixelPerfect' sx={wrapperStyles as any}>
       {file.result?.src && <img src={file.result.src} style={imgStyles as any} />}
-    </div>
+    </Box>
   ) : null
 }

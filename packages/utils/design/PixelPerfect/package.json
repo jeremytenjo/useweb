@@ -1,6 +1,6 @@
 {
   "name": "@useweb/pixel-perfect",
-  "version": "5.0.1",
+  "version": "6.0.0",
   "main": "./build/index.js",
   "author": "Jeremy Tenjo",
   "types": "./build/types/index.d.ts",
@@ -14,12 +14,20 @@
   },
   "peerDependencies": {
     "react": "^18.0.0",
-    "react-dom": "^18.0.0"
+    "react-dom": "^18.0.0",
+    "@emotion/react": "^11.0.0",
+    "@emotion/styled": "^11.0.0",
+    "@mui/material": "^5.0.0",
+    "@mui/system": "^5.0.0"
   },
   "devDependencies": {
     "@useweb/compiler": "latest",
     "react": "^18.0.0",
-    "react-dom": "^18.0.0"
+    "react-dom": "^18.0.0",
+    "@emotion/react": "^11.0.0",
+    "@emotion/styled": "^11.0.0",
+    "@mui/material": "^5.0.0",
+    "@mui/system": "^5.0.0"
   },
   "dependencies": {
     "@useweb/url-reader": "^1.2.0",
