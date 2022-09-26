@@ -42,7 +42,7 @@ export default function PixelPerfect(props: PixelPerfectProps) {
     file.exec({ url })
   }, [url])
 
-  const wrapperStyles = {
+  const wrapperStyles: PixelPerfectProps['sx'] = {
     opacity: '0.2',
     position: 'fixed',
     pointerEvents: 'none',
@@ -58,7 +58,7 @@ export default function PixelPerfect(props: PixelPerfectProps) {
   }
 
   return !hide ? (
-    <Box data-id='PixelPerfect' sx={wrapperStyles as any}>
+    <Box data-id='PixelPerfect' sx={wrapperStyles}>
       {file.result?.src && <img src={file.result.src} style={imgStyles as any} />}
     </Box>
   ) : null
