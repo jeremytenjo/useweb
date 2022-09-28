@@ -7,13 +7,13 @@ export type FigmaApiProps = {
 }
 
 export default class figmaApi {
-  personalAccessToken: FigmaApiProps['personalAccessToken']
+  props: FigmaApiProps
 
-  constructor({ personalAccessToken }: FigmaApiProps) {
-    this.personalAccessToken = personalAccessToken
+  constructor(props: FigmaApiProps) {
+    this.props = props
 
     assert({
-      condition: !Boolean(personalAccessToken),
+      condition: !Boolean(props.personalAccessToken),
       message: 'Missing FIGMA_API_PERSONAL_ACCESS_TOKEN in .env.local',
     })
   }
@@ -25,7 +25,7 @@ export default class figmaApi {
       `https://api.figma.com/v1/files/${figmaFileId}/nodes?ids=${nodeId}`,
       {
         headers: {
-          'X-FIGMA-TOKEN': this.personalAccessToken,
+          'X-FIGMA-TOKEN': this.props.personalAccessToken,
         },
       },
     ).then((d) => d.json())
