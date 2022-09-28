@@ -49,7 +49,7 @@ export const use${upperNameNoSpace} = (props: ${propsName}): ${useReturnName} =>
 ]
 
 const template = {
-  type: 'Function',
+  type: 'Function with Hook',
   files,
 }
 

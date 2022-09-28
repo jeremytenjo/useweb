@@ -1,0 +1,16 @@
+import dotenv from 'dotenv'
+
+import generateCodeFromFigma from '../src/index.js'
+
+dotenv.config({ path: '.env.local' })
+
+export default async function figmaToCode() {
+  const personalAccessToken: string = process.env.FIGMA_API_PERSONAL_ACCESS_TOKEN as any
+
+  await generateCodeFromFigma({
+    personalAccessToken,
+    figmaFileId: 'foGTHj1byfaHzvrq08n6Xv',
+  })
+}
+
+figmaToCode()

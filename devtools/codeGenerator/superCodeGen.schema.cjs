@@ -1,5 +1,9 @@
 const shell = require('child_process')
 
+// templates for the `Super Code Generator` vscode plugin
+// https://marketplace.visualstudio.com/items?itemName=tenjojeremy.super-code-generator
+const websiteCodeGenTemaplates = require('@useweb/starter-website-code-gen-templates/superCodeGen.schema.cjs')
+
 // changeCase API https://github.com/blakeembrey/change-case#core
 
 const packageJsonCommon = `
@@ -55,19 +59,15 @@ exports.old = [
   },
 ]
 
-// templates for the `Super Code Generator` vscode plugin
-// https://marketplace.visualstudio.com/items?itemName=tenjojeremy.super-code-generator
-
 const componentPackage = require('./templates/componentPackage.cjs')
 const muiComponentPackage = require('./templates/muiComponent.cjs')
 const functions = require('./templates/function.cjs')
 const functionPackage = require('./templates/functionPackage.cjs')
-const script = require('./templates/script.cjs')
 
 module.exports = [
+  ...websiteCodeGenTemaplates,
   componentPackage.template,
   functionPackage.template,
   functions.template,
   muiComponentPackage.template,
-  script.template,
 ]

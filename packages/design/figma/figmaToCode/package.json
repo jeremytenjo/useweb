@@ -1,0 +1,24 @@
+{
+  "name": "@useweb/figma-to-code",
+  "version": "1.0.0",
+  "main": "./build/index.js",
+  "author": "Jeremy Tenjo",
+  "type": "module",
+  "types": "./build/types/index.d.ts",
+  "files": [
+    "build"
+  ],
+  "scripts": {
+    "build": "node ./node_modules/@useweb/compiler/build --node --indexDtsDirPathFallback types",
+    "build:watch": "node ./node_modules/@useweb/compiler/build --watch --node --indexDtsDirPathFallback types",
+    "test-figma-to-code": "ts-node-esm ./test/test-figma-to-code.ts",
+    "deploy": "npm run build && npm publish --access public"
+  },
+  "devDependencies": {
+    "@useweb/compiler": "2.7.0",
+    "dotenv": "16.0.2"
+  },
+  "dependencies": {
+    "figma-api": "1.10.1"
+  }
+}
