@@ -19,6 +19,6 @@
     "dotenv": "16.0.2"
   },
   "dependencies": {
-    "figma-api": "1.10.1"
+    "node-fetch": "3.2.10"
   }
 }

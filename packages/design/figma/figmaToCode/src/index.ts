@@ -1,6 +1,4 @@
-import * as Figma from 'figma-api'
-
-import assert from '../../../../node/assert/assert.js'
+import figmaApi from './handlers/figmaApi/figmaApi.js'
 
 export type GenerateCodeFromFigmaProps = {
   personalAccessToken: string
@@ -9,16 +7,15 @@ export type GenerateCodeFromFigmaProps = {
 }
 
 export default async function generateCodeFromFigma(props: GenerateCodeFromFigmaProps) {
-  assert({
-    condition: !Boolean(props.personalAccessToken),
-    message: 'Missing FIGMA_API_PERSONAL_ACCESS_TOKEN in .env.local',
-  })
-
-  const api = new Figma.Api({
+  const api = new figmaApi({
     personalAccessToken: props.personalAccessToken,
   })
 
-  const file = await api.getFile(props.figmaFileId)
+  const res = await api.getFileNode({
+    figmaFileId: props.figmaFileId,
+    nodeId: props.nodeId,
+  })
 
-  console.log(file)
+  console.log(res)
+  // console.log(JSON.stringify(res, null, 2))
 }

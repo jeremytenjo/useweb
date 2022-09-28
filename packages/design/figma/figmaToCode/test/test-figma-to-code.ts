@@ -9,7 +9,9 @@ export default async function figmaToCode() {
 
   await generateCodeFromFigma({
     personalAccessToken,
+    // https://www.figma.com/file/foGTHj1byfaHzvrq08n6Xv/Splitbrick-Academy?node-id=132%3A2555 Home Page
     figmaFileId: 'foGTHj1byfaHzvrq08n6Xv',
+    nodeId: '132%3A2555',
   })
 }
 
