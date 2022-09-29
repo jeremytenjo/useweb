@@ -75,7 +75,7 @@ export default function TextField(defaultProps: TextfieldProps) {
       {props.label && (
         <Box
           data-id='useweb_Textfield_label'
-          sx={{ mb: '15px', ...(props.labelWrapperSx || {}) }}
+          sx={{ mb: '10px', ...(props.labelWrapperSx || {}) }}
         >
           {props.label}
         </Box>
