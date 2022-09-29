@@ -11,6 +11,11 @@ export type FormProps = {
   resetOnSubmission?: boolean
 }
 
+/**
+ * [Docs](https://react-hook-form.com/api/useform)
+ * @example
+ * <Form onSubmit={onSubmit}></Form>
+ */
 const Form = forwardRef(
   (
     { children, onSubmit, defaultValues = {}, sx = {}, resetOnSubmission }: FormProps,
