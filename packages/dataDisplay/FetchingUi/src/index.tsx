@@ -39,6 +39,7 @@ export default function FetchingUi({ onClick, loading, error, result }: Fetching
           '&:hover': {
             boxShadow:
               '0px 17px 80px rgba(0, 0, 0, 0.07), 0px 2.12866px 10.0172px rgba(0, 0, 0, 0.035)',
+            backgroundColor: 'white.main',
           },
         }}
         variant='contained'
