@@ -1,6 +1,7 @@
 //https://storybook.js.org/docs/react/writing-docs/docs-page
 import React from 'react'
 
+import Text from '../../../../../dataDisplay/Text/src'
 import Form from '../../../Form/src'
 
 import { Textfield, type TextfieldProps } from './component'
@@ -63,6 +64,20 @@ const RequiredArgs: TextfieldProps = {
 export const Required = {
   ...Default,
   args: RequiredArgs,
+}
+
+const LabelArgs: TextfieldProps = {
+  name: 'World',
+  required: 'required field',
+  label: <Text text='Video Url' />,
+  labelWrapperSx: {
+    mb: '15px',
+  },
+}
+
+export const Label = {
+  ...Default,
+  args: LabelArgs,
 }
 
 // export const Variant = {

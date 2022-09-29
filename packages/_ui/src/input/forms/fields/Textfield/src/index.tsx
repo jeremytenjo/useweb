@@ -1,4 +1,4 @@
-import React, { useRef } from 'react'
+import React, { type ReactElement, useRef } from 'react'
 import Box, { type BoxProps } from '@mui/material/Box'
 import IconButton from '@mui/material/IconButton'
 import { useFormContext, type RegisterOptions } from 'react-hook-form'
@@ -22,6 +22,8 @@ export type TextfieldProps = {
   clearComponent?: any
   type?: string
   registerProps?: RegisterOptions
+  label?: ReactElement
+  labelWrapperSx?: BoxProps['sx']
 }
 
 /**
@@ -70,6 +72,14 @@ export default function TextField(defaultProps: TextfieldProps) {
         ...(props.sx || {}),
       }}
     >
+      {props.label && (
+        <Box
+          data-id='useweb_Textfield_label'
+          sx={{ mb: '15px', ...(props.labelWrapperSx || {}) }}
+        >
+          {props.label}
+        </Box>
+      )}
       <Box
         id={props.id}
         sx={{
@@ -167,7 +177,6 @@ export default function TextField(defaultProps: TextfieldProps) {
           </IconButton>
         )}
       </Box>
-
       {error && (
         <Text
           text={error.message}
