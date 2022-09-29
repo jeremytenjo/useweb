@@ -20,6 +20,7 @@ export default class figmaApi {
 
   async getFileNode({ figmaFileId, nodeId }: { figmaFileId: string; nodeId?: string }) {
     console.log('Getting Node data...')
+    console.log(' ')
 
     let fileNodeData: any = await fetch(
       `https://api.figma.com/v1/files/${figmaFileId}/nodes?ids=${nodeId}`,

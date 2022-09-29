@@ -16,6 +16,13 @@ export default async function generateCodeFromFigma(props: GenerateCodeFromFigma
     nodeId: props.nodeId,
   })
 
-  console.log(res)
+  const pageName = res.document.name
+  console.log(`Generating code for ${pageName} page`)
+  const pageContainers = res.document.children
+
+  pageContainers.forEach((pageContainer) => {
+    console.log(pageContainer)
+  })
+
   // console.log(JSON.stringify(res, null, 2))
 }
