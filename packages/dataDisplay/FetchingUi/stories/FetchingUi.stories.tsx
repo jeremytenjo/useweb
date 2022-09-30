@@ -62,3 +62,15 @@ export const StringResult = {
   ...Default,
   args: variantArgs,
 }
+
+const withComponent: FetchingUiProps = {
+  result: {
+    name: 'hello',
+  },
+  component: ({ result }) => <div>{result.name}</div>,
+}
+
+export const WithComponent = {
+  ...Default,
+  args: withComponent,
+}

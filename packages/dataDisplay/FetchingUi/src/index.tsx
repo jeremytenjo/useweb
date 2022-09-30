@@ -13,13 +13,14 @@ export type FetchingUiProps = {
   loading: any
   error: any
   result: any
+  component?: any
 }
 
-export default function FetchingUi({ onClick, loading, error, result }: FetchingUiProps) {
+export default function FetchingUi(props: FetchingUiProps) {
   const [value, setValue] = React.useState(0)
 
-  const isResultObject = typeof result === 'object'
-  const showTSTypesTab = result && isResultObject && !Array.isArray(result)
+  const isResultObject = typeof props.result === 'object'
+  const showTSTypesTab = props.result && isResultObject && !Array.isArray(props.result)
 
   const handleChange = (_: React.SyntheticEvent, newValue: number) => {
     setValue(newValue)
@@ -29,7 +30,7 @@ export default function FetchingUi({ onClick, loading, error, result }: Fetching
     <Box sx={{ p: 2 }}>
       <Button
         name='Execute Button'
-        onClick={onClick}
+        onClick={props.onClick}
         sx={{
           mb: 2,
           color: 'black.main',
@@ -47,11 +48,11 @@ export default function FetchingUi({ onClick, loading, error, result }: Fetching
         Execute
       </Button>
 
-      {loading && <LinearProgress sx={{ width: '100%', mb: 2 }} />}
+      {props.loading && <LinearProgress sx={{ width: '100%', mb: 2 }} />}
 
-      {error && <p>{error.toString()}</p>}
+      {props.error && <p>{props.error.toString()}</p>}
 
-      {!!result && (
+      {!!props.result && (
         <>
           <Tabs value={value} onChange={handleChange} aria-label='Fetching UI Tabs'>
             <Tab label='Results' />
@@ -59,15 +60,23 @@ export default function FetchingUi({ onClick, loading, error, result }: Fetching
           </Tabs>
 
           <TabPanel value={value} index={0}>
-            {result && <>{isResultObject ? <ReactJson json={result} /> : result}</>}
+            {props.result && (
+              <>{isResultObject ? <ReactJson json={props.result} /> : props.result}</>
+            )}
           </TabPanel>
 
           {showTSTypesTab && (
             <TabPanel value={value} index={1}>
-              <JSONToTS json={result} />
+              <JSONToTS json={props.result} />
             </TabPanel>
           )}
         </>
+      )}
+
+      {props.component && props.result && (
+        <Box sx={{ mt: '20px' }}>
+          <props.component result={props.result} />{' '}
+        </Box>
       )}
     </Box>
   )
