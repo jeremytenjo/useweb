@@ -4,6 +4,7 @@ import FetchingUi from '@useweb/fetching-ui'
 
 export type AsyncTesterProps = UseAsyncProps & {
   component?: any
+  loadingLabel?: any
 }
 
 export default function AsyncTester(props: AsyncTesterProps) {
@@ -16,6 +17,7 @@ export default function AsyncTester(props: AsyncTesterProps) {
       error={func.error}
       result={func.result}
       component={props.component}
+      loadingLabel={props.loadingLabel}
     />
   )
 }
