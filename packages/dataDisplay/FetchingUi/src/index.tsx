@@ -14,7 +14,8 @@ export type FetchingUiProps = {
   error: any
   result: any
   component?: any
-  loadingLabel?: any
+  loadingLabel?: string
+  triggerLabel?: string
 }
 
 export default function FetchingUi(props: FetchingUiProps) {
@@ -46,7 +47,7 @@ export default function FetchingUi(props: FetchingUiProps) {
         }}
         variant='contained'
       >
-        Execute
+        {props.triggerLabel || 'Execute'}
       </Button>
 
       {props.loading && (
