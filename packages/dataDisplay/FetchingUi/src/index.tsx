@@ -14,6 +14,7 @@ export type FetchingUiProps = {
   error: any
   result: any
   component?: any
+  loadingLabel?: any
 }
 
 export default function FetchingUi(props: FetchingUiProps) {
@@ -48,7 +49,22 @@ export default function FetchingUi(props: FetchingUiProps) {
         Execute
       </Button>
 
-      {props.loading && <LinearProgress sx={{ width: '100%', mb: 2 }} />}
+      {props.loading && (
+        <Box sx={{ width: '100%', mb: 2 }}>
+          {props.loadingLabel && (
+            <Box
+              component={'p'}
+              sx={{
+                mb: 1,
+              }}
+            >
+              {props.loadingLabel}
+            </Box>
+          )}
+
+          <LinearProgress sx={{ width: '100%' }} />
+        </Box>
+      )}
 
       {props.error && <p>{props.error.toString()}</p>}
 
