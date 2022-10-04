@@ -12,7 +12,7 @@ export type UseFirebaseFunctionProps = {
 }
 
 type FetchProps = {
-  data?: object | object[]
+  payload?: object | object[]
 }
 
 /**
@@ -80,7 +80,7 @@ export const googleCloudFunction = async ({
 
   let data: any = await fetch(url, {
     method: 'post',
-    body: JSON.stringify(options?.data || {}),
+    body: JSON.stringify(options?.payload || {}),
     ...(fetchOptions || {}),
   })
 
