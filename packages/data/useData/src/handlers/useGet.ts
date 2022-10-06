@@ -36,7 +36,7 @@ export default function useGet<DataSchema>(
     defaultData = [],
     onChange = () => null,
     onlyLocalStorage,
-    enableLocalStorage = true,
+    enableLocalStorage,
   }: HandlerPayloadType<DataSchema>,
   {
     fetcher = () => [],
