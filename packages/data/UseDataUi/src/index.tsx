@@ -3,8 +3,8 @@ import { type UseDataReturn } from '@useweb/use-data'
 
 export type UseDataUiComponentProps<DataSchema> = {
   data: { exec: any; data: DataSchema[] }
-  emptyData: { exec: any; data: DataSchema[] }
-  loading: { exec: any; loading: any }
+  emptyData: { exec: any }
+  loading: { exec: any }
   error: { exec: any; error: any }
 }
 
@@ -20,10 +20,6 @@ export default function UseDataUi<DataSchema>(props: UseDataUiProps<DataSchema>)
   const commonPayload = {
     exec: props.asyncFunctionVariable.get.exec,
   }
-  // loading
-  if (props.asyncFunctionVariable.get.fetching) {
-    return <props.loading {...commonPayload} />
-  }
 
   // error
   if (props.asyncFunctionVariable.get.error) {
@@ -32,11 +28,14 @@ export default function UseDataUi<DataSchema>(props: UseDataUiProps<DataSchema>)
     )
   }
 
+  // loading
+  if (props.asyncFunctionVariable.get.fetching) {
+    return <props.loading {...commonPayload} />
+  }
+
   // emptyData
   if (props.asyncFunctionVariable.get.dataIsEmpty) {
-    return (
-      <props.emptyData {...commonPayload} data={props.asyncFunctionVariable.get.data} />
-    )
+    return <props.emptyData {...commonPayload} />
   }
 
   // data
