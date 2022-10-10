@@ -3,6 +3,7 @@ import MuiButton, { type ButtonProps as MuiButtonProps } from '@mui/material/But
 
 export type ButtonProps = MuiButtonProps & {
   name: string
+  component?: any
 }
 
 /**
