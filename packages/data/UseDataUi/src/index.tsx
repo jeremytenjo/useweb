@@ -10,10 +10,10 @@ export type UseDataUiComponentProps<DataSchema> = {
 
 export type UseDataUiProps<DataSchema> = {
   asyncFunctionVariable: UseDataReturn<DataSchema>
-  data: React.ElementType
-  emptyData: React.ElementType
-  loading: React.ElementType
-  error: React.ElementType
+  data: React.ElementType<UseDataUiComponentProps<DataSchema>['data']>
+  emptyData: React.ElementType<UseDataUiComponentProps<DataSchema>['emptyData']>
+  loading: React.ElementType<UseDataUiComponentProps<DataSchema>['loading']>
+  error: React.ElementType<UseDataUiComponentProps<DataSchema>['error']>
 }
 
 export default function UseDataUi<DataSchema>(props: UseDataUiProps<DataSchema>) {
