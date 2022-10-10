@@ -48,7 +48,7 @@ const Template = () => {
 
       <button onClick={() => getMovies.exec({ showError: true })}>trigger error</button>
 
-      <UseAsyncUi
+      <UseAsyncUi<ResultSchema, ExecProps>
         asyncFunctionVariable={getMovies}
         result={({ result }) => {
           return <div>{JSON.stringify(result, null, 2)}</div>

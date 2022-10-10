@@ -7,16 +7,16 @@ type CommonProps = {
 }
 
 export type UseAsyncUiComponentProps<ResultSchema> = {
-  result: CommonProps & { result: ResultSchema | unknown }
+  result: CommonProps & { result: ResultSchema }
   loading: CommonProps
   error: CommonProps & { error: any }
 }
 
 export type UseAsyncUiProps<ResultSchema, ExecPayload> = {
   asyncFunctionVariable: UseAsyncReturn<ResultSchema, ExecPayload>
-  result: React.ElementType<UseAsyncUiComponentProps<ResultSchema>['result']>
-  loading: React.ElementType<UseAsyncUiComponentProps<ResultSchema>['loading']>
-  error: React.ElementType<UseAsyncUiComponentProps<ResultSchema>['error']>
+  result: React.FunctionComponent<UseAsyncUiComponentProps<ResultSchema>['result']>
+  loading: React.FunctionComponent<UseAsyncUiComponentProps<ResultSchema>['loading']>
+  error: React.FunctionComponent<UseAsyncUiComponentProps<ResultSchema>['error']>
   commonProps?: object
 }
 
