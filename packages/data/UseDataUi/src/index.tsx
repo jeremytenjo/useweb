@@ -1,11 +1,16 @@
 import React from 'react'
 import { type UseDataReturn } from '@useweb/use-data'
 
+type CommonProps = {
+  exec: any
+  commonProps?: object
+}
+
 export type UseDataUiComponentProps<DataSchema> = {
-  data: { exec: any; data: DataSchema[] }
-  emptyData: { exec: any }
-  loading: { exec: any }
-  error: { exec: any; error: any }
+  data: CommonProps & { data: DataSchema[] }
+  emptyData: CommonProps
+  loading: CommonProps
+  error: CommonProps & { error: any }
 }
 
 export type UseDataUiProps<DataSchema> = {
@@ -14,11 +19,13 @@ export type UseDataUiProps<DataSchema> = {
   emptyData: React.ElementType<UseDataUiComponentProps<DataSchema>['emptyData']>
   loading: React.ElementType<UseDataUiComponentProps<DataSchema>['loading']>
   error: React.ElementType<UseDataUiComponentProps<DataSchema>['error']>
+  commonProps?: object
 }
 
 export default function UseDataUi<DataSchema>(props: UseDataUiProps<DataSchema>) {
-  const commonPayload = {
+  const commonPayload: CommonProps = {
     exec: props.asyncFunctionVariable.get.exec,
+    commonProps: props.commonProps || {},
   }
 
   // error
