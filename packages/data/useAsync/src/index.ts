@@ -1,6 +1,6 @@
 import { useState, useCallback, useEffect } from 'react'
 
-export type UseAsyncProps<ResultSchema, ExecPayload> = {
+export type UseAsyncProps<ResultSchema = any, ExecPayload = any> = {
   fn: (
     props: ExecPayload | undefined,
   ) => any | ((props: ExecPayload | undefined) => Promise<any>)
@@ -13,7 +13,7 @@ export type UseAsyncProps<ResultSchema, ExecPayload> = {
   onLoading?: (loading: boolean) => any
 }
 
-export type UseAsyncReturn<ResultSchema, ExecPayload> = {
+export type UseAsyncReturn<ResultSchema = any, ExecPayload = any> = {
   loading: boolean
   error: any
   result: ResultSchema
