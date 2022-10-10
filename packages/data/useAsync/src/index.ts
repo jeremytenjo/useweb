@@ -1,21 +1,23 @@
 import { useState, useCallback, useEffect } from 'react'
 
-export type UseAsyncProps = {
-  fn: (result: any) => any | ((result: any) => Promise<any>)
+export type UseAsyncProps<ResultSchema, ExecPayload> = {
+  fn: (
+    props: ExecPayload | undefined,
+  ) => any | ((props: ExecPayload | undefined) => Promise<any>)
   autoExec?: boolean
-  defaultData?: object
-  defaultPayload?: object
-  additionalPayload?: object
-  onResult?: (result: any) => void
-  onError?: (error: any) => void
-  onLoading?: (loading: boolean) => void
+  defaultData?: ResultSchema
+  defaultPayload?: ExecPayload
+  additionalPayload?: ExecPayload
+  onResult?: (result: ResultSchema) => any
+  onError?: (error: any) => any
+  onLoading?: (loading: boolean) => any
 }
 
-export type UseAsyncReturn = {
+export type UseAsyncReturn<ResultSchema, ExecPayload> = {
   loading: boolean
   error: any
-  result: any
-  exec: (payload?: any) => void
+  result: ResultSchema
+  exec: (payload?: ExecPayload | undefined) => void
 }
 
 /**
@@ -24,7 +26,7 @@ export type UseAsyncReturn = {
  * fn
  * })
  */
-export default function useAsync({
+export default function useAsync<ResultSchema, ExecPayload>({
   fn,
   autoExec,
   defaultData,
@@ -33,8 +35,8 @@ export default function useAsync({
   onResult,
   onError,
   onLoading,
-}: UseAsyncProps): UseAsyncReturn {
-  const [result, setResult] = useState(defaultData)
+}: UseAsyncProps<ResultSchema, ExecPayload>): UseAsyncReturn<ResultSchema, ExecPayload> {
+  const [result, setResult] = useState<ResultSchema>(defaultData as ResultSchema)
   const [loading, setLoading] = useState(Boolean(autoExec))
   const [error, setError] = useState(null)
 
@@ -43,16 +45,16 @@ export default function useAsync({
       if (!autoExec && loading) return null
       setLoading(true)
 
-      const payloadFull =
+      const payloadFull: ExecPayload =
         payload || additionalPayload
           ? { ...(payload || {}), ...(additionalPayload || {}) }
           : defaultPayload
 
       try {
         onLoading && onLoading(true)
-        setResult(defaultData)
+        setResult(defaultData as ResultSchema)
         setError(null)
-        const res = await fn(payloadFull)
+        const res: ResultSchema = await fn(payloadFull)
         setResult(res)
         onResult && onResult(res)
         return res
