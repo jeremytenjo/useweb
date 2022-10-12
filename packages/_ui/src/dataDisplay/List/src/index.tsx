@@ -1,23 +1,23 @@
 import React, { Fragment } from 'react'
 import Box, { type BoxProps } from '@mui/material/Box'
 
-type ListItemProps<DataItemType> = (props: {
+type ListItemProps<DataItemType, ListItemPropsTypes = any> = (props: {
   itemData: DataItemType
   index: number
-  listItemProps: any
+  listItemProps: ListItemPropsTypes
 }) => any
 
-export type ListProps<DataItemType> = {
+export type ListProps<DataItemType, ListItemPropsTypes = any> = {
   data: any[]
-  ListItemComponent: ListItemProps<DataItemType>
+  ListItemComponent: ListItemProps<DataItemType, ListItemPropsTypes>
   listItemProps?: any
   sx?: BoxProps['sx']
   onItemClick?: (data: { data: any }) => any
-  AdjacentItem?: ListItemProps<DataItemType>
-  EmptyDataComponent?: React.FunctionComponent | null
+  AdjacentItem?: ListItemProps<DataItemType, ListItemPropsTypes>
+  EmptyDataComponent?: any
 }
 
-export default function List<DataItemType>({
+export default function List<DataItemType, ListItemPropsTypes = any>({
   data = [],
   ListItemComponent,
   listItemProps = {},
@@ -25,7 +25,7 @@ export default function List<DataItemType>({
   onItemClick = () => null,
   AdjacentItem,
   EmptyDataComponent = null,
-}: ListProps<DataItemType>) {
+}: ListProps<DataItemType, ListItemPropsTypes>) {
   return (
     <Wrapper sx={sx as any} data-id='List'>
       {data?.length ? (
