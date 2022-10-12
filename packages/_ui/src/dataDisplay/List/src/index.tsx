@@ -14,6 +14,7 @@ export type ListProps<DataItemType> = {
   sx?: BoxProps['sx']
   onItemClick?: (data: { data: any }) => any
   AdjacentItem?: ListItemProps<DataItemType>
+  EmptyDataComponent?: React.FunctionComponent | null
 }
 
 export default function List<DataItemType>({
@@ -23,16 +24,21 @@ export default function List<DataItemType>({
   sx = {},
   onItemClick = () => null,
   AdjacentItem,
+  EmptyDataComponent = null,
 }: ListProps<DataItemType>) {
   return (
     <Wrapper sx={sx as any} data-id='List'>
-      <Items
-        data={data}
-        ListItemComponent={ListItemComponent}
-        listItemProps={listItemProps}
-        onItemClick={onItemClick}
-        AdjacentItem={AdjacentItem}
-      />
+      {data?.length ? (
+        <Items
+          data={data}
+          ListItemComponent={ListItemComponent}
+          listItemProps={listItemProps}
+          onItemClick={onItemClick}
+          AdjacentItem={AdjacentItem}
+        />
+      ) : (
+        EmptyDataComponent
+      )}
     </Wrapper>
   )
 }
