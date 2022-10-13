@@ -27,6 +27,9 @@ const defaultArgs: FetchingUiProps = {
       transport: ['taxi', 'bus', 'metro', 'plane', 'train'],
     },
   },
+  onClick: undefined,
+  loading: undefined,
+  error: undefined,
 }
 
 export default {
@@ -55,6 +58,7 @@ export const Default = {
 }
 
 const variantArgs: FetchingUiProps = {
+  ...defaultArgs,
   result: 'World',
 }
 
@@ -64,6 +68,7 @@ export const StringResult = {
 }
 
 const withComponent: FetchingUiProps = {
+  ...defaultArgs,
   result: {
     name: 'hello',
   },
@@ -73,4 +78,21 @@ const withComponent: FetchingUiProps = {
 export const WithComponent = {
   ...Default,
   args: withComponent,
+}
+
+const withTriggerComponent: FetchingUiProps = {
+  ...defaultArgs,
+  result: {
+    name: Math.random(),
+  },
+  triggerComponent: ({ exec }) => (
+    <div>
+      <button onClick={exec}>exec</button>
+    </div>
+  ),
+}
+
+export const WithTriggerComponent = {
+  ...Default,
+  args: withTriggerComponent,
 }

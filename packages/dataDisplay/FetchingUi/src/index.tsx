@@ -8,17 +8,20 @@ import Tab from '@mui/material/Tab'
 import ReactJson from './ReactJson/ReactJson'
 import JSONToTS from './JSONToTS/JSONToTS'
 
-export type FetchingUiProps = {
+export type FetchingUiProps<ResultProps = any, ExecProps = any> = {
   onClick: any
   loading: any
   error: any
-  result: any
-  component?: any
+  result: ResultProps
+  component?: (props: { result: ResultProps }) => any
   loadingLabel?: string
   triggerLabel?: string
+  triggerComponent?(props: { exec: (props: ExecProps) => any })
 }
 
-export default function FetchingUi(props: FetchingUiProps) {
+export default function FetchingUi<ResultProps = any, ExecProps = any>(
+  props: FetchingUiProps<ResultProps, ExecProps>,
+) {
   const [value, setValue] = React.useState(0)
 
   const isResultObject = typeof props.result === 'object'
@@ -30,6 +33,12 @@ export default function FetchingUi(props: FetchingUiProps) {
 
   return (
     <Box sx={{ p: 2 }}>
+      {props.triggerComponent && (
+        <Box sx={{ mb: 2 }}>
+          <props.triggerComponent exec={props.onClick} />
+        </Box>
+      )}
+
       <Button
         name='Execute Button'
         onClick={props.onClick}

@@ -4,12 +4,16 @@ import FetchingUi from '@useweb/fetching-ui'
 
 export type FetchTesterProps = { url: string; payload?: RequestProps; component?: any }
 
-export default function FetchTester({ url, payload, component }: FetchTesterProps) {
+export default function FetchTester<ResultProps = any, ExecProps = any>({
+  url,
+  payload,
+  component,
+}: FetchTesterProps) {
   const func = useFetch({ url })
 
   return (
-    <FetchingUi
-      onClick={() => func.request(payload)}
+    <FetchingUi<ResultProps, ExecProps>
+      onClick={(execProps = {}) => func.request({ ...payload, ...execProps })}
       loading={func.fetching}
       error={func.error}
       result={func.response}

@@ -8,12 +8,14 @@ export type AsyncTesterProps = UseAsyncProps & {
   triggerLabel?: string
 }
 
-export default function AsyncTester(props: AsyncTesterProps) {
+export default function AsyncTester<ResultProps = any, ExecProps = any>(
+  props: AsyncTesterProps,
+) {
   const func = useAsync(props)
 
   return (
-    <FetchingUi
-      onClick={() => func.exec()}
+    <FetchingUi<ResultProps, ExecProps>
+      onClick={(execProps = {}) => func.exec(execProps)}
       loading={func.loading}
       error={func.error}
       result={func.result}

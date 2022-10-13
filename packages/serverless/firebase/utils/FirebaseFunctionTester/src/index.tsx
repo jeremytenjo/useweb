@@ -2,24 +2,30 @@ import React from 'react'
 import FetchingUi from '@useweb/fetching-ui'
 import useFirebaseFunction from '@useweb/firebase/useFirebaseFunction'
 
-export type FirebaseFunctionTesterProps = {
+export type FirebaseFunctionTesterProps<ExecProps = any> = {
   functionName: string
-  payload?: any
+  payload?: ExecProps
   component?: any
 }
 
-export default function FirebaseFunctionTester({
+export default function FirebaseFunctionTester<ResultProps = any, ExecProps = any>({
   functionName,
   payload,
   component,
-}: FirebaseFunctionTesterProps) {
+}: FirebaseFunctionTesterProps<ExecProps>) {
   const func = useFirebaseFunction({
     name: functionName,
   })
 
   return (
-    <FetchingUi
-      onClick={() => func.exec(payload ? { data: payload } : undefined)}
+    <FetchingUi<ResultProps, ExecProps>
+      onClick={(execProps = {}) =>
+        func.exec(
+          payload || execProps
+            ? { data: { ...(payload || {}), ...execProps } }
+            : undefined,
+        )
+      }
       loading={func.loading}
       error={func.error}
       result={func.result}
