@@ -1,15 +1,12 @@
 import React from 'react'
 import useAsync, { type UseAsyncProps } from '@useweb/use-async'
-import FetchingUi from '@useweb/fetching-ui'
+import FetchingUi, { type FetchingUiPropsOptional } from '@useweb/fetching-ui'
 
-export type AsyncTesterProps = UseAsyncProps & {
-  component?: any
-  loadingLabel?: string
-  triggerLabel?: string
-}
+export type AsyncTesterProps<ResultProps = any, ExecProps = any> = UseAsyncProps &
+  FetchingUiPropsOptional<ResultProps, ExecProps>
 
 export default function AsyncTester<ResultProps = any, ExecProps = any>(
-  props: AsyncTesterProps,
+  props: AsyncTesterProps<ResultProps, ExecProps>,
 ) {
   const func = useAsync(props)
 

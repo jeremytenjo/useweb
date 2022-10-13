@@ -1,14 +1,17 @@
 import React from 'react'
 import useFetch, { type RequestProps } from '@useweb/use-fetch'
-import FetchingUi from '@useweb/fetching-ui'
+import FetchingUi, { type FetchingUiPropsOptional } from '@useweb/fetching-ui'
 
-export type FetchTesterProps = { url: string; payload?: RequestProps; component?: any }
+export type FetchTesterProps<ResultProps = any, ExecProps = any> = {
+  url: string
+  payload?: RequestProps
+} & FetchingUiPropsOptional<ResultProps, ExecProps>
 
 export default function FetchTester<ResultProps = any, ExecProps = any>({
   url,
   payload,
   component,
-}: FetchTesterProps) {
+}: FetchTesterProps<ResultProps, ExecProps>) {
   const func = useFetch({ url })
 
   return (

@@ -1,18 +1,17 @@
 import React from 'react'
-import FetchingUi from '@useweb/fetching-ui'
+import FetchingUi, { type FetchingUiPropsOptional } from '@useweb/fetching-ui'
 import useFirebaseFunction from '@useweb/firebase/useFirebaseFunction'
 
-export type FirebaseFunctionTesterProps<ExecProps = any> = {
+export type FirebaseFunctionTesterProps<ResultProps = any, ExecProps = any> = {
   functionName: string
   payload?: ExecProps
-  component?: any
-}
+} & FetchingUiPropsOptional<ResultProps, ExecProps>
 
 export default function FirebaseFunctionTester<ResultProps = any, ExecProps = any>({
   functionName,
   payload,
   component,
-}: FirebaseFunctionTesterProps<ExecProps>) {
+}: FirebaseFunctionTesterProps<ResultProps, ExecProps>) {
   const func = useFirebaseFunction({
     name: functionName,
   })
