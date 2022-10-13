@@ -78,32 +78,42 @@ export default function FetchingUi<ResultProps = any, ExecProps = any>(
 
       {props.error && <p>{props.error.toString()}</p>}
 
-      {!!props.result && (
-        <>
-          <Tabs value={value} onChange={handleChange} aria-label='Fetching UI Tabs'>
-            <Tab label='Results' />
-            {showTSTypesTab && <Tab label='Result TS Types' />}
-          </Tabs>
+      <Box
+        sx={{
+          display: 'grid',
+          gridAutoFlow: {
+            xs: 'row',
+            md: 'column',
+          },
+        }}
+      >
+        {!!props.result && (
+          <div>
+            <Tabs value={value} onChange={handleChange} aria-label='Fetching UI Tabs'>
+              <Tab label='Results' />
+              {showTSTypesTab && <Tab label='Result TS Types' />}
+            </Tabs>
 
-          <TabPanel value={value} index={0}>
-            {props.result && (
-              <>{isResultObject ? <ReactJson json={props.result} /> : props.result}</>
-            )}
-          </TabPanel>
-
-          {showTSTypesTab && (
-            <TabPanel value={value} index={1}>
-              <JSONToTS json={props.result} />
+            <TabPanel value={value} index={0}>
+              {props.result && (
+                <>{isResultObject ? <ReactJson json={props.result} /> : props.result}</>
+              )}
             </TabPanel>
-          )}
-        </>
-      )}
 
-      {props.component && props.result && (
-        <Box sx={{ mt: '20px' }}>
-          <props.component result={props.result} />{' '}
-        </Box>
-      )}
+            {showTSTypesTab && (
+              <TabPanel value={value} index={1}>
+                <JSONToTS json={props.result} />
+              </TabPanel>
+            )}
+          </div>
+        )}
+
+        {props.component && props.result && (
+          <Box sx={{ mt: '20px' }}>
+            <props.component result={props.result} />{' '}
+          </Box>
+        )}
+      </Box>
     </Box>
   )
 }
