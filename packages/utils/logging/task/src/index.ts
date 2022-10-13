@@ -47,6 +47,7 @@ export default async function task<ResultProps = any>(
 
 const log = {
   success: (text: string) => {
+    console.log('')
     console.log(`SUCCESS: ${text}`)
   },
   progess: (text: string) => {
@@ -54,6 +55,7 @@ const log = {
     console.log('')
   },
   error: (text: string, options: { error: any }) => {
+    console.log('')
     console.log(`ERROR: ${text}`)
     const errorMessage = options.error.toString() || ''
     console.error(errorMessage)
