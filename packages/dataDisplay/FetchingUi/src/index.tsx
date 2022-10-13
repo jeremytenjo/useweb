@@ -8,19 +8,16 @@ import Tab from '@mui/material/Tab'
 import ReactJson from './ReactJson/ReactJson'
 import JSONToTS from './JSONToTS/JSONToTS'
 
-export type FetchingUiPropsOptional<ResultProps = any, ExecProps = any> = {
-  loadingLabel?: string
-  triggerLabel?: string
-  component?: (props: { result: ResultProps }) => any
-  triggerComponent?: (props: { exec: (props: ExecProps) => any }) => any
-}
-
 export type FetchingUiProps<ResultProps = any, ExecProps = any> = {
   onClick: any
   loading: any
   error: any
   result: ResultProps
-} & FetchingUiPropsOptional<ResultProps, ExecProps>
+  loadingLabel?: string
+  triggerLabel?: string
+  component?: (props: { result: ResultProps }) => any
+  triggerComponent?: (props: { exec: (props: ExecProps) => any }) => any
+}
 
 export default function FetchingUi<ResultProps = any, ExecProps = any>(
   props: FetchingUiProps<ResultProps, ExecProps>,
