@@ -35,12 +35,12 @@ export default function FetchingUi<ResultProps = any, ExecProps = any>(
     <Box sx={{ p: 2 }}>
       {props.triggerComponent ? (
         <Box sx={{ mb: 2 }}>
-          <props.triggerComponent exec={() => props.onClick()} />
+          <props.triggerComponent exec={props.onClick} />
         </Box>
       ) : (
         <Button
           name='Execute Button'
-          onClick={props.onClick}
+          onClick={() => props.onClick()}
           sx={{
             mb: 2,
             color: 'black.main',
