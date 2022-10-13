@@ -16,7 +16,7 @@ export type FetchingUiProps<ResultProps = any, ExecProps = any> = {
   component?: (props: { result: ResultProps }) => any
   loadingLabel?: string
   triggerLabel?: string
-  triggerComponent?(props: { exec: (props: ExecProps) => any })
+  triggerComponent?: (props: { exec: (props: ExecProps) => any }) => any
 }
 
 export default function FetchingUi<ResultProps = any, ExecProps = any>(
