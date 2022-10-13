@@ -9,10 +9,10 @@ import ReactJson from './ReactJson/ReactJson'
 import JSONToTS from './JSONToTS/JSONToTS'
 
 export type FetchingUiProps<ResultProps = any, ExecProps = any> = {
-  onClick: any
-  loading: any
-  error: any
-  result: ResultProps
+  onClick?: any
+  loading?: any
+  error?: any
+  result?: ResultProps
   loadingLabel?: string
   triggerLabel?: string
   component?: (props: { result: ResultProps }) => any
