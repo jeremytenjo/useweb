@@ -89,7 +89,7 @@ const withTriggerComponent: FetchingUiProps = {
   },
   triggerComponent: ({ exec }) => (
     <div>
-      <button onClick={exec}>exec</button>
+      <button onClick={() => exec({ newdata: 'hello' })}>exec</button>
     </div>
   ),
 }
