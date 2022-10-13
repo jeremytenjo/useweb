@@ -67,6 +67,7 @@ export const StringResult = {
   args: variantArgs,
 }
 
+// use to show a component with the result data
 const withComponent: FetchingUiProps = {
   ...defaultArgs,
   result: {
@@ -80,6 +81,7 @@ export const WithComponent = {
   args: withComponent,
 }
 
+// use to trigger exec from another source, file input, other button, etc
 const withTriggerComponent: FetchingUiProps = {
   ...defaultArgs,
   result: {

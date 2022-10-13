@@ -33,31 +33,31 @@ export default function FetchingUi<ResultProps = any, ExecProps = any>(
 
   return (
     <Box sx={{ p: 2 }}>
-      {props.triggerComponent && (
+      {props.triggerComponent ? (
         <Box sx={{ mb: 2 }}>
           <props.triggerComponent exec={props.onClick} />
         </Box>
-      )}
-
-      <Button
-        name='Execute Button'
-        onClick={props.onClick}
-        sx={{
-          mb: 2,
-          color: 'black.main',
-          backgroundColor: 'white.main',
-          boxShadow:
-            '0px 17px 80px rgba(0, 0, 0, 0.07), 0px 2.12866px 10.0172px rgba(0, 0, 0, 0.035)',
-          '&:hover': {
+      ) : (
+        <Button
+          name='Execute Button'
+          onClick={props.onClick}
+          sx={{
+            mb: 2,
+            color: 'black.main',
+            backgroundColor: 'white.main',
             boxShadow:
               '0px 17px 80px rgba(0, 0, 0, 0.07), 0px 2.12866px 10.0172px rgba(0, 0, 0, 0.035)',
-            backgroundColor: 'white.main',
-          },
-        }}
-        variant='contained'
-      >
-        {props.triggerLabel || 'Execute'}
-      </Button>
+            '&:hover': {
+              boxShadow:
+                '0px 17px 80px rgba(0, 0, 0, 0.07), 0px 2.12866px 10.0172px rgba(0, 0, 0, 0.035)',
+              backgroundColor: 'white.main',
+            },
+          }}
+          variant='contained'
+        >
+          {props.triggerLabel || 'Execute'}
+        </Button>
+      )}
 
       {props.loading && (
         <Box sx={{ width: '100%', mb: 2 }}>

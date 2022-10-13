@@ -1,6 +1,6 @@
 {
   "name": "@useweb/async-tester",
-  "version": "2.20.0",
+  "version": "2.21.0",
   "main": "./build/index.js",
   "author": "Jeremy Tenjo",
   "types": "./build/types/index.d.ts",
@@ -30,7 +30,7 @@
     "react-json-view": "^1.21.3"
   },
   "dependencies": {
-    "@useweb/fetching-ui": "6.0.2",
+    "@useweb/fetching-ui": "6.1.0",
     "@useweb/use-async": "^4.4.2"
   }
 }
