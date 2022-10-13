@@ -40,7 +40,7 @@ export default function FetchingUi<ResultProps = any, ExecProps = any>(
       ) : (
         <Button
           name='Execute Button'
-          onClick={() => props.onClick()}
+          onClick={() => props.onClick(undefined)}
           sx={{
             mb: 2,
             color: 'black.main',
