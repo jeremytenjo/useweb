@@ -21,7 +21,7 @@ export default async function task<ResultProps = any>(
 
     if (errorInResult) {
       throw new Error(
-        `Code: ${potentialVars.error?.code} - Message: ${potentialVars.error?.message} ${errorInResult}`,
+        `Code: ${potentialVars.error?.code} - Message: ${potentialVars.error?.message}`,
       )
     }
 
