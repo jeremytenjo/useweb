@@ -59,7 +59,9 @@ export default function PixelPerfect(props: PixelPerfectProps) {
 
   return !hide ? (
     <Box data-id='PixelPerfect' sx={wrapperStyles}>
-      {file.result?.src && <img src={file.result.src} style={imgStyles as any} />}
+      {Boolean(file.result?.src) && (
+        <img src={file?.result.src} style={imgStyles as any} />
+      )}
     </Box>
   ) : null
 }
