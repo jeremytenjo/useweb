@@ -58,9 +58,9 @@ export default function useRemove<DataSchema>(
   const remove = useAsync({
     fn: fetcher,
     onResult: (result: RemoverProps<DataSchema>) => {
-      updateData(result.latestData)
+      updateData({ newData: result.latestData })
       onRemove(result)
-      onChange(result.latestData)
+      onChange({ latestData: result.latestData })
     },
     onError: (error) => {
       onRemoveError(error)

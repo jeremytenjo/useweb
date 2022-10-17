@@ -65,9 +65,9 @@ export default function useUpdate<DataSchema>(
   const update = useAsync({
     fn: fetcher,
     onResult: (result: UpdaterProps<DataSchema>) => {
-      updateData(result.latestData)
+      updateData({ newData: result.latestData })
       onUpdate(result)
-      onChange(result.latestData)
+      onChange({ latestData: result.latestData })
     },
     onLoading: (loading) => {
       onUpdateLoading(loading)

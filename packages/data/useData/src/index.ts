@@ -23,11 +23,11 @@ export { default as prefetch } from './helpers/prefetch/prefetch'
 
 export type UseDataProps<DataSchema> = {
   id: string | undefined
-  defaultData?: any
+  defaultData?: DataSchema[]
   onlyLocalStorage?: boolean | undefined
   enableLocalStorage?: boolean | undefined
-  onChange?: (latestData: any) => any
-  get?: GetOptions
+  onChange?: ({ latestData }: { latestData: DataSchema[] | undefined }) => any
+  get?: GetOptions<DataSchema>
   create?: CreateOptions<DataSchema>
   remove?: RemoveOptions<DataSchema>
   update?: UpdateOptions<DataSchema>
@@ -46,7 +46,7 @@ export type HandlerPayloadType<DataSchema> = {
   onlyLocalStorage: UseDataProps<DataSchema>['onlyLocalStorage']
   enableLocalStorage: UseDataProps<DataSchema>['enableLocalStorage']
   data: DataSchema[]
-  updateData: (newData: any) => void
+  updateData: ({ newData }: { newData: DataSchema[] | undefined }) => void
   onChange?: UseDataProps<DataSchema>['onChange']
 }
 

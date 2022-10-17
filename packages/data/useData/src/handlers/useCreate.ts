@@ -99,9 +99,9 @@ export default function useCreate<DataSchema>(
   const create = useAsync({
     fn: fetcher,
     onResult: (result: CreatorProps<DataSchema>) => {
-      updateData(result.latestData)
+      updateData({ newData: result.latestData })
       onCreate(result)
-      onChange(result.latestData)
+      onChange({ latestData: result.latestData })
     },
     onError: (error) => {
       onCreateError(error)

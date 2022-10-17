@@ -11,10 +11,10 @@ export type LocalStorageOptionsTypes = {
   removeFunction?: (options: { key: string }) => void
 }
 
-export type GetOptions = {
-  fetcher?: (payload?: any) => any[] | Promise<any[]>
+export type GetOptions<DataSchema> = {
+  fetcher?: (payload?: any) => DataSchema[] | Promise<DataSchema[]>
   fetcherPayload?: any
-  onGet?: (result: any) => void
+  onGet?: (result: DataSchema[]) => void
   onGetError?: (error: any) => void
   getOnMount?: boolean
   localStorageOptions?: LocalStorageOptionsTypes
@@ -26,7 +26,7 @@ export type GetReturn<DataSchema> = {
   fetching: boolean
   error: Error
   exec: () => void
-  update: (newData: any) => void
+  update: ({ newData }: { newData: DataSchema[] | undefined }) => any
   fetchingNewData: boolean
 }
 
@@ -45,7 +45,7 @@ export default function useGet<DataSchema>(
     onGetError = () => null,
     getOnMount = true,
     localStorageOptions,
-  }: GetOptions = {},
+  }: GetOptions<DataSchema> = {},
 ): GetReturn<DataSchema> {
   // SWR
   const swrKey = (prefix = '') => (getOnMount && id ? formatKey(prefix + id) : null)
@@ -70,7 +70,7 @@ export default function useGet<DataSchema>(
     onSuccess: (data) => {
       enableLocalStorage && !onlyLocalStorage && localStorageData.update(data)
       onGet(data)
-      onChange(data)
+      onChange({ latestData: data })
     },
     onError: (error) => {
       onGetError(error)
@@ -82,7 +82,7 @@ export default function useGet<DataSchema>(
   })
 
   // Functions
-  const update = (newData = []) => {
+  const update = ({ newData = [] }: { newData: DataSchema[] | undefined }) => {
     enableLocalStorage && localStorageData.update(newData)
 
     if (id) {
