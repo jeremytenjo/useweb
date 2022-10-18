@@ -64,7 +64,7 @@ export default function Textarea({
           transition: '0.2s',
           py: 1,
           border: '2px solid white',
-          borderColor: 'grey.light',
+          borderColor: 'transparent',
           gridAutoFlow: 'column',
           justifyContent: 'space-between',
           alignItems: 'center',
@@ -88,6 +88,7 @@ export default function Textarea({
             border: 'none',
             fontSize: '16px',
             minWidth: 'fill-available',
+            backgroundColor: 'transparent',
           }}
           {...textareaProps}
         />
