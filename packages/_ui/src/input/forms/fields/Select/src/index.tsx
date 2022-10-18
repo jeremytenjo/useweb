@@ -22,18 +22,19 @@ export default function Select({
   name,
   label,
   options = [],
-  defaultValue = 1,
+  defaultValue,
   sx = {},
   onChange: hookOnChange,
   muiSelectProps = {},
 }: SelectProps) {
   const formContext = useFormContext()
+  const defaultSelectedOption = defaultValue || options?.[0]?.value
 
   return (
     <Controller
       name={name}
       control={formContext.control}
-      defaultValue={defaultValue}
+      defaultValue={defaultSelectedOption}
       render={({ field: { onChange, value, ref } }) => (
         <MuiSelect
           ref={ref}
