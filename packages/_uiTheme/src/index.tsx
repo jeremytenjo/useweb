@@ -12,7 +12,8 @@ import createThemeFunction, {
   type ComponentsProps as ComponentsPropsD,
 } from './createTheme'
 
-export type ComponentDefaultsProps = ComponentProps
+export type ComponentDefaultsProps<ComponentPropsTypes> =
+  ComponentProps<ComponentPropsTypes>
 export type CreateThemeProps = CreateThemePropsD
 export type ComponentsProps = ComponentsPropsD
 

@@ -5,8 +5,8 @@ import {
 } from '@mui/material/styles'
 import { type BoxProps } from '@mui/material/Box'
 
-export type ComponentProps = {
-  defaultProps?: any
+export type ComponentProps<ComponentPropsTypes = any> = {
+  defaultProps?: ComponentPropsTypes
   styleOverrides?:
     | {
         root?: BoxProps['sx']
