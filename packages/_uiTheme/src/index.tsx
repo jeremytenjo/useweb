@@ -1,4 +1,4 @@
-import React, { createContext, useContext } from 'react'
+import React, { createContext, useContext, useMemo } from 'react'
 import CssBaseline from '@mui/material/CssBaseline'
 import {
   ThemeProvider as MuiThemeProvider,
@@ -72,13 +72,29 @@ export const createTheme = createThemeFunction
 
 // Utils
 
+type UseComponentUiThemeProps<PropsSchema> = {
+  componentName: string
+  defaultProps: PropsSchema
+}
+
+export function useComponentUiTheme<PropsSchema>(
+  props: UseComponentUiThemeProps<PropsSchema>,
+): GetComponentOverridesReturn<PropsSchema> {
+  const uiTheme = useTheme()
+  const componentData = useMemo(() => {
+    return getComponentOverrides({ uiTheme, ...props })
+  }, [props.componentName, props.defaultProps])
+
+  return componentData
+}
+
 type GetComponentOverridesProps<PropsSchema> = {
   uiTheme: UiThemeProviderReturn
   componentName: string
   defaultProps: PropsSchema
 }
 
-export function getComponentOverrides<PropsSchema>(
+function getComponentOverrides<PropsSchema>(
   props: GetComponentOverridesProps<PropsSchema>,
 ): GetComponentOverridesReturn<PropsSchema> {
   const themeStyleOverrides: any =
