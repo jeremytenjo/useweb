@@ -1,5 +1,9 @@
 import { useEffect } from 'react'
-import { onAuthStateChanged, signOut as signOutFromFirebase } from 'firebase/auth'
+import {
+  onAuthStateChanged,
+  signOut as signOutFromFirebase,
+  type Auth as AuthInterface,
+} from 'firebase/auth'
 import create from 'zustand'
 import useAsync from '@useweb/use-async'
 
@@ -13,14 +17,14 @@ const useAuthStore = create<StoreTypes>((set) => ({
   setUser: (newValue) => set(() => ({ user: newValue })),
 }))
 
-export type UseFirebaseAuthProps = {
-  auth: any
+export type UseFirebaseAuthProps<SignInFetcherReturn> = {
+  auth: AuthInterface
   signInFetcher: () => any
-  onSignIn?: (result?: any) => any
-  onSignInLoading?: (loading?: boolean) => any
-  onSignInError?: (error?: any) => any
+  onSignIn?: (props: { result: SignInFetcherReturn }) => any
+  onSignInLoading?: (props: { loading: boolean }) => any
+  onSignInError?: (props: { error: any }) => any
   onSignOut?: () => any
-  onAuthChange?: (authState: any) => any
+  onAuthChange?: (props: { authState: any }) => any
 }
 
 /**
@@ -28,23 +32,21 @@ export type UseFirebaseAuthProps = {
  *
  * [Firebase Auth docs](https://firebase.google.com/docs/auth/web/start)
  */
-export default function useFirebaseAuth(
-  {
-    auth,
-    signInFetcher,
-    onSignIn = () => null,
-    onSignInLoading = () => null,
-    onSignInError = () => null,
-    onSignOut = () => null,
-    onAuthChange = () => null,
-  }: UseFirebaseAuthProps = { auth: null, signInFetcher: () => undefined },
-) {
+export default function useFirebaseAuth<SignInFetcherReturn>({
+  auth,
+  signInFetcher,
+  onSignIn = () => null,
+  onSignInLoading = () => null,
+  onSignInError = () => null,
+  onSignOut = () => null,
+  onAuthChange = () => null,
+}: UseFirebaseAuthProps<SignInFetcherReturn>) {
   const authStore = useAuthStore()
 
   useEffect(() => {
     if (auth) {
       const cleanOnAuthStateChanged = onAuthStateChanged(auth, (user) => {
-        onAuthChange(user)
+        onAuthChange({ authState: user })
         if (user) authStore.setUser(user)
         else {
           authStore.setUser(false)
@@ -60,13 +62,13 @@ export default function useFirebaseAuth(
   const signIn = useAsync({
     fn: signInFetcher,
     onResult: (result) => {
-      onSignIn(result)
+      onSignIn({ result })
     },
     onLoading: (loading) => {
-      onSignInLoading(loading)
+      onSignInLoading({ loading })
     },
     onError: (error) => {
-      onSignInError(error)
+      onSignInError({ error })
     },
   })
 
@@ -78,7 +80,7 @@ export default function useFirebaseAuth(
   }
 
   return {
-    user: authStore.user,
+    user: authStore?.user as SignInFetcherReturn,
     signIn,
     signOut,
     auth,
