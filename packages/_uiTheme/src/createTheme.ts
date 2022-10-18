@@ -34,28 +34,23 @@ const getComponents = ({ themeComponents = {} as ComponentsProps }) => {
   // List of component that use @mui/material/* internally
   const componentsWithMuiPrefix = {}
   for (const [key, value] of Object.entries(themeComponents)) {
-    const isMuiComponent = muiComponents.includes(key)
-    const name = isMuiComponent ? `Mui${key}` : key
+    const name = getComponentName({ name: key })
     componentsWithMuiPrefix[name] = value
   }
   return componentsWithMuiPrefix
 }
 
-// Component list
-export type ComponentsProps = {
-  CssBaseline?: ComponentProps
-  Button?: ComponentProps
-  Dialog?: ComponentProps
-  Box?: ComponentProps
-  IconButton?: ComponentProps
-  Alert?: ComponentProps
-  LinearProgress?: ComponentProps
-  Modal?: ComponentProps
-  MenuItem?: ComponentProps
-  Select?: ComponentProps
-  TextField?: ComponentProps
-  Link?: ComponentProps
-  Textarea?: ComponentProps
+// Component list generated from muiComponents array
+export type ComponentsProps = ObjectFromList<typeof muiComponents, ComponentProps>
+type ObjectFromList<T extends ReadonlyArray<string>, V = string> = {
+  [K in T extends ReadonlyArray<infer U> ? U : never]?: V
+}
+
+export const getComponentName = ({ name }) => {
+  const isMuiComponent = muiComponents.includes(name)
+  const componentName = isMuiComponent ? `Mui${name}` : name
+
+  return componentName
 }
 
 // List of component that export @mui/material/* internally
@@ -71,4 +66,4 @@ const muiComponents = [
   'MenuItem',
   'Select',
   'TextField',
-]
+] as const

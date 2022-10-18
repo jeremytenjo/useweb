@@ -1,6 +1,6 @@
 {
   "name": "@useweb/ui-theme",
-  "version": "1.0.2",
+  "version": "1.2.0",
   "description": "Customize @useweb/ui",
   "main": "./build/index.js",
   "author": "Jeremy Tenjo",

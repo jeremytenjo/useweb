@@ -2,7 +2,7 @@ import React, { type ReactElement, useRef } from 'react'
 import Box, { type BoxProps } from '@mui/material/Box'
 import IconButton from '@mui/material/IconButton'
 import { useFormContext, type RegisterOptions } from 'react-hook-form'
-import useUiTheme from '@useweb/ui-theme'
+import useUiTheme, { getComponentOverrides } from '@useweb/ui-theme'
 
 import Text from '../../../../../dataDisplay/Text/src'
 
@@ -33,14 +33,12 @@ export type TextfieldProps = {
 export default function TextField(defaultProps: TextfieldProps) {
   const inputRef = useRef<any>(null)
   const uiTheme = useUiTheme()
-  const themeStyleOverrides: any =
-    uiTheme?.theme?.components?.MuiTextField?.styleOverrides?.root || {}
-  const themeDefaultProps: any =
-    uiTheme?.theme?.components?.MuiTextField?.defaultProps || {}
-  const props: TextfieldProps = {
-    ...themeDefaultProps,
-    ...defaultProps,
-  }
+
+  const { props, themeStyleOverrides } = getComponentOverrides<TextfieldProps>({
+    uiTheme,
+    defaultProps,
+    componentName: 'TextField',
+  })
 
   const {
     register,

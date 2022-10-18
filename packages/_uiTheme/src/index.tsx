@@ -6,6 +6,7 @@ import {
 } from '@mui/material/styles'
 
 import createThemeFunction, {
+  getComponentName,
   type ComponentProps,
   type CreateThemeProps as CreateThemePropsD,
   type ComponentsProps as ComponentsPropsD,
@@ -68,3 +69,35 @@ export default useTheme
 
 // user creates theme and passes it to ThemeProvider
 export const createTheme = createThemeFunction
+
+// Utils
+
+type GetComponentOverridesProps<PropsSchema> = {
+  uiTheme: UiThemeProviderReturn
+  componentName: string
+  defaultProps: PropsSchema
+}
+
+export function getComponentOverrides<PropsSchema>(
+  props: GetComponentOverridesProps<PropsSchema>,
+): GetComponentOverridesReturn<PropsSchema> {
+  const themeStyleOverrides: any =
+    props.uiTheme?.theme?.components?.[getComponentName({ name: props.componentName })]
+      ?.styleOverrides?.root || {}
+
+  const themeDefaultProps: any =
+    props.uiTheme?.theme?.components?.[getComponentName({ name: props.componentName })]
+      ?.defaultProps || {}
+
+  const returnProps = {
+    ...themeDefaultProps,
+    ...(props.defaultProps || {}),
+  }
+
+  return { props: returnProps, themeStyleOverrides }
+}
+
+type GetComponentOverridesReturn<PropsSchema> = {
+  props: PropsSchema
+  themeStyleOverrides: object
+}
