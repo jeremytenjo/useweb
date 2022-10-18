@@ -53,4 +53,5 @@ module.exports = [
   '../../packages/utils/browser/InView/stories/InView.stories.tsx',
   '../../packages/utils/browser/pullToRefresh/usePullToRefresh/stories/stories.tsx',
   '../../packages/utils/design/PixelPerfect/stories/PixelPerfect.stories.tsx',
+  '../../packages/utils/logging/task/stories/task.stories.tsx',
 ]

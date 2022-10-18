@@ -4,7 +4,7 @@ import Button from '@mui/material/Button'
 
 import TextField from '../../fields/Textfield/src'
 import Textarea from '../../fields/Textarea/src'
-import Select from '../../fields/Select/src'
+import Select, { OptionProps } from '../../fields/Select/src'
 
 import { Form } from './component'
 import Docs from './Form.docs'
@@ -25,7 +25,7 @@ const Template = () => {
     console.log(values)
   }
 
-  const options = [
+  const options: OptionProps[] = [
     {
       label: 'Season 1',
       value: 1,
@@ -33,12 +33,17 @@ const Template = () => {
     {
       label: 'Season 2',
       value: 2,
+      disabled: true,
+    },
+    {
+      label: 'Season 3',
+      value: 3,
     },
   ]
 
   return (
     <>
-      <Form onSubmit={onSubmit}>
+      <Form onSubmit={onSubmit} sx={{ display: 'grid', gap: 2, width: '400px' }}>
         <TextField name='test-textfield' />
         <Textarea name='test-Textarea' />
         <Select label='Season' name='selected_season' options={options} />

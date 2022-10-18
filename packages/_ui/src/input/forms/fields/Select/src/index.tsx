@@ -1,18 +1,21 @@
 import React from 'react'
-import MenuItem from '@mui/material/MenuItem'
-import MuiSelect from '@mui/material/Select'
+import MenuItem, { type MenuItemProps } from '@mui/material/MenuItem'
+import MuiSelect, { type SelectProps as MuiSelectProps } from '@mui/material/Select'
 import { Controller, useFormContext } from 'react-hook-form'
+
+export type OptionProps = {
+  label: string
+  value: string | number
+} & MenuItemProps
 
 export type SelectProps = {
   name: string
   label: string
-  options: {
-    label: string
-    value: string | number
-  }[]
+  options: OptionProps[]
   defaultValue?: string | number
   sx?: object
   onChange?: (value: any) => any
+  muiSelectProps?: MuiSelectProps
 }
 
 export default function Select({
@@ -22,6 +25,7 @@ export default function Select({
   defaultValue = 1,
   sx = {},
   onChange: hookOnChange,
+  muiSelectProps = {},
 }: SelectProps) {
   const formContext = useFormContext()
 
@@ -41,10 +45,11 @@ export default function Select({
             onChange(data)
             hookOnChange && hookOnChange(data)
           }}
-          sx={sx}
+          sx={{ ...defaultSx, ...sx }}
+          {...muiSelectProps}
         >
           {options.map((o) => (
-            <MenuItem key={o.value} value={o.value}>
+            <MenuItem {...o} key={o.value}>
               {o.label}
             </MenuItem>
           ))}
@@ -52,4 +57,13 @@ export default function Select({
       )}
     />
   )
+}
+
+const defaultSx = {
+  '& legend': {
+    display: 'none',
+  },
+  '& fieldset': {
+    top: 0,
+  },
 }
