@@ -17,7 +17,9 @@ export default async function generateCodeFromFigma(props: GenerateCodeFromFigma
   })
 
   const pageName = res.document.name
-  console.log(`Generating code for ${pageName} page`)
+  console.log(
+    `Generating code for ${pageName} page from https://www.figma.com/file/${props.figmaFileId}`,
+  )
   const pageContainers = res.document.children
 
   pageContainers.forEach((pageContainer) => {
