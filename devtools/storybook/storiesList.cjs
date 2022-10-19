@@ -4,6 +4,7 @@
  */
 
 module.exports = [
+  '../../packages/_ui/src/dataDisplay/Carousel/stories/Carousel.stories.tsx',
   '../../packages/_ui/src/dataDisplay/List/stories/List.stories.tsx',
   '../../packages/_ui/src/feedback/Alert/stories/Alert.stories.tsx',
   '../../packages/_ui/src/feedback/Dialog/stories/Dialog.stories.tsx',

@@ -22,6 +22,7 @@
     "next": "^12.0.0",
     "react": "^18.0.0",
     "react-dom": "^18.0.0",
+    "embla-carousel-react": "^7.0.3",
     "react-hook-form": "^7.0.0",
     "ts-toolbelt": "^9.6.0"
   },
@@ -30,6 +31,7 @@
     "@emotion/styled": "^11.0.0",
     "@mui/material": "^5.0.0",
     "@mui/system": "^5.0.0",
+    "embla-carousel-react": "^7.0.3",
     "@useweb/compiler": "^2.6.0",
     "@useweb/flatten-object": "^1.0.1",
     "@useweb/object-to-array": "^1.0.0",
