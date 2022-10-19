@@ -1,11 +1,13 @@
 import React from 'react'
 import Box from '@mui/material/Box'
+// https://www.embla-carousel.com/examples/basic/
 import useEmblaCarousel, { type EmblaOptionsType } from 'embla-carousel-react'
 
 export type CarouselProps = EmblaOptionsType & {
   leftComponent?: any
 }
 
+// https://codesandbox.io/s/embla-carousel-default-react-88p7h?file=/src/js/EmblaCarousel.js
 export default function Carousel(props: CarouselProps) {
   const [emblaRef] = useEmblaCarousel(props)
 
