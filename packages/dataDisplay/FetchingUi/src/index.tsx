@@ -32,7 +32,18 @@ export default function FetchingUi<ResultProps = any, ExecProps = any>(
   }
 
   return (
-    <Box sx={{ p: 2 }}>
+    <Box
+      data-id='FetchingUI'
+      sx={{
+        p: 2,
+        height: {
+          md: '100vh',
+        },
+        overflow: {
+          md: 'hidden',
+        },
+      }}
+    >
       {props.triggerComponent ? (
         <Box sx={{ mb: 2 }}>
           <props.triggerComponent exec={props.onClick} />
@@ -85,10 +96,23 @@ export default function FetchingUi<ResultProps = any, ExecProps = any>(
             xs: 'row',
             md: 'column',
           },
+          gridTemplateColumns: {
+            md: '50%',
+          },
         }}
       >
         {!!props.result && (
-          <div>
+          <Box
+            sx={{
+              overflow: 'auto',
+              height: {
+                md: '100vh',
+              },
+              paddingBottom: {
+                md: '50px',
+              },
+            }}
+          >
             <Tabs value={value} onChange={handleChange} aria-label='Fetching UI Tabs'>
               <Tab label='Results' />
               {showTSTypesTab && <Tab label='Result TS Types' />}
@@ -105,7 +129,7 @@ export default function FetchingUi<ResultProps = any, ExecProps = any>(
                 <JSONToTS json={props.result} />
               </TabPanel>
             )}
-          </div>
+          </Box>
         )}
 
         {props.component && props.result && (
