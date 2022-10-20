@@ -114,6 +114,9 @@ export default function FetchingUi<ResultProps = any, ExecProps = any>(
               paddingBottom: {
                 md: '50px',
               },
+              '& .object-key-val': {
+                overflow: 'auto',
+              },
             }}
           >
             <Tabs value={value} onChange={handleChange} aria-label='Fetching UI Tabs'>
