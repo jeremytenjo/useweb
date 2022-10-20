@@ -1,6 +1,6 @@
 {
   "name": "@useweb/use-download-from-url",
-  "version": "2.1.0",
+  "version": "2.2.0",
   "main": "./build/index.js",
   "author": "Jeremy Tenjo",
   "types": "./build/types/index.d.ts",
@@ -19,7 +19,7 @@
     "@useweb/compiler": "2.7.0"
   },
   "dependencies": {
-    "@useweb/use-async": "^4.1.0",
+    "@useweb/use-async": "6.0.0",
     "js-file-downloader": "^1.1.24"
   }
 }

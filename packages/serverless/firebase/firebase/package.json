@@ -1,6 +1,6 @@
 {
   "name": "@useweb/firebase-builder",
-  "version": "7.0.0",
+  "version": "7.1.0",
   "author": "Jeremy Tenjo",
   "type": "module",
   "private": true,
@@ -25,7 +25,7 @@
   },
   "dependencies": {
     "@useweb/array-db": "^0.6.0",
-    "@useweb/use-async": "^4.2.0",
+    "@useweb/use-async": "6.0.0",
     "@useweb/use-local-storage": "2.3.2"
   }
 }
