@@ -12,16 +12,16 @@ export type UseAsyncUiComponentProps<ResultSchema> = {
   error: CommonProps & { error: any }
 }
 
-export type UseAsyncUiProps<ResultSchema, ExecPayload> = {
-  asyncFunctionVariable: UseAsyncReturn<ResultSchema, ExecPayload>
+export type UseAsyncUiProps<ExecPayload, ResultSchema> = {
+  asyncFunctionVariable: UseAsyncReturn<ExecPayload, ResultSchema>
   result: React.FunctionComponent<UseAsyncUiComponentProps<ResultSchema>['result']>
   loading: React.FunctionComponent<UseAsyncUiComponentProps<ResultSchema>['loading']>
   error: React.FunctionComponent<UseAsyncUiComponentProps<ResultSchema>['error']>
   commonProps?: object
 }
 
-export default function UseAsyncUi<ResultSchema, ExecPayload>(
-  props: UseAsyncUiProps<ResultSchema, ExecPayload>,
+export default function UseAsyncUi<ExecPayload, ResultSchema>(
+  props: UseAsyncUiProps<ExecPayload, ResultSchema>,
 ) {
   const commonPayload: CommonProps = {
     exec: props.asyncFunctionVariable.exec,

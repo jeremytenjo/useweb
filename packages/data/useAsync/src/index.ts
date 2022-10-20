@@ -1,9 +1,7 @@
 import { useState, useCallback, useEffect } from 'react'
 
-export type UseAsyncProps<ResultSchema = any, ExecPayload = any> = {
-  fn: (
-    props: ExecPayload | undefined,
-  ) => any | ((props: ExecPayload | undefined) => Promise<any>)
+export type UseAsyncProps<ExecPayload = any, ResultSchema = any> = {
+  fn: (props: ExecPayload) => any | ((props: ExecPayload) => Promise<any>)
   autoExec?: boolean
   defaultData?: ResultSchema
   defaultPayload?: ExecPayload
@@ -13,7 +11,7 @@ export type UseAsyncProps<ResultSchema = any, ExecPayload = any> = {
   onLoading?: (loading: boolean) => any
 }
 
-export type UseAsyncReturn<ResultSchema = any, ExecPayload = any> = {
+export type UseAsyncReturn<ExecPayload = any, ResultSchema = any> = {
   loading: boolean
   error: any
   result: ResultSchema
@@ -26,7 +24,7 @@ export type UseAsyncReturn<ResultSchema = any, ExecPayload = any> = {
  * fn
  * })
  */
-export default function useAsync<ResultSchema, ExecPayload>({
+export default function useAsync<ExecPayload, ResultSchema>({
   fn,
   autoExec,
   defaultData,
@@ -35,7 +33,7 @@ export default function useAsync<ResultSchema, ExecPayload>({
   onResult,
   onError,
   onLoading,
-}: UseAsyncProps<ResultSchema, ExecPayload>): UseAsyncReturn<ResultSchema, ExecPayload> {
+}: UseAsyncProps<ExecPayload, ResultSchema>): UseAsyncReturn<ExecPayload, ResultSchema> {
   const [result, setResult] = useState<ResultSchema>(defaultData as ResultSchema)
   const [loading, setLoading] = useState(Boolean(autoExec))
   const [error, setError] = useState(null)
