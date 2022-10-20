@@ -99,6 +99,9 @@ export default function FetchingUi<ResultProps = any, ExecProps = any>(
           gridTemplateColumns: {
             md: '50%',
           },
+          gap: {
+            md: '20px',
+          },
         }}
       >
         {!!props.result && (
@@ -133,7 +136,15 @@ export default function FetchingUi<ResultProps = any, ExecProps = any>(
         )}
 
         {props.component && props.result && (
-          <Box sx={{ mt: '20px' }}>
+          <Box
+            sx={{
+              mt: '20px',
+              overflow: 'auto',
+              height: {
+                md: '100vh',
+              },
+            }}
+          >
             <props.component result={props.result} />{' '}
           </Box>
         )}
