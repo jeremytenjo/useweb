@@ -31,6 +31,8 @@ export default function FetchingUi<ResultProps = any, ExecProps = any>(
     setValue(newValue)
   }
 
+  const showComponent = props.component && props.result
+
   return (
     <Box
       data-id='FetchingUI'
@@ -94,10 +96,10 @@ export default function FetchingUi<ResultProps = any, ExecProps = any>(
           display: 'grid',
           gridAutoFlow: {
             xs: 'row',
-            md: 'column',
+            md: showComponent ? 'column' : 'row',
           },
           gridTemplateColumns: {
-            md: '50%',
+            md: showComponent ? '50%' : '100%',
           },
           gap: {
             md: '20px',
@@ -138,7 +140,7 @@ export default function FetchingUi<ResultProps = any, ExecProps = any>(
           </Box>
         )}
 
-        {props.component && props.result && (
+        {showComponent && (
           <Box
             sx={{
               mt: '20px',
