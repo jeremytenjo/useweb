@@ -50,7 +50,7 @@ const Template = () => {
         trigger error
       </button>
 
-      <UseAsyncUi<ResultSchema, ExecProps>
+      <UseAsyncUi<ExecProps, ResultSchema>
         asyncFunctionVariable={getMovies}
         result={({ result }) => {
           return <div>{JSON.stringify(result, null, 2)}</div>;
