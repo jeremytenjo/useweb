@@ -29,12 +29,8 @@ export type RemoveReturn = Object.P.Update<
   (props: ExecProps) => any
 >
 
-export default function useRemove<DataSchema, FetcherPayloadProps extends object>(
-  {
-    data = [],
-    updateData,
-    onChange = () => null,
-  }: HandlerPayloadType<DataSchema, FetcherPayloadProps>,
+export default function useRemove<DataSchema>(
+  { data = [], updateData, onChange = () => null }: HandlerPayloadType<DataSchema>,
   {
     remover = () => null,
     onRemove = () => null,

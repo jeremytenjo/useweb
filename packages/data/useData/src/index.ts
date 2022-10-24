@@ -21,7 +21,7 @@ export type RemoverProps<DataSchema> = Remover<DataSchema>
 
 export { default as prefetch } from './helpers/prefetch/prefetch'
 
-export type UseDataProps<DataSchema, FetcherPayloadProps extends object> = {
+export type UseDataProps<DataSchema, FetcherPayloadProps extends object = any> = {
   id: string | undefined
   defaultData?: DataSchema[]
   onlyLocalStorage?: boolean | undefined
@@ -40,7 +40,7 @@ export type UseDataReturn<DataSchema> = {
   remove: RemoveReturn
 }
 
-export type HandlerPayloadType<DataSchema, FetcherPayloadProps extends object> = {
+export type HandlerPayloadType<DataSchema, FetcherPayloadProps extends object = any> = {
   id: UseDataProps<DataSchema, FetcherPayloadProps>['id']
   defaultData: UseDataProps<DataSchema, FetcherPayloadProps>['defaultData']
   onlyLocalStorage: UseDataProps<DataSchema, FetcherPayloadProps>['onlyLocalStorage']
@@ -79,9 +79,9 @@ export default function useData<
   handlerPayload.updateData = get.update
   handlerPayload.data = get.data
 
-  const create = useCreate<DataSchema, FetcherPayloadProps>(handlerPayload, createOptions)
-  const update = useUpdate<DataSchema, FetcherPayloadProps>(handlerPayload, updateOptions)
-  const remove = useRemove<DataSchema, FetcherPayloadProps>(handlerPayload, removeOptions)
+  const create = useCreate<DataSchema>(handlerPayload, createOptions)
+  const update = useUpdate<DataSchema>(handlerPayload, updateOptions)
+  const remove = useRemove<DataSchema>(handlerPayload, removeOptions)
 
   return {
     get,

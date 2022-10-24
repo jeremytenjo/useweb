@@ -30,12 +30,12 @@ export type UpdateReturn<DataSchema> = Object.P.Update<
   (props: ExecProps<DataSchema>) => any
 >
 
-export default function useUpdate<DataSchema, FetcherPayloadProps extends object>(
+export default function useUpdate<DataSchema>(
   {
     data: allData = [],
     updateData,
     onChange = () => null,
-  }: HandlerPayloadType<DataSchema, FetcherPayloadProps>,
+  }: HandlerPayloadType<DataSchema>,
   {
     updater = () => null,
     onUpdate = () => null,
