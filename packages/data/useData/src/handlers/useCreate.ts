@@ -41,12 +41,12 @@ export type CreateReturn<DataSchema> = Object.P.Update<
   (props: ExecProps<DataSchema>) => any
 >
 
-export default function useCreate<DataSchema>(
+export default function useCreate<DataSchema, FetcherPayloadProps extends object>(
   {
     updateData,
     data: allData = [],
     onChange = () => null,
-  }: HandlerPayloadType<DataSchema>,
+  }: HandlerPayloadType<DataSchema, FetcherPayloadProps>,
   {
     creator,
     onCreate = () => null,

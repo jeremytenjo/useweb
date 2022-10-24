@@ -21,13 +21,13 @@ export type RemoverProps<DataSchema> = Remover<DataSchema>
 
 export { default as prefetch } from './helpers/prefetch/prefetch'
 
-export type UseDataProps<DataSchema> = {
+export type UseDataProps<DataSchema, FetcherPayloadProps extends object> = {
   id: string | undefined
   defaultData?: DataSchema[]
   onlyLocalStorage?: boolean | undefined
   enableLocalStorage?: boolean | undefined
   onChange?: ({ latestData }: { latestData: DataSchema[] | undefined }) => any
-  get?: GetOptions<DataSchema>
+  get?: GetOptions<DataSchema, FetcherPayloadProps>
   create?: CreateOptions<DataSchema>
   remove?: RemoveOptions<DataSchema>
   update?: UpdateOptions<DataSchema>
@@ -40,14 +40,14 @@ export type UseDataReturn<DataSchema> = {
   remove: RemoveReturn
 }
 
-export type HandlerPayloadType<DataSchema> = {
-  id: UseDataProps<DataSchema>['id']
-  defaultData: UseDataProps<DataSchema>['defaultData']
-  onlyLocalStorage: UseDataProps<DataSchema>['onlyLocalStorage']
-  enableLocalStorage: UseDataProps<DataSchema>['enableLocalStorage']
+export type HandlerPayloadType<DataSchema, FetcherPayloadProps extends object> = {
+  id: UseDataProps<DataSchema, FetcherPayloadProps>['id']
+  defaultData: UseDataProps<DataSchema, FetcherPayloadProps>['defaultData']
+  onlyLocalStorage: UseDataProps<DataSchema, FetcherPayloadProps>['onlyLocalStorage']
+  enableLocalStorage: UseDataProps<DataSchema, FetcherPayloadProps>['enableLocalStorage']
   data: DataSchema[]
   updateData: ({ newData }: { newData: DataSchema[] | undefined }) => void
-  onChange?: UseDataProps<DataSchema>['onChange']
+  onChange?: UseDataProps<DataSchema, FetcherPayloadProps>['onChange']
 }
 
 export default function useData<
@@ -63,8 +63,8 @@ export default function useData<
   create: createOptions,
   update: updateOptions,
   remove: removeOptions,
-}: UseDataProps<DataSchema>): UseDataReturn<DataSchema> {
-  const handlerPayload: HandlerPayloadType<DataSchema> = {
+}: UseDataProps<DataSchema, FetcherPayloadProps>): UseDataReturn<DataSchema> {
+  const handlerPayload: HandlerPayloadType<DataSchema, FetcherPayloadProps> = {
     id,
     defaultData,
     updateData: () => null,
@@ -79,9 +79,9 @@ export default function useData<
   handlerPayload.updateData = get.update
   handlerPayload.data = get.data
 
-  const create = useCreate<DataSchema>(handlerPayload, createOptions)
-  const update = useUpdate<DataSchema>(handlerPayload, updateOptions)
-  const remove = useRemove<DataSchema>(handlerPayload, removeOptions)
+  const create = useCreate<DataSchema, FetcherPayloadProps>(handlerPayload, createOptions)
+  const update = useUpdate<DataSchema, FetcherPayloadProps>(handlerPayload, updateOptions)
+  const remove = useRemove<DataSchema, FetcherPayloadProps>(handlerPayload, removeOptions)
 
   return {
     get,

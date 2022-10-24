@@ -11,7 +11,7 @@ export type LocalStorageOptionsTypes = {
   removeFunction?: (options: { key: string }) => void
 }
 
-export type GetOptions<DataSchema, FetcherPayloadProps extends object = any> = {
+export type GetOptions<DataSchema, FetcherPayloadProps extends object> = {
   fetcher?: (payload?: FetcherPayloadProps) => DataSchema[] | Promise<DataSchema[]>
   fetcherPayload?: FetcherPayloadProps
   onGet?: (result: DataSchema[]) => void
@@ -37,7 +37,7 @@ export default function useGet<DataSchema, FetcherPayloadProps extends object = 
     onChange = () => null,
     onlyLocalStorage,
     enableLocalStorage,
-  }: HandlerPayloadType<DataSchema>,
+  }: HandlerPayloadType<DataSchema, FetcherPayloadProps>,
   {
     fetcher = () => [],
     fetcherPayload,
