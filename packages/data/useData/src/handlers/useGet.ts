@@ -11,9 +11,9 @@ export type LocalStorageOptionsTypes = {
   removeFunction?: (options: { key: string }) => void
 }
 
-export type GetOptions<DataSchema> = {
-  fetcher?: (payload?: any) => DataSchema[] | Promise<DataSchema[]>
-  fetcherPayload?: any
+export type GetOptions<DataSchema, FetcherPayloadProps extends object = any> = {
+  fetcher?: (payload?: FetcherPayloadProps) => DataSchema[] | Promise<DataSchema[]>
+  fetcherPayload?: FetcherPayloadProps
   onGet?: (result: DataSchema[]) => void
   onGetError?: (error: any) => void
   getOnMount?: boolean
@@ -30,7 +30,7 @@ export type GetReturn<DataSchema> = {
   fetchingNewData: boolean
 }
 
-export default function useGet<DataSchema>(
+export default function useGet<DataSchema, FetcherPayloadProps extends object = any>(
   {
     id,
     defaultData = [],
@@ -40,12 +40,12 @@ export default function useGet<DataSchema>(
   }: HandlerPayloadType<DataSchema>,
   {
     fetcher = () => [],
-    fetcherPayload = {},
+    fetcherPayload,
     onGet = () => null,
     onGetError = () => null,
     getOnMount = true,
     localStorageOptions,
-  }: GetOptions<DataSchema> = {},
+  }: GetOptions<DataSchema, FetcherPayloadProps> = {},
 ): GetReturn<DataSchema> {
   // SWR
   const swrKey = (prefix = '') => (getOnMount && id ? formatKey(prefix + id) : null)
@@ -66,7 +66,7 @@ export default function useGet<DataSchema>(
   })
 
   // https://swr.vercel.app/docs/options
-  const swr = useSWR(swrKey(), async () => await fetcher(fetcherPayload), {
+  const swr = useSWR(swrKey(), async () => await fetcher(fetcherPayload || ({} as any)), {
     onSuccess: (data) => {
       enableLocalStorage && !onlyLocalStorage && localStorageData.update(data)
       onGet(data)

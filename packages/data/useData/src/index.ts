@@ -50,7 +50,10 @@ export type HandlerPayloadType<DataSchema> = {
   onChange?: UseDataProps<DataSchema>['onChange']
 }
 
-export default function useData<DataSchema extends object>({
+export default function useData<
+  DataSchema extends object,
+  FetcherPayloadProps extends object = any,
+>({
   id,
   defaultData,
   onChange = () => null,
@@ -71,7 +74,7 @@ export default function useData<DataSchema extends object>({
     data: [],
   }
 
-  const get = useGet<DataSchema>(handlerPayload, getOptions)
+  const get = useGet<DataSchema, FetcherPayloadProps>(handlerPayload, getOptions)
 
   handlerPayload.updateData = get.update
   handlerPayload.data = get.data
