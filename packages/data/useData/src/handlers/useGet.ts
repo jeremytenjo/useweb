@@ -14,8 +14,8 @@ export type LocalStorageOptionsTypes = {
 export type GetOptions<DataSchema, FetcherPayloadProps extends object> = {
   fetcher?: (payload?: FetcherPayloadProps) => DataSchema[] | Promise<DataSchema[]>
   fetcherPayload?: FetcherPayloadProps
-  onGet?: (result: DataSchema[]) => void
-  onGetError?: (error: any) => void
+  onGet?: (props: { result: DataSchema[] }) => void
+  onGetError?: (props: { error: any }) => void
   getOnMount?: boolean
   localStorageOptions?: LocalStorageOptionsTypes
 }
@@ -69,7 +69,7 @@ export default function useGet<DataSchema, FetcherPayloadProps extends object = 
   const swr = useSWR(swrKey(), async () => await fetcher(fetcherPayload || ({} as any)), {
     onSuccess: (data) => {
       enableLocalStorage && !onlyLocalStorage && localStorageData.update(data)
-      onGet(data)
+      onGet({ result: data })
       onChange({ latestData: data })
     },
     onError: (error) => {
