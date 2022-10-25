@@ -1,4 +1,4 @@
-import Image, { type ImageProps as NextImageProps } from 'next/future/image'
+import Image, { type ImageProps as NextImageProps } from 'next/image'
 
 export type ImageProps = NextImageProps
 
