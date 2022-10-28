@@ -66,4 +66,8 @@ const muiComponents = [
   'MenuItem',
   'Select',
   'TextField',
+  'InputFile',
 ] as const
+
+// https://steveholgado.com/typescript-types-from-arrays/
+export type ComponentNamesEnum = typeof muiComponents[number]

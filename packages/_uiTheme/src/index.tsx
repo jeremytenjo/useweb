@@ -10,6 +10,7 @@ import createThemeFunction, {
   type ComponentProps,
   type CreateThemeProps as CreateThemePropsD,
   type ComponentsProps as ComponentsPropsD,
+  type ComponentNamesEnum,
 } from './createTheme'
 
 export type ComponentDefaultsProps<ComponentPropsTypes> =
@@ -74,7 +75,7 @@ export const createTheme = createThemeFunction
 // Utils
 
 type UseComponentUiThemeProps<PropsSchema> = {
-  componentName: string
+  componentName: ComponentNamesEnum
   defaultProps: PropsSchema
 }
 

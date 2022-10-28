@@ -1,5 +1,6 @@
 import React from 'react'
 import Button, { type ButtonProps } from '@mui/material/Button'
+import { useComponentUiTheme } from '@useweb/ui-theme'
 
 type FileProps = File | File[] | undefined
 
@@ -11,7 +12,12 @@ export type InputFileProps = {
   buttonProps?: ButtonProps
 }
 
-export default function InputFile(props: InputFileProps) {
+export default function InputFile(defaultProps: InputFileProps) {
+  const { props, themeStyleOverrides } = useComponentUiTheme<InputFileProps>({
+    defaultProps,
+    componentName: 'InputFile',
+  })
+
   const onFileInput = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file: FileProps = props?.inputProps?.multiple
       ? e?.target?.files || ([] as any)
@@ -28,6 +34,7 @@ export default function InputFile(props: InputFileProps) {
       variant='contained'
       sx={{
         width: 'fit-content',
+        ...themeStyleOverrides,
         ...(props.sx || {}),
       }}
       {...((props.buttonProps as any) || {})}
