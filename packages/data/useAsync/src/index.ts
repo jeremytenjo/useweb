@@ -6,9 +6,9 @@ export type UseAsyncProps<ExecPayload = any, ResultSchema = any> = {
   defaultData?: ResultSchema
   defaultPayload?: ExecPayload
   additionalPayload?: ExecPayload
-  onResult?: (result: ResultSchema) => any
-  onError?: (error: any) => any
-  onLoading?: (loading: boolean) => any
+  onResult?: (props: { result: ResultSchema }) => any
+  onError?: (props: { error: any }) => any
+  onLoading?: (props: { loading: boolean }) => any
 }
 
 export type UseAsyncReturn<ExecPayload = any, ResultSchema = any> = {
@@ -49,19 +49,19 @@ export default function useAsync<ExecPayload, ResultSchema>({
           : defaultPayload
 
       try {
-        onLoading && onLoading(true)
+        onLoading && onLoading({ loading: true })
         setResult(defaultData as ResultSchema)
         setError(null)
         const res: ResultSchema = await fn(payloadFull)
         setResult(res)
-        onResult && onResult(res)
-        return res
+        onResult && onResult({ result: res })
+        return { result: res }
       } catch (error) {
         setError(error)
         onError && onError(error)
       } finally {
         setLoading(false)
-        onLoading && onLoading(false)
+        onLoading && onLoading({ loading: false })
       }
     },
     [fn],
