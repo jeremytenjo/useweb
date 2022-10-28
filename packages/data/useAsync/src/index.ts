@@ -58,7 +58,7 @@ export default function useAsync<ExecPayload, ResultSchema>({
         return { result: res }
       } catch (error) {
         setError(error)
-        onError && onError(error)
+        onError && onError({ error })
       } finally {
         setLoading(false)
         onLoading && onLoading({ loading: false })
