@@ -13,7 +13,7 @@ export type TextfieldProps = {
   innerSx?: BoxProps['sx']
   errorSx?: BoxProps['sx']
   id?: string
-  inputProps?: object
+  inputProps?: HTMLInputElement
   required?: string
   onChange?: (newValue: any) => any
   onInputClear?: () => any
@@ -136,7 +136,7 @@ export default function TextField(defaultProps: TextfieldProps) {
             minWidth: 'fill-available',
             backgroundColor: 'transparent',
           }}
-          {...(props.inputProps || {})}
+          {...(((props.inputProps as any) || {}) as any)}
         />
 
         {props.clearComponent ? (
