@@ -1,6 +1,6 @@
 {
   "name": "@useweb/use-data",
-  "version": "14.0.0",
+  "version": "15.0.0",
   "main": "./build/index.js",
   "author": "Jeremy Tenjo",
   "types": "./build/types/index.d.ts",
@@ -17,7 +17,7 @@
   },
   "dependencies": {
     "@useweb/array-db": "^1.0.0",
-    "@useweb/use-async": "6.0.0",
+    "@useweb/use-async": "^7.0.1",
     "@useweb/use-local-storage": "2.3.2"
   },
   "devDependencies": {

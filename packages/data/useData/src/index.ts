@@ -26,7 +26,7 @@ export type UseDataProps<DataSchema, FetcherPayloadProps extends object = any> =
   defaultData?: DataSchema[]
   onlyLocalStorage?: boolean | undefined
   enableLocalStorage?: boolean | undefined
-  onChange?: ({ latestData }: { latestData: DataSchema[] | undefined }) => any
+  onChange?: (props: { latestData: DataSchema[] | undefined }) => any
   get?: GetOptions<DataSchema, FetcherPayloadProps>
   create?: CreateOptions<DataSchema>
   remove?: RemoveOptions<DataSchema>

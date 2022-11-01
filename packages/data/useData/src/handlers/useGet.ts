@@ -60,8 +60,8 @@ export default function useGet<DataSchema, FetcherPayloadProps extends object = 
   const localStorageData = useLocalStorage(localStorageKey(), {
     localStorageOptions,
     onGet: (result) => {
-      onGet(result)
-      onChange(result)
+      onGet({ result })
+      onChange({ latestData: result })
     },
   })
 

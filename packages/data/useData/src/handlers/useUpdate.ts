@@ -17,9 +17,9 @@ export type ExecProps<DataSchema> = {
 
 export type UpdateOptions<DataSchema> = {
   updater?: (data: UpdaterProps<DataSchema>) => any | Promise<any> | undefined
-  onUpdate?: (result: any) => any
-  onUpdateError?: (error: any) => any
-  onUpdateLoading?: (loading: boolean) => any
+  onUpdate?: (props: { result: any }) => any
+  onUpdateError?: (props: { error: any }) => any
+  onUpdateLoading?: (props: { loading: boolean }) => any
   updaterPayload?: any
   idKey?: string
 }
@@ -64,10 +64,10 @@ export default function useUpdate<DataSchema>(
 
   const update = useAsync({
     fn: fetcher,
-    onResult: (result: UpdaterProps<DataSchema>) => {
-      updateData({ newData: result.latestData })
-      onUpdate(result)
-      onChange({ latestData: result.latestData })
+    onResult: (props: { result: UpdaterProps<DataSchema> }) => {
+      updateData({ newData: props.result.latestData })
+      onUpdate({ result: props.result })
+      onChange({ latestData: props.result.latestData })
     },
     onLoading: (loading) => {
       onUpdateLoading(loading)

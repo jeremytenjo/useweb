@@ -27,9 +27,9 @@ export type CreateOptions<DataSchema> = {
     | Promise<{ newItem: CreatorProps<DataSchema>['newItem'] | undefined } | undefined>
     | undefined
 
-  onCreate?: (result: any) => any
-  onCreateError?: (error: any) => any
-  onCreateLoading?: (loading: boolean) => any
+  onCreate?: (props: { result: any }) => any
+  onCreateError?: (props: { error: any }) => any
+  onCreateLoading?: (props: { loading: boolean }) => any
   creatorPayload?: object
   insertMethod?: 'push' | 'unshift'
   ifExists?: AddTypes['ifExists']
@@ -98,16 +98,16 @@ export default function useCreate<DataSchema>(
 
   const create = useAsync({
     fn: fetcher,
-    onResult: (result: CreatorProps<DataSchema>) => {
-      updateData({ newData: result.latestData })
-      onCreate(result)
-      onChange({ latestData: result.latestData })
+    onResult: (props: { result: CreatorProps<DataSchema> }) => {
+      updateData({ newData: props.result.latestData })
+      onCreate({ result: props.result })
+      onChange({ latestData: props.result.latestData })
     },
-    onError: (error) => {
+    onError: ({ error }) => {
       onCreateError(error)
     },
-    onLoading: (loading) => {
-      onCreateLoading(loading)
+    onLoading: ({ loading }) => {
+      onCreateLoading({ loading })
     },
   })
 

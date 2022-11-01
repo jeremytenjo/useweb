@@ -16,9 +16,9 @@ export type ExecProps = {
 
 export type RemoveOptions<DataSchema> = {
   remover?: (data: RemoverProps<DataSchema>) => any | Promise<any> | undefined
-  onRemove?: (result: any) => any
-  onRemoveError?: (error: any) => any
-  onRemoveLoading?: (loading: boolean) => any
+  onRemove?: (props: { result: any }) => any
+  onRemoveError?: (props: { error: any }) => any
+  onRemoveLoading?: (props: { loading: boolean }) => any
   removerPayload?: object
   idKey?: string
 }
@@ -57,16 +57,16 @@ export default function useRemove<DataSchema>(
 
   const remove = useAsync({
     fn: fetcher,
-    onResult: (result: RemoverProps<DataSchema>) => {
-      updateData({ newData: result.latestData })
-      onRemove(result)
-      onChange({ latestData: result.latestData })
+    onResult: (props: { result: RemoverProps<DataSchema> }) => {
+      updateData({ newData: props.result.latestData })
+      onRemove({ result: props.result })
+      onChange({ latestData: props.result.latestData })
     },
-    onError: (error) => {
-      onRemoveError(error)
+    onError: ({ error }) => {
+      onRemoveError({ error })
     },
-    onLoading: (loading) => {
-      onRemoveLoading(loading)
+    onLoading: ({ loading }) => {
+      onRemoveLoading({ loading })
     },
   })
 
