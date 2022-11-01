@@ -33,7 +33,7 @@ export default function Select({
   return (
     <Controller
       name={name}
-      control={formContext.control}
+      control={formContext?.control}
       defaultValue={defaultSelectedOption}
       render={({ field: { onChange, value, ref } }) => (
         <MuiSelect
