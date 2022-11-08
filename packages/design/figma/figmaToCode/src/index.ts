@@ -23,7 +23,10 @@ export default async function generateCodeFromFigma(props: GenerateCodeFromFigma
     `Generating code for ${componentName} from https://www.figma.com/file/${props.figmaFileId}`,
   )
 
-  getOutputComponent({ figmaComponent: res.document, outpuDir: 'stories' })
+  getOutputComponent({
+    figmaComponent: res.document,
+    outpuDir: 'stories/generatedComponents',
+  })
 
   // console.log(JSON.stringify(res, null, 2))
 }

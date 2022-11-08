@@ -43,7 +43,7 @@ const createComponentFile = async (props: { figmaComponent: any; outpuDir: strin
     // console.log(props.figmaComponent)
     console.log(outputComponent)
     createFile({
-      filePath: `${props.outpuDir}/${props.figmaComponent.name}.tsx`,
+      filePath: `${props.outpuDir}/${props.figmaComponent.name}/${props.figmaComponent.name}.tsx`,
       fileContent: outputComponent,
       noTimestamp: true,
       overwrite: true,
