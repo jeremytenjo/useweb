@@ -12,6 +12,20 @@ export default function getComponentStyles(props: GetComponentStyles) {
       console.log({ key, styleValue })
     }
 
+    if (key.includes('counterAxisAlignItems')) {
+      componentStyles.justifyContent =
+        styleValue === 'CENTER' ? 'center' : styleValue === 'MAX' ? 'end' : 'start'
+    }
+
+    if (key.includes('primaryAxisAlignItems')) {
+      componentStyles.aligItems =
+        styleValue === 'CENTER' ? 'center' : styleValue === 'MAX' ? 'end' : 'start'
+
+      if (styleValue === 'SPACE_BETWEEN') {
+        componentStyles.justifyContent = 'space-between'
+      }
+    }
+
     if (key.includes('padding')) {
       componentStyles[key] = `${styleValue}px`
     }

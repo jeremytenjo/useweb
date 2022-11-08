@@ -27,7 +27,7 @@ const createComponentFile = async (props: { figmaComponent: any; outpuDir: strin
   import Box from '@useweb/ui/Box'
   
   export default function ${componentNameUpper}() {
-    return <Wrapper>children go here</Wrapper>
+    return <Wrapper><div>children go here</div></Wrapper>
   }
   
   const Wrapper = ({ children }) => {

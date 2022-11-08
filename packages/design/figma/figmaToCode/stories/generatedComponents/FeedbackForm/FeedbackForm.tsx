@@ -2,7 +2,11 @@ import React from "react";
 import Box from "@useweb/ui/Box";
 
 export default function FeedbackForm() {
-  return <Wrapper>children go here</Wrapper>;
+  return (
+    <Wrapper>
+      <div>children go here</div>
+    </Wrapper>
+  );
 }
 
 const Wrapper = ({ children }) => {
