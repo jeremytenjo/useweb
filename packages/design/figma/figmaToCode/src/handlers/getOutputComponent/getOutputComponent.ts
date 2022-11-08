@@ -27,9 +27,8 @@ const createComponentFile = async (props: { figmaComponent: any; outpuDir: strin
     .capitalCase(props.figmaComponent.name)
     .replace(' ', '')
 
-  const sx = await getComponentStyles({ figmaComponent: props.figmaComponent })
-
   if (props.figmaComponent.type === 'FRAME' || props.figmaComponent.type === 'GROUP') {
+    const sx = await getComponentStyles({ figmaComponent: props.figmaComponent })
     const outputComponent = `import React from 'react'
   import Box from '@useweb/ui/Box'
   
