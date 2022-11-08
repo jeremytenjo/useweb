@@ -1,0 +1,32 @@
+import React from "react";
+import Box from "@useweb/ui/Box";
+
+import IconOther from "./IconOther/IconOther";
+import Title from "./Title/Title";
+
+export default function Center() {
+  return (
+    <Wrapper>
+      <IconOther />
+      <Title />
+    </Wrapper>
+  );
+}
+
+const Wrapper = ({ children }) => {
+  return (
+    <Box
+      data-id="Center"
+      sx={{
+        display: "grid",
+        width: "35px",
+        height: "50px",
+        backgroundColor: "rgba(0, 0, 0, 0)",
+        gridAutoFlow: "row",
+        gridGap: "27px",
+      }}
+    >
+      {children}
+    </Box>
+  );
+};
