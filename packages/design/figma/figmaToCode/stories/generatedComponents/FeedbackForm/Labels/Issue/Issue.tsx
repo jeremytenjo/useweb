@@ -1,16 +1,8 @@
 import React from "react";
 import Box from "@useweb/ui/Box";
 
-import IconIssue from "./IconIssue/IconIssue";
-import Issue from "./Issue/Issue";
-
 export default function Issue() {
-  return (
-    <Wrapper>
-      <IconIssue />
-      <Issue />
-    </Wrapper>
-  );
+  return <Wrapper>Issue</Wrapper>;
 }
 
 const Wrapper = ({ children }) => {

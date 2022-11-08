@@ -1,16 +1,8 @@
 import React from "react";
 import Box from "@useweb/ui/Box";
 
-import IconIdea from "./IconIdea/IconIdea";
-import Idea from "./Idea/Idea";
-
 export default function Idea() {
-  return (
-    <Wrapper>
-      <IconIdea />
-      <Idea />
-    </Wrapper>
-  );
+  return <Wrapper>Idea</Wrapper>;
 }
 
 const Wrapper = ({ children }) => {

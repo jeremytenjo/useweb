@@ -13,12 +13,10 @@ export default function getOutputComponent(props: GetOutputComponentProps) {
   })
 
   props.figmaComponent?.children?.forEach((figmaComponent) => {
-    if (figmaComponent?.children?.length) {
-      getOutputComponent({
-        figmaComponent,
-        outpuDir: `${props.outpuDir}/${props.figmaComponent.name}`,
-      })
-    }
+    getOutputComponent({
+      figmaComponent,
+      outpuDir: `${props.outpuDir}/${props.figmaComponent.name}`,
+    })
   })
 }
 
@@ -27,16 +25,20 @@ const createComponentFile = async (props: { figmaComponent: any; outpuDir: strin
     .capitalCase(props.figmaComponent.name)
     .replace(/ /g, '')
 
+  // console.log(props.figmaComponent.type)
+
   if (props.figmaComponent.type === 'FRAME' || props.figmaComponent.type === 'GROUP') {
     const getChildren = () => {
       let imports = ''
       let comp = ''
 
       props.figmaComponent.children.map((child) => {
-        const childNameUpper = changeCase.capitalCase(child.name).replace(/ /g, '')
+        if (child.type === 'FRAME') {
+          const childNameUpper = changeCase.capitalCase(child.name).replace(/ /g, '')
 
-        imports += `import ${childNameUpper} from './${childNameUpper}/${childNameUpper}'\n`
-        comp += `<${childNameUpper} />\n`
+          imports += `import ${childNameUpper} from './${childNameUpper}/${childNameUpper}'\n`
+          comp += `<${childNameUpper} />\n`
+        }
       })
 
       if (comp === '') {
