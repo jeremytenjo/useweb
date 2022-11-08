@@ -11,7 +11,7 @@ export default function getOutputComponent(props: GetOutputComponentProps) {
 
   props.figmaComponent?.children?.forEach((figmaComponent) => {
     if (figmaComponent?.children?.length) {
-      getOutputComponent({ figmaComponent, outpuDir: 'todo' })
+      getOutputComponent({ figmaComponent, outpuDir: props.outpuDir })
     }
   })
 }
