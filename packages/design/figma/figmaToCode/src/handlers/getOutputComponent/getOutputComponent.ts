@@ -6,26 +6,19 @@ import getComponentStyles from './handlers/getComponentStyles/getComponentStyles
 
 export type GetOutputComponentProps = { figmaComponent: any; outpuDir: string }
 
-export default function getOutputComponent(globalProps: GetOutputComponentProps) {
-  const createComponents = (props: GetOutputComponentProps) => {
-    createComponentFile({
-      figmaComponent: props.figmaComponent,
-      outpuDir: props.outpuDir,
-    })
+export default function getOutputComponent(props: GetOutputComponentProps) {
+  createComponentFile({
+    figmaComponent: props.figmaComponent,
+    outpuDir: props.outpuDir,
+  })
 
-    props.figmaComponent?.children?.forEach((figmaComponent) => {
-      if (figmaComponent?.children?.length) {
-        getOutputComponent({
-          figmaComponent,
-          outpuDir: `${props.outpuDir}/${props.figmaComponent.name}`,
-        })
-      }
-    })
-  }
-
-  createComponents({
-    figmaComponent: globalProps.figmaComponent,
-    outpuDir: globalProps.outpuDir,
+  props.figmaComponent?.children?.forEach((figmaComponent) => {
+    if (figmaComponent?.children?.length) {
+      getOutputComponent({
+        figmaComponent,
+        outpuDir: `${props.outpuDir}/${props.figmaComponent.name}`,
+      })
+    }
   })
 }
 
