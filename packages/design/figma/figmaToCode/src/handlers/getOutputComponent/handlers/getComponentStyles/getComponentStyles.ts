@@ -20,8 +20,19 @@ export default function getComponentStyles(props: GetComponentStyles) {
       componentStyles.borderRadius = `${styleValue}px`
     }
 
+    if (key.includes('absoluteBoundingBox')) {
+      const round = (num) => Math.round(num * 100 + Number.EPSILON) / 100
+      componentStyles.width = `${round(styleValue.width)}px`
+      componentStyles.height = `${round(styleValue.height)}px`
+    }
+
     if (key.includes('backgroundColor')) {
-      componentStyles.backgroundColor = `rgba(${styleValue.r}, ${styleValue.g}, ${styleValue.b}, ${styleValue.a})`
+      const getrgbacssvalue = (figmavalue) => Math.round(figmavalue * 255)
+      componentStyles.backgroundColor = `rgba(${getrgbacssvalue(
+        styleValue.r,
+      )}, ${getrgbacssvalue(styleValue.g)}, ${getrgbacssvalue(styleValue.b)}, ${
+        Math.ceil(styleValue.a * 100) / 100
+      })`
     }
 
     if (key.includes('effects')) {
