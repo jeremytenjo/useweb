@@ -16,9 +16,11 @@
   },
   "devDependencies": {
     "@useweb/compiler": "2.7.0",
+    "@useweb/ui": "5.4.6",
     "dotenv": "16.0.2"
   },
   "dependencies": {
+    "change-case": "4.1.2",
     "node-fetch": "3.2.10"
   }
 }

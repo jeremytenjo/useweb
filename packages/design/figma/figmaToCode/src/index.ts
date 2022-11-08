@@ -1,4 +1,5 @@
 import figmaApi from './handlers/figmaApi/figmaApi.js'
+import getOutputComponent from './handlers/getOutputComponent/getOutputComponent.js'
 
 export type GenerateCodeFromFigmaProps = {
   personalAccessToken: string
@@ -16,15 +17,13 @@ export default async function generateCodeFromFigma(props: GenerateCodeFromFigma
     nodeId: props.nodeId,
   })
 
-  const pageName = res.document.name
-  console.log(
-    `Generating code for ${pageName} page from https://www.figma.com/file/${props.figmaFileId}`,
-  )
-  const pageContainers = res.document.children
+  const componentName = res.document.name
 
-  pageContainers.forEach((pageContainer) => {
-    console.log(pageContainer)
-  })
+  console.log(
+    `Generating code for ${componentName} from https://www.figma.com/file/${props.figmaFileId}`,
+  )
+
+  getOutputComponent({ figmaComponent: res.document, outpuDir: 'stories' })
 
   // console.log(JSON.stringify(res, null, 2))
 }

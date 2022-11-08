@@ -9,9 +9,9 @@ export default async function figmaToCode() {
 
   await generateCodeFromFigma({
     personalAccessToken,
-    // https://www.figma.com/file/RtKeMMXoXeIytVrKIFhD5z/Figma-To-Code?node-id=1%3A44 Home Page
+    // https://www.figma.com/file/RtKeMMXoXeIytVrKIFhD5z/Figma-To-Code?node-id=102%3A103 Home Page
     figmaFileId: 'RtKeMMXoXeIytVrKIFhD5z',
-    nodeId: '1%3A44',
+    nodeId: '102%3A103',
   })
 }
 
