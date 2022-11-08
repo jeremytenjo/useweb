@@ -1,13 +1,13 @@
 import React from "react";
 import Text from "@useweb/ui/Text";
 
-export default function FirstClassFeedbackText() {
+export default function WidgetByFirstClassFeedbackText() {
   return (
     <Text
-      text={"First Class Feedback"}
+      text={"Widget by First Class Feedback"}
       sx={{
         display: "grid",
-        width: "93px",
+        width: "139px",
         height: "17px",
         fontWeight: 400,
         fontSize: 10,

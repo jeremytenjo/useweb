@@ -1,14 +1,12 @@
 import React from "react";
 import Box from "@useweb/ui/Box";
 
-import WidgetBy from "./WidgetBy/WidgetBy";
-import FirstClassFeedback from "./FirstClassFeedback/FirstClassFeedback";
+import WidgetByFirstClassFeedback from "./WidgetByFirstClassFeedback/WidgetByFirstClassFeedback";
 
 export default function Footer() {
   return (
     <Wrapper>
-      <WidgetBy />
-      <FirstClassFeedback />
+      <WidgetByFirstClassFeedback />
     </Wrapper>
   );
 }
@@ -19,7 +17,7 @@ const Wrapper = ({ children }) => {
       data-id="Footer"
       sx={{
         display: "grid",
-        width: "243.09px",
+        width: "288.02px",
         height: "31px",
         backgroundColor: "rgba(0, 0, 0, 0)",
         gridAutoFlow: "column",
