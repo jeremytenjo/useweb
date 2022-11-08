@@ -17,7 +17,7 @@ const Wrapper = ({ children }) => {
       data-id="Footer"
       sx={{
         display: "grid",
-        width: "288.02px",
+        width: "288px",
         height: "31px",
         backgroundColor: "rgba(0, 0, 0, 0)",
         gridAutoFlow: "column",

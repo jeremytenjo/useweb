@@ -23,14 +23,14 @@ export default function getOutputComponent(props: GetOutputComponentProps) {
 const createComponentFile = async (props: { figmaComponent: any; outpuDir: string }) => {
   const componentNameUpper = changeCase
     .capitalCase(props.figmaComponent.name)
-    .replace(/ /g, '')
+    .replace(/\s/g, '')
 
   const getChildren = () => {
     let imports = ''
     let comp = ''
 
     props.figmaComponent?.children?.map((child) => {
-      const childNameUpper = changeCase.capitalCase(child.name).replace(/ /g, '')
+      const childNameUpper = changeCase.capitalCase(child.name).replace(/\s/g, '')
 
       imports += `import ${childNameUpper} from './${childNameUpper}/${childNameUpper}'\n`
       comp += `<${childNameUpper} />\n`

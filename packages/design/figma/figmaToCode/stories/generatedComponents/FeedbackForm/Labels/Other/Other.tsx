@@ -1,14 +1,12 @@
 import React from "react";
 import Box from "@useweb/ui/Box";
 
-import IconOther from "./IconOther/IconOther";
-import Title from "./Title/Title";
+import Center from "./Center/Center";
 
 export default function Other() {
   return (
     <Wrapper>
-      <IconOther />
-      <Title />
+      <Center />
     </Wrapper>
   );
 }
@@ -19,10 +17,18 @@ const Wrapper = ({ children }) => {
       data-id="Other"
       sx={{
         display: "grid",
-        width: "90.67px",
-        height: "112px",
+        width: "89px",
+        height: "111px",
         borderRadius: "10px",
         backgroundColor: "rgba(247, 250, 252, 1)",
+        gridAutoFlow: "column",
+        gridGap: "10px",
+        justifyContent: "center",
+        aligItems: "center",
+        paddingLeft: "27px",
+        paddingRight: "27px",
+        paddingTop: "20px",
+        paddingBottom: "20px",
       }}
     >
       {children}
