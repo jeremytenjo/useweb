@@ -45,11 +45,20 @@ export const Default = {
   },
 }
 
-// const variantArgs: PixelPerfectProps = {
-//  name: 'World',
-// }
+const variantArgs: PixelPerfectProps = {
+  assets: [
+    {
+      width: 0,
+      url: '',
+    },
+    {
+      width: 1920,
+      url: '',
+    },
+  ],
+}
 
-// export const Variant = {
-//  ...Default,
-//  args: variantArgs
-// }
+export const EmptyImage = {
+  ...Default,
+  args: variantArgs,
+}

@@ -39,7 +39,9 @@ export default function PixelPerfect(props: PixelPerfectProps) {
   const file = useUrlReader()
 
   useEffect(() => {
-    file.exec({ url })
+    if (Boolean(url)) {
+      file.exec({ url })
+    }
   }, [url])
 
   const wrapperStyles: PixelPerfectProps['sx'] = {
