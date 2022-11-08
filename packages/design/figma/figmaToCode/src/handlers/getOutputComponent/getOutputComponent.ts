@@ -6,13 +6,26 @@ import getComponentStyles from './handlers/getComponentStyles/getComponentStyles
 
 export type GetOutputComponentProps = { figmaComponent: any; outpuDir: string }
 
-export default function getOutputComponent(props: GetOutputComponentProps) {
-  createComponentFile({ figmaComponent: props.figmaComponent, outpuDir: props.outpuDir })
+export default function getOutputComponent(globalProps: GetOutputComponentProps) {
+  const createComponents = (props: GetOutputComponentProps) => {
+    createComponentFile({
+      figmaComponent: props.figmaComponent,
+      outpuDir: props.outpuDir,
+    })
 
-  props.figmaComponent?.children?.forEach((figmaComponent) => {
-    if (figmaComponent?.children?.length) {
-      getOutputComponent({ figmaComponent, outpuDir: props.outpuDir })
-    }
+    props.figmaComponent?.children?.forEach((figmaComponent) => {
+      if (figmaComponent?.children?.length) {
+        getOutputComponent({
+          figmaComponent,
+          outpuDir: `${props.outpuDir}/${props.figmaComponent.name}`,
+        })
+      }
+    })
+  }
+
+  createComponents({
+    figmaComponent: globalProps.figmaComponent,
+    outpuDir: globalProps.outpuDir,
   })
 }
 
@@ -40,15 +53,15 @@ const createComponentFile = async (props: { figmaComponent: any; outpuDir: strin
   }
   `
 
-    if (props.figmaComponent.name === 'FeedbackForm') {
-      // console.log(props.figmaComponent)
-      console.log(outputComponent)
-      createFile({
-        filePath: `${props.outpuDir}/${componentNameUpper}/${componentNameUpper}.tsx`,
-        fileContent: outputComponent,
-        noTimestamp: true,
-        overwrite: true,
-      })
-    }
+    // if (props.figmaComponent.name === 'FeedbackForm') {
+    // console.log(props.figmaComponent)
+    console.log(outputComponent)
+    createFile({
+      filePath: `${props.outpuDir}/${componentNameUpper}/${componentNameUpper}.tsx`,
+      fileContent: outputComponent,
+      noTimestamp: true,
+      overwrite: true,
+    })
+    // }
   }
 }
