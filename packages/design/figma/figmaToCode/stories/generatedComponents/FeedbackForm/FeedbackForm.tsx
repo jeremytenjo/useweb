@@ -12,9 +12,10 @@ const Wrapper = ({ children }) => {
       sx={{
         display: "grid",
         width: "320.02px",
-        height: "199px",
+        height: "203px",
         borderRadius: "16px",
         backgroundColor: "rgba(243, 243, 243, 0.9)",
+        gridGap: "2px",
         paddingLeft: "16px",
         paddingRight: "16px",
         backdropFilter: "blur(2px)",
