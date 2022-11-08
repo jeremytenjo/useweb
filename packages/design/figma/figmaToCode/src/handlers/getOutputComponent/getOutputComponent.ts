@@ -25,15 +25,38 @@ export default function getOutputComponent(props: GetOutputComponentProps) {
 const createComponentFile = async (props: { figmaComponent: any; outpuDir: string }) => {
   const componentNameUpper = changeCase
     .capitalCase(props.figmaComponent.name)
-    .replace(' ', '')
+    .replace(/ /g, '')
 
   if (props.figmaComponent.type === 'FRAME' || props.figmaComponent.type === 'GROUP') {
+    const getChildren = () => {
+      let imports = ''
+      let comp = ''
+
+      props.figmaComponent.children.map((child) => {
+        const childNameUpper = changeCase.capitalCase(child.name).replace(/ /g, '')
+
+        imports += `import ${childNameUpper} from './${childNameUpper}/${childNameUpper}'\n`
+        comp += `<${childNameUpper} />\n`
+      })
+
+      if (comp === '') {
+        comp = props.figmaComponent.name
+      }
+
+      return { imports, comp }
+    }
+
+    const children = getChildren()
+
     const sx = await getComponentStyles({ figmaComponent: props.figmaComponent })
+
     const outputComponent = `import React from 'react'
   import Box from '@useweb/ui/Box'
+
+  ${children.imports}
   
   export default function ${componentNameUpper}() {
-    return <Wrapper><div>children go here</div></Wrapper>
+    return <Wrapper>${children.comp}</Wrapper>
   }
   
   const Wrapper = ({ children }) => {
@@ -45,15 +68,11 @@ const createComponentFile = async (props: { figmaComponent: any; outpuDir: strin
   }
   `
 
-    // if (props.figmaComponent.name === 'FeedbackForm') {
-    // console.log(props.figmaComponent)
-    console.log(outputComponent)
     createFile({
       filePath: `${props.outpuDir}/${componentNameUpper}/${componentNameUpper}.tsx`,
       fileContent: outputComponent,
       noTimestamp: true,
       overwrite: true,
     })
-    // }
   }
 }

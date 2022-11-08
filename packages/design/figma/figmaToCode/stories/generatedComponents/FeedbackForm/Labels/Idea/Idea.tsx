@@ -1,10 +1,14 @@
 import React from "react";
 import Box from "@useweb/ui/Box";
 
+import IconIdea from "./IconIdea/IconIdea";
+import Idea from "./Idea/Idea";
+
 export default function Idea() {
   return (
     <Wrapper>
-      <div>children go here</div>
+      <IconIdea />
+      <Idea />
     </Wrapper>
   );
 }

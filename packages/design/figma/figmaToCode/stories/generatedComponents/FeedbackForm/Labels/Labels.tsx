@@ -1,28 +1,34 @@
-import React from "react";
-import Box from "@useweb/ui/Box";
+import React from 'react'
+import Box from '@useweb/ui/Box'
+
+import Issue from './Issue/Issue'
+import Idea from './Idea/Idea'
+import Other from './Other/Other'
 
 export default function Labels() {
   return (
     <Wrapper>
-      <div>children go here</div>
+      <Issue />
+      <Idea />
+      <Other />
     </Wrapper>
-  );
+  )
 }
 
 const Wrapper = ({ children }) => {
   return (
     <Box
-      data-id="Labels"
+      data-id='Labels'
       sx={{
-        display: "grid",
-        width: "288.02px",
-        height: "112px",
-        backgroundColor: "rgba(0, 0, 0, 0)",
-        gridAutoFlow: "column",
-        gridGap: "8px",
+        display: 'grid',
+        width: '288.02px',
+        height: '112px',
+        backgroundColor: 'rgba(0, 0, 0, 0)',
+        gridAutoFlow: 'column',
+        gridGap: '8px',
       }}
     >
       {children}
     </Box>
-  );
-};
+  )
+}

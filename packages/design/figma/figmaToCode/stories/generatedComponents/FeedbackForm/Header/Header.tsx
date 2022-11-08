@@ -1,10 +1,14 @@
 import React from "react";
 import Box from "@useweb/ui/Box";
 
+import WhatSOnYourMind from "./WhatSOnYourMind/WhatSOnYourMind";
+import CloseButton from "./CloseButton/CloseButton";
+
 export default function Header() {
   return (
     <Wrapper>
-      <div>children go here</div>
+      <WhatSOnYourMind />
+      <CloseButton />
     </Wrapper>
   );
 }
