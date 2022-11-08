@@ -8,10 +8,6 @@ export default function getComponentStyles(props: GetComponentStyles) {
   for (const [key, value] of Object.entries(props.figmaComponent)) {
     const styleValue: any = value
 
-    if (props.figmaComponent.name === 'FeedbackForm') {
-      console.log({ key, styleValue })
-    }
-
     if (key.includes('counterAxisAlignItems')) {
       componentStyles.justifyContent =
         styleValue === 'CENTER' ? 'center' : styleValue === 'MAX' ? 'end' : 'start'
