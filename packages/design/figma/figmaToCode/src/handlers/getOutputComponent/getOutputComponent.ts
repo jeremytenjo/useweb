@@ -39,14 +39,14 @@ const createComponentFile = async (props: { figmaComponent: any; outpuDir: strin
   }
   `
 
-  if (props.figmaComponent.name === 'FeedbackForm') {
-    // console.log(props.figmaComponent)
-    console.log(outputComponent)
-    createFile({
-      filePath: `${props.outpuDir}/${props.figmaComponent.name}/${props.figmaComponent.name}.tsx`,
-      fileContent: outputComponent,
-      noTimestamp: true,
-      overwrite: true,
-    })
-  }
+  // if (props.figmaComponent.name === 'FeedbackForm') {
+  // console.log(props.figmaComponent)
+  console.log(outputComponent)
+  createFile({
+    filePath: `${props.outpuDir}/${componentNameUpper}/${componentNameUpper}.tsx`,
+    fileContent: outputComponent,
+    noTimestamp: true,
+    overwrite: true,
+  })
+  // }
 }
