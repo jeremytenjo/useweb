@@ -1,8 +1,16 @@
 import React from "react";
 import Box from "@useweb/ui/Box";
 
+import WidgetBy from "./WidgetBy/WidgetBy";
+import FirstClassFeedback from "./FirstClassFeedback/FirstClassFeedback";
+
 export default function Footer() {
-  return <Wrapper>footer</Wrapper>;
+  return (
+    <Wrapper>
+      <WidgetBy />
+      <FirstClassFeedback />
+    </Wrapper>
+  );
 }
 
 const Wrapper = ({ children }) => {

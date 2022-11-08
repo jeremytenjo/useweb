@@ -1,8 +1,16 @@
 import React from "react";
 import Box from "@useweb/ui/Box";
 
+import IconOther from "./IconOther/IconOther";
+import Title from "./Title/Title";
+
 export default function Other() {
-  return <Wrapper>Other</Wrapper>;
+  return (
+    <Wrapper>
+      <IconOther />
+      <Title />
+    </Wrapper>
+  );
 }
 
 const Wrapper = ({ children }) => {
