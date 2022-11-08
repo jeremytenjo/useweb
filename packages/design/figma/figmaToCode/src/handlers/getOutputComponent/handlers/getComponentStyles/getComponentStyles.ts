@@ -19,6 +19,7 @@ export default function getComponentStyles(props: GetComponentStyles) {
     if (key.includes('cornerRadius')) {
       componentStyles.borderRadius = `${styleValue}px`
     }
+
     if (key.includes('itemSpacing')) {
       componentStyles.gridGap = `${styleValue}px`
     }
