@@ -20,6 +20,10 @@ export default function getComponentStyles(props: GetComponentStyles) {
       componentStyles.borderRadius = `${styleValue}px`
     }
 
+    if (key.includes('layoutMode')) {
+      componentStyles.gridAutoFlow = styleValue === 'VERTICAL' ? 'row' : 'column'
+    }
+
     if (key.includes('itemSpacing')) {
       componentStyles.gridGap = `${styleValue}px`
     }
