@@ -13,7 +13,7 @@ export default function TitleText() {
         fontSize: 14,
         textAlign: "CENTER",
         fontFamily: "Roboto",
-        lineHeightPx: "14px",
+        lineHeight: "14px",
       }}
     />
   );

@@ -13,7 +13,7 @@ export default function FirstClassFeedbackText() {
         fontSize: 10,
         textAlign: "CENTER",
         fontFamily: "Roboto",
-        lineHeightPx: "16.25px",
+        lineHeight: "16.25px",
       }}
     />
   );

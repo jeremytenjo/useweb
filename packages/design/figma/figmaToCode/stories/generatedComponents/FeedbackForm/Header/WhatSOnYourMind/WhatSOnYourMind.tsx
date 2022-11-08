@@ -13,7 +13,7 @@ export default function WhatSOnYourMindText() {
         fontSize: 20,
         textAlign: "CENTER",
         fontFamily: "Roboto",
-        lineHeightPx: "20px",
+        lineHeight: "20px",
       }}
     />
   );

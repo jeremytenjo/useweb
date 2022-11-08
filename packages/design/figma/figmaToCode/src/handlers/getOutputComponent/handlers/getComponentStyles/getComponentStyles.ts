@@ -13,7 +13,7 @@ export default function getComponentStyles(props: GetComponentStyles) {
       componentStyles.fontSize = styleValue.fontSize
       componentStyles.textAlign = styleValue.textAlignVertical
       componentStyles.fontFamily = styleValue.fontFamily
-      componentStyles.lineHeightPx = `${styleValue.lineHeightPx}px`
+      componentStyles.lineHeight = `${styleValue.lineHeightPx}px`
     }
 
     if (key.includes('counterAxisAlignItems')) {
