@@ -1,7 +1,9 @@
 //https://storybook.js.org/docs/react/writing-docs/docs-page
 import React from 'react'
+import PixelPerfect from '@useweb/pixel-perfect'
 
 import FeedbackForm from './generatedComponents/FeedbackForm/FeedbackForm'
+import FeedbackFormScreenshot from './screenshots/FeedbackFormScreenshot.png'
 
 export default {
   title: 'design/FigmaToCode',
@@ -9,7 +11,19 @@ export default {
 
 export const Default = {
   render: () => {
-    return <FeedbackForm />
+    return (
+      <>
+        <PixelPerfect
+          assets={[
+            {
+              width: 0,
+              url: FeedbackFormScreenshot,
+            },
+          ]}
+        />
+        <FeedbackForm />
+      </>
+    )
   },
 }
 

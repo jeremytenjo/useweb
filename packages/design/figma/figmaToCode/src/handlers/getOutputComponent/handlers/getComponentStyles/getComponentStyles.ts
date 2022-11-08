@@ -20,6 +20,10 @@ export default function getComponentStyles(props: GetComponentStyles) {
       componentStyles.borderRadius = `${styleValue}px`
     }
 
+    if (key.includes('backgroundColor')) {
+      componentStyles.backgroundColor = `rgba(${styleValue.r}, ${styleValue.g}, ${styleValue.b}, ${styleValue.a})`
+    }
+
     if (key.includes('effects')) {
       styleValue.forEach((effectStyle) => {
         if (effectStyle.type === 'BACKGROUND_BLUR') {
