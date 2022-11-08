@@ -23,7 +23,8 @@ const createComponentFile = async (props: { figmaComponent: any; outpuDir: strin
 
   const sx = await getComponentStyles({ figmaComponent: props.figmaComponent })
 
-  const outputComponent = `import React from 'react'
+  if (props.figmaComponent.type === 'FRAME') {
+    const outputComponent = `import React from 'react'
   import Box from '@useweb/ui/Box'
   
   export default function ${componentNameUpper}() {
@@ -39,14 +40,15 @@ const createComponentFile = async (props: { figmaComponent: any; outpuDir: strin
   }
   `
 
-  // if (props.figmaComponent.name === 'FeedbackForm') {
-  // console.log(props.figmaComponent)
-  console.log(outputComponent)
-  createFile({
-    filePath: `${props.outpuDir}/${componentNameUpper}/${componentNameUpper}.tsx`,
-    fileContent: outputComponent,
-    noTimestamp: true,
-    overwrite: true,
-  })
-  // }
+    if (props.figmaComponent.name === 'FeedbackForm') {
+      // console.log(props.figmaComponent)
+      console.log(outputComponent)
+      createFile({
+        filePath: `${props.outpuDir}/${componentNameUpper}/${componentNameUpper}.tsx`,
+        fileContent: outputComponent,
+        noTimestamp: true,
+        overwrite: true,
+      })
+    }
+  }
 }
