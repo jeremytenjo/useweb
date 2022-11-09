@@ -131,6 +131,12 @@ const createComponentFile = async (props: GenerateReactComponentProps) => {
     `
   }
 
+  // TODO handle shapes
+  // Shapes
+  if (props.figmaComponent.type === 'RECTANGLE') {
+    console.log(props.figmaComponent)
+  }
+
   await createFile({
     filePath: `${props.outputDir}/${componentNameUpper}/${componentNameUpper}.tsx`,
     fileContent: outputComponent,
