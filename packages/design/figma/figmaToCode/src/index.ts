@@ -31,7 +31,7 @@ export default async function generateCodeFromFigma(props: GenerateCodeFromFigma
     outputDir,
   })
 
-  createStorybookStory({ outputDir })
+  createStorybookStory({ outputDir, figmaPage: res.figmaPage })
 
   log.success(
     `Generated code for ${res.figmaProjectName} - ${res.figmaPage.name} from https://www.figma.com/file/${props.figmaFileId}`,

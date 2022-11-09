@@ -1,5 +1,6 @@
 export type GetComponentStyles = {
   figmaComponent: any
+  parentComponent: any
   type: 'FRAME' | 'VECTOR' | 'TEXT' | 'GROUP'
 }
 
@@ -60,9 +61,18 @@ export default async function getComponentStyles(props: GetComponentStyles) {
 
     if (key.includes('layoutPositioning')) {
       if (styleValue === 'ABSOLUTE') {
-        // TODO add top left right bottom when items is abosolute
-        console.log(props.figmaComponent)
         componentStyles.position = 'absolute'
+
+        // https://forum.figma.com/t/intuition-behind-absoluteboundingbox/3389/5
+        componentStyles.left = `${
+          props.figmaComponent.absoluteBoundingBox.x -
+          props.parentComponent.absoluteBoundingBox.x
+        }px`
+
+        componentStyles.top = `${
+          props.figmaComponent.absoluteBoundingBox.y -
+          props.parentComponent.absoluteBoundingBox.y
+        }px`
       }
     }
 

@@ -31,6 +31,7 @@ const createComponentFile = async (props: { figmaComponent: any; outputDir: stri
   const sx = await getComponentStyles({
     figmaComponent: props.figmaComponent,
     type: props.figmaComponent.type,
+    parentComponent: props.figmaComponent,
   })
 
   const getChildren = async () => {
@@ -46,6 +47,7 @@ const createComponentFile = async (props: { figmaComponent: any; outputDir: stri
           childStyles = await getComponentStyles({
             figmaComponent: child,
             type: child.type,
+            parentComponent: props.figmaComponent,
           })
         }
 
