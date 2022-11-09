@@ -18,7 +18,7 @@ export default async function createStorybookStory(props: CreateStorybookStoryPr
     for (const child of props.figmaPage?.children) {
       const childNameUpper = changeCase.capitalCase(child.name).replace(/\s/g, '')
 
-      imports += `import ${childNameUpper}Component from './${figmaPageName}/${childNameUpper}/${childNameUpper}'\n`
+      imports += `import ${childNameUpper}Component from '../${figmaPageName}/${childNameUpper}/${childNameUpper}'\n`
       comp += `export const ${childNameUpper} = {
         render: () => {
           return (
@@ -39,7 +39,7 @@ export default async function createStorybookStory(props: CreateStorybookStoryPr
     }
   }
 
-  const storyFilePath = `${props.outputDir}/figmaToCode.stories.tsx`
+  const storyFilePath = `${props.outputDir}/stories/figmaToCode.stories.tsx`
   const storyFileContent = `//https://storybook.js.org/docs/react/writing-docs/docs-page
   import React from 'react'
   import PixelPerfect from '@useweb/pixel-perfect'
