@@ -63,10 +63,10 @@ const createComponentFile = async (props: GenerateReactComponentProps) => {
 
         imports += `import ${childNameUpper} from './${childNameUpper}/${childNameUpper}'\n`
         comp += `<${childNameUpper} ${
-          child.type === 'VECTOR' ? `sx={${childStyles}}` : ''
-        } viewBox='0 0 ${child.absoluteBoundingBox.width}px ${
-          child.absoluteBoundingBox.height
-        }px' />\n`
+          child.type === 'VECTOR'
+            ? `sx={${childStyles}} viewBox='0 0 ${child.absoluteBoundingBox.width}px ${child.absoluteBoundingBox.height}px' `
+            : ''
+        } />\n`
       }
     }
 

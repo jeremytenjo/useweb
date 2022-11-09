@@ -7,8 +7,8 @@ import IntroVideo from "./IntroVideo/IntroVideo";
 export default function HeroContent() {
   return (
     <Wrapper>
-      <Info viewBox="0 0 503px 325px" />
-      <IntroVideo viewBox="0 0 592px 444.502197265625px" />
+      <Info />
+      <IntroVideo />
     </Wrapper>
   );
 }

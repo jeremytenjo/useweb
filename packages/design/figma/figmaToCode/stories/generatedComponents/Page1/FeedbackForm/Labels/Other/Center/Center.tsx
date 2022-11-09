@@ -8,7 +8,7 @@ export default function Center() {
   return (
     <Wrapper>
       <IconOther sx={{ width: "35px", height: "7px" }} viewBox="0 0 35px 7px" />
-      <Title viewBox="0 0 34.9312744140625px 16px" />
+      <Title />
     </Wrapper>
   );
 }

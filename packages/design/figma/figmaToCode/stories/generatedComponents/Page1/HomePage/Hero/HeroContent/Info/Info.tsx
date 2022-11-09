@@ -8,9 +8,9 @@ import Cta from "./Cta/Cta";
 export default function Info() {
   return (
     <Wrapper>
-      <Title viewBox="0 0 472px 136px" />
-      <Description viewBox="0 0 503px 81px" />
-      <Cta viewBox="0 0 272px 44px" />
+      <Title />
+      <Description />
+      <Cta />
     </Wrapper>
   );
 }

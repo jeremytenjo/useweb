@@ -6,7 +6,7 @@ import Hero from "./Hero/Hero";
 export default function HomePage() {
   return (
     <Wrapper>
-      <Hero viewBox="0 0 1920px 702.234619140625px" />
+      <Hero />
     </Wrapper>
   );
 }

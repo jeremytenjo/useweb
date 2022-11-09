@@ -6,7 +6,7 @@ import Center from "./Center/Center";
 export default function Other() {
   return (
     <Wrapper>
-      <Center viewBox="0 0 35px 50px" />
+      <Center />
     </Wrapper>
   );
 }

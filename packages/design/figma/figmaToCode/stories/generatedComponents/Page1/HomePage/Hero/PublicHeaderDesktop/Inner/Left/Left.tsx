@@ -7,8 +7,8 @@ import Ctas from "./Ctas/Ctas";
 export default function Left() {
   return (
     <Wrapper>
-      <Navigation viewBox="0 0 423px 24px" />
-      <Ctas viewBox="0 0 217px 50px" />
+      <Navigation />
+      <Ctas />
     </Wrapper>
   );
 }

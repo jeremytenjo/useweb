@@ -7,7 +7,7 @@ import CloseButton from "./CloseButton/CloseButton";
 export default function Header() {
   return (
     <Wrapper>
-      <WhatSOnYourMind viewBox="0 0 191.203125px 24px" />
+      <WhatSOnYourMind />
       <CloseButton
         sx={{
           width: "11px",

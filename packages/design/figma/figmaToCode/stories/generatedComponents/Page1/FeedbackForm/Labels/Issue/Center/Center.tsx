@@ -11,7 +11,7 @@ export default function Center() {
         sx={{ width: "46.62px", height: "40.58px" }}
         viewBox="0 0 46.622802734375px 40.5751953125px"
       />
-      <Title viewBox="0 0 33.903076171875px 16px" />
+      <Title />
     </Wrapper>
   );
 }
