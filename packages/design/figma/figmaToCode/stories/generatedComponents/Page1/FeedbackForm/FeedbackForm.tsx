@@ -8,9 +8,9 @@ import Footer from "./Footer/Footer";
 export default function FeedbackForm() {
   return (
     <Wrapper>
-      <Header />
-      <Labels />
-      <Footer />
+      <Header viewBox="0 0 285.622802734375px 56px" />
+      <Labels viewBox="0 0 285.622802734375px 111px" />
+      <Footer viewBox="0 0 285.622802734375px 31px" />
     </Wrapper>
   );
 }

@@ -10,11 +10,11 @@ import Docs from "./Docs/Docs";
 export default function Navigation() {
   return (
     <Wrapper>
-      <Home />
-      <Pages />
-      <Home />
-      <Landings />
-      <Docs />
+      <Home viewBox="0 0 48px 24px" />
+      <Pages viewBox="0 0 49px 24px" />
+      <Home viewBox="0 0 126px 24px" />
+      <Landings viewBox="0 0 55px 24px" />
+      <Docs viewBox="0 0 65px 24px" />
     </Wrapper>
   );
 }

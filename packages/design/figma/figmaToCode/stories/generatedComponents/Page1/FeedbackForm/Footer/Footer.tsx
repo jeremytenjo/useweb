@@ -6,7 +6,7 @@ import WidgetByFirstClassFeedback from "./WidgetByFirstClassFeedback/WidgetByFir
 export default function Footer() {
   return (
     <Wrapper>
-      <WidgetByFirstClassFeedback />
+      <WidgetByFirstClassFeedback viewBox="0 0 139px 17px" />
     </Wrapper>
   );
 }

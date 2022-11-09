@@ -6,7 +6,7 @@ import Center from "./Center/Center";
 export default function Issue() {
   return (
     <Wrapper>
-      <Center />
+      <Center viewBox="0 0 46.622802734375px 68.5751953125px" />
     </Wrapper>
   );
 }

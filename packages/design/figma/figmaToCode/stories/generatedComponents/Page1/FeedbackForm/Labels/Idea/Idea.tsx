@@ -6,7 +6,7 @@ import Center from "./Center/Center";
 export default function Idea() {
   return (
     <Wrapper>
-      <Center />
+      <Center viewBox="0 0 28px 70.577392578125px" />
     </Wrapper>
   );
 }

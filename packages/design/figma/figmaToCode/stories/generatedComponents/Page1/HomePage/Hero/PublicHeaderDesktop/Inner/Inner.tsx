@@ -7,8 +7,8 @@ import Left from "./Left/Left";
 export default function Inner() {
   return (
     <Wrapper>
-      <Logo />
-      <Left />
+      <Logo viewBox="0 0 196px 47px" />
+      <Left viewBox="0 0 706px 50px" />
     </Wrapper>
   );
 }

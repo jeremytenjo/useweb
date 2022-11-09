@@ -76,7 +76,10 @@ export default async function getComponentStyles(props: GetComponentStyles) {
       }
     }
 
-    if (key.includes('absoluteBoundingBox') && props.type === 'FRAME') {
+    if (
+      key.includes('absoluteBoundingBox') &&
+      (props.type === 'FRAME' || props.type === 'VECTOR')
+    ) {
       const round = (num) => Math.round(num * 100 + Number.EPSILON) / 100
       componentStyles.width = `${round(styleValue.width)}px`
       componentStyles.height = `${round(styleValue.height)}px`

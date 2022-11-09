@@ -7,8 +7,8 @@ import PlayButton from "./PlayButton/PlayButton";
 export default function IntroVideo() {
   return (
     <Wrapper>
-      <Videoplacholder />
-      <PlayButton />
+      <Videoplacholder viewBox="0 0 592px 444.502197265625px" />
+      <PlayButton viewBox="0 0 78px 78px" />
     </Wrapper>
   );
 }

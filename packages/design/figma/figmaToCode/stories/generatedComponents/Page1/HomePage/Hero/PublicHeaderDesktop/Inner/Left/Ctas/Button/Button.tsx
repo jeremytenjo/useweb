@@ -6,7 +6,7 @@ import Label from "./Label/Label";
 export default function Button() {
   return (
     <Wrapper>
-      <Label />
+      <Label viewBox="0 0 114px 24px" />
     </Wrapper>
   );
 }

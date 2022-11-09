@@ -8,9 +8,9 @@ import Other from "./Other/Other";
 export default function Labels() {
   return (
     <Wrapper>
-      <Issue />
-      <Idea />
-      <Other />
+      <Issue viewBox="0 0 90.622802734375px 111px" />
+      <Idea viewBox="0 0 90px 110.577392578125px" />
+      <Other viewBox="0 0 89px 111px" />
     </Wrapper>
   );
 }

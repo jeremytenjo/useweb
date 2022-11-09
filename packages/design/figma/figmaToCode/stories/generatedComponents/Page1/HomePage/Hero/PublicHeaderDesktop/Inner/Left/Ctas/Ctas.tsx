@@ -7,8 +7,8 @@ import Button from "./Button/Button";
 export default function Ctas() {
   return (
     <Wrapper>
-      <Docs />
-      <Button />
+      <Docs viewBox="0 0 43px 24px" />
+      <Button viewBox="0 0 154px 50px" />
     </Wrapper>
   );
 }

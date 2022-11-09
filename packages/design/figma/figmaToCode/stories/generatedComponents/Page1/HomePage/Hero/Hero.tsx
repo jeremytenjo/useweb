@@ -8,9 +8,9 @@ import HeroContent from "./HeroContent/HeroContent";
 export default function Hero() {
   return (
     <Wrapper>
-      <BrickBackground />
-      <PublicHeaderDesktop />
-      <HeroContent />
+      <BrickBackground viewBox="0 0 1920px 702px" />
+      <PublicHeaderDesktop viewBox="0 0 1440px 87px" />
+      <HeroContent viewBox="0 0 1200px 455.234619140625px" />
     </Wrapper>
   );
 }
