@@ -1,14 +1,14 @@
 import React from "react";
 import Box from "@useweb/ui/Box";
 
-import Title from "./Title/Title";
 import IconIssue from "./IconIssue/IconIssue";
+import Title from "./Title/Title";
 
 export default function Center() {
   return (
     <Wrapper>
-      <Title />
       <IconIssue sx={{}} />
+      <Title />
     </Wrapper>
   );
 }
