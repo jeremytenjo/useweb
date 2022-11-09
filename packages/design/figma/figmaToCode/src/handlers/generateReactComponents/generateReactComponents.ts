@@ -15,19 +15,22 @@ export type GenerateReactComponentProps = {
 export default async function generateReactComponents(
   props: GenerateReactComponentProps,
 ) {
-  createComponentFile(props)
+  await createComponentFile(props)
 
-  props.figmaComponent?.children?.forEach((figmaComponent) => {
-    const componentNameUpper = changeCase
-      .capitalCase(props.figmaComponent.name)
-      .replace(/\s/g, '')
-    generateReactComponents({
-      figmaComponent,
-      outputDir: `${props.outputDir}/${componentNameUpper}`,
-      personalAccessToken: props.personalAccessToken,
-      figmaFileId: props.figmaFileId,
-    })
-  })
+  if (props.figmaComponent?.children) {
+    for (const [key, figmaComponent] of Object.entries(props.figmaComponent?.children)) {
+      const componentNameUpper = changeCase
+        .capitalCase(props.figmaComponent.name)
+        .replace(/\s/g, '')
+
+      await generateReactComponents({
+        figmaComponent,
+        outputDir: `${props.outputDir}/${componentNameUpper}`,
+        personalAccessToken: props.personalAccessToken,
+        figmaFileId: props.figmaFileId,
+      })
+    }
+  }
 }
 
 const createComponentFile = async (props: GenerateReactComponentProps) => {
