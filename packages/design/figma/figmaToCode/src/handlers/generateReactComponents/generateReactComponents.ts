@@ -18,7 +18,7 @@ export default async function generateReactComponents(
   await createComponentFile(props)
 
   if (props.figmaComponent?.children) {
-    for (const [key, figmaComponent] of Object.entries(props.figmaComponent?.children)) {
+    for (const [, figmaComponent] of Object.entries(props.figmaComponent?.children)) {
       const componentNameUpper = changeCase
         .capitalCase(props.figmaComponent.name)
         .replace(/\s/g, '')
