@@ -37,22 +37,24 @@ const createComponentFile = async (props: { figmaComponent: any; outpuDir: strin
     let imports = ''
     let comp = ''
 
-    await props.figmaComponent?.children?.map(async (child) => {
-      const childNameUpper = changeCase.capitalCase(child.name).replace(/\s/g, '')
-      let childStyles = ''
+    await Promise.all(
+      props.figmaComponent?.children?.map(async (child) => {
+        const childNameUpper = changeCase.capitalCase(child.name).replace(/\s/g, '')
+        let childStyles = ''
 
-      if (child.type === 'VECTOR') {
-        childStyles = await getComponentStyles({
-          figmaComponent: child,
-          type: child.type,
-        })
-      }
+        if (child.type === 'VECTOR') {
+          childStyles = await getComponentStyles({
+            figmaComponent: child,
+            type: child.type,
+          })
+        }
 
-      imports += `import ${childNameUpper} from './${childNameUpper}/${childNameUpper}'\n`
-      comp += `<${childNameUpper} ${
-        child.type === 'VECTOR' ? `sx={${childStyles}}` : ''
-      } />\n`
-    })
+        imports += `import ${childNameUpper} from './${childNameUpper}/${childNameUpper}'\n`
+        comp += `<${childNameUpper} ${
+          child.type === 'VECTOR' ? `sx={${childStyles}}` : ''
+        } />\n`
+      }),
+    )
 
     if (comp === '') {
       comp = props.figmaComponent.name

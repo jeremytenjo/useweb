@@ -3,7 +3,7 @@ export type GetComponentStyles = {
   type: 'FRAME' | 'VECTOR' | 'TEXT' | 'GROUP'
 }
 
-export default function getComponentStyles(props: GetComponentStyles) {
+export default async function getComponentStyles(props: GetComponentStyles) {
   const componentStyles: any = {}
 
   if (props.type === 'FRAME' || props.type === 'GROUP') {
@@ -60,6 +60,7 @@ export default function getComponentStyles(props: GetComponentStyles) {
 
     if (key.includes('layoutPositioning')) {
       if (styleValue === 'ABSOLUTE') {
+        // console.log(props.figmaComponent)
         componentStyles.position = 'absolute'
       }
     }
