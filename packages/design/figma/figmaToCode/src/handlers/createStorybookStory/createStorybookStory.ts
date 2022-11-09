@@ -1,4 +1,5 @@
 import * as changeCase from 'change-case'
+import fetch from 'node-fetch'
 
 import createFile from '../../utils/createFile.js'
 
@@ -6,6 +7,8 @@ export type CreateStorybookStoryProps = {
   outputDir: string
   figmaPage: any
   storyTitle: string
+  figmaFileId: string
+  personalAccessToken: string
 }
 
 export default async function createStorybookStory(props: CreateStorybookStoryProps) {
@@ -17,6 +20,20 @@ export default async function createStorybookStory(props: CreateStorybookStoryPr
   if (props.figmaPage?.children) {
     for (const child of props.figmaPage?.children) {
       const childNameUpper = changeCase.capitalCase(child.name).replace(/\s/g, '')
+      const images: any = await fetch(
+        `https://api.figma.com/v1/images/${props.figmaFileId}?ids=${child.id}&format=svg`,
+        {
+          headers: {
+            'X-FIGMA-TOKEN': props.personalAccessToken,
+          },
+        },
+      ).then((d) => d.json())
+
+      if (images.err) {
+        throw new Error(images.err)
+      }
+
+      const [imageUrl] = Object.values(images.images)
 
       imports += `import ${childNameUpper}Component from '../${figmaPageName}/${childNameUpper}/${childNameUpper}'\n`
       comp += `export const ${childNameUpper} = {
@@ -27,7 +44,7 @@ export default async function createStorybookStory(props: CreateStorybookStoryPr
                 assets={[
                   {
                     width: 0,
-                    url: '',
+                    url: '${imageUrl}',
                   },
                 ]}
               />
