@@ -2,14 +2,17 @@ import log from '../../../../../devtools/utils/log.js'
 
 import figmaApi from './handlers/figmaApi/figmaApi.js'
 import generateReactComponents from './handlers/generateReactComponents/generateReactComponents.js'
+import createStorybookStory from './handlers/createStorybookStory/createStorybookStory.js'
 
 export type GenerateCodeFromFigmaProps = {
   personalAccessToken: string
   figmaFileId: string
   nodeId?: string
+  outputDir?: string
 }
 
 export default async function generateCodeFromFigma(props: GenerateCodeFromFigmaProps) {
+  const { outputDir = 'stories/generatedComponents' } = props
   const api = new figmaApi({
     personalAccessToken: props.personalAccessToken,
   })
@@ -25,8 +28,10 @@ export default async function generateCodeFromFigma(props: GenerateCodeFromFigma
 
   generateReactComponents({
     figmaComponent: res.figmaPage,
-    outpuDir: 'stories/generatedComponents',
+    outputDir,
   })
+
+  createStorybookStory({ outputDir })
 
   log.success(
     `Generated code for ${res.figmaProjectName} - ${res.figmaPage.name} from https://www.figma.com/file/${props.figmaFileId}`,

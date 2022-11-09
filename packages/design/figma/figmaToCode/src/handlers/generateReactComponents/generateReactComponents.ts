@@ -4,12 +4,12 @@ import createFile from '../../utils/createFile.js'
 
 import getComponentStyles from './handlers/getComponentStyles/getComponentStyles.js'
 
-export type GenerateReactComponentProps = { figmaComponent: any; outpuDir: string }
+export type GenerateReactComponentProps = { figmaComponent: any; outputDir: string }
 
 export default function generateReactComponents(props: GenerateReactComponentProps) {
   createComponentFile({
     figmaComponent: props.figmaComponent,
-    outpuDir: props.outpuDir,
+    outputDir: props.outputDir,
   })
 
   props.figmaComponent?.children?.forEach((figmaComponent) => {
@@ -18,12 +18,12 @@ export default function generateReactComponents(props: GenerateReactComponentPro
       .replace(/\s/g, '')
     generateReactComponents({
       figmaComponent,
-      outpuDir: `${props.outpuDir}/${componentNameUpper}`,
+      outputDir: `${props.outputDir}/${componentNameUpper}`,
     })
   })
 }
 
-const createComponentFile = async (props: { figmaComponent: any; outpuDir: string }) => {
+const createComponentFile = async (props: { figmaComponent: any; outputDir: string }) => {
   const componentNameUpper = changeCase
     .capitalCase(props.figmaComponent.name)
     .replace(/\s/g, '')
@@ -125,7 +125,7 @@ const createComponentFile = async (props: { figmaComponent: any; outpuDir: strin
   }
 
   createFile({
-    filePath: `${props.outpuDir}/${componentNameUpper}/${componentNameUpper}.tsx`,
+    filePath: `${props.outputDir}/${componentNameUpper}/${componentNameUpper}.tsx`,
     fileContent: outputComponent,
     noTimestamp: true,
     overwrite: true,

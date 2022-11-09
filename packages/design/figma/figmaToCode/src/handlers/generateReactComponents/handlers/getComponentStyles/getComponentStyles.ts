@@ -60,7 +60,8 @@ export default async function getComponentStyles(props: GetComponentStyles) {
 
     if (key.includes('layoutPositioning')) {
       if (styleValue === 'ABSOLUTE') {
-        // console.log(props.figmaComponent)
+        // TODO add top left right bottom when items is abosolute
+        console.log(props.figmaComponent)
         componentStyles.position = 'absolute'
       }
     }
