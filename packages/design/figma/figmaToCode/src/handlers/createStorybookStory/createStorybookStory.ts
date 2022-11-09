@@ -11,7 +11,6 @@ export type CreateStorybookStoryProps = {
 export default async function createStorybookStory(props: CreateStorybookStoryProps) {
   const figmaPageName = changeCase.capitalCase(props.figmaPage.name).replace(/\s/g, '')
 
-  console.log(props)
   let imports = ''
   let comp = ''
 

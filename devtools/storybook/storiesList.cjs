@@ -39,7 +39,6 @@ module.exports = [
   '../../packages/dataDisplay/Icon/stories/Icon.stories.tsx',
   '../../packages/dataDisplay/IconSpecial/ShareButton/stories/sb.stories.tsx',
   '../../packages/dates/calendar/stories/sb.stories.tsx',
-  '../../packages/design/figma/figmaToCode/stories/figmaToCode.stories.tsx',
   '../../packages/feedback/drawer/stories/sb.stories.tsx',
   '../../packages/Introduction/stories/intro.stories.tsx',
   '../../packages/media/files/urlReader/stories/urlReader.stories.tsx',
