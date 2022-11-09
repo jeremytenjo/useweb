@@ -25,7 +25,7 @@ export default class figmaApi {
     figmaFileId: string
     pageName?: string
   }) {
-    console.log('Getting Node data...')
+    console.log('Getting data from Figma API...')
     console.log(' ')
 
     const fileNodeData: any = await fetch(
