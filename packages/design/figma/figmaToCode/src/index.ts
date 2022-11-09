@@ -7,7 +7,7 @@ import createStorybookStory from './handlers/createStorybookStory/createStoryboo
 export type GenerateCodeFromFigmaProps = {
   personalAccessToken: string
   figmaFileId: string
-  nodeId?: string
+  pageName: string
   outputDir?: string
 }
 
@@ -19,7 +19,7 @@ export default async function generateCodeFromFigma(props: GenerateCodeFromFigma
 
   const res = await api.getFileNode({
     figmaFileId: props.figmaFileId,
-    pageName: props.nodeId,
+    pageName: props.pageName,
   })
 
   console.log(
