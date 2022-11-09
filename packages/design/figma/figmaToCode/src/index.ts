@@ -12,7 +12,7 @@ export type GenerateCodeFromFigmaProps = {
 }
 
 export default async function generateCodeFromFigma(props: GenerateCodeFromFigmaProps) {
-  const { outputDir = 'stories/generatedComponents' } = props
+  const { outputDir = 'FigmaToCode/stories/generatedComponents' } = props
   const api = new figmaApi({
     personalAccessToken: props.personalAccessToken,
   })
