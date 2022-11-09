@@ -1,13 +1,13 @@
 import React from "react";
 import Box from "@useweb/ui/Box";
 
-import IconIssue from "./IconIssue/IconIssue";
+import IconIssueIcon from "./IconIssue/IconIssue";
 import Title from "./Title/Title";
 
 export default function Center() {
   return (
     <Wrapper>
-      <IconIssue
+      <IconIssueIcon
         sx={{ width: "46.62px", height: "40.58px" }}
         viewBox="0 0 46.622802734375px 40.5751953125px"
       />

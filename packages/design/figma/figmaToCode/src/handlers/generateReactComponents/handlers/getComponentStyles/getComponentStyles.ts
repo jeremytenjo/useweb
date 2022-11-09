@@ -1,13 +1,13 @@
 export type GetComponentStyles = {
   figmaComponent: any
   parentComponent: any
-  type: 'FRAME' | 'VECTOR' | 'TEXT' | 'GROUP'
+  type: 'FRAME' | 'VECTOR' | 'TEXT' | 'GROUP' | 'INSTANCE'
 }
 
 export default async function getComponentStyles(props: GetComponentStyles) {
   const componentStyles: any = {}
 
-  if (props.type === 'FRAME' || props.type === 'GROUP') {
+  if (props.type === 'FRAME' || props.type === 'GROUP' || props.type === 'INSTANCE') {
     componentStyles.display = 'grid'
   }
 

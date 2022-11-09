@@ -61,8 +61,10 @@ const createComponentFile = async (props: GenerateReactComponentProps) => {
           })
         }
 
-        imports += `import ${childNameUpper} from './${childNameUpper}/${childNameUpper}'\n`
-        comp += `<${childNameUpper} ${
+        imports += `import ${childNameUpper}${
+          child.type === 'VECTOR' ? 'Icon' : ''
+        } from './${childNameUpper}/${childNameUpper}'\n`
+        comp += `<${childNameUpper}${child.type === 'VECTOR' ? 'Icon' : ''} ${
           child.type === 'VECTOR'
             ? `sx={${childStyles}} viewBox='0 0 ${child.absoluteBoundingBox.width}px ${child.absoluteBoundingBox.height}px' `
             : ''
@@ -82,7 +84,12 @@ const createComponentFile = async (props: GenerateReactComponentProps) => {
   let outputComponent = ''
 
   // React Component
-  if (props.figmaComponent.type === 'FRAME' || props.figmaComponent.type === 'GROUP') {
+  console.log(props.figmaComponent.type)
+  if (
+    props.figmaComponent.type === 'FRAME' ||
+    props.figmaComponent.type === 'GROUP' ||
+    props.figmaComponent.type === 'INSTANCE'
+  ) {
     outputComponent = `import React from 'react'
   import Box from '@useweb/ui/Box'
 

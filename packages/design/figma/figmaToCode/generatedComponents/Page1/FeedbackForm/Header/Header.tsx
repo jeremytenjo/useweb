@@ -2,13 +2,13 @@ import React from "react";
 import Box from "@useweb/ui/Box";
 
 import WhatSOnYourMind from "./WhatSOnYourMind/WhatSOnYourMind";
-import CloseButton from "./CloseButton/CloseButton";
+import CloseButtonIcon from "./CloseButton/CloseButton";
 
 export default function Header() {
   return (
     <Wrapper>
       <WhatSOnYourMind />
-      <CloseButton
+      <CloseButtonIcon
         sx={{
           width: "11px",
           height: "11px",
