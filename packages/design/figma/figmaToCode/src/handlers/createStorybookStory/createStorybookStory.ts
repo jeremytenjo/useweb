@@ -18,7 +18,7 @@ export default async function createStorybookStory(props: CreateStorybookStoryPr
       const childNameUpper = changeCase.capitalCase(child.name).replace(/\s/g, '')
 
       imports += `import ${childNameUpper}Component from './${childNameUpper}/${childNameUpper}'\n`
-      comp += `export const Default = {
+      comp += `export const ${childNameUpper} = {
         render: () => {
           return (
             <>
@@ -30,7 +30,7 @@ export default async function createStorybookStory(props: CreateStorybookStoryPr
                   },
                 ]}
               />
-              <childNameUpper />
+              <${childNameUpper}Component />
             </>
           )
         },

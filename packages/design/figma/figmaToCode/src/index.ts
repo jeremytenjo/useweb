@@ -30,12 +30,12 @@ export default async function generateCodeFromFigma(props: GenerateCodeFromFigma
     `Generating code for ${res.figmaProjectName} - ${res.figmaPage.name} from https://www.figma.com/file/${props.figmaFileId}`,
   )
 
-  // await generateReactComponents({
-  //   figmaComponent: res.figmaPage,
-  //   outputDir,
-  //   personalAccessToken: props.personalAccessToken,
-  //   figmaFileId: props.figmaFileId,
-  // })
+  await generateReactComponents({
+    figmaComponent: res.figmaPage,
+    outputDir,
+    personalAccessToken: props.personalAccessToken,
+    figmaFileId: props.figmaFileId,
+  })
 
   await createStorybookStory({ outputDir, figmaPage: res.figmaPage, storyTitle })
 
