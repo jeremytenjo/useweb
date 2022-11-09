@@ -26,12 +26,14 @@ export default async function generateCodeFromFigma(props: GenerateCodeFromFigma
     `Generating code for ${res.figmaProjectName} - ${res.figmaPage.name} from https://www.figma.com/file/${props.figmaFileId}`,
   )
 
-  generateReactComponents({
+  await generateReactComponents({
     figmaComponent: res.figmaPage,
     outputDir,
+    personalAccessToken: props.personalAccessToken,
+    figmaFileId: props.figmaFileId,
   })
 
-  createStorybookStory({ outputDir, figmaPage: res.figmaPage })
+  await createStorybookStory({ outputDir, figmaPage: res.figmaPage })
 
   log.success(
     `Generated code for ${res.figmaProjectName} - ${res.figmaPage.name} from https://www.figma.com/file/${props.figmaFileId}`,
