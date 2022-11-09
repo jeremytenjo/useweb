@@ -84,7 +84,6 @@ const createComponentFile = async (props: GenerateReactComponentProps) => {
   let outputComponent = ''
 
   // React Component
-  console.log(props.figmaComponent.type)
   if (
     props.figmaComponent.type === 'FRAME' ||
     props.figmaComponent.type === 'GROUP' ||
