@@ -21,7 +21,7 @@ const Wrapper = ({ children }) => {
       data-id="FeedbackForm"
       sx={{
         display: "grid",
-        width: "320px",
+        width: "317.62px",
         height: "203px",
         borderRadius: "16px",
         backgroundColor: "rgba(243, 243, 243, 0.9)",

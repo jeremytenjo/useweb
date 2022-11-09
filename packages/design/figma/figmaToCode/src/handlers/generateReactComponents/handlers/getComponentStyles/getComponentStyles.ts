@@ -8,6 +8,13 @@ export default function getComponentStyles(props: GetComponentStyles) {
     display: 'grid',
   }
 
+  // make positoin relative if child is absolute
+  props.figmaComponent?.children?.forEach((child) => {
+    if (child.layoutPositioning === 'ABSOLUTE') {
+      componentStyles.position = 'relative'
+    }
+  })
+
   for (const [key, value] of Object.entries(props.figmaComponent)) {
     const styleValue: any = value
 
@@ -47,6 +54,12 @@ export default function getComponentStyles(props: GetComponentStyles) {
 
     if (key.includes('itemSpacing')) {
       componentStyles.gridGap = `${styleValue}px`
+    }
+
+    if (key.includes('layoutPositioning')) {
+      if (styleValue === 'ABSOLUTE') {
+        componentStyles.position = 'absolute'
+      }
     }
 
     if (key.includes('absoluteBoundingBox') && props.type !== 'TEXT') {

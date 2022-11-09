@@ -1,14 +1,16 @@
 import React from "react";
 import Box from "@useweb/ui/Box";
 
-import IconOther from "./IconOther/IconOther";
 import Title from "./Title/Title";
+import IconOther from "./IconOther/IconOther";
 
 export default function Center() {
   return (
     <Wrapper>
-      <IconOther />
       <Title />
+      <Box sx={{ display: "grid", width: "35px", height: "7px" }}>
+        <IconOther />
+      </Box>
     </Wrapper>
   );
 }

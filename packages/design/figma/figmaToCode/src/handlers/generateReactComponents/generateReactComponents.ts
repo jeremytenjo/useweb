@@ -28,15 +28,31 @@ const createComponentFile = async (props: { figmaComponent: any; outpuDir: strin
     .capitalCase(props.figmaComponent.name)
     .replace(/\s/g, '')
 
-  const getChildren = () => {
+  const sx = await getComponentStyles({
+    figmaComponent: props.figmaComponent,
+    type: props.figmaComponent.type,
+  })
+
+  const getChildren = async () => {
     let imports = ''
     let comp = ''
 
-    props.figmaComponent?.children?.map((child) => {
+    await props.figmaComponent?.children?.map(async (child) => {
       const childNameUpper = changeCase.capitalCase(child.name).replace(/\s/g, '')
+      let childStyles = ''
+
+      if (child.type === 'VECTOR') {
+        childStyles = await getComponentStyles({
+          figmaComponent: child,
+          type: child.type,
+        })
+      }
 
       imports += `import ${childNameUpper} from './${childNameUpper}/${childNameUpper}'\n`
-      comp += `<${childNameUpper} />\n`
+      comp +=
+        child.type === 'VECTOR'
+          ? `<Box sx={${childStyles}}><${childNameUpper} /></Box>\n`
+          : `<${childNameUpper} />\n`
     })
 
     if (comp === '') {
@@ -46,12 +62,7 @@ const createComponentFile = async (props: { figmaComponent: any; outpuDir: strin
     return { imports, comp }
   }
 
-  const children = getChildren()
-
-  const sx = await getComponentStyles({
-    figmaComponent: props.figmaComponent,
-    type: props.figmaComponent.type,
-  })
+  const children = await getChildren()
 
   let outputComponent = ''
 
