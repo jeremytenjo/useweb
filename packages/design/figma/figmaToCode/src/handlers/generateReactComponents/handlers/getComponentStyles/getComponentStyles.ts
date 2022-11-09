@@ -1,11 +1,13 @@
 export type GetComponentStyles = {
   figmaComponent: any
-  type: 'FRAME' | 'VECTOR' | 'TEXT'
+  type: 'FRAME' | 'VECTOR' | 'TEXT' | 'GROUP'
 }
 
 export default function getComponentStyles(props: GetComponentStyles) {
-  const componentStyles: any = {
-    display: 'grid',
+  const componentStyles: any = {}
+
+  if (props.type === 'FRAME' || props.type === 'GROUP') {
+    componentStyles.display = 'grid'
   }
 
   // make positoin relative if child is absolute
@@ -62,7 +64,7 @@ export default function getComponentStyles(props: GetComponentStyles) {
       }
     }
 
-    if (key.includes('absoluteBoundingBox') && props.type !== 'TEXT') {
+    if (key.includes('absoluteBoundingBox') && props.type === 'FRAME') {
       const round = (num) => Math.round(num * 100 + Number.EPSILON) / 100
       componentStyles.width = `${round(styleValue.width)}px`
       componentStyles.height = `${round(styleValue.height)}px`

@@ -6,7 +6,6 @@ export default function PagesText() {
     <Text
       text={"About"}
       sx={{
-        display: "grid",
         fontWeight: 500,
         fontSize: 16,
         textAlign: "TOP",

@@ -6,7 +6,6 @@ export default function TitleText() {
     <Text
       text={"Idea"}
       sx={{
-        display: "grid",
         fontWeight: 600,
         fontSize: 14,
         textAlign: "CENTER",

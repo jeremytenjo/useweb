@@ -6,7 +6,6 @@ export default function HomeText() {
     <Text
       text={"Student Games"}
       sx={{
-        display: "grid",
         fontWeight: 500,
         fontSize: 16,
         textAlign: "TOP",

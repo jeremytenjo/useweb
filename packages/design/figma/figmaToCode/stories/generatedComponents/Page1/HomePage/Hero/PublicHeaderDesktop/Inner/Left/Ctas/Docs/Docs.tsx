@@ -6,7 +6,6 @@ export default function DocsText() {
     <Text
       text={"Login"}
       sx={{
-        display: "grid",
         fontWeight: 500,
         fontSize: 16,
         textAlign: "TOP",

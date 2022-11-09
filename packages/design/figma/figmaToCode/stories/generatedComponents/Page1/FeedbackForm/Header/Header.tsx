@@ -8,16 +8,7 @@ export default function Header() {
   return (
     <Wrapper>
       <WhatSOnYourMind />
-      <Box
-        sx={{
-          display: "grid",
-          width: "11px",
-          height: "11px",
-          position: "absolute",
-        }}
-      >
-        <CloseButton />
-      </Box>
+      <CloseButton sx={{ position: "absolute" }} />
     </Wrapper>
   );
 }

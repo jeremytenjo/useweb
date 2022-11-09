@@ -8,9 +8,7 @@ export default function Center() {
   return (
     <Wrapper>
       <Title />
-      <Box sx={{ display: "grid", width: "46.62px", height: "40.58px" }}>
-        <IconIssue />
-      </Box>
+      <IconIssue sx={{}} />
     </Wrapper>
   );
 }

@@ -6,7 +6,6 @@ export default function WhatSOnYourMindText() {
     <Text
       text={"What's on your mind?"}
       sx={{
-        display: "grid",
         fontWeight: 700,
         fontSize: 20,
         textAlign: "CENTER",

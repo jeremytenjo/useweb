@@ -6,7 +6,6 @@ export default function LandingsText() {
     <Text
       text={"Pricing"}
       sx={{
-        display: "grid",
         fontWeight: 500,
         fontSize: 16,
         textAlign: "TOP",

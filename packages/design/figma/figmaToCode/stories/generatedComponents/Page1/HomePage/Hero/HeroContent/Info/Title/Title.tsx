@@ -6,7 +6,6 @@ export default function TitleText() {
     <Text
       text={"Learn to CreateRoblox games"}
       sx={{
-        display: "grid",
         fontWeight: 100,
         fontSize: 60,
         textAlign: "TOP",

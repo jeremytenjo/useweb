@@ -49,10 +49,9 @@ const createComponentFile = async (props: { figmaComponent: any; outpuDir: strin
       }
 
       imports += `import ${childNameUpper} from './${childNameUpper}/${childNameUpper}'\n`
-      comp +=
-        child.type === 'VECTOR'
-          ? `<Box sx={${childStyles}}><${childNameUpper} /></Box>\n`
-          : `<${childNameUpper} />\n`
+      comp += `<${childNameUpper} ${
+        child.type === 'VECTOR' ? `sx={${childStyles}}` : ''
+      } />\n`
     })
 
     if (comp === '') {

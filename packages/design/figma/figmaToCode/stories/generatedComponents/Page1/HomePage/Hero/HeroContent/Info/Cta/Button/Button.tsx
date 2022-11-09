@@ -6,7 +6,6 @@ export default function ButtonText() {
     <Text
       text={"Start Creating"}
       sx={{
-        display: "grid",
         fontWeight: 500,
         fontSize: 15,
         textAlign: "CENTER",
