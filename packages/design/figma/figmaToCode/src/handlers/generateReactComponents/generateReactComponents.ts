@@ -125,7 +125,7 @@ const createComponentFile = async (props: GenerateReactComponentProps) => {
     `
   }
 
-  createFile({
+  await createFile({
     filePath: `${props.outputDir}/${componentNameUpper}/${componentNameUpper}.tsx`,
     fileContent: outputComponent,
     noTimestamp: true,

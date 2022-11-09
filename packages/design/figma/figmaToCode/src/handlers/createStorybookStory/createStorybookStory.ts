@@ -8,7 +8,7 @@ export type CreateStorybookStoryProps = {
   storyTitle: string
 }
 
-export default function createStorybookStory(props: CreateStorybookStoryProps) {
+export default async function createStorybookStory(props: CreateStorybookStoryProps) {
   console.log(props)
   let imports = ''
   let comp = ''
@@ -52,7 +52,7 @@ export default function createStorybookStory(props: CreateStorybookStoryProps) {
   ${comp}
   `
 
-  createFile({
+  await createFile({
     filePath: storyFilePath,
     fileContent: storyFileContent,
   })
