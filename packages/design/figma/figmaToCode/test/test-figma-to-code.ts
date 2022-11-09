@@ -13,6 +13,7 @@ export default async function figmaToCode() {
     figmaFileId: 'RtKeMMXoXeIytVrKIFhD5z',
     pageName: 'Page 1',
     outputDir: 'stories/generatedComponents',
+    storyTitle: 'design/FigmaToCode',
   })
 }
 

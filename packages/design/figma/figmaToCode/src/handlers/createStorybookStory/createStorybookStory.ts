@@ -1,9 +1,59 @@
-export type CreateStorybookStoryProps = { outputDir: string; figmaPage: any }
+import * as changeCase from 'change-case'
+
+import createFile from '../../utils/createFile.js'
+
+export type CreateStorybookStoryProps = {
+  outputDir: string
+  figmaPage: any
+  storyTitle: string
+}
 
 export default function createStorybookStory(props: CreateStorybookStoryProps) {
-  // TODO create stories file with top level page components
-  // console.log(props)
-  const data = 'hi'
+  console.log(props)
+  let imports = ''
+  let comp = ''
 
-  return data
+  if (props.figmaPage?.children) {
+    for (const child of props.figmaPage?.children) {
+      const childNameUpper = changeCase.capitalCase(child.name).replace(/\s/g, '')
+
+      imports += `import ${childNameUpper}Component from './${childNameUpper}/${childNameUpper}'\n`
+      comp += `export const Default = {
+        render: () => {
+          return (
+            <>
+              <PixelPerfect
+                assets={[
+                  {
+                    width: 0,
+                    url: '',
+                  },
+                ]}
+              />
+              <childNameUpper />
+            </>
+          )
+        },
+      }\n`
+    }
+  }
+
+  const storyFilePath = `${props.outputDir}/figmaToCode.stories.tsx`
+  const storyFileContent = `//https://storybook.js.org/docs/react/writing-docs/docs-page
+  import React from 'react'
+  import PixelPerfect from '@useweb/pixel-perfect'
+  
+  ${imports}
+  
+  export default {
+    title: '${props.storyTitle}/${props.figmaPage.name}',
+  }
+  
+  ${comp}
+  `
+
+  createFile({
+    filePath: storyFilePath,
+    fileContent: storyFileContent,
+  })
 }

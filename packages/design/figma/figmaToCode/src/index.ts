@@ -9,10 +9,14 @@ export type GenerateCodeFromFigmaProps = {
   figmaFileId: string
   pageName: string
   outputDir?: string
+  storyTitle?: string
 }
 
 export default async function generateCodeFromFigma(props: GenerateCodeFromFigmaProps) {
-  const { outputDir = 'FigmaToCode/stories/generatedComponents' } = props
+  const {
+    outputDir = 'FigmaToCode/stories/generatedComponents',
+    storyTitle = 'FigmaToCode',
+  } = props
   const api = new figmaApi({
     personalAccessToken: props.personalAccessToken,
   })
@@ -26,14 +30,14 @@ export default async function generateCodeFromFigma(props: GenerateCodeFromFigma
     `Generating code for ${res.figmaProjectName} - ${res.figmaPage.name} from https://www.figma.com/file/${props.figmaFileId}`,
   )
 
-  await generateReactComponents({
-    figmaComponent: res.figmaPage,
-    outputDir,
-    personalAccessToken: props.personalAccessToken,
-    figmaFileId: props.figmaFileId,
-  })
+  // await generateReactComponents({
+  //   figmaComponent: res.figmaPage,
+  //   outputDir,
+  //   personalAccessToken: props.personalAccessToken,
+  //   figmaFileId: props.figmaFileId,
+  // })
 
-  await createStorybookStory({ outputDir, figmaPage: res.figmaPage })
+  await createStorybookStory({ outputDir, figmaPage: res.figmaPage, storyTitle })
 
   log.success(
     `Generated code for ${res.figmaProjectName} - ${res.figmaPage.name} from https://www.figma.com/file/${props.figmaFileId}`,
