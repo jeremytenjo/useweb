@@ -16,7 +16,7 @@ export default function Header() {
           left: "264px",
           top: "22px",
         }}
-        viewBox="0 0 11px 11px"
+        viewBox="0 0 11 11"
       />
     </Wrapper>
   );

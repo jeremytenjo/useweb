@@ -66,7 +66,7 @@ const createComponentFile = async (props: GenerateReactComponentProps) => {
         } from './${childNameUpper}/${childNameUpper}'\n`
         comp += `<${childNameUpper}${child.type === 'VECTOR' ? 'Icon' : ''} ${
           child.type === 'VECTOR'
-            ? `sx={${childStyles}} viewBox='0 0 ${child.absoluteBoundingBox.width}px ${child.absoluteBoundingBox.height}px' `
+            ? `sx={${childStyles}} viewBox='0 0 ${child.absoluteBoundingBox.width} ${child.absoluteBoundingBox.height}' `
             : ''
         } />\n`
       }

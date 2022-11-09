@@ -3,7 +3,7 @@ import Box from "@useweb/ui/Box";
 
 import Home from "./Home/Home";
 import Pages from "./Pages/Pages";
-import Home from "./Home/Home";
+import Stude from "./Stude/Stude";
 import Landings from "./Landings/Landings";
 import Docs from "./Docs/Docs";
 
@@ -12,7 +12,7 @@ export default function Navigation() {
     <Wrapper>
       <Home />
       <Pages />
-      <Home />
+      <Stude />
       <Landings />
       <Docs />
     </Wrapper>

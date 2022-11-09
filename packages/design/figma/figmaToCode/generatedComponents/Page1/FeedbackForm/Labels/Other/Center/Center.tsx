@@ -7,10 +7,7 @@ import Title from "./Title/Title";
 export default function Center() {
   return (
     <Wrapper>
-      <IconOtherIcon
-        sx={{ width: "35px", height: "7px" }}
-        viewBox="0 0 35px 7px"
-      />
+      <IconOtherIcon sx={{ width: "35px", height: "7px" }} viewBox="0 0 35 7" />
       <Title />
     </Wrapper>
   );

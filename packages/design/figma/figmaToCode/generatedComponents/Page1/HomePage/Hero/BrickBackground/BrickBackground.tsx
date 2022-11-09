@@ -8,7 +8,7 @@ export default function BrickBackground() {
     <Wrapper>
       <BrickBackgroundIcon
         sx={{ width: "1920px", height: "702px" }}
-        viewBox="0 0 1920px 702px"
+        viewBox="0 0 1920 702"
       />
     </Wrapper>
   );

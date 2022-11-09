@@ -9,7 +9,7 @@ export default function Center() {
     <Wrapper>
       <IconIssueIcon
         sx={{ width: "46.62px", height: "40.58px" }}
-        viewBox="0 0 46.622802734375px 40.5751953125px"
+        viewBox="0 0 46.622802734375 40.5751953125"
       />
       <Title />
     </Wrapper>
