@@ -7,14 +7,14 @@
 import React from "react";
 import PixelPerfect from "@useweb/pixel-perfect";
 
-import HomePageComponent from "./HomePage/HomePage";
-import FeedbackFormComponent from "./FeedbackForm/FeedbackForm";
+import HomePageComponent from "./Page1/HomePage/HomePage";
+import FeedbackFormComponent from "./Page1/FeedbackForm/FeedbackForm";
 
 export default {
   title: "design/FigmaToCode/Page 1",
 };
 
-export const Default = {
+export const HomePage = {
   render: () => {
     return (
       <>
@@ -26,12 +26,12 @@ export const Default = {
             },
           ]}
         />
-        <childNameUpper />
+        <HomePageComponent />
       </>
     );
   },
 };
-export const Default = {
+export const FeedbackForm = {
   render: () => {
     return (
       <>
@@ -43,7 +43,7 @@ export const Default = {
             },
           ]}
         />
-        <childNameUpper />
+        <FeedbackFormComponent />
       </>
     );
   },

@@ -9,6 +9,8 @@ export type CreateStorybookStoryProps = {
 }
 
 export default async function createStorybookStory(props: CreateStorybookStoryProps) {
+  const figmaPageName = changeCase.capitalCase(props.figmaPage.name).replace(/\s/g, '')
+
   console.log(props)
   let imports = ''
   let comp = ''
@@ -17,7 +19,7 @@ export default async function createStorybookStory(props: CreateStorybookStoryPr
     for (const child of props.figmaPage?.children) {
       const childNameUpper = changeCase.capitalCase(child.name).replace(/\s/g, '')
 
-      imports += `import ${childNameUpper}Component from './${childNameUpper}/${childNameUpper}'\n`
+      imports += `import ${childNameUpper}Component from './${figmaPageName}/${childNameUpper}/${childNameUpper}'\n`
       comp += `export const ${childNameUpper} = {
         render: () => {
           return (
@@ -55,5 +57,6 @@ export default async function createStorybookStory(props: CreateStorybookStoryPr
   await createFile({
     filePath: storyFilePath,
     fileContent: storyFileContent,
+    overwrite: true,
   })
 }
