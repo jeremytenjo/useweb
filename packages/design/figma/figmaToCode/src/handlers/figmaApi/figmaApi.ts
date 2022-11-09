@@ -18,12 +18,18 @@ export default class figmaApi {
     })
   }
 
-  async getFileNode({ figmaFileId, nodeId }: { figmaFileId: string; nodeId?: string }) {
+  async getFileNode({
+    figmaFileId,
+    pageName,
+  }: {
+    figmaFileId: string
+    pageName?: string
+  }) {
     console.log('Getting Node data...')
     console.log(' ')
 
-    let fileNodeData: any = await fetch(
-      `https://api.figma.com/v1/files/${figmaFileId}/nodes?ids=${nodeId}`,
+    const fileNodeData: any = await fetch(
+      `https://api.figma.com/v1/files/${figmaFileId}`,
       {
         headers: {
           'X-FIGMA-TOKEN': this.props.personalAccessToken,
@@ -31,14 +37,9 @@ export default class figmaApi {
       },
     ).then((d) => d.json())
 
-    let nodeData: any = null
+    const [figmaPage] = fileNodeData.document.children.filter((c) => c.name === pageName)
+    const figmaProjectName = fileNodeData.name
 
-    for (const fileNodeInfo in fileNodeData.nodes) {
-      nodeData = fileNodeInfo
-      break
-    }
-    fileNodeData = fileNodeData.nodes[nodeData]
-
-    return fileNodeData
+    return { figmaPage, figmaProjectName }
   }
 }

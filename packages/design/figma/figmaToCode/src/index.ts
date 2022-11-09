@@ -1,5 +1,7 @@
+import log from '../../../../../devtools/utils/log.js'
+
 import figmaApi from './handlers/figmaApi/figmaApi.js'
-import getOutputComponent from './handlers/getOutputComponent/getOutputComponent.js'
+import generateReactComponents from './handlers/generateReactComponents/generateReactComponents.js'
 
 export type GenerateCodeFromFigmaProps = {
   personalAccessToken: string
@@ -14,19 +16,19 @@ export default async function generateCodeFromFigma(props: GenerateCodeFromFigma
 
   const res = await api.getFileNode({
     figmaFileId: props.figmaFileId,
-    nodeId: props.nodeId,
+    pageName: props.nodeId,
   })
 
-  const componentName = res.document.name
-
   console.log(
-    `Generating code for ${componentName} from https://www.figma.com/file/${props.figmaFileId}`,
+    `Generating code for ${res.figmaProjectName} - ${res.figmaPage.name} from https://www.figma.com/file/${props.figmaFileId}`,
   )
 
-  getOutputComponent({
-    figmaComponent: res.document,
+  generateReactComponents({
+    figmaComponent: res.figmaPage,
     outpuDir: 'stories/generatedComponents',
   })
 
-  // console.log(JSON.stringify(res, null, 2))
+  log.success(
+    `Generated code for ${res.figmaProjectName} - ${res.figmaPage.name} from https://www.figma.com/file/${props.figmaFileId}`,
+  )
 }

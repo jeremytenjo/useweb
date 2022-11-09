@@ -2,7 +2,7 @@
 import React from 'react'
 import PixelPerfect from '@useweb/pixel-perfect'
 
-import FeedbackForm from './generatedComponents/FeedbackForm/FeedbackForm'
+import FeedbackForm from './generatedComponents/Page1/FeedbackForm/FeedbackForm'
 import FeedbackFormScreenshot from './screenshots/FeedbackFormScreenshot.png'
 
 export default {

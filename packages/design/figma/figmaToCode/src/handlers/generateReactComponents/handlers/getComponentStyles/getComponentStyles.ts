@@ -1,4 +1,7 @@
-export type GetComponentStyles = { figmaComponent: any }
+export type GetComponentStyles = {
+  figmaComponent: any
+  type: 'FRAME' | 'VECTOR' | 'TEXT'
+}
 
 export default function getComponentStyles(props: GetComponentStyles) {
   const componentStyles: any = {
@@ -46,7 +49,7 @@ export default function getComponentStyles(props: GetComponentStyles) {
       componentStyles.gridGap = `${styleValue}px`
     }
 
-    if (key.includes('absoluteBoundingBox')) {
+    if (key.includes('absoluteBoundingBox') && props.type !== 'TEXT') {
       const round = (num) => Math.round(num * 100 + Number.EPSILON) / 100
       componentStyles.width = `${round(styleValue.width)}px`
       componentStyles.height = `${round(styleValue.height)}px`

@@ -11,7 +11,7 @@ export default async function figmaToCode() {
     personalAccessToken,
     // https://www.figma.com/file/RtKeMMXoXeIytVrKIFhD5z/Figma-To-Code?node-id=102%3A103 Home Page
     figmaFileId: 'RtKeMMXoXeIytVrKIFhD5z',
-    nodeId: '102%3A103',
+    nodeId: 'Page 1',
   })
 }
 

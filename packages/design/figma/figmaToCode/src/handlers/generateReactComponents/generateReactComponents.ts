@@ -4,18 +4,21 @@ import createFile from '../../utils/createFile.js'
 
 import getComponentStyles from './handlers/getComponentStyles/getComponentStyles.js'
 
-export type GetOutputComponentProps = { figmaComponent: any; outpuDir: string }
+export type GenerateReactComponentProps = { figmaComponent: any; outpuDir: string }
 
-export default function getOutputComponent(props: GetOutputComponentProps) {
+export default function generateReactComponents(props: GenerateReactComponentProps) {
   createComponentFile({
     figmaComponent: props.figmaComponent,
     outpuDir: props.outpuDir,
   })
 
   props.figmaComponent?.children?.forEach((figmaComponent) => {
-    getOutputComponent({
+    const componentNameUpper = changeCase
+      .capitalCase(props.figmaComponent.name)
+      .replace(/\s/g, '')
+    generateReactComponents({
       figmaComponent,
-      outpuDir: `${props.outpuDir}/${props.figmaComponent.name}`,
+      outpuDir: `${props.outpuDir}/${componentNameUpper}`,
     })
   })
 }
@@ -45,7 +48,10 @@ const createComponentFile = async (props: { figmaComponent: any; outpuDir: strin
 
   const children = getChildren()
 
-  const sx = await getComponentStyles({ figmaComponent: props.figmaComponent })
+  const sx = await getComponentStyles({
+    figmaComponent: props.figmaComponent,
+    type: props.figmaComponent.type,
+  })
 
   let outputComponent = ''
 
@@ -98,7 +104,10 @@ const createComponentFile = async (props: { figmaComponent: any; outpuDir: strin
     import Text from '@useweb/ui/Text'
 
     export default function ${componentNameUpper}Text() {
-      return <Text text={"${props.figmaComponent.characters}"} sx={${sx}} />
+      return <Text text={"${props.figmaComponent.characters.replace(
+        /\n/g,
+        '',
+      )}"} sx={${sx}} />
     }
     `
   }
