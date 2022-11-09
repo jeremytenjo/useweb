@@ -35,7 +35,7 @@ export default async function getComponentStyles(props: GetComponentStyles) {
     }
 
     if (key.includes('primaryAxisAlignItems')) {
-      componentStyles.aligItems =
+      componentStyles.alignItems =
         styleValue === 'CENTER' ? 'center' : styleValue === 'MAX' ? 'end' : 'start'
 
       if (styleValue === 'SPACE_BETWEEN') {
