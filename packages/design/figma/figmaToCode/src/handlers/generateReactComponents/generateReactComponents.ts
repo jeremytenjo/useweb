@@ -141,7 +141,7 @@ const createComponentFile = async (props: GenerateReactComponentProps) => {
     const [fill] = props.figmaComponent?.fills?.filter((f) => f.type === 'IMAGE') || []
 
     const { imageUrl } = await getImageFromImageRef({
-      imageRef: fill.imageRef,
+      imageRef: fill?.imageRef,
       personalAccessToken: props.personalAccessToken,
       figmaFileId: props.figmaFileId,
     })

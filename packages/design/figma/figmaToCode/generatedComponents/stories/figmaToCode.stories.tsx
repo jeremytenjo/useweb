@@ -8,7 +8,7 @@ import React from "react";
 import PixelPerfect from "@useweb/pixel-perfect";
 
 import HomePageComponent from "../Page1/HomePage/HomePage";
-import FeedbackFormComponent from "../Page1/FeedbackForm/FeedbackForm";
+import ExamplesComponent from "../Page1/Examples/Examples";
 
 export default {
   title: "design/FigmaToCode/Page 1",
@@ -22,7 +22,7 @@ export const HomePage = {
           assets={[
             {
               width: 0,
-              url: "https://figma-alpha-api.s3.us-west-2.amazonaws.com/images/41b75da8-e151-447f-8ef4-a1f205c2068b",
+              url: "https://figma-alpha-api.s3.us-west-2.amazonaws.com/images/e3c18bff-6285-4115-a976-003816a7019d",
             },
           ]}
         />
@@ -31,7 +31,7 @@ export const HomePage = {
     );
   },
 };
-export const FeedbackForm = {
+export const Examples = {
   render: () => {
     return (
       <>
@@ -39,11 +39,11 @@ export const FeedbackForm = {
           assets={[
             {
               width: 0,
-              url: "https://figma-alpha-api.s3.us-west-2.amazonaws.com/images/6f12dae7-2e92-495e-b4e1-2b741eb29e76",
+              url: "https://figma-alpha-api.s3.us-west-2.amazonaws.com/images/033ff5f8-8120-490c-9392-4ce355205de1",
             },
           ]}
         />
-        <FeedbackFormComponent />
+        <ExamplesComponent />
       </>
     );
   },

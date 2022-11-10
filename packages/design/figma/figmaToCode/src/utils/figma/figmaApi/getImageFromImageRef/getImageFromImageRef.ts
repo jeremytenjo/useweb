@@ -7,6 +7,10 @@ export type GetImageFromImageRefProps = {
 }
 
 export default async function getImageFromImageRef(props: GetImageFromImageRefProps) {
+  if (!props.imageRef) {
+    return { imageUrl: undefined }
+  }
+
   try {
     const images: any = await fetch(
       `https://api.figma.com/v1/files/${props.figmaFileId}/images`,

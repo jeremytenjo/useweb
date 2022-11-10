@@ -1,4 +1,5 @@
 import getRgbaFromObject from '../../../../utils/figma/getRgbaFromObject/getRgbaFromObject.js'
+import getLinearGradientFromFill from '../../../../utils/figma/getLinearGradientFromFill/getLinearGradientFromFill.js'
 
 export type GetComponentStylesProps = {
   figmaComponent: any
@@ -114,8 +115,12 @@ export default async function getComponentStyles(
         if (fillStyle.color) {
           componentStyles.color = getRgbaFromObject(fillStyle.color).css
         }
+
         if (fillStyle.type === 'GRADIENT_LINEAR') {
-          console.log(fillStyle)
+          componentStyles.backgroundColor = getLinearGradientFromFill({
+            gradientHandlePositions: fillStyle.gradientHandlePositions,
+            gradientStops: fillStyle.gradientStops,
+          }).css
         }
       })
     }

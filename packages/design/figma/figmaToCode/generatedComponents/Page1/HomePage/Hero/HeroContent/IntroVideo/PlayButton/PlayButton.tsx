@@ -6,7 +6,10 @@ import VectorIcon from "./Vector/Vector";
 export default function PlayButton() {
   return (
     <Wrapper>
-      <VectorIcon sx={{ width: "68px", height: "68px" }} viewBox="0 0 68 68" />
+      <VectorIcon
+        sx={{ width: "68px", height: "68px", backgroundColor: "hi" }}
+        viewBox="0 0 68 68"
+      />
     </Wrapper>
   );
 }
