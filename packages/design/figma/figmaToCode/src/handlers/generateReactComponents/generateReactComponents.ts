@@ -25,15 +25,15 @@ export default async function generateReactComponents(
           .capitalCase(props.figmaNode.name)
           .replace(/\s/g, '')
 
-        await generateReactComponents({
+        await generateReactComponents({ 
+        
           figmaNode,
           globalData: {
             ...props.globalData,
             userOptions: {
               ...props.globalData.userOptions,
-              outputDir: `${props.globalData.userOptions.outputDir}/${componentNameUpper}`,
+              outputDir: `${props.globalData.userOptions.outputDir}/${componentNameUpper}`, 
             },
-            rootFigmaNode: props.globalData.rootFigmaNode,
           },
         })
       }
