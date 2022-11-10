@@ -25,8 +25,8 @@ const Wrapper = ({ children }) => {
       data-id="Navigation"
       sx={{
         display: "grid",
-        width: "423px",
-        height: "24px",
+        width: "386px",
+        height: "19px",
         color: "rgba(255, 255, 255, 1)",
         backgroundColor: "rgba(0, 0, 0, 0)",
         gridAutoFlow: "column",

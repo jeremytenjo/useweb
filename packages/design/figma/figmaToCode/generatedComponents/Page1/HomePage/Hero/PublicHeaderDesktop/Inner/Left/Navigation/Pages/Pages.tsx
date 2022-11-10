@@ -10,8 +10,8 @@ export default function PagesText() {
         fontWeight: 500,
         fontSize: 16,
         textAlign: "TOP",
-        fontFamily: "Poppins",
-        lineHeight: "24px",
+        fontFamily: "Roboto",
+        lineHeight: "18.75px",
       }}
     />
   );
