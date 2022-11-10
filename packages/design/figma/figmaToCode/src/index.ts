@@ -48,9 +48,9 @@ export default async function generateCodeFromFigma(props: UserOptionsProps) {
     }/${res.figmaProjectName.replace(/ /g, '-')}`,
   }
 
-  console.log(
-    `Generating code for ${res.figmaProjectName} - ${res.figmaNode.name} from ${globalData.figmaFileUrl}`,
-  )
+  const successLogMessage = `Generating code for ${res.figmaProjectName} - ${res.figmaNode.name} from ${globalData.figmaFileUrl}`
+
+  console.log(successLogMessage)
 
   await generateReactComponents({
     globalData,
@@ -61,7 +61,5 @@ export default async function generateCodeFromFigma(props: UserOptionsProps) {
     globalData,
   })
 
-  log.success(
-    `Generated code for ${res.figmaProjectName} - ${res.figmaNode.name} from https://www.figma.com/file/${userOptions.figmaFileId}`,
-  )
+  log.success(successLogMessage)
 }
