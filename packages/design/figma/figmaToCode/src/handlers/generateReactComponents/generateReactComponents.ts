@@ -20,6 +20,8 @@ export default async function generateReactComponents(
 
     if (props.figmaNode?.children) {
       for (const [, figmaNode] of Object.entries(props.figmaNode?.children)) {
+        throw new Error('test')
+
         const componentNameUpper = changeCase
           .capitalCase(props.figmaNode.name)
           .replace(/\s/g, '')
@@ -37,6 +39,7 @@ export default async function generateReactComponents(
       }
     }
   } catch (error) {
+    console.log(props.figmaNode)
     throw new Error(`Error converting ${props.figmaNode.name} - ${String(error)}`)
   }
 }

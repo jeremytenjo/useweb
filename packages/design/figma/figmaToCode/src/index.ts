@@ -16,6 +16,7 @@ export type UserOptionsProps = {
 export type GlobalDataProps = {
   userOptions: UserOptionsProps
   rootFigmaNode: any
+  figmaFileUrl: string
 }
 
 export default async function generateCodeFromFigma(props: UserOptionsProps) {
@@ -39,14 +40,15 @@ export default async function generateCodeFromFigma(props: UserOptionsProps) {
     pageName: userOptions.pageName,
   })
 
-  console.log(
-    `Generating code for ${res.figmaProjectName} - ${res.figmaNode.name} from https://www.figma.com/file/${userOptions.figmaFileId}`,
-  )
-
   const globalData: GlobalDataProps = {
     userOptions,
     rootFigmaNode: res.figmaNode,
+    figmaFileUrl: `https://www.figma.com/file/${userOptions.figmaFileId}`,
   }
+
+  console.log(
+    `Generating code for ${res.figmaProjectName} - ${res.figmaNode.name} from ${globalData.figmaFileUrl}`,
+  )
 
   await generateReactComponents({
     globalData,
