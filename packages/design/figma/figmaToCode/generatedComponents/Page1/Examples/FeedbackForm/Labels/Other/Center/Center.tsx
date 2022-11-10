@@ -1,8 +1,7 @@
 import React from "react";
 import Box from "@useweb/ui/Box";
 
-import IconOtherIcon from "./IconOther/IconOther";
-import Title from "./Title/Title";
+import Text from "@useweb/ui/Text";
 
 export default function Center() {
   return (
@@ -12,6 +11,7 @@ export default function Center() {
         viewBox="0 0 35 7"
       />
       <Title />
+      <TitleText />
     </Wrapper>
   );
 }
@@ -37,4 +37,45 @@ const Wrapper = ({ children }) => {
   );
 };
 
-const hll = () => "hollla";
+const IconOtherIcon = () => {
+  return (
+    <Box
+      data-id="IconOtherIcon"
+      sx={{ width: "35px", height: "7px", color: "rgba(45, 55, 72, 1)" }}
+    >
+      IconOtherIcon
+    </Box>
+  );
+};
+const Title = () => {
+  return (
+    <Box
+      data-id="Title"
+      sx={{
+        color: "rgba(74, 85, 104, 1)",
+        fontWeight: 600,
+        fontSize: 14,
+        textAlign: "CENTER",
+        fontFamily: "Roboto",
+        lineHeight: "14px",
+      }}
+    >
+      Title
+    </Box>
+  );
+};
+function TitleText() {
+  return (
+    <Text
+      text={"Other"}
+      sx={{
+        color: "rgba(74, 85, 104, 1)",
+        fontWeight: 600,
+        fontSize: 14,
+        textAlign: "CENTER",
+        fontFamily: "Roboto",
+        lineHeight: "14px",
+      }}
+    />
+  );
+}

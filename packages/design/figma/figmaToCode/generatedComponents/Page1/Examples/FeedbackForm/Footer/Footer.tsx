@@ -1,12 +1,13 @@
 import React from "react";
 import Box from "@useweb/ui/Box";
 
-import WidgetByFirstClassFeedback from "./WidgetByFirstClassFeedback/WidgetByFirstClassFeedback";
+import Text from "@useweb/ui/Text";
 
 export default function Footer() {
   return (
     <Wrapper>
       <WidgetByFirstClassFeedback />
+      <WidgetByFirstClassFeedbackText />
     </Wrapper>
   );
 }
@@ -35,4 +36,35 @@ const Wrapper = ({ children }) => {
   );
 };
 
-const hll = () => "hollla";
+const WidgetByFirstClassFeedback = () => {
+  return (
+    <Box
+      data-id="WidgetByFirstClassFeedback"
+      sx={{
+        color: "rgba(0, 0, 0, 1)",
+        fontWeight: 400,
+        fontSize: 10,
+        textAlign: "CENTER",
+        fontFamily: "Roboto",
+        lineHeight: "16.25px",
+      }}
+    >
+      WidgetByFirstClassFeedback
+    </Box>
+  );
+};
+function WidgetByFirstClassFeedbackText() {
+  return (
+    <Text
+      text={"Widget by First Class Feedback"}
+      sx={{
+        color: "rgba(0, 0, 0, 1)",
+        fontWeight: 400,
+        fontSize: 10,
+        textAlign: "CENTER",
+        fontFamily: "Roboto",
+        lineHeight: "16.25px",
+      }}
+    />
+  );
+}

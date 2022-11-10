@@ -1,13 +1,14 @@
 import React from "react";
 import Box from "@useweb/ui/Box";
 
-import Docs from "./Docs/Docs";
+import Text from "@useweb/ui/Text";
 import Button from "./Button/Button";
 
 export default function Ctas() {
   return (
     <Wrapper>
       <Docs />
+      <DocsText />
       <Button />
     </Wrapper>
   );
@@ -33,4 +34,35 @@ const Wrapper = ({ children }) => {
   );
 };
 
-const hll = () => "hollla";
+const Docs = () => {
+  return (
+    <Box
+      data-id="Docs"
+      sx={{
+        color: "rgba(255, 255, 255, 1)",
+        fontWeight: 500,
+        fontSize: 16,
+        textAlign: "TOP",
+        fontFamily: "Roboto",
+        lineHeight: "18.75px",
+      }}
+    >
+      Docs
+    </Box>
+  );
+};
+function DocsText() {
+  return (
+    <Text
+      text={"Login"}
+      sx={{
+        color: "rgba(255, 255, 255, 1)",
+        fontWeight: 500,
+        fontSize: 16,
+        textAlign: "TOP",
+        fontFamily: "Roboto",
+        lineHeight: "18.75px",
+      }}
+    />
+  );
+}

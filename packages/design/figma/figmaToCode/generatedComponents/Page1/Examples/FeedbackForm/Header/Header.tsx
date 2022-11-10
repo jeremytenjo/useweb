@@ -1,13 +1,13 @@
 import React from "react";
 import Box from "@useweb/ui/Box";
 
-import WhatSOnYourMind from "./WhatSOnYourMind/WhatSOnYourMind";
-import CloseButtonIcon from "./CloseButton/CloseButton";
+import Text from "@useweb/ui/Text";
 
 export default function Header() {
   return (
     <Wrapper>
       <WhatSOnYourMind />
+      <WhatSOnYourMindText />
       <CloseButtonIcon
         sx={{
           width: "11px",
@@ -48,4 +48,53 @@ const Wrapper = ({ children }) => {
   );
 };
 
-const hll = () => "hollla";
+const WhatSOnYourMind = () => {
+  return (
+    <Box
+      data-id="WhatSOnYourMind"
+      sx={{
+        color: "rgba(26, 32, 44, 1)",
+        fontWeight: 700,
+        fontSize: 20,
+        textAlign: "CENTER",
+        fontFamily: "Roboto",
+        lineHeight: "20px",
+      }}
+    >
+      WhatSOnYourMind
+    </Box>
+  );
+};
+function WhatSOnYourMindText() {
+  return (
+    <Text
+      text={"What's on your mind?"}
+      sx={{
+        color: "rgba(26, 32, 44, 1)",
+        fontWeight: 700,
+        fontSize: 20,
+        textAlign: "CENTER",
+        fontFamily: "Roboto",
+        lineHeight: "20px",
+      }}
+    />
+  );
+}
+
+const CloseButtonIcon = () => {
+  return (
+    <Box
+      data-id="CloseButtonIcon"
+      sx={{
+        width: "11px",
+        height: "11px",
+        position: "absolute",
+        left: "264px",
+        top: "22px",
+        color: "rgba(160, 174, 192, 1)",
+      }}
+    >
+      CloseButtonIcon
+    </Box>
+  );
+};
