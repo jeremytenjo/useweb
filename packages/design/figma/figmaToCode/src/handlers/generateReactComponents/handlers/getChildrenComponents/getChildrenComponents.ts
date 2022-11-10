@@ -14,10 +14,10 @@ export default async function getChildrenComponents(props: GetChildrenComponents
   if (props.figmaNode?.children) {
     for (const child of props.figmaNode?.children) {
       const isIcon = child.type === 'VECTOR'
-      const childNameUpper = changeCase.capitalCase(child.name).replace(/\s/g, '')
-      const childName = `${childNameUpper}${isIcon ? 'Icon' : ''}`
       const isText = child.type === 'TEXT'
       const isShape = child.type === 'RECTANGLE' || child.type === 'ELLIPSE'
+      const childNameUpper = changeCase.capitalCase(child.name).replace(/\s/g, '')
+      const childName = `${childNameUpper}${isIcon ? 'Icon' : isText ? 'Text' : ''}`
       const isContainerWithChildren = Boolean(child?.children?.length)
 
       let childStyles = {
@@ -58,13 +58,13 @@ export default async function getChildrenComponents(props: GetChildrenComponents
           }
 
           localComps += `
-  const ${childName}Text = () => {
+  const ${childName} = () => {
     return <Text text={"${child.characters.replace(/\n/g, '')}"} sx={${
             childStyles.string
           }} />
   }
   `
-          comp += `<${childName}Text />`
+          comp += `<${childName} />`
         }
 
         // Shapes
