@@ -12,11 +12,18 @@ export type UserOptions = {
   storyTitle?: string
 }
 
-export default async function generateCodeFromFigma(userOptions: UserOptions) {
+export default async function generateCodeFromFigma(props: UserOptions) {
   const {
     outputDir = 'FigmaToCode/stories/generatedComponents',
     storyTitle = 'FigmaToCode',
-  } = userOptions
+  } = props
+
+  const userOptions: UserOptions = {
+    ...props,
+    outputDir,
+    storyTitle,
+  }
+
   const api = new figmaApi({
     personalAccessToken: userOptions.personalAccessToken,
   })
