@@ -25,7 +25,7 @@ const Wrapper = ({ children }) => {
       data-id="NavLinks"
       sx={{
         display: "grid",
-        width: "386px",
+        width: "387px",
         height: "19px",
         color: "rgba(255, 255, 255, 1)",
         backgroundColor: "rgba(0, 0, 0, 0)",

@@ -93,8 +93,16 @@ export default async function getComponentStyles(
         props.type === 'RECTANGLE' ||
         props.type === 'ELLIPSE')
     ) {
+      let additionWidth = 0
+      const hasTextChildren = props?.figmaNode?.children?.some((c) => c.type === 'TEXT')
+
+      // prevent text from truncating
+      if (hasTextChildren) {
+        additionWidth = additionWidth + 1
+      }
+
       const round = (num) => Math.round(num * 100 + Number.EPSILON) / 100
-      componentStyles.width = `${round(styleValue.width)}px`
+      componentStyles.width = `${round(styleValue.width + additionWidth)}px`
       componentStyles.height = `${round(styleValue.height)}px`
     }
 
