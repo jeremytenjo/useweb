@@ -1,4 +1,5 @@
 import roundColorValue from '../../roundColorValue.js'
+import getRgbaFromObject from '../getRgbaFromObject/getRgbaFromObject.js'
 
 export type GetLinearGradientFromFillProps = {
   gradientHandlePositions: any
@@ -11,14 +12,11 @@ export default function getLinearGradientFromFill(props: GetLinearGradientFromFi
   let css = `linear-gradient(`
 
   props.gradientStops.forEach((fill, index) => {
-    const R = roundColorValue(fill.color.r, 255)
-    const G = roundColorValue(fill.color.g, 255)
-    const B = roundColorValue(fill.color.b, 255)
-    const A = Math.ceil(fill.color.a * 100) / 100
+    const rgba = getRgbaFromObject(fill.color)
     const POS = roundColorValue(fill.position, 100)
 
     if (index > 0) css += ` `
-    css += `rgba(${R}, ${G}, ${B}, ${A}) ${POS}%`
+    css += `${rgba.css} ${POS}%`
     if (index < props.gradientStops.length - 1) css += `,`
     if (index >= props.gradientStops.length - 1) css += `)`
   })
