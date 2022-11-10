@@ -9,7 +9,7 @@ import getSVGContent from './handlers/getSVGContent/getSVGContent.js'
 
 export type GenerateReactComponentProps = {
   userOptions: UserOptionsProps
-  figmaNode?: any
+  figmaNode: any
 }
 
 export default async function generateReactComponents(
@@ -35,10 +35,6 @@ export default async function generateReactComponents(
 }
 
 const createComponentFile = async (props: GenerateReactComponentProps) => {
-  if (!props.figmaNode) {
-    return
-  }
-
   const componentNameUpper = changeCase
     .capitalCase(props.figmaNode.name)
     .replace(/\s/g, '')

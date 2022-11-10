@@ -39,6 +39,7 @@ export default async function generateCodeFromFigma(props: UserOptionsProps) {
 
   await generateReactComponents({
     userOptions,
+    figmaNode: res.figmaNode,
   })
 
   await createStorybookStory({
