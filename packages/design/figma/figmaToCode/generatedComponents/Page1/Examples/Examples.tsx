@@ -3,12 +3,14 @@ import Box from "@useweb/ui/Box";
 
 import FeedbackForm from "./FeedbackForm/FeedbackForm";
 import ReactangleLinerarGradient from "./ReactangleLinerarGradient/ReactangleLinerarGradient";
+import ReactangleImage from "./ReactangleImage/ReactangleImage";
 
 export default function Examples() {
   return (
     <Wrapper>
       <FeedbackForm />
       <ReactangleLinerarGradient />
+      <ReactangleImage />
     </Wrapper>
   );
 }
@@ -20,7 +22,7 @@ const Wrapper = ({ children }) => {
       sx={{
         display: "grid",
         width: "318px",
-        height: "366px",
+        height: "529px",
         backgroundColor: "rgba(0, 0, 0, 0)",
         gridAutoFlow: "row",
         gridGap: "20px",

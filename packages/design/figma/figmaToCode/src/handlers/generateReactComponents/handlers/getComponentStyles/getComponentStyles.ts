@@ -117,7 +117,7 @@ export default async function getComponentStyles(
         }
 
         if (fillStyle.type === 'GRADIENT_LINEAR') {
-          componentStyles.backgroundColor = getLinearGradientFromFill({
+          componentStyles.background = getLinearGradientFromFill({
             gradientHandlePositions: fillStyle.gradientHandlePositions,
             gradientStops: fillStyle.gradientStops,
           }).css

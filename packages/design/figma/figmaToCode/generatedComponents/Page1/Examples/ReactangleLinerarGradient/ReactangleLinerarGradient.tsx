@@ -5,7 +5,12 @@ export default function ReactangleLinerarGradient() {
   return (
     <Box
       data-id="ReactangleLinerarGradient"
-      sx={{ width: "318px", height: "143px", backgroundColor: "hi" }}
+      sx={{
+        width: "318px",
+        height: "143px",
+        background:
+          "linear-gradient(rgba(0, 154, 117, 1) 0%, rgba(18, 3, 201, 0.92) 100%)",
+      }}
     >
       ReactangleLinerarGradient
     </Box>
