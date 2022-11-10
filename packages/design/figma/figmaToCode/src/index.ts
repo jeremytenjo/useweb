@@ -4,7 +4,7 @@ import figmaApi from './handlers/figmaApi/figmaApi.js'
 import generateReactComponents from './handlers/generateReactComponents/generateReactComponents.js'
 import createStorybookStory from './handlers/createStorybookStory/createStorybookStory.js'
 
-export type UserOptions = {
+export type UserOptionsProps = {
   personalAccessToken: string
   figmaFileId: string
   pageName: string
@@ -12,13 +12,13 @@ export type UserOptions = {
   storyTitle?: string
 }
 
-export default async function generateCodeFromFigma(props: UserOptions) {
+export default async function generateCodeFromFigma(props: UserOptionsProps) {
   const {
     outputDir = 'FigmaToCode/stories/generatedComponents',
     storyTitle = 'FigmaToCode',
   } = props
 
-  const userOptions: UserOptions = {
+  const userOptions: UserOptionsProps = {
     ...props,
     outputDir,
     storyTitle,
@@ -38,10 +38,7 @@ export default async function generateCodeFromFigma(props: UserOptions) {
   )
 
   await generateReactComponents({
-    figmaNode: res.figmaNode,
-    outputDir,
-    personalAccessToken: userOptions.personalAccessToken,
-    figmaFileId: userOptions.figmaFileId,
+    userOptions,
   })
 
   await createStorybookStory({

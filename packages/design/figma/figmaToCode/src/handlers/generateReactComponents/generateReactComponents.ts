@@ -2,15 +2,14 @@ import * as changeCase from 'change-case'
 
 import createFile from '../../utils/createFile.js'
 import getImageFromImageRef from '../../utils/figma/figmaApi/getImageFromImageRef/getImageFromImageRef.js'
+import { type UserOptionsProps } from '../../index.js'
 
 import getComponentStyles from './handlers/getComponentStyles/getComponentStyles.js'
 import getSVGContent from './handlers/getSVGContent/getSVGContent.js'
 
 export type GenerateReactComponentProps = {
-  figmaNode: any
-  outputDir: string
-  personalAccessToken: string
-  figmaFileId: string
+  userOptions: UserOptionsProps
+  figmaNode?: any
 }
 
 export default async function generateReactComponents(
@@ -26,15 +25,20 @@ export default async function generateReactComponents(
 
       await generateReactComponents({
         figmaNode,
-        outputDir: `${props.outputDir}/${componentNameUpper}`,
-        personalAccessToken: props.personalAccessToken,
-        figmaFileId: props.figmaFileId,
+        userOptions: {
+          ...props.userOptions,
+          outputDir: `${props.userOptions.outputDir}/${componentNameUpper}`,
+        },
       })
     }
   }
 }
 
 const createComponentFile = async (props: GenerateReactComponentProps) => {
+  if (!props.figmaNode) {
+    return
+  }
+
   const componentNameUpper = changeCase
     .capitalCase(props.figmaNode.name)
     .replace(/\s/g, '')
@@ -115,8 +119,8 @@ const createComponentFile = async (props: GenerateReactComponentProps) => {
   if (props.figmaNode.type === 'VECTOR') {
     outputComponent = await getSVGContent({
       figmaNode: props.figmaNode,
-      personalAccessToken: props.personalAccessToken,
-      figmaFileId: props.figmaFileId,
+      personalAccessToken: props.userOptions.personalAccessToken,
+      figmaFileId: props.userOptions.figmaFileId,
     })
   }
 
@@ -139,8 +143,8 @@ const createComponentFile = async (props: GenerateReactComponentProps) => {
 
     const { imageUrl } = await getImageFromImageRef({
       imageRef: fill?.imageRef,
-      personalAccessToken: props.personalAccessToken,
-      figmaFileId: props.figmaFileId,
+      personalAccessToken: props.userOptions.personalAccessToken,
+      figmaFileId: props.userOptions.figmaFileId,
     })
 
     // image
@@ -183,7 +187,7 @@ const createComponentFile = async (props: GenerateReactComponentProps) => {
   }
 
   await createFile({
-    filePath: `${props.outputDir}/${componentNameUpper}/${componentNameUpper}.tsx`,
+    filePath: `${props.userOptions.outputDir}/${componentNameUpper}/${componentNameUpper}.tsx`,
     fileContent: outputComponent,
     noTimestamp: true,
     overwrite: true,
