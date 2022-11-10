@@ -90,11 +90,12 @@ const createComponentFile = async (props: GenerateReactComponentProps) => {
   let outputComponent = ''
 
   // React Component
-  if (
+  const isContainer =
     props.figmaNode.type === 'FRAME' ||
     props.figmaNode.type === 'GROUP' ||
     props.figmaNode.type === 'INSTANCE'
-  ) {
+
+  if (isContainer) {
     outputComponent = `import React from 'react'
   import Box from '@useweb/ui/Box'
 
@@ -115,7 +116,9 @@ const createComponentFile = async (props: GenerateReactComponentProps) => {
   }
 
   // Icon
-  if (props.figmaNode.type === 'VECTOR') {
+  const isIcon = props.figmaNode.type === 'VECTOR'
+
+  if (isIcon) {
     outputComponent = await getSVGContent({
       figmaNode: props.figmaNode,
       personalAccessToken: props.globalData.userOptions.personalAccessToken,
