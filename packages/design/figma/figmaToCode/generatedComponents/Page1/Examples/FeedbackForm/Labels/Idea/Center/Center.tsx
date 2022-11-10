@@ -12,7 +12,7 @@ export default function Center() {
           width: "28px",
           height: "46.58px",
           background:
-            "linear-gradient(100.21deg, rgba(0, 0, 0, 0.56) 0%, rgba(0, 0, 0, 0) 100%)",
+            "linear-gradient(0deg, rgba(0, 0, 0, 0.56) 0%, rgba(0, 0, 0, 0) 100%)",
         }}
         viewBox="0 0 28 46.577392578125"
       />

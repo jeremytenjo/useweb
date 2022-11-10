@@ -7,6 +7,7 @@ export type GetLinearGradientFromFillProps = {
 
 export default function getLinearGradientFromFill(props: GetLinearGradientFromFillProps) {
   // limitation, figma api does not return deg
+  // https://forum.figma.com/t/get-linear-gradient-degrees-from-rest-api/32879
   const deg = `0deg`
   let css = `linear-gradient(${deg}, `
 

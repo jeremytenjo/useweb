@@ -117,6 +117,9 @@ export default async function getComponentStyles(
         }
 
         if (fillStyle.type === 'GRADIENT_LINEAR') {
+          if (props.figmaComponent.name === 'ReactangleLinerarGradient') {
+            console.log(fillStyle)
+          }
           componentStyles.background = getLinearGradientFromFill({
             gradientHandlePositions: fillStyle.gradientHandlePositions,
             gradientStops: fillStyle.gradientStops,

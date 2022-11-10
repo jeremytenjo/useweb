@@ -24,7 +24,7 @@ const Wrapper = ({ children }) => {
         left: "0px",
         top: "0px",
         background:
-          "linear-gradient(100.21deg, rgba(0, 51, 98, 1) 0%, rgba(0, 47, 118, 1) 100%)",
+          "linear-gradient(0deg, rgba(0, 51, 98, 1) 0%, rgba(0, 47, 118, 1) 100%)",
         backgroundColor: "rgba(0, 0, 0, 0)",
       }}
     >
