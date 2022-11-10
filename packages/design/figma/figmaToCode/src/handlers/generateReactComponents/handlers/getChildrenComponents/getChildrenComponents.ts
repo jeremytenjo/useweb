@@ -117,5 +117,5 @@ export default async function getChildrenComponents(props: GetChildrenComponents
     comp = props.figmaNode.name
   }
 
-  return { localImports, comp, localComps, npmPackageImports }
+  return { npmPackageImports, localImports, comp, localComps }
 }

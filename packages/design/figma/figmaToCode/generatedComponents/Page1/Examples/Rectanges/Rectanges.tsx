@@ -1,6 +1,5 @@
 import React from "react";
 import Box from "@useweb/ui/Box";
-
 import Image from "@useweb/ui/Image";
 
 export default function Rectanges() {
