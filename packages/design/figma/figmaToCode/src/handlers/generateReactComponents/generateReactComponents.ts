@@ -133,7 +133,10 @@ const createComponentFile = async (props: GenerateReactComponentProps) => {
 
   // TODO handle shapes
   // Shapes
-  if (props.figmaComponent.type === 'RECTANGLE') {
+  if (
+    props.figmaComponent.type === 'RECTANGLE' ||
+    props.figmaComponent.type === 'ELLIPSE'
+  ) {
     console.log(props.figmaComponent)
     outputComponent = `import React from 'react'
     import Box from '@useweb/ui/Box'
