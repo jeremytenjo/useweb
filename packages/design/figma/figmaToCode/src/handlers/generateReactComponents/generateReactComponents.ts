@@ -52,6 +52,7 @@ const createComponentFile = async (props: GenerateReactComponentProps) => {
   const getChildren = async () => {
     let imports = ''
     let comp = ''
+    let localComps = `const hll = () => 'hollla'`
 
     if (props.figmaNode?.children) {
       for (const child of props.figmaNode?.children) {
@@ -71,11 +72,15 @@ const createComponentFile = async (props: GenerateReactComponentProps) => {
         imports += `import ${childNameUpper}${
           child.type === 'VECTOR' ? 'Icon' : ''
         } from './${childNameUpper}/${childNameUpper}'\n`
+
         comp += `<${childNameUpper}${child.type === 'VECTOR' ? 'Icon' : ''} ${
           child.type === 'VECTOR'
             ? `sx={${childStyles}} viewBox='0 0 ${child.absoluteBoundingBox.width} ${child.absoluteBoundingBox.height}' `
             : ''
         } />\n`
+
+        if (condition) {
+        }
       }
     }
 
@@ -83,16 +88,19 @@ const createComponentFile = async (props: GenerateReactComponentProps) => {
       comp = props.figmaNode.name
     }
 
-    return { imports, comp }
+    return { imports, comp, localComps }
   }
 
   const children = await getChildren()
 
   let outputComponent = ''
+  const isContainer = getIsContainer({ type: props.figmaNode.type })
+  const isIcon = props.figmaNode.type === 'VECTOR'
+  const isText = props.figmaNode.type === 'TEXT'
+  const isShape =
+    props.figmaNode.type === 'RECTANGLE' || props.figmaNode.type === 'ELLIPSE'
 
   // React Component
-  const isContainer = getIsContainer({ type: props.figmaNode.type })
-
   if (isContainer) {
     outputComponent = `import React from 'react'
   import Box from '@useweb/ui/Box'
@@ -110,12 +118,13 @@ const createComponentFile = async (props: GenerateReactComponentProps) => {
       </Box>
     )
   }
+
+  ${children.localComps}
+
   `
   }
 
   // Icon
-  const isIcon = props.figmaNode.type === 'VECTOR'
-
   if (isIcon) {
     outputComponent = await getSVGContent({
       figmaNode: props.figmaNode,
@@ -125,8 +134,6 @@ const createComponentFile = async (props: GenerateReactComponentProps) => {
   }
 
   // Text
-  const isText = props.figmaNode.type === 'TEXT'
-
   if (isText) {
     outputComponent = `import React from 'react'
     import Text from '@useweb/ui/Text'
@@ -140,9 +147,6 @@ const createComponentFile = async (props: GenerateReactComponentProps) => {
   }
 
   // Shapes
-  const isShape =
-    props.figmaNode.type === 'RECTANGLE' || props.figmaNode.type === 'ELLIPSE'
-
   if (isShape) {
     const [fill] = props.figmaNode?.fills?.filter((f) => f.type === 'IMAGE') || []
 
