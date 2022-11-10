@@ -1,6 +1,7 @@
 import React from "react";
 import Box from "@useweb/ui/Box";
 
+import IconOtherIcon from "./IconOther/IconOther";
 import Text from "@useweb/ui/Text";
 
 export default function Center() {

@@ -36,7 +36,7 @@ export default async function getChildrenComponents(props: GetChildrenComponents
       }
 
       // Imports
-      if (isContainerWithChildren) {
+      if (isContainerWithChildren || isIcon) {
         imports += `import ${childName} from './${childNameUpper}/${childNameUpper}'\n`
       }
 
