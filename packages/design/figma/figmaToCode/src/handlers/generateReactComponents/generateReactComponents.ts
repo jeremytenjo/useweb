@@ -135,6 +135,30 @@ const createComponentFile = async (props: GenerateReactComponentProps) => {
   // Shapes
   if (props.figmaComponent.type === 'RECTANGLE') {
     console.log(props.figmaComponent)
+    outputComponent = `import React from 'react'
+    import Box from '@useweb/ui/Box'
+  
+    export default function ${componentNameUpper}() {
+      return <Box data-id='${componentNameUpper}' sx={${sx}}>
+      ${componentNameUpper}
+      </Box>
+    }
+
+    `
+  }
+
+  // everything else
+  if (outputComponent === '') {
+    outputComponent = `import React from 'react'
+    import Box from '@useweb/ui/Box'
+  
+    export default function ${componentNameUpper}() {
+      return <Box data-id='${componentNameUpper}' sx={${sx}}>
+      ${componentNameUpper}
+      </Box>
+    }
+
+    `
   }
 
   await createFile({
