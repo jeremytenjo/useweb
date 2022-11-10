@@ -133,7 +133,6 @@ const createComponentFile = async (props: GenerateReactComponentProps) => {
     `
   }
 
-  // TODO handle shapes
   // Shapes
   if (
     props.figmaComponent.type === 'RECTANGLE' ||
