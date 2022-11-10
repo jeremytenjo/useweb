@@ -12,6 +12,11 @@ export type UserOptionsProps = {
   storyTitle?: string
 }
 
+export type GlobalDataProps = {
+  userOptions: UserOptionsProps
+  rootFigmaNode: any
+}
+
 export default async function generateCodeFromFigma(props: UserOptionsProps) {
   const {
     outputDir = 'FigmaToCode/stories/generatedComponents',
@@ -37,9 +42,14 @@ export default async function generateCodeFromFigma(props: UserOptionsProps) {
     `Generating code for ${res.figmaProjectName} - ${res.figmaNode.name} from https://www.figma.com/file/${userOptions.figmaFileId}`,
   )
 
-  await generateReactComponents({
+  const globalData: GlobalDataProps = {
     userOptions,
-    figmaNode: res.figmaNode,
+    rootFigmaNode: res.figmaNode,
+  }
+
+  await generateReactComponents({
+    globalData,
+    figmaNode: globalData.rootFigmaNode,
   })
 
   await createStorybookStory({
