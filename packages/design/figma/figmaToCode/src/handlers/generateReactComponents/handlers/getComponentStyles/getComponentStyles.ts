@@ -1,10 +1,17 @@
-export type GetComponentStyles = {
+export type GetComponentStylesProps = {
   figmaComponent: any
   parentComponent: any
-  type: 'FRAME' | 'VECTOR' | 'TEXT' | 'GROUP' | 'INSTANCE'
+  type: 'FRAME' | 'VECTOR' | 'TEXT' | 'GROUP' | 'INSTANCE' | 'RECTANGLE' | 'ELLIPSE'
 }
 
-export default async function getComponentStyles(props: GetComponentStyles) {
+export type GetComponentStylesReturn = {
+  string: string
+  raw: any
+}
+
+export default async function getComponentStyles(
+  props: GetComponentStylesProps,
+): Promise<GetComponentStylesReturn> {
   const componentStyles: any = {}
 
   if (props.type === 'FRAME' || props.type === 'GROUP' || props.type === 'INSTANCE') {
@@ -78,7 +85,10 @@ export default async function getComponentStyles(props: GetComponentStyles) {
 
     if (
       key.includes('absoluteBoundingBox') &&
-      (props.type === 'FRAME' || props.type === 'VECTOR')
+      (props.type === 'FRAME' ||
+        props.type === 'VECTOR' ||
+        props.type === 'RECTANGLE' ||
+        props.type === 'ELLIPSE')
     ) {
       const round = (num) => Math.round(num * 100 + Number.EPSILON) / 100
       componentStyles.width = `${round(styleValue.width)}px`
@@ -103,5 +113,5 @@ export default async function getComponentStyles(props: GetComponentStyles) {
     }
   }
 
-  return JSON.stringify(componentStyles)
+  return { string: JSON.stringify(componentStyles), raw: componentStyles }
 }

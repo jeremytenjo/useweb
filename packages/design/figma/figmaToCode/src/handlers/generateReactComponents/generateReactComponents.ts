@@ -1,6 +1,7 @@
 import * as changeCase from 'change-case'
 
 import createFile from '../../utils/createFile.js'
+import getImageFromImageRef from '../../utils/figmaApi/getImageFromImageRef/getImageFromImageRef.js'
 
 import getComponentStyles from './handlers/getComponentStyles/getComponentStyles.js'
 import getSVGContent from './handlers/getSVGContent/getSVGContent.js'
@@ -54,11 +55,13 @@ const createComponentFile = async (props: GenerateReactComponentProps) => {
         let childStyles = ''
 
         if (child.type === 'VECTOR') {
-          childStyles = await getComponentStyles({
+          const tchildStylesSx = await getComponentStyles({
             figmaComponent: child,
             type: child.type,
             parentComponent: props.figmaComponent,
           })
+
+          childStyles = tchildStylesSx.string
         }
 
         imports += `import ${childNameUpper}${
@@ -100,7 +103,7 @@ const createComponentFile = async (props: GenerateReactComponentProps) => {
   
   const Wrapper = ({ children }) => {
     return (
-      <Box data-id='${componentNameUpper}' sx={${sx}}>
+      <Box data-id='${componentNameUpper}' sx={${sx.string}}>
         {children}
       </Box>
     )
@@ -123,10 +126,9 @@ const createComponentFile = async (props: GenerateReactComponentProps) => {
     import Text from '@useweb/ui/Text'
 
     export default function ${componentNameUpper}Text() {
-      return <Text text={"${props.figmaComponent.characters.replace(
-        /\n/g,
-        '',
-      )}"} sx={${sx}} />
+      return <Text text={"${props.figmaComponent.characters.replace(/\n/g, '')}"} sx={${
+      sx.string
+    }} />
     }
     `
   }
@@ -137,17 +139,30 @@ const createComponentFile = async (props: GenerateReactComponentProps) => {
     props.figmaComponent.type === 'RECTANGLE' ||
     props.figmaComponent.type === 'ELLIPSE'
   ) {
-    console.log(props.figmaComponent)
-    outputComponent = `import React from 'react'
-    import Box from '@useweb/ui/Box'
-  
-    export default function ${componentNameUpper}() {
-      return <Box data-id='${componentNameUpper}' sx={${sx}}>
-      ${componentNameUpper}
-      </Box>
-    }
+    const [fill] = props.figmaComponent?.fills?.filter((f) => f.type === 'IMAGE') || []
 
-    `
+    const { imageUrl } = await getImageFromImageRef({
+      imageRef: fill.imageRef,
+      personalAccessToken: props.personalAccessToken,
+      figmaFileId: props.figmaFileId,
+    })
+
+    if (imageUrl) {
+      outputComponent = `import React from 'react'
+      import Image from '@useweb/ui/Image'
+    
+      export default function ${componentNameUpper}() {
+        return <Image data-id='${componentNameUpper}' src='${imageUrl}'  width={${sx?.raw?.width.replace(
+        'px',
+        '',
+      )}} height={${sx?.raw?.height.replace(
+        'px',
+        '',
+      )}} alt='${componentNameUpper}' unoptimized />
+      }
+  
+      `
+    }
   }
 
   // everything else
@@ -156,7 +171,7 @@ const createComponentFile = async (props: GenerateReactComponentProps) => {
     import Box from '@useweb/ui/Box'
   
     export default function ${componentNameUpper}() {
-      return <Box data-id='${componentNameUpper}' sx={${sx}}>
+      return <Box data-id='${componentNameUpper}' sx={${sx.string}}>
       ${componentNameUpper}
       </Box>
     }

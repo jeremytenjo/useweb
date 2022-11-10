@@ -17,7 +17,12 @@ const Wrapper = ({ children }) => {
   return (
     <Box
       data-id="IntroVideo"
-      sx={{ display: "grid", backgroundColor: "rgba(0, 0, 0, 0)" }}
+      sx={{
+        display: "grid",
+        width: "592px",
+        height: "445px",
+        backgroundColor: "rgba(0, 0, 0, 0)",
+      }}
     >
       {children}
     </Box>
