@@ -2,7 +2,7 @@ import getRgbaFromObject from '../../../../utils/figma/getRgbaFromObject/getRgba
 import getLinearGradientFromFill from '../../../../utils/figma/getLinearGradientFromFill/getLinearGradientFromFill.js'
 
 export type GetComponentStylesProps = {
-  figmaComponent: any
+  figmaNode: any
   parentComponent: any
   type: 'FRAME' | 'VECTOR' | 'TEXT' | 'GROUP' | 'INSTANCE' | 'RECTANGLE' | 'ELLIPSE'
 }
@@ -22,13 +22,13 @@ export default async function getComponentStyles(
   }
 
   // make positoin relative if child is absolute
-  props.figmaComponent?.children?.forEach((child) => {
+  props.figmaNode?.children?.forEach((child) => {
     if (child.layoutPositioning === 'ABSOLUTE') {
       componentStyles.position = 'relative'
     }
   })
 
-  for (const [key, value] of Object.entries(props.figmaComponent)) {
+  for (const [key, value] of Object.entries(props.figmaNode)) {
     const styleValue: any = value
 
     if (key === 'style') {
@@ -75,12 +75,12 @@ export default async function getComponentStyles(
 
         // https://forum.figma.com/t/intuition-behind-absoluteboundingbox/3389/5
         componentStyles.left = `${
-          props.figmaComponent.absoluteBoundingBox.x -
+          props.figmaNode.absoluteBoundingBox.x -
           props.parentComponent.absoluteBoundingBox.x
         }px`
 
         componentStyles.top = `${
-          props.figmaComponent.absoluteBoundingBox.y -
+          props.figmaNode.absoluteBoundingBox.y -
           props.parentComponent.absoluteBoundingBox.y
         }px`
       }

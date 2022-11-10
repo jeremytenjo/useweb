@@ -27,11 +27,11 @@ export default async function generateCodeFromFigma(props: GenerateCodeFromFigma
   })
 
   console.log(
-    `Generating code for ${res.figmaProjectName} - ${res.figmaPage.name} from https://www.figma.com/file/${props.figmaFileId}`,
+    `Generating code for ${res.figmaProjectName} - ${res.figmaNode.name} from https://www.figma.com/file/${props.figmaFileId}`,
   )
 
   await generateReactComponents({
-    figmaComponent: res.figmaPage,
+    figmaNode: res.figmaNode,
     outputDir,
     personalAccessToken: props.personalAccessToken,
     figmaFileId: props.figmaFileId,
@@ -39,13 +39,13 @@ export default async function generateCodeFromFigma(props: GenerateCodeFromFigma
 
   await createStorybookStory({
     outputDir,
-    figmaPage: res.figmaPage,
+    figmaNode: res.figmaNode,
     storyTitle,
     personalAccessToken: props.personalAccessToken,
     figmaFileId: props.figmaFileId,
   })
 
   log.success(
-    `Generated code for ${res.figmaProjectName} - ${res.figmaPage.name} from https://www.figma.com/file/${props.figmaFileId}`,
+    `Generated code for ${res.figmaProjectName} - ${res.figmaNode.name} from https://www.figma.com/file/${props.figmaFileId}`,
   )
 }

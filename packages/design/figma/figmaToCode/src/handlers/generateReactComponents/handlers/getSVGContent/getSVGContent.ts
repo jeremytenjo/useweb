@@ -3,7 +3,7 @@ import fetch from 'node-fetch'
 import convertSVGToReactSVG from '../../../../utils/convertSVGToReactSVG.js'
 
 export type GetSvgContentProps = {
-  figmaComponent: any
+  figmaNode: any
   personalAccessToken: string
   figmaFileId: string
 }
@@ -11,7 +11,7 @@ export type GetSvgContentProps = {
 export default async function getSVGContent(props: GetSvgContentProps) {
   try {
     const images: any = await fetch(
-      `https://api.figma.com/v1/images/${props.figmaFileId}?ids=${props.figmaComponent.id}&format=svg`,
+      `https://api.figma.com/v1/images/${props.figmaFileId}?ids=${props.figmaNode.id}&format=svg`,
       {
         headers: {
           'X-FIGMA-TOKEN': props.personalAccessToken,
@@ -36,7 +36,7 @@ export default async function getSVGContent(props: GetSvgContentProps) {
   
   export default createSvgIcon(
    ${svgStringWithoutWidthHeight},
-    '${props.figmaComponent.name}',
+    '${props.figmaNode.name}',
   )
   `
 

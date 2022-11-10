@@ -37,9 +37,9 @@ export default class figmaApi {
       },
     ).then((d) => d.json())
 
-    const [figmaPage] = fileNodeData.document.children.filter((c) => c.name === pageName)
+    const [figmaNode] = fileNodeData.document.children.filter((c) => c.name === pageName)
     const figmaProjectName = fileNodeData.name
 
-    return { figmaPage, figmaProjectName }
+    return { figmaNode, figmaProjectName }
   }
 }

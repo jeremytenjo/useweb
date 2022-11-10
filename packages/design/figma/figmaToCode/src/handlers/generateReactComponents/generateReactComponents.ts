@@ -7,7 +7,7 @@ import getComponentStyles from './handlers/getComponentStyles/getComponentStyles
 import getSVGContent from './handlers/getSVGContent/getSVGContent.js'
 
 export type GenerateReactComponentProps = {
-  figmaComponent: any
+  figmaNode: any
   outputDir: string
   personalAccessToken: string
   figmaFileId: string
@@ -18,14 +18,14 @@ export default async function generateReactComponents(
 ) {
   await createComponentFile(props)
 
-  if (props.figmaComponent?.children) {
-    for (const [, figmaComponent] of Object.entries(props.figmaComponent?.children)) {
+  if (props.figmaNode?.children) {
+    for (const [, figmaNode] of Object.entries(props.figmaNode?.children)) {
       const componentNameUpper = changeCase
-        .capitalCase(props.figmaComponent.name)
+        .capitalCase(props.figmaNode.name)
         .replace(/\s/g, '')
 
       await generateReactComponents({
-        figmaComponent,
+        figmaNode,
         outputDir: `${props.outputDir}/${componentNameUpper}`,
         personalAccessToken: props.personalAccessToken,
         figmaFileId: props.figmaFileId,
@@ -36,29 +36,29 @@ export default async function generateReactComponents(
 
 const createComponentFile = async (props: GenerateReactComponentProps) => {
   const componentNameUpper = changeCase
-    .capitalCase(props.figmaComponent.name)
+    .capitalCase(props.figmaNode.name)
     .replace(/\s/g, '')
 
   const sx = await getComponentStyles({
-    figmaComponent: props.figmaComponent,
-    type: props.figmaComponent.type,
-    parentComponent: props.figmaComponent,
+    figmaNode: props.figmaNode,
+    type: props.figmaNode.type,
+    parentComponent: props.figmaNode,
   })
 
   const getChildren = async () => {
     let imports = ''
     let comp = ''
 
-    if (props.figmaComponent?.children) {
-      for (const child of props.figmaComponent?.children) {
+    if (props.figmaNode?.children) {
+      for (const child of props.figmaNode?.children) {
         const childNameUpper = changeCase.capitalCase(child.name).replace(/\s/g, '')
         let childStyles = ''
 
         if (child.type === 'VECTOR') {
           const tchildStylesSx = await getComponentStyles({
-            figmaComponent: child,
+            figmaNode: child,
             type: child.type,
-            parentComponent: props.figmaComponent,
+            parentComponent: props.figmaNode,
           })
 
           childStyles = tchildStylesSx.string
@@ -76,7 +76,7 @@ const createComponentFile = async (props: GenerateReactComponentProps) => {
     }
 
     if (comp === '') {
-      comp = props.figmaComponent.name
+      comp = props.figmaNode.name
     }
 
     return { imports, comp }
@@ -88,9 +88,9 @@ const createComponentFile = async (props: GenerateReactComponentProps) => {
 
   // React Component
   if (
-    props.figmaComponent.type === 'FRAME' ||
-    props.figmaComponent.type === 'GROUP' ||
-    props.figmaComponent.type === 'INSTANCE'
+    props.figmaNode.type === 'FRAME' ||
+    props.figmaNode.type === 'GROUP' ||
+    props.figmaNode.type === 'INSTANCE'
   ) {
     outputComponent = `import React from 'react'
   import Box from '@useweb/ui/Box'
@@ -112,21 +112,21 @@ const createComponentFile = async (props: GenerateReactComponentProps) => {
   }
 
   // Icon
-  if (props.figmaComponent.type === 'VECTOR') {
+  if (props.figmaNode.type === 'VECTOR') {
     outputComponent = await getSVGContent({
-      figmaComponent: props.figmaComponent,
+      figmaNode: props.figmaNode,
       personalAccessToken: props.personalAccessToken,
       figmaFileId: props.figmaFileId,
     })
   }
 
   // Text
-  if (props.figmaComponent.type === 'TEXT') {
+  if (props.figmaNode.type === 'TEXT') {
     outputComponent = `import React from 'react'
     import Text from '@useweb/ui/Text'
 
     export default function ${componentNameUpper}Text() {
-      return <Text text={"${props.figmaComponent.characters.replace(/\n/g, '')}"} sx={${
+      return <Text text={"${props.figmaNode.characters.replace(/\n/g, '')}"} sx={${
       sx.string
     }} />
     }
@@ -134,11 +134,8 @@ const createComponentFile = async (props: GenerateReactComponentProps) => {
   }
 
   // Shapes
-  if (
-    props.figmaComponent.type === 'RECTANGLE' ||
-    props.figmaComponent.type === 'ELLIPSE'
-  ) {
-    const [fill] = props.figmaComponent?.fills?.filter((f) => f.type === 'IMAGE') || []
+  if (props.figmaNode.type === 'RECTANGLE' || props.figmaNode.type === 'ELLIPSE') {
+    const [fill] = props.figmaNode?.fills?.filter((f) => f.type === 'IMAGE') || []
 
     const { imageUrl } = await getImageFromImageRef({
       imageRef: fill?.imageRef,

@@ -5,20 +5,20 @@ import createFile from '../../utils/createFile.js'
 
 export type CreateStorybookStoryProps = {
   outputDir: string
-  figmaPage: any
+  figmaNode: any
   storyTitle: string
   figmaFileId: string
   personalAccessToken: string
 }
 
 export default async function createStorybookStory(props: CreateStorybookStoryProps) {
-  const figmaPageName = changeCase.capitalCase(props.figmaPage.name).replace(/\s/g, '')
+  const figmaNodeName = changeCase.capitalCase(props.figmaNode.name).replace(/\s/g, '')
 
   let imports = ''
   let comp = ''
 
-  if (props.figmaPage?.children) {
-    for (const child of props.figmaPage?.children) {
+  if (props.figmaNode?.children) {
+    for (const child of props.figmaNode?.children) {
       const childNameUpper = changeCase.capitalCase(child.name).replace(/\s/g, '')
       const images: any = await fetch(
         `https://api.figma.com/v1/images/${props.figmaFileId}?ids=${child.id}&format=svg`,
@@ -35,7 +35,7 @@ export default async function createStorybookStory(props: CreateStorybookStoryPr
 
       const [imageUrl] = Object.values(images.images)
 
-      imports += `import ${childNameUpper}Component from '../${figmaPageName}/${childNameUpper}/${childNameUpper}'\n`
+      imports += `import ${childNameUpper}Component from '../${figmaNodeName}/${childNameUpper}/${childNameUpper}'\n`
       comp += `export const ${childNameUpper} = {
         render: () => {
           return (
@@ -64,7 +64,7 @@ export default async function createStorybookStory(props: CreateStorybookStoryPr
   ${imports}
   
   export default {
-    title: '${props.storyTitle}/${props.figmaPage.name}',
+    title: '${props.storyTitle}/${props.figmaNode.name}',
   }
   
   ${comp}
