@@ -137,7 +137,10 @@ const createComponentFile = async (props: GenerateReactComponentProps) => {
   }
 
   // Shapes
-  if (props.figmaNode.type === 'RECTANGLE' || props.figmaNode.type === 'ELLIPSE') {
+  const isShape =
+    props.figmaNode.type === 'RECTANGLE' || props.figmaNode.type === 'ELLIPSE'
+
+  if (isShape) {
     const [fill] = props.figmaNode?.fills?.filter((f) => f.type === 'IMAGE') || []
 
     const { imageUrl } = await getImageFromImageRef({
@@ -178,7 +181,7 @@ const createComponentFile = async (props: GenerateReactComponentProps) => {
   
     export default function ${componentNameUpper}() {
       return <Box data-id='${componentNameUpper}' sx={${sx.string}}>
-      ${componentNameUpper}
+      ${isShape ? '' : componentNameUpper}
       </Box>
     }
 
