@@ -169,6 +169,8 @@ const createComponentFile = async (props: GenerateReactComponentProps) => {
     }
   }
 
+  // TODO handle button
+
   // everything else
   if (outputComponent === '') {
     outputComponent = `import React from 'react'
