@@ -1,4 +1,3 @@
-import roundColorValue from '../../roundColorValue.js'
 import getRgbaFromObject from '../getRgbaFromObject/getRgbaFromObject.js'
 
 export type GetLinearGradientFromFillProps = {
