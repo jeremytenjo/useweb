@@ -43,7 +43,9 @@ export default async function generateCodeFromFigma(props: UserOptionsProps) {
   const globalData: GlobalDataProps = {
     userOptions,
     rootFigmaNode: res.figmaNode,
-    figmaFileUrl: `https://www.figma.com/file/${userOptions.figmaFileId}`,
+    figmaFileUrl: `https://www.figma.com/file/${
+      userOptions.figmaFileId
+    }/${res.figmaProjectName.replace(/ /g, '-')}`,
   }
 
   console.log(

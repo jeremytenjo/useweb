@@ -2,6 +2,7 @@ import * as changeCase from 'change-case'
 
 import createFile from '../../utils/createFile.js'
 import { type GlobalDataProps } from '../../index.js'
+import log from '../../../../../../../devtools/utils/log.js'
 
 import getComponentStyles from './handlers/getComponentStyles/getComponentStyles.js'
 import getSVGContent from './handlers/getSVGContent/getSVGContent.js'
@@ -20,8 +21,6 @@ export default async function generateReactComponents(
 
     if (props.figmaNode?.children) {
       for (const [, figmaNode] of Object.entries(props.figmaNode?.children)) {
-        throw new Error('test')
-
         const componentNameUpper = changeCase
           .capitalCase(props.figmaNode.name)
           .replace(/\s/g, '')
@@ -29,6 +28,7 @@ export default async function generateReactComponents(
         await generateReactComponents({
           figmaNode,
           globalData: {
+            ...props.globalData,
             userOptions: {
               ...props.globalData.userOptions,
               outputDir: `${props.globalData.userOptions.outputDir}/${componentNameUpper}`,
@@ -39,8 +39,11 @@ export default async function generateReactComponents(
       }
     }
   } catch (error) {
-    console.log(props.figmaNode)
-    throw new Error(`Error converting ${props.figmaNode.name} - ${String(error)}`)
+    const figmaNodeUrl = `${props.globalData.figmaFileUrl}?node-id=${props.figmaNode.id}`
+
+    log.error(
+      `Error converting ${props.figmaNode.name} - ${figmaNodeUrl} - ${String(error)}`,
+    )
   }
 }
 
