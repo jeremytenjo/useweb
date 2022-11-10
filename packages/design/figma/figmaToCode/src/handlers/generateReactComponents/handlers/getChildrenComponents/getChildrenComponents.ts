@@ -1,0 +1,120 @@
+import * as changeCase from 'change-case'
+
+import { type GlobalDataProps } from '../../../../index.js'
+import getImageFromImageRef from '../../../../utils/figma/figmaApi/getImageFromImageRef/getImageFromImageRef.js'
+import getComponentStyles from '../getComponentStyles/getComponentStyles.js'
+
+export type GetChildrenComponentsProps = { figmaNode: any; globalData: GlobalDataProps }
+
+export default async function getChildrenComponents(props: GetChildrenComponentsProps) {
+  let imports = ''
+  let comp = ''
+  let localComps = ``
+
+  if (props.figmaNode?.children) {
+    for (const child of props.figmaNode?.children) {
+      const isIcon = child.type === 'VECTOR'
+      const childNameUpper = changeCase.capitalCase(child.name).replace(/\s/g, '')
+      const childName = `${childNameUpper}${isIcon ? 'Icon' : ''}`
+      const isText = child.type === 'TEXT'
+      const isShape = child.type === 'RECTANGLE' || child.type === 'ELLIPSE'
+      const isContainerWithChildren = Boolean(child?.children?.length)
+
+      let childStyles = {
+        string: '',
+        raw: {} as any,
+      }
+
+      if (!isContainerWithChildren) {
+        const childStylesSx = await getComponentStyles({
+          figmaNode: child,
+          type: child.type,
+          parentComponent: props.figmaNode,
+        })
+
+        childStyles = childStylesSx
+      }
+
+      // Imports
+      if (isContainerWithChildren) {
+        imports += `import ${childName} from './${childNameUpper}/${childNameUpper}'\n`
+      }
+
+      // Component Declarations
+      if (!isText) {
+        comp += `<${childName} ${
+          isIcon
+            ? `sx={${childStyles.string}} viewBox='0 0 ${child.absoluteBoundingBox.width} ${child.absoluteBoundingBox.height}' `
+            : ''
+        } />\n`
+      }
+
+      // Local Components
+      if (!isContainerWithChildren) {
+        // Text
+        if (isText) {
+          if (!imports.includes(`import Text from '@useweb/ui/Text'`)) {
+            imports += `import Text from '@useweb/ui/Text'\n`
+          }
+
+          localComps += `
+  const ${childName}Text = () => {
+    return <Text text={"${child.characters.replace(/\n/g, '')}"} sx={${
+            childStyles.string
+          }} />
+  }
+  `
+          comp += `<${childName}Text />`
+        }
+
+        // Shapes
+        else if (isShape) {
+          const [fill] = child?.fills?.filter((f) => f.type === 'IMAGE') || []
+
+          const { imageUrl } = await getImageFromImageRef({
+            imageRef: fill?.imageRef,
+            personalAccessToken: props.globalData.userOptions.personalAccessToken,
+            figmaFileId: props.globalData.userOptions.figmaFileId,
+          })
+
+          // image
+          if (imageUrl) {
+            if (!imports.includes(`import Image from '@useweb/ui/Image'`)) {
+              imports += `import Image from '@useweb/ui/Image'\n`
+            }
+
+            localComps += `     
+  
+    const ${childName} = () => {
+      return <Box data-id='${childName}' sx={{
+        '& img': ${childStyles.string}
+      }}> 
+      <Image src='${imageUrl}'  width={${childStyles?.raw?.width.replace(
+              'px',
+              '',
+            )}} height={${childStyles?.raw?.height.replace(
+              'px',
+              '',
+            )}} alt='${childName}' unoptimized />
+    </Box>
+  }
+    `
+          } else {
+            localComps += `        
+            const ${childName} = () => {
+              return <Box data-id='${childName}' sx={${childStyles.string || '{}'}}>
+              ${childName}
+              </Box>
+            }`
+          }
+        }
+      }
+    }
+  }
+
+  if (comp === '') {
+    comp = props.figmaNode.name
+  }
+
+  return { imports, comp, localComps }
+}
