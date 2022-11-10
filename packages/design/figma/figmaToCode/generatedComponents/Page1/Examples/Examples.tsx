@@ -2,7 +2,7 @@ import React from "react";
 import Box from "@useweb/ui/Box";
 
 import FeedbackForm from "./FeedbackForm/FeedbackForm";
-import PublicHeaderDesktop from "./PublicHeaderDesktop/PublicHeaderDesktop";
+import List from "./List/List";
 import ReactangleLinerarGradient from "./ReactangleLinerarGradient/ReactangleLinerarGradient";
 import ReactangleImage from "./ReactangleImage/ReactangleImage";
 
@@ -10,7 +10,7 @@ export default function Examples() {
   return (
     <Wrapper>
       <FeedbackForm />
-      <PublicHeaderDesktop />
+      <List />
       <ReactangleLinerarGradient />
       <ReactangleImage />
     </Wrapper>
