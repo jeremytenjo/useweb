@@ -68,6 +68,10 @@ const createComponentFile = async (props: GenerateReactComponentProps) => {
           raw: {} as any,
         }
 
+        if (props.figmaNode.name === 'Rectanges') {
+          console.log(props.figmaNode)
+        }
+
         if (!isContainer) {
           const childStylesSx = await getComponentStyles({
             figmaNode: child,
