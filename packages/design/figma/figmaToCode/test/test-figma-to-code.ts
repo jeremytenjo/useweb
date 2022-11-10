@@ -14,6 +14,7 @@ export default async function figmaToCode() {
     pageName: 'Page 1',
     outputDir: 'generatedComponents',
     storyTitle: 'design/FigmaToCode',
+    overwrite: true,
   })
 }
 

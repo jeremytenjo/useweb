@@ -10,6 +10,7 @@ export type UserOptionsProps = {
   pageName: string
   outputDir?: string
   storyTitle?: string
+  overwrite?: boolean
 }
 
 export type GlobalDataProps = {

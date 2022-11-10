@@ -189,6 +189,6 @@ const createComponentFile = async (props: GenerateReactComponentProps) => {
     filePath: `${props.globalData.userOptions.outputDir}/${componentNameUpper}/${componentNameUpper}.tsx`,
     fileContent: outputComponent,
     noTimestamp: true,
-    overwrite: true,
+    overwrite: props.globalData.userOptions.overwrite,
   })
 }
