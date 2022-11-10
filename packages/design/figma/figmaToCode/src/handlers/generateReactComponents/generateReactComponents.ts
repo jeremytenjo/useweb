@@ -84,11 +84,13 @@ const createComponentFile = async (props: GenerateReactComponentProps) => {
         }
 
         // Component Declarations
-        comp += `<${childName} ${
-          isIcon
-            ? `sx={${childStyles.string}} viewBox='0 0 ${child.absoluteBoundingBox.width} ${child.absoluteBoundingBox.height}' `
-            : ''
-        } />\n`
+        if (!isText) {
+          comp += `<${childName} ${
+            isIcon
+              ? `sx={${childStyles.string}} viewBox='0 0 ${child.absoluteBoundingBox.width} ${child.absoluteBoundingBox.height}' `
+              : ''
+          } />\n`
+        }
 
         // Local Components
         if (!isContainer) {

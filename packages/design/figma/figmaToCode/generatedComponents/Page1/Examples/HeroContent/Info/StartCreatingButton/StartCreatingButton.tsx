@@ -6,7 +6,6 @@ import Text from "@useweb/ui/Text";
 export default function StartCreatingButton() {
   return (
     <Wrapper>
-      <Button />
       <ButtonText />
     </Wrapper>
   );

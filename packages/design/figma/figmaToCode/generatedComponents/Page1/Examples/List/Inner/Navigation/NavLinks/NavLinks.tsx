@@ -6,15 +6,10 @@ import Text from "@useweb/ui/Text";
 export default function NavLinks() {
   return (
     <Wrapper>
-      <Home />
       <HomeText />
-      <Pages />
       <PagesText />
-      <Stude />
       <StudeText />
-      <Landings />
       <LandingsText />
-      <Docs />
       <DocsText />
     </Wrapper>
   );

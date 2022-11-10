@@ -7,7 +7,6 @@ import Button from "./Button/Button";
 export default function Ctas() {
   return (
     <Wrapper>
-      <Docs />
       <DocsText />
       <Button />
     </Wrapper>

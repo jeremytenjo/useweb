@@ -7,9 +7,7 @@ import StartCreatingButton from "./StartCreatingButton/StartCreatingButton";
 export default function Info() {
   return (
     <Wrapper>
-      <Title />
       <TitleText />
-      <Description />
       <DescriptionText />
       <StartCreatingButton />
     </Wrapper>

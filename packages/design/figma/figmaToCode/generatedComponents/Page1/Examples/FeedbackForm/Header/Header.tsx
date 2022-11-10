@@ -6,7 +6,6 @@ import Text from "@useweb/ui/Text";
 export default function Header() {
   return (
     <Wrapper>
-      <WhatSOnYourMind />
       <WhatSOnYourMindText />
       <CloseButtonIcon
         sx={{

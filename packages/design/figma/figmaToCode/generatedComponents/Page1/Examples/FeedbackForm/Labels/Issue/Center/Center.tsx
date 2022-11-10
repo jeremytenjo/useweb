@@ -14,7 +14,6 @@ export default function Center() {
         }}
         viewBox="0 0 46.622802734375 40.5751953125"
       />
-      <Title />
       <TitleText />
     </Wrapper>
   );
