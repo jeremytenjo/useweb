@@ -2,13 +2,13 @@ import React from "react";
 import Box from "@useweb/ui/Box";
 
 import Logo from "./Logo/Logo";
-import Right from "./Right/Right";
+import Navigation from "./Navigation/Navigation";
 
 export default function Inner() {
   return (
     <Wrapper>
       <Logo />
-      <Right />
+      <Navigation />
     </Wrapper>
   );
 }
