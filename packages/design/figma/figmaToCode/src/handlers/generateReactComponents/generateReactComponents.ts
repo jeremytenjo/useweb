@@ -124,7 +124,9 @@ const createComponentFile = async (props: GenerateReactComponentProps) => {
   }
 
   // Text
-  if (props.figmaNode.type === 'TEXT') {
+  const isText = props.figmaNode.type === 'TEXT'
+
+  if (isText) {
     outputComponent = `import React from 'react'
     import Text from '@useweb/ui/Text'
 
@@ -171,8 +173,6 @@ const createComponentFile = async (props: GenerateReactComponentProps) => {
       `
     }
   }
-
-  // TODO handle button
 
   // everything else
   if (outputComponent === '') {
