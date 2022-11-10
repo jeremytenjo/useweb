@@ -53,11 +53,7 @@ export default async function generateCodeFromFigma(props: UserOptionsProps) {
   })
 
   await createStorybookStory({
-    outputDir,
-    figmaNode: res.figmaNode,
-    storyTitle,
-    personalAccessToken: userOptions.personalAccessToken,
-    figmaFileId: userOptions.figmaFileId,
+    globalData,
   })
 
   log.success(
