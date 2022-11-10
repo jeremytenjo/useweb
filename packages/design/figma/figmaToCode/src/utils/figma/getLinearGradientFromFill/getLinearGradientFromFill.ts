@@ -16,7 +16,7 @@ export default function getLinearGradientFromFill(props: GetLinearGradientFromFi
   props.gradientStops.forEach((fill, index) => {
     const rgba = getRgbaFromObject(fill.color)
     // TODO fix pos
-    const pos = roundColorValue(fill.position, 100)
+    const pos = Math.round(fill.position * 100 * 100) / 100
 
     if (index > 0) css += ` `
     css += `${rgba.css} ${pos}%`
