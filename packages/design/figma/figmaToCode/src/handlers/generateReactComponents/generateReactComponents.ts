@@ -61,14 +61,14 @@ const createComponentFile = async (props: GenerateReactComponentProps) => {
         const childName = `${childNameUpper}${isIcon ? 'Icon' : ''}`
         const isText = child.type === 'TEXT'
         const isShape = child.type === 'RECTANGLE' || child.type === 'ELLIPSE'
-        const hasChildren = Boolean(child?.children?.length)
+        const isContainerWithChildren = Boolean(child?.children?.length)
 
         let childStyles = {
           string: '',
           raw: {} as any,
         }
 
-        if (!hasChildren) {
+        if (!isContainerWithChildren) {
           const childStylesSx = await getComponentStyles({
             figmaNode: child,
             type: child.type,
@@ -79,7 +79,7 @@ const createComponentFile = async (props: GenerateReactComponentProps) => {
         }
 
         // Imports
-        if (hasChildren) {
+        if (isContainerWithChildren) {
           imports += `import ${childName} from './${childNameUpper}/${childNameUpper}'\n`
         }
 
@@ -93,7 +93,7 @@ const createComponentFile = async (props: GenerateReactComponentProps) => {
         }
 
         // Local Components
-        if (!hasChildren) {
+        if (!isContainerWithChildren) {
           // Text
           if (isText) {
             if (!imports.includes(`import Text from '@useweb/ui/Text'`)) {
@@ -165,11 +165,11 @@ const createComponentFile = async (props: GenerateReactComponentProps) => {
   const children = await getChildren()
 
   let outputComponent = ''
-  const isContainer = getIsContainer({ type: props.figmaNode.type })
+  const isContainerWithChildren = Boolean(props.figmaNode?.children?.length)
   const isIcon = props.figmaNode.type === 'VECTOR'
 
   // Container
-  if (isContainer) {
+  if (isContainerWithChildren) {
     outputComponent = `import React from 'react'
   import Box from '@useweb/ui/Box'
 
@@ -201,7 +201,7 @@ const createComponentFile = async (props: GenerateReactComponentProps) => {
     })
   }
 
-  if (isContainer || isIcon) {
+  if (isContainerWithChildren || isIcon) {
     await createFile({
       filePath: `${props.globalData.userOptions.outputDir}/${componentNameUpper}/${componentNameUpper}.tsx`,
       fileContent: outputComponent,
