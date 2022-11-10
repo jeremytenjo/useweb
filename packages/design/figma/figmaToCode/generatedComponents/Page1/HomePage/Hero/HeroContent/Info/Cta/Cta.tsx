@@ -17,6 +17,7 @@ const Wrapper = ({ children }) => {
       data-id="Cta"
       sx={{
         display: "grid",
+        color: "rgba(154, 252, 205, 1)",
         borderRadius: "6.409999847412109px",
         backgroundColor: "rgba(154, 252, 205, 1)",
         gridAutoFlow: "column",

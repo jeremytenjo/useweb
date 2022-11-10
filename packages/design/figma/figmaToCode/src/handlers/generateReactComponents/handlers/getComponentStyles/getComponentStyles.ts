@@ -1,3 +1,5 @@
+import getRgbaFromObject from '../../../../utils/getRgbaFromObject/getRgbaFromObject.js'
+
 export type GetComponentStylesProps = {
   figmaComponent: any
   parentComponent: any
@@ -96,18 +98,24 @@ export default async function getComponentStyles(
     }
 
     if (key.includes('backgroundColor')) {
-      const getrgbacssvalue = (figmavalue) => Math.round(figmavalue * 255)
-      componentStyles.backgroundColor = `rgba(${getrgbacssvalue(
-        styleValue.r,
-      )}, ${getrgbacssvalue(styleValue.g)}, ${getrgbacssvalue(styleValue.b)}, ${
-        Math.ceil(styleValue.a * 100) / 100
-      })`
+      componentStyles.backgroundColor = getRgbaFromObject(styleValue).css
     }
 
     if (key.includes('effects')) {
       styleValue.forEach((effectStyle) => {
         if (effectStyle.type === 'BACKGROUND_BLUR') {
           componentStyles.backdropFilter = `blur(${effectStyle.radius / 2}px)`
+        }
+      })
+    }
+
+    if (key.includes('fills')) {
+      styleValue.forEach((fillStyle) => {
+        if (fillStyle.color) {
+          componentStyles.color = getRgbaFromObject(fillStyle.color).css
+        }
+        if (fillStyle.type === 'GRADIENT_LINEAR') {
+          console.log(fillStyle)
         }
       })
     }

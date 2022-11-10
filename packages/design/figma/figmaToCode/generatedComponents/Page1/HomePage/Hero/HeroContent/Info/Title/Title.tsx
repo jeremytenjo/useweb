@@ -6,6 +6,7 @@ export default function TitleText() {
     <Text
       text={"Learn to CreateRoblox games"}
       sx={{
+        color: "rgba(255, 255, 255, 1)",
         fontWeight: 100,
         fontSize: 60,
         textAlign: "TOP",

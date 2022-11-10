@@ -6,6 +6,7 @@ export default function WidgetByFirstClassFeedbackText() {
     <Text
       text={"Widget by First Class Feedback"}
       sx={{
+        color: "rgba(0, 0, 0, 1)",
         fontWeight: 400,
         fontSize: 10,
         textAlign: "CENTER",

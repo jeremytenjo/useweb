@@ -6,6 +6,7 @@ export default function TitleText() {
     <Text
       text={"Other"}
       sx={{
+        color: "rgba(74, 85, 104, 1)",
         fontWeight: 600,
         fontSize: 14,
         textAlign: "CENTER",

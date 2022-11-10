@@ -8,6 +8,7 @@ export default function DescriptionText() {
         "Start your game design journey with interactive and engaging courses. Taught by developers, for developers "
       }
       sx={{
+        color: "rgba(255, 255, 255, 1)",
         fontWeight: 400,
         fontSize: 20,
         textAlign: "TOP",

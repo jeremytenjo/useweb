@@ -17,6 +17,7 @@ const Wrapper = ({ children }) => {
       data-id="PlayButton"
       sx={{
         display: "grid",
+        color: "rgba(255, 255, 255, 1)",
         borderRadius: "94px",
         backgroundColor: "rgba(255, 255, 255, 1)",
         gridAutoFlow: "row",

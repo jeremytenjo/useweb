@@ -19,6 +19,7 @@ const Wrapper = ({ children }) => {
         display: "grid",
         width: "154px",
         height: "50px",
+        color: "rgba(154, 252, 205, 1)",
         borderRadius: "20px",
         backgroundColor: "rgba(154, 252, 205, 1)",
         gridAutoFlow: "column",

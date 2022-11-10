@@ -6,6 +6,7 @@ export default function LabelText() {
     <Text
       text={"Start Creating "}
       sx={{
+        color: "rgba(0, 31, 69, 1)",
         fontWeight: 500,
         fontSize: 16,
         textAlign: "TOP",
