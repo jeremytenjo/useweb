@@ -61,9 +61,10 @@ const createComponentFile = async (props: GenerateReactComponentProps) => {
   if (isContainerWithChildren) {
     outputComponent = `import React from 'react'
   import Box from '@useweb/ui/Box'
+  ${childrenComponents.npmPackageImports}
 
-  ${childrenComponents.imports}
-  
+  ${childrenComponents.localImports}
+
   export default function ${componentNameUpper}() {
     return <Wrapper>${childrenComponents.comp}</Wrapper>
   }

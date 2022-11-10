@@ -1,7 +1,7 @@
 import React from "react";
 import Box from "@useweb/ui/Box";
-
 import Image from "@useweb/ui/Image";
+
 import Navigation from "./Navigation/Navigation";
 
 export default function Inner() {

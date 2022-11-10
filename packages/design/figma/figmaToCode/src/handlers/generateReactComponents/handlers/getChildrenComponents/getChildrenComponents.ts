@@ -7,7 +7,8 @@ import getComponentStyles from '../getComponentStyles/getComponentStyles.js'
 export type GetChildrenComponentsProps = { figmaNode: any; globalData: GlobalDataProps }
 
 export default async function getChildrenComponents(props: GetChildrenComponentsProps) {
-  let imports = ''
+  let npmPackageImports = ''
+  let localImports = ''
   let comp = ''
   let localComps = ``
 
@@ -37,7 +38,7 @@ export default async function getChildrenComponents(props: GetChildrenComponents
 
       // Imports
       if (isContainerWithChildren || isIcon) {
-        imports += `import ${childName} from './${childNameUpper}/${childNameUpper}'\n`
+        localImports += `import ${childName} from './${childNameUpper}/${childNameUpper}'\n`
       }
 
       // Component Declarations
@@ -53,8 +54,8 @@ export default async function getChildrenComponents(props: GetChildrenComponents
       if (!isContainerWithChildren) {
         // Text
         if (isText) {
-          if (!imports.includes(`import Text from '@useweb/ui/Text'`)) {
-            imports += `import Text from '@useweb/ui/Text'\n`
+          if (!npmPackageImports.includes(`import Text from '@useweb/ui/Text'`)) {
+            npmPackageImports += `import Text from '@useweb/ui/Text'\n`
           }
 
           localComps += `
@@ -79,8 +80,8 @@ export default async function getChildrenComponents(props: GetChildrenComponents
 
           // image
           if (imageUrl) {
-            if (!imports.includes(`import Image from '@useweb/ui/Image'`)) {
-              imports += `import Image from '@useweb/ui/Image'\n`
+            if (!npmPackageImports.includes(`import Image from '@useweb/ui/Image'`)) {
+              npmPackageImports += `import Image from '@useweb/ui/Image'\n`
             }
 
             localComps += `     
@@ -116,5 +117,5 @@ export default async function getChildrenComponents(props: GetChildrenComponents
     comp = props.figmaNode.name
   }
 
-  return { imports, comp, localComps }
+  return { localImports, comp, localComps, npmPackageImports }
 }

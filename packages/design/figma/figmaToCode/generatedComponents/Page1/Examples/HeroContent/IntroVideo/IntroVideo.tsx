@@ -1,7 +1,7 @@
 import React from "react";
 import Box from "@useweb/ui/Box";
-
 import Image from "@useweb/ui/Image";
+
 import VectorIcon from "./Vector/Vector";
 
 export default function IntroVideo() {
