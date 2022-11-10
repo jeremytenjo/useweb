@@ -33,7 +33,7 @@ const Wrapper = ({ children }) => {
   );
 };
 
-function DocsText() {
+const DocsText = () => {
   return (
     <Text
       text={"Login"}
@@ -47,4 +47,4 @@ function DocsText() {
       }}
     />
   );
-}
+};

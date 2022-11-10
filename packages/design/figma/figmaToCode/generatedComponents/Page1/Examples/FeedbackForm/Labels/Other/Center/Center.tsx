@@ -46,7 +46,7 @@ const IconOtherIcon = () => {
     </Box>
   );
 };
-function TitleText() {
+const TitleText = () => {
   return (
     <Text
       text={"Other"}
@@ -60,4 +60,4 @@ function TitleText() {
       }}
     />
   );
-}
+};

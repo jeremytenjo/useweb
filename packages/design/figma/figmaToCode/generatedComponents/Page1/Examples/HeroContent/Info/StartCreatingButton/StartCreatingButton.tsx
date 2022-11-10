@@ -36,7 +36,7 @@ const Wrapper = ({ children }) => {
   );
 };
 
-function ButtonText() {
+const ButtonText = () => {
   return (
     <Text
       text={"Start Creating"}
@@ -50,4 +50,4 @@ function ButtonText() {
       }}
     />
   );
-}
+};

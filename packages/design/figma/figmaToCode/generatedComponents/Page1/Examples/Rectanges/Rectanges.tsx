@@ -30,7 +30,7 @@ const Wrapper = ({ children }) => {
   );
 };
 
-function ReactangleImage() {
+const ReactangleImage = () => {
   return (
     <Box
       data-id="ReactangleImage"
@@ -47,4 +47,4 @@ function ReactangleImage() {
       />
     </Box>
   );
-}
+};

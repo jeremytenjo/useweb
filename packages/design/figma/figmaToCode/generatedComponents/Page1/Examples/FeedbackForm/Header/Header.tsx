@@ -47,7 +47,7 @@ const Wrapper = ({ children }) => {
   );
 };
 
-function WhatSOnYourMindText() {
+const WhatSOnYourMindText = () => {
   return (
     <Text
       text={"What's on your mind?"}
@@ -61,7 +61,7 @@ function WhatSOnYourMindText() {
       }}
     />
   );
-}
+};
 
 const CloseButtonIcon = () => {
   return (

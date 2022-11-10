@@ -41,7 +41,7 @@ const Wrapper = ({ children }) => {
   );
 };
 
-function Videoplacholder() {
+const Videoplacholder = () => {
   return (
     <Box
       data-id="Videoplacholder"
@@ -58,7 +58,7 @@ function Videoplacholder() {
       />
     </Box>
   );
-}
+};
 
 const VectorIcon = () => {
   return (

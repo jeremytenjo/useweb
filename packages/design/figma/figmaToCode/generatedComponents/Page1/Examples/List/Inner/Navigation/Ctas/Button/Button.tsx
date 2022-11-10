@@ -37,7 +37,7 @@ const Wrapper = ({ children }) => {
   );
 };
 
-function LabelText() {
+const LabelText = () => {
   return (
     <Text
       text={"Start Creating "}
@@ -51,4 +51,4 @@ function LabelText() {
       }}
     />
   );
-}
+};

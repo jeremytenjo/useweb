@@ -101,7 +101,7 @@ const createComponentFile = async (props: GenerateReactComponentProps) => {
             }
 
             localComps += `
-    function ${childName}Text() {
+    const ${childName}Text = () => {
       return <Text text={"${child.characters.replace(/\n/g, '')}"} sx={${
               childStyles.string
             }} />
@@ -128,7 +128,7 @@ const createComponentFile = async (props: GenerateReactComponentProps) => {
 
               localComps += `     
     
-      function ${childName}() {
+      const ${childName} = () => {
         return <Box data-id='${childName}' sx={{
           '& img': ${childStyles.string}
         }}> 

@@ -36,7 +36,7 @@ const Wrapper = ({ children }) => {
   );
 };
 
-function HomeText() {
+const HomeText = () => {
   return (
     <Text
       text={"Home"}
@@ -50,9 +50,9 @@ function HomeText() {
       }}
     />
   );
-}
+};
 
-function PagesText() {
+const PagesText = () => {
   return (
     <Text
       text={"About"}
@@ -66,9 +66,9 @@ function PagesText() {
       }}
     />
   );
-}
+};
 
-function StudeText() {
+const StudeText = () => {
   return (
     <Text
       text={"Student Games"}
@@ -82,9 +82,9 @@ function StudeText() {
       }}
     />
   );
-}
+};
 
-function LandingsText() {
+const LandingsText = () => {
   return (
     <Text
       text={"Pricing"}
@@ -98,9 +98,9 @@ function LandingsText() {
       }}
     />
   );
-}
+};
 
-function DocsText() {
+const DocsText = () => {
   return (
     <Text
       text={"Support"}
@@ -114,4 +114,4 @@ function DocsText() {
       }}
     />
   );
-}
+};

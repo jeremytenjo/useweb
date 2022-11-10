@@ -32,7 +32,7 @@ const Wrapper = ({ children }) => {
   );
 };
 
-function TitleText() {
+const TitleText = () => {
   return (
     <Text
       text={"Learn to CreateRoblox games"}
@@ -46,9 +46,9 @@ function TitleText() {
       }}
     />
   );
-}
+};
 
-function DescriptionText() {
+const DescriptionText = () => {
   return (
     <Text
       text={
@@ -64,4 +64,4 @@ function DescriptionText() {
       }}
     />
   );
-}
+};

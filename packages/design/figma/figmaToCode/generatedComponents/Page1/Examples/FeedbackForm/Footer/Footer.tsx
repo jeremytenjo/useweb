@@ -35,7 +35,7 @@ const Wrapper = ({ children }) => {
   );
 };
 
-function WidgetByFirstClassFeedbackText() {
+const WidgetByFirstClassFeedbackText = () => {
   return (
     <Text
       text={"Widget by First Class Feedback"}
@@ -49,4 +49,4 @@ function WidgetByFirstClassFeedbackText() {
       }}
     />
   );
-}
+};

@@ -36,7 +36,7 @@ const Wrapper = ({ children }) => {
   );
 };
 
-function Logo() {
+const Logo = () => {
   return (
     <Box
       data-id="Logo"
@@ -53,4 +53,4 @@ function Logo() {
       />
     </Box>
   );
-}
+};
