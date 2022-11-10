@@ -17,6 +17,8 @@ const Wrapper = ({ children }) => {
       data-id="PublicHeaderDesktop"
       sx={{
         display: "grid",
+        width: "1440px",
+        height: "90px",
         backgroundColor: "rgba(0, 0, 0, 0)",
         gridAutoFlow: "row",
         gridGap: "-178px",

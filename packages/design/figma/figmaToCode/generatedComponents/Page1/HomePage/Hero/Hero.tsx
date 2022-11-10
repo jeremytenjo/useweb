@@ -2,13 +2,11 @@ import React from "react";
 import Box from "@useweb/ui/Box";
 
 import PublicHeaderDesktop from "./PublicHeaderDesktop/PublicHeaderDesktop";
-import HeroContent from "./HeroContent/HeroContent";
 
 export default function Hero() {
   return (
     <Wrapper>
       <PublicHeaderDesktop />
-      <HeroContent />
     </Wrapper>
   );
 }
@@ -20,7 +18,7 @@ const Wrapper = ({ children }) => {
       sx={{
         display: "grid",
         width: "1920px",
-        height: "705.23px",
+        height: "170px",
         color: "rgba(7, 14, 38, 1)",
         backgroundColor: "rgba(7, 14, 38, 1)",
         gridAutoFlow: "row",

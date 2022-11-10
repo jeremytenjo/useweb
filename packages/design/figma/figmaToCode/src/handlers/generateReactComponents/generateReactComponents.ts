@@ -3,6 +3,7 @@ import * as changeCase from 'change-case'
 import createFile from '../../utils/createFile.js'
 import getImageFromImageRef from '../../utils/figma/figmaApi/getImageFromImageRef/getImageFromImageRef.js'
 import { type GlobalDataProps } from '../../index.js'
+import getIsContainer from '../../utils/getIsContainer/getIsContainer.js'
 
 import getComponentStyles from './handlers/getComponentStyles/getComponentStyles.js'
 import getSVGContent from './handlers/getSVGContent/getSVGContent.js'
@@ -90,10 +91,7 @@ const createComponentFile = async (props: GenerateReactComponentProps) => {
   let outputComponent = ''
 
   // React Component
-  const isContainer =
-    props.figmaNode.type === 'FRAME' ||
-    props.figmaNode.type === 'GROUP' ||
-    props.figmaNode.type === 'INSTANCE'
+  const isContainer = getIsContainer({ type: props.figmaNode.type })
 
   if (isContainer) {
     outputComponent = `import React from 'react'

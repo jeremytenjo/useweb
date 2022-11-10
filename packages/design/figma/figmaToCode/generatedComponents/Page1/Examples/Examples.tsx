@@ -3,6 +3,7 @@ import Box from "@useweb/ui/Box";
 
 import FeedbackForm from "./FeedbackForm/FeedbackForm";
 import List from "./List/List";
+import HeroContent from "./HeroContent/HeroContent";
 import Rectanges from "./Rectanges/Rectanges";
 
 export default function Examples() {
@@ -10,6 +11,7 @@ export default function Examples() {
     <Wrapper>
       <FeedbackForm />
       <List />
+      <HeroContent />
       <Rectanges />
     </Wrapper>
   );
@@ -22,7 +24,7 @@ const Wrapper = ({ children }) => {
       sx={{
         display: "grid",
         width: "1440px",
-        height: "476px",
+        height: "941px",
         backgroundColor: "rgba(0, 0, 0, 0)",
         gridAutoFlow: "row",
         gridGap: "20px",

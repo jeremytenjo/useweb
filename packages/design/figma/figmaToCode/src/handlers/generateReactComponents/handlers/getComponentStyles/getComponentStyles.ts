@@ -1,5 +1,6 @@
 import getRgbaFromObject from '../../../../utils/figma/getRgbaFromObject/getRgbaFromObject.js'
 import getLinearGradientFromFill from '../../../../utils/figma/getLinearGradientFromFill/getLinearGradientFromFill.js'
+import getIsContainer from '../../../../utils/getIsContainer/getIsContainer.js'
 
 export type GetComponentStylesProps = {
   figmaNode: any
@@ -17,7 +18,9 @@ export default async function getComponentStyles(
 ): Promise<GetComponentStylesReturn> {
   const componentStyles: any = {}
 
-  if (props.type === 'FRAME' || props.type === 'GROUP' || props.type === 'INSTANCE') {
+  const isContainer = getIsContainer({ type: props.type })
+
+  if (isContainer) {
     componentStyles.display = 'grid'
   }
 
@@ -93,7 +96,7 @@ export default async function getComponentStyles(
 
     if (
       key.includes('absoluteBoundingBox') &&
-      (props.type === 'FRAME' ||
+      (isContainer ||
         props.type === 'VECTOR' ||
         props.type === 'RECTANGLE' ||
         props.type === 'ELLIPSE')
