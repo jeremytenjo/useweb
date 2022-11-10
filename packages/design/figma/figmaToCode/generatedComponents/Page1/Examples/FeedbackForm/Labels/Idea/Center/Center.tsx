@@ -8,12 +8,7 @@ export default function Center() {
   return (
     <Wrapper>
       <IconIdeaIcon
-        sx={{
-          width: "28px",
-          height: "46.58px",
-          background:
-            "linear-gradient(0deg, rgba(0, 0, 0, 0.56) 0%, rgba(0, 0, 0, 0) 100%)",
-        }}
+        sx={{ width: "28px", height: "46.58px" }}
         viewBox="0 0 28 46.577392578125"
       />
       <Title />
