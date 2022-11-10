@@ -11,7 +11,7 @@ export default function PlayButton() {
           width: "68px",
           height: "68px",
           background:
-            "linear-gradient(rgba(3, 61, 134, 1) 0%, rgba(61, 129, 232, 1) 100%)",
+            "linear-gradient(100.21deg, rgba(3, 61, 134, 1) 0%, rgba(61, 129, 232, 1) 100% 86.51%)",
         }}
         viewBox="0 0 68 68"
       />

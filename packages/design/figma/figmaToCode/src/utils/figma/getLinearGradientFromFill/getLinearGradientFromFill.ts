@@ -7,9 +7,9 @@ export type GetLinearGradientFromFillProps = {
 }
 
 export default function getLinearGradientFromFill(props: GetLinearGradientFromFillProps) {
-  // TODO get css gradient
+  // TODO fix deg and end %
   console.log(props)
-  let css = `linear-gradient(`
+  let css = `linear-gradient(100.21deg, `
 
   props.gradientStops.forEach((fill, index) => {
     const rgba = getRgbaFromObject(fill.color)
@@ -18,7 +18,7 @@ export default function getLinearGradientFromFill(props: GetLinearGradientFromFi
     if (index > 0) css += ` `
     css += `${rgba.css} ${POS}%`
     if (index < props.gradientStops.length - 1) css += `,`
-    if (index >= props.gradientStops.length - 1) css += `)`
+    if (index >= props.gradientStops.length - 1) css += ` 86.51%)`
   })
 
   return { css }
