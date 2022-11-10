@@ -37,23 +37,6 @@ const Wrapper = ({ children }) => {
   );
 };
 
-const Button = () => {
-  return (
-    <Box
-      data-id="Button"
-      sx={{
-        color: "rgba(0, 31, 69, 1)",
-        fontWeight: 500,
-        fontSize: 15,
-        textAlign: "CENTER",
-        fontFamily: "Roboto",
-        lineHeight: "24px",
-      }}
-    >
-      Button
-    </Box>
-  );
-};
 function ButtonText() {
   return (
     <Text

@@ -34,23 +34,6 @@ const Wrapper = ({ children }) => {
   );
 };
 
-const Docs = () => {
-  return (
-    <Box
-      data-id="Docs"
-      sx={{
-        color: "rgba(255, 255, 255, 1)",
-        fontWeight: 500,
-        fontSize: 16,
-        textAlign: "TOP",
-        fontFamily: "Roboto",
-        lineHeight: "18.75px",
-      }}
-    >
-      Docs
-    </Box>
-  );
-};
 function DocsText() {
   return (
     <Text

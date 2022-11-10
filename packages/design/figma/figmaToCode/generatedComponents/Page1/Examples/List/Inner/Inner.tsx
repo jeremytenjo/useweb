@@ -36,14 +36,6 @@ const Wrapper = ({ children }) => {
   );
 };
 
-const Logo = () => {
-  return (
-    <Box data-id="Logo" sx={{ width: "196px", height: "47px" }}>
-      Logo
-    </Box>
-  );
-};
-
 function Logo() {
   return (
     <Box

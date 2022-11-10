@@ -34,23 +34,6 @@ const Wrapper = ({ children }) => {
   );
 };
 
-const Title = () => {
-  return (
-    <Box
-      data-id="Title"
-      sx={{
-        color: "rgba(255, 255, 255, 1)",
-        fontWeight: 100,
-        fontSize: 60,
-        textAlign: "TOP",
-        fontFamily: "Inter",
-        lineHeight: "68px",
-      }}
-    >
-      Title
-    </Box>
-  );
-};
 function TitleText() {
   return (
     <Text
@@ -67,23 +50,6 @@ function TitleText() {
   );
 }
 
-const Description = () => {
-  return (
-    <Box
-      data-id="Description"
-      sx={{
-        color: "rgba(255, 255, 255, 1)",
-        fontWeight: 400,
-        fontSize: 20,
-        textAlign: "TOP",
-        fontFamily: "Roboto",
-        lineHeight: "27.200000762939453px",
-      }}
-    >
-      Description
-    </Box>
-  );
-};
 function DescriptionText() {
   return (
     <Text

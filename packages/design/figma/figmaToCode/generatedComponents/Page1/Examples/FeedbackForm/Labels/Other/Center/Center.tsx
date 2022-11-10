@@ -47,23 +47,6 @@ const IconOtherIcon = () => {
     </Box>
   );
 };
-const Title = () => {
-  return (
-    <Box
-      data-id="Title"
-      sx={{
-        color: "rgba(74, 85, 104, 1)",
-        fontWeight: 600,
-        fontSize: 14,
-        textAlign: "CENTER",
-        fontFamily: "Roboto",
-        lineHeight: "14px",
-      }}
-    >
-      Title
-    </Box>
-  );
-};
 function TitleText() {
   return (
     <Text

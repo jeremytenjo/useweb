@@ -41,17 +41,6 @@ const Wrapper = ({ children }) => {
   );
 };
 
-const Videoplacholder = () => {
-  return (
-    <Box
-      data-id="Videoplacholder"
-      sx={{ width: "592px", height: "444.5px", borderRadius: "16px" }}
-    >
-      Videoplacholder
-    </Box>
-  );
-};
-
 function Videoplacholder() {
   return (
     <Box

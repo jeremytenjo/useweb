@@ -68,7 +68,7 @@ const createComponentFile = async (props: GenerateReactComponentProps) => {
           raw: {} as any,
         }
 
-        if (!isContainer || isIcon) {
+        if (!isContainer) {
           const childStylesSx = await getComponentStyles({
             figmaNode: child,
             type: child.type,
@@ -92,13 +92,6 @@ const createComponentFile = async (props: GenerateReactComponentProps) => {
 
         // Local Components
         if (!isContainer) {
-          localComps += `        
-          const ${childName} = () => {
-            return <Box data-id='${childName}' sx={${childStyles.string}}>
-            ${childName}
-            </Box>
-          }`
-
           // Text
           if (isText) {
             if (!imports.includes(`import Text from '@useweb/ui/Text'`)) {
@@ -116,7 +109,7 @@ const createComponentFile = async (props: GenerateReactComponentProps) => {
           }
 
           // Shapes
-          if (isShape) {
+          else if (isShape) {
             const [fill] = child?.fills?.filter((f) => f.type === 'IMAGE') || []
 
             const { imageUrl } = await getImageFromImageRef({
@@ -148,6 +141,13 @@ const createComponentFile = async (props: GenerateReactComponentProps) => {
     }
       `
             }
+          } else {
+            localComps += `        
+            const ${childName} = () => {
+              return <Box data-id='${childName}' sx={${childStyles.string}}>
+              ${childName}
+              </Box>
+            }`
           }
         }
       }

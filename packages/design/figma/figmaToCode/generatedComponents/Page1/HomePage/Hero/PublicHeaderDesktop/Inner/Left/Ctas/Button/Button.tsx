@@ -38,23 +38,6 @@ const Wrapper = ({ children }) => {
   );
 };
 
-const Label = () => {
-  return (
-    <Box
-      data-id="Label"
-      sx={{
-        color: "rgba(0, 31, 69, 1)",
-        fontWeight: 500,
-        fontSize: 16,
-        textAlign: "TOP",
-        fontFamily: "Roboto",
-        lineHeight: "18.75px",
-      }}
-    >
-      Label
-    </Box>
-  );
-};
 function LabelText() {
   return (
     <Text

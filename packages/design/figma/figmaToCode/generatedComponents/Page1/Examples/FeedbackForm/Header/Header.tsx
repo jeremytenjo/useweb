@@ -48,23 +48,6 @@ const Wrapper = ({ children }) => {
   );
 };
 
-const WhatSOnYourMind = () => {
-  return (
-    <Box
-      data-id="WhatSOnYourMind"
-      sx={{
-        color: "rgba(26, 32, 44, 1)",
-        fontWeight: 700,
-        fontSize: 20,
-        textAlign: "CENTER",
-        fontFamily: "Roboto",
-        lineHeight: "20px",
-      }}
-    >
-      WhatSOnYourMind
-    </Box>
-  );
-};
 function WhatSOnYourMindText() {
   return (
     <Text

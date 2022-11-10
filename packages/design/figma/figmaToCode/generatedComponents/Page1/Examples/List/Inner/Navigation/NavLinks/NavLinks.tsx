@@ -41,23 +41,6 @@ const Wrapper = ({ children }) => {
   );
 };
 
-const Home = () => {
-  return (
-    <Box
-      data-id="Home"
-      sx={{
-        color: "rgba(255, 255, 255, 1)",
-        fontWeight: 500,
-        fontSize: 16,
-        textAlign: "TOP",
-        fontFamily: "Roboto",
-        lineHeight: "18.75px",
-      }}
-    >
-      Home
-    </Box>
-  );
-};
 function HomeText() {
   return (
     <Text
@@ -74,23 +57,6 @@ function HomeText() {
   );
 }
 
-const Pages = () => {
-  return (
-    <Box
-      data-id="Pages"
-      sx={{
-        color: "rgba(255, 255, 255, 1)",
-        fontWeight: 500,
-        fontSize: 16,
-        textAlign: "TOP",
-        fontFamily: "Roboto",
-        lineHeight: "18.75px",
-      }}
-    >
-      Pages
-    </Box>
-  );
-};
 function PagesText() {
   return (
     <Text
@@ -107,23 +73,6 @@ function PagesText() {
   );
 }
 
-const Stude = () => {
-  return (
-    <Box
-      data-id="Stude"
-      sx={{
-        color: "rgba(255, 255, 255, 1)",
-        fontWeight: 500,
-        fontSize: 16,
-        textAlign: "TOP",
-        fontFamily: "Roboto",
-        lineHeight: "18.75px",
-      }}
-    >
-      Stude
-    </Box>
-  );
-};
 function StudeText() {
   return (
     <Text
@@ -140,23 +89,6 @@ function StudeText() {
   );
 }
 
-const Landings = () => {
-  return (
-    <Box
-      data-id="Landings"
-      sx={{
-        color: "rgba(255, 255, 255, 1)",
-        fontWeight: 500,
-        fontSize: 16,
-        textAlign: "TOP",
-        fontFamily: "Roboto",
-        lineHeight: "18.75px",
-      }}
-    >
-      Landings
-    </Box>
-  );
-};
 function LandingsText() {
   return (
     <Text
@@ -173,23 +105,6 @@ function LandingsText() {
   );
 }
 
-const Docs = () => {
-  return (
-    <Box
-      data-id="Docs"
-      sx={{
-        color: "rgba(255, 255, 255, 1)",
-        fontWeight: 500,
-        fontSize: 16,
-        textAlign: "TOP",
-        fontFamily: "Roboto",
-        lineHeight: "18.75px",
-      }}
-    >
-      Docs
-    </Box>
-  );
-};
 function DocsText() {
   return (
     <Text
