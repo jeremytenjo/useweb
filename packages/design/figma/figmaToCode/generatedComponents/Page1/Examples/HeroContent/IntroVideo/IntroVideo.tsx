@@ -59,20 +59,3 @@ const Videoplacholder = () => {
     </Box>
   );
 };
-
-const VectorIcon = () => {
-  return (
-    <Box
-      data-id="VectorIcon"
-      sx={{
-        width: "68px",
-        height: "68px",
-        position: "absolute",
-        left: "262px",
-        top: "188px",
-      }}
-    >
-      VectorIcon
-    </Box>
-  );
-};

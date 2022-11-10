@@ -36,16 +36,6 @@ const Wrapper = ({ children }) => {
   );
 };
 
-const IconOtherIcon = () => {
-  return (
-    <Box
-      data-id="IconOtherIcon"
-      sx={{ width: "35px", height: "7px", color: "rgba(45, 55, 72, 1)" }}
-    >
-      IconOtherIcon
-    </Box>
-  );
-};
 const TitleText = () => {
   return (
     <Text

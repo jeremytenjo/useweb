@@ -56,23 +56,19 @@ const createComponentFile = async (props: GenerateReactComponentProps) => {
 
     if (props.figmaNode?.children) {
       for (const child of props.figmaNode?.children) {
-        const isContainer = getIsContainer({ type: child.type })
         const isIcon = child.type === 'VECTOR'
         const childNameUpper = changeCase.capitalCase(child.name).replace(/\s/g, '')
         const childName = `${childNameUpper}${isIcon ? 'Icon' : ''}`
         const isText = child.type === 'TEXT'
         const isShape = child.type === 'RECTANGLE' || child.type === 'ELLIPSE'
+        const hasChildren = Boolean(child?.children?.length)
 
         let childStyles = {
           string: '',
           raw: {} as any,
         }
 
-        if (props.figmaNode.name === 'Rectanges') {
-          console.log(props.figmaNode)
-        }
-
-        if (!isContainer) {
+        if (!hasChildren) {
           const childStylesSx = await getComponentStyles({
             figmaNode: child,
             type: child.type,
@@ -83,7 +79,7 @@ const createComponentFile = async (props: GenerateReactComponentProps) => {
         }
 
         // Imports
-        if (isContainer) {
+        if (hasChildren) {
           imports += `import ${childName} from './${childNameUpper}/${childNameUpper}'\n`
         }
 
@@ -97,7 +93,7 @@ const createComponentFile = async (props: GenerateReactComponentProps) => {
         }
 
         // Local Components
-        if (!isContainer) {
+        if (!hasChildren) {
           // Text
           if (isText) {
             if (!imports.includes(`import Text from '@useweb/ui/Text'`)) {
@@ -146,14 +142,14 @@ const createComponentFile = async (props: GenerateReactComponentProps) => {
       </Box>
     }
       `
+            } else {
+              localComps += `        
+              const ${childName} = () => {
+                return <Box data-id='${childName}' sx={${childStyles.string || '{}'}}>
+                ${childName}
+                </Box>
+              }`
             }
-          } else {
-            localComps += `        
-            const ${childName} = () => {
-              return <Box data-id='${childName}' sx={${childStyles.string}}>
-              ${childName}
-              </Box>
-            }`
           }
         }
       }

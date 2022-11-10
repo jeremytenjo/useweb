@@ -62,21 +62,3 @@ const WhatSOnYourMindText = () => {
     />
   );
 };
-
-const CloseButtonIcon = () => {
-  return (
-    <Box
-      data-id="CloseButtonIcon"
-      sx={{
-        width: "11px",
-        height: "11px",
-        position: "absolute",
-        left: "264px",
-        top: "22px",
-        color: "rgba(160, 174, 192, 1)",
-      }}
-    >
-      CloseButtonIcon
-    </Box>
-  );
-};

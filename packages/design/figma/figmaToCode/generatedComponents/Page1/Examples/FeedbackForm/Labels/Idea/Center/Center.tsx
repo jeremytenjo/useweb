@@ -33,13 +33,6 @@ const Wrapper = ({ children }) => {
   );
 };
 
-const IconIdeaIcon = () => {
-  return (
-    <Box data-id="IconIdeaIcon" sx={{ width: "28px", height: "46.58px" }}>
-      IconIdeaIcon
-    </Box>
-  );
-};
 const TitleText = () => {
   return (
     <Text
