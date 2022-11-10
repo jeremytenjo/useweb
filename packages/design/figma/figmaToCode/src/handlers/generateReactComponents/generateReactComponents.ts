@@ -147,6 +147,7 @@ const createComponentFile = async (props: GenerateReactComponentProps) => {
       figmaFileId: props.figmaFileId,
     })
 
+    // image
     if (imageUrl) {
       outputComponent = `import React from 'react'
       import Image from '@useweb/ui/Image'
