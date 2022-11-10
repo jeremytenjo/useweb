@@ -1,4 +1,4 @@
-import getRgbaFromObject from '../../../../utils/getRgbaFromObject/getRgbaFromObject.js'
+import getRgbaFromObject from '../../../../utils/figma/getRgbaFromObject/getRgbaFromObject.js'
 
 export type GetComponentStylesProps = {
   figmaComponent: any

@@ -1,7 +1,7 @@
 import * as changeCase from 'change-case'
 
 import createFile from '../../utils/createFile.js'
-import getImageFromImageRef from '../../utils/figmaApi/getImageFromImageRef/getImageFromImageRef.js'
+import getImageFromImageRef from '../../utils/figma/figmaApi/getImageFromImageRef/getImageFromImageRef.js'
 
 import getComponentStyles from './handlers/getComponentStyles/getComponentStyles.js'
 import getSVGContent from './handlers/getSVGContent/getSVGContent.js'
