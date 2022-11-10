@@ -6,15 +6,12 @@ export type GetLinearGradientFromFillProps = {
 }
 
 export default function getLinearGradientFromFill(props: GetLinearGradientFromFillProps) {
-  console.log(props)
-  // TODO fix deg
-  const deg = `100.21deg`
-
+  // limitation, figma api does not return deg
+  const deg = `0deg`
   let css = `linear-gradient(${deg}, `
 
   props.gradientStops.forEach((fill, index) => {
     const rgba = getRgbaFromObject(fill.color)
-    // TODO fix pos
     const pos = Math.round(fill.position * 100 * 100) / 100
 
     if (index > 0) css += ` `
