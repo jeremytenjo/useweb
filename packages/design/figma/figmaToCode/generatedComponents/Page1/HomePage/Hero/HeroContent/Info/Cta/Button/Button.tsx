@@ -10,7 +10,7 @@ export default function ButtonText() {
         fontWeight: 500,
         fontSize: 15,
         textAlign: "CENTER",
-        fontFamily: "Poppins",
+        fontFamily: "Roboto",
         lineHeight: "24px",
       }}
     />

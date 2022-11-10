@@ -12,7 +12,7 @@ export default function DescriptionText() {
         fontWeight: 400,
         fontSize: 20,
         textAlign: "TOP",
-        fontFamily: "Open Sans",
+        fontFamily: "Roboto",
         lineHeight: "27.200000762939453px",
       }}
     />
