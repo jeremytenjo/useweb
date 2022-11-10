@@ -15,25 +15,29 @@ export type GenerateReactComponentProps = {
 export default async function generateReactComponents(
   props: GenerateReactComponentProps,
 ) {
-  await createComponentFile(props)
+  try {
+    await createComponentFile(props)
 
-  if (props.figmaNode?.children) {
-    for (const [, figmaNode] of Object.entries(props.figmaNode?.children)) {
-      const componentNameUpper = changeCase
-        .capitalCase(props.figmaNode.name)
-        .replace(/\s/g, '')
+    if (props.figmaNode?.children) {
+      for (const [, figmaNode] of Object.entries(props.figmaNode?.children)) {
+        const componentNameUpper = changeCase
+          .capitalCase(props.figmaNode.name)
+          .replace(/\s/g, '')
 
-      await generateReactComponents({
-        figmaNode,
-        globalData: {
-          userOptions: {
-            ...props.globalData.userOptions,
-            outputDir: `${props.globalData.userOptions.outputDir}/${componentNameUpper}`,
+        await generateReactComponents({
+          figmaNode,
+          globalData: {
+            userOptions: {
+              ...props.globalData.userOptions,
+              outputDir: `${props.globalData.userOptions.outputDir}/${componentNameUpper}`,
+            },
+            rootFigmaNode: props.globalData.rootFigmaNode,
           },
-          rootFigmaNode: props.globalData.rootFigmaNode,
-        },
-      })
+        })
+      }
     }
+  } catch (error) {
+    throw new Error(`Error converting ${props.figmaNode.name} - ${String(error)}`)
   }
 }
 
