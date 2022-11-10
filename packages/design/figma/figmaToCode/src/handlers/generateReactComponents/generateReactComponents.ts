@@ -150,17 +150,21 @@ const createComponentFile = async (props: GenerateReactComponentProps) => {
     if (imageUrl) {
       outputComponent = `import React from 'react'
       import Image from '@useweb/ui/Image'
+      import Box from '@useweb/ui/Box'
     
       export default function ${componentNameUpper}() {
-        return <Image data-id='${componentNameUpper}' src='${imageUrl}'  width={${sx?.raw?.width.replace(
+        return <Box data-id='${componentNameUpper}' sx={{
+          '& img': ${sx.string}
+        }}> 
+        <Image src='${imageUrl}'  width={${sx?.raw?.width.replace(
         'px',
         '',
       )}} height={${sx?.raw?.height.replace(
         'px',
         '',
       )}} alt='${componentNameUpper}' unoptimized />
-      }
-  
+      </Box>
+    }
       `
     }
   }
