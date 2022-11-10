@@ -52,7 +52,7 @@ const createComponentFile = async (props: GenerateReactComponentProps) => {
   const getChildren = async () => {
     let imports = ''
     let comp = ''
-    let localComps = `const hll = () => 'hollla'`
+    let localComps = ``
 
     if (props.figmaNode?.children) {
       for (const child of props.figmaNode?.children) {
@@ -79,7 +79,8 @@ const createComponentFile = async (props: GenerateReactComponentProps) => {
             : ''
         } />\n`
 
-        if (condition) {
+        if (!getIsContainer({ type: child.type })) {
+          localComps = `const hll = () => 'hollla'`
         }
       }
     }
