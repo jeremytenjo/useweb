@@ -52,7 +52,7 @@ const DescriptionText = () => {
   return (
     <Text
       text={
-        "Start your game design journey with interactive and engaging courses. Taught by developers, for developers "
+        "Start your game design journey with interactive and engaging courses. Taught by developers, for developers"
       }
       sx={{
         color: "rgba(255, 255, 255, 1)",

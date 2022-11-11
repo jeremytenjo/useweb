@@ -63,7 +63,7 @@ export default async function getChildrenComponents(props: GetChildrenComponents
 
           localComps += `
   const ${childName} = () => {
-    return <Text text={"${child.characters.replace(/\n/g, '')}"} sx={${
+    return <Text text={"${child.characters.replace(/\n/g, '').trim()}"} sx={${
             childStyles.string
           }} />
   }

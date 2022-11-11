@@ -40,7 +40,7 @@ const Wrapper = ({ children }) => {
 const LabelText = () => {
   return (
     <Text
-      text={"Start Creating "}
+      text={"Start Creating"}
       sx={{
         color: "rgba(0, 31, 69, 1)",
         fontWeight: 500,
