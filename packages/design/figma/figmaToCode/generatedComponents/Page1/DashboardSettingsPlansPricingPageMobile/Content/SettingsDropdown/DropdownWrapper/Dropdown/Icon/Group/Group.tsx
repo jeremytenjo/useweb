@@ -8,7 +8,7 @@ export default function Group() {
     <Wrapper>
       <VectorIcon
         sx={{ width: "10.06px", height: "5.03px" }}
-        viewBox="0 0 10.05560302734375 5.02783203125"
+        viewBox="0 0 10.055610656738281 5.02783203125"
       />
     </Wrapper>
   );

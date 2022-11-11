@@ -48,6 +48,13 @@ const Text = () => {
   );
 };
 
+const Line3763 = () => {
+  return (
+    <Box data-id="Line3763" sx={{}}>
+      Line3763
+    </Box>
+  );
+};
 const IntroText = () => {
   return (
     <UsewebText

@@ -39,3 +39,11 @@ const Wrapper = ({ children }) => {
     </Box>
   );
 };
+
+const Line253 = () => {
+  return (
+    <Box data-id="Line253" sx={{}}>
+      Line253
+    </Box>
+  );
+};

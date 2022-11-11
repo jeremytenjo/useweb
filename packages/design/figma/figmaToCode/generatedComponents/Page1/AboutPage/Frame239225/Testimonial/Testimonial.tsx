@@ -1,13 +1,13 @@
 import React from "react";
 import Box from "@useweb/ui/Box";
 
-import Testimonials from "./Testimonials/Testimonials";
+import Frame239230 from "./Frame239230/Frame239230";
 
 export default function Testimonial() {
   return (
     <Wrapper>
       <Rectangle730 />
-      <Testimonials />
+      <Frame239230 />
     </Wrapper>
   );
 }

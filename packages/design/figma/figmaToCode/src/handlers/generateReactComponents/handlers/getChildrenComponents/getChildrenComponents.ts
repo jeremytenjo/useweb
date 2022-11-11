@@ -24,7 +24,12 @@ export default async function getChildrenComponents(props: GetChildrenComponents
     for (const child of props.figmaNode?.children) {
       const isIcon = child.type === 'VECTOR'
       const isText = child.type === 'TEXT'
-      const isShape = child.type === 'RECTANGLE' || child.type === 'ELLIPSE'
+      const isShape =
+        child.type === 'RECTANGLE' ||
+        child.type === 'ELLIPSE' ||
+        child.type === 'LINE' ||
+        child.type === 'STAR' ||
+        child.type === 'REGULAR_POLYGON'
       const childNameUpper = changeCase.capitalCase(child.name).replace(/\s/g, '')
 
       const childName = `${childNameUpper}${isIcon ? 'Icon' : ''}`

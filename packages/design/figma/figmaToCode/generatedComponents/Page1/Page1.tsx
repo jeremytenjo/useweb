@@ -1,7 +1,6 @@
 import React from "react";
 import Box from "@useweb/ui/Box";
 
-import HomePage from "./HomePage/HomePage";
 import Examples from "./Examples/Examples";
 import AboutPage from "./AboutPage/AboutPage";
 import DashboardSettingsPlansPricingPageMobile from "./DashboardSettingsPlansPricingPageMobile/DashboardSettingsPlansPricingPageMobile";
@@ -9,7 +8,6 @@ import DashboardSettingsPlansPricingPageMobile from "./DashboardSettingsPlansPri
 export default function Page1() {
   return (
     <Wrapper>
-      <HomePage />
       <Examples />
       <AboutPage />
       <DashboardSettingsPlansPricingPageMobile />
