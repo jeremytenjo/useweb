@@ -2,15 +2,15 @@ import React from "react";
 import Box from "@useweb/ui/Box";
 
 import FeedbackCard from "./FeedbackCard/FeedbackCard";
-import FeedbackCard15 from "./FeedbackCard/FeedbackCard";
-import FeedbackCard55 from "./FeedbackCard/FeedbackCard";
+import FeedbackCard72 from "./FeedbackCard/FeedbackCard";
+import FeedbackCard73 from "./FeedbackCard/FeedbackCard";
 
 export default function Frame168() {
   return (
     <Wrapper>
       <FeedbackCard />
-      <FeedbackCard15 />
-      <FeedbackCard55 />
+      <FeedbackCard72 />
+      <FeedbackCard73 />
     </Wrapper>
   );
 }

@@ -2,9 +2,9 @@ import React from "react";
 import Box from "@useweb/ui/Box";
 
 import VectorIcon from "./Vector/Vector";
-import VectorIcon86 from "./Vector/Vector";
-import VectorIcon35 from "./Vector/Vector";
-import VectorIcon8 from "./Vector/Vector";
+import VectorIcon49 from "./Vector/Vector";
+import VectorIcon33 from "./Vector/Vector";
+import VectorIcon39 from "./Vector/Vector";
 
 export default function SocialLinks() {
   return (
@@ -13,15 +13,15 @@ export default function SocialLinks() {
         sx={{ width: "27px", height: "27px", color: "rgba(255, 255, 255, 1)" }}
         viewBox="0 0 27 27"
       />
-      <VectorIcon86
+      <VectorIcon49
         sx={{ width: "27px", height: "27px", color: "rgba(255, 255, 255, 1)" }}
         viewBox="0 0 27 27"
       />
-      <VectorIcon35
+      <VectorIcon33
         sx={{ width: "27px", height: "27px", color: "rgba(255, 255, 255, 1)" }}
         viewBox="0 0 27 27"
       />
-      <VectorIcon8
+      <VectorIcon39
         sx={{
           width: "27px",
           height: "30.86px",

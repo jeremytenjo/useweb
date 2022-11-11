@@ -2,13 +2,13 @@ import React from "react";
 import Box from "@useweb/ui/Box";
 import UsewebImage from "@useweb/ui/Image";
 
-import NameCompany97 from "./NameCompany/NameCompany";
+import NameCompany48 from "./NameCompany/NameCompany";
 
 export default function NameCompany() {
   return (
     <Wrapper>
       <Image />
-      <NameCompany97 />
+      <NameCompany48 />
     </Wrapper>
   );
 }
