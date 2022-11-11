@@ -1,12 +1,12 @@
 import React from 'react'
 import Box from '@useweb/ui/Box'
 
-import Center from './Center/Center'
+import OtherCenterHello from './OtherCenterHello/OtherCenterHello'
 
 export default function Other() {
   return (
     <Wrapper>
-      <Center />
+      <OtherCenterHello />
     </Wrapper>
   )
 }

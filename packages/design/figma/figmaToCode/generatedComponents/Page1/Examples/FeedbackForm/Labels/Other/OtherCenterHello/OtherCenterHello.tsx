@@ -4,7 +4,7 @@ import UsewebText from '@useweb/ui/Text'
 
 import IconOtherIcon from './IconOther/IconOther'
 
-export default function Center() {
+export default function OtherCenterHello() {
   return (
     <Wrapper>
       <IconOtherIcon
@@ -19,14 +19,13 @@ export default function Center() {
 const Wrapper = ({ children }) => {
   return (
     <Box
-      data-id='Center'
+      data-id='OtherCenterHello'
       sx={{
         display: 'grid',
         width: '36px',
         height: '70px',
         backgroundColor: 'rgba(0, 0, 0, 0)',
         gridAutoFlow: 'row',
-        gridGap: '27px',
         justifyContent: 'space-between',
         alignItems: 'start',
         paddingTop: '20px',

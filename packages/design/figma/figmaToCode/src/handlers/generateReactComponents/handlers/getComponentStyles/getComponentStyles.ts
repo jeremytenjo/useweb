@@ -73,8 +73,14 @@ export default async function getComponentStyles(
       componentStyles.gridAutoFlow = styleValue === 'VERTICAL' ? 'row' : 'column'
     }
 
+    if (props.figmaNode.name === 'OtherCenterHello') {
+      console.log(props.figmaNode)
+    }
+
     if (key.includes('itemSpacing')) {
-      componentStyles.gridGap = `${styleValue}px`
+      if (props.figmaNode.primaryAxisAlignItems !== 'SPACE_BETWEEN') {
+        componentStyles.gridGap = `${styleValue}px`
+      }
     }
 
     if (key.includes('layoutPositioning')) {

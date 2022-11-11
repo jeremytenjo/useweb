@@ -7,13 +7,13 @@
 import React from "react";
 import PixelPerfect from "@useweb/pixel-perfect";
 
-import Rectangle731Component from "../Page1/Rectangle731/Rectangle731";
+import Frame239234Component from "../Page1/Frame239234/Frame239234";
 
 export default {
   title: "design/FigmaToCode/Page 1",
 };
 
-export const Rectangle731 = {
+export const Frame239234 = {
   render: () => {
     return (
       <>
@@ -21,11 +21,11 @@ export const Rectangle731 = {
           assets={[
             {
               width: 0,
-              url: "https://figma-alpha-api.s3.us-west-2.amazonaws.com/images/81d989ad-5f71-4d8f-af67-1da8ea5df9d3",
+              url: "https://figma-alpha-api.s3.us-west-2.amazonaws.com/images/856436ce-5da3-46ca-b183-eeb5dfc58984",
             },
           ]}
         />
-        <Rectangle731Component />
+        <Frame239234Component />
       </>
     );
   },
