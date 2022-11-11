@@ -22,7 +22,6 @@ export type GetDropShadowProps = {
 }
 
 export default function getDropShadow(props: GetDropShadowProps) {
-  console.log(props.effect)
   const css = props.effect
     .map((e) => {
       const shadow = `${e.offset.x || 0}px ${e.offset.y || 0}px ${e.radius || 0}px ${
