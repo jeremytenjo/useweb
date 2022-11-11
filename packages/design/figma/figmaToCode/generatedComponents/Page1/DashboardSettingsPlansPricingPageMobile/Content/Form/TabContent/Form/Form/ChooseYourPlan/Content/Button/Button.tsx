@@ -5,7 +5,7 @@ import UsewebText from "@useweb/ui/Text";
 export default function Button() {
   return (
     <Wrapper>
-      <Button23Text />
+      <Button49Text />
     </Wrapper>
   );
 }
@@ -36,7 +36,7 @@ const Wrapper = ({ children }) => {
   );
 };
 
-const Button23Text = () => {
+const Button49Text = () => {
   return (
     <UsewebText
       text={"Start for Free!"}
