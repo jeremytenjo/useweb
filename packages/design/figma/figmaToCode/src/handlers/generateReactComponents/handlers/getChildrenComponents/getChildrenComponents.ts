@@ -78,12 +78,10 @@ export default async function getChildrenComponents(props: GetChildrenComponents
           if (!npmPackageImports.includes(`import UsewebText from '@useweb/ui/Text'`)) {
             npmPackageImports += `import UsewebText from '@useweb/ui/Text'\n`
           }
-
+          const textContent = child.characters.replace(/\n/g, '').trim()
           localComps += `
   const ${textName} = () => {
-    return <UsewebText text={"${child.characters.replace(/\n/g, '').trim()}"} sx={${
-            childStyles.string
-          }} />
+    return <UsewebText text={"${textContent}"} sx={${childStyles.string}} />
   }
   `
           comp += `<${textName} />`
