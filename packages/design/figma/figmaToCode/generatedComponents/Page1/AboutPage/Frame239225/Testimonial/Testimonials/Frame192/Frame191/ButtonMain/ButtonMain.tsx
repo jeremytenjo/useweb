@@ -7,8 +7,8 @@ import KeyboardArrowRight from "./KeyboardArrowRight/KeyboardArrowRight";
 export default function ButtonMain() {
   return (
     <Wrapper>
+      <NextText />
       <KeyboardArrowRight />
-      <PreviousText />
     </Wrapper>
   );
 }
@@ -19,7 +19,7 @@ const Wrapper = ({ children }) => {
       data-id="ButtonMain"
       sx={{
         display: "grid",
-        width: "120.61px",
+        width: "88.61px",
         height: "37.21px",
         borderRadius: "4.134375095367432px",
         backgroundColor: "rgba(0, 0, 0, 0)",
@@ -36,10 +36,10 @@ const Wrapper = ({ children }) => {
   );
 };
 
-const PreviousText = () => {
+const NextText = () => {
   return (
     <Text
-      text={"Previous"}
+      text={"Next"}
       sx={{
         color: "rgba(19, 50, 64, 1)",
         fontWeight: 600,

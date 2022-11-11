@@ -1,0 +1,53 @@
+import React from "react";
+import MuiButton from "@useweb/ui/Button";
+import Text from "@useweb/ui/Text";
+
+export default function Button() {
+  return (
+    <Wrapper>
+      <ButtonText />
+    </Wrapper>
+  );
+}
+
+const Wrapper = ({ children }) => {
+  return (
+    <MuiButton
+      data-id="Button"
+      sx={{
+        display: "grid",
+        width: "175.33px",
+        height: "36.01px",
+        borderRadius: "4.803473472595215px",
+        backgroundColor: "rgba(0, 0, 0, 0)",
+        gridAutoFlow: "column",
+        gridGap: "6.404631614685059px",
+        justifyContent: "center",
+        alignItems: "center",
+        paddingLeft: "19.21389389038086px",
+        paddingRight: "19.21389389038086px",
+        paddingTop: "8.005789756774902px",
+        paddingBottom: "8.005789756774902px",
+      }}
+      name="button"
+    >
+      {children}
+    </MuiButton>
+  );
+};
+
+const ButtonText = () => {
+  return (
+    <Text
+      text={"Start for Free!"}
+      sx={{
+        color: "rgba(0, 31, 69, 1)",
+        fontWeight: 500,
+        fontSize: 11.208105087280273,
+        textAlign: "CENTER",
+        fontFamily: "Poppins",
+        lineHeight: "19.21389389038086px",
+      }}
+    />
+  );
+};
