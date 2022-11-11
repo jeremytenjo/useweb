@@ -67,14 +67,6 @@ export default async function getChildrenComponents(props: GetChildrenComponents
           if (!npmPackageImports.includes(`import Text from '@useweb/ui/Text'`)) {
             npmPackageImports += `import Text from '@useweb/ui/Text'\n`
           }
-          if (importedItems.includes(childName)) {
-            console.log({
-              isU: importedItems.includes(childName),
-              childName,
-              uniqueName,
-              sanitizedChildName,
-            })
-          }
 
           localComps += `
   const ${sanitizedChildName} = () => {
