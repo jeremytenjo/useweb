@@ -11,6 +11,7 @@ export type UserOptionsProps = {
   outputDir?: string
   storyTitle?: string
   overwrite?: boolean
+  prettierConfig?: object
 }
 
 export type GlobalDataProps = {

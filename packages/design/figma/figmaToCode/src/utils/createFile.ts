@@ -1,8 +1,6 @@
 import fs from 'fs-extra'
 import prettier from 'prettier'
 
-// import prettierConfig from '../../prettier/prettier.config.json' assert { type: 'json' }
-
 import doesFolderOrFileExist from './doesFolderOrFileExist.js'
 
 type Props = {
@@ -11,6 +9,7 @@ type Props = {
   nojs?: boolean
   noTimestamp?: boolean
   overwrite?: boolean
+  prettierConfig?: object
 }
 
 export default async function createFile({
@@ -19,6 +18,7 @@ export default async function createFile({
   nojs,
   noTimestamp,
   overwrite = false,
+  prettierConfig = {},
 }: Props) {
   const exists = await doesFolderOrFileExist(filePath)
 
@@ -29,7 +29,7 @@ export default async function createFile({
   const formateed = nojs
     ? fileContent
     : prettier.format(noTimestamp ? fileContent : addTimestamp(fileContent), {
-        // ...prettierConfig,
+        ...prettierConfig,
         parser: 'babel',
       })
 

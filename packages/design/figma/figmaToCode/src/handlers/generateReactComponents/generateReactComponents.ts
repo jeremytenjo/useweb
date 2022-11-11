@@ -114,6 +114,7 @@ const createComponentFile = async (props: GenerateReactComponentProps) => {
       fileContent: outputComponent,
       noTimestamp: true,
       overwrite: props.globalData.userOptions.overwrite,
+      prettierConfig: props.globalData.userOptions.prettierConfig,
     })
   }
 }

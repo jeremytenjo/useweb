@@ -1,6 +1,7 @@
 import dotenv from 'dotenv'
 
 import generateCodeFromFigma from '../src/index.js'
+import prettierConfig from '../../../../../devtools/prettier/prettierConfig.cjs'
 
 dotenv.config({ path: '.env.local' })
 
@@ -15,6 +16,7 @@ export default async function figmaToCode() {
     outputDir: 'generatedComponents',
     storyTitle: 'design/FigmaToCode',
     overwrite: true,
+    prettierConfig,
   })
 }
 
