@@ -38,6 +38,7 @@ const Rectangle702 = () => {
         width: '346.57px',
         height: '447.76px',
         color: 'rgba(255, 255, 255, 1)',
+        backgroundColor: 'rgba(255, 255, 255, 1)',
         borderRadius: '17.91044807434082px',
       }}
     >
@@ -51,6 +52,7 @@ const LearnText = () => {
       text={'Learn'}
       sx={{
         color: 'rgba(24, 45, 153, 1)',
+        backgroundColor: 'rgba(24, 45, 153, 1)',
         fontWeight: 700,
         fontSize: 21.492538452148438,
         textAlign: 'TOP',
@@ -70,6 +72,7 @@ const Rectangle703 = () => {
           width: '274.93px',
           height: '231.04px',
           color: 'rgba(237, 242, 242, 1)',
+          backgroundColor: 'rgba(237, 242, 242, 1)',
           borderRadius: '7.16417932510376px',
         },
       }}
@@ -91,6 +94,7 @@ const PlayAnEngagingGameToText = () => {
       text={'Play an engaging gameto get you excited to create!'}
       sx={{
         color: 'rgba(124, 123, 144, 1)',
+        backgroundColor: 'rgba(124, 123, 144, 1)',
         fontWeight: 600,
         fontSize: 16.119403839111328,
         textAlign: 'TOP',

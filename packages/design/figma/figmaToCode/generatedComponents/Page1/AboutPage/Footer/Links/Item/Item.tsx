@@ -35,7 +35,12 @@ const Base = () => {
   return (
     <Box
       data-id='Base'
-      sx={{ width: '165px', height: '262px', color: 'rgba(216, 216, 216, 1)' }}
+      sx={{
+        width: '165px',
+        height: '262px',
+        color: 'rgba(216, 216, 216, 1)',
+        backgroundColor: 'rgba(216, 216, 216, 1)',
+      }}
     >
       Base
     </Box>
@@ -47,6 +52,7 @@ const CompanyText = () => {
       text={'Company'}
       sx={{
         color: 'rgba(255, 255, 255, 1)',
+        backgroundColor: 'rgba(255, 255, 255, 1)',
         fontWeight: 700,
         fontSize: 18,
         textAlign: 'TOP',
@@ -63,6 +69,7 @@ const PrivacyPolicyText = () => {
       text={'Privacy Policy'}
       sx={{
         color: 'rgba(255, 255, 255, 1)',
+        backgroundColor: 'rgba(255, 255, 255, 1)',
         fontWeight: 400,
         fontSize: 16,
         textAlign: 'TOP',
@@ -79,6 +86,7 @@ const TermsText = () => {
       text={'Terms'}
       sx={{
         color: 'rgba(255, 255, 255, 1)',
+        backgroundColor: 'rgba(255, 255, 255, 1)',
         fontWeight: 400,
         fontSize: 16,
         textAlign: 'TOP',
@@ -95,6 +103,7 @@ const AboutText = () => {
       text={'About'}
       sx={{
         color: 'rgba(255, 255, 255, 1)',
+        backgroundColor: 'rgba(255, 255, 255, 1)',
         fontWeight: 400,
         fontSize: 16,
         textAlign: 'TOP',

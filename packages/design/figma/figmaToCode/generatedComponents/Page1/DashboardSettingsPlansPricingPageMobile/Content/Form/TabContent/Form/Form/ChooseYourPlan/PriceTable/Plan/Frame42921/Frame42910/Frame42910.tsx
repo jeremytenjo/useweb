@@ -37,6 +37,7 @@ const PdfAccessSosmedText = () => {
       text={'2 PDF Access Sosmed'}
       sx={{
         color: 'rgba(0, 31, 69, 1)',
+        backgroundColor: 'rgba(0, 31, 69, 1)',
         fontWeight: 400,
         fontSize: 12.126760482788086,
         textAlign: 'TOP',

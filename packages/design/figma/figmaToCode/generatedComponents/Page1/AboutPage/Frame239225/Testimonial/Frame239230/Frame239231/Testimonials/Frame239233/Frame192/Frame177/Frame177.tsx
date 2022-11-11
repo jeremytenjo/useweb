@@ -38,6 +38,7 @@ const OurCustomerFeedbackText = () => {
       text={'Our Customer Feedback'}
       sx={{
         color: 'rgba(0, 31, 69, 1)',
+        backgroundColor: 'rgba(0, 31, 69, 1)',
         fontWeight: 700,
         fontSize: 38,
         textAlign: 'TOP',
@@ -54,6 +55,7 @@ const DonTTakeOurWordForItText = () => {
       text={'Dont take our word for it. Trust our customers'}
       sx={{
         color: 'rgba(0, 31, 69, 1)',
+        backgroundColor: 'rgba(0, 31, 69, 1)',
         fontWeight: 400,
         fontSize: 22.739063262939453,
         textAlign: 'TOP',

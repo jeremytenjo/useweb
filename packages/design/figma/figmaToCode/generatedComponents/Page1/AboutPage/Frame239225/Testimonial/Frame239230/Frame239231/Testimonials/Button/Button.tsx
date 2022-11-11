@@ -43,6 +43,7 @@ const Button0Text = () => {
       text={'Start your Journey'}
       sx={{
         color: 'rgba(255, 255, 255, 1)',
+        backgroundColor: 'rgba(255, 255, 255, 1)',
         fontWeight: 500,
         fontSize: 14,
         textAlign: 'CENTER',

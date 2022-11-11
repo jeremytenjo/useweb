@@ -35,7 +35,12 @@ const Rectangle731 = () => {
   return (
     <Box
       data-id='Rectangle731'
-      sx={{ width: '9px', height: '13px', color: 'rgba(217, 217, 217, 1)' }}
+      sx={{
+        width: '9px',
+        height: '13px',
+        color: 'rgba(217, 217, 217, 1)',
+        backgroundColor: 'rgba(217, 217, 217, 1)',
+      }}
     >
       Rectangle731
     </Box>

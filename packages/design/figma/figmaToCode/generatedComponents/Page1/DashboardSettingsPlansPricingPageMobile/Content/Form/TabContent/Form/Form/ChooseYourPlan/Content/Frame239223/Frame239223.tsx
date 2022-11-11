@@ -39,6 +39,7 @@ const ChooseAPlanThatWorksText = () => {
       text={'Choose a plan that works for you'}
       sx={{
         color: 'rgba(24, 45, 153, 1)',
+        backgroundColor: 'rgba(24, 45, 153, 1)',
         fontWeight: 500,
         fontSize: 14,
         textAlign: 'TOP',

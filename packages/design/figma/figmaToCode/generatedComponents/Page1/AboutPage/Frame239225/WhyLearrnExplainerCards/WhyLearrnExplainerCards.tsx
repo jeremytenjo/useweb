@@ -43,6 +43,7 @@ const WhatTheySayAboutText = () => {
       text={'Why learn with our courses?'}
       sx={{
         color: 'rgba(0, 31, 69, 1)',
+        backgroundColor: 'rgba(0, 31, 69, 1)',
         fontWeight: 700,
         fontSize: 38,
         textAlign: 'TOP',

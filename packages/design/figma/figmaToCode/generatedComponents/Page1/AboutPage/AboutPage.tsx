@@ -41,6 +41,7 @@ const WhatTheySayAboutText = () => {
       text={'About Us'}
       sx={{
         color: 'rgba(0, 31, 69, 1)',
+        backgroundColor: 'rgba(0, 31, 69, 1)',
         fontWeight: 700,
         fontSize: 50,
         textAlign: 'TOP',
@@ -57,6 +58,7 @@ const WeReOnAMissionToDeliText = () => {
       text={'Were on a mission to deliver engaging, curated courses.'}
       sx={{
         color: 'rgba(0, 0, 0, 1)',
+        backgroundColor: 'rgba(0, 0, 0, 1)',
         fontWeight: 700,
         fontSize: 50,
         textAlign: 'TOP',

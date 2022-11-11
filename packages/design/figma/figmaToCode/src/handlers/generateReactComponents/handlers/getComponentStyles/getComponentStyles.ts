@@ -80,10 +80,6 @@ export default async function getComponentStyles(
       componentStyles.gridAutoFlow = styleValue === 'VERTICAL' ? 'row' : 'column'
     }
 
-    if (props.figmaNode.name === 'OtherCenterHello') {
-      console.log(props.figmaNode)
-    }
-
     if (key.includes('itemSpacing')) {
       if (props.figmaNode.primaryAxisAlignItems !== 'SPACE_BETWEEN') {
         componentStyles.gridGap = `${styleValue}px`
@@ -145,11 +141,21 @@ export default async function getComponentStyles(
           componentStyles.color = getRgbaFromObject(fillStyle.color).css
         }
 
-        if (props.type !== 'VECTOR' && fillStyle.type === 'GRADIENT_LINEAR') {
-          componentStyles.background = getLinearGradientFromFill({
-            gradientHandlePositions: fillStyle.gradientHandlePositions,
-            gradientStops: fillStyle.gradientStops,
-          }).css
+        if (props.type !== 'VECTOR') {
+          if (fillStyle.type === 'GRADIENT_LINEAR') {
+            componentStyles.background = getLinearGradientFromFill({
+              gradientHandlePositions: fillStyle.gradientHandlePositions,
+              gradientStops: fillStyle.gradientStops,
+            }).css
+          }
+
+          if (fillStyle.type === 'SOLID') {
+            componentStyles.backgroundColor = getRgbaFromObject(fillStyle.color).css
+          }
+        }
+
+        if (props.figmaNode.name === 'Rectangle 731') {
+          console.log(fillStyle)
         }
       })
     }

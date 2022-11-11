@@ -38,6 +38,7 @@ const TitleText = () => {
       text={'Learn to CreateRoblox games'}
       sx={{
         color: 'rgba(255, 255, 255, 1)',
+        backgroundColor: 'rgba(255, 255, 255, 1)',
         fontWeight: 100,
         fontSize: 60,
         textAlign: 'TOP',
@@ -56,6 +57,7 @@ const DescriptionText = () => {
       }
       sx={{
         color: 'rgba(255, 255, 255, 1)',
+        backgroundColor: 'rgba(255, 255, 255, 1)',
         fontWeight: 400,
         fontSize: 20,
         textAlign: 'TOP',

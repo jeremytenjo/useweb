@@ -42,6 +42,7 @@ const SplitBrickAcademyAllText = () => {
       text={'@ 2022 SplitBrick Academy . All rights reserved.'}
       sx={{
         color: 'rgba(255, 255, 255, 1)',
+        backgroundColor: 'rgba(255, 255, 255, 1)',
         fontWeight: 400,
         fontSize: 14,
         textAlign: 'TOP',

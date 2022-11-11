@@ -42,7 +42,7 @@ module.exports = [
   '../../packages/design/figma/figmaToCode/generatedComponents/stories/AboutPage.stories.tsx',
   '../../packages/design/figma/figmaToCode/generatedComponents/stories/DashboardSettingsPlansPricingPageMobile.stories.tsx',
   '../../packages/design/figma/figmaToCode/generatedComponents/stories/Examples.stories.tsx',
-  '../../packages/design/figma/figmaToCode/generatedComponents/stories/Rectangle731.stories.tsx',
+  '../../packages/design/figma/figmaToCode/generatedComponents/stories/Frame239234.stories.tsx',
   '../../packages/feedback/drawer/stories/sb.stories.tsx',
   '../../packages/Introduction/stories/intro.stories.tsx',
   '../../packages/media/files/urlReader/stories/urlReader.stories.tsx',

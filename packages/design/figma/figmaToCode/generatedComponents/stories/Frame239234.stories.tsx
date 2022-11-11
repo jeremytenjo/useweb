@@ -21,7 +21,7 @@ export const Frame239234 = {
           assets={[
             {
               width: 0,
-              url: "https://figma-alpha-api.s3.us-west-2.amazonaws.com/images/856436ce-5da3-46ca-b183-eeb5dfc58984",
+              url: "https://figma-alpha-api.s3.us-west-2.amazonaws.com/images/7e11f730-8da8-4d40-964c-cf54cf043f5e",
             },
           ]}
         />

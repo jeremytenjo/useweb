@@ -34,6 +34,7 @@ const SimplePricingNoHiddeText = () => {
       text={'Simple Pricing. No Hidden Fees. Great courses for your success.'}
       sx={{
         color: 'rgba(255, 255, 255, 1)',
+        backgroundColor: 'rgba(255, 255, 255, 1)',
         fontWeight: 400,
         fontSize: 14,
         textAlign: 'TOP',

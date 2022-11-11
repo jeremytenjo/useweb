@@ -40,6 +40,7 @@ const WidgetByFirstClassFeText = () => {
       text={'Widget by First Class Feedback'}
       sx={{
         color: 'rgba(0, 0, 0, 1)',
+        backgroundColor: 'rgba(0, 0, 0, 1)',
         fontWeight: 400,
         fontSize: 10,
         textAlign: 'CENTER',

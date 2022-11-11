@@ -35,6 +35,7 @@ const EstherHillsText = () => {
       text={'Emma Willa'}
       sx={{
         color: 'rgba(24, 45, 153, 1)',
+        backgroundColor: 'rgba(24, 45, 153, 1)',
         fontWeight: 800,
         fontSize: 20,
         textAlign: 'TOP',

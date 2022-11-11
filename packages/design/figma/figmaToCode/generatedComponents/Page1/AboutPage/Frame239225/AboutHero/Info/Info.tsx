@@ -39,6 +39,7 @@ const WelcomeToSplitBrickEText = () => {
       }
       sx={{
         color: 'rgba(0, 0, 0, 1)',
+        backgroundColor: 'rgba(0, 0, 0, 1)',
         fontWeight: 700,
         fontSize: 15,
         textAlign: 'TOP',

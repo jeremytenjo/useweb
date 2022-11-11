@@ -54,6 +54,7 @@ const WhatSOnYourMindText = () => {
       text={"What's on your mind?"}
       sx={{
         color: 'rgba(26, 32, 44, 1)',
+        backgroundColor: 'rgba(26, 32, 44, 1)',
         fontWeight: 700,
         fontSize: 20,
         textAlign: 'CENTER',

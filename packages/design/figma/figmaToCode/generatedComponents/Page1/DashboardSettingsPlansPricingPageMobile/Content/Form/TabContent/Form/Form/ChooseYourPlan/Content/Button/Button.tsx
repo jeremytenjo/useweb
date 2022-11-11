@@ -42,6 +42,7 @@ const Button0Text = () => {
       text={'Start for Free!'}
       sx={{
         color: 'rgba(0, 31, 69, 1)',
+        backgroundColor: 'rgba(0, 31, 69, 1)',
         fontWeight: 500,
         fontSize: 11.208105087280273,
         textAlign: 'CENTER',
