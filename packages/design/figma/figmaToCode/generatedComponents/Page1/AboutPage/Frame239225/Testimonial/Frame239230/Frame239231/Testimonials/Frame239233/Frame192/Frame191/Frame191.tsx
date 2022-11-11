@@ -1,8 +1,8 @@
-import React from "react";
-import Box from "@useweb/ui/Box";
+import React from 'react'
+import Box from '@useweb/ui/Box'
 
-import ButtonMain from "./ButtonMain/ButtonMain";
-import ButtonMain1 from "./ButtonMain/ButtonMain";
+import ButtonMain from './ButtonMain/ButtonMain'
+import ButtonMain1 from './ButtonMain/ButtonMain'
 
 export default function Frame191() {
   return (
@@ -10,23 +10,23 @@ export default function Frame191() {
       <ButtonMain />
       <ButtonMain1 />
     </Wrapper>
-  );
+  )
 }
 
 const Wrapper = ({ children }) => {
   return (
     <Box
-      data-id="Frame191"
+      data-id='Frame191'
       sx={{
-        display: "grid",
-        width: "215.49px",
-        height: "37.21px",
-        backgroundColor: "rgba(0, 0, 0, 0)",
-        gridAutoFlow: "column",
-        gridGap: "8.268750190734863px",
+        display: 'grid',
+        width: '215.49px',
+        height: '37.21px',
+        backgroundColor: 'rgba(0, 0, 0, 0)',
+        gridAutoFlow: 'column',
+        gridGap: '8.268750190734863px',
       }}
     >
       {children}
     </Box>
-  );
-};
+  )
+}

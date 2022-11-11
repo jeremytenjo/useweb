@@ -1,8 +1,8 @@
-import React from "react";
-import Box from "@useweb/ui/Box";
+import React from 'react'
+import Box from '@useweb/ui/Box'
 
-import Header from "./Header/Header";
-import Form from "./Form/Form";
+import Header from './Header/Header'
+import Form from './Form/Form'
 
 export default function TabContent() {
   return (
@@ -10,23 +10,23 @@ export default function TabContent() {
       <Header />
       <Form />
     </Wrapper>
-  );
+  )
 }
 
 const Wrapper = ({ children }) => {
   return (
     <Box
-      data-id="TabContent"
+      data-id='TabContent'
       sx={{
-        display: "grid",
-        width: "320px",
-        height: "1445.7px",
-        backgroundColor: "rgba(0, 0, 0, 0)",
-        gridAutoFlow: "row",
-        paddingBottom: "17.238162994384766px",
+        display: 'grid',
+        width: '320px',
+        height: '1445.7px',
+        backgroundColor: 'rgba(0, 0, 0, 0)',
+        gridAutoFlow: 'row',
+        paddingBottom: '17.238162994384766px',
       }}
     >
       {children}
     </Box>
-  );
-};
+  )
+}

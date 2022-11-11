@@ -1,8 +1,8 @@
-import React from "react";
-import Box from "@useweb/ui/Box";
+import React from 'react'
+import Box from '@useweb/ui/Box'
 
-import Content from "./Content/Content";
-import PriceTable from "./PriceTable/PriceTable";
+import Content from './Content/Content'
+import PriceTable from './PriceTable/PriceTable'
 
 export default function ChooseYourPlan() {
   return (
@@ -10,24 +10,24 @@ export default function ChooseYourPlan() {
       <Content />
       <PriceTable />
     </Wrapper>
-  );
+  )
 }
 
 const Wrapper = ({ children }) => {
   return (
     <Box
-      data-id="ChooseYourPlan"
+      data-id='ChooseYourPlan'
       sx={{
-        display: "grid",
-        width: "304.9px",
-        height: "1326.92px",
-        backgroundColor: "rgba(0, 0, 0, 0)",
-        gridAutoFlow: "row",
-        gridGap: "50px",
-        justifyContent: "center",
+        display: 'grid',
+        width: '304.9px',
+        height: '1326.92px',
+        backgroundColor: 'rgba(0, 0, 0, 0)',
+        gridAutoFlow: 'row',
+        gridGap: '50px',
+        justifyContent: 'center',
       }}
     >
       {children}
     </Box>
-  );
-};
+  )
+}

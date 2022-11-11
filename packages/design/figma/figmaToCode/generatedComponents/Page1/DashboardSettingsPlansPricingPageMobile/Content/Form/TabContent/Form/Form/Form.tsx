@@ -1,8 +1,8 @@
-import React from "react";
-import Box from "@useweb/ui/Box";
+import React from 'react'
+import Box from '@useweb/ui/Box'
 
-import Header from "./Header/Header";
-import ChooseYourPlan from "./ChooseYourPlan/ChooseYourPlan";
+import Header from './Header/Header'
+import ChooseYourPlan from './ChooseYourPlan/ChooseYourPlan'
 
 export default function Form() {
   return (
@@ -10,24 +10,24 @@ export default function Form() {
       <Header />
       <ChooseYourPlan />
     </Wrapper>
-  );
+  )
 }
 
 const Wrapper = ({ children }) => {
   return (
     <Box
-      data-id="Form"
+      data-id='Form'
       sx={{
-        display: "grid",
-        width: "320px",
-        height: "1373.46px",
-        backgroundColor: "rgba(0, 0, 0, 0)",
-        gridAutoFlow: "row",
-        gridGap: "21.547704696655273px",
-        justifyContent: "center",
+        display: 'grid',
+        width: '320px',
+        height: '1373.46px',
+        backgroundColor: 'rgba(0, 0, 0, 0)',
+        gridAutoFlow: 'row',
+        gridGap: '21.547704696655273px',
+        justifyContent: 'center',
       }}
     >
       {children}
     </Box>
-  );
-};
+  )
+}
