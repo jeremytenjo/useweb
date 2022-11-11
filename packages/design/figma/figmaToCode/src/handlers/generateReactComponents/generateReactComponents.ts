@@ -100,8 +100,8 @@ const createComponentFile = async (props: GenerateReactComponentProps) => {
   // Icon
   if (isIcon) {
     outputComponent = await getSVGContent({
+      globalData: props.globalData,
       figmaNode: props.figmaNode,
-      personalAccessToken: props.globalData.userOptions.personalAccessToken,
       figmaFileId: props.globalData.userOptions.figmaFileId,
     })
   }

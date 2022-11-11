@@ -1,11 +1,12 @@
 import fetch from 'node-fetch'
 
+import { type GlobalDataProps } from '../../../../index.js'
 import convertSVGToReactSVG from '../../../../utils/convertSVGToReactSVG.js'
 
 export type GetSvgContentProps = {
   figmaNode: any
-  personalAccessToken: string
   figmaFileId: string
+  globalData: GlobalDataProps
 }
 
 export default async function getSVGContent(props: GetSvgContentProps) {
@@ -14,7 +15,7 @@ export default async function getSVGContent(props: GetSvgContentProps) {
       `https://api.figma.com/v1/images/${props.figmaFileId}?ids=${props.figmaNode.id}&format=svg`,
       {
         headers: {
-          'X-FIGMA-TOKEN': props.personalAccessToken,
+          'X-FIGMA-TOKEN': props.globalData.userOptions.personalAccessToken,
         },
       },
     ).then((d) => d.json())
@@ -42,7 +43,9 @@ export default async function getSVGContent(props: GetSvgContentProps) {
 
     return svgContent
   } catch (error) {
-    console.log(`Error creating icon: ${props.figmaNode.name}`)
+    console.log(
+      `Error creating icon: ${props.figmaNode.name} - ${props.globalData.figmaFileUrl}?node-id=${props.figmaNode.id}`,
+    )
 
     const svgContent = `import React from 'react'
     import { createSvgIcon } from '@mui/material'
