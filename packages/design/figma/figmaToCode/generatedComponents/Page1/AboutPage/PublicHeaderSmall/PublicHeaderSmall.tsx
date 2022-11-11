@@ -1,14 +1,14 @@
 import React from "react";
 import Box from "@useweb/ui/Box";
 
-import PublicHeaderDesktopLoggedin from "./PublicHeaderDesktopLoggedin/PublicHeaderDesktopLoggedin";
 import BrickBackground from "./BrickBackground/BrickBackground";
+import PublicHeaderDesktopLoggedin from "./PublicHeaderDesktopLoggedin/PublicHeaderDesktopLoggedin";
 
 export default function PublicHeaderSmall() {
   return (
     <Wrapper>
-      <PublicHeaderDesktopLoggedin />
       <BrickBackground />
+      <PublicHeaderDesktopLoggedin />
     </Wrapper>
   );
 }
