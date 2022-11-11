@@ -40,7 +40,7 @@ const WhatTheySayAboutText = () => {
         color: 'rgba(24, 45, 153, 1)',
         fontWeight: 700,
         fontSize: 27,
-        textAlign: 'TOP',
+        textAlign: 'left',
         fontFamily: 'Poppins',
         lineHeight: '34.11090087890625px',
       }}

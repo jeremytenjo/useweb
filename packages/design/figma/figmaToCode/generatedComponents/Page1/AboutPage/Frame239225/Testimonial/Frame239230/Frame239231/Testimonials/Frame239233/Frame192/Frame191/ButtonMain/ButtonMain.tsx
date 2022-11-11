@@ -44,7 +44,7 @@ const NextText = () => {
         color: 'rgba(19, 50, 64, 1)',
         fontWeight: 600,
         fontSize: 16.537500381469727,
-        textAlign: 'TOP',
+        textAlign: 'left',
         fontFamily: 'Manrope',
         lineHeight: '22.590227127075195px',
       }}

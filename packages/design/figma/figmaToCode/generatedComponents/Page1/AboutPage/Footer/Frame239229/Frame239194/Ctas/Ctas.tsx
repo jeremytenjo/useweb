@@ -41,7 +41,7 @@ const DocsText = () => {
         color: 'rgba(255, 255, 255, 1)',
         fontWeight: 700,
         fontSize: 18,
-        textAlign: 'TOP',
+        textAlign: 'left',
         fontFamily: 'Poppins',
         lineHeight: '27px',
       }}

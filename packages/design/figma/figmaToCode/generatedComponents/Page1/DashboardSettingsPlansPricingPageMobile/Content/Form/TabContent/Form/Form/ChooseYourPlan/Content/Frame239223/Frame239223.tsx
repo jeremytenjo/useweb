@@ -41,7 +41,7 @@ const ChooseAPlanThatWorksText = () => {
         color: 'rgba(24, 45, 153, 1)',
         fontWeight: 500,
         fontSize: 14,
-        textAlign: 'TOP',
+        textAlign: 'left',
         fontFamily: 'Poppins',
         lineHeight: '20px',
       }}

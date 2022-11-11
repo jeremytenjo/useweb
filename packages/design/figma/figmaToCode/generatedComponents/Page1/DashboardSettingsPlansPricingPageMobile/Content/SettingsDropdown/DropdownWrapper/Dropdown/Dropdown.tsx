@@ -2,13 +2,16 @@ import React from 'react'
 import Box from '@useweb/ui/Box'
 import UsewebText from '@useweb/ui/Text'
 
-import Icon from './Icon/Icon'
+import VectorIcon from './Vector/Vector'
 
 export default function Dropdown() {
   return (
     <Wrapper>
       <LabelText />
-      <Icon />
+      <VectorIcon
+        sx={{ width: '10.06px', height: '5.03px' }}
+        viewBox='0 0 10.055610656738281 5.02783203125'
+      />
     </Wrapper>
   )
 }
@@ -45,7 +48,7 @@ const LabelText = () => {
         color: 'rgba(255, 255, 255, 1)',
         fontWeight: 500,
         fontSize: 15,
-        textAlign: 'TOP',
+        textAlign: 'left',
         fontFamily: 'Fira Sans',
         lineHeight: '16.759357452392578px',
       }}

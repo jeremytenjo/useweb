@@ -39,7 +39,7 @@ const BuildAModernAndCText = () => {
         color: 'rgba(255, 255, 255, 1)',
         fontWeight: 400,
         fontSize: 14,
-        textAlign: 'TOP',
+        textAlign: 'left',
         fontFamily: 'Poppins',
         lineHeight: '28px',
       }}

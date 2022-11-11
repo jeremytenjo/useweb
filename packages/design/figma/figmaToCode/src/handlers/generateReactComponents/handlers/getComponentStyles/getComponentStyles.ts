@@ -42,7 +42,8 @@ export default async function getComponentStyles(
     if (key === 'style') {
       componentStyles.fontWeight = styleValue.fontWeight
       componentStyles.fontSize = styleValue.fontSize
-      componentStyles.textAlign = styleValue.textAlignVertical
+      componentStyles.textAlign =
+        styleValue.textAlignVertical === 'CENTER' ? 'center' : 'left'
       componentStyles.fontFamily = styleValue.fontFamily
       componentStyles.lineHeight = `${styleValue.lineHeightPx}px`
     }
