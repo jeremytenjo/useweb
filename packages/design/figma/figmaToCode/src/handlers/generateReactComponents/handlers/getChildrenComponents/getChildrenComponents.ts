@@ -2,6 +2,7 @@ import * as changeCase from 'change-case'
 
 import { type GlobalDataProps } from '../../../../index.js'
 import getImageFromImageRef from '../../../../utils/figma/figmaApi/getImageFromImageRef/getImageFromImageRef.js'
+import sanitizeComponentName from '../../../../utils/sanitizeComponentName/sanitizeComponentName.js'
 import getComponentStyles from '../getComponentStyles/getComponentStyles.js'
 
 export type GetChildrenComponentsProps = { figmaNode: any; globalData: GlobalDataProps }
@@ -17,7 +18,9 @@ export default async function getChildrenComponents(props: GetChildrenComponents
       const isIcon = child.type === 'VECTOR'
       const isText = child.type === 'TEXT'
       const isShape = child.type === 'RECTANGLE' || child.type === 'ELLIPSE'
-      const childNameUpper = changeCase.capitalCase(child.name).replace(/\s/g, '')
+      const childNameUpper = sanitizeComponentName({
+        name: changeCase.capitalCase(child.name).replace(/\s/g, ''),
+      })
       const childName = `${childNameUpper}${isIcon ? 'Icon' : isText ? 'Text' : ''}`
       const isContainerWithChildren = Boolean(child?.children?.length)
 
