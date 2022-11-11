@@ -7,7 +7,7 @@ export default function Navigation() {
     <Wrapper>
       <HomeText />
       <PagesText />
-      <Home96Text />
+      <Home25Text />
       <LandingsText />
       <DocsText />
     </Wrapper>
@@ -67,7 +67,7 @@ const PagesText = () => {
   );
 };
 
-const Home96Text = () => {
+const Home25Text = () => {
   return (
     <Text
       text={"Student Games"}

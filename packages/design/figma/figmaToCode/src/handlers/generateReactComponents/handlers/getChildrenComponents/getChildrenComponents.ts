@@ -6,7 +6,11 @@ import getRandomNumber from '../../../../utils/getRandomNumber/getRandomNumber.j
 import sanitizeComponentName from '../../../../utils/sanitizeComponentName/sanitizeComponentName.js'
 import getComponentStyles from '../getComponentStyles/getComponentStyles.js'
 
-export type GetChildrenComponentsProps = { figmaNode: any; globalData: GlobalDataProps }
+export type GetChildrenComponentsProps = {
+  figmaNode: any
+  globalData: GlobalDataProps
+  wrapperName: string
+}
 
 export default async function getChildrenComponents(props: GetChildrenComponentsProps) {
   let npmPackageImports = ''
@@ -26,6 +30,11 @@ export default async function getChildrenComponents(props: GetChildrenComponents
       const childName = `${childNameUpper}${isIcon ? 'Icon' : ''}`
       const isContainerWithChildren = Boolean(child?.children?.length)
 
+      const uniqueName =
+        importedItems.includes(childName) || childName === props.wrapperName
+          ? `${childName + getRandomNumber({})}`.replace(/-/g, '')
+          : childName
+
       let childStyles = {
         string: '',
         raw: {} as any,
@@ -43,12 +52,12 @@ export default async function getChildrenComponents(props: GetChildrenComponents
 
       // Imports
       if (isContainerWithChildren || isIcon) {
-        localImports += `import ${childName} from './${childNameUpper}/${childNameUpper}'\n`
+        localImports += `import ${uniqueName} from './${childNameUpper}/${childNameUpper}'\n`
       }
 
       // Component Declarations
       if (!isText) {
-        comp += `<${childName} ${
+        comp += `<${uniqueName} ${
           isIcon
             ? `sx={${childStyles.string}} viewBox='0 0 ${child.absoluteBoundingBox.width} ${child.absoluteBoundingBox.height}' `
             : ''
@@ -59,24 +68,20 @@ export default async function getChildrenComponents(props: GetChildrenComponents
       if (!isContainerWithChildren) {
         // Text
         if (isText) {
-          const uniqueName = importedItems.includes(childName)
-            ? `${childName + getRandomNumber({})}`
-            : childName
-          const sanitizedChildName =
+          const textName =
             sanitizeComponentName({ name: uniqueName }).substring(0, 20) + 'Text'
           if (!npmPackageImports.includes(`import Text from '@useweb/ui/Text'`)) {
             npmPackageImports += `import Text from '@useweb/ui/Text'\n`
           }
 
           localComps += `
-  const ${sanitizedChildName} = () => {
+  const ${textName} = () => {
     return <Text text={"${child.characters.replace(/\n/g, '').trim()}"} sx={${
             childStyles.string
           }} />
   }
   `
-          comp += `<${sanitizedChildName} />`
-          importedItems.push(childName)
+          comp += `<${textName} />`
         }
 
         // Shapes
@@ -99,8 +104,8 @@ export default async function getChildrenComponents(props: GetChildrenComponents
 
             localComps += `     
   
-    const ${childName} = () => {
-      return <Box data-id='${childName}' sx={{
+    const ${uniqueName} = () => {
+      return <Box data-id='${uniqueName}' sx={{
         '& img': ${childStyles.string}
       }}> 
       <UsewebImage src='${imageUrl}'  width={${childStyles?.raw?.width.replace(
@@ -109,20 +114,21 @@ export default async function getChildrenComponents(props: GetChildrenComponents
             )}} height={${childStyles?.raw?.height.replace(
               'px',
               '',
-            )}} alt='${childName}' unoptimized />
+            )}} alt='${uniqueName}' unoptimized />
     </Box>
   }
     `
           } else {
             localComps += `        
-            const ${childName} = () => {
-              return <Box data-id='${childName}' sx={${childStyles.string || '{}'}}>
-              ${childName}
+            const ${uniqueName} = () => {
+              return <Box data-id='${uniqueName}' sx={${childStyles.string || '{}'}}>
+              ${uniqueName}
               </Box>
             }`
           }
         }
       }
+      importedItems.push(uniqueName)
     }
   }
 

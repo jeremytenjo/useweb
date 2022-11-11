@@ -60,6 +60,7 @@ const createComponentFile = async (props: GenerateReactComponentProps) => {
   })
 
   const childrenComponents = await getChildrenComponents({
+    wrapperName: componentNameUpper,
     figmaNode: props.figmaNode,
     globalData: props.globalData,
   })
