@@ -56,7 +56,10 @@ export default async function getChildrenComponents(props: GetChildrenComponents
       if (!isContainerWithChildren) {
         // Text
         if (isText) {
-          const sanitizedChildName = sanitizeComponentName({ name: childName })
+          const sanitizedChildName = sanitizeComponentName({ name: childName }).substring(
+            0,
+            20,
+          )
           if (!npmPackageImports.includes(`import Text from '@useweb/ui/Text'`)) {
             npmPackageImports += `import Text from '@useweb/ui/Text'\n`
           }

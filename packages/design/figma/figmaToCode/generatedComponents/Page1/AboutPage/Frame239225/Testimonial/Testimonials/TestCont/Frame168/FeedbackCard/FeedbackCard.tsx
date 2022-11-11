@@ -8,7 +8,7 @@ export default function FeedbackCard() {
   return (
     <Wrapper>
       <NameCompany />
-      <OmnisTotamMolestiaeDelectusNemoAliasNesciuntHarumEtNobisDolorumExcepturiQuodVelSuntEstQuiAbNonDoloresRepellatRemImpeditDoloresUtEaRerumCumEumText />
+      <OmnisTotamMolestiaeD />
     </Wrapper>
   );
 }
@@ -37,21 +37,20 @@ const Wrapper = ({ children }) => {
   );
 };
 
-const OmnisTotamMolestiaeDelectusNemoAliasNesciuntHarumEtNobisDolorumExcepturiQuodVelSuntEstQuiAbNonDoloresRepellatRemImpeditDoloresUtEaRerumCumEumText =
-  () => {
-    return (
-      <Text
-        text={
-          "Omnis totam molestiae delectus nemo alias nesciunt harum et. Nobis dolorum excepturi quod vel. Sunt est qui ab non dolores repellat rem impedit dolores. Ut ea rerum cum eum."
-        }
-        sx={{
-          color: "rgba(32, 32, 32, 1)",
-          fontWeight: 400,
-          fontSize: 16,
-          textAlign: "TOP",
-          fontFamily: "Poppins",
-          lineHeight: "26px",
-        }}
-      />
-    );
-  };
+const OmnisTotamMolestiaeD = () => {
+  return (
+    <Text
+      text={
+        "Omnis totam molestiae delectus nemo alias nesciunt harum et. Nobis dolorum excepturi quod vel. Sunt est qui ab non dolores repellat rem impedit dolores. Ut ea rerum cum eum."
+      }
+      sx={{
+        color: "rgba(32, 32, 32, 1)",
+        fontWeight: 400,
+        fontSize: 16,
+        textAlign: "TOP",
+        fontFamily: "Poppins",
+        lineHeight: "26px",
+      }}
+    />
+  );
+};

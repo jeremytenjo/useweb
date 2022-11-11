@@ -5,8 +5,8 @@ import Text from "@useweb/ui/Text";
 export default function Frame177() {
   return (
     <Wrapper>
-      <OurCustomerFeedbackText />
-      <DonTTakeOurWordForItTrustOurCustomersText />
+      <OurCustomerFeedbackT />
+      <DonTTakeOurWordForIt />
     </Wrapper>
   );
 }
@@ -31,7 +31,7 @@ const Wrapper = ({ children }) => {
   );
 };
 
-const OurCustomerFeedbackText = () => {
+const OurCustomerFeedbackT = () => {
   return (
     <Text
       text={"Our Customer Feedback"}
@@ -47,7 +47,7 @@ const OurCustomerFeedbackText = () => {
   );
 };
 
-const DonTTakeOurWordForItTrustOurCustomersText = () => {
+const DonTTakeOurWordForIt = () => {
   return (
     <Text
       text={"Don’t take our word for it. Trust our customers"}

@@ -9,7 +9,7 @@ export default function Group2049() {
       <Rectangle706 />
       <CreateText />
       <Rectangle707 />
-      <LearnHowToBuildAndCodeTheGameText />
+      <LearnHowToBuildAndCo />
     </Wrapper>
   );
 }
@@ -85,7 +85,7 @@ const Rectangle707 = () => {
   );
 };
 
-const LearnHowToBuildAndCodeTheGameText = () => {
+const LearnHowToBuildAndCo = () => {
   return (
     <Text
       text={"Learn how to build and code the game."}

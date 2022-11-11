@@ -9,7 +9,7 @@ export default function Group2048() {
       <Rectangle702 />
       <LearnText />
       <Rectangle703 />
-      <PlayAnEngagingGameToGetYouExcitedToCreateText />
+      <PlayAnEngagingGameTo />
     </Wrapper>
   );
 }
@@ -85,7 +85,7 @@ const Rectangle703 = () => {
   );
 };
 
-const PlayAnEngagingGameToGetYouExcitedToCreateText = () => {
+const PlayAnEngagingGameTo = () => {
   return (
     <Text
       text={"Play an engaging game to get you excited to create!"}

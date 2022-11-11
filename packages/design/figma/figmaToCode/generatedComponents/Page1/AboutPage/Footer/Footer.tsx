@@ -11,7 +11,7 @@ export default function Footer() {
     <Wrapper>
       <Links />
       <BrickBackground />
-      <SplitBrickAcademyAllRightsReservedText />
+      <SplitBrickAcademyAll />
       <Frame239229 />
     </Wrapper>
   );
@@ -36,7 +36,7 @@ const Wrapper = ({ children }) => {
   );
 };
 
-const SplitBrickAcademyAllRightsReservedText = () => {
+const SplitBrickAcademyAll = () => {
   return (
     <Text
       text={"@ 2022 SplitBrick Academy . All rights reserved."}

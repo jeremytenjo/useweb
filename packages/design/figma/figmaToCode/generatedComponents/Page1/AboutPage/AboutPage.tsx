@@ -11,7 +11,7 @@ export default function AboutPage() {
     <Wrapper>
       <PublicHeaderSmall />
       <WhatTheySayAboutText />
-      <WeReOnAMissionToDeliverEngagingCuratedCoursesText />
+      <WeReOnAMissionToDeli />
       <Frame239225 />
       <Footer />
     </Wrapper>
@@ -51,7 +51,7 @@ const WhatTheySayAboutText = () => {
   );
 };
 
-const WeReOnAMissionToDeliverEngagingCuratedCoursesText = () => {
+const WeReOnAMissionToDeli = () => {
   return (
     <Text
       text={"We’re on a mission to deliver engaging, curated courses."}
