@@ -2,15 +2,15 @@ import React from "react";
 import Box from "@useweb/ui/Box";
 
 import Plan from "./Plan/Plan";
-import Plan34 from "./Plan/Plan";
-import Plan87 from "./Plan/Plan";
+import Plan69 from "./Plan/Plan";
+import Plan43 from "./Plan/Plan";
 
 export default function PriceTable() {
   return (
     <Wrapper>
       <Plan />
-      <Plan34 />
-      <Plan87 />
+      <Plan69 />
+      <Plan43 />
     </Wrapper>
   );
 }

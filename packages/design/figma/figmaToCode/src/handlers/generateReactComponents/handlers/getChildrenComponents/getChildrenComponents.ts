@@ -21,7 +21,7 @@ export default async function getChildrenComponents(props: GetChildrenComponents
   const importedItems: string[] = []
 
   if (props.figmaNode?.children) {
-    for (const child of props.figmaNode?.children) {
+    for (const [index, child] of props.figmaNode?.children.entries()) {
       const isIcon = child.type === 'VECTOR'
       const isText = child.type === 'TEXT'
       const isShape =
@@ -37,7 +37,7 @@ export default async function getChildrenComponents(props: GetChildrenComponents
 
       const uniqueName =
         importedItems.includes(childName) || childName === props.wrapperName
-          ? `${childName + getRandomNumber({})}`.replace(/-/g, '')
+          ? `${childName + index}`.replace(/-/g, '')
           : childName
 
       let childStyles = {

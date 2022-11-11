@@ -2,7 +2,7 @@ import React from "react";
 import Box from "@useweb/ui/Box";
 
 import VectorIcon from "./Vector/Vector";
-import VectorIcon92 from "./Vector/Vector";
+import VectorIcon22 from "./Vector/Vector";
 
 export default function KeyboardArrowRight() {
   return (
@@ -11,7 +11,7 @@ export default function KeyboardArrowRight() {
         sx={{ width: "24.81px", height: "24.81px" }}
         viewBox="0 0 24.80615234375 24.8062744140625"
       />
-      <VectorIcon92
+      <VectorIcon22
         sx={{
           width: "7.66px",
           height: "12.4px",
