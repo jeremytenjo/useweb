@@ -7,6 +7,8 @@ export default {
   error: (text) => {
     console.log(' ')
     console.log(`${chalk.red('x')} ${text}`)
+    console.log(' ')
+    console.trace()
     process.exit(1)
   },
 }
