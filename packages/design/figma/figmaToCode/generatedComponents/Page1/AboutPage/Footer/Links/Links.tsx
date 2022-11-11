@@ -2,15 +2,15 @@ import React from "react";
 import Box from "@useweb/ui/Box";
 
 import Item from "./Item/Item";
-import Item14 from "./Item/Item";
-import Item47 from "./Item/Item";
+import Item1 from "./Item/Item";
+import Item2 from "./Item/Item";
 
 export default function Links() {
   return (
     <Wrapper>
       <Item />
-      <Item14 />
-      <Item47 />
+      <Item1 />
+      <Item2 />
     </Wrapper>
   );
 }
