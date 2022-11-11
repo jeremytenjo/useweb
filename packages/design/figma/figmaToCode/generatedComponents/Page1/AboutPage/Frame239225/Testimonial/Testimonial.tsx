@@ -6,7 +6,7 @@ import Testimonials from "./Testimonials/Testimonials";
 export default function Testimonial() {
   return (
     <Wrapper>
-      <Rectangle730 />
+      <Rectangle />
       <Testimonials />
     </Wrapper>
   );
@@ -28,10 +28,10 @@ const Wrapper = ({ children }) => {
   );
 };
 
-const Rectangle730 = () => {
+const Rectangle = () => {
   return (
-    <Box data-id="Rectangle730" sx={{ width: "1440px", height: "906px" }}>
-      Rectangle730
+    <Box data-id="Rectangle" sx={{ width: "1440px", height: "906px" }}>
+      Rectangle
     </Box>
   );
 };

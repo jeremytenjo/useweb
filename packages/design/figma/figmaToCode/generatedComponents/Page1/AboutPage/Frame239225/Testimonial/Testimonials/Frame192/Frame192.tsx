@@ -1,14 +1,14 @@
 import React from "react";
 import Box from "@useweb/ui/Box";
 
-import Frame177 from "./Frame177/Frame177";
-import Frame191 from "./Frame191/Frame191";
+import Frame from "./Frame/Frame";
+import Frame from "./Frame/Frame";
 
 export default function Frame192() {
   return (
     <Wrapper>
-      <Frame177 />
-      <Frame191 />
+      <Frame />
+      <Frame />
     </Wrapper>
   );
 }

@@ -1,16 +1,16 @@
 import React from "react";
 import Box from "@useweb/ui/Box";
 
-import Group2050 from "./Group2050/Group2050";
-import Group2049 from "./Group2049/Group2049";
-import Group2048 from "./Group2048/Group2048";
+import Group from "./Group/Group";
+import Group from "./Group/Group";
+import Group from "./Group/Group";
 
 export default function Group2061() {
   return (
     <Wrapper>
-      <Group2050 />
-      <Group2049 />
-      <Group2048 />
+      <Group />
+      <Group />
+      <Group />
     </Wrapper>
   );
 }

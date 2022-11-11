@@ -6,9 +6,9 @@ import Image from "@useweb/ui/Image";
 export default function Group2050() {
   return (
     <Wrapper>
-      <Rectangle704 />
+      <Rectangle />
       <GrowText />
-      <Rectangle705 />
+      <Rectangle />
       <LearnHowToAdvertiseAndMarketYourGameToGetPlayersText />
     </Wrapper>
   );
@@ -30,10 +30,10 @@ const Wrapper = ({ children }) => {
   );
 };
 
-const Rectangle704 = () => {
+const Rectangle = () => {
   return (
     <Box
-      data-id="Rectangle704"
+      data-id="Rectangle"
       sx={{
         width: "346.57px",
         height: "447.76px",
@@ -41,7 +41,7 @@ const Rectangle704 = () => {
         borderRadius: "17.91044807434082px",
       }}
     >
-      Rectangle704
+      Rectangle
     </Box>
   );
 };
@@ -61,10 +61,10 @@ const GrowText = () => {
   );
 };
 
-const Rectangle705 = () => {
+const Rectangle = () => {
   return (
     <Box
-      data-id="Rectangle705"
+      data-id="Rectangle"
       sx={{
         "& img": {
           width: "274.93px",
@@ -78,7 +78,7 @@ const Rectangle705 = () => {
         src="https://s3-alpha-sig.figma.com/img/3367/5909/b98bee46507cb0436889b8f3b85a664a?Expires=1668988800&Signature=bagLVUfJwSl3rYFZ3ACjpXooLTyQJ-pqKot8L96hB8huKIvHE9yC1irKYDq7qdogkvqfJSCY4U3~j4zClEGT-NIl61zDMfT718vm13p68lDJNwxPOGODXkxhW2c5BvRVwbffLfX4HzeQKRsTFXTy7iKQsSccpzUOzmeCN8hMN-5ScPMsI9XfXha9zFxz4fdOlP9dS4PVXirJZHwWbHdrph8PlsQrqSGE2XWGxLK9USIDeHTWgZvT8lc3E1Y9HPaA1XmRFOkzXLu54jek0NS7L~lG259FlfszbtCISJg13AMcRp~o4nxk8V~unkvg-R2UQxjWw-wrXx0QBZTk4HH7SQ__&Key-Pair-Id=APKAINTVSUGEWH5XD5UA"
         width={274.93}
         height={231.04}
-        alt="Rectangle705"
+        alt="Rectangle"
         unoptimized
       />
     </Box>

@@ -2,13 +2,13 @@ import React from "react";
 import Box from "@useweb/ui/Box";
 import Text from "@useweb/ui/Text";
 
-import Group2061 from "./Group2061/Group2061";
+import Group from "./Group/Group";
 
 export default function WhyLearrnExplainerCards() {
   return (
     <Wrapper>
       <WhatTheySayAboutText />
-      <Group2061 />
+      <Group />
     </Wrapper>
   );
 }

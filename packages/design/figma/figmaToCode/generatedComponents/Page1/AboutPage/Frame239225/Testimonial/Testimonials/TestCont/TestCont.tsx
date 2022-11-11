@@ -1,12 +1,12 @@
 import React from "react";
 import Box from "@useweb/ui/Box";
 
-import Frame168 from "./Frame168/Frame168";
+import Frame from "./Frame/Frame";
 
 export default function TestCont() {
   return (
     <Wrapper>
-      <Frame168 />
+      <Frame />
     </Wrapper>
   );
 }

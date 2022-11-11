@@ -3,7 +3,7 @@ import Box from "@useweb/ui/Box";
 import Text from "@useweb/ui/Text";
 
 import PublicHeaderSmall from "./PublicHeaderSmall/PublicHeaderSmall";
-import Frame239225 from "./Frame239225/Frame239225";
+import Frame from "./Frame/Frame";
 import Footer from "./Footer/Footer";
 
 export default function AboutPage() {
@@ -12,7 +12,7 @@ export default function AboutPage() {
       <PublicHeaderSmall />
       <WhatTheySayAboutText />
       <WeReOnAMissionToDeliverEngagingCuratedCoursesText />
-      <Frame239225 />
+      <Frame />
       <Footer />
     </Wrapper>
   );

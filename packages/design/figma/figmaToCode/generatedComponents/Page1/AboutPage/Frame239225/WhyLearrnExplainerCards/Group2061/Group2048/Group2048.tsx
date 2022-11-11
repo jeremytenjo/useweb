@@ -6,9 +6,9 @@ import Image from "@useweb/ui/Image";
 export default function Group2048() {
   return (
     <Wrapper>
-      <Rectangle702 />
+      <Rectangle />
       <LearnText />
-      <Rectangle703 />
+      <Rectangle />
       <PlayAnEngagingGameToGetYouExcitedToCreateText />
     </Wrapper>
   );
@@ -30,10 +30,10 @@ const Wrapper = ({ children }) => {
   );
 };
 
-const Rectangle702 = () => {
+const Rectangle = () => {
   return (
     <Box
-      data-id="Rectangle702"
+      data-id="Rectangle"
       sx={{
         width: "346.57px",
         height: "447.76px",
@@ -41,7 +41,7 @@ const Rectangle702 = () => {
         borderRadius: "17.91044807434082px",
       }}
     >
-      Rectangle702
+      Rectangle
     </Box>
   );
 };
@@ -61,10 +61,10 @@ const LearnText = () => {
   );
 };
 
-const Rectangle703 = () => {
+const Rectangle = () => {
   return (
     <Box
-      data-id="Rectangle703"
+      data-id="Rectangle"
       sx={{
         "& img": {
           width: "274.93px",
@@ -78,7 +78,7 @@ const Rectangle703 = () => {
         src="https://s3-alpha-sig.figma.com/img/66d0/752a/2dafabed8c61acbbbd50ef297b2c483d?Expires=1668988800&Signature=EuvUvFZtIWyoVGAtjcZPyozdC7InkBnwO0I1OQ4RkdrC~j272u1NyGSCMUm~4s9D-pFw~ufT72ADjSINWiRdCYmzvXEdbUmJR7YVZ6KZoJaDutM0oLgnSnhe~~DCW2EjQD3kWGlSzOzGr3tYOrpFypV6QFlDqSFf1sPxoyGrwnXjyLAgFOB4W6ZFk6MitYwyAaD5MWbmuIvwFV-mdtqks0KqPu8Huqna7Xy6ZjcSJ~KYr0Z~iBhF-LsF8VDAMgC9yZE2pAIrlaudAPvvcYwd8iIl9qH~7b3YqJXi0qhySYxhAmDlHPtAyz7MO5HiF~5X4SUhuIdZNChgiMxTvB5SbA__&Key-Pair-Id=APKAINTVSUGEWH5XD5UA"
         width={274.93}
         height={231.04}
-        alt="Rectangle703"
+        alt="Rectangle"
         unoptimized
       />
     </Box>

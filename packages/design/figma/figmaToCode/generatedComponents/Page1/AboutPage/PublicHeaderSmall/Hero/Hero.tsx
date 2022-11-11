@@ -1,12 +1,12 @@
 import React from "react";
 import Box from "@useweb/ui/Box";
 
-import Group2062 from "./Group2062/Group2062";
+import Group from "./Group/Group";
 
 export default function Hero() {
   return (
     <Wrapper>
-      <Group2062 />
+      <Group />
     </Wrapper>
   );
 }
