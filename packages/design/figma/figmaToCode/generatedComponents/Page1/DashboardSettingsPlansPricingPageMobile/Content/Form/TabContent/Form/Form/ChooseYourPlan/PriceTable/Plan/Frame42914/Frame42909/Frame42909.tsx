@@ -34,9 +34,9 @@ const Wrapper = ({ children }) => {
 const LoginText = () => {
   return (
     <UsewebText
-      text={"1 Login"}
+      text={"4 Login"}
       sx={{
-        color: "rgba(246, 247, 249, 1)",
+        color: "rgba(0, 31, 69, 1)",
         fontWeight: 400,
         fontSize: 12.126760482788086,
         textAlign: "TOP",

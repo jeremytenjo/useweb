@@ -77,6 +77,7 @@ export default async function getChildrenComponents(props: GetChildrenComponents
           if (!npmPackageImports.includes(`import UsewebText from '@useweb/ui/Text'`)) {
             npmPackageImports += `import UsewebText from '@useweb/ui/Text'\n`
           }
+          // https://stackoverflow.com/questions/10805125/how-to-remove-all-line-breaks-from-a-string
           const textContent = child.characters.replace(/[^\x20-\x7E]/gim, '').trim()
 
           localComps += `

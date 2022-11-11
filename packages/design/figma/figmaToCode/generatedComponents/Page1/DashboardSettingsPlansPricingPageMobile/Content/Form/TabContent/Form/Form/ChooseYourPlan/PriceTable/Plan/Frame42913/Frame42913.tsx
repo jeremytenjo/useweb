@@ -7,7 +7,7 @@ import Frame42919 from "./Frame42919/Frame42919";
 export default function Frame42913() {
   return (
     <Wrapper>
-      <IndividualPlanText />
+      <SchoolPlanText />
       <Frame42919 />
     </Wrapper>
   );
@@ -31,12 +31,12 @@ const Wrapper = ({ children }) => {
   );
 };
 
-const IndividualPlanText = () => {
+const SchoolPlanText = () => {
   return (
     <UsewebText
-      text={"Individual plan"}
+      text={"school plan"}
       sx={{
-        color: "rgba(255, 255, 255, 1)",
+        color: "rgba(0, 31, 69, 1)",
         fontWeight: 500,
         fontSize: 12.126760482788086,
         textAlign: "TOP",
