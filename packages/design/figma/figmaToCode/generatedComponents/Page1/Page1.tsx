@@ -4,6 +4,7 @@ import Box from "@useweb/ui/Box";
 import HomePage from "./HomePage/HomePage";
 import Examples from "./Examples/Examples";
 import AboutPage from "./AboutPage/AboutPage";
+import DashboardSettingsPlansPricingPageMobile from "./DashboardSettingsPlansPricingPageMobile/DashboardSettingsPlansPricingPageMobile";
 
 export default function Page1() {
   return (
@@ -11,6 +12,7 @@ export default function Page1() {
       <HomePage />
       <Examples />
       <AboutPage />
+      <DashboardSettingsPlansPricingPageMobile />
     </Wrapper>
   );
 }
