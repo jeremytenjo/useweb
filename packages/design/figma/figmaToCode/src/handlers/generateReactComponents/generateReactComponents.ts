@@ -50,6 +50,7 @@ const createComponentFile = async (props: GenerateReactComponentProps) => {
   const componentNameUpper = changeCase
     .capitalCase(props.figmaNode.name)
     .replace(/\s/g, '')
+  const componentNameNoCase = changeCase.noCase(componentNameUpper)
 
   const sx = await getComponentStyles({
     figmaNode: props.figmaNode,
@@ -68,10 +69,10 @@ const createComponentFile = async (props: GenerateReactComponentProps) => {
 
   // Container
   if (isContainerWithChildren) {
-    const wrapperComponentImport = componentNameUpper.includes('Button')
-      ? 'Button'
-      : 'Box'
-    const wrapperComponent = componentNameUpper.includes('Button') ? 'MuiButton' : 'Box'
+    const isButton = componentNameUpper.includes('Button')
+    const wrapperComponentImport = isButton ? 'Button' : 'Box'
+    const wrapperComponent = isButton ? 'MuiButton' : 'Box'
+    const componentProps = isButton ? `name='${componentNameNoCase}'` : ''
 
     outputComponent = `import React from 'react'
   import ${wrapperComponent} from '@useweb/ui/${wrapperComponentImport}'
@@ -85,7 +86,7 @@ const createComponentFile = async (props: GenerateReactComponentProps) => {
   
   const Wrapper = ({ children }) => {
     return (
-      <${wrapperComponent} data-id='${componentNameUpper}' sx={${sx.string}}>
+      <${wrapperComponent} data-id='${componentNameUpper}' sx={${sx.string}} ${componentProps}>
         {children}
       </${wrapperComponent}>
     )
