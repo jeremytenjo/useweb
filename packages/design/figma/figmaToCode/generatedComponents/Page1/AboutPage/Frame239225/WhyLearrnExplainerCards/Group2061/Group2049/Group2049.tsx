@@ -1,6 +1,6 @@
 import React from "react";
 import Box from "@useweb/ui/Box";
-import Text from "@useweb/ui/Text";
+import UsewebText from "@useweb/ui/Text";
 import UsewebImage from "@useweb/ui/Image";
 
 export default function Group2049() {
@@ -47,7 +47,7 @@ const Rectangle706 = () => {
 };
 const CreateText = () => {
   return (
-    <Text
+    <UsewebText
       text={"Create"}
       sx={{
         color: "rgba(24, 45, 153, 1)",
@@ -87,7 +87,7 @@ const Rectangle707 = () => {
 
 const LearnHowToBuildAndCoText = () => {
   return (
-    <Text
+    <UsewebText
       text={"Learn how to build and code the game."}
       sx={{
         color: "rgba(124, 123, 144, 1)",

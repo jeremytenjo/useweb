@@ -1,6 +1,6 @@
 import React from "react";
 import Box from "@useweb/ui/Box";
-import Text from "@useweb/ui/Text";
+import UsewebText from "@useweb/ui/Text";
 
 export default function Frame42918() {
   return (
@@ -34,7 +34,7 @@ const Wrapper = ({ children }) => {
 
 const Text = () => {
   return (
-    <Text
+    <UsewebText
       text={"$5,000"}
       sx={{
         color: "rgba(0, 31, 69, 1)",
@@ -50,7 +50,7 @@ const Text = () => {
 
 const IntroText = () => {
   return (
-    <Text
+    <UsewebText
       text={"Month"}
       sx={{
         color: "rgba(0, 31, 69, 1)",

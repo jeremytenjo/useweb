@@ -1,12 +1,12 @@
 import React from "react";
 import Box from "@useweb/ui/Box";
 
-import Form50 from "./Form/Form";
+import Form1 from "./Form/Form";
 
 export default function Form() {
   return (
     <Wrapper>
-      <Form50 />
+      <Form1 />
     </Wrapper>
   );
 }

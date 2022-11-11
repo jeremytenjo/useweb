@@ -70,13 +70,13 @@ export default async function getChildrenComponents(props: GetChildrenComponents
         if (isText) {
           const textName =
             sanitizeComponentName({ name: uniqueName }).substring(0, 20) + 'Text'
-          if (!npmPackageImports.includes(`import Text from '@useweb/ui/Text'`)) {
-            npmPackageImports += `import Text from '@useweb/ui/Text'\n`
+          if (!npmPackageImports.includes(`import UsewebText from '@useweb/ui/Text'`)) {
+            npmPackageImports += `import UsewebText from '@useweb/ui/Text'\n`
           }
 
           localComps += `
   const ${textName} = () => {
-    return <Text text={"${child.characters.replace(/\n/g, '').trim()}"} sx={${
+    return <UsewebText text={"${child.characters.replace(/\n/g, '').trim()}"} sx={${
             childStyles.string
           }} />
   }

@@ -1,6 +1,6 @@
 import React from "react";
 import Box from "@useweb/ui/Box";
-import Text from "@useweb/ui/Text";
+import UsewebText from "@useweb/ui/Text";
 
 import Frame42918 from "./Frame42918/Frame42918";
 
@@ -33,7 +33,7 @@ const Wrapper = ({ children }) => {
 
 const ForMostBusinessesText = () => {
   return (
-    <Text
+    <UsewebText
       text={
         "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Mauris nulla tellus"
       }

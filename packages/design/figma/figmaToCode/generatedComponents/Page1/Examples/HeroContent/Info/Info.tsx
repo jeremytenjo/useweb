@@ -1,6 +1,6 @@
 import React from "react";
 import Box from "@useweb/ui/Box";
-import Text from "@useweb/ui/Text";
+import UsewebText from "@useweb/ui/Text";
 
 import StartCreatingButton from "./StartCreatingButton/StartCreatingButton";
 
@@ -34,7 +34,7 @@ const Wrapper = ({ children }) => {
 
 const TitleText = () => {
   return (
-    <Text
+    <UsewebText
       text={"Learn to CreateRoblox games"}
       sx={{
         color: "rgba(255, 255, 255, 1)",
@@ -50,7 +50,7 @@ const TitleText = () => {
 
 const DescriptionText = () => {
   return (
-    <Text
+    <UsewebText
       text={
         "Start your game design journey with interactive and engaging courses. Taught by developers, for developers"
       }

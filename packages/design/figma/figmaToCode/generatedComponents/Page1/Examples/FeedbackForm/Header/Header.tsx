@@ -1,6 +1,6 @@
 import React from "react";
 import Box from "@useweb/ui/Box";
-import Text from "@useweb/ui/Text";
+import UsewebText from "@useweb/ui/Text";
 
 import CloseButtonIcon from "./CloseButton/CloseButton";
 
@@ -50,7 +50,7 @@ const Wrapper = ({ children }) => {
 
 const WhatSOnYourMindText = () => {
   return (
-    <Text
+    <UsewebText
       text={"What's on your mind?"}
       sx={{
         color: "rgba(26, 32, 44, 1)",

@@ -1,6 +1,6 @@
 import React from "react";
 import Box from "@useweb/ui/Box";
-import Text from "@useweb/ui/Text";
+import UsewebText from "@useweb/ui/Text";
 
 import Frame42919 from "./Frame42919/Frame42919";
 
@@ -33,7 +33,7 @@ const Wrapper = ({ children }) => {
 
 const SchoolPlanText = () => {
   return (
-    <Text
+    <UsewebText
       text={"school plan"}
       sx={{
         color: "rgba(0, 31, 69, 1)",

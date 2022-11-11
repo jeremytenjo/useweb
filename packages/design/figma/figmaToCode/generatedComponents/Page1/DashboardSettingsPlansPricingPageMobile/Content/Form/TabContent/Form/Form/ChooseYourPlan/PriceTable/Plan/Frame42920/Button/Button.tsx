@@ -1,11 +1,11 @@
 import React from "react";
 import MuiButton from "@useweb/ui/Button";
-import Text from "@useweb/ui/Text";
+import UsewebText from "@useweb/ui/Text";
 
 export default function Button() {
   return (
     <Wrapper>
-      <Button96Text />
+      <Button88Text />
     </Wrapper>
   );
 }
@@ -37,9 +37,9 @@ const Wrapper = ({ children }) => {
   );
 };
 
-const Button96Text = () => {
+const Button88Text = () => {
   return (
-    <Text
+    <UsewebText
       text={"Choose Plan"}
       sx={{
         color: "rgba(0, 31, 69, 1)",

@@ -1,6 +1,6 @@
 import React from "react";
 import Box from "@useweb/ui/Box";
-import Text from "@useweb/ui/Text";
+import UsewebText from "@useweb/ui/Text";
 
 import Logo from "./Logo/Logo";
 
@@ -33,7 +33,7 @@ const Wrapper = ({ children }) => {
 
 const BuildAModernAndCText = () => {
   return (
-    <Text
+    <UsewebText
       text={"Don’t be a player, be a creator"}
       sx={{
         color: "rgba(255, 255, 255, 1)",

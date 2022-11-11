@@ -1,6 +1,6 @@
 import React from "react";
 import MuiButton from "@useweb/ui/Button";
-import Text from "@useweb/ui/Text";
+import UsewebText from "@useweb/ui/Text";
 
 export default function Button() {
   return (
@@ -39,7 +39,7 @@ const Wrapper = ({ children }) => {
 
 const LabelText = () => {
   return (
-    <Text
+    <UsewebText
       text={"Dashboard"}
       sx={{
         color: "rgba(0, 31, 69, 1)",

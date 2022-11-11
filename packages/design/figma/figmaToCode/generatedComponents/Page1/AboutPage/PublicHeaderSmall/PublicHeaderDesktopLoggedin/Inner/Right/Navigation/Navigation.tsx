@@ -1,13 +1,13 @@
 import React from "react";
 import Box from "@useweb/ui/Box";
-import Text from "@useweb/ui/Text";
+import UsewebText from "@useweb/ui/Text";
 
 export default function Navigation() {
   return (
     <Wrapper>
       <HomeText />
       <PagesText />
-      <Home25Text />
+      <Home15Text />
       <LandingsText />
       <DocsText />
     </Wrapper>
@@ -37,7 +37,7 @@ const Wrapper = ({ children }) => {
 
 const HomeText = () => {
   return (
-    <Text
+    <UsewebText
       text={"Home"}
       sx={{
         color: "rgba(255, 255, 255, 1)",
@@ -53,7 +53,7 @@ const HomeText = () => {
 
 const PagesText = () => {
   return (
-    <Text
+    <UsewebText
       text={"About"}
       sx={{
         color: "rgba(255, 255, 255, 1)",
@@ -67,9 +67,9 @@ const PagesText = () => {
   );
 };
 
-const Home25Text = () => {
+const Home15Text = () => {
   return (
-    <Text
+    <UsewebText
       text={"Student Games"}
       sx={{
         color: "rgba(255, 255, 255, 1)",
@@ -85,7 +85,7 @@ const Home25Text = () => {
 
 const LandingsText = () => {
   return (
-    <Text
+    <UsewebText
       text={"Pricing"}
       sx={{
         color: "rgba(255, 255, 255, 1)",
@@ -101,7 +101,7 @@ const LandingsText = () => {
 
 const DocsText = () => {
   return (
-    <Text
+    <UsewebText
       text={"Support"}
       sx={{
         color: "rgba(255, 255, 255, 1)",

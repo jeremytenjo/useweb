@@ -1,6 +1,6 @@
 import React from "react";
 import Box from "@useweb/ui/Box";
-import Text from "@useweb/ui/Text";
+import UsewebText from "@useweb/ui/Text";
 
 import SettingsDropdown from "./SettingsDropdown/SettingsDropdown";
 import Form from "./Form/Form";
@@ -39,7 +39,7 @@ const Wrapper = ({ children }) => {
 
 const SettingsText = () => {
   return (
-    <Text
+    <UsewebText
       text={"Settings"}
       sx={{
         color: "rgba(255, 255, 255, 1)",

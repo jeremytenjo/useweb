@@ -1,6 +1,6 @@
 import React from "react";
 import Box from "@useweb/ui/Box";
-import Text from "@useweb/ui/Text";
+import UsewebText from "@useweb/ui/Text";
 
 export default function Header() {
   return (
@@ -30,7 +30,7 @@ const Wrapper = ({ children }) => {
 
 const YouAreCurrentlyOnTheText = () => {
   return (
-    <Text
+    <UsewebText
       text={"You are currently on the Individual plan"}
       sx={{
         color: "rgba(255, 255, 255, 1)",

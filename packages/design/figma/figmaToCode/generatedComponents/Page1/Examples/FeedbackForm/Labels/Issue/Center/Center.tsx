@@ -1,6 +1,6 @@
 import React from "react";
 import Box from "@useweb/ui/Box";
-import Text from "@useweb/ui/Text";
+import UsewebText from "@useweb/ui/Text";
 
 import IconIssueIcon from "./IconIssue/IconIssue";
 
@@ -41,7 +41,7 @@ const Wrapper = ({ children }) => {
 
 const TitleText = () => {
   return (
-    <Text
+    <UsewebText
       text={"Issue"}
       sx={{
         color: "rgba(74, 85, 104, 1)",

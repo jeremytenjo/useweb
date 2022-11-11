@@ -1,6 +1,6 @@
 import React from "react";
 import MuiButton from "@useweb/ui/Button";
-import Text from "@useweb/ui/Text";
+import UsewebText from "@useweb/ui/Text";
 
 import KeyboardArrowRight from "./KeyboardArrowRight/KeyboardArrowRight";
 
@@ -38,7 +38,7 @@ const Wrapper = ({ children }) => {
 
 const NextText = () => {
   return (
-    <Text
+    <UsewebText
       text={"Next"}
       sx={{
         color: "rgba(19, 50, 64, 1)",

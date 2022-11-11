@@ -1,6 +1,6 @@
 import React from "react";
 import Box from "@useweb/ui/Box";
-import Text from "@useweb/ui/Text";
+import UsewebText from "@useweb/ui/Text";
 
 export default function Header() {
   return (
@@ -30,7 +30,7 @@ const Wrapper = ({ children }) => {
 
 const SimplePricingNoHiddeText = () => {
   return (
-    <Text
+    <UsewebText
       text={"Simple Pricing. No Hidden Fees. Great courses for your success."}
       sx={{
         color: "rgba(255, 255, 255, 1)",

@@ -1,6 +1,6 @@
 import React from "react";
 import Box from "@useweb/ui/Box";
-import Text from "@useweb/ui/Text";
+import UsewebText from "@useweb/ui/Text";
 
 import Button from "./Button/Button";
 
@@ -33,7 +33,7 @@ const Wrapper = ({ children }) => {
 
 const WelcomeToSplitBrickEText = () => {
   return (
-    <Text
+    <UsewebText
       text={
         "Welcome to SplitBrick, enhance your skills with best Online coursesYou can start and finish one of these popular courses in under a day – for free! Check out the list below.. Take the course for freeNeque convallis a cras semper auctor. Libero id faucibus nisl tincidunt egetnvallis a cras semper auctonvallis a cras semper aucto. Neque convallis a cras semper auctor. Liberoe convallis a cras semper atincidunt egetnval"
       }

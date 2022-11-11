@@ -1,6 +1,6 @@
 import React from "react";
 import Box from "@useweb/ui/Box";
-import Text from "@useweb/ui/Text";
+import UsewebText from "@useweb/ui/Text";
 
 import FillSystemCheckDoubleFill from "./FillSystemCheckDoubleFill/FillSystemCheckDoubleFill";
 
@@ -33,7 +33,7 @@ const Wrapper = ({ children }) => {
 
 const SupportSystemText = () => {
   return (
-    <Text
+    <UsewebText
       text={"1 Support System"}
       sx={{
         color: "rgba(0, 31, 69, 1)",

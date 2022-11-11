@@ -1,6 +1,6 @@
 import React from "react";
 import Box from "@useweb/ui/Box";
-import Text from "@useweb/ui/Text";
+import UsewebText from "@useweb/ui/Text";
 
 export default function Footer() {
   return (
@@ -36,7 +36,7 @@ const Wrapper = ({ children }) => {
 
 const WidgetByFirstClassFeText = () => {
   return (
-    <Text
+    <UsewebText
       text={"Widget by First Class Feedback"}
       sx={{
         color: "rgba(0, 0, 0, 1)",

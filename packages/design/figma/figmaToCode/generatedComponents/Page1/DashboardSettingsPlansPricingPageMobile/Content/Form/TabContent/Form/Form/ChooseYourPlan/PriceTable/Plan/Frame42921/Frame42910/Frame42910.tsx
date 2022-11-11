@@ -1,6 +1,6 @@
 import React from "react";
 import Box from "@useweb/ui/Box";
-import Text from "@useweb/ui/Text";
+import UsewebText from "@useweb/ui/Text";
 
 import FillSystemCheckDoubleFill from "./FillSystemCheckDoubleFill/FillSystemCheckDoubleFill";
 
@@ -33,7 +33,7 @@ const Wrapper = ({ children }) => {
 
 const PdfAccessSosmedText = () => {
   return (
-    <Text
+    <UsewebText
       text={"2 PDF Access Sosmed"}
       sx={{
         color: "rgba(0, 31, 69, 1)",

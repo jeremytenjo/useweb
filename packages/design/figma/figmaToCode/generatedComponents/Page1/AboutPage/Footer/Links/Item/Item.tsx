@@ -1,6 +1,6 @@
 import React from "react";
 import Box from "@useweb/ui/Box";
-import Text from "@useweb/ui/Text";
+import UsewebText from "@useweb/ui/Text";
 
 export default function Item() {
   return (
@@ -43,7 +43,7 @@ const Base = () => {
 };
 const CompanyText = () => {
   return (
-    <Text
+    <UsewebText
       text={"Company"}
       sx={{
         color: "rgba(255, 255, 255, 1)",
@@ -59,7 +59,7 @@ const CompanyText = () => {
 
 const PrivacyPolicyText = () => {
   return (
-    <Text
+    <UsewebText
       text={"Privacy Policy"}
       sx={{
         color: "rgba(255, 255, 255, 1)",
@@ -75,7 +75,7 @@ const PrivacyPolicyText = () => {
 
 const TermsText = () => {
   return (
-    <Text
+    <UsewebText
       text={"Terms"}
       sx={{
         color: "rgba(255, 255, 255, 1)",
@@ -91,7 +91,7 @@ const TermsText = () => {
 
 const AboutText = () => {
   return (
-    <Text
+    <UsewebText
       text={"About"}
       sx={{
         color: "rgba(255, 255, 255, 1)",

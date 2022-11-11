@@ -1,6 +1,6 @@
 import React from "react";
 import Box from "@useweb/ui/Box";
-import Text from "@useweb/ui/Text";
+import UsewebText from "@useweb/ui/Text";
 
 import Links from "./Links/Links";
 import BrickBackground from "./BrickBackground/BrickBackground";
@@ -38,7 +38,7 @@ const Wrapper = ({ children }) => {
 
 const SplitBrickAcademyAllText = () => {
   return (
-    <Text
+    <UsewebText
       text={"@ 2022 SplitBrick Academy . All rights reserved."}
       sx={{
         color: "rgba(255, 255, 255, 1)",

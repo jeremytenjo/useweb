@@ -1,6 +1,6 @@
 import React from "react";
 import Box from "@useweb/ui/Box";
-import Text from "@useweb/ui/Text";
+import UsewebText from "@useweb/ui/Text";
 
 export default function NameCompany() {
   return (
@@ -31,7 +31,7 @@ const Wrapper = ({ children }) => {
 
 const EstherHillsText = () => {
   return (
-    <Text
+    <UsewebText
       text={"Emma Willa"}
       sx={{
         color: "rgba(24, 45, 153, 1)",

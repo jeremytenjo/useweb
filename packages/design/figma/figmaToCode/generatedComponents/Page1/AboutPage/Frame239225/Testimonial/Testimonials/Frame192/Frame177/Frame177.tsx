@@ -1,6 +1,6 @@
 import React from "react";
 import Box from "@useweb/ui/Box";
-import Text from "@useweb/ui/Text";
+import UsewebText from "@useweb/ui/Text";
 
 export default function Frame177() {
   return (
@@ -33,7 +33,7 @@ const Wrapper = ({ children }) => {
 
 const OurCustomerFeedbackText = () => {
   return (
-    <Text
+    <UsewebText
       text={"Our Customer Feedback"}
       sx={{
         color: "rgba(0, 31, 69, 1)",
@@ -49,7 +49,7 @@ const OurCustomerFeedbackText = () => {
 
 const DonTTakeOurWordForItText = () => {
   return (
-    <Text
+    <UsewebText
       text={"Don’t take our word for it. Trust our customers"}
       sx={{
         color: "rgba(0, 31, 69, 1)",

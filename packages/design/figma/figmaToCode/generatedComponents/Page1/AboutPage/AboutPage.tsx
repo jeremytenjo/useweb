@@ -1,6 +1,6 @@
 import React from "react";
 import Box from "@useweb/ui/Box";
-import Text from "@useweb/ui/Text";
+import UsewebText from "@useweb/ui/Text";
 
 import PublicHeaderSmall from "./PublicHeaderSmall/PublicHeaderSmall";
 import Frame239225 from "./Frame239225/Frame239225";
@@ -37,7 +37,7 @@ const Wrapper = ({ children }) => {
 
 const WhatTheySayAboutText = () => {
   return (
-    <Text
+    <UsewebText
       text={"About Us"}
       sx={{
         color: "rgba(0, 31, 69, 1)",
@@ -53,7 +53,7 @@ const WhatTheySayAboutText = () => {
 
 const WeReOnAMissionToDeliText = () => {
   return (
-    <Text
+    <UsewebText
       text={"We’re on a mission to deliver engaging, curated courses."}
       sx={{
         color: "rgba(0, 0, 0, 1)",
