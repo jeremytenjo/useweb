@@ -18,9 +18,8 @@ export default async function getChildrenComponents(props: GetChildrenComponents
       const isIcon = child.type === 'VECTOR'
       const isText = child.type === 'TEXT'
       const isShape = child.type === 'RECTANGLE' || child.type === 'ELLIPSE'
-      const childNameUpper = sanitizeComponentName({
-        name: changeCase.capitalCase(child.name).replace(/\s/g, ''),
-      })
+      const childNameUpper = changeCase.capitalCase(child.name).replace(/\s/g, '')
+
       const childName = `${childNameUpper}${isIcon ? 'Icon' : isText ? 'Text' : ''}`
       const isContainerWithChildren = Boolean(child?.children?.length)
 
@@ -57,18 +56,19 @@ export default async function getChildrenComponents(props: GetChildrenComponents
       if (!isContainerWithChildren) {
         // Text
         if (isText) {
+          const sanitizedChildName = sanitizeComponentName({ name: childName })
           if (!npmPackageImports.includes(`import Text from '@useweb/ui/Text'`)) {
             npmPackageImports += `import Text from '@useweb/ui/Text'\n`
           }
 
           localComps += `
-  const ${childName} = () => {
+  const ${sanitizedChildName} = () => {
     return <Text text={"${child.characters.replace(/\n/g, '').trim()}"} sx={${
             childStyles.string
           }} />
   }
   `
-          comp += `<${childName} />`
+          comp += `<${sanitizedChildName} />`
         }
 
         // Shapes

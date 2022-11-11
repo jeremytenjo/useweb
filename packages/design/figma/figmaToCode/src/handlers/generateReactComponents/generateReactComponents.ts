@@ -3,7 +3,6 @@ import * as changeCase from 'change-case'
 import createFile from '../../utils/createFile.js'
 import { type GlobalDataProps } from '../../index.js'
 import log from '../../../../../../../devtools/utils/log.js'
-import sanitizeComponentName from '../../utils/sanitizeComponentName/sanitizeComponentName.js'
 
 import getComponentStyles from './handlers/getComponentStyles/getComponentStyles.js'
 import getSVGContent from './handlers/getSVGContent/getSVGContent.js'
@@ -48,12 +47,11 @@ export default async function generateReactComponents(
 }
 
 const createComponentFile = async (props: GenerateReactComponentProps) => {
-  const componentNameUpper = sanitizeComponentName({
-    name: changeCase.capitalCase(props.figmaNode.name).replace(/\s/g, ''),
-  })
-  const componentNameNoCase = sanitizeComponentName({
-    name: changeCase.noCase(componentNameUpper),
-  })
+  const componentNameUpper = changeCase
+    .capitalCase(props.figmaNode.name)
+    .replace(/\s/g, '')
+
+  const componentNameNoCase = changeCase.noCase(componentNameUpper)
 
   const sx = await getComponentStyles({
     figmaNode: props.figmaNode,
