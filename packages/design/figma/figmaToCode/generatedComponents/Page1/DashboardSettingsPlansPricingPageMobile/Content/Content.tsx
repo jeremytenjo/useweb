@@ -43,7 +43,6 @@ const SettingsText = () => {
       text={'Settings'}
       sx={{
         color: 'rgba(255, 255, 255, 1)',
-        backgroundColor: 'rgba(255, 255, 255, 1)',
         fontWeight: 700,
         fontSize: 22,
         textAlign: 'TOP',

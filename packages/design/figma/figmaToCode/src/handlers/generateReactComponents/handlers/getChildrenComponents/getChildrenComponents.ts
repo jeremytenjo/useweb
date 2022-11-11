@@ -4,6 +4,7 @@ import { type GlobalDataProps } from '../../../../index.js'
 import getImageFromImageRef from '../../../../utils/figma/figmaApi/getImageFromImageRef/getImageFromImageRef.js'
 import sanitizeComponentName from '../../../../utils/sanitizeComponentName/sanitizeComponentName.js'
 import getComponentStyles from '../getComponentStyles/getComponentStyles.js'
+import getIsShape from '../../../../utils/figma/getIsShape/getIsShape.js'
 
 export type GetChildrenComponentsProps = {
   figmaNode: any
@@ -23,12 +24,7 @@ export default async function getChildrenComponents(props: GetChildrenComponents
     for (const [index, child] of props.figmaNode?.children.entries()) {
       const isIcon = child.type === 'VECTOR'
       const isText = child.type === 'TEXT'
-      const isShape =
-        child.type === 'RECTANGLE' ||
-        child.type === 'ELLIPSE' ||
-        child.type === 'LINE' ||
-        child.type === 'STAR' ||
-        child.type === 'REGULAR_POLYGON'
+      const isShape = getIsShape({ type: child.type })
       const childNameUpper = changeCase.capitalCase(child.name).replace(/\s/g, '')
 
       const childName = `${childNameUpper}${isIcon ? 'Icon' : ''}`

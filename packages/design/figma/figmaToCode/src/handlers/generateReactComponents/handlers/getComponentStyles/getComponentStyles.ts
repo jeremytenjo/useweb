@@ -1,11 +1,13 @@
 import getRgbaFromObject from '../../../../utils/figma/getRgbaFromObject/getRgbaFromObject.js'
 import getLinearGradientFromFill from '../../../../utils/figma/getLinearGradientFromFill/getLinearGradientFromFill.js'
 import getIsContainer from '../../../../utils/getIsContainer/getIsContainer.js'
+import type FigmaNodesTypes from '../../../../data/FigmaNodesTypes.js'
+import getIsShape from '../../../../utils/figma/getIsShape/getIsShape.js'
 
 export type GetComponentStylesProps = {
   figmaNode: any
   parentComponent: any
-  type: 'FRAME' | 'VECTOR' | 'TEXT' | 'GROUP' | 'INSTANCE' | 'RECTANGLE' | 'ELLIPSE'
+  type: FigmaNodesTypes
 }
 
 export type GetComponentStylesReturn = {
@@ -19,6 +21,7 @@ export default async function getComponentStyles(
   const componentStyles: any = {}
 
   const isContainer = getIsContainer({ type: props.type })
+  const isShape = getIsShape({ type: props.type })
 
   if (isContainer) {
     componentStyles.display = 'grid'
@@ -141,7 +144,7 @@ export default async function getComponentStyles(
           componentStyles.color = getRgbaFromObject(fillStyle.color).css
         }
 
-        if (props.type !== 'VECTOR') {
+        if (isShape) {
           if (fillStyle.type === 'GRADIENT_LINEAR') {
             componentStyles.background = getLinearGradientFromFill({
               gradientHandlePositions: fillStyle.gradientHandlePositions,

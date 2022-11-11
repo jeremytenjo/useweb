@@ -39,7 +39,6 @@ const DocsText = () => {
       text={'Login'}
       sx={{
         color: 'rgba(255, 255, 255, 1)',
-        backgroundColor: 'rgba(255, 255, 255, 1)',
         fontWeight: 500,
         fontSize: 16,
         textAlign: 'TOP',

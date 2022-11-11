@@ -42,7 +42,6 @@ const NextText = () => {
       text={'Next'}
       sx={{
         color: 'rgba(19, 50, 64, 1)',
-        backgroundColor: 'rgba(19, 50, 64, 1)',
         fontWeight: 600,
         fontSize: 16.537500381469727,
         textAlign: 'TOP',

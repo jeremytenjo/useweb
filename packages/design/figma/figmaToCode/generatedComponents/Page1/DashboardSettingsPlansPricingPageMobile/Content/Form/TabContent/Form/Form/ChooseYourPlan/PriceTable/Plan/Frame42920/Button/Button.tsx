@@ -19,8 +19,8 @@ const Wrapper = ({ children }) => {
         width: '236.61px',
         height: '41.79px',
         color: 'rgba(154, 252, 205, 1)',
-        backgroundColor: 'rgba(154, 252, 205, 1)',
         borderRadius: '5.197182655334473px',
+        backgroundColor: 'rgba(154, 252, 205, 1)',
         gridAutoFlow: 'column',
         gridGap: '6.929576873779297px',
         justifyContent: 'center',
@@ -43,7 +43,6 @@ const Button0Text = () => {
       text={'Choose Plan'}
       sx={{
         color: 'rgba(0, 31, 69, 1)',
-        backgroundColor: 'rgba(0, 31, 69, 1)',
         fontWeight: 500,
         fontSize: 12.12675952911377,
         textAlign: 'CENTER',

@@ -19,8 +19,8 @@ const Wrapper = ({ children }) => {
         width: '273px',
         height: '44px',
         color: 'rgba(154, 252, 205, 1)',
-        backgroundColor: 'rgba(154, 252, 205, 1)',
         borderRadius: '6.409999847412109px',
+        backgroundColor: 'rgba(154, 252, 205, 1)',
         gridAutoFlow: 'column',
         justifyContent: 'center',
         alignItems: 'center',
@@ -42,7 +42,6 @@ const Button0Text = () => {
       text={'Start Creating'}
       sx={{
         color: 'rgba(0, 31, 69, 1)',
-        backgroundColor: 'rgba(0, 31, 69, 1)',
         fontWeight: 500,
         fontSize: 14,
         textAlign: 'CENTER',

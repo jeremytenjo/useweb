@@ -19,8 +19,8 @@ const Wrapper = ({ children }) => {
         width: '155px',
         height: '50px',
         color: 'rgba(154, 252, 205, 1)',
-        backgroundColor: 'rgba(154, 252, 205, 1)',
         borderRadius: '20px',
+        backgroundColor: 'rgba(154, 252, 205, 1)',
         gridAutoFlow: 'column',
         gridGap: '10px',
         justifyContent: 'center',
@@ -43,7 +43,6 @@ const LabelText = () => {
       text={'Start Creating'}
       sx={{
         color: 'rgba(0, 31, 69, 1)',
-        backgroundColor: 'rgba(0, 31, 69, 1)',
         fontWeight: 500,
         fontSize: 16,
         textAlign: 'TOP',

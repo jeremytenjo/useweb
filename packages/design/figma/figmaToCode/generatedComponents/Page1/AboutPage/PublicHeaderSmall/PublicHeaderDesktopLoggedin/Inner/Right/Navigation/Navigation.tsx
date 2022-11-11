@@ -41,7 +41,6 @@ const HomeText = () => {
       text={'Home'}
       sx={{
         color: 'rgba(255, 255, 255, 1)',
-        backgroundColor: 'rgba(255, 255, 255, 1)',
         fontWeight: 500,
         fontSize: 16,
         textAlign: 'TOP',
@@ -58,7 +57,6 @@ const PagesText = () => {
       text={'About'}
       sx={{
         color: 'rgba(255, 255, 255, 1)',
-        backgroundColor: 'rgba(255, 255, 255, 1)',
         fontWeight: 500,
         fontSize: 16,
         textAlign: 'TOP',
@@ -75,7 +73,6 @@ const Home2Text = () => {
       text={'Student Games'}
       sx={{
         color: 'rgba(255, 255, 255, 1)',
-        backgroundColor: 'rgba(255, 255, 255, 1)',
         fontWeight: 500,
         fontSize: 16,
         textAlign: 'TOP',
@@ -92,7 +89,6 @@ const LandingsText = () => {
       text={'Pricing'}
       sx={{
         color: 'rgba(255, 255, 255, 1)',
-        backgroundColor: 'rgba(255, 255, 255, 1)',
         fontWeight: 500,
         fontSize: 16,
         textAlign: 'TOP',
@@ -109,7 +105,6 @@ const DocsText = () => {
       text={'Support'}
       sx={{
         color: 'rgba(255, 255, 255, 1)',
-        backgroundColor: 'rgba(255, 255, 255, 1)',
         fontWeight: 500,
         fontSize: 16,
         textAlign: 'TOP',

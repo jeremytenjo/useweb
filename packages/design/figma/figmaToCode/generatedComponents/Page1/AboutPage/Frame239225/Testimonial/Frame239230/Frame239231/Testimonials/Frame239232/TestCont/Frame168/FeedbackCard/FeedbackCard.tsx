@@ -22,8 +22,8 @@ const Wrapper = ({ children }) => {
         width: '502px',
         height: '288px',
         color: 'rgba(255, 255, 255, 1)',
-        backgroundColor: 'rgba(255, 255, 255, 1)',
         borderRadius: '10px',
+        backgroundColor: 'rgba(255, 255, 255, 1)',
         gridAutoFlow: 'row',
         gridGap: '24px',
         paddingLeft: '40px',
@@ -45,7 +45,6 @@ const OmnisTotamMolestiaeDText = () => {
       }
       sx={{
         color: 'rgba(32, 32, 32, 1)',
-        backgroundColor: 'rgba(32, 32, 32, 1)',
         fontWeight: 400,
         fontSize: 16,
         textAlign: 'TOP',

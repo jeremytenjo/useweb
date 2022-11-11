@@ -23,8 +23,8 @@ const Wrapper = ({ children }) => {
         width: '39.73px',
         height: '41.38px',
         color: 'rgba(255, 255, 255, 1)',
-        backgroundColor: 'rgba(255, 255, 255, 0)',
         borderRadius: '9.852216720581055px',
+        backgroundColor: 'rgba(255, 255, 255, 0)',
       }}
       name='menu button'
     >

@@ -38,7 +38,6 @@ const Text = () => {
       text={'$5,000'}
       sx={{
         color: 'rgba(0, 31, 69, 1)',
-        backgroundColor: 'rgba(0, 31, 69, 1)',
         fontWeight: 700,
         fontSize: 38.112674713134766,
         textAlign: 'TOP',
@@ -62,7 +61,6 @@ const IntroText = () => {
       text={'Month'}
       sx={{
         color: 'rgba(0, 31, 69, 1)',
-        backgroundColor: 'rgba(0, 31, 69, 1)',
         fontWeight: 400,
         fontSize: 13.859153747558594,
         textAlign: 'TOP',

@@ -52,7 +52,6 @@ const GrowText = () => {
       text={'Grow'}
       sx={{
         color: 'rgba(24, 45, 153, 1)',
-        backgroundColor: 'rgba(24, 45, 153, 1)',
         fontWeight: 700,
         fontSize: 21.492538452148438,
         textAlign: 'TOP',
@@ -94,7 +93,6 @@ const LearnHowToAdvertiseAText = () => {
       text={'Learn how to advertise and market your game to get players!'}
       sx={{
         color: 'rgba(124, 123, 144, 1)',
-        backgroundColor: 'rgba(124, 123, 144, 1)',
         fontWeight: 600,
         fontSize: 16.119403839111328,
         textAlign: 'TOP',

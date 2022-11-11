@@ -39,7 +39,6 @@ const ForMostBusinessesText = () => {
       }
       sx={{
         color: 'rgba(60, 67, 83, 1)',
-        backgroundColor: 'rgba(60, 67, 83, 1)',
         fontWeight: 400,
         fontSize: 14,
         textAlign: 'TOP',

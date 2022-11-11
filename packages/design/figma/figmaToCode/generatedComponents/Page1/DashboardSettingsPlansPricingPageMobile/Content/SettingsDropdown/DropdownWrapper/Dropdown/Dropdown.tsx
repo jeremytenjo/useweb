@@ -21,8 +21,6 @@ const Wrapper = ({ children }) => {
         display: 'grid',
         width: '321px',
         height: '42.59px',
-        background:
-          'linear-gradient(0deg, rgba(0, 56, 125, 1) 0%, rgba(0, 56, 125, 0) 100%)',
         borderRadius: '6.703742980957031px',
         backgroundColor: 'rgba(0, 0, 0, 0)',
         gridAutoFlow: 'column',
@@ -45,7 +43,6 @@ const LabelText = () => {
       text={'Plans & Pricing'}
       sx={{
         color: 'rgba(255, 255, 255, 1)',
-        backgroundColor: 'rgba(255, 255, 255, 1)',
         fontWeight: 500,
         fontSize: 15,
         textAlign: 'TOP',
