@@ -30,6 +30,7 @@ const Wrapper = ({ children }) => {
         paddingTop: "13px",
         paddingBottom: "13px",
       }}
+      name="button"
     >
       {children}
     </MuiButton>
