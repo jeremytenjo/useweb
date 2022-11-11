@@ -42,7 +42,7 @@ const Image = () => {
       }}
     >
       <Image
-        src="https://s3-alpha-sig.figma.com/img/5479/7eb7/3965ae1db1be6b752a21cfa1be540f86?Expires=1668988800&Signature=fKAvzmGoOknHj-yLuzY-2ZD7QDQVi0kQEsjDxNiUGsJFLXWyH-6YAGd8DhK~yK~VwD5BcbuqeslPLKNOh9U1u8eD8G5LEJLm9mShCL6zQugyw4NfG4jpJKvRIaGytBnWgc6qS7yhz0K-BfknyTJhrCg~Fo9D2rpFFBt2avYaLrme6wFu4zuvLlpa1y414k3lSlnuSoyIDTBiBR13-fHCDYtApmzxPtjuZLG4nyaNf7ldMMVIamEJPh7vsqKnirhzVomDPxl52ZayyrGzYt2RbixQtNM~6vbj2HDHtk6a1YHT3gRhFGHDo~AmHb9FmCYWkVJ8FGAW8eMVG-9A7k-4JQ__&Key-Pair-Id=APKAINTVSUGEWH5XD5UA"
+        src="https://s3-alpha-sig.figma.com/img/c210/a521/a2da38325c10379ffc5b1c2c3dfc57f1?Expires=1668988800&Signature=JyTz5VoWDbhEVy0TdIIvBYARJ1BVRTpTrPh4cZj8yPrQvE9pXqS49~yIki5dRrW8gskRk9foXfjqlwPLP8cGkjs9DcxKzV42MqE1-MrT7aCOVzK69I5Z235yqG0YmhgitYBgO9KjeBHFX0~6LxJxbyQHYJfVXjapJBzv6dTz~Y7UDKOvM5CWio1GKVlx8zjc-fmo81s1StbKAFXm8TTAnFDtHIvlkHe8tY6puyUbeiwDAgEjBeKWdR4caOTRFFtslOmvqcqhr-hus2tZZRHiq8MidD-43Sj2NqvBuKGZXH3QCb33-jWFUY7WbX~7L77fyY9w-i8~nuybLuICFOPy3g__&Key-Pair-Id=APKAINTVSUGEWH5XD5UA"
         width={80}
         height={80}
         alt="Image"

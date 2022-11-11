@@ -16,7 +16,7 @@ const Wrapper = ({ children }) => {
       data-id="NameCompany"
       sx={{
         display: "grid",
-        width: "96px",
+        width: "126px",
         height: "30px",
         backgroundColor: "rgba(0, 0, 0, 0)",
         gridAutoFlow: "row",
@@ -32,7 +32,7 @@ const Wrapper = ({ children }) => {
 const EstherHillsText = () => {
   return (
     <Text
-      text={"Jake You"}
+      text={"Emma Willa"}
       sx={{
         color: "rgba(24, 45, 153, 1)",
         fontWeight: 800,
