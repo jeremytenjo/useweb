@@ -153,10 +153,6 @@ export default async function getComponentStyles(
             componentStyles.backgroundColor = getRgbaFromObject(fillStyle.color).css
           }
         }
-
-        if (props.figmaNode.name === 'Rectangle 731') {
-          console.log(fillStyle)
-        }
       })
     }
   }
