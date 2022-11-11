@@ -2,7 +2,6 @@ import * as changeCase from 'change-case'
 
 import { type GlobalDataProps } from '../../../../index.js'
 import getImageFromImageRef from '../../../../utils/figma/figmaApi/getImageFromImageRef/getImageFromImageRef.js'
-import getRandomNumber from '../../../../utils/getRandomNumber/getRandomNumber.js'
 import sanitizeComponentName from '../../../../utils/sanitizeComponentName/sanitizeComponentName.js'
 import getComponentStyles from '../getComponentStyles/getComponentStyles.js'
 
