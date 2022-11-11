@@ -46,7 +46,7 @@ export default function PixelPerfect(props: PixelPerfectProps) {
 
   const wrapperStyles: PixelPerfectProps['sx'] = {
     opacity: '0.2',
-    position: 'fixed',
+    position: 'absolute',
     pointerEvents: 'none',
     userSelect: 'none',
     zIndex: 2,

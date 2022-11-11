@@ -16,7 +16,7 @@
   },
   "devDependencies": {
     "@useweb/compiler": "2.7.0",
-    "@useweb/pixel-perfect": "6.0.5",
+    "@useweb/pixel-perfect": "6.0.6",
     "@useweb/ui": "5.4.6",
     "dotenv": "16.0.2",
     "next": "12.3.3"
