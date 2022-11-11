@@ -44,7 +44,7 @@ export default async function getSVGContent(props: GetSvgContentProps) {
     return svgContent
   } catch (error) {
     console.log(
-      `Error creating icon: ${props.figmaNode.name} - ${props.globalData.figmaFileUrl}?node-id=${props.figmaNode.id}`,
+      `Error creating icon: ${props.figmaNode.name} - ${props.globalData.figmaFileUrl}?node-id=${props.figmaNode.id} - ${error}`,
     )
 
     const svgContent = `import React from 'react'

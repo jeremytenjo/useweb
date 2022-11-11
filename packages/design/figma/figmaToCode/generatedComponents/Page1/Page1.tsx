@@ -3,12 +3,14 @@ import Box from "@useweb/ui/Box";
 
 import HomePage from "./HomePage/HomePage";
 import Examples from "./Examples/Examples";
+import AboutPage from "./AboutPage/AboutPage";
 
 export default function Page1() {
   return (
     <Wrapper>
       <HomePage />
       <Examples />
+      <AboutPage />
     </Wrapper>
   );
 }
