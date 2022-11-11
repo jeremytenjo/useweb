@@ -21,7 +21,7 @@ export const Rectangle731 = {
           assets={[
             {
               width: 0,
-              url: "https://figma-alpha-api.s3.us-west-2.amazonaws.com/images/9cc20c74-6054-4b6c-8a76-d44c906c348f",
+              url: "https://figma-alpha-api.s3.us-west-2.amazonaws.com/images/2630d83c-f8bc-4089-a854-0fc0c3369609",
             },
           ]}
         />

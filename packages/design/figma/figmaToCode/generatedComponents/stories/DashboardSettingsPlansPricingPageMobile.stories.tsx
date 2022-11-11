@@ -21,7 +21,7 @@ export const DashboardSettingsPlansPricingPageMobile = {
           assets={[
             {
               width: 0,
-              url: "https://figma-alpha-api.s3.us-west-2.amazonaws.com/images/87444fdc-3ed8-40bd-b873-410e53e8ed3d",
+              url: "https://figma-alpha-api.s3.us-west-2.amazonaws.com/images/cda06e56-886a-436f-a0d2-e903fcaf3091",
             },
           ]}
         />

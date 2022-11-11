@@ -38,7 +38,7 @@ const ForMostBusinessesText = () => {
         "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Mauris nulla tellus"
       }
       sx={{
-        color: "rgba(255, 255, 255, 1)",
+        color: "rgba(60, 67, 83, 1)",
         fontWeight: 400,
         fontSize: 14,
         textAlign: "TOP",

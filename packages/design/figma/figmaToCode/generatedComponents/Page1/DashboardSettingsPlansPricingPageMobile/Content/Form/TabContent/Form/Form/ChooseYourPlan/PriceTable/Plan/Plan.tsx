@@ -3,7 +3,7 @@ import Box from "@useweb/ui/Box";
 
 import Frame42913 from "./Frame42913/Frame42913";
 import Frame42920 from "./Frame42920/Frame42920";
-import Frame42914 from "./Frame42914/Frame42914";
+import Frame42921 from "./Frame42921/Frame42921";
 
 export default function Plan() {
   return (
@@ -11,7 +11,7 @@ export default function Plan() {
       <Frame42913 />
       <Frame42920 />
       <Line253 />
-      <Frame42914 />
+      <Frame42921 />
     </Wrapper>
   );
 }
@@ -22,12 +22,11 @@ const Wrapper = ({ children }) => {
       data-id="Plan"
       sx={{
         display: "grid",
-        width: "304px",
-        height: "383px",
-        background:
-          "linear-gradient(0deg, rgba(3, 61, 134, 1) 0%, rgba(61, 129, 232, 1) 100%)",
+        width: "304.9px",
+        height: "457.35px",
+        color: "rgba(255, 255, 255, 1)",
         borderRadius: "10.394365310668945px",
-        backgroundColor: "rgba(0, 0, 0, 0)",
+        backgroundColor: "rgba(255, 255, 255, 1)",
         gridAutoFlow: "row",
         gridGap: "20.78873062133789px",
         paddingLeft: "34.647884368896484px",
