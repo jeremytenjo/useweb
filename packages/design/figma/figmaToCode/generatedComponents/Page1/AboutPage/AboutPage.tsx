@@ -54,7 +54,7 @@ const WhatTheySayAboutText = () => {
 const WeReOnAMissionToDeliText = () => {
   return (
     <UsewebText
-      text={"We’re on a mission to deliver engaging, curated courses."}
+      text={"Were on a mission to deliver engaging, curated courses."}
       sx={{
         color: "rgba(0, 0, 0, 1)",
         fontWeight: 700,

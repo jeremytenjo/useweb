@@ -16,19 +16,19 @@ const Wrapper = ({ children }) => {
       data-id="Button"
       sx={{
         display: "grid",
-        width: "236.61px",
-        height: "41.79px",
-        color: "rgba(154, 252, 205, 1)",
-        borderRadius: "5.197182655334473px",
-        backgroundColor: "rgba(154, 252, 205, 1)",
+        width: "235.7px",
+        height: "33px",
+        color: "rgba(255, 187, 187, 1)",
+        borderRadius: "6.409999847412109px",
+        backgroundColor: "rgba(255, 187, 187, 1)",
         gridAutoFlow: "column",
-        gridGap: "6.929576873779297px",
+        gridGap: "10px",
         justifyContent: "center",
         alignItems: "center",
-        paddingLeft: "20.78873062133789px",
-        paddingRight: "20.78873062133789px",
-        paddingTop: "10.394365310668945px",
-        paddingBottom: "10.394365310668945px",
+        paddingLeft: "69px",
+        paddingRight: "69px",
+        paddingTop: "6px",
+        paddingBottom: "6px",
       }}
       name="button"
     >
@@ -40,11 +40,11 @@ const Wrapper = ({ children }) => {
 const Button0Text = () => {
   return (
     <UsewebText
-      text={"Choose Plan"}
+      text={"Cancel Plan"}
       sx={{
-        color: "rgba(0, 31, 69, 1)",
+        color: "rgba(58, 0, 0, 1)",
         fontWeight: 500,
-        fontSize: 14,
+        fontSize: 12.0667142868042,
         textAlign: "CENTER",
         fontFamily: "Poppins",
         lineHeight: "20.78873062133789px",

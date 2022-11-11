@@ -50,7 +50,7 @@ const OurCustomerFeedbackText = () => {
 const DonTTakeOurWordForItText = () => {
   return (
     <UsewebText
-      text={"Don’t take our word for it. Trust our customers"}
+      text={"Dont take our word for it. Trust our customers"}
       sx={{
         color: "rgba(0, 31, 69, 1)",
         fontWeight: 400,

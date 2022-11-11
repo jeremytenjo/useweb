@@ -34,7 +34,7 @@ const Wrapper = ({ children }) => {
 const BuildAModernAndCText = () => {
   return (
     <UsewebText
-      text={"Don’t be a player, be a creator"}
+      text={"Dont be a player, be a creator"}
       sx={{
         color: "rgba(255, 255, 255, 1)",
         fontWeight: 400,
