@@ -92,9 +92,9 @@ export default async function getChildrenComponents(props: GetChildrenComponents
           // image
           if (imageUrl) {
             if (
-              !npmPackageImports.includes(`import ImageComponent from '@useweb/ui/Image'`)
+              !npmPackageImports.includes(`import UsewebImage from '@useweb/ui/Image'`)
             ) {
-              npmPackageImports += `import ImageComponent from '@useweb/ui/Image'\n`
+              npmPackageImports += `import UsewebImage from '@useweb/ui/Image'\n`
             }
 
             localComps += `     
@@ -103,7 +103,7 @@ export default async function getChildrenComponents(props: GetChildrenComponents
       return <Box data-id='${childName}' sx={{
         '& img': ${childStyles.string}
       }}> 
-      <ImageComponent src='${imageUrl}'  width={${childStyles?.raw?.width.replace(
+      <UsewebImage src='${imageUrl}'  width={${childStyles?.raw?.width.replace(
               'px',
               '',
             )}} height={${childStyles?.raw?.height.replace(
