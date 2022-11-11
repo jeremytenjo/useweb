@@ -18,7 +18,7 @@ const Wrapper = ({ children }) => {
       data-id="Frame42918"
       sx={{
         display: "grid",
-        width: "213.69px",
+        width: "198.69px",
         height: "52px",
         backgroundColor: "rgba(0, 0, 0, 0)",
         gridAutoFlow: "column",
@@ -35,9 +35,9 @@ const Wrapper = ({ children }) => {
 const Text = () => {
   return (
     <UsewebText
-      text={"$5,000"}
+      text={"$19.99"}
       sx={{
-        color: "rgba(0, 31, 69, 1)",
+        color: "rgba(255, 255, 255, 1)",
         fontWeight: 700,
         fontSize: 38.112674713134766,
         textAlign: "TOP",
@@ -60,7 +60,7 @@ const IntroText = () => {
     <UsewebText
       text={"Month"}
       sx={{
-        color: "rgba(0, 31, 69, 1)",
+        color: "rgba(255, 255, 255, 1)",
         fontWeight: 400,
         fontSize: 13.859153747558594,
         textAlign: "TOP",

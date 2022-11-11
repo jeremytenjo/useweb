@@ -1,16 +1,14 @@
 import React from "react";
 import Box from "@useweb/ui/Box";
 
-import Hero from "./Hero/Hero";
-import BrickBackground from "./BrickBackground/BrickBackground";
 import PublicHeaderDesktopLoggedin from "./PublicHeaderDesktopLoggedin/PublicHeaderDesktopLoggedin";
+import BrickBackground from "./BrickBackground/BrickBackground";
 
 export default function PublicHeaderSmall() {
   return (
     <Wrapper>
-      <Hero />
-      <BrickBackground />
       <PublicHeaderDesktopLoggedin />
+      <BrickBackground />
     </Wrapper>
   );
 }
@@ -21,9 +19,13 @@ const Wrapper = ({ children }) => {
       data-id="PublicHeaderSmall"
       sx={{
         display: "grid",
-        width: "1920px",
+        position: "relative",
+        width: "1918.67px",
         height: "81.58px",
-        backgroundColor: "rgba(0, 0, 0, 0)",
+        color: "rgba(14, 35, 148, 1)",
+        backgroundColor: "rgba(14, 35, 148, 1)",
+        gridAutoFlow: "row",
+        justifyContent: "center",
       }}
     >
       {children}
