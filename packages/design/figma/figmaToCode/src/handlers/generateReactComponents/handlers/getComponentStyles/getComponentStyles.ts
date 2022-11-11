@@ -50,6 +50,13 @@ export default async function getComponentStyles(
         componentStyles.alignItems =
           styleValue === 'CENTER' ? 'center' : styleValue === 'MAX' ? 'end' : 'start'
       }
+
+      if (props.figmaNode.layoutMode === 'VERTICAL') {
+        componentStyles.alignContent =
+          props.figmaNode.primaryAxisAlignItems === 'SPACE_BETWEEN'
+            ? 'space-between'
+            : 'auto'
+      }
     }
 
     if (key.includes('primaryAxisAlignItems')) {
