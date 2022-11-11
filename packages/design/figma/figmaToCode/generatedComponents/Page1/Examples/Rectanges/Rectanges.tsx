@@ -7,6 +7,7 @@ export default function Rectanges() {
     <Wrapper>
       <ReactangleLinerarGradient />
       <ReactangleImage />
+      <RectangleDropShadow />
     </Wrapper>
   )
 }
@@ -17,7 +18,7 @@ const Wrapper = ({ children }) => {
       data-id='Rectanges'
       sx={{
         display: 'grid',
-        width: '656px',
+        width: '994px',
         height: '143px',
         backgroundColor: 'rgba(0, 0, 0, 0)',
         gridAutoFlow: 'column',
@@ -60,6 +61,24 @@ const ReactangleImage = () => {
         alt='ReactangleImage'
         unoptimized
       />
+    </Box>
+  )
+}
+
+const RectangleDropShadow = () => {
+  return (
+    <Box
+      data-id='RectangleDropShadow'
+      sx={{
+        width: '318px',
+        height: '143px',
+        color: 'rgba(80, 235, 207, 1)',
+        backgroundColor: 'rgba(80, 235, 207, 1)',
+        boxShadow:
+          '0px 0px 22px 2px rgba(238, 162, 48, 0.56),0px 4px 4px 0px rgba(0, 0, 0, 0.25)',
+      }}
+    >
+      RectangleDropShadow
     </Box>
   )
 }

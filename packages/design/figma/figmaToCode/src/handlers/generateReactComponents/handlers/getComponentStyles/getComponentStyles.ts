@@ -4,6 +4,8 @@ import getIsContainer from '../../../../utils/getIsContainer/getIsContainer.js'
 import type FigmaNodesTypes from '../../../../data/FigmaNodesTypes.js'
 import getIsShape from '../../../../utils/figma/getIsShape/getIsShape.js'
 
+import getDropShadow from './utils/getDropShadow/getDropShadow.js'
+
 export type GetComponentStylesProps = {
   figmaNode: any
   parentComponent: any
@@ -131,6 +133,12 @@ export default async function getComponentStyles(
       styleValue.forEach((effectStyle) => {
         if (effectStyle.type === 'BACKGROUND_BLUR') {
           componentStyles.backdropFilter = `blur(${effectStyle.radius / 2}px)`
+        }
+
+        if (effectStyle.type === 'DROP_SHADOW') {
+          if (props.figmaNode.name === 'RectangleDropShadow') {
+            componentStyles.boxShadow = getDropShadow({ effect: styleValue }).css
+          }
         }
       })
     }
