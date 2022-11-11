@@ -3,11 +3,11 @@ import * as changeCase from 'change-case'
 import createFile from '../../utils/createFile.js'
 import { type GlobalDataProps } from '../../index.js'
 import log from '../../../../../../../devtools/utils/log.js'
+import sanitizeComponentName from '../../utils/sanitizeComponentName/sanitizeComponentName.js'
 
 import getComponentStyles from './handlers/getComponentStyles/getComponentStyles.js'
 import getSVGContent from './handlers/getSVGContent/getSVGContent.js'
 import getChildrenComponents from './handlers/getChildrenComponents/getChildrenComponents.js'
-import sanitizeComponentName from '../../utils/sanitizeComponentName/sanitizeComponentName.js'
 
 export type GenerateReactComponentProps = {
   globalData: GlobalDataProps
