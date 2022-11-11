@@ -44,7 +44,7 @@ const Button0Text = () => {
       sx={{
         color: 'rgba(0, 31, 69, 1)',
         fontWeight: 500,
-        fontSize: 14,
+        fontSize: 12.12675952911377,
         textAlign: 'CENTER',
         fontFamily: 'Poppins',
         lineHeight: '20.78873062133789px',

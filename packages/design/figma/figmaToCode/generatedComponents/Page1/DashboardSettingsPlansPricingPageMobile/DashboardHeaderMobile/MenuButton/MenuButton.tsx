@@ -1,12 +1,15 @@
 import React from 'react'
 import MuiButton from '@useweb/ui/Button'
 
-import Frame42 from './Frame42/Frame42'
+import VectorIcon from './Vector/Vector'
 
 export default function MenuButton() {
   return (
     <Wrapper>
-      <Frame42 />
+      <VectorIcon
+        sx={{ width: '29.59px', height: '19.5px', color: 'rgba(255, 255, 255, 1)' }}
+        viewBox='0 0 29.586341857910156 19.5'
+      />
     </Wrapper>
   )
 }
