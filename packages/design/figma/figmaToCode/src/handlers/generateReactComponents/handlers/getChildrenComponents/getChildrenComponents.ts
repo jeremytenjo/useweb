@@ -20,7 +20,7 @@ export default async function getChildrenComponents(props: GetChildrenComponents
       const isShape = child.type === 'RECTANGLE' || child.type === 'ELLIPSE'
       const childNameUpper = changeCase.capitalCase(child.name).replace(/\s/g, '')
 
-      const childName = `${childNameUpper}${isIcon ? 'Icon' : isText ? 'Text' : ''}`
+      const childName = `${childNameUpper}${isIcon ? 'Icon' : ''}`
       const isContainerWithChildren = Boolean(child?.children?.length)
 
       let childStyles = {
@@ -56,10 +56,8 @@ export default async function getChildrenComponents(props: GetChildrenComponents
       if (!isContainerWithChildren) {
         // Text
         if (isText) {
-          const sanitizedChildName = sanitizeComponentName({ name: childName }).substring(
-            0,
-            20,
-          )
+          const sanitizedChildName =
+            sanitizeComponentName({ name: childName }).substring(0, 20) + 'Text'
           if (!npmPackageImports.includes(`import Text from '@useweb/ui/Text'`)) {
             npmPackageImports += `import Text from '@useweb/ui/Text'\n`
           }

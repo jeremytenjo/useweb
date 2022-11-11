@@ -9,7 +9,7 @@ export default function Group2050() {
       <Rectangle704 />
       <GrowText />
       <Rectangle705 />
-      <LearnHowToAdvertiseA />
+      <LearnHowToAdvertiseAText />
     </Wrapper>
   );
 }
@@ -85,7 +85,7 @@ const Rectangle705 = () => {
   );
 };
 
-const LearnHowToAdvertiseA = () => {
+const LearnHowToAdvertiseAText = () => {
   return (
     <Text
       text={"Learn how to advertise and market your game to get players!"}
