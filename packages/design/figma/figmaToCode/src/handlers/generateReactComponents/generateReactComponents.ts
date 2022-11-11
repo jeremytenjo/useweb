@@ -68,8 +68,13 @@ const createComponentFile = async (props: GenerateReactComponentProps) => {
 
   // Container
   if (isContainerWithChildren) {
+    const wrapperComponentImport = componentNameUpper.includes('Button')
+      ? 'Button'
+      : 'Box'
+    const wrapperComponent = componentNameUpper.includes('Button') ? 'MuiButton' : 'Box'
+
     outputComponent = `import React from 'react'
-  import Box from '@useweb/ui/Box'
+  import ${wrapperComponent} from '@useweb/ui/${wrapperComponentImport}'
   ${childrenComponents.npmPackageImports}
 
   ${childrenComponents.localImports}
@@ -80,9 +85,9 @@ const createComponentFile = async (props: GenerateReactComponentProps) => {
   
   const Wrapper = ({ children }) => {
     return (
-      <Box data-id='${componentNameUpper}' sx={${sx.string}}>
+      <${wrapperComponent} data-id='${componentNameUpper}' sx={${sx.string}}>
         {children}
-      </Box>
+      </${wrapperComponent}>
     )
   }
 

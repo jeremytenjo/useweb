@@ -1,5 +1,5 @@
 import React from "react";
-import Box from "@useweb/ui/Box";
+import MuiButton from "@useweb/ui/Button";
 import Text from "@useweb/ui/Text";
 
 export default function Button() {
@@ -12,7 +12,7 @@ export default function Button() {
 
 const Wrapper = ({ children }) => {
   return (
-    <Box
+    <MuiButton
       data-id="Button"
       sx={{
         display: "grid",
@@ -32,7 +32,7 @@ const Wrapper = ({ children }) => {
       }}
     >
       {children}
-    </Box>
+    </MuiButton>
   );
 };
 
