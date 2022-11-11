@@ -1,7 +1,7 @@
 import React from "react";
 import Box from "@useweb/ui/Box";
 import Text from "@useweb/ui/Text";
-import Image from "@useweb/ui/Image";
+import ImageComponent from "@useweb/ui/Image";
 
 export default function Group2049() {
   return (
@@ -74,7 +74,7 @@ const Rectangle707 = () => {
         },
       }}
     >
-      <Image
+      <ImageComponent
         src="https://s3-alpha-sig.figma.com/img/ec60/7dec/74d9c75e16fd3c16cae344729472c266?Expires=1668988800&Signature=H0K4ZxRsvXInB~uUO4qKUH0jJLlPxfZ7DwR~jhm1q68HJ0oZ2ZKw4pYAlXH4m5aMcj0KL6zFI6ybhomIA8gwvOkUd16QqUYFN97P0RRg3gZE9xb2My2N3tdGZJ60EeyEdTYcN6VeTI73tpVOlM28i8bGZaqjGCOO8vZ7a80rGyRsuT3FjkdqDwd3CMX~loOZuz-VArnb3JzJ0eyDImiegdodVIgFJrOz~GOApfnHH-P9cf-0zYncERibj6RdLEg7UoknsVezxCgmNIKOqqca3~5tOALosLk-v-HLZY-YmR9RvRZ5xOQD3OYk0FcxOl2bHWDj1gUPhfgJ7mf16LtREA__&Key-Pair-Id=APKAINTVSUGEWH5XD5UA"
         width={274.93}
         height={231.04}
