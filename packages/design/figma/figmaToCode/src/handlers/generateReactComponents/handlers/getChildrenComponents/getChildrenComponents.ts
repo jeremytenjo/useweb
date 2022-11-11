@@ -2,6 +2,7 @@ import * as changeCase from 'change-case'
 
 import { type GlobalDataProps } from '../../../../index.js'
 import getImageFromImageRef from '../../../../utils/figma/figmaApi/getImageFromImageRef/getImageFromImageRef.js'
+import getRandomNumber from '../../../../utils/getRandomNumber/getRandomNumber.js'
 import sanitizeComponentName from '../../../../utils/sanitizeComponentName/sanitizeComponentName.js'
 import getComponentStyles from '../getComponentStyles/getComponentStyles.js'
 
@@ -12,6 +13,8 @@ export default async function getChildrenComponents(props: GetChildrenComponents
   let localImports = ''
   let comp = ''
   let localComps = ``
+
+  const importedItems: string[] = []
 
   if (props.figmaNode?.children) {
     for (const child of props.figmaNode?.children) {
@@ -56,10 +59,21 @@ export default async function getChildrenComponents(props: GetChildrenComponents
       if (!isContainerWithChildren) {
         // Text
         if (isText) {
+          const uniqueName = importedItems.includes(childName)
+            ? `${childName + getRandomNumber({})}`
+            : childName
           const sanitizedChildName =
-            sanitizeComponentName({ name: childName }).substring(0, 20) + 'Text'
+            sanitizeComponentName({ name: uniqueName }).substring(0, 20) + 'Text'
           if (!npmPackageImports.includes(`import Text from '@useweb/ui/Text'`)) {
             npmPackageImports += `import Text from '@useweb/ui/Text'\n`
+          }
+          if (importedItems.includes(childName)) {
+            console.log({
+              isU: importedItems.includes(childName),
+              childName,
+              uniqueName,
+              sanitizedChildName,
+            })
           }
 
           localComps += `
@@ -70,6 +84,7 @@ export default async function getChildrenComponents(props: GetChildrenComponents
   }
   `
           comp += `<${sanitizedChildName} />`
+          importedItems.push(childName)
         }
 
         // Shapes
