@@ -50,7 +50,7 @@ const Text = () => {
 
 const Line3763 = () => {
   return (
-    <Box data-id='Line3763' sx={{}}>
+    <Box data-id='Line3763' sx={{ width: '0px', height: '13.86px' }}>
       Line3763
     </Box>
   )

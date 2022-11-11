@@ -108,10 +108,7 @@ export default async function getComponentStyles(
 
     if (
       key.includes('absoluteBoundingBox') &&
-      (isContainer ||
-        props.type === 'VECTOR' ||
-        props.type === 'RECTANGLE' ||
-        props.type === 'ELLIPSE')
+      (isContainer || props.type === 'VECTOR' || isShape)
     ) {
       let additionWidth = 0
       const hasTextChildren = props?.figmaNode?.children?.some((c) => c.type === 'TEXT')
