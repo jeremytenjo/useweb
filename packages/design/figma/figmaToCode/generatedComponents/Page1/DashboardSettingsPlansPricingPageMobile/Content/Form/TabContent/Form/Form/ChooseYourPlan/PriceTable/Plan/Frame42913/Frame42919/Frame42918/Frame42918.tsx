@@ -18,7 +18,7 @@ const Wrapper = ({ children }) => {
       data-id='Frame42918'
       sx={{
         display: 'grid',
-        width: '209.69px',
+        width: '213.69px',
         height: '52px',
         backgroundColor: 'rgba(0, 0, 0, 0)',
         gridAutoFlow: 'column',
@@ -36,7 +36,7 @@ const Wrapper = ({ children }) => {
 const Text = () => {
   return (
     <UsewebText
-      text={'$34.99'}
+      text={'$5,000'}
       sx={{
         color: 'rgba(0, 31, 69, 1)',
         fontWeight: 700,

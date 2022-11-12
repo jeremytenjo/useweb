@@ -3,7 +3,7 @@ import Box from '@useweb/ui/Box'
 
 import Frame42913 from './Frame42913/Frame42913'
 import Frame42920 from './Frame42920/Frame42920'
-import Frame42914 from './Frame42914/Frame42914'
+import Frame42921 from './Frame42921/Frame42921'
 
 export default function Plan() {
   return (
@@ -11,7 +11,7 @@ export default function Plan() {
       <Frame42913 />
       <Frame42920 />
       <Line253 />
-      <Frame42914 />
+      <Frame42921 />
     </Wrapper>
   )
 }
@@ -23,7 +23,7 @@ const Wrapper = ({ children }) => {
       sx={{
         display: 'grid',
         width: '304.9px',
-        height: '436.56px',
+        height: '457.35px',
         color: 'rgba(255, 255, 255, 1)',
         backgroundColor: 'rgba(255, 255, 255, 1)',
         borderRadius: '10.394365310668945px',
