@@ -20,7 +20,7 @@ const Wrapper = ({ children }) => {
       data-id='FillSystemCheckDoubleFill'
       sx={{
         display: 'grid',
-        width: '100%',
+        width: '20.79px',
         height: '20.79px',
         color: 'rgba(255, 255, 255, 1)',
         backgroundColor: 'rgba(0, 0, 0, 0)',

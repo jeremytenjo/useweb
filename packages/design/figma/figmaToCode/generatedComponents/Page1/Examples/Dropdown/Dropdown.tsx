@@ -9,7 +9,7 @@ export default function Dropdown() {
     <Wrapper>
       <LabelText />
       <VectorIcon
-        sx={{ width: '100%', height: '5.03px' }}
+        sx={{ width: '10.06px', height: '5.03px' }}
         viewBox='0 0 10.05560302734375 5.02783203125'
       />
     </Wrapper>
@@ -45,7 +45,6 @@ const LabelText = () => {
     <UsewebText
       text={'Plans & Pricing'}
       sx={{
-        width: '100%',
         color: 'rgba(255, 255, 255, 1)',
         fontWeight: 500,
         fontSize: 15,

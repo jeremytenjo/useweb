@@ -8,7 +8,7 @@ export default function Center() {
   return (
     <Wrapper>
       <IconIdeaIcon
-        sx={{ width: '100%', height: '46.58px' }}
+        sx={{ width: '28px', height: '46.58px' }}
         viewBox='0 0 28 46.577392578125'
       />
       <TitleText />
@@ -22,7 +22,7 @@ const Wrapper = ({ children }) => {
       data-id='Center'
       sx={{
         display: 'grid',
-        width: '100%',
+        width: '29px',
         height: '70px',
         backgroundColor: 'rgba(0, 0, 0, 0)',
         gridAutoFlow: 'row',
@@ -39,7 +39,6 @@ const TitleText = () => {
     <UsewebText
       text={'Idea'}
       sx={{
-        width: '100%',
         color: 'rgba(74, 85, 104, 1)',
         fontWeight: 600,
         fontSize: 14,

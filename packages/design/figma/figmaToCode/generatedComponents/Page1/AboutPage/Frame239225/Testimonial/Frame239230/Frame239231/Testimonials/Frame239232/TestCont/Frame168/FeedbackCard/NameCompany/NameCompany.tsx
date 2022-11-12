@@ -19,7 +19,7 @@ const Wrapper = ({ children }) => {
       data-id='NameCompany'
       sx={{
         display: 'grid',
-        width: '421px',
+        width: '100%',
         height: '80px',
         backgroundColor: 'rgba(0, 0, 0, 0)',
         gridAutoFlow: 'column',

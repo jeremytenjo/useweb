@@ -19,7 +19,7 @@ const Wrapper = ({ children }) => {
       data-id='Frame42919'
       sx={{
         display: 'grid',
-        width: '236.61px',
+        width: '100%',
         height: '125.39px',
         backgroundColor: 'rgba(0, 0, 0, 0)',
         gridAutoFlow: 'row',
@@ -38,6 +38,7 @@ const ForMostBusinessesText = () => {
         'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Mauris nulla tellus'
       }
       sx={{
+        width: '100%',
         color: 'rgba(60, 67, 83, 1)',
         fontWeight: 400,
         fontSize: 14,

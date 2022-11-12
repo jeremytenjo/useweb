@@ -145,7 +145,9 @@ export default async function getComponentStyles(
     }
 
     if (key.includes('layoutAlign')) {
-      componentStyles.width = '100%'
+      if (styleValue === 'STRETCH') {
+        componentStyles.width = '100%'
+      }
     }
 
     if (key.includes('fills')) {

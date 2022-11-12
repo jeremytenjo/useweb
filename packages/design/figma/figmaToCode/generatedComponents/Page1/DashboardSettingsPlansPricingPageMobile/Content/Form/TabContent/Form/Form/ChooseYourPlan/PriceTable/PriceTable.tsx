@@ -21,7 +21,7 @@ const Wrapper = ({ children }) => {
       data-id='PriceTable'
       sx={{
         display: 'grid',
-        width: '304.9px',
+        width: '100%',
         height: '1326.92px',
         backgroundColor: 'rgba(0, 0, 0, 0)',
         gridAutoFlow: 'row',

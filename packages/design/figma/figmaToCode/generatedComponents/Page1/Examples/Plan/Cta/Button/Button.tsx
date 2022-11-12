@@ -42,7 +42,6 @@ const Button0Text = () => {
     <UsewebText
       text={'Cancel Plan'}
       sx={{
-        width: '100%',
         color: 'rgba(58, 0, 0, 1)',
         fontWeight: 500,
         fontSize: 12.0667142868042,

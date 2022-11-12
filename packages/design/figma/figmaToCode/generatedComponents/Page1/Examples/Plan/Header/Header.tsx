@@ -19,7 +19,7 @@ const Wrapper = ({ children }) => {
       data-id='Header'
       sx={{
         display: 'grid',
-        width: '100%',
+        width: '236.61px',
         height: '160.25px',
         backgroundColor: 'rgba(0, 0, 0, 0)',
         gridAutoFlow: 'row',
@@ -36,7 +36,6 @@ const IndividualPlanText = () => {
     <UsewebText
       text={'Individual plan'}
       sx={{
-        width: '100%',
         color: 'rgba(255, 255, 255, 1)',
         fontWeight: 500,
         fontSize: 12.126760482788086,

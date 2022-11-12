@@ -19,7 +19,7 @@ const Wrapper = ({ children }) => {
       data-id='Frame42909'
       sx={{
         display: 'grid',
-        width: '100%',
+        width: '236.61px',
         height: '21px',
         backgroundColor: 'rgba(0, 0, 0, 0)',
         gridAutoFlow: 'column',
@@ -36,7 +36,6 @@ const LoginText = () => {
     <UsewebText
       text={'1 Login'}
       sx={{
-        width: '100%',
         color: 'rgba(246, 247, 249, 1)',
         fontWeight: 400,
         fontSize: 12.126760482788086,

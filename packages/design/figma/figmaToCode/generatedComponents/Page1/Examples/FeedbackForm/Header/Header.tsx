@@ -10,7 +10,7 @@ export default function Header() {
       <WhatSOnYourMindText />
       <CloseButtonIcon
         sx={{
-          width: '100%',
+          width: '11px',
           height: '11px',
           position: 'absolute',
           left: '264px',
@@ -53,7 +53,6 @@ const WhatSOnYourMindText = () => {
     <UsewebText
       text={"What's on your mind?"}
       sx={{
-        width: '100%',
         color: 'rgba(26, 32, 44, 1)',
         fontWeight: 700,
         fontSize: 20,

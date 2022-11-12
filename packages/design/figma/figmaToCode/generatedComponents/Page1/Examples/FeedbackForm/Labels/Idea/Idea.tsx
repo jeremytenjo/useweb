@@ -17,7 +17,7 @@ const Wrapper = ({ children }) => {
       data-id='Idea'
       sx={{
         display: 'grid',
-        width: '100%',
+        width: '90px',
         height: '110px',
         color: 'rgba(247, 250, 252, 1)',
         borderRadius: '10px',

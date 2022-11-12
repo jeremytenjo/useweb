@@ -22,7 +22,7 @@ const Wrapper = ({ children }) => {
       data-id='Plan'
       sx={{
         display: 'grid',
-        width: '100%',
+        width: '304.9px',
         height: '380.77px',
         borderRadius: '10.394365310668945px',
         backgroundColor: 'rgba(0, 0, 0, 0)',
@@ -41,7 +41,7 @@ const Wrapper = ({ children }) => {
 
 const Line253 = () => {
   return (
-    <Box data-id='Line253' sx={{ width: '100%', height: '0px' }}>
+    <Box data-id='Line253' sx={{ width: '235.61px', height: '0px' }}>
       Line253
     </Box>
   )

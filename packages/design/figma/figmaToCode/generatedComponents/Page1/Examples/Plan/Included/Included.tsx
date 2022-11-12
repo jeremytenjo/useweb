@@ -19,7 +19,7 @@ const Wrapper = ({ children }) => {
       data-id='Included'
       sx={{
         display: 'grid',
-        width: '100%',
+        width: '235.61px',
         height: '55.86px',
         backgroundColor: 'rgba(0, 0, 0, 0)',
         gridAutoFlow: 'row',

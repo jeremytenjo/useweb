@@ -8,7 +8,7 @@ export default function OtherCenterHello() {
   return (
     <Wrapper>
       <IconOtherIcon
-        sx={{ width: '100%', height: '7px', color: 'rgba(45, 55, 72, 1)' }}
+        sx={{ width: '35px', height: '7px', color: 'rgba(45, 55, 72, 1)' }}
         viewBox='0 0 35 7'
       />
       <TitleText />
@@ -22,7 +22,7 @@ const Wrapper = ({ children }) => {
       data-id='OtherCenterHello'
       sx={{
         display: 'grid',
-        width: '100%',
+        width: '36px',
         height: '70px',
         backgroundColor: 'rgba(0, 0, 0, 0)',
         gridAutoFlow: 'row',
@@ -42,7 +42,6 @@ const TitleText = () => {
     <UsewebText
       text={'Other'}
       sx={{
-        width: '100%',
         color: 'rgba(74, 85, 104, 1)',
         fontWeight: 600,
         fontSize: 14,

@@ -39,7 +39,6 @@ const WidgetByFirstClassFeText = () => {
     <UsewebText
       text={'Widget by First Class Feedback'}
       sx={{
-        width: '100%',
         color: 'rgba(0, 0, 0, 1)',
         fontWeight: 400,
         fontSize: 10,
