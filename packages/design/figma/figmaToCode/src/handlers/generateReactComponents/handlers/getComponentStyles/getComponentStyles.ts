@@ -55,6 +55,8 @@ export default async function getComponentStyles(
       if (props.figmaNode.layoutMode === 'HORIZONTAL') {
         componentStyles.alignItems =
           styleValue === 'CENTER' ? 'center' : styleValue === 'MAX' ? 'end' : 'start'
+        componentStyles.alignContent =
+          styleValue === 'CENTER' ? 'center' : styleValue === 'MAX' ? 'end' : 'start'
       }
 
       if (props.figmaNode.layoutMode === 'VERTICAL') {
