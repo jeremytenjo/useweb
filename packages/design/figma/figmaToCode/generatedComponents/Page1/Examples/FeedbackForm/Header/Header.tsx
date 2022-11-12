@@ -10,7 +10,7 @@ export default function Header() {
       <WhatSOnYourMindText />
       <CloseButtonIcon
         sx={{
-          width: '11px',
+          width: '100%',
           height: '11px',
           position: 'absolute',
           left: '264px',
@@ -30,7 +30,7 @@ const Wrapper = ({ children }) => {
       sx={{
         display: 'grid',
         position: 'relative',
-        width: '286.62px',
+        width: '100%',
         height: '56px',
         backgroundColor: 'rgba(0, 0, 0, 0)',
         gridAutoFlow: 'column',
@@ -53,6 +53,7 @@ const WhatSOnYourMindText = () => {
     <UsewebText
       text={"What's on your mind?"}
       sx={{
+        width: '100%',
         color: 'rgba(26, 32, 44, 1)',
         fontWeight: 700,
         fontSize: 20,

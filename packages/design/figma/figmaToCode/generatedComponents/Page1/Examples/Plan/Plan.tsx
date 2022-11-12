@@ -1,0 +1,48 @@
+import React from 'react'
+import Box from '@useweb/ui/Box'
+
+import Header from './Header/Header'
+import Cta from './Cta/Cta'
+import Included from './Included/Included'
+
+export default function Plan() {
+  return (
+    <Wrapper>
+      <Header />
+      <Cta />
+      <Line253 />
+      <Included />
+    </Wrapper>
+  )
+}
+
+const Wrapper = ({ children }) => {
+  return (
+    <Box
+      data-id='Plan'
+      sx={{
+        display: 'grid',
+        width: '100%',
+        height: '380.77px',
+        borderRadius: '10.394365310668945px',
+        backgroundColor: 'rgba(0, 0, 0, 0)',
+        gridAutoFlow: 'row',
+        gridGap: '20.78873062133789px',
+        paddingLeft: '34.647884368896484px',
+        paddingRight: '34.647884368896484px',
+        paddingTop: '34.647884368896484px',
+        paddingBottom: '34.647884368896484px',
+      }}
+    >
+      {children}
+    </Box>
+  )
+}
+
+const Line253 = () => {
+  return (
+    <Box data-id='Line253' sx={{ width: '100%', height: '0px' }}>
+      Line253
+    </Box>
+  )
+}

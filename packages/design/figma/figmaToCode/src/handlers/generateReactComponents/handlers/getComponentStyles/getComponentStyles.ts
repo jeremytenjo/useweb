@@ -144,8 +144,8 @@ export default async function getComponentStyles(
       })
     }
 
-    if (props.figmaNode.name === 'Dropdown') {
-      console.log(props.figmaNode)
+    if (key.includes('layoutAlign')) {
+      componentStyles.width = '100%'
     }
 
     if (key.includes('fills')) {

@@ -16,7 +16,7 @@ const Wrapper = ({ children }) => {
       data-id='Footer'
       sx={{
         display: 'grid',
-        width: '286.62px',
+        width: '100%',
         height: '31px',
         backgroundColor: 'rgba(0, 0, 0, 0)',
         gridAutoFlow: 'column',
@@ -39,6 +39,7 @@ const WidgetByFirstClassFeText = () => {
     <UsewebText
       text={'Widget by First Class Feedback'}
       sx={{
+        width: '100%',
         color: 'rgba(0, 0, 0, 1)',
         fontWeight: 400,
         fontSize: 10,
