@@ -144,6 +144,10 @@ export default async function getComponentStyles(
       })
     }
 
+    if (props.figmaNode.name === 'Dropdown') {
+      console.log(props.figmaNode)
+    }
+
     if (key.includes('fills')) {
       styleValue.forEach((fillStyle) => {
         if (fillStyle.color) {

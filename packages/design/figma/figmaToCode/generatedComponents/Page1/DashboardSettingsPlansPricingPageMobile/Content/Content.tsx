@@ -2,14 +2,14 @@ import React from 'react'
 import Box from '@useweb/ui/Box'
 import UsewebText from '@useweb/ui/Text'
 
-import SettingsDropdown from './SettingsDropdown/SettingsDropdown'
+import Dropdown from './Dropdown/Dropdown'
 import Form from './Form/Form'
 
 export default function Content() {
   return (
     <Wrapper>
       <SettingsText />
-      <SettingsDropdown />
+      <Dropdown />
       <Form />
     </Wrapper>
   )
