@@ -10,6 +10,7 @@ export type GetChildrenComponentsProps = {
   figmaNode: any
   globalData: GlobalDataProps
   wrapperName: string
+  figmaNodeUrl?: string
 }
 
 export default async function getChildrenComponents(props: GetChildrenComponentsProps) {
@@ -45,6 +46,7 @@ export default async function getChildrenComponents(props: GetChildrenComponents
           figmaNode: child,
           type: child.type,
           parentComponent: props.figmaNode,
+          figmaNodeUrl: props.figmaNodeUrl,
         })
 
         childStyles = childStylesSx

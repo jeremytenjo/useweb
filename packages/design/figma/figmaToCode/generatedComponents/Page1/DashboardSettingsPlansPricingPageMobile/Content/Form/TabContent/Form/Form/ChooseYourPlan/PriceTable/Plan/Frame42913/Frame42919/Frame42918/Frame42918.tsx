@@ -18,7 +18,7 @@ const Wrapper = ({ children }) => {
       data-id='Frame42918'
       sx={{
         display: 'grid',
-        width: '213.69px',
+        width: '209.69px',
         height: '52px',
         backgroundColor: 'rgba(0, 0, 0, 0)',
         gridAutoFlow: 'column',
@@ -36,7 +36,7 @@ const Wrapper = ({ children }) => {
 const Text = () => {
   return (
     <UsewebText
-      text={'$5,000'}
+      text={'$34.99'}
       sx={{
         color: 'rgba(0, 31, 69, 1)',
         fontWeight: 700,
@@ -51,7 +51,15 @@ const Text = () => {
 
 const Line3763 = () => {
   return (
-    <Box data-id='Line3763' sx={{ width: '0px', height: '13.86px' }}>
+    <Box
+      data-id='Line3763'
+      sx={{
+        width: '0px',
+        height: '13.86px',
+        borderColor: 'rgba(182, 185, 206, 1)',
+        borderWidth: '0.8661971092224121px',
+      }}
+    >
       Line3763
     </Box>
   )

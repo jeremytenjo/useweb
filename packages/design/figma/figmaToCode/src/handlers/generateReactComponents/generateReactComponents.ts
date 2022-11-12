@@ -11,6 +11,7 @@ import getChildrenComponents from './handlers/getChildrenComponents/getChildrenC
 export type GenerateReactComponentProps = {
   globalData: GlobalDataProps
   figmaNode: any
+  figmaNodeUrl?: string
 }
 
 export default async function generateReactComponents(
@@ -34,15 +35,12 @@ export default async function generateReactComponents(
               outputDir: `${props.globalData.userOptions.outputDir}/${componentNameUpper}`,
             },
           },
+          figmaNodeUrl: `${props.figmaNode.name} - ${props.globalData.figmaFileUrl}?node-id=${props.figmaNode.id}`,
         })
       }
     }
   } catch (error) {
-    const figmaNodeUrl = `${props.globalData.figmaFileUrl}?node-id=${props.figmaNode.id}`
-
-    log.error(
-      `Error converting ${props.figmaNode.name} - ${figmaNodeUrl} - ${String(error)}`,
-    )
+    log.error(`Error converting  - ${props.figmaNodeUrl} - ${String(error)}`)
   }
 }
 
@@ -57,12 +55,14 @@ const createComponentFile = async (props: GenerateReactComponentProps) => {
     figmaNode: props.figmaNode,
     type: props.figmaNode.type,
     parentComponent: props.figmaNode,
+    figmaNodeUrl: props.figmaNodeUrl,
   })
 
   const childrenComponents = await getChildrenComponents({
     wrapperName: componentNameUpper,
     figmaNode: props.figmaNode,
     globalData: props.globalData,
+    figmaNodeUrl: props.figmaNodeUrl,
   })
 
   let outputComponent = ''

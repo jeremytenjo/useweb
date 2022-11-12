@@ -43,7 +43,15 @@ const Wrapper = ({ children }) => {
 
 const Line253 = () => {
   return (
-    <Box data-id='Line253' sx={{ width: '235.61px', height: '0px' }}>
+    <Box
+      data-id='Line253'
+      sx={{
+        width: '235.61px',
+        height: '0px',
+        borderColor: 'rgba(60, 67, 83, 1)',
+        borderWidth: '0.8661971092224121px',
+      }}
+    >
       Line253
     </Box>
   )

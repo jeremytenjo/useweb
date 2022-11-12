@@ -40,6 +40,8 @@ const Base = () => {
         height: '262px',
         color: 'rgba(216, 216, 216, 1)',
         backgroundColor: 'rgba(216, 216, 216, 1)',
+        borderColor: 'rgba(151, 151, 151, 1)',
+        borderWidth: '0px',
       }}
     >
       Base

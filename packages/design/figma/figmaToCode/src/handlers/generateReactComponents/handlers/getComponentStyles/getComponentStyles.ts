@@ -10,6 +10,7 @@ export type GetComponentStylesProps = {
   figmaNode: any
   parentComponent: any
   type: FigmaNodesTypes
+  figmaNodeUrl?: string
 }
 
 export type GetComponentStylesReturn = {
@@ -65,6 +66,19 @@ export default async function getComponentStyles(
             ? 'space-between'
             : 'auto'
       }
+    }
+
+    if (key.includes('strokes')) {
+      styleValue.forEach((fillStyle) => {
+        if (fillStyle.type === 'SOLID') {
+          componentStyles.borderColor = getRgbaFromObject(fillStyle.color).css
+          componentStyles.borderWidth = `${props.figmaNode?.strokeWeight || 0}px`
+        }
+
+        if (fillStyle.type === 'GRADIENT_LINEAR') {
+          console.log(`gradient strokes are not supported - ${props.figmaNodeUrl}`)
+        }
+      })
     }
 
     if (key.includes('primaryAxisAlignItems')) {

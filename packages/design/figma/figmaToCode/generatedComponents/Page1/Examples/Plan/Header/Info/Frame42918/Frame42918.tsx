@@ -51,7 +51,15 @@ const Text = () => {
 
 const Line3763 = () => {
   return (
-    <Box data-id='Line3763' sx={{ width: '0px', height: '13.86px' }}>
+    <Box
+      data-id='Line3763'
+      sx={{
+        width: '0px',
+        height: '13.86px',
+        borderColor: 'rgba(60, 67, 83, 1)',
+        borderWidth: '0.8661971092224121px',
+      }}
+    >
       Line3763
     </Box>
   )
@@ -62,6 +70,8 @@ const IntroText = () => {
       text={'Month'}
       sx={{
         color: 'rgba(255, 255, 255, 1)',
+        borderColor: 'rgba(172, 180, 195, 1)',
+        borderWidth: '0px',
         fontWeight: 400,
         fontSize: 13.859153747558594,
         textAlign: 'left',

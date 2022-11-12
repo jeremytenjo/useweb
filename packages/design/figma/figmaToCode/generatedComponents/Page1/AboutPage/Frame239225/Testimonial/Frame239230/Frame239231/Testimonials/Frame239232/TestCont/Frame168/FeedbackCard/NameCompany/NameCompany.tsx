@@ -39,7 +39,13 @@ const Image = () => {
     <Box
       data-id='Image'
       sx={{
-        '& img': { width: '80px', height: '80px', borderRadius: '200px' },
+        '& img': {
+          width: '80px',
+          height: '80px',
+          borderColor: 'rgba(62, 102, 223, 1)',
+          borderWidth: '3px',
+          borderRadius: '200px',
+        },
       }}
     >
       <UsewebImage
