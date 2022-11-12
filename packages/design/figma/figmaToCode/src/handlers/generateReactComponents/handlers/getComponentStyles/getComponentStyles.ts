@@ -156,7 +156,7 @@ export default async function getComponentStyles(
           componentStyles.color = getRgbaFromObject(fillStyle.color).css
         }
 
-        if (isShape) {
+        if (isShape || isContainer) {
           if (fillStyle.type === 'GRADIENT_LINEAR') {
             componentStyles.background = getLinearGradientFromFill({
               gradientHandlePositions: fillStyle.gradientHandlePositions,

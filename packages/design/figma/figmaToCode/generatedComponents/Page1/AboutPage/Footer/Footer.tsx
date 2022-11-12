@@ -25,6 +25,8 @@ const Wrapper = ({ children }) => {
         display: 'grid',
         width: '1441px',
         height: '495px',
+        background:
+          'linear-gradient(0deg, rgba(0, 51, 98, 1) 0%, rgba(0, 47, 118, 1) 100%)',
         borderRadius: '42px',
         backgroundColor: 'rgba(0, 0, 0, 0)',
       }}
