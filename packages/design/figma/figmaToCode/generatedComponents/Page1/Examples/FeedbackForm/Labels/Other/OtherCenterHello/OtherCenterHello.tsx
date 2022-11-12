@@ -29,7 +29,8 @@ const Wrapper = ({ children }) => {
         justifyContent: 'space-between',
         alignContent: 'space-between',
         alignItems: 'start',
-        paddingTop: '20px',
+        paddingTop: '0px',
+        paddingBottom: '0px',
       }}
     >
       {children}

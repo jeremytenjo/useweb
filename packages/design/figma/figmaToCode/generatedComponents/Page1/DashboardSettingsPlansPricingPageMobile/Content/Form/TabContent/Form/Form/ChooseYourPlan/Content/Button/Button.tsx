@@ -25,9 +25,9 @@ const Wrapper = ({ children }) => {
         justifyContent: 'center',
         alignItems: 'center',
         paddingLeft: '19.21389389038086px',
+        paddingTop: '0px',
+        paddingBottom: '0px',
         paddingRight: '19.21389389038086px',
-        paddingTop: '8.005789756774902px',
-        paddingBottom: '8.005789756774902px',
       }}
       name='button'
     >

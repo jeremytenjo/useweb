@@ -30,9 +30,9 @@ const Wrapper = ({ children }) => {
         gridAutoFlow: 'row',
         gridGap: '20.78873062133789px',
         paddingLeft: '34.647884368896484px',
+        paddingTop: '0px',
+        paddingBottom: '0px',
         paddingRight: '34.647884368896484px',
-        paddingTop: '34.647884368896484px',
-        paddingBottom: '34.647884368896484px',
       }}
     >
       {children}

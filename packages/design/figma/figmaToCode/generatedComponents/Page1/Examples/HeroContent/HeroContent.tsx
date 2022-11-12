@@ -29,6 +29,8 @@ const Wrapper = ({ children }) => {
         justifyContent: 'center',
         alignItems: 'center',
         paddingLeft: '117px',
+        paddingTop: '0px',
+        paddingBottom: '0px',
         paddingRight: '117px',
       }}
     >

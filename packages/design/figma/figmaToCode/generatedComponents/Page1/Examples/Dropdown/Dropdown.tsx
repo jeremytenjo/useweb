@@ -32,9 +32,9 @@ const Wrapper = ({ children }) => {
         justifyContent: 'space-between',
         alignItems: 'start',
         paddingLeft: '20px',
+        paddingTop: '0px',
+        paddingBottom: '0px',
         paddingRight: '20px',
-        paddingTop: '40px',
-        paddingBottom: '40px',
       }}
     >
       {children}

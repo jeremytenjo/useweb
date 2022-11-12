@@ -76,6 +76,11 @@ export default async function getComponentStyles(
 
     if (key.includes('padding')) {
       componentStyles[key] = `${styleValue}px`
+
+      if (props.figmaNode?.primaryAxisSizingMode === 'FIXED') {
+        componentStyles.paddingTop = '0px'
+        componentStyles.paddingBottom = '0px'
+      }
     }
 
     if (key.includes('cornerRadius')) {
