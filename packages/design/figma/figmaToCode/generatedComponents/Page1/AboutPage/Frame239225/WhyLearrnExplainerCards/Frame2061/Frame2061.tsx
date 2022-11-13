@@ -1,16 +1,16 @@
 import React from 'react'
 import Box from '@useweb/ui/Box'
 
-import Group2048 from './Group2048/Group2048'
-import Group2049 from './Group2049/Group2049'
-import Group2050 from './Group2050/Group2050'
+import Frame2048 from './Frame2048/Frame2048'
+import Frame2049 from './Frame2049/Frame2049'
+import Frame2050 from './Frame2050/Frame2050'
 
 export default function Frame2061() {
   return (
     <Wrapper>
-      <Group2048 />
-      <Group2049 />
-      <Group2050 />
+      <Frame2048 />
+      <Frame2049 />
+      <Frame2050 />
     </Wrapper>
   )
 }
@@ -21,8 +21,8 @@ const Wrapper = ({ children }) => {
       data-id='Frame2061'
       sx={{
         display: 'grid',
-        width: '1199.7px',
-        height: '447.76px',
+        width: '1200.78px',
+        height: '440.04px',
         backgroundColor: 'rgba(0, 0, 0, 0)',
         gridAutoFlow: 'column',
         gridGap: '80px',

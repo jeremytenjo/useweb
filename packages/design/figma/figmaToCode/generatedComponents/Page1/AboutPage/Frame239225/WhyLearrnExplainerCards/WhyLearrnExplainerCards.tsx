@@ -19,8 +19,8 @@ const Wrapper = ({ children }) => {
       data-id='WhyLearrnExplainerCards'
       sx={{
         display: 'grid',
-        width: '1440.7px',
-        height: '737.76px',
+        width: '1441.78px',
+        height: '730.04px',
         color: 'rgba(245, 245, 245, 1)',
         backgroundColor: 'rgba(245, 245, 245, 1)',
         gridAutoFlow: 'row',
