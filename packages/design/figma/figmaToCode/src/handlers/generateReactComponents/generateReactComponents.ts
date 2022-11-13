@@ -17,6 +17,17 @@ export type GenerateReactComponentProps = {
 export default async function generateReactComponents(
   props: GenerateReactComponentProps,
 ) {
+  await Promise.all(
+    props.figmaNode?.children?.map(async (page) => {
+      await generatePage({
+        ...props,
+        figmaNode: page,
+      })
+    }),
+  )
+}
+
+async function generatePage(props: GenerateReactComponentProps) {
   try {
     await createComponentFile(props)
 
@@ -26,7 +37,7 @@ export default async function generateReactComponents(
           .capitalCase(props.figmaNode.name)
           .replace(/\s/g, '')
 
-        await generateReactComponents({
+        await generatePage({
           figmaNode,
           globalData: {
             ...props.globalData,
