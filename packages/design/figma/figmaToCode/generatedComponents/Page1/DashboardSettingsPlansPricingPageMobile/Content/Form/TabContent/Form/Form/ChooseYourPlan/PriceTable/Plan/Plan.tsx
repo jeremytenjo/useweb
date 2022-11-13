@@ -23,16 +23,16 @@ const Wrapper = ({ children }) => {
       sx={{
         display: 'grid',
         width: '304.9px',
-        height: '457.35px',
+        height: '459.28px',
         color: 'rgba(255, 255, 255, 1)',
         backgroundColor: 'rgba(255, 255, 255, 1)',
         borderRadius: '10.394365310668945px',
         gridAutoFlow: 'row',
         gridGap: '20.78873062133789px',
         paddingLeft: '34.647884368896484px',
-        paddingTop: '0px',
-        paddingBottom: '0px',
         paddingRight: '34.647884368896484px',
+        paddingTop: '34.647884368896484px',
+        paddingBottom: '34.647884368896484px',
       }}
     >
       {children}
