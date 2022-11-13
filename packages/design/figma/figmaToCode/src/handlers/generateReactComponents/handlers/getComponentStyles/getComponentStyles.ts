@@ -34,6 +34,7 @@ export default async function getComponentStyles(
   props.figmaNode?.children?.forEach((child) => {
     if (child.layoutPositioning === 'ABSOLUTE') {
       componentStyles.position = 'relative'
+      componentStyles.overflow = 'hidden'
     }
   })
 

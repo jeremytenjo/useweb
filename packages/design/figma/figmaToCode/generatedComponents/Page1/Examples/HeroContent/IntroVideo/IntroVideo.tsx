@@ -29,6 +29,7 @@ const Wrapper = ({ children }) => {
       sx={{
         display: 'grid',
         position: 'relative',
+        overflow: 'hidden',
         width: '592px',
         height: '444.5px',
         backgroundColor: 'rgba(0, 0, 0, 0)',
