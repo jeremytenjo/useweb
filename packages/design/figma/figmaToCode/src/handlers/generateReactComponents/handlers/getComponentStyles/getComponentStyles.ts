@@ -3,6 +3,7 @@ import getLinearGradientFromFill from '../../../../utils/figma/getLinearGradient
 import getIsContainer from '../../../../utils/getIsContainer/getIsContainer.js'
 import type FigmaNodesTypes from '../../../../data/FigmaNodesTypes.js'
 import getIsShape from '../../../../utils/figma/getIsShape/getIsShape.js'
+import getLinearGradientFromStroke from '../../../../utils/figma/getLinearGradientFromStroke/getLinearGradientFromStroke.js'
 
 import getDropShadow from './utils/getDropShadow/getDropShadow.js'
 
@@ -64,7 +65,7 @@ export default async function getComponentStyles(
         componentStyles.alignContent =
           props.figmaNode.primaryAxisAlignItems === 'SPACE_BETWEEN'
             ? 'space-between'
-            : 'auto'
+            : 'start'
       }
     }
 
@@ -76,15 +77,20 @@ export default async function getComponentStyles(
         }
 
         if (fillStyle.type === 'GRADIENT_LINEAR') {
-          console.log(`gradient strokes are not supported - ${props.figmaNodeUrl}`)
+          // componentStyles.borderStyle = 'solid'
+          // componentStyles.borderWidth = `${props.figmaNode?.strokeWeight || 0}px`
+          // componentStyles.borderColor = 'transparent'
+          // componentStyles.backgroundImage = getLinearGradientFromStroke({
+          //   gradientHandlePositions: fillStyle.gradientHandlePositions,
+          //   gradientStops: fillStyle.gradientStops,
+          // }).css
+          // componentStyles.backgroundOrigin = 'border-box'
+          // componentStyles.backgroundClip = 'content-box, border-box'
         }
       })
     }
 
     if (key.includes('primaryAxisAlignItems')) {
-      componentStyles.alignItems =
-        styleValue === 'CENTER' ? 'center' : styleValue === 'MAX' ? 'end' : 'start'
-
       if (styleValue === 'SPACE_BETWEEN') {
         componentStyles.justifyContent = 'space-between'
       }

@@ -18,10 +18,11 @@ export const DashboardSettingsPlansPricingPageMobile = {
     return (
       <>
         <PixelPerfect
+          hide={true}
           assets={[
             {
               width: 0,
-              url: "https://figma-alpha-api.s3.us-west-2.amazonaws.com/images/b0857c14-ba7f-420b-8037-c434c2cfa2a7",
+              url: "https://figma-alpha-api.s3.us-west-2.amazonaws.com/images/d9ed7085-ac43-44d9-98ea-2e5501924bd2",
             },
           ]}
         />

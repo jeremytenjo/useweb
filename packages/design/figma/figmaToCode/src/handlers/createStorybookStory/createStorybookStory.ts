@@ -48,6 +48,7 @@ export default async function createStorybookStory(props: CreateStorybookStoryPr
         return (
           <>
             <PixelPerfect
+              hide={true}
               assets={[
                 {
                   width: 0,

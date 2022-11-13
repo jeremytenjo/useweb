@@ -18,10 +18,11 @@ export const Examples = {
     return (
       <>
         <PixelPerfect
+          hide={true}
           assets={[
             {
               width: 0,
-              url: "https://figma-alpha-api.s3.us-west-2.amazonaws.com/images/afe00d07-9faa-424b-b5cd-d840c35b4d71",
+              url: "https://figma-alpha-api.s3.us-west-2.amazonaws.com/images/306da20c-7ef4-4df1-8cec-57672e80e605",
             },
           ]}
         />

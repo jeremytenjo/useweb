@@ -18,10 +18,11 @@ export const AboutPage = {
     return (
       <>
         <PixelPerfect
+          hide={true}
           assets={[
             {
               width: 0,
-              url: "https://figma-alpha-api.s3.us-west-2.amazonaws.com/images/f7647777-2484-474b-9191-903f14373259",
+              url: "https://figma-alpha-api.s3.us-west-2.amazonaws.com/images/a5365801-ff3b-46e9-a8d4-2886af8f164a",
             },
           ]}
         />
