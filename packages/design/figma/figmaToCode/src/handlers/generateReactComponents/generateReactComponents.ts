@@ -7,6 +7,7 @@ import log from '../../../../../../../devtools/utils/log.js'
 import getComponentStyles from './handlers/getComponentStyles/getComponentStyles.js'
 import getSVGContent from './handlers/getSVGContent/getSVGContent.js'
 import getChildrenComponents from './handlers/getChildrenComponents/getChildrenComponents.js'
+import getIsContainer from '../../utils/getIsContainer/getIsContainer.js'
 
 export type GenerateReactComponentProps = {
   globalData: GlobalDataProps
@@ -78,9 +79,10 @@ const createComponentFile = async (props: GenerateReactComponentProps) => {
   let outputComponent = ''
   const isContainerWithChildren = Boolean(props.figmaNode?.children?.length)
   const isIcon = props.figmaNode.type === 'VECTOR'
+  const isImage = props.figmaNode?.fills?.some((f) => f.type === 'IMAGE') && isIcon
 
   // Container
-  if (isContainerWithChildren) {
+  if (isContainerWithChildren || isImage) {
     const isButton = componentNameUpper.includes('Button')
     const wrapperComponentImport = isButton ? 'Button' : 'Box'
     const wrapperComponent = isButton ? 'MuiButton' : 'Box'
@@ -110,7 +112,7 @@ const createComponentFile = async (props: GenerateReactComponentProps) => {
   }
 
   // Icon
-  if (isIcon) {
+  if (isIcon && !isImage) {
     outputComponent = await getSVGContent({
       globalData: props.globalData,
       figmaNode: props.figmaNode,
@@ -118,7 +120,7 @@ const createComponentFile = async (props: GenerateReactComponentProps) => {
     })
   }
 
-  if (isContainerWithChildren || isIcon) {
+  if (isContainerWithChildren || isIcon || isImage) {
     await createFile({
       filePath: `${props.globalData.userOptions.outputDir}/${componentNameUpper}/${componentNameUpper}.tsx`,
       fileContent: outputComponent,

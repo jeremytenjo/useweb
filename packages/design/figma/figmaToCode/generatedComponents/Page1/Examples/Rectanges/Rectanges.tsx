@@ -2,9 +2,12 @@ import React from 'react'
 import Box from '@useweb/ui/Box'
 import UsewebImage from '@useweb/ui/Image'
 
+import FrameWithImage from './FrameWithImage/FrameWithImage'
+
 export default function Rectanges() {
   return (
     <Wrapper>
+      <FrameWithImage />
       <ReactangleLinerarGradient />
       <ReactangleImage />
       <RectangleDropShadow />
@@ -18,8 +21,8 @@ const Wrapper = ({ children }) => {
       data-id='Rectanges'
       sx={{
         display: 'grid',
-        width: '994px',
-        height: '143px',
+        width: '1187px',
+        height: '173px',
         backgroundColor: 'rgba(0, 0, 0, 0)',
         gridAutoFlow: 'column',
         gridGap: '20px',
