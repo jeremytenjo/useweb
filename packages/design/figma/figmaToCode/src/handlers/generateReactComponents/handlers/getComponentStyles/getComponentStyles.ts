@@ -183,6 +183,10 @@ export default async function getComponentStyles(
           if (fillStyle.type === 'SOLID') {
             componentStyles.backgroundColor = getRgbaFromObject(fillStyle.color).css
           }
+
+          if (fillStyle.type === 'IMAGE') {
+            componentStyles.backgroundImage = getRgbaFromObject(fillStyle.color).css
+          }
         }
       })
     }
