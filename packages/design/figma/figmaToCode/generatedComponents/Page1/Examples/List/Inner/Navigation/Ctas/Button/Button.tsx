@@ -45,9 +45,9 @@ const LabelText = () => {
         color: 'rgba(0, 31, 69, 1)',
         fontWeight: 500,
         fontSize: 16,
-        textAlign: 'left',
         fontFamily: 'Roboto',
         lineHeight: '18.75px',
+        textAlign: 'center',
       }}
     />
   )

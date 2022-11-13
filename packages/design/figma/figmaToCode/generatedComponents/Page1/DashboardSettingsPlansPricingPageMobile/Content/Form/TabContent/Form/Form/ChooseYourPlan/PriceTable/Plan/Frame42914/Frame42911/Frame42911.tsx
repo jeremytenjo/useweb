@@ -39,9 +39,9 @@ const SupportSystemText = () => {
         color: 'rgba(0, 31, 69, 1)',
         fontWeight: 400,
         fontSize: 12.126760482788086,
-        textAlign: 'left',
         fontFamily: 'Poppins',
         lineHeight: '20.78873062133789px',
+        textAlign: 'center',
       }}
     />
   )

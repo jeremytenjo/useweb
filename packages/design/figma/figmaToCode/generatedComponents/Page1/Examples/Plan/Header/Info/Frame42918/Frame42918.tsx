@@ -40,9 +40,9 @@ const Text = () => {
         color: 'rgba(255, 255, 255, 1)',
         fontWeight: 700,
         fontSize: 38.112674713134766,
-        textAlign: 'left',
         fontFamily: 'Poppins',
         lineHeight: '51.971824645996094px',
+        textAlign: 'left',
       }}
     />
   )
@@ -73,9 +73,9 @@ const IntroText = () => {
         borderWidth: '0px',
         fontWeight: 400,
         fontSize: 13.859153747558594,
-        textAlign: 'left',
         fontFamily: 'Poppins',
         lineHeight: '24.253520965576172px',
+        textAlign: 'left',
       }}
     />
   )

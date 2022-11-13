@@ -45,9 +45,9 @@ const Button0Text = () => {
         color: 'rgba(255, 255, 255, 1)',
         fontWeight: 500,
         fontSize: 14,
-        textAlign: 'center',
         fontFamily: 'Poppins',
         lineHeight: '24px',
+        textAlign: 'left',
       }}
     />
   )

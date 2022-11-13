@@ -41,9 +41,9 @@ const WelcomeToSplitBrickEText = () => {
         color: 'rgba(0, 0, 0, 1)',
         fontWeight: 700,
         fontSize: 15,
-        textAlign: 'left',
         fontFamily: 'Poppins',
         lineHeight: '23.5px',
+        textAlign: 'left',
       }}
     />
   )

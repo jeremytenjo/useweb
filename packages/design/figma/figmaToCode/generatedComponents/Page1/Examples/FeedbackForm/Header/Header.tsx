@@ -56,9 +56,9 @@ const WhatSOnYourMindText = () => {
         color: 'rgba(26, 32, 44, 1)',
         fontWeight: 700,
         fontSize: 20,
-        textAlign: 'center',
         fontFamily: 'Roboto',
         lineHeight: '20px',
+        textAlign: 'center',
       }}
     />
   )

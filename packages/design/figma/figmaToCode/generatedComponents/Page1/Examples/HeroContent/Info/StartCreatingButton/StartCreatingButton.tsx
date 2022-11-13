@@ -44,9 +44,9 @@ const ButtonText = () => {
         color: 'rgba(0, 31, 69, 1)',
         fontWeight: 500,
         fontSize: 15,
-        textAlign: 'center',
         fontFamily: 'Roboto',
         lineHeight: '24px',
+        textAlign: 'left',
       }}
     />
   )

@@ -36,9 +36,9 @@ const EstherHillsText = () => {
         color: 'rgba(24, 45, 153, 1)',
         fontWeight: 800,
         fontSize: 20,
-        textAlign: 'left',
         fontFamily: 'Poppins',
         lineHeight: '30px',
+        textAlign: 'left',
       }}
     />
   )

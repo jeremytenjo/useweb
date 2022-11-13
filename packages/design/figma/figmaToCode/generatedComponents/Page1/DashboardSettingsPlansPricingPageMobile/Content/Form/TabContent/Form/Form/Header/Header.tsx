@@ -36,9 +36,9 @@ const YouAreCurrentlyOnTheText = () => {
         color: 'rgba(255, 255, 255, 1)',
         fontWeight: 700,
         fontSize: 15,
-        textAlign: 'left',
         fontFamily: 'Poppins',
         lineHeight: '11.635760307312012px',
+        textAlign: 'left',
       }}
     />
   )

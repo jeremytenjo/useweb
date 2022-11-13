@@ -42,9 +42,9 @@ const ForMostBusinessesText = () => {
         color: 'rgba(60, 67, 83, 1)',
         fontWeight: 400,
         fontSize: 14,
-        textAlign: 'left',
         fontFamily: 'Poppins',
         lineHeight: '20.78873062133789px',
+        textAlign: 'left',
       }}
     />
   )

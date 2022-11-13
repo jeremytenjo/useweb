@@ -72,9 +72,9 @@ const GrowText = () => {
         color: 'rgba(24, 45, 153, 1)',
         fontWeight: 700,
         fontSize: 21.492538452148438,
-        textAlign: 'left',
         fontFamily: 'Poppins',
         lineHeight: '29.5522403717041px',
+        textAlign: 'center',
       }}
     />
   )
@@ -88,9 +88,9 @@ const LearnHowToAdvertiseAText = () => {
         color: 'rgba(124, 123, 144, 1)',
         fontWeight: 600,
         fontSize: 16.119403839111328,
-        textAlign: 'left',
         fontFamily: 'Poppins',
         lineHeight: '29.5522403717041px',
+        textAlign: 'center',
       }}
     />
   )

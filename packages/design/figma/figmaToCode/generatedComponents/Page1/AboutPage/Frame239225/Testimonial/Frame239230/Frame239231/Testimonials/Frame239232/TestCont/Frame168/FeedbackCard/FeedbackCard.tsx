@@ -48,9 +48,9 @@ const OmnisTotamMolestiaeDText = () => {
         color: 'rgba(32, 32, 32, 1)',
         fontWeight: 400,
         fontSize: 16,
-        textAlign: 'left',
         fontFamily: 'Poppins',
         lineHeight: '26px',
+        textAlign: 'left',
       }}
     />
   )

@@ -40,9 +40,9 @@ const TitleText = () => {
         color: 'rgba(255, 255, 255, 1)',
         fontWeight: 100,
         fontSize: 60,
-        textAlign: 'left',
         fontFamily: 'Inter',
         lineHeight: '68px',
+        textAlign: 'left',
       }}
     />
   )
@@ -58,9 +58,9 @@ const DescriptionText = () => {
         color: 'rgba(255, 255, 255, 1)',
         fontWeight: 400,
         fontSize: 20,
-        textAlign: 'left',
         fontFamily: 'Roboto',
         lineHeight: '27.200000762939453px',
+        textAlign: 'left',
       }}
     />
   )

@@ -56,9 +56,9 @@ const CompanyText = () => {
         color: 'rgba(255, 255, 255, 1)',
         fontWeight: 700,
         fontSize: 18,
-        textAlign: 'left',
         fontFamily: 'Poppins',
         lineHeight: '27px',
+        textAlign: 'left',
       }}
     />
   )
@@ -72,9 +72,9 @@ const PrivacyPolicyText = () => {
         color: 'rgba(255, 255, 255, 1)',
         fontWeight: 400,
         fontSize: 16,
-        textAlign: 'left',
         fontFamily: 'Poppins',
         lineHeight: '24px',
+        textAlign: 'left',
       }}
     />
   )
@@ -88,9 +88,9 @@ const TermsText = () => {
         color: 'rgba(255, 255, 255, 1)',
         fontWeight: 400,
         fontSize: 16,
-        textAlign: 'left',
         fontFamily: 'Poppins',
         lineHeight: '24px',
+        textAlign: 'left',
       }}
     />
   )
@@ -104,9 +104,9 @@ const AboutText = () => {
         color: 'rgba(255, 255, 255, 1)',
         fontWeight: 400,
         fontSize: 16,
-        textAlign: 'left',
         fontFamily: 'Poppins',
         lineHeight: '24px',
+        textAlign: 'left',
       }}
     />
   )

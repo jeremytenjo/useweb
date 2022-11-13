@@ -45,9 +45,9 @@ const WhatTheySayAboutText = () => {
         color: 'rgba(0, 31, 69, 1)',
         fontWeight: 700,
         fontSize: 38,
-        textAlign: 'left',
         fontFamily: 'Poppins',
         lineHeight: '64px',
+        textAlign: 'center',
       }}
     />
   )

@@ -42,9 +42,9 @@ const WidgetByFirstClassFeText = () => {
         color: 'rgba(0, 0, 0, 1)',
         fontWeight: 400,
         fontSize: 10,
-        textAlign: 'center',
         fontFamily: 'Roboto',
         lineHeight: '16.25px',
+        textAlign: 'left',
       }}
     />
   )

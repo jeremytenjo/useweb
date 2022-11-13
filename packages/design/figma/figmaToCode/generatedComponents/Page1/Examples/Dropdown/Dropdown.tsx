@@ -56,9 +56,9 @@ const LabelText = () => {
         color: 'rgba(255, 255, 255, 1)',
         fontWeight: 500,
         fontSize: 15,
-        textAlign: 'left',
         fontFamily: 'Fira Sans',
         lineHeight: '16.759357452392578px',
+        textAlign: 'left',
       }}
     />
   )

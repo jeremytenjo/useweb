@@ -39,9 +39,9 @@ const IndividualPlanText = () => {
         color: 'rgba(255, 255, 255, 1)',
         fontWeight: 500,
         fontSize: 12.126760482788086,
-        textAlign: 'left',
         fontFamily: 'Poppins',
         lineHeight: '20.78873062133789px',
+        textAlign: 'left',
       }}
     />
   )

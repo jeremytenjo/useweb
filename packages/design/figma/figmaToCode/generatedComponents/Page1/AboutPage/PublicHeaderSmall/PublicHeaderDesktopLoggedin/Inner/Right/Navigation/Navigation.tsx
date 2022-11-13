@@ -43,9 +43,9 @@ const HomeText = () => {
         color: 'rgba(255, 255, 255, 1)',
         fontWeight: 500,
         fontSize: 16,
-        textAlign: 'left',
         fontFamily: 'Poppins',
         lineHeight: '24px',
+        textAlign: 'center',
       }}
     />
   )
@@ -59,9 +59,9 @@ const PagesText = () => {
         color: 'rgba(255, 255, 255, 1)',
         fontWeight: 500,
         fontSize: 16,
-        textAlign: 'left',
         fontFamily: 'Poppins',
         lineHeight: '24px',
+        textAlign: 'center',
       }}
     />
   )
@@ -75,9 +75,9 @@ const Home2Text = () => {
         color: 'rgba(255, 255, 255, 1)',
         fontWeight: 500,
         fontSize: 16,
-        textAlign: 'left',
         fontFamily: 'Poppins',
         lineHeight: '24px',
+        textAlign: 'center',
       }}
     />
   )
@@ -91,9 +91,9 @@ const LandingsText = () => {
         color: 'rgba(255, 255, 255, 1)',
         fontWeight: 500,
         fontSize: 16,
-        textAlign: 'left',
         fontFamily: 'Poppins',
         lineHeight: '24px',
+        textAlign: 'center',
       }}
     />
   )
@@ -107,9 +107,9 @@ const DocsText = () => {
         color: 'rgba(255, 255, 255, 1)',
         fontWeight: 500,
         fontSize: 16,
-        textAlign: 'left',
         fontFamily: 'Poppins',
         lineHeight: '24px',
+        textAlign: 'center',
       }}
     />
   )

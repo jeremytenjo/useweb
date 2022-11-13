@@ -43,9 +43,9 @@ const WhatTheySayAboutText = () => {
         color: 'rgba(0, 31, 69, 1)',
         fontWeight: 700,
         fontSize: 50,
-        textAlign: 'left',
         fontFamily: 'Poppins',
         lineHeight: '64px',
+        textAlign: 'center',
       }}
     />
   )
@@ -59,9 +59,9 @@ const WeReOnAMissionToDeliText = () => {
         color: 'rgba(0, 0, 0, 1)',
         fontWeight: 700,
         fontSize: 50,
-        textAlign: 'left',
         fontFamily: 'Poppins',
         lineHeight: '64px',
+        textAlign: 'center',
       }}
     />
   )
