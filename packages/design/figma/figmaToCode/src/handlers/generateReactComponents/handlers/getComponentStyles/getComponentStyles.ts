@@ -3,6 +3,8 @@ import getLinearGradientFromFill from '../../../../utils/figma/getLinearGradient
 import getIsContainer from '../../../../utils/getIsContainer/getIsContainer.js'
 import type FigmaNodesTypes from '../../../../data/FigmaNodesTypes.js'
 import getIsShape from '../../../../utils/figma/getIsShape/getIsShape.js'
+import getImageFromImageRef from '../../../../utils/figma/figmaApi/getImageFromImageRef/getImageFromImageRef.js'
+import { type GlobalDataProps } from '../../../../index.js'
 
 import getDropShadow from './utils/getDropShadow/getDropShadow.js'
 
@@ -11,6 +13,7 @@ export type GetComponentStylesProps = {
   parentComponent: any
   type: FigmaNodesTypes
   figmaNodeUrl?: string
+  globalData: GlobalDataProps
 }
 
 export type GetComponentStylesReturn = {
@@ -25,6 +28,7 @@ export default async function getComponentStyles(
 
   const isContainer = getIsContainer({ type: props.type })
   const isShape = getIsShape({ type: props.type })
+  const isIcon = props.type === 'VECTOR'
 
   if (isContainer) {
     componentStyles.display = 'grid'
@@ -167,28 +171,36 @@ export default async function getComponentStyles(
     }
 
     if (key.includes('fills')) {
-      styleValue.forEach((fillStyle) => {
-        if (fillStyle.color) {
-          componentStyles.color = getRgbaFromObject(fillStyle.color).css
-        }
-
-        if (isShape || isContainer) {
-          if (fillStyle.type === 'GRADIENT_LINEAR') {
-            componentStyles.background = getLinearGradientFromFill({
-              gradientHandlePositions: fillStyle.gradientHandlePositions,
-              gradientStops: fillStyle.gradientStops,
-            }).css
+      await Promise.all(
+        styleValue.map(async (fillStyle) => {
+          if (fillStyle.color) {
+            componentStyles.color = getRgbaFromObject(fillStyle.color).css
           }
 
-          if (fillStyle.type === 'SOLID') {
-            componentStyles.backgroundColor = getRgbaFromObject(fillStyle.color).css
+          if (isShape || isContainer) {
+            if (fillStyle.type === 'GRADIENT_LINEAR') {
+              componentStyles.background = getLinearGradientFromFill({
+                gradientHandlePositions: fillStyle.gradientHandlePositions,
+                gradientStops: fillStyle.gradientStops,
+              }).css
+            }
+
+            if (fillStyle.type === 'SOLID') {
+              componentStyles.backgroundColor = getRgbaFromObject(fillStyle.color).css
+            }
           }
 
-          if (fillStyle.type === 'IMAGE') {
-            componentStyles.backgroundImage = getRgbaFromObject(fillStyle.color).css
+          if (fillStyle.type === 'IMAGE' && isIcon) {
+            const { imageUrl } = await getImageFromImageRef({
+              imageRef: fillStyle?.imageRef,
+              personalAccessToken: props.globalData.userOptions.personalAccessToken,
+              figmaFileId: props.globalData.userOptions.figmaFileId,
+            })
+
+            componentStyles.backgroundImage = `url("${imageUrl}")`
           }
-        }
-      })
+        }),
+      )
     }
   }
 

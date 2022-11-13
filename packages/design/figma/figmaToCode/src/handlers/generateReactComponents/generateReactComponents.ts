@@ -7,7 +7,6 @@ import log from '../../../../../../../devtools/utils/log.js'
 import getComponentStyles from './handlers/getComponentStyles/getComponentStyles.js'
 import getSVGContent from './handlers/getSVGContent/getSVGContent.js'
 import getChildrenComponents from './handlers/getChildrenComponents/getChildrenComponents.js'
-import getIsContainer from '../../utils/getIsContainer/getIsContainer.js'
 
 export type GenerateReactComponentProps = {
   globalData: GlobalDataProps
@@ -67,6 +66,7 @@ const createComponentFile = async (props: GenerateReactComponentProps) => {
     type: props.figmaNode.type,
     parentComponent: props.figmaNode,
     figmaNodeUrl: props.figmaNodeUrl,
+    globalData: props.globalData,
   })
 
   const childrenComponents = await getChildrenComponents({
