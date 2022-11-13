@@ -18,8 +18,6 @@ export default async function generateReactComponents(
   props: GenerateReactComponentProps,
 ) {
   try {
-    if (props?.figmaNode?.visible) return
-
     await createComponentFile(props)
 
     if (props.figmaNode?.children) {
@@ -47,6 +45,10 @@ export default async function generateReactComponents(
 }
 
 const createComponentFile = async (props: GenerateReactComponentProps) => {
+  if (!props.figmaNode.visible) {
+    return
+  }
+
   const componentNameUpper = changeCase
     .capitalCase(props.figmaNode.name)
     .replace(/\s/g, '')

@@ -1,13 +1,13 @@
 import React from 'react'
 import Box from '@useweb/ui/Box'
 
-import Content from './Content/Content'
+import ContentHidden from './ContentHidden/ContentHidden'
 import PriceTable from './PriceTable/PriceTable'
 
 export default function ChooseYourPlan() {
   return (
     <Wrapper>
-      <Content />
+      <ContentHidden />
       <PriceTable />
     </Wrapper>
   )
