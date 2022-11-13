@@ -40,7 +40,11 @@ export default async function generateReactComponents(
       }
     }
   } catch (error) {
-    log.error(`Error converting  - ${props.figmaNodeUrl} - ${String(error)}`)
+    log.error(
+      `Error converting  - ${props.figmaNodeUrl} - ${String(error)} ${
+        props.figmaNodeUrl
+      }`,
+    )
   }
 }
 
