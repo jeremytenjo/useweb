@@ -5,7 +5,6 @@ import UsewebText from '@useweb/ui/Text'
 export default function Item() {
   return (
     <Wrapper>
-      <Base />
       <CompanyText />
       <PrivacyPolicyText />
       <TermsText />
@@ -31,23 +30,6 @@ const Wrapper = ({ children }) => {
   )
 }
 
-const Base = () => {
-  return (
-    <Box
-      data-id='Base'
-      sx={{
-        width: '165px',
-        height: '262px',
-        color: 'rgba(216, 216, 216, 1)',
-        backgroundColor: 'rgba(216, 216, 216, 1)',
-        borderColor: 'rgba(151, 151, 151, 1)',
-        borderWidth: '0px',
-      }}
-    >
-      Base
-    </Box>
-  )
-}
 const CompanyText = () => {
   return (
     <UsewebText
