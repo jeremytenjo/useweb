@@ -13,7 +13,7 @@ export default function KeyboardArrowRight() {
       />
       <VectorIcon1
         sx={{ width: '7.66px', height: '12.4px', color: 'rgba(155, 214, 9, 1)' }}
-        viewBox='0 0 7.658935546875 12.403076171875'
+        viewBox='0 0 7.658935546875 12.40313720703125'
       />
     </Wrapper>
   )

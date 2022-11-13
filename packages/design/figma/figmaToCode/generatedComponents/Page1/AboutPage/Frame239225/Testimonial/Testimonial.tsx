@@ -6,7 +6,6 @@ import Frame239230 from './Frame239230/Frame239230'
 export default function Testimonial() {
   return (
     <Wrapper>
-      <Rectangle730 />
       <Frame239230 />
     </Wrapper>
   )
@@ -18,20 +17,18 @@ const Wrapper = ({ children }) => {
       data-id='Testimonial'
       sx={{
         display: 'grid',
-        width: '1440px',
-        height: '906px',
+        width: '1425.07px',
+        height: '844.03px',
         backgroundColor: 'rgba(0, 0, 0, 0)',
+        gridAutoFlow: 'row',
+        gridGap: '10px',
+        paddingLeft: '20px',
+        paddingRight: '20px',
+        paddingTop: '110px',
+        paddingBottom: '110px',
       }}
     >
       {children}
-    </Box>
-  )
-}
-
-const Rectangle730 = () => {
-  return (
-    <Box data-id='Rectangle730' sx={{ width: '1440px', height: '906px' }}>
-      Rectangle730
     </Box>
   )
 }

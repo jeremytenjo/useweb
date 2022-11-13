@@ -1,8 +1,8 @@
 import React from 'react'
 import Box from '@useweb/ui/Box'
-import UsewebText from '@useweb/ui/Text'
 
 import PublicHeaderSmall from './PublicHeaderSmall/PublicHeaderSmall'
+import Frame239234 from './Frame239234/Frame239234'
 import Frame239225 from './Frame239225/Frame239225'
 import Footer from './Footer/Footer'
 
@@ -10,8 +10,7 @@ export default function AboutPage() {
   return (
     <Wrapper>
       <PublicHeaderSmall />
-      <WhatTheySayAboutText />
-      <WeReOnAMissionToDeliText />
+      <Frame239234 />
       <Frame239225 />
       <Footer />
     </Wrapper>
@@ -24,45 +23,17 @@ const Wrapper = ({ children }) => {
       data-id='AboutPage'
       sx={{
         display: 'grid',
-        width: '1921px',
-        height: '3959px',
+        width: '1918.67px',
+        height: '3552.66px',
         color: 'rgba(248, 249, 250, 1)',
         backgroundColor: 'rgba(248, 249, 250, 1)',
+        gridAutoFlow: 'row',
+        gridGap: '191px',
+        justifyContent: 'center',
+        alignContent: 'start',
       }}
     >
       {children}
     </Box>
-  )
-}
-
-const WhatTheySayAboutText = () => {
-  return (
-    <UsewebText
-      text={'About Us'}
-      sx={{
-        color: 'rgba(0, 31, 69, 1)',
-        fontWeight: 700,
-        fontSize: 50,
-        fontFamily: 'Poppins',
-        lineHeight: '64px',
-        textAlign: 'center',
-      }}
-    />
-  )
-}
-
-const WeReOnAMissionToDeliText = () => {
-  return (
-    <UsewebText
-      text={'Were on a mission to deliver engaging, curated courses.'}
-      sx={{
-        color: 'rgba(0, 0, 0, 1)',
-        fontWeight: 700,
-        fontSize: 50,
-        fontFamily: 'Poppins',
-        lineHeight: '64px',
-        textAlign: 'center',
-      }}
-    />
   )
 }
