@@ -1,4 +1,6 @@
 import fetch from 'node-fetch'
+// https://github.com/jonbern/fetch-retry
+import withRetry from 'fetch-retry'
 
 export type GetImageFromImageRefProps = {
   imageRef: string
@@ -12,11 +14,30 @@ export default async function getImageFromImageRef(props: GetImageFromImageRefPr
   }
 
   try {
-    const images: any = await fetch(
+    const fetchRetry = withRetry(fetch as any)
+    const images: any = await fetchRetry(
       `https://api.figma.com/v1/files/${props.figmaFileId}/images`,
       {
         headers: {
           'X-FIGMA-TOKEN': props.personalAccessToken,
+        },
+        // wait 1 minute to try again in case rate limit hit
+        retryDelay: 60000,
+        retryOn: async function (attempt, error) {
+          console.log({ error })
+          if (error?.message.includes('Rate limit exceeded')) {
+            return true
+          }
+
+          if (error) {
+            return false
+          }
+
+          if (attempt > 5) {
+            return false
+          }
+
+          return false
         },
       },
     ).then((d) => d.json())
@@ -29,6 +50,7 @@ export default async function getImageFromImageRef(props: GetImageFromImageRefPr
 
     return { imageUrl }
   } catch (error) {
+    console.log(error)
     throw new Error(error)
   }
 }

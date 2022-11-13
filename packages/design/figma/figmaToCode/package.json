@@ -25,6 +25,7 @@
     "@svgr/core": "6.5.1",
     "chalk": "4.1.2",
     "change-case": "4.1.2",
+    "fetch-retry": "5.0.3",
     "node-fetch": "3.2.10"
   }
 }
