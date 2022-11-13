@@ -17,12 +17,18 @@ export type GenerateReactComponentProps = {
 export default async function generateReactComponents(
   props: GenerateReactComponentProps,
 ) {
+  let completedPages = 0
+
   await Promise.all(
     props.figmaNode?.children?.map(async (page) => {
       await generatePage({
         ...props,
         figmaNode: page,
       })
+      completedPages = completedPages + 1
+      console.log(
+        `Completed ${completedPages}/${props.figmaNode.children.length} - ${page.name}`,
+      )
     }),
   )
 }
