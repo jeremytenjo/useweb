@@ -23,7 +23,7 @@ export default async function getImageFromImageRef(props: GetImageFromImageRefPr
         },
         // wait 1 minute to try again in case rate limit hit
         retryDelay: 60000,
-        retryOn: async function (attempt, error: any, response) {
+        retryOn: async function (attempt, error, response) {
           if (response) {
             const json = await response.clone().json()
             // Rate limit exceeded
