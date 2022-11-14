@@ -13,8 +13,8 @@
     "deploy": "npm run build && npm publish --access public"
   },
   "devDependencies": {
-    "@useweb/compiler": "2.7.0",
-    "@useweb/use-async": "4.4.2",
-    "@useweb/async-tester": "2.7.2"
+    "@useweb/async-tester": "2.7.2",
+    "@useweb/compiler": "2.8.6",
+    "@useweb/use-async": "4.4.2"
   }
 }
