@@ -14,6 +14,7 @@ export default async function figmaToCode() {
     figmaFileId: 'RtKeMMXoXeIytVrKIFhD5z',
     pageName: 'Page 1',
     outputDir: 'generatedComponents',
+    iconsDir: 'generatedComponents/icons',
     storyTitle: 'design/FigmaToCode',
     overwrite: true,
     prettierConfig,

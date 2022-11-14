@@ -143,8 +143,14 @@ const createComponentFile = async (props: GeneratePageProps) => {
   }
 
   if (isContainerWithChildren || isIcon || isImage) {
+    let filePath = `${props.componentOutputDir}/${componentNameUpper}/${componentNameUpper}.tsx`
+
+    if (isIcon) {
+      filePath = `${props.globalData.userOptions.iconsDir}/${componentNameUpper}/${componentNameUpper}.tsx`
+    }
+
     await createFile({
-      filePath: `${props.componentOutputDir}/${componentNameUpper}/${componentNameUpper}.tsx`,
+      filePath,
       fileContent: outputComponent,
       noTimestamp: true,
       overwrite: props.globalData.userOptions.overwrite,
