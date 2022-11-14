@@ -27,9 +27,8 @@ export default async function getImageFromImageRef(props: GetImageFromImageRefPr
           if (attempt > 4) return false
 
           if (response) {
-            const json = await response.clone().json()
             // Rate limit exceeded
-            if (json.status === 429) {
+            if (response.status === 429) {
               return true
             } else {
               return false
