@@ -23,18 +23,21 @@ export default async function getImageFromImageRef(props: GetImageFromImageRefPr
         },
         // wait 1 minute to try again in case rate limit hit
         retryDelay: 60000,
-        retryOn: async function (attempt, error) {
-          console.log({ error })
-          if (error?.message.includes('Rate limit exceeded')) {
-            return true
+        retryOn: async function (attempt, error: any, response) {
+          if (response) {
+            const json = await response.clone().json()
+            // Rate limit exceeded
+            if (json.status === 429) {
+              return true
+            }
           }
 
           if (error) {
             return false
           }
 
-          if (attempt > 5) {
-            return false
+          if (attempt < 5) {
+            return true
           }
 
           return false
@@ -50,7 +53,7 @@ export default async function getImageFromImageRef(props: GetImageFromImageRefPr
 
     return { imageUrl }
   } catch (error) {
-    console.log(error)
+    console.log({ error })
     throw new Error(error)
   }
 }
