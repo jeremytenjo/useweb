@@ -25,6 +25,7 @@ export default async function generateReactComponents(
       await generatePage({
         ...props,
         figmaNode: page,
+        componentOutputDir: props.globalData.userOptions.outputDir || '',
       })
       await createStorybookStory({
         figmaNode: page,
@@ -38,7 +39,11 @@ export default async function generateReactComponents(
   )
 }
 
-async function generatePage(props: GenerateReactComponentProps) {
+type GeneratePageProps = GenerateReactComponentProps & {
+  componentOutputDir: string
+}
+
+async function generatePage(props: GeneratePageProps) {
   try {
     await createComponentFile(props)
 
@@ -50,13 +55,8 @@ async function generatePage(props: GenerateReactComponentProps) {
 
         await generatePage({
           figmaNode,
-          globalData: {
-            ...props.globalData,
-            userOptions: {
-              ...props.globalData.userOptions,
-              outputDir: `${props.globalData.userOptions.outputDir}/${componentNameUpper}`,
-            },
-          },
+          componentOutputDir: `${props.componentOutputDir}/${componentNameUpper}`,
+          globalData: props.globalData,
           figmaNodeUrl: `${props.figmaNode.name} - ${props.globalData.figmaFileUrl}?node-id=${props.figmaNode.id}`,
         })
       }
@@ -70,7 +70,7 @@ async function generatePage(props: GenerateReactComponentProps) {
   }
 }
 
-const createComponentFile = async (props: GenerateReactComponentProps) => {
+const createComponentFile = async (props: GeneratePageProps) => {
   if ('visible' in props.figmaNode) {
     if (!props.figmaNode.visible) {
       return
@@ -144,7 +144,7 @@ const createComponentFile = async (props: GenerateReactComponentProps) => {
 
   if (isContainerWithChildren || isIcon || isImage) {
     await createFile({
-      filePath: `${props.globalData.userOptions.outputDir}/${componentNameUpper}/${componentNameUpper}.tsx`,
+      filePath: `${props.componentOutputDir}/${componentNameUpper}/${componentNameUpper}.tsx`,
       fileContent: outputComponent,
       noTimestamp: true,
       overwrite: props.globalData.userOptions.overwrite,
