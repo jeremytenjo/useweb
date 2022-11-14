@@ -53,7 +53,6 @@ export default async function getImageFromImageRef(props: GetImageFromImageRefPr
 
     return { imageUrl }
   } catch (error) {
-    console.log({ error })
     throw new Error(error)
   }
 }
