@@ -18,9 +18,23 @@
   const { entryPoint, entryPointFile } = await getEntryPoint(packageDir)
   const outputPath = args.outputPath || packageDir
   const format = args.format || 'esm'
-  const target = args.target || 'es2019'
+  let target = args.target || 'es2019'
   const typesOutputDir = args.typesOutputDir || 'types'
-  const outfile = path.join(outputPath, outputBuildFolder, 'index.js')
+  let outfile = path.join(outputPath, outputBuildFolder, 'index.js')
+  const platform = args.node ? 'node' : 'browser'
+  let banner = {}
+  let outExtension = undefined
+
+  if (args.importRequire) {
+    banner = {
+      js: `import { createRequire } from 'module';const require = createRequire(import.meta.url);`,
+    }
+    target = 'es2022'
+    outfile = outfile.replace('.js', '.mjs')
+    outExtension = {
+      '.js': '.mjs',
+    }
+  }
 
   await removeBuildFolder()
   await generateTypes({
@@ -36,12 +50,14 @@
   esbuild.build({
     entryPoints: [entryPoint],
     outfile,
-    platform: args.node ? 'node' : 'browser',
+    platform,
     bundle: true,
     minify: true,
     format,
     target: [target],
     watch: args.watch,
     external: require('./handlers/getExternals')(payload),
+    banner,
+    outExtension,
   })
 })()

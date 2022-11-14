@@ -14,6 +14,7 @@ module.exports = function getCommandLineArgs() {
     { name: 'dontOutputInBuildFolder', type: Boolean },
     { name: 'typesOutputDir', type: String },
     { name: 'indexDtsDirPathFallback', type: String },
+    { name: 'importRequire', type: Boolean },
   ]
   const commandLineArgs = require('command-line-args')
   const options = commandLineArgs(optionDefinitions)
