@@ -7,6 +7,7 @@ import { type GlobalDataProps } from '../../index.js'
 export type CreateStorybookStoryProps = {
   globalData: GlobalDataProps
   figmaNode: any
+  componentOutputDir: string
 }
 
 export default async function createStorybookStory(props: CreateStorybookStoryProps) {
@@ -19,7 +20,7 @@ export default async function createStorybookStory(props: CreateStorybookStoryPr
 
   const [imageUrl] = Object.values(images.images)
 
-  const storyFilePath = `${props.globalData.userOptions.outputDir}/${childNameUpper}/stories/${childNameUpper}.stories.tsx`
+  const storyFilePath = `${props.componentOutputDir}/${childNameUpper}/stories/${childNameUpper}.stories.tsx`
   const storyFileContent = `//https://storybook.js.org/docs/react/writing-docs/docs-page
     import React from 'react'
     import PixelPerfect from '@useweb/pixel-perfect'
