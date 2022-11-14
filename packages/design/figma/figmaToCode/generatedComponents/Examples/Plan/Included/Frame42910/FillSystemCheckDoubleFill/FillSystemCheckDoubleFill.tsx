@@ -1,12 +1,12 @@
 import React from 'react'
 import Box from '@useweb/ui/Box'
 
-import VectorIcon from './Vector/Vector'
+import CheckwhiteIcon from '../../../../../icons/Checkwhite/Checkwhite'
 
 export default function FillSystemCheckDoubleFill() {
   return (
     <Wrapper>
-      <VectorIcon
+      <CheckwhiteIcon
         sx={{ width: '14.49px', height: '7.95px', color: 'rgba(255, 255, 255, 1)' }}
         viewBox='0 0 14.48681640625 7.9541015625'
       />

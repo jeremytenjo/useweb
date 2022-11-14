@@ -1,7 +1,7 @@
 import React from 'react'
 import Box from '@useweb/ui/Box'
 
-import VectorIcon from './Vector/Vector'
+import VectorIcon from '../../../../../../../../../../../../icons/Vector/Vector'
 
 export default function FillSystemCheckDoubleFill() {
   return (

@@ -1,7 +1,7 @@
 import React from 'react'
 import Box from '@useweb/ui/Box'
 
-import InnerimageIcon from './Innerimage/Innerimage'
+import InnerimageIcon from '../../../icons/Innerimage/Innerimage'
 
 export default function FrameWithImage() {
   return (

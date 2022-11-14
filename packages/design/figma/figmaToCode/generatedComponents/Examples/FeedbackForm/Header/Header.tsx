@@ -2,7 +2,7 @@ import React from 'react'
 import Box from '@useweb/ui/Box'
 import UsewebText from '@useweb/ui/Text'
 
-import CloseButtonIcon from './CloseButton/CloseButton'
+import CloseButtonIcon from '../../../icons/CloseButton/CloseButton'
 
 export default function Header() {
   return (

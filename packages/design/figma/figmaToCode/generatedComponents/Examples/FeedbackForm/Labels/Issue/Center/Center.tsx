@@ -2,7 +2,7 @@ import React from 'react'
 import Box from '@useweb/ui/Box'
 import UsewebText from '@useweb/ui/Text'
 
-import IconIssueIcon from './IconIssue/IconIssue'
+import IconIssueIcon from '../../../../../icons/IconIssue/IconIssue'
 
 export default function Center() {
   return (

@@ -1,10 +1,10 @@
 import React from 'react'
 import Box from '@useweb/ui/Box'
 
-import FacebookIcon from './Facebook/Facebook'
-import TwitterIcon from './Twitter/Twitter'
-import InstagramIcon from './Instagram/Instagram'
-import DiscordIcon from './Discord/Discord'
+import FacebookIcon from '../../../../../icons/Facebook/Facebook'
+import TwitterIcon from '../../../../../icons/Twitter/Twitter'
+import InstagramIcon from '../../../../../icons/Instagram/Instagram'
+import DiscordIcon from '../../../../../icons/Discord/Discord'
 
 export default function SocialLinks() {
   return (

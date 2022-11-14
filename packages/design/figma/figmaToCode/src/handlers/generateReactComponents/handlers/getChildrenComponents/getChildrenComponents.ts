@@ -1,3 +1,5 @@
+import path from 'path'
+
 import * as changeCase from 'change-case'
 
 import { type GlobalDataProps } from '../../../../index.js'
@@ -10,6 +12,7 @@ export type GetChildrenComponentsProps = {
   figmaNode: any
   globalData: GlobalDataProps
   wrapperName: string
+  componentFilePath: string
   figmaNodeUrl?: string
 }
 
@@ -59,8 +62,16 @@ export default async function getChildrenComponents(props: GetChildrenComponents
       }
 
       // Imports
-      if (isContainerWithChildren || isIcon) {
+      if (isContainerWithChildren) {
         localImports += `import ${uniqueName} from './${childNameUpper}/${childNameUpper}'\n`
+      }
+
+      if (isIcon) {
+        const outputDir = props.componentFilePath
+        const iconPath = `${props.globalData.userOptions.iconsDir}/${childNameUpper}/${childNameUpper}`
+        const iconImportPath = path.relative(outputDir, iconPath).replace('../', '')
+
+        localImports += `import ${uniqueName} from '${iconImportPath}'\n`
       }
 
       // Component Declarations

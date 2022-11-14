@@ -2,7 +2,7 @@ import React from 'react'
 import Box from '@useweb/ui/Box'
 import UsewebText from '@useweb/ui/Text'
 
-import VectorIcon from './Vector/Vector'
+import VectorIcon from '../../icons/Vector/Vector'
 
 export default function Dropdown() {
   return (

@@ -1,7 +1,7 @@
 import React from 'react'
 import Box from '@useweb/ui/Box'
 
-import BrickBackgroundIcon from './BrickBackground/BrickBackground'
+import BrickBackgroundIcon from '../../../icons/BrickBackground/BrickBackground'
 
 export default function BrickBackground() {
   return (

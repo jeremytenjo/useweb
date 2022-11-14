@@ -2,13 +2,13 @@ import React from 'react'
 import Box from '@useweb/ui/Box'
 import UsewebText from '@useweb/ui/Text'
 
-import VectorIcon from './Vector/Vector'
+import CarotDownIcon from '../../../icons/CarotDown/CarotDown'
 
 export default function Dropdown() {
   return (
     <Wrapper>
       <LabelText />
-      <VectorIcon
+      <CarotDownIcon
         sx={{
           width: '10.06px',
           height: '5.03px',

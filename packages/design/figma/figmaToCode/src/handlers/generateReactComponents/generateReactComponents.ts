@@ -80,8 +80,16 @@ const createComponentFile = async (props: GeneratePageProps) => {
   const componentNameUpper = changeCase
     .capitalCase(props.figmaNode.name)
     .replace(/\s/g, '')
-
   const componentNameNoCase = changeCase.noCase(componentNameUpper)
+  const isContainerWithChildren = Boolean(props.figmaNode?.children?.length)
+  const isIcon = props.figmaNode.type === 'VECTOR'
+  const isImage = props.figmaNode?.fills?.some((f) => f.type === 'IMAGE') && isIcon
+  let outputComponent = ''
+  let componentFilePath = `${props.componentOutputDir}/${componentNameUpper}/${componentNameUpper}.tsx`
+
+  if (isIcon) {
+    componentFilePath = `${props.globalData.userOptions.iconsDir}/${componentNameUpper}/${componentNameUpper}.tsx`
+  }
 
   const sx = await getComponentStyles({
     figmaNode: props.figmaNode,
@@ -96,12 +104,8 @@ const createComponentFile = async (props: GeneratePageProps) => {
     figmaNode: props.figmaNode,
     globalData: props.globalData,
     figmaNodeUrl: props.figmaNodeUrl,
+    componentFilePath,
   })
-
-  let outputComponent = ''
-  const isContainerWithChildren = Boolean(props.figmaNode?.children?.length)
-  const isIcon = props.figmaNode.type === 'VECTOR'
-  const isImage = props.figmaNode?.fills?.some((f) => f.type === 'IMAGE') && isIcon
 
   // Container
   if (isContainerWithChildren || isImage) {
@@ -143,14 +147,8 @@ const createComponentFile = async (props: GeneratePageProps) => {
   }
 
   if (isContainerWithChildren || isIcon || isImage) {
-    let filePath = `${props.componentOutputDir}/${componentNameUpper}/${componentNameUpper}.tsx`
-
-    if (isIcon) {
-      filePath = `${props.globalData.userOptions.iconsDir}/${componentNameUpper}/${componentNameUpper}.tsx`
-    }
-
     await createFile({
-      filePath,
+      filePath: componentFilePath,
       fileContent: outputComponent,
       noTimestamp: true,
       overwrite: props.globalData.userOptions.overwrite,

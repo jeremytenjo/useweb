@@ -2,7 +2,7 @@ import React from 'react'
 import Box from '@useweb/ui/Box'
 import UsewebText from '@useweb/ui/Text'
 
-import IconOtherIcon from './IconOther/IconOther'
+import IconOtherIcon from '../../../../../icons/IconOther/IconOther'
 
 export default function OtherCenterHello() {
   return (
