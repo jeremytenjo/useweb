@@ -7,10 +7,10 @@
 import React from "react";
 import PixelPerfect from "@useweb/pixel-perfect";
 
-import AboutPageComponent from "../HighFidelityDesign/AboutPage/AboutPage";
+import AboutPageComponent from "../Page1/AboutPage/AboutPage";
 
 export default {
-  title: "design/FigmaToCode/High Fidelity Design",
+  title: "design/FigmaToCode/Page 1",
 };
 
 export const AboutPage = {
@@ -22,7 +22,7 @@ export const AboutPage = {
           assets={[
             {
               width: 0,
-              url: "https://figma-alpha-api.s3.us-west-2.amazonaws.com/images/e2b59d27-abba-41e6-8f66-f8e6911f24d8",
+              url: "https://figma-alpha-api.s3.us-west-2.amazonaws.com/images/da3a4f3d-4c3b-46c5-9d86-bcb7f6de5e12",
             },
           ]}
         />

@@ -17,18 +17,18 @@ const Wrapper = ({ children }) => {
       sx={{
         display: 'grid',
         width: '236.61px',
-        height: '45px',
+        height: '41.79px',
         color: 'rgba(154, 252, 205, 1)',
         backgroundColor: 'rgba(154, 252, 205, 1)',
-        borderRadius: '6px',
+        borderRadius: '5.197182655334473px',
         gridAutoFlow: 'column',
-        gridGap: '8px',
+        gridGap: '6.929576873779297px',
         alignItems: 'center',
         alignContent: 'center',
-        paddingLeft: '24px',
+        paddingLeft: '20.78873062133789px',
         paddingTop: '0px',
         paddingBottom: '0px',
-        paddingRight: '24px',
+        paddingRight: '20.78873062133789px',
       }}
       name='button'
     >
@@ -44,7 +44,7 @@ const Button0Text = () => {
       sx={{
         color: 'rgba(0, 31, 69, 1)',
         fontWeight: 500,
-        fontSize: 14,
+        fontSize: 12.12675952911377,
         fontFamily: 'Poppins',
         lineHeight: '20.78873062133789px',
         textAlign: 'left',
