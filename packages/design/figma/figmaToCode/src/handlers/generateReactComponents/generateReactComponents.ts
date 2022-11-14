@@ -55,7 +55,7 @@ async function generatePage(props: GeneratePageProps) {
 
         await generatePage({
           figmaNode,
-          componentOutputDir: `${props.componentOutputDir}/${componentNameUpper}`,
+          componentOutputDir: `${props.componentOutputDir}/${componentNameUpper}/containers`,
           globalData: props.globalData,
           figmaNodeUrl: `${props.figmaNode.name} - ${props.globalData.figmaFileUrl}?node-id=${props.figmaNode.id}`,
         })

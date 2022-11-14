@@ -1,8 +1,8 @@
 import React from 'react'
 import Box from '@useweb/ui/Box'
 
-import DashboardHeaderMobile from './DashboardHeaderMobile/DashboardHeaderMobile'
-import Content from './Content/Content'
+import DashboardHeaderMobile from './containers/DashboardHeaderMobile/DashboardHeaderMobile'
+import Content from './containers/Content/Content'
 
 export default function DashboardSettingsPlansPricingPageMobile() {
   return (

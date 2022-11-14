@@ -63,7 +63,7 @@ export default async function getChildrenComponents(props: GetChildrenComponents
 
       // Imports
       if (isContainerWithChildren) {
-        localImports += `import ${uniqueName} from './${childNameUpper}/${childNameUpper}'\n`
+        localImports += `import ${uniqueName} from './containers/${childNameUpper}/${childNameUpper}'\n`
       }
 
       if (isIcon) {

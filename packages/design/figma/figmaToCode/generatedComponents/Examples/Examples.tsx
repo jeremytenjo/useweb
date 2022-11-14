@@ -1,12 +1,12 @@
 import React from 'react'
 import Box from '@useweb/ui/Box'
 
-import FeedbackForm from './FeedbackForm/FeedbackForm'
-import Dropdown from './Dropdown/Dropdown'
-import Plan from './Plan/Plan'
-import List from './List/List'
-import HeroContent from './HeroContent/HeroContent'
-import Rectanges from './Rectanges/Rectanges'
+import FeedbackForm from './containers/FeedbackForm/FeedbackForm'
+import Dropdown from './containers/Dropdown/Dropdown'
+import Plan from './containers/Plan/Plan'
+import List from './containers/List/List'
+import HeroContent from './containers/HeroContent/HeroContent'
+import Rectanges from './containers/Rectanges/Rectanges'
 
 export default function Examples() {
   return (
