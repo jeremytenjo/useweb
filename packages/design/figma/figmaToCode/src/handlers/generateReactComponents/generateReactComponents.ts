@@ -26,6 +26,7 @@ export default async function generateReactComponents(
         ...props,
         figmaNode: page,
       })
+      // TODO make output dir dynamic
       await createStorybookStory({
         figmaNode: page,
         globalData: props.globalData,

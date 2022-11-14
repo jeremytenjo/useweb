@@ -12,10 +12,6 @@ export type CreateStorybookStoryProps = {
 }
 
 export default async function createStorybookStory(props: CreateStorybookStoryProps) {
-  const figmaNodeName = changeCase
-    .capitalCase(props.globalData.rootFigmaNode.name)
-    .replace(/\s/g, '')
-
   const childNameUpper = changeCase.capitalCase(props.figmaNode.name).replace(/\s/g, '')
 
   // TODO use figmaApiFetchApi
@@ -55,12 +51,12 @@ export default async function createStorybookStory(props: CreateStorybookStoryPr
 
   const [imageUrl] = Object.values(images.images)
 
-  const storyFilePath = `${props.globalData.userOptions.outputDir}/stories/${childNameUpper}.stories.tsx`
+  const storyFilePath = `${props.globalData.userOptions.outputDir}/${childNameUpper}/stories/${childNameUpper}.stories.tsx`
   const storyFileContent = `//https://storybook.js.org/docs/react/writing-docs/docs-page
     import React from 'react'
     import PixelPerfect from '@useweb/pixel-perfect'
     
-    import ${childNameUpper}Component from '../${figmaNodeName}/${childNameUpper}/${childNameUpper}'
+    import ${childNameUpper}Component from '../${childNameUpper}'
     
     export default {
       title: '${props.globalData.userOptions.storyTitle}/${props.globalData.rootFigmaNode.name}',

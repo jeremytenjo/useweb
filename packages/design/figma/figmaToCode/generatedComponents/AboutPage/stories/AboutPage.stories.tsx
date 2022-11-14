@@ -7,7 +7,7 @@
 import React from "react";
 import PixelPerfect from "@useweb/pixel-perfect";
 
-import AboutPageComponent from "../Page1/AboutPage/AboutPage";
+import AboutPageComponent from "../AboutPage";
 
 export default {
   title: "design/FigmaToCode/Page 1",

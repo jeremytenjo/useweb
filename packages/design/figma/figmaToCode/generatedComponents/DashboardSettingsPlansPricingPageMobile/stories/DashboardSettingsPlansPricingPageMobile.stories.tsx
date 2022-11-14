@@ -7,13 +7,13 @@
 import React from "react";
 import PixelPerfect from "@useweb/pixel-perfect";
 
-import ExamplesComponent from "../Page1/Examples/Examples";
+import DashboardSettingsPlansPricingPageMobileComponent from "../DashboardSettingsPlansPricingPageMobile";
 
 export default {
   title: "design/FigmaToCode/Page 1",
 };
 
-export const Examples = {
+export const DashboardSettingsPlansPricingPageMobile = {
   render: () => {
     return (
       <>
@@ -22,11 +22,11 @@ export const Examples = {
           assets={[
             {
               width: 0,
-              url: "https://figma-alpha-api.s3.us-west-2.amazonaws.com/images/0efd379e-8f97-49a2-8e48-271815be4011",
+              url: "https://figma-alpha-api.s3.us-west-2.amazonaws.com/images/cf4157ba-9d70-46b4-b2a7-08d981b06799",
             },
           ]}
         />
-        <ExamplesComponent />
+        <DashboardSettingsPlansPricingPageMobileComponent />
       </>
     );
   },
