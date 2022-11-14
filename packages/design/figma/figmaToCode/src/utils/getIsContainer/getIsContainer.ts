@@ -6,6 +6,9 @@ export type GetIsContainerProps = {
 
 export default function getIsContainer(props: GetIsContainerProps) {
   const isContainer =
-    props.type === 'FRAME' || props.type === 'GROUP' || props.type === 'INSTANCE'
+    props.type === 'FRAME' ||
+    props.type === 'GROUP' ||
+    props.type === 'INSTANCE' ||
+    props.type === 'COMPONENT'
   return isContainer
 }

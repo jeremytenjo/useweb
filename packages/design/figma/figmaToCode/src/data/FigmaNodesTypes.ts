@@ -9,5 +9,6 @@ type FigmaNodesTypes =
   | 'LINE'
   | 'STAR'
   | 'REGULAR_POLYGON'
+  | 'COMPONENT'
 
 export default FigmaNodesTypes
