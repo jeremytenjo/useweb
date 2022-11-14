@@ -2,13 +2,13 @@ import React from 'react'
 import Box from '@useweb/ui/Box'
 import UsewebImage from '@useweb/ui/Image'
 
-import VectorIcon from '../../../../../../icons/Vector/Vector'
+import PlayButtonVideoIcon from '../../../../../../icons/PlayButtonVideo/PlayButtonVideo'
 
 export default function IntroVideo() {
   return (
     <Wrapper>
       <Videoplacholder />
-      <VectorIcon
+      <PlayButtonVideoIcon
         sx={{
           width: '68px',
           height: '68px',
