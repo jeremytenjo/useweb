@@ -1,6 +1,6 @@
 {
   "name": "@useweb/figma-to-code",
-  "version": "1.0.0",
+  "version": "1.0.2",
   "main": "./build/index.js",
   "author": "Jeremy Tenjo",
   "type": "module",
@@ -19,9 +19,14 @@
     "@useweb/pixel-perfect": "6.0.6",
     "@useweb/ui": "5.4.6",
     "dotenv": "16.0.2",
-    "next": "12.3.3"
+    "next": "12.3.3",
+    "@svgr/core": "6.5.1",
+    "chalk": "4.1.2",
+    "change-case": "4.1.2",
+    "fetch-retry": "5.0.3",
+    "node-fetch": "3.2.10"
   },
-  "dependencies": {
+  "peerDependencies": {
     "@svgr/core": "6.5.1",
     "chalk": "4.1.2",
     "change-case": "4.1.2",
