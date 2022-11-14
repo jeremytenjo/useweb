@@ -2,7 +2,6 @@ import log from '../../../../../devtools/utils/log.js'
 
 import figmaApi from './handlers/figmaApi/figmaApi.js'
 import generateReactComponents from './handlers/generateReactComponents/generateReactComponents.js'
-import createStorybookStory from './handlers/createStorybookStory/createStorybookStory.js'
 
 export type UserOptionsProps = {
   personalAccessToken: string
@@ -56,10 +55,6 @@ export default async function generateCodeFromFigma(props: UserOptionsProps) {
   await generateReactComponents({
     globalData,
     figmaNode: globalData.rootFigmaNode,
-  })
-
-  await createStorybookStory({
-    globalData,
   })
 
   log.success(successLogMessage)

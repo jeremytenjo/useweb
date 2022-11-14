@@ -3,6 +3,7 @@ import * as changeCase from 'change-case'
 import createFile from '../../utils/createFile.js'
 import { type GlobalDataProps } from '../../index.js'
 import log from '../../../../../../../devtools/utils/log.js'
+import createStorybookStory from '../createStorybookStory/createStorybookStory.js'
 
 import getComponentStyles from './handlers/getComponentStyles/getComponentStyles.js'
 import getSVGContent from './handlers/getSVGContent/getSVGContent.js'
@@ -24,6 +25,10 @@ export default async function generateReactComponents(
       await generatePage({
         ...props,
         figmaNode: page,
+      })
+      await createStorybookStory({
+        figmaNode: page,
+        globalData: props.globalData,
       })
       completedPages = completedPages + 1
       console.log(

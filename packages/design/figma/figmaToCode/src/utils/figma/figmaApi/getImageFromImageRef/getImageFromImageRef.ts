@@ -29,6 +29,8 @@ export default async function getImageFromImageRef(props: GetImageFromImageRefPr
             // Rate limit exceeded
             if (json.status === 429) {
               return true
+            } else {
+              return false
             }
           }
 
