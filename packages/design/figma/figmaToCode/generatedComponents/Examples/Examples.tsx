@@ -27,7 +27,7 @@ const Wrapper = ({ children }) => {
       data-id='Examples'
       sx={{
         display: 'grid',
-        width: '1440px',
+        width: '1525px',
         height: '1433.87px',
         backgroundColor: 'rgba(0, 0, 0, 0)',
         gridAutoFlow: 'row',

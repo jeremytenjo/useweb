@@ -36,7 +36,7 @@ export default async function getImageFromImageRef(props: GetImageFromImageRefPr
             return false
           }
 
-          if (attempt < 5) {
+          if (attempt < 10) {
             return true
           }
 
