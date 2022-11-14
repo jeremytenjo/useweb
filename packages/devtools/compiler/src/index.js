@@ -17,10 +17,11 @@
   const payload = { packageJson }
   const { entryPoint, entryPointFile } = await getEntryPoint(packageDir)
   const outputPath = args.outputPath || packageDir
-  const outfile = path.join(outputPath, outputBuildFolder, 'index.js')
   const format = args.format || 'esm'
   const target = args.target || 'es2019'
   const typesOutputDir = args.typesOutputDir || 'types'
+  const outfileName = format === 'cjs' ? 'index.cjs' : 'index.js'
+  const outfile = path.join(outputPath, outputBuildFolder, outfileName)
 
   await removeBuildFolder()
   await generateTypes({
