@@ -7,6 +7,7 @@ import getImageFromImageRef from '../../../../utils/figma/figmaApi/getImageFromI
 import sanitizeComponentName from '../../../../utils/sanitizeComponentName/sanitizeComponentName.js'
 import getComponentStyles from '../getComponentStyles/getComponentStyles.js'
 import getIsShape from '../../../../utils/figma/getIsShape/getIsShape.js'
+import isFigmaNodeVisible from '../../../../utils/figma/isFigmaNodeVisible/isFigmaNodeVisible.js'
 
 export type GetChildrenComponentsProps = {
   figmaNode: any
@@ -26,11 +27,7 @@ export default async function getChildrenComponents(props: GetChildrenComponents
 
   if (props.figmaNode?.children) {
     for (const [index, child] of props.figmaNode?.children.entries()) {
-      if ('visible' in child) {
-        if (!child.visible) {
-          continue
-        }
-      }
+      if (!isFigmaNodeVisible({ figmaNode: child }).isVisible) continue
 
       const isIcon = child.type === 'VECTOR'
       const isText = child.type === 'TEXT'

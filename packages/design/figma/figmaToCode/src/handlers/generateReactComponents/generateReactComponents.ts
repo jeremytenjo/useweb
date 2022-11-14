@@ -4,6 +4,7 @@ import createFile from '../../utils/createFile.js'
 import { type GlobalDataProps } from '../../index.js'
 import log from '../../../../../../../devtools/utils/log.js'
 import createStorybookStory from '../createStorybookStory/createStorybookStory.js'
+import isFigmaNodeVisible from '../../utils/figma/isFigmaNodeVisible/isFigmaNodeVisible.js'
 
 import getComponentStyles from './handlers/getComponentStyles/getComponentStyles.js'
 import getSVGContent from './handlers/getSVGContent/getSVGContent.js'
@@ -47,6 +48,8 @@ type GeneratePageProps = GenerateReactComponentProps & {
 
 async function generatePage(props: GeneratePageProps) {
   try {
+    if (!isFigmaNodeVisible({ figmaNode: props.figmaNode }).isVisible) return
+
     await createComponentFile(props)
 
     if (props.figmaNode?.children) {
@@ -73,11 +76,7 @@ async function generatePage(props: GeneratePageProps) {
 }
 
 const createComponentFile = async (props: GeneratePageProps) => {
-  if ('visible' in props.figmaNode) {
-    if (!props.figmaNode.visible) {
-      return
-    }
-  }
+  if (!isFigmaNodeVisible({ figmaNode: props.figmaNode }).isVisible) return
 
   const componentNameUpper = changeCase
     .capitalCase(props.figmaNode.name)
