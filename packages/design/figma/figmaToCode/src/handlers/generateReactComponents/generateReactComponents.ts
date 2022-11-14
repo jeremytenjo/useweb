@@ -21,21 +21,21 @@ export default async function generateReactComponents(
   let completedPages = 0
 
   await Promise.all(
-    props.figmaNode?.children?.map(async (page) => {
+    props.figmaNode?.children?.map(async (figmaNodeChild) => {
       const componentOutputDir = `${props.globalData.userOptions.outputDir}/${props.globalData.userOptions.pageName}`
       await generatePage({
         ...props,
-        figmaNode: page,
+        figmaNode: figmaNodeChild,
         componentOutputDir,
       })
       await createStorybookStory({
-        figmaNode: page,
+        figmaNode: figmaNodeChild,
         globalData: props.globalData,
         componentOutputDir,
       })
       completedPages = completedPages + 1
       console.log(
-        `Completed ${completedPages}/${props.figmaNode.children.length} - ${page.name}`,
+        `Completed ${completedPages}/${props.figmaNode.children.length} - ${figmaNodeChild.name}`,
       )
     }),
   )
