@@ -23,7 +23,10 @@ export default async function generateReactComponents(
 
   await Promise.all(
     props.figmaNode?.children?.map(async (figmaNodeChild) => {
-      const componentOutputDir = `${props.globalData.userOptions.outputDir}/${props.globalData.userOptions.pageName}`
+      const componentOutputDir = `${
+        props.globalData.userOptions.outputDir
+      }/${props.globalData.userOptions.pageName.replace(/ /g, '')}`
+
       await generatePage({
         ...props,
         figmaNode: figmaNodeChild,
