@@ -25,9 +25,16 @@
   let banner = {}
   let outExtension = undefined
 
+  // fixes Dynamic require of "' + x + '" is not supported error and __dirname not defined
+  // https://www.sobyte.net/post/2022-08/js-esm/
   if (args.importRequire) {
     banner = {
-      js: `import { createRequire } from 'module';const require = createRequire(import.meta.url);`,
+      js: `import { fileURLToPath } from 'url';
+      import { dirname } from 'path';
+      import { createRequire } from 'module';
+      const require = createRequire(import.meta.url);
+      const __filename = fileURLToPath(import.meta.url);
+      const __dirname = dirname(__filename);`,
     }
     target = 'es2022'
     outfile = outfile.replace('.js', '.mjs')

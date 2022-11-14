@@ -1,7 +1,7 @@
 {
   "name": "@useweb/figma-to-code",
-  "version": "1.0.12",
-  "main": "./build/index.js",
+  "version": "1.0.13",
+  "main": "./build/index.mjs",
   "author": "Jeremy Tenjo",
   "type": "module",
   "types": "./build/types/index.d.ts",
@@ -16,7 +16,7 @@
   },
   "devDependencies": {
     "@svgr/core": "6.5.1",
-    "@useweb/compiler": "2.8.5",
+    "@useweb/compiler": "2.8.6",
     "@useweb/pixel-perfect": "6.0.6",
     "@useweb/ui": "5.4.6",
     "chalk": "4.1.2",
