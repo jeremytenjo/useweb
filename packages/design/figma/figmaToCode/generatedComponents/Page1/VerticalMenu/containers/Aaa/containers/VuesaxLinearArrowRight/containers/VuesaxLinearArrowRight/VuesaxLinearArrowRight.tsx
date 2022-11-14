@@ -17,8 +17,8 @@ const Wrapper = ({ children }) => {
       data-id='VuesaxLinearArrowRight'
       sx={{
         display: 'grid',
-        width: '12px',
-        height: '12px',
+        width: '3.55px',
+        height: '7.92px',
         backgroundColor: 'rgba(0, 0, 0, 0)',
       }}
     >
