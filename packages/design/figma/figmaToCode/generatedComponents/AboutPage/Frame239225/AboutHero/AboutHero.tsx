@@ -7,8 +7,8 @@ import Info from './Info/Info'
 export default function AboutHero() {
   return (
     <Wrapper>
-      <Image />
       <Info />
+      <Image />
     </Wrapper>
   )
 }
@@ -23,10 +23,6 @@ const Wrapper = ({ children }) => {
         height: '571px',
         color: 'rgba(255, 255, 255, 1)',
         backgroundColor: 'rgba(0, 0, 0, 0)',
-        gridAutoFlow: 'column',
-        gridGap: '46px',
-        alignItems: 'center',
-        alignContent: 'center',
       }}
     >
       {children}

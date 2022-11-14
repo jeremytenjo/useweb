@@ -2,14 +2,14 @@ import React from 'react'
 import Box from '@useweb/ui/Box'
 import UsewebText from '@useweb/ui/Text'
 
-import Dropdown from './Dropdown/Dropdown'
+import SettingsDropdown from './SettingsDropdown/SettingsDropdown'
 import Form from './Form/Form'
 
 export default function Content() {
   return (
     <Wrapper>
       <SettingsText />
-      <Dropdown />
+      <SettingsDropdown />
       <Form />
     </Wrapper>
   )
@@ -22,7 +22,7 @@ const Wrapper = ({ children }) => {
       sx={{
         display: 'grid',
         width: '100%',
-        height: '1593.71px',
+        height: '1571.29px',
         backgroundColor: 'rgba(0, 0, 0, 0)',
         gridAutoFlow: 'row',
         gridGap: '10px',

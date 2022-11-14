@@ -17,6 +17,8 @@ export default async function createStorybookStory(props: CreateStorybookStoryPr
     .replace(/\s/g, '')
 
   const childNameUpper = changeCase.capitalCase(props.figmaNode.name).replace(/\s/g, '')
+
+  // TODO use figmaApiFetchApi
   const fetchRetry = withRetry(fetch as any)
   const images: any = await fetchRetry(
     `https://api.figma.com/v1/images/${props.globalData.userOptions.figmaFileId}?ids=${props.figmaNode.id}&format=svg`,

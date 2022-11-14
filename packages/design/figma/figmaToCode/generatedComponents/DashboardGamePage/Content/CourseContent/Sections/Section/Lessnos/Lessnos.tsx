@@ -1,0 +1,39 @@
+import React from 'react'
+import Box from '@useweb/ui/Box'
+
+import Lesson from './Lesson/Lesson'
+import Lesson1 from './Lesson/Lesson'
+import Lesson2 from './Lesson/Lesson'
+
+export default function Lessnos() {
+  return (
+    <Wrapper>
+      <Lesson />
+      <Lesson1 />
+      <Lesson2 />
+    </Wrapper>
+  )
+}
+
+const Wrapper = ({ children }) => {
+  return (
+    <Box
+      data-id='Lessnos'
+      sx={{
+        display: 'grid',
+        width: '100%',
+        height: '155px',
+        color: 'rgba(0, 60, 115, 1)',
+        backgroundColor: 'rgba(0, 60, 115, 1)',
+        gridAutoFlow: 'row',
+        gridGap: '20px',
+        paddingLeft: '20px',
+        paddingRight: '20px',
+        paddingTop: '20px',
+        paddingBottom: '20px',
+      }}
+    >
+      {children}
+    </Box>
+  )
+}

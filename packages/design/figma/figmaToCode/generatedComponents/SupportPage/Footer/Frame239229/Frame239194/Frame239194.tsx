@@ -1,0 +1,32 @@
+import React from 'react'
+import Box from '@useweb/ui/Box'
+
+import Ctas from './Ctas/Ctas'
+
+export default function Frame239194() {
+  return (
+    <Wrapper>
+      <Ctas />
+    </Wrapper>
+  )
+}
+
+const Wrapper = ({ children }) => {
+  return (
+    <Box
+      data-id='Frame239194'
+      sx={{
+        display: 'grid',
+        width: '224px',
+        height: '50px',
+        backgroundColor: 'rgba(0, 0, 0, 0)',
+        gridAutoFlow: 'column',
+        gridGap: '19px',
+        alignItems: 'center',
+        alignContent: 'center',
+      }}
+    >
+      {children}
+    </Box>
+  )
+}

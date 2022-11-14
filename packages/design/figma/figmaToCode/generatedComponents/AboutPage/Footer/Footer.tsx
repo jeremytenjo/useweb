@@ -2,15 +2,17 @@ import React from 'react'
 import Box from '@useweb/ui/Box'
 import UsewebText from '@useweb/ui/Text'
 
-import Top from './Top/Top'
+import Links from './Links/Links'
 import BrickBackground from './BrickBackground/BrickBackground'
+import Frame239229 from './Frame239229/Frame239229'
 
 export default function Footer() {
   return (
     <Wrapper>
-      <Top />
-      <SplitBrickAcademyAllText />
+      <Links />
       <BrickBackground />
+      <SplitBrickAcademyAllText />
+      <Frame239229 />
     </Wrapper>
   )
 }
@@ -21,19 +23,12 @@ const Wrapper = ({ children }) => {
       data-id='Footer'
       sx={{
         display: 'grid',
-        position: 'relative',
-        overflow: 'hidden',
-        width: '1454px',
-        height: '379px',
+        width: '1441px',
+        height: '495px',
         background:
           'linear-gradient(0deg, rgba(0, 51, 98, 1) 0%, rgba(0, 47, 118, 1) 100%)',
         borderRadius: '42px',
         backgroundColor: 'rgba(0, 0, 0, 0)',
-        gridAutoFlow: 'row',
-        paddingLeft: '56px',
-        paddingRight: '56px',
-        paddingTop: '48px',
-        paddingBottom: '48px',
       }}
     >
       {children}

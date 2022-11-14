@@ -1,0 +1,12 @@
+import React from 'react'
+import { createSvgIcon } from '@mui/material'
+
+export default createSvgIcon(
+  <svg viewBox='0 0 18 10' fill='none' xmlns='http://www.w3.org/2000/svg'>
+    <path
+      d='M8.71638 6.39711L9.87725 7.55798L16.8375 0.597699L18 1.76021L9.87725 9.88301L4.64512 4.65087L5.80763 3.48836L7.55469 5.23542L8.71638 6.39629V6.39711ZM8.71803 4.07208L12.7893 0L13.9485 1.15922L9.87725 5.23131L8.71803 4.07208ZM6.39382 8.72132L5.23213 9.88301L0 4.65087L1.16251 3.48836L2.3242 4.65005L2.32338 4.65087L6.39382 8.72132Z'
+      fill='#9AFCCD'
+    />
+  </svg>,
+  'Vector',
+)

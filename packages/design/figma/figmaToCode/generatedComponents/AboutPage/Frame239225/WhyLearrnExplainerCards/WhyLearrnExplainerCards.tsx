@@ -2,13 +2,13 @@ import React from 'react'
 import Box from '@useweb/ui/Box'
 import UsewebText from '@useweb/ui/Text'
 
-import Frame2061 from './Frame2061/Frame2061'
+import Group2061 from './Group2061/Group2061'
 
 export default function WhyLearrnExplainerCards() {
   return (
     <Wrapper>
       <WhatTheySayAboutText />
-      <Frame2061 />
+      <Group2061 />
     </Wrapper>
   )
 }
@@ -19,17 +19,10 @@ const Wrapper = ({ children }) => {
       data-id='WhyLearrnExplainerCards'
       sx={{
         display: 'grid',
-        width: '1441.78px',
-        height: '730.04px',
+        width: '1441px',
+        height: '744px',
         color: 'rgba(245, 245, 245, 1)',
         backgroundColor: 'rgba(245, 245, 245, 1)',
-        gridAutoFlow: 'row',
-        justifyContent: 'center',
-        alignContent: 'start',
-        paddingLeft: '120px',
-        paddingRight: '120px',
-        paddingTop: '81px',
-        paddingBottom: '81px',
       }}
     >
       {children}

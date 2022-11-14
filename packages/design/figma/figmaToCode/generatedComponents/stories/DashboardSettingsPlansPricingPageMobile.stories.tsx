@@ -7,10 +7,10 @@
 import React from "react";
 import PixelPerfect from "@useweb/pixel-perfect";
 
-import DashboardSettingsPlansPricingPageMobileComponent from "../Page1/DashboardSettingsPlansPricingPageMobile/DashboardSettingsPlansPricingPageMobile";
+import DashboardSettingsPlansPricingPageMobileComponent from "../HighFidelityDesign/DashboardSettingsPlansPricingPageMobile/DashboardSettingsPlansPricingPageMobile";
 
 export default {
-  title: "design/FigmaToCode/Page 1",
+  title: "design/FigmaToCode/High Fidelity Design",
 };
 
 export const DashboardSettingsPlansPricingPageMobile = {
@@ -22,7 +22,7 @@ export const DashboardSettingsPlansPricingPageMobile = {
           assets={[
             {
               width: 0,
-              url: "https://figma-alpha-api.s3.us-west-2.amazonaws.com/images/cf4157ba-9d70-46b4-b2a7-08d981b06799",
+              url: "https://figma-alpha-api.s3.us-west-2.amazonaws.com/images/776f70c2-c226-46c8-995e-e0a1412de47f",
             },
           ]}
         />

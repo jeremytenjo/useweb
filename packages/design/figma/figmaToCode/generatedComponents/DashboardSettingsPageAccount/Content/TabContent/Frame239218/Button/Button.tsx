@@ -1,0 +1,54 @@
+import React from 'react'
+import MuiButton from '@useweb/ui/Button'
+import UsewebText from '@useweb/ui/Text'
+
+export default function Button() {
+  return (
+    <Wrapper>
+      <Button0Text />
+    </Wrapper>
+  )
+}
+
+const Wrapper = ({ children }) => {
+  return (
+    <MuiButton
+      data-id='Button'
+      sx={{
+        display: 'grid',
+        width: '182px',
+        height: '36px',
+        color: 'rgba(255, 187, 187, 1)',
+        backgroundColor: 'rgba(255, 187, 187, 1)',
+        borderRadius: '6.409999847412109px',
+        gridAutoFlow: 'column',
+        gridGap: '10px',
+        alignItems: 'center',
+        alignContent: 'center',
+        paddingLeft: '69px',
+        paddingTop: '0px',
+        paddingBottom: '0px',
+        paddingRight: '69px',
+      }}
+      name='button'
+    >
+      {children}
+    </MuiButton>
+  )
+}
+
+const Button0Text = () => {
+  return (
+    <UsewebText
+      text={'Delete your account'}
+      sx={{
+        color: 'rgba(58, 0, 0, 1)',
+        fontWeight: 500,
+        fontSize: 14,
+        fontFamily: 'Poppins',
+        lineHeight: '24px',
+        textAlign: 'left',
+      }}
+    />
+  )
+}

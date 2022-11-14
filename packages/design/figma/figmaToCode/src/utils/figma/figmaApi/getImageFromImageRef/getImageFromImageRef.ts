@@ -14,6 +14,7 @@ export default async function getImageFromImageRef(props: GetImageFromImageRefPr
   }
 
   try {
+    // TODO use figmaApiFetchApi
     const fetchRetry = withRetry(fetch as any)
     const images: any = await fetchRetry(
       `https://api.figma.com/v1/files/${props.figmaFileId}/images`,

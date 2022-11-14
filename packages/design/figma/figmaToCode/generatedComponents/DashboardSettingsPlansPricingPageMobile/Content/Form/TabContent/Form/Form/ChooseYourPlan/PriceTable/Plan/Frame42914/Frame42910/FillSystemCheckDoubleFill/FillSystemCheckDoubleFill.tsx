@@ -8,7 +8,7 @@ export default function FillSystemCheckDoubleFill() {
     <Wrapper>
       <VectorIcon
         sx={{ width: '14.49px', height: '7.95px', color: 'rgba(154, 252, 205, 1)' }}
-        viewBox='0 0 14.486785888671875 7.9541015625'
+        viewBox='0 0 14.48681640625 7.953125'
       />
     </Wrapper>
   )
