@@ -27,6 +27,8 @@ export default async function createStorybookStory(props: CreateStorybookStoryPr
       // wait 1 minute to try again in case rate limit hit
       retryDelay: 60000,
       retryOn: async function (attempt, error, response) {
+        if (attempt > 4) return false
+
         if (response) {
           const json = await response.clone().json()
           // Rate limit exceeded
@@ -39,10 +41,6 @@ export default async function createStorybookStory(props: CreateStorybookStoryPr
 
         if (error) {
           return false
-        }
-
-        if (attempt < 5) {
-          return true
         }
 
         return false
