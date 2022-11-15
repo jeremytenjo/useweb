@@ -20,7 +20,7 @@
   },
   "devDependencies": {
     "@useweb/animate": "^1.0.3",
-    "@useweb/compiler": "2.8.6",
+    "@useweb/compiler": "2.9.2",
     "@useweb/icon": "0.0.1",
     "@useweb/use-event-listener": "^1.0.0"
   }

@@ -16,7 +16,7 @@
     "react": "^18.0.0"
   },
   "devDependencies": {
-    "@useweb/compiler": "2.8.6",
+    "@useweb/compiler": "2.9.2",
     "@useweb/use-event-listener": "^1.2.0"
   }
 }

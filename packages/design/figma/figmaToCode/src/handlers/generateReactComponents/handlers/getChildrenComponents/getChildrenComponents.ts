@@ -8,10 +8,10 @@ import sanitizeComponentName from '../../../../utils/sanitizeComponentName/sanit
 import getComponentStyles from '../getComponentStyles/getComponentStyles.js'
 import getIsShape from '../../../../utils/figma/getIsShape/getIsShape.js'
 import isFigmaNodeVisible from '../../../../utils/figma/isFigmaNodeVisible/isFigmaNodeVisible.js'
-import type FigmaNodeProps from '../../../../data/FigmaNodeProps.js'
+// import type FigmaNodeProps from '../../../../data/FigmaNodeProps.js'
 
 export type GetChildrenComponentsProps = {
-  figmaNode: FigmaNodeProps
+  figmaNode: any
   globalData: GlobalDataProps
   wrapperName: string
   componentFilePath: string

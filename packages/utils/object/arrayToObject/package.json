@@ -13,6 +13,6 @@
     "deploy": "npm run build && npm publish --access public"
   },
   "devDependencies": {
-    "@useweb/compiler": "2.8.6"
+    "@useweb/compiler": "2.9.2"
   }
 }
