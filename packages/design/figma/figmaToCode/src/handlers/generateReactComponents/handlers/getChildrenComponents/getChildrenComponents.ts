@@ -8,6 +8,7 @@ import sanitizeComponentName from '../../../../utils/sanitizeComponentName/sanit
 import getComponentStyles from '../getComponentStyles/getComponentStyles.js'
 import getIsShape from '../../../../utils/figma/getIsShape/getIsShape.js'
 import isFigmaNodeVisible from '../../../../utils/figma/isFigmaNodeVisible/isFigmaNodeVisible.js'
+import getRandomNumber from '../../../../utils/getRandomNumber/getRandomNumber.js'
 
 export type GetChildrenComponentsProps = {
   figmaNode: any
@@ -24,6 +25,7 @@ export default async function getChildrenComponents(props: GetChildrenComponents
   let localComps = ``
 
   const importedItems: string[] = []
+  const textNodesInComponent: string[] = []
 
   if (props.figmaNode?.children) {
     for (const [index, child] of props.figmaNode?.children.entries()) {
@@ -84,8 +86,13 @@ export default async function getChildrenComponents(props: GetChildrenComponents
       if (!isContainerWithChildren) {
         // Text
         if (isText) {
+          const isDuplicateTextName = textNodesInComponent.includes(uniqueName)
+          const affix = !isDuplicateTextName ? index : ''
           const textName =
-            sanitizeComponentName({ name: uniqueName }).substring(0, 20) + 'Text'
+            sanitizeComponentName({ name: uniqueName }).substring(0, 20) + 'Text' + affix
+
+          textNodesInComponent.push(uniqueName)
+
           if (!npmPackageImports.includes(`import UsewebText from '@useweb/ui/Text'`)) {
             npmPackageImports += `import UsewebText from '@useweb/ui/Text'\n`
           }

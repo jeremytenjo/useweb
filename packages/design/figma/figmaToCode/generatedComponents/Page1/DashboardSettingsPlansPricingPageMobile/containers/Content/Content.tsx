@@ -8,7 +8,7 @@ import Form from './containers/Form/Form'
 export default function Content() {
   return (
     <Wrapper>
-      <SettingsText />
+      <SettingsText0 />
       <Dropdown />
       <Form />
     </Wrapper>
@@ -37,7 +37,7 @@ const Wrapper = ({ children }) => {
   )
 }
 
-const SettingsText = () => {
+const SettingsText0 = () => {
   return (
     <UsewebText
       text={'Settings'}

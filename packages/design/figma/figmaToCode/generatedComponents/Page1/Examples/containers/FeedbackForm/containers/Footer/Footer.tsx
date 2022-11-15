@@ -5,7 +5,7 @@ import UsewebText from '@useweb/ui/Text'
 export default function Footer() {
   return (
     <Wrapper>
-      <WidgetByFirstClassFeText />
+      <WidgetByFirstClassFeText0 />
     </Wrapper>
   )
 }
@@ -34,7 +34,7 @@ const Wrapper = ({ children }) => {
   )
 }
 
-const WidgetByFirstClassFeText = () => {
+const WidgetByFirstClassFeText0 = () => {
   return (
     <UsewebText
       text={'Widget by First Class Feedback'}

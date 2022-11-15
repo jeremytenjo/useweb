@@ -8,7 +8,7 @@ export default function Frame42912() {
   return (
     <Wrapper>
       <FillSystemCheckDoubleFill />
-      <PrioritySupportText />
+      <PrioritySupportText1 />
     </Wrapper>
   )
 }
@@ -31,7 +31,7 @@ const Wrapper = ({ children }) => {
   )
 }
 
-const PrioritySupportText = () => {
+const PrioritySupportText1 = () => {
   return (
     <UsewebText
       text={'Priority Support'}

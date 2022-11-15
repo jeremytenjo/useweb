@@ -8,7 +8,7 @@ export default function Frame42909() {
   return (
     <Wrapper>
       <FillSystemCheckDoubleFill />
-      <LoginText />
+      <LoginText1 />
     </Wrapper>
   )
 }
@@ -31,7 +31,7 @@ const Wrapper = ({ children }) => {
   )
 }
 
-const LoginText = () => {
+const LoginText1 = () => {
   return (
     <UsewebText
       text={'4 Login'}

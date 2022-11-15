@@ -5,9 +5,9 @@ import UsewebText from '@useweb/ui/Text'
 export default function Frame42918() {
   return (
     <Wrapper>
-      <Text />
+      <Text0 />
       <Line3763 />
-      <IntroText />
+      <IntroText2 />
     </Wrapper>
   )
 }
@@ -32,7 +32,7 @@ const Wrapper = ({ children }) => {
   )
 }
 
-const Text = () => {
+const Text0 = () => {
   return (
     <UsewebText
       text={'$5,000'}
@@ -63,7 +63,7 @@ const Line3763 = () => {
     </Box>
   )
 }
-const IntroText = () => {
+const IntroText2 = () => {
   return (
     <UsewebText
       text={'Month'}

@@ -7,7 +7,7 @@ import VectorIcon from '../../../../icons/Vector/Vector'
 export default function Dropdown() {
   return (
     <Wrapper>
-      <LabelText />
+      <LabelText0 />
       <VectorIcon
         sx={{
           width: '10.06px',
@@ -48,7 +48,7 @@ const Wrapper = ({ children }) => {
   )
 }
 
-const LabelText = () => {
+const LabelText0 = () => {
   return (
     <UsewebText
       text={'Plans & Pricing'}

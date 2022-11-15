@@ -5,7 +5,7 @@ import UsewebText from '@useweb/ui/Text'
 export default function IconLabel() {
   return (
     <Wrapper>
-      <MenuItemText />
+      <MenuItemText0 />
     </Wrapper>
   )
 }
@@ -30,7 +30,7 @@ const Wrapper = ({ children }) => {
   )
 }
 
-const MenuItemText = () => {
+const MenuItemText0 = () => {
   return (
     <UsewebText
       text={'Menu item'}

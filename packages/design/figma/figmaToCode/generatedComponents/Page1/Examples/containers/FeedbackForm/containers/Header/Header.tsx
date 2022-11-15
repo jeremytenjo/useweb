@@ -7,7 +7,7 @@ import CloseButtonIcon from '../../../../../../icons/CloseButton/CloseButton'
 export default function Header() {
   return (
     <Wrapper>
-      <WhatSOnYourMindText />
+      <WhatSOnYourMindText0 />
       <CloseButtonIcon
         sx={{
           width: '11px',
@@ -49,7 +49,7 @@ const Wrapper = ({ children }) => {
   )
 }
 
-const WhatSOnYourMindText = () => {
+const WhatSOnYourMindText0 = () => {
   return (
     <UsewebText
       text={"What's on your mind?"}

@@ -8,7 +8,7 @@ export default function Frame42911() {
   return (
     <Wrapper>
       <FillSystemCheckDoubleFill />
-      <SupportSystemText />
+      <SupportSystemText1 />
     </Wrapper>
   )
 }
@@ -31,7 +31,7 @@ const Wrapper = ({ children }) => {
   )
 }
 
-const SupportSystemText = () => {
+const SupportSystemText1 = () => {
   return (
     <UsewebText
       text={'1 Support System'}

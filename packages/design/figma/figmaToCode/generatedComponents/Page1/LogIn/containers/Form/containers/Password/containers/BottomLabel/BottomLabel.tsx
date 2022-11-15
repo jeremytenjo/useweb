@@ -5,7 +5,7 @@ import UsewebText from '@useweb/ui/Text'
 export default function BottomLabel() {
   return (
     <Wrapper>
-      <HelperTextText />
+      <HelperTextText0 />
     </Wrapper>
   )
 }
@@ -32,7 +32,7 @@ const Wrapper = ({ children }) => {
   )
 }
 
-const HelperTextText = () => {
+const HelperTextText0 = () => {
   return (
     <UsewebText
       text={'Forgot your password'}

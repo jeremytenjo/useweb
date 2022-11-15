@@ -5,7 +5,7 @@ import UsewebText from '@useweb/ui/Text'
 export default function Header() {
   return (
     <Wrapper>
-      <YouAreCurrentlyOnTheText />
+      <YouAreCurrentlyOnTheText0 />
     </Wrapper>
   )
 }
@@ -28,7 +28,7 @@ const Wrapper = ({ children }) => {
   )
 }
 
-const YouAreCurrentlyOnTheText = () => {
+const YouAreCurrentlyOnTheText0 = () => {
   return (
     <UsewebText
       text={'You are currently on the Individual plan'}

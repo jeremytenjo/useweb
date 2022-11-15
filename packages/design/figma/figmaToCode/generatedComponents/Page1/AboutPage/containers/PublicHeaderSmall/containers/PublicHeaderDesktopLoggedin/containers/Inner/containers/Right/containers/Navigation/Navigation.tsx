@@ -5,11 +5,11 @@ import UsewebText from '@useweb/ui/Text'
 export default function Navigation() {
   return (
     <Wrapper>
-      <HomeText />
-      <PagesText />
-      <Home2Text />
-      <LandingsText />
-      <DocsText />
+      <HomeText0 />
+      <PagesText1 />
+      <Home2Text2 />
+      <LandingsText3 />
+      <DocsText4 />
     </Wrapper>
   )
 }
@@ -35,7 +35,7 @@ const Wrapper = ({ children }) => {
   )
 }
 
-const HomeText = () => {
+const HomeText0 = () => {
   return (
     <UsewebText
       text={'Home'}
@@ -51,7 +51,7 @@ const HomeText = () => {
   )
 }
 
-const PagesText = () => {
+const PagesText1 = () => {
   return (
     <UsewebText
       text={'About'}
@@ -67,7 +67,7 @@ const PagesText = () => {
   )
 }
 
-const Home2Text = () => {
+const Home2Text2 = () => {
   return (
     <UsewebText
       text={'Student Games'}
@@ -83,7 +83,7 @@ const Home2Text = () => {
   )
 }
 
-const LandingsText = () => {
+const LandingsText3 = () => {
   return (
     <UsewebText
       text={'Pricing'}
@@ -99,7 +99,7 @@ const LandingsText = () => {
   )
 }
 
-const DocsText = () => {
+const DocsText4 = () => {
   return (
     <UsewebText
       text={'Support'}

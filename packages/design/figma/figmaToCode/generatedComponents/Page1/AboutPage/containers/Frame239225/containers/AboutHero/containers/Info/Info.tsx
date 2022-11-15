@@ -7,7 +7,7 @@ import Button from './containers/Button/Button'
 export default function Info() {
   return (
     <Wrapper>
-      <WelcomeToSplitBrickEText />
+      <WelcomeToSplitBrickEText0 />
       <Button />
     </Wrapper>
   )
@@ -31,7 +31,7 @@ const Wrapper = ({ children }) => {
   )
 }
 
-const WelcomeToSplitBrickEText = () => {
+const WelcomeToSplitBrickEText0 = () => {
   return (
     <UsewebText
       text={

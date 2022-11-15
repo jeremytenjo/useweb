@@ -5,8 +5,8 @@ import UsewebText from '@useweb/ui/Text'
 export default function Label() {
   return (
     <Wrapper>
-      <Label0Text />
-      <SecondLabelText />
+      <Label0Text0 />
+      <SecondLabelText1 />
     </Wrapper>
   )
 }
@@ -35,7 +35,7 @@ const Wrapper = ({ children }) => {
   )
 }
 
-const Label0Text = () => {
+const Label0Text0 = () => {
   return (
     <UsewebText
       text={'Email'}
@@ -51,7 +51,7 @@ const Label0Text = () => {
   )
 }
 
-const SecondLabelText = () => {
+const SecondLabelText1 = () => {
   return (
     <UsewebText
       text={'Mandatory'}
