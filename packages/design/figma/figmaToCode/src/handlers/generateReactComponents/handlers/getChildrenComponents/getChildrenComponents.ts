@@ -8,7 +8,6 @@ import sanitizeComponentName from '../../../../utils/sanitizeComponentName/sanit
 import getComponentStyles from '../getComponentStyles/getComponentStyles.js'
 import getIsShape from '../../../../utils/figma/getIsShape/getIsShape.js'
 import isFigmaNodeVisible from '../../../../utils/figma/isFigmaNodeVisible/isFigmaNodeVisible.js'
-import getRandomNumber from '../../../../utils/getRandomNumber/getRandomNumber.js'
 
 export type GetChildrenComponentsProps = {
   figmaNode: any
