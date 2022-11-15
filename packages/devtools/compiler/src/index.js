@@ -53,8 +53,7 @@
     indexDtsDirPathFallback: args.indexDtsDirPathFallback,
   })
 
-  // https://esbuild.github.io/api/
-  esbuild.build({
+  const buildOptions = {
     entryPoints: [entryPoint],
     outfile,
     platform,
@@ -66,5 +65,8 @@
     external: require('./handlers/getExternals')(payload),
     banner,
     outExtension,
-  })
+  }
+
+  // https://esbuild.github.io/api/
+  esbuild.build(buildOptions)
 })()
