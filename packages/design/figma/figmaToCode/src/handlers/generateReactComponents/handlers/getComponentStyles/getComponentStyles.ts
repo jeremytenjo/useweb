@@ -10,7 +10,7 @@ import getDropShadow from './utils/getDropShadow/getDropShadow.js'
 
 export type GetComponentStylesProps = {
   figmaNode: FigmaNodeProps
-  parentComponent: any
+  parentComponent: FigmaNodeProps
   type: FigmaNodeProps['type']
   figmaNodeUrl?: string
   globalData: GlobalDataProps

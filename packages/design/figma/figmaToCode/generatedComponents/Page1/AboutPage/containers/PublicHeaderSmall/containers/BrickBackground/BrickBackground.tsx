@@ -1,15 +1,10 @@
 import React from 'react'
 import Box from '@useweb/ui/Box'
 
-import BrickBackgroundIcon from '../../../../../../icons/BrickBackground/BrickBackground'
-
 export default function BrickBackground() {
   return (
     <Wrapper>
-      <BrickBackgroundIcon
-        sx={{ width: '1918.67px', height: '62.59px' }}
-        viewBox='0 0 1918.66650390625 62.587158203125'
-      />
+      <BrickBackgroundIcon />
     </Wrapper>
   )
 }

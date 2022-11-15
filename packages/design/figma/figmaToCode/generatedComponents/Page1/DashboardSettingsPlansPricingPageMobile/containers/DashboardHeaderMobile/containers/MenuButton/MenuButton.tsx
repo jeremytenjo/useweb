@@ -1,15 +1,10 @@
 import React from 'react'
 import MuiButton from '@useweb/ui/Button'
 
-import HamburgerMenuIcon from '../../../../../../icons/HamburgerMenu/HamburgerMenu'
-
 export default function MenuButton() {
   return (
     <Wrapper>
-      <HamburgerMenuIcon
-        sx={{ width: '29.59px', height: '19.5px', color: 'rgba(255, 255, 255, 1)' }}
-        viewBox='0 0 29.586341857910156 19.5'
-      />
+      <HamburgerMenuIcon />
     </Wrapper>
   )
 }

@@ -2,14 +2,15 @@ import React from 'react'
 import { createSvgIcon } from '@mui/material'
 
 export default createSvgIcon(
-  <svg
-    width='174'
-    height='174'
-    viewBox='0 0 174 174'
-    fill='none'
-    xmlns='http://www.w3.org/2000/svg'
-  >
-    <circle cx='87' cy='87' r='87' fill='#FF0000' />
+  <svg viewBox='0 0 5 9' fill='none' xmlns='http://www.w3.org/2000/svg'>
+    <path
+      d='M0.389277 8.61081L3.77339 5.22669C4.17305 4.82703 4.17305 4.17305 3.77339 3.77339L0.389277 0.389277'
+      stroke='#646464'
+      strokeWidth={0.75}
+      strokeMiterlimit={10}
+      strokeLinecap='round'
+      strokeLinejoin='round'
+    />
   </svg>,
   'Vector',
 )

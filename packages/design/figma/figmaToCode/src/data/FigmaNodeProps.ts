@@ -1,3 +1,4 @@
+// all opitons https://www.figma.com/developers/api
 type FigmaNodeProps = {
   id: string
   name: string
@@ -11,7 +12,11 @@ type FigmaNodeProps = {
   absoluteBoundingBox: {
     x: number
     y: number
+    width: number
+    height: number
   }
+  characters: string
+  visible: boolean
   type:
     | 'FRAME'
     | 'VECTOR'

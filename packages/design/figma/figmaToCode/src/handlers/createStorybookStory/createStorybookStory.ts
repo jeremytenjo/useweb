@@ -3,10 +3,11 @@ import * as changeCase from 'change-case'
 import figmaApiFetchApi from '../../utils/figma/figmaApi/figmaApiFetchApi/figmaApiFetchApi.js'
 import createFile from '../../utils/createFile.js'
 import { type GlobalDataProps } from '../../index.js'
+import type FigmaNodeProps from '../../data/FigmaNodeProps.js'
 
 export type CreateStorybookStoryProps = {
   globalData: GlobalDataProps
-  figmaNode: any
+  figmaNode: FigmaNodeProps
   componentOutputDir: string
 }
 

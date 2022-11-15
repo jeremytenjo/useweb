@@ -2,21 +2,11 @@ import React from 'react'
 import Box from '@useweb/ui/Box'
 import UsewebText from '@useweb/ui/Text'
 
-import CarotDownIcon from '../../../../../../icons/CarotDown/CarotDown'
-
 export default function Dropdown() {
   return (
     <Wrapper>
       <LabelText />
-      <CarotDownIcon
-        sx={{
-          width: '10.06px',
-          height: '5.03px',
-          borderColor: 'rgba(255, 255, 255, 1)',
-          borderWidth: '1.6759357452392578px',
-        }}
-        viewBox='0 0 10.055610656738281 5.02783203125'
-      />
+      <CarotDownIcon />
     </Wrapper>
   )
 }

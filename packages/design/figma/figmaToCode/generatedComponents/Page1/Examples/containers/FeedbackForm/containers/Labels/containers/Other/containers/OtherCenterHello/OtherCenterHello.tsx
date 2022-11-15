@@ -2,15 +2,10 @@ import React from 'react'
 import Box from '@useweb/ui/Box'
 import UsewebText from '@useweb/ui/Text'
 
-import IconOtherIcon from '../../../../../../../../../../icons/IconOther/IconOther'
-
 export default function OtherCenterHello() {
   return (
     <Wrapper>
-      <IconOtherIcon
-        sx={{ width: '35px', height: '7px', color: 'rgba(45, 55, 72, 1)' }}
-        viewBox='0 0 35 7'
-      />
+      <IconOtherIcon />
       <TitleText />
     </Wrapper>
   )

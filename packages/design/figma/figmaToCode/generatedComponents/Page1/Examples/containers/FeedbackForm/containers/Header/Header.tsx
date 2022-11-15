@@ -2,23 +2,11 @@ import React from 'react'
 import Box from '@useweb/ui/Box'
 import UsewebText from '@useweb/ui/Text'
 
-import CloseButtonIcon from '../../../../../../icons/CloseButton/CloseButton'
-
 export default function Header() {
   return (
     <Wrapper>
       <WhatSOnYourMindText />
-      <CloseButtonIcon
-        sx={{
-          width: '11px',
-          height: '11px',
-          position: 'absolute',
-          left: '264px',
-          top: '22px',
-          color: 'rgba(160, 174, 192, 1)',
-        }}
-        viewBox='0 0 11 11'
-      />
+      <CloseButtonIcon />
     </Wrapper>
   )
 }

@@ -8,12 +8,15 @@ import sanitizeComponentName from '../../../../utils/sanitizeComponentName/sanit
 import getComponentStyles from '../getComponentStyles/getComponentStyles.js'
 import getIsShape from '../../../../utils/figma/getIsShape/getIsShape.js'
 import isFigmaNodeVisible from '../../../../utils/figma/isFigmaNodeVisible/isFigmaNodeVisible.js'
+import type FigmaNodeProps from '../../../../data/FigmaNodeProps.js'
 
 export type GetChildrenComponentsProps = {
-  figmaNode: any
+  figmaNode: FigmaNodeProps
   globalData: GlobalDataProps
   wrapperName: string
   componentFilePath: string
+  iconError: boolean
+  iconSVG: string
   figmaNodeUrl?: string
 }
 
@@ -31,6 +34,7 @@ export default async function getChildrenComponents(props: GetChildrenComponents
       if (!isFigmaNodeVisible({ figmaNode: child }).isVisible) continue
 
       const isIcon = child.type === 'VECTOR'
+      const isValidIcon = isIcon && !props.iconError
       const isText = child.type === 'TEXT'
       const isShape = getIsShape({ type: child.type })
       const childNameUpper = changeCase.capitalCase(child.name).replace(/\s/g, '')
@@ -64,7 +68,7 @@ export default async function getChildrenComponents(props: GetChildrenComponents
         localImports += `import ${uniqueName} from './containers/${childNameUpper}/${childNameUpper}'\n`
       }
 
-      if (isIcon) {
+      if (isValidIcon) {
         const outputDir = props.componentFilePath
         const iconPath = `${props.globalData.userOptions.iconsDir}/${childNameUpper}/${childNameUpper}`
         const iconImportPath = path.relative(outputDir, iconPath).replace('../', '')
@@ -75,7 +79,7 @@ export default async function getChildrenComponents(props: GetChildrenComponents
       // Component Declarations
       if (!isText) {
         comp += `<${uniqueName} ${
-          isIcon
+          isValidIcon
             ? `sx={${childStyles.string}} viewBox='0 0 ${child.absoluteBoundingBox.width} ${child.absoluteBoundingBox.height}' `
             : ''
         } />\n`

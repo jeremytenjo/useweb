@@ -91,9 +91,28 @@ const createComponentFile = async (props: GeneratePageProps) => {
   const isImage = props.figmaNode?.fills?.some((f) => f.type === 'IMAGE') && isIcon
   let outputComponent = ''
   let componentFilePath = `${props.componentOutputDir}/${componentNameUpper}/${componentNameUpper}.tsx`
+  let iconError = false
+  let iconSVG = ''
 
   if (isIcon) {
     componentFilePath = `${props.globalData.userOptions.iconsDir}/${componentNameUpper}/${componentNameUpper}.tsx`
+  }
+
+  // Icon
+  if (isIcon && !isImage) {
+    const svgContent = await getSVGContent({
+      globalData: props.globalData,
+      figmaNode: props.figmaNode,
+      figmaFileId: props.globalData.userOptions.figmaFileId,
+    })
+
+    iconSVG = svgContent.svgContent
+
+    if (svgContent.error) {
+      iconError = true
+    }
+
+    outputComponent = svgContent.svgContent
   }
 
   const sx = await getComponentStyles({
@@ -110,6 +129,8 @@ const createComponentFile = async (props: GeneratePageProps) => {
     globalData: props.globalData,
     figmaNodeUrl: props.figmaNodeUrl,
     componentFilePath,
+    iconError,
+    iconSVG,
   })
 
   // Container
@@ -142,16 +163,7 @@ const createComponentFile = async (props: GeneratePageProps) => {
   `
   }
 
-  // Icon
-  if (isIcon && !isImage) {
-    outputComponent = await getSVGContent({
-      globalData: props.globalData,
-      figmaNode: props.figmaNode,
-      figmaFileId: props.globalData.userOptions.figmaFileId,
-    })
-  }
-
-  if (isContainerWithChildren || isIcon || isImage) {
+  if ((isContainerWithChildren || isIcon || isImage) && !iconError) {
     await createFile({
       filePath: componentFilePath,
       fileContent: outputComponent,

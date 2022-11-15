@@ -2,21 +2,11 @@ import React from 'react'
 import Box from '@useweb/ui/Box'
 import UsewebText from '@useweb/ui/Text'
 
-import VectorIcon from '../../../../icons/Vector/Vector'
-
 export default function Dropdown() {
   return (
     <Wrapper>
       <LabelText />
-      <VectorIcon
-        sx={{
-          width: '10.06px',
-          height: '5.03px',
-          borderColor: 'rgba(255, 255, 255, 1)',
-          borderWidth: '1.6759357452392578px',
-        }}
-        viewBox='0 0 10.05560302734375 5.02783203125'
-      />
+      <VectorIcon />
     </Wrapper>
   )
 }

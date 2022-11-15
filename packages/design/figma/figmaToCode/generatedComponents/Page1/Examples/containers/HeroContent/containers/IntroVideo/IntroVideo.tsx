@@ -2,22 +2,11 @@ import React from 'react'
 import Box from '@useweb/ui/Box'
 import UsewebImage from '@useweb/ui/Image'
 
-import PlayButtonVideoIcon from '../../../../../../icons/PlayButtonVideo/PlayButtonVideo'
-
 export default function IntroVideo() {
   return (
     <Wrapper>
       <Videoplacholder />
-      <PlayButtonVideoIcon
-        sx={{
-          width: '68px',
-          height: '68px',
-          position: 'absolute',
-          left: '262px',
-          top: '188px',
-        }}
-        viewBox='0 0 68 68'
-      />
+      <PlayButtonVideoIcon />
     </Wrapper>
   )
 }
