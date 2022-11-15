@@ -8,10 +8,10 @@ import sanitizeComponentName from '../../../../utils/sanitizeComponentName/sanit
 import getComponentStyles from '../getComponentStyles/getComponentStyles.js'
 import getIsShape from '../../../../utils/figma/getIsShape/getIsShape.js'
 import isFigmaNodeVisible from '../../../../utils/figma/isFigmaNodeVisible/isFigmaNodeVisible.js'
-// import type FigmaNodeProps from '../../../../data/FigmaNodeProps.js'
+import type FigmaNodeProps from '../../../../data/FigmaNodeProps.js'
 
 export type GetChildrenComponentsProps = {
-  figmaNode: any
+  figmaNode: FigmaNodeProps
   globalData: GlobalDataProps
   wrapperName: string
   componentFilePath: string
@@ -28,9 +28,10 @@ export default async function getChildrenComponents(props: GetChildrenComponents
   const textNodesInComponent: string[] = []
 
   if (props.figmaNode?.children) {
-    for (const [index, child] of props.figmaNode?.children.entries()) {
-      if (!isFigmaNodeVisible({ figmaNode: child }).isVisible) continue
+    for (const [index, figmaNodeChild] of props.figmaNode?.children.entries() as any) {
+      const child: FigmaNodeProps = figmaNodeChild
 
+      if (!isFigmaNodeVisible({ figmaNode: child }).isVisible) continue
       const isIcon = child.type === 'VECTOR'
       const isText = child.type === 'TEXT'
       const isShape = getIsShape({ type: child.type })
