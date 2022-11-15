@@ -7,7 +7,7 @@ import KeyboardArrowRight from './containers/KeyboardArrowRight/KeyboardArrowRig
 export default function ButtonMain() {
   return (
     <Wrapper>
-      <NextText0 />
+      <NextText />
       <KeyboardArrowRight />
     </Wrapper>
   )
@@ -38,7 +38,7 @@ const Wrapper = ({ children }) => {
   )
 }
 
-const NextText0 = () => {
+const NextText = () => {
   return (
     <UsewebText
       text={'Next'}

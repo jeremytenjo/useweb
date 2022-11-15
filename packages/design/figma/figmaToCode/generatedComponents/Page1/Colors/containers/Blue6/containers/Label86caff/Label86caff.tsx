@@ -5,8 +5,8 @@ import UsewebText from '@useweb/ui/Text'
 export default function Label86caff() {
   return (
     <Wrapper>
-      <Text0 />
-      <CaffText1 />
+      <Text />
+      <CaffText />
     </Wrapper>
   )
 }
@@ -35,7 +35,7 @@ const Wrapper = ({ children }) => {
   )
 }
 
-const Text0 = () => {
+const Text = () => {
   return (
     <UsewebText
       text={'3'}
@@ -51,7 +51,7 @@ const Text0 = () => {
   )
 }
 
-const CaffText1 = () => {
+const CaffText = () => {
   return (
     <UsewebText
       text={'#86CAFF'}

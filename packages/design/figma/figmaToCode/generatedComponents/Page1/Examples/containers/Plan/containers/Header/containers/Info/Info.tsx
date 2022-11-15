@@ -8,7 +8,7 @@ export default function Info() {
   return (
     <Wrapper>
       <Frame42918 />
-      <ForMostBusinessesText1 />
+      <ForMostBusinessesText />
     </Wrapper>
   )
 }
@@ -31,7 +31,7 @@ const Wrapper = ({ children }) => {
   )
 }
 
-const ForMostBusinessesText1 = () => {
+const ForMostBusinessesText = () => {
   return (
     <UsewebText
       text={

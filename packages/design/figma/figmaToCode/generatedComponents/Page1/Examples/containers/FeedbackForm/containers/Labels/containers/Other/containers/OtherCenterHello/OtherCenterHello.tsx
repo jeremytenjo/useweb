@@ -11,7 +11,7 @@ export default function OtherCenterHello() {
         sx={{ width: '35px', height: '7px', color: 'rgba(45, 55, 72, 1)' }}
         viewBox='0 0 35 7'
       />
-      <TitleText1 />
+      <TitleText />
     </Wrapper>
   )
 }
@@ -37,7 +37,7 @@ const Wrapper = ({ children }) => {
   )
 }
 
-const TitleText1 = () => {
+const TitleText = () => {
   return (
     <UsewebText
       text={'Other'}

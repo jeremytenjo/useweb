@@ -11,7 +11,7 @@ export default function Center() {
         sx={{ width: '46.62px', height: '40.58px', color: 'rgba(89, 21, 21, 1)' }}
         viewBox='0 0 46.622802734375 40.5751953125'
       />
-      <TitleText1 />
+      <TitleText />
     </Wrapper>
   )
 }
@@ -36,7 +36,7 @@ const Wrapper = ({ children }) => {
   )
 }
 
-const TitleText1 = () => {
+const TitleText = () => {
   return (
     <UsewebText
       text={'Issue'}

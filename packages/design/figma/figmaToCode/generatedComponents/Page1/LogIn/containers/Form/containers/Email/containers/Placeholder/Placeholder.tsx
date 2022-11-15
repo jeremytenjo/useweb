@@ -7,7 +7,7 @@ import VuesaxBoldTickCircle from './containers/VuesaxBoldTickCircle/VuesaxBoldTi
 export default function Placeholder() {
   return (
     <Wrapper>
-      <Placeholder0Text0 />
+      <Placeholder0Text />
       <VuesaxBoldTickCircle />
     </Wrapper>
   )
@@ -41,7 +41,7 @@ const Wrapper = ({ children }) => {
   )
 }
 
-const Placeholder0Text0 = () => {
+const Placeholder0Text = () => {
   return (
     <UsewebText
       text={'hola@soytian.tech'}

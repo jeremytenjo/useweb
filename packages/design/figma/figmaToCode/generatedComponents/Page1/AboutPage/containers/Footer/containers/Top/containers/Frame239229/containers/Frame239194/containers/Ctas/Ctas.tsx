@@ -7,7 +7,7 @@ import Button from './containers/Button/Button'
 export default function Ctas() {
   return (
     <Wrapper>
-      <DocsText0 />
+      <DocsText />
       <Button />
     </Wrapper>
   )
@@ -33,7 +33,7 @@ const Wrapper = ({ children }) => {
   )
 }
 
-const DocsText0 = () => {
+const DocsText = () => {
   return (
     <UsewebText
       text={'Login'}

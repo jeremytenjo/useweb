@@ -5,8 +5,8 @@ import UsewebText from '@useweb/ui/Text'
 export default function Frame239234() {
   return (
     <Wrapper>
-      <WhatTheySayAboutText0 />
-      <WeReOnAMissionToDeliText1 />
+      <WhatTheySayAboutText />
+      <WeReOnAMissionToDeliText />
     </Wrapper>
   )
 }
@@ -31,7 +31,7 @@ const Wrapper = ({ children }) => {
   )
 }
 
-const WhatTheySayAboutText0 = () => {
+const WhatTheySayAboutText = () => {
   return (
     <UsewebText
       text={'About Us'}
@@ -47,7 +47,7 @@ const WhatTheySayAboutText0 = () => {
   )
 }
 
-const WeReOnAMissionToDeliText1 = () => {
+const WeReOnAMissionToDeliText = () => {
   return (
     <UsewebText
       text={'Were on a mission to deliver engaging, curated courses.'}

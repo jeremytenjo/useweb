@@ -7,8 +7,8 @@ import StartCreatingButton from './containers/StartCreatingButton/StartCreatingB
 export default function Info() {
   return (
     <Wrapper>
-      <TitleText0 />
-      <DescriptionText1 />
+      <TitleText />
+      <DescriptionText />
       <StartCreatingButton />
     </Wrapper>
   )
@@ -32,7 +32,7 @@ const Wrapper = ({ children }) => {
   )
 }
 
-const TitleText0 = () => {
+const TitleText = () => {
   return (
     <UsewebText
       text={'Learn to CreateRoblox games'}
@@ -48,7 +48,7 @@ const TitleText0 = () => {
   )
 }
 
-const DescriptionText1 = () => {
+const DescriptionText = () => {
   return (
     <UsewebText
       text={

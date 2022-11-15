@@ -7,8 +7,8 @@ export default function Frame2049() {
   return (
     <Wrapper>
       <Rectangle707 />
-      <CreateText1 />
-      <LearnHowToBuildAndCoText2 />
+      <CreateText />
+      <LearnHowToBuildAndCoText />
     </Wrapper>
   )
 }
@@ -64,7 +64,7 @@ const Rectangle707 = () => {
   )
 }
 
-const CreateText1 = () => {
+const CreateText = () => {
   return (
     <UsewebText
       text={'Create'}
@@ -80,7 +80,7 @@ const CreateText1 = () => {
   )
 }
 
-const LearnHowToBuildAndCoText2 = () => {
+const LearnHowToBuildAndCoText = () => {
   return (
     <UsewebText
       text={'Learn how to build and code the game.'}

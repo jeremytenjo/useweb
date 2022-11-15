@@ -5,8 +5,8 @@ import UsewebText from '@useweb/ui/Text'
 export default function LabelD7edff() {
   return (
     <Wrapper>
-      <Text0 />
-      <D7EdffText1 />
+      <Text />
+      <D7EdffText />
     </Wrapper>
   )
 }
@@ -19,7 +19,8 @@ const Wrapper = ({ children }) => {
         display: 'grid',
         width: '301px',
         height: '50px',
-        backgroundColor: 'rgba(0, 0, 0, 0)',
+        color: 'rgba(215, 237, 255, 1)',
+        backgroundColor: 'rgba(215, 237, 255, 1)',
         gridAutoFlow: 'column',
         alignItems: 'center',
         alignContent: 'center',
@@ -35,7 +36,7 @@ const Wrapper = ({ children }) => {
   )
 }
 
-const Text0 = () => {
+const Text = () => {
   return (
     <UsewebText
       text={'1'}
@@ -51,7 +52,7 @@ const Text0 = () => {
   )
 }
 
-const D7EdffText1 = () => {
+const D7EdffText = () => {
   return (
     <UsewebText
       text={'#D7EDFF'}

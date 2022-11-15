@@ -8,7 +8,7 @@ export default function IconLabel() {
   return (
     <Wrapper>
       <VuesaxLinearGift />
-      <MenuItemText1 />
+      <MenuItemText />
     </Wrapper>
   )
 }
@@ -33,7 +33,7 @@ const Wrapper = ({ children }) => {
   )
 }
 
-const MenuItemText1 = () => {
+const MenuItemText = () => {
   return (
     <UsewebText
       text={'Menu item'}

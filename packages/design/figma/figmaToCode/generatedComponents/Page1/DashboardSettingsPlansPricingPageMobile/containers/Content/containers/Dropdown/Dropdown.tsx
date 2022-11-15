@@ -7,7 +7,7 @@ import CarotDownIcon from '../../../../../../icons/CarotDown/CarotDown'
 export default function Dropdown() {
   return (
     <Wrapper>
-      <LabelText0 />
+      <LabelText />
       <CarotDownIcon
         sx={{
           width: '10.06px',
@@ -48,7 +48,7 @@ const Wrapper = ({ children }) => {
   )
 }
 
-const LabelText0 = () => {
+const LabelText = () => {
   return (
     <UsewebText
       text={'Plans & Pricing'}

@@ -5,8 +5,8 @@ import UsewebText from '@useweb/ui/Text'
 export default function Label00070c() {
   return (
     <Wrapper>
-      <Text0 />
-      <CText1 />
+      <Text />
+      <CText />
     </Wrapper>
   )
 }
@@ -35,7 +35,7 @@ const Wrapper = ({ children }) => {
   )
 }
 
-const Text0 = () => {
+const Text = () => {
   return (
     <UsewebText
       text={'10'}
@@ -51,7 +51,7 @@ const Text0 = () => {
   )
 }
 
-const CText1 = () => {
+const CText = () => {
   return (
     <UsewebText
       text={'#00070C'}

@@ -5,7 +5,7 @@ import UsewebText from '@useweb/ui/Text'
 export default function Header() {
   return (
     <Wrapper>
-      <SimplePricingNoHiddeText0 />
+      <SimplePricingNoHiddeText />
     </Wrapper>
   )
 }
@@ -28,7 +28,7 @@ const Wrapper = ({ children }) => {
   )
 }
 
-const SimplePricingNoHiddeText0 = () => {
+const SimplePricingNoHiddeText = () => {
   return (
     <UsewebText
       text={'Simple Pricing. No Hidden Fees. Great courses for your success.'}

@@ -8,7 +8,7 @@ export default function FeedbackCard() {
   return (
     <Wrapper>
       <NameCompany />
-      <OmnisTotamMolestiaeDText1 />
+      <OmnisTotamMolestiaeDText />
     </Wrapper>
   )
 }
@@ -37,7 +37,7 @@ const Wrapper = ({ children }) => {
   )
 }
 
-const OmnisTotamMolestiaeDText1 = () => {
+const OmnisTotamMolestiaeDText = () => {
   return (
     <UsewebText
       text={

@@ -5,8 +5,8 @@ import UsewebText from '@useweb/ui/Text'
 export default function LabelFfffff() {
   return (
     <Wrapper>
-      <Text0 />
-      <FfffffText1 />
+      <Text />
+      <FfffffText />
     </Wrapper>
   )
 }
@@ -19,7 +19,8 @@ const Wrapper = ({ children }) => {
         display: 'grid',
         width: '301px',
         height: '50px',
-        backgroundColor: 'rgba(0, 0, 0, 0)',
+        color: 'rgba(255, 255, 255, 1)',
+        backgroundColor: 'rgba(255, 255, 255, 1)',
         gridAutoFlow: 'column',
         alignItems: 'center',
         alignContent: 'center',
@@ -35,7 +36,7 @@ const Wrapper = ({ children }) => {
   )
 }
 
-const Text0 = () => {
+const Text = () => {
   return (
     <UsewebText
       text={'0'}
@@ -51,7 +52,7 @@ const Text0 = () => {
   )
 }
 
-const FfffffText1 = () => {
+const FfffffText = () => {
   return (
     <UsewebText
       text={'#FFFFFF'}

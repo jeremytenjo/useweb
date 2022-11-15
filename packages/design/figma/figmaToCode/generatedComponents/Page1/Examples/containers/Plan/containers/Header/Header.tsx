@@ -7,7 +7,7 @@ import Info from './containers/Info/Info'
 export default function Header() {
   return (
     <Wrapper>
-      <IndividualPlanText0 />
+      <IndividualPlanText />
       <Info />
     </Wrapper>
   )
@@ -31,7 +31,7 @@ const Wrapper = ({ children }) => {
   )
 }
 
-const IndividualPlanText0 = () => {
+const IndividualPlanText = () => {
   return (
     <UsewebText
       text={'Individual plan'}

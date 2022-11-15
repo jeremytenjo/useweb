@@ -7,7 +7,7 @@ import Form from './containers/Form/Form'
 export default function LogIn() {
   return (
     <Wrapper>
-      <LogIn0Text0 />
+      <LogIn0Text />
       <Form />
     </Wrapper>
   )
@@ -37,7 +37,7 @@ const Wrapper = ({ children }) => {
   )
 }
 
-const LogIn0Text0 = () => {
+const LogIn0Text = () => {
   return (
     <UsewebText
       text={'LogIn'}

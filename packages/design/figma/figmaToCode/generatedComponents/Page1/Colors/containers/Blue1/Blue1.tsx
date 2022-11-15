@@ -6,7 +6,6 @@ import LabelFfffff from './containers/LabelFfffff/LabelFfffff'
 export default function Blue1() {
   return (
     <Wrapper>
-      <SwatchFfffff />
       <LabelFfffff />
     </Wrapper>
   )
@@ -24,22 +23,6 @@ const Wrapper = ({ children }) => {
       }}
     >
       {children}
-    </Box>
-  )
-}
-
-const SwatchFfffff = () => {
-  return (
-    <Box
-      data-id='SwatchFfffff'
-      sx={{
-        width: '300px',
-        height: '50px',
-        color: 'rgba(255, 255, 255, 1)',
-        backgroundColor: 'rgba(255, 255, 255, 1)',
-      }}
-    >
-      SwatchFfffff
     </Box>
   )
 }

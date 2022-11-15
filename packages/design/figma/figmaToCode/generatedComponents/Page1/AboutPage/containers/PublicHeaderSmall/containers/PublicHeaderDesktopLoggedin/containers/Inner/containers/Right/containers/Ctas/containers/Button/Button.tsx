@@ -5,7 +5,7 @@ import UsewebText from '@useweb/ui/Text'
 export default function Button() {
   return (
     <Wrapper>
-      <LabelText0 />
+      <LabelText />
     </Wrapper>
   )
 }
@@ -37,7 +37,7 @@ const Wrapper = ({ children }) => {
   )
 }
 
-const LabelText0 = () => {
+const LabelText = () => {
   return (
     <UsewebText
       text={'Dashboard'}

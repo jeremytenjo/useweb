@@ -7,7 +7,7 @@ import Frame2061 from './containers/Frame2061/Frame2061'
 export default function WhyLearrnExplainerCards() {
   return (
     <Wrapper>
-      <WhatTheySayAboutText0 />
+      <WhatTheySayAboutText />
       <Frame2061 />
     </Wrapper>
   )
@@ -37,7 +37,7 @@ const Wrapper = ({ children }) => {
   )
 }
 
-const WhatTheySayAboutText0 = () => {
+const WhatTheySayAboutText = () => {
   return (
     <UsewebText
       text={'Why learn with our courses?'}

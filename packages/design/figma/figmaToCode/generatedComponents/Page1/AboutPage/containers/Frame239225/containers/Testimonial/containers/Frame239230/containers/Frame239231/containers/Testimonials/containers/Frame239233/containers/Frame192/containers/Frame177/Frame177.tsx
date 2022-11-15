@@ -5,8 +5,8 @@ import UsewebText from '@useweb/ui/Text'
 export default function Frame177() {
   return (
     <Wrapper>
-      <OurCustomerFeedbackText0 />
-      <DonTTakeOurWordForItText1 />
+      <OurCustomerFeedbackText />
+      <DonTTakeOurWordForItText />
     </Wrapper>
   )
 }
@@ -29,7 +29,7 @@ const Wrapper = ({ children }) => {
   )
 }
 
-const OurCustomerFeedbackText0 = () => {
+const OurCustomerFeedbackText = () => {
   return (
     <UsewebText
       text={'Our Customer Feedback'}
@@ -45,7 +45,7 @@ const OurCustomerFeedbackText0 = () => {
   )
 }
 
-const DonTTakeOurWordForItText1 = () => {
+const DonTTakeOurWordForItText = () => {
   return (
     <UsewebText
       text={'Dont take our word for it. Trust our customers'}

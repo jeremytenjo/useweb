@@ -8,7 +8,7 @@ export default function Frame42910() {
   return (
     <Wrapper>
       <FillSystemCheckDoubleFill />
-      <PdfAccessSosmedText1 />
+      <PdfAccessSosmedText />
     </Wrapper>
   )
 }
@@ -31,7 +31,7 @@ const Wrapper = ({ children }) => {
   )
 }
 
-const PdfAccessSosmedText1 = () => {
+const PdfAccessSosmedText = () => {
   return (
     <UsewebText
       text={'2 PDF Access Sosmed'}

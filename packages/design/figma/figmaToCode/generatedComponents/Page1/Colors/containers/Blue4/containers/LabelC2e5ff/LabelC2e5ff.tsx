@@ -5,8 +5,8 @@ import UsewebText from '@useweb/ui/Text'
 export default function LabelC2e5ff() {
   return (
     <Wrapper>
-      <Text0 />
-      <C2E5FfText1 />
+      <Text />
+      <C2E5FfText />
     </Wrapper>
   )
 }
@@ -19,7 +19,8 @@ const Wrapper = ({ children }) => {
         display: 'grid',
         width: '301px',
         height: '50px',
-        backgroundColor: 'rgba(0, 0, 0, 0)',
+        color: 'rgba(194, 229, 255, 1)',
+        backgroundColor: 'rgba(194, 229, 255, 1)',
         gridAutoFlow: 'column',
         alignItems: 'center',
         alignContent: 'center',
@@ -35,7 +36,7 @@ const Wrapper = ({ children }) => {
   )
 }
 
-const Text0 = () => {
+const Text = () => {
   return (
     <UsewebText
       text={'1.5'}
@@ -51,7 +52,7 @@ const Text0 = () => {
   )
 }
 
-const C2E5FfText1 = () => {
+const C2E5FfText = () => {
   return (
     <UsewebText
       text={'#C2E5FF'}

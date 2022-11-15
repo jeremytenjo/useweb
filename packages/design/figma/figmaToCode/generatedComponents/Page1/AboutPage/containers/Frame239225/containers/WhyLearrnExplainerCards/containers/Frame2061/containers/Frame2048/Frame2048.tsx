@@ -7,8 +7,8 @@ export default function Frame2048() {
   return (
     <Wrapper>
       <Rectangle703 />
-      <LearnText1 />
-      <PlayAnEngagingGameToText2 />
+      <LearnText />
+      <PlayAnEngagingGameToText />
     </Wrapper>
   )
 }
@@ -64,7 +64,7 @@ const Rectangle703 = () => {
   )
 }
 
-const LearnText1 = () => {
+const LearnText = () => {
   return (
     <UsewebText
       text={'Learn'}
@@ -80,7 +80,7 @@ const LearnText1 = () => {
   )
 }
 
-const PlayAnEngagingGameToText2 = () => {
+const PlayAnEngagingGameToText = () => {
   return (
     <UsewebText
       text={'Play an engaging gameto get you excited to create!'}

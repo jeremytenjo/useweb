@@ -5,7 +5,7 @@ import UsewebText from '@useweb/ui/Text'
 export default function NameCompany() {
   return (
     <Wrapper>
-      <EstherHillsText0 />
+      <EstherHillsText />
     </Wrapper>
   )
 }
@@ -28,7 +28,7 @@ const Wrapper = ({ children }) => {
   )
 }
 
-const EstherHillsText0 = () => {
+const EstherHillsText = () => {
   return (
     <UsewebText
       text={'Emma Willa'}

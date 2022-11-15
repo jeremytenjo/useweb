@@ -7,7 +7,7 @@ import VuesaxLinearArrowRight from './containers/VuesaxLinearArrowRight/VuesaxLi
 export default function StateDisabledOpenFalse() {
   return (
     <Wrapper>
-      <DropdownText0 />
+      <DropdownText />
       <VuesaxLinearArrowRight />
     </Wrapper>
   )
@@ -41,7 +41,7 @@ const Wrapper = ({ children }) => {
   )
 }
 
-const DropdownText0 = () => {
+const DropdownText = () => {
   return (
     <UsewebText
       text={'Dropdown'}

@@ -5,10 +5,10 @@ import UsewebText from '@useweb/ui/Text'
 export default function Item() {
   return (
     <Wrapper>
-      <CompanyText0 />
-      <PrivacyPolicyText1 />
-      <TermsText2 />
-      <AboutText3 />
+      <CompanyText />
+      <PrivacyPolicyText />
+      <TermsText />
+      <AboutText />
     </Wrapper>
   )
 }
@@ -30,7 +30,7 @@ const Wrapper = ({ children }) => {
   )
 }
 
-const CompanyText0 = () => {
+const CompanyText = () => {
   return (
     <UsewebText
       text={'Company'}
@@ -46,7 +46,7 @@ const CompanyText0 = () => {
   )
 }
 
-const PrivacyPolicyText1 = () => {
+const PrivacyPolicyText = () => {
   return (
     <UsewebText
       text={'Privacy Policy'}
@@ -62,7 +62,7 @@ const PrivacyPolicyText1 = () => {
   )
 }
 
-const TermsText2 = () => {
+const TermsText = () => {
   return (
     <UsewebText
       text={'Terms'}
@@ -78,7 +78,7 @@ const TermsText2 = () => {
   )
 }
 
-const AboutText3 = () => {
+const AboutText = () => {
   return (
     <UsewebText
       text={'About'}

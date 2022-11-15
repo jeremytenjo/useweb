@@ -8,7 +8,7 @@ export default function Frame239228() {
   return (
     <Wrapper>
       <Logo />
-      <BuildAModernAndCText1 />
+      <BuildAModernAndCText />
     </Wrapper>
   )
 }
@@ -31,7 +31,7 @@ const Wrapper = ({ children }) => {
   )
 }
 
-const BuildAModernAndCText1 = () => {
+const BuildAModernAndCText = () => {
   return (
     <UsewebText
       text={'Dont be a player, be a creator'}

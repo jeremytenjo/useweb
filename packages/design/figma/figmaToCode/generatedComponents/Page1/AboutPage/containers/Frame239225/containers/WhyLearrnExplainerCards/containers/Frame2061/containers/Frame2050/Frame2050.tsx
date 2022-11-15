@@ -7,8 +7,8 @@ export default function Frame2050() {
   return (
     <Wrapper>
       <Rectangle705 />
-      <GrowText1 />
-      <LearnHowToAdvertiseAText2 />
+      <GrowText />
+      <LearnHowToAdvertiseAText />
     </Wrapper>
   )
 }
@@ -64,7 +64,7 @@ const Rectangle705 = () => {
   )
 }
 
-const GrowText1 = () => {
+const GrowText = () => {
   return (
     <UsewebText
       text={'Grow'}
@@ -80,7 +80,7 @@ const GrowText1 = () => {
   )
 }
 
-const LearnHowToAdvertiseAText2 = () => {
+const LearnHowToAdvertiseAText = () => {
   return (
     <UsewebText
       text={'Learn how to advertise and market your game to get players!'}

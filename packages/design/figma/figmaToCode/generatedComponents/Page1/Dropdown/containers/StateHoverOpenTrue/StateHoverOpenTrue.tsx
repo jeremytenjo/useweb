@@ -7,7 +7,7 @@ import VuesaxLinearArrowDown from './containers/VuesaxLinearArrowDown/VuesaxLine
 export default function StateHoverOpenTrue() {
   return (
     <Wrapper>
-      <DropdownText0 />
+      <DropdownText />
       <VuesaxLinearArrowDown />
     </Wrapper>
   )
@@ -39,7 +39,7 @@ const Wrapper = ({ children }) => {
   )
 }
 
-const DropdownText0 = () => {
+const DropdownText = () => {
   return (
     <UsewebText
       text={'Dropdown'}

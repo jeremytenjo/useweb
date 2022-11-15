@@ -7,7 +7,7 @@ import Frame42919 from './containers/Frame42919/Frame42919'
 export default function Frame42913() {
   return (
     <Wrapper>
-      <SchoolPlanText0 />
+      <SchoolPlanText />
       <Frame42919 />
     </Wrapper>
   )
@@ -31,7 +31,7 @@ const Wrapper = ({ children }) => {
   )
 }
 
-const SchoolPlanText0 = () => {
+const SchoolPlanText = () => {
   return (
     <UsewebText
       text={'school plan'}
