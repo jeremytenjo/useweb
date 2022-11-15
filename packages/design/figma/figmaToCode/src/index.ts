@@ -12,6 +12,7 @@ export type UserOptionsProps = {
   overwrite?: boolean
   prettierConfig?: object
   iconsDir?: string
+  filterRootFigmaNodes?: (props: { figmaNode: any }) => any
 }
 
 export type GlobalDataProps = {
@@ -42,6 +43,14 @@ export default async function generateCodeFromFigma(props: UserOptionsProps) {
     figmaFileId: userOptions.figmaFileId,
     pageName: userOptions.pageName,
   })
+
+  if (props.filterRootFigmaNodes) {
+    //eg filterRootFigmaNodes: ({ figmaNode }) => figmaNode.name.includes('Dropdown')
+    const rootFigmaNodeChildren = res.figmaNode.children.filter((figmaNode = {}) =>
+      props.filterRootFigmaNodes?.({ figmaNode }),
+    )
+    res.figmaNode.children = rootFigmaNodeChildren
+  }
 
   const globalData: GlobalDataProps = {
     userOptions,

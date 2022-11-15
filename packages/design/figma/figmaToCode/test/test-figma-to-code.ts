@@ -18,6 +18,7 @@ export default async function figmaToCode() {
     storyTitle: 'design/FigmaToCode',
     overwrite: true,
     prettierConfig,
+    filterRootFigmaNodes: ({ figmaNode }) => figmaNode.name.includes('Dropdown'),
   })
 }
 
