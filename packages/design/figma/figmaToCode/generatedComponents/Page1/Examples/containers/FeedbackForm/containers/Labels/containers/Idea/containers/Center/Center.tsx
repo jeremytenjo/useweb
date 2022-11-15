@@ -2,10 +2,15 @@ import React from 'react'
 import Box from '@useweb/ui/Box'
 import UsewebText from '@useweb/ui/Text'
 
+import IconIdeaIcon from '../../../../../../../../../../icons/IconIdea/IconIdea'
+
 export default function Center() {
   return (
     <Wrapper>
-      <IconIdeaIcon />
+      <IconIdeaIcon
+        sx={{ width: '28px', height: '46.58px' }}
+        viewBox='0 0 28 46.577392578125'
+      />
       <TitleText />
     </Wrapper>
   )

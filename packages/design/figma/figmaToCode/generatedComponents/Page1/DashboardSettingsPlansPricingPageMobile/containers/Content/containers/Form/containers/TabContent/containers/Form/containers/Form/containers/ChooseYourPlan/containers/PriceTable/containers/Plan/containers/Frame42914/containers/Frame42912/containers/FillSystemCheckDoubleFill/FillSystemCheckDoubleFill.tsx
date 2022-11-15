@@ -1,10 +1,15 @@
 import React from 'react'
 import Box from '@useweb/ui/Box'
 
+import VectorIcon from '../../../../../../../../../../../../../../../../../../../../../../../../icons/Vector/Vector'
+
 export default function FillSystemCheckDoubleFill() {
   return (
     <Wrapper>
-      <VectorIcon />
+      <VectorIcon
+        sx={{ width: '14.49px', height: '7.95px', color: 'rgba(154, 252, 205, 1)' }}
+        viewBox='0 0 14.486785888671875 7.9541015625'
+      />
     </Wrapper>
   )
 }
