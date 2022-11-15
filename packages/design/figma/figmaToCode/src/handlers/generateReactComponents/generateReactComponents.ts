@@ -54,8 +54,6 @@ async function generatePage(props: GeneratePageProps) {
   try {
     if (!isFigmaNodeVisible({ figmaNode: props.figmaNode }).isVisible) return
 
-    console.log(props.figmaNode)
-
     await createComponentFile(props)
 
     if (props.figmaNode?.children) {
