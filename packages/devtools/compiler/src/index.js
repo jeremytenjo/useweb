@@ -67,6 +67,10 @@
     outExtension,
   }
 
+  if (args.debug) {
+    console.log({ buildOptions })
+  }
+
   // https://esbuild.github.io/api/
   esbuild.build(buildOptions)
 })()
