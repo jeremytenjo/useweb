@@ -1,7 +1,7 @@
 import getRgbaFromObject from '../../../../utils/figma/getRgbaFromObject/getRgbaFromObject.js'
 import getLinearGradientFromFill from '../../../../utils/figma/getLinearGradientFromFill/getLinearGradientFromFill.js'
 import getIsContainer from '../../../../utils/getIsContainer/getIsContainer.js'
-import type FigmaNodesTypes from '../../../../data/FigmaNodesTypes.js'
+import type FigmaNodeProps from '../../../../data/FigmaNodeProps.js'
 import getIsShape from '../../../../utils/figma/getIsShape/getIsShape.js'
 import getImageFromImageRef from '../../../../utils/figma/figmaApi/getImageFromImageRef/getImageFromImageRef.js'
 import { type GlobalDataProps } from '../../../../index.js'
@@ -9,9 +9,9 @@ import { type GlobalDataProps } from '../../../../index.js'
 import getDropShadow from './utils/getDropShadow/getDropShadow.js'
 
 export type GetComponentStylesProps = {
-  figmaNode: any
+  figmaNode: FigmaNodeProps
   parentComponent: any
-  type: FigmaNodesTypes
+  type: FigmaNodeProps['type']
   figmaNodeUrl?: string
   globalData: GlobalDataProps
 }

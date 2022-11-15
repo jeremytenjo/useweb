@@ -5,6 +5,7 @@ import { type GlobalDataProps } from '../../index.js'
 import log from '../../../../../../../devtools/utils/log.js'
 import createStorybookStory from '../createStorybookStory/createStorybookStory.js'
 import isFigmaNodeVisible from '../../utils/figma/isFigmaNodeVisible/isFigmaNodeVisible.js'
+import type FigmaNodeProps from '../../data/FigmaNodeProps.js'
 
 import getComponentStyles from './handlers/getComponentStyles/getComponentStyles.js'
 import getSVGContent from './handlers/getSVGContent/getSVGContent.js'
@@ -12,7 +13,7 @@ import getChildrenComponents from './handlers/getChildrenComponents/getChildrenC
 
 export type GenerateReactComponentProps = {
   globalData: GlobalDataProps
-  figmaNode: any
+  figmaNode: FigmaNodeProps
   figmaNodeUrl?: string
 }
 
@@ -52,6 +53,8 @@ type GeneratePageProps = GenerateReactComponentProps & {
 async function generatePage(props: GeneratePageProps) {
   try {
     if (!isFigmaNodeVisible({ figmaNode: props.figmaNode }).isVisible) return
+
+    console.log(props.figmaNode)
 
     await createComponentFile(props)
 

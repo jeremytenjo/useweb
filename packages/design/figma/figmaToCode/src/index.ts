@@ -2,6 +2,7 @@ import log from '../../../../../devtools/utils/log.js'
 
 import figmaApi from './handlers/figmaApi/figmaApi.js'
 import generateReactComponents from './handlers/generateReactComponents/generateReactComponents.js'
+import type FigmaNodeProps from './data/FigmaNodeProps.js'
 
 export type UserOptionsProps = {
   personalAccessToken: string
@@ -12,12 +13,12 @@ export type UserOptionsProps = {
   overwrite?: boolean
   prettierConfig?: object
   iconsDir?: string
-  filterRootFigmaNodes?: (props: { figmaNode: any }) => any
+  filterRootFigmaNodes?: (props: { figmaNode: FigmaNodeProps }) => boolean
 }
 
 export type GlobalDataProps = {
   userOptions: UserOptionsProps
-  rootFigmaNode: any
+  rootFigmaNode: FigmaNodeProps
   figmaFileUrl: string
 }
 
@@ -46,8 +47,8 @@ export default async function generateCodeFromFigma(props: UserOptionsProps) {
 
   if (props.filterRootFigmaNodes) {
     //eg filterRootFigmaNodes: ({ figmaNode }) => figmaNode.name.includes('Dropdown')
-    const rootFigmaNodeChildren = res.figmaNode.children.filter((figmaNode = {}) =>
-      props.filterRootFigmaNodes?.({ figmaNode }),
+    const rootFigmaNodeChildren = res.figmaNode.children.filter(
+      (figmaNode: FigmaNodeProps) => props.filterRootFigmaNodes?.({ figmaNode }),
     )
     res.figmaNode.children = rootFigmaNodeChildren
   }

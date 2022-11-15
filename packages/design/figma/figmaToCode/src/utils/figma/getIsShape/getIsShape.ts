@@ -1,6 +1,6 @@
-import type FigmaNodesTypes from '../../../data/FigmaNodesTypes.js'
+import type FigmaNodeProps from '../../../data/FigmaNodeProps.js'
 
-export type GetIsShapeProps = { type: FigmaNodesTypes }
+export type GetIsShapeProps = { type: FigmaNodeProps['type'] }
 
 export default function getIsShape(props: GetIsShapeProps) {
   const isShape =

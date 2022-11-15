@@ -1,7 +1,7 @@
-import type FigmaNodesTypes from '../../data/FigmaNodesTypes'
+import type FigmaNodeProps from '../../data/FigmaNodeProps'
 
 export type GetIsContainerProps = {
-  type: FigmaNodesTypes
+  type: FigmaNodeProps['type']
 }
 
 export default function getIsContainer(props: GetIsContainerProps) {

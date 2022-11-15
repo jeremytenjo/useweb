@@ -1,0 +1,29 @@
+type FigmaNodeProps = {
+  id: string
+  name: string
+  children: FigmaNodeProps[]
+  fills: any[]
+  layoutPositioning: string
+  layoutMode: 'HORIZONTAL' | 'VERTICAL'
+  primaryAxisAlignItems: 'MIN' | 'CENTER' | 'MAX' | 'SPACE_BETWEEN'
+  strokeWeight: number
+  primaryAxisSizingMode: 'FIXED' | 'AUTO'
+  absoluteBoundingBox: {
+    x: number
+    y: number
+  }
+  type:
+    | 'FRAME'
+    | 'VECTOR'
+    | 'TEXT'
+    | 'GROUP'
+    | 'INSTANCE'
+    | 'RECTANGLE'
+    | 'ELLIPSE'
+    | 'LINE'
+    | 'STAR'
+    | 'REGULAR_POLYGON'
+    | 'COMPONENT'
+}
+
+export default FigmaNodeProps
