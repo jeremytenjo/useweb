@@ -22,7 +22,7 @@ export const Colors = {
           assets={[
             {
               width: 0,
-              url: "https://figma-alpha-api.s3.us-west-2.amazonaws.com/images/4e88e096-fd05-4d1a-bf90-44c0e974734b",
+              url: "https://figma-alpha-api.s3.us-west-2.amazonaws.com/images/cf1488d1-42df-4176-bfd5-735e5e14bd54",
             },
           ]}
         />

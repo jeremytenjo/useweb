@@ -5,8 +5,8 @@ import UsewebText from '@useweb/ui/Text'
 export default function LabelEbf6ff() {
   return (
     <Wrapper>
-      <Text />
-      <Ebf6FfText />
+      <HelloText />
+      <Hello1Text1 />
     </Wrapper>
   )
 }
@@ -36,7 +36,7 @@ const Wrapper = ({ children }) => {
   )
 }
 
-const Text = () => {
+const HelloText = () => {
   return (
     <UsewebText
       text={'0.5'}
@@ -52,7 +52,7 @@ const Text = () => {
   )
 }
 
-const Ebf6FfText = () => {
+const Hello1Text1 = () => {
   return (
     <UsewebText
       text={'#EBF6FF'}

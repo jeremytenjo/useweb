@@ -85,12 +85,12 @@ export default async function getChildrenComponents(props: GetChildrenComponents
       if (!isContainerWithChildren) {
         // Text
         if (isText) {
-          const isDuplicateTextName = textNodesInComponent.includes(uniqueName)
-          const affix = !isDuplicateTextName ? index : ''
+          const isDuplicateTextName = textNodesInComponent.includes(childName)
+          const affix = isDuplicateTextName ? index : ''
           const textName =
             sanitizeComponentName({ name: uniqueName }).substring(0, 20) + 'Text' + affix
 
-          textNodesInComponent.push(uniqueName)
+          textNodesInComponent.push(childName)
 
           if (!npmPackageImports.includes(`import UsewebText from '@useweb/ui/Text'`)) {
             npmPackageImports += `import UsewebText from '@useweb/ui/Text'\n`

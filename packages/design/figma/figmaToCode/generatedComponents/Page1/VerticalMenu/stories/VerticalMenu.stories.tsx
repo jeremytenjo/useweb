@@ -22,7 +22,7 @@ export const VerticalMenu = {
           assets={[
             {
               width: 0,
-              url: "https://figma-alpha-api.s3.us-west-2.amazonaws.com/images/55b227a3-1df4-4ff5-b8fd-6812b3bd0fa6",
+              url: "https://figma-alpha-api.s3.us-west-2.amazonaws.com/images/c0266694-0225-4deb-aa4d-360c4faf5d28",
             },
           ]}
         />
