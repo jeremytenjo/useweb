@@ -33,6 +33,7 @@ export default async function generateReactComponents(
         figmaNode: figmaNodeChild,
         componentOutputDir,
       })
+
       await createStorybookStory({
         figmaNode: figmaNodeChild,
         globalData: props.globalData,

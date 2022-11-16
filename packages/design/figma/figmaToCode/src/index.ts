@@ -11,7 +11,6 @@ export type UserOptionsProps = {
   pageName: string
   outputPagesDir: string
   outputIconsDir: string
-  storyTitle?: string
   overwrite?: boolean
   prettierConfig?: object
   filterRootFigmaNodes?: (props: { figmaNode: FigmaNodeProps }) => boolean
@@ -24,17 +23,8 @@ export type GlobalDataProps = {
 }
 
 export default async function generateCodeFromFigma(props: UserOptionsProps) {
-  const {
-    outputPagesDir = 'FigmaToCode/stories/generatedComponents',
-    storyTitle = 'FigmaToCode',
-    outputIconsDir = 'src/lib/components/icons',
-  } = props
-
   const userOptions: UserOptionsProps = {
     ...props,
-    outputPagesDir,
-    storyTitle,
-    outputIconsDir,
   }
 
   const rootFigmaApiResult = await figmaApi({

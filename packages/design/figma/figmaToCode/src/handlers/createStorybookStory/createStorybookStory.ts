@@ -29,7 +29,7 @@ export default async function createStorybookStory(props: CreateStorybookStoryPr
     import ${childNameUpper}Component from '../${childNameUpper}'
     
     export default {
-      title: '${props.globalData.userOptions.storyTitle}/${props.globalData.rootFigmaNode.name}',
+      title: 'Pages/${props.globalData.rootFigmaNode.name}',
     }
     
     export const ${childNameUpper} = {
