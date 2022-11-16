@@ -18,9 +18,10 @@ export default async function createStorybookStory(props: CreateStorybookStoryPr
     url: `images/${props.globalData.userOptions.figmaFileId}?ids=${props.figmaNode.id}&format=svg`,
     personalAccessToken: props.globalData.userOptions.personalAccessToken,
   })
-
+  const titlePrefix = props.globalData.userOptions.storyTitlePrefix
+    ? `${props.globalData.userOptions.storyTitlePrefix}/`
+    : ''
   const [imageUrl] = Object.values(images.images)
-
   const storyFilePath = `${props.componentOutputDir}/${childNameUpper}/stories/${childNameUpper}.stories.tsx`
   const storyFileContent = `//https://storybook.js.org/docs/react/writing-docs/docs-page
     import React from 'react'
@@ -29,7 +30,7 @@ export default async function createStorybookStory(props: CreateStorybookStoryPr
     import ${childNameUpper}Component from '../${childNameUpper}'
     
     export default {
-      title: 'Pages/${props.globalData.rootFigmaNode.name}',
+      title: '${titlePrefix}pages',
     }
     
     export const ${childNameUpper} = {

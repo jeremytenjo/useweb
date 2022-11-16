@@ -15,6 +15,8 @@ export default async function figmaToCode() {
     figmaPageName: 'Page 1',
     outputPagesDir: 'generatedComponents/pages',
     outputIconsDir: 'generatedComponents/icons',
+    // optional
+    storyTitlePrefix: 'design/FigmaToCode',
     overwrite: true,
     prettierConfig,
   })
