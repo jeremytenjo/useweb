@@ -44,7 +44,7 @@ const WidgetByFirstClassFeText = () => {
         fontSize: 10,
         fontFamily: 'Roboto',
         lineHeight: '16.25px',
-        textAlign: 'left',
+        textAlign: 'center',
       }}
     />
   )
