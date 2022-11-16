@@ -30,7 +30,7 @@ const Template = (args: FigmaApiProps) => {
 
   return (
     <>
-      <AsyncTester fn={fn} autoExec />
+      <AsyncTester fn={fn} />
     </>
   )
 }
