@@ -2,6 +2,8 @@ import fetch from 'node-fetch'
 // https://github.com/jonbern/fetch-retry
 import withRetry from 'fetch-retry'
 
+import log from '../../../../../../../../../devtools/utils/log.js'
+
 export type FigmaApiFetchApiProps = { url: string; personalAccessToken: string }
 
 export default async function figmaApiFetchApi(props: FigmaApiFetchApiProps) {
@@ -33,8 +35,9 @@ export default async function figmaApiFetchApi(props: FigmaApiFetchApiProps) {
       },
     }).then((d) => d.json())
 
-    if (figmaData.err) {
-      throw new Error(figmaData.err)
+    const error = figmaData.err || figmaData.error
+    if (error) {
+      log.error(figmaData)
     }
 
     return { figmaData }

@@ -5,6 +5,7 @@ import log from '../../../../../devtools/utils/log.js'
 import figmaApi from './handlers/figmaApi/figmaApi.js'
 import generateReactComponents from './handlers/generateReactComponents/generateReactComponents.js'
 import type FigmaNodeProps from './data/FigmaNodeProps.js'
+import getProjectStyles from './handlers/getProjectStyles/getProjectStyles.js'
 
 export type UserOptionsProps = {
   personalAccessToken: string
@@ -60,6 +61,8 @@ export default async function generateCodeFromFigma(props: UserOptionsProps) {
       userOptions.figmaFileId
     }/${res.figmaProjectName.replace(/ /g, '-')}`,
   }
+
+  await getProjectStyles({ rawProjectStyles: res.figmaProjectData.styles, globalData })
 
   const successLogMessage = `Generating code for ${res.figmaProjectName} - ${res.figmaNode.name} from ${globalData.figmaFileUrl}`
 

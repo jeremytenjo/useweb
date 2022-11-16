@@ -5,8 +5,10 @@ export default {
     console.log(`${chalk.green('✔')} ${text}`)
   },
   error: (text) => {
+    const message = typeof text === 'object' ? JSON.stringify(text, null, 2) : text
+
     console.log(' ')
-    console.log(`${chalk.red('x')} ${text}`)
+    console.log(`${chalk.red('x')} ${message}`)
     console.log(' ')
     console.trace()
     process.exit(1)
