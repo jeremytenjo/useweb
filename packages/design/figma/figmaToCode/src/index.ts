@@ -3,6 +3,7 @@ import fetch from 'node-fetch'
 import type FigmaNodeProps from './data/FigmaNodeProps.js'
 import figmaApi from './handlers/figmaApi/figmaApi.js'
 import generateComponents from './handlers/generateComponents/generateComponents.js'
+import getProjectComponents from './handlers/getProjectComponents/getProjectComponents.js'
 
 export type UserOptionsProps = {
   personalAccessToken: string
@@ -10,6 +11,7 @@ export type UserOptionsProps = {
   figmaPageName: string
   outputPagesDir: string
   outputIconsDir: string
+  outputComponentsDir: string
   storyTitlePrefix?: string
   overwrite?: boolean
   prettierConfig?: object
@@ -49,6 +51,11 @@ export default async function generateCodeFromFigma(props: UserOptionsProps) {
       userOptions.figmaFileId
     }/${rootFigmaApiResult.figmaProjectName.replace(/ /g, '-')}`,
   }
+
+  await getProjectComponents({
+    globalData,
+    figmaNode: rootFigmaApiResult.figmaNode,
+  })
 
   await generateComponents({
     globalData,

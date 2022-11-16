@@ -4,6 +4,9 @@ export default {
   success: (text) => {
     console.log(`${chalk.green('✔')} ${text}`)
   },
+  progress: (text) => {
+    console.log(`${chalk.yellowBright('⚡')}${text}`)
+  },
   error: (text) => {
     const message = typeof text === 'object' ? JSON.stringify(text, null, 2) : text
 

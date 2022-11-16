@@ -11,7 +11,7 @@ export type GenerateComponentsProps = {
 export default async function generateComponents(props: GenerateComponentsProps) {
   const successLogMessage = `Generating code for ${props.rootFigmaApiResult.figmaProjectName} - ${props.rootFigmaApiResult.figmaNode.name} from ${props.globalData.figmaFileUrl}`
 
-  console.log(successLogMessage)
+  log.progress(successLogMessage)
 
   await generateReactComponents({
     globalData: props.globalData,

@@ -15,6 +15,7 @@ export default async function figmaToCode() {
     figmaPageName: 'Page 1',
     outputPagesDir: 'generatedComponents/pages',
     outputIconsDir: 'generatedComponents/icons',
+    outputComponentsDir: 'generatedComponents/components',
     // optional
     storyTitlePrefix: 'design/FigmaToCode',
     overwrite: true,
