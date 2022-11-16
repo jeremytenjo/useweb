@@ -2,13 +2,13 @@ import path from 'path'
 
 import * as changeCase from 'change-case'
 
-import { type GlobalDataProps } from '../../../../index.js'
-import getImageFromImageRef from '../../../../utils/figma/figmaApi/getImageFromImageRef/getImageFromImageRef.js'
-import sanitizeComponentName from '../../../../utils/sanitizeComponentName/sanitizeComponentName.js'
+import { type GlobalDataProps } from '../../../../../../index.js'
+import getImageFromImageRef from '../../../../../../utils/figma/figmaApi/getImageFromImageRef/getImageFromImageRef.js'
+import sanitizeComponentName from '../../../../../../utils/sanitizeComponentName/sanitizeComponentName.js'
 import getComponentStyles from '../getComponentStyles/getComponentStyles.js'
-import getIsShape from '../../../../utils/figma/getIsShape/getIsShape.js'
-import isFigmaNodeVisible from '../../../../utils/figma/isFigmaNodeVisible/isFigmaNodeVisible.js'
-import type FigmaNodeProps from '../../../../data/FigmaNodeProps.js'
+import getIsShape from '../../../../../../utils/figma/getIsShape/getIsShape.js'
+import isFigmaNodeVisible from '../../../../../../utils/figma/isFigmaNodeVisible/isFigmaNodeVisible.js'
+import type FigmaNodeProps from '../../../../../../data/FigmaNodeProps.js'
 
 export type GetChildrenComponentsProps = {
   figmaNode: FigmaNodeProps

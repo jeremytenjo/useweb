@@ -1,0 +1,22 @@
+import { type GlobalDataProps } from '../../index.js'
+import log from '../../../../../../../devtools/utils/log.js'
+
+import generateReactComponents from './handlers/generateReactComponents/generateReactComponents.js'
+
+export type GenerateComponentsProps = {
+  globalData: GlobalDataProps
+  rootFigmaApiResult: any
+}
+
+export default async function generateComponents(props: GenerateComponentsProps) {
+  const successLogMessage = `Generating code for ${props.rootFigmaApiResult.figmaProjectName} - ${props.rootFigmaApiResult.figmaNode.name} from ${props.globalData.figmaFileUrl}`
+
+  console.log(successLogMessage)
+
+  await generateReactComponents({
+    globalData: props.globalData,
+    figmaNode: props.globalData.rootFigmaNode,
+  })
+
+  log.success(successLogMessage)
+}

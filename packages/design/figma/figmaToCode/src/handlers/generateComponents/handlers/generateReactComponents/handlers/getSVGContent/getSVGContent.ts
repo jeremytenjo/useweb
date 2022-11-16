@@ -1,8 +1,8 @@
 import fetch from 'node-fetch'
 
-import { type GlobalDataProps } from '../../../../index.js'
-import convertSVGToReactSVG from '../../../../utils/convertSVGToReactSVG.js'
-import type FigmaNodeProps from '../../../../data/FigmaNodeProps.js'
+import { type GlobalDataProps } from '../../../../../../index.js'
+import convertSVGToReactSVG from '../../../../../../utils/convertSVGToReactSVG.js'
+import type FigmaNodeProps from '../../../../../../data/FigmaNodeProps.js'
 
 export type GetSvgContentProps = {
   figmaNode: FigmaNodeProps

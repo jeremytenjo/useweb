@@ -1,10 +1,8 @@
 import fetch from 'node-fetch'
 
-import log from '../../../../../devtools/utils/log.js'
-
-import figmaApi from './handlers/figmaApi/figmaApi.js'
-import generateReactComponents from './handlers/generateReactComponents/generateReactComponents.js'
 import type FigmaNodeProps from './data/FigmaNodeProps.js'
+import figmaApi from './handlers/figmaApi/figmaApi.js'
+import generateComponents from './handlers/generateComponents/generateComponents.js'
 import getProjectStyles from './handlers/getProjectStyles/getProjectStyles.js'
 
 export type UserOptionsProps = {
@@ -39,7 +37,7 @@ export default async function generateCodeFromFigma(props: UserOptionsProps) {
     iconsDir,
   }
 
-  const res = await figmaApi({
+  const rootFigmaApiResult = await figmaApi({
     personalAccessToken: userOptions.personalAccessToken,
     fetch,
     figmaFileId: userOptions.figmaFileId,
@@ -48,30 +46,27 @@ export default async function generateCodeFromFigma(props: UserOptionsProps) {
 
   if (props.filterRootFigmaNodes) {
     //eg filterRootFigmaNodes: ({ figmaNode }) => figmaNode.name.includes('Dropdown')
-    const rootFigmaNodeChildren = res.figmaNode.children.filter(
+    const rootFigmaNodeChildren = rootFigmaApiResult.figmaNode.children.filter(
       (figmaNode: FigmaNodeProps) => props.filterRootFigmaNodes?.({ figmaNode }),
     )
-    res.figmaNode.children = rootFigmaNodeChildren
+    rootFigmaApiResult.figmaNode.children = rootFigmaNodeChildren
   }
 
   const globalData: GlobalDataProps = {
     userOptions,
-    rootFigmaNode: res.figmaNode,
+    rootFigmaNode: rootFigmaApiResult.figmaNode,
     figmaFileUrl: `https://www.figma.com/file/${
       userOptions.figmaFileId
-    }/${res.figmaProjectName.replace(/ /g, '-')}`,
+    }/${rootFigmaApiResult.figmaProjectName.replace(/ /g, '-')}`,
   }
 
-  await getProjectStyles({ rawProjectStyles: res.figmaProjectData.styles, globalData })
-
-  const successLogMessage = `Generating code for ${res.figmaProjectName} - ${res.figmaNode.name} from ${globalData.figmaFileUrl}`
-
-  console.log(successLogMessage)
-
-  await generateReactComponents({
+  await getProjectStyles({
+    rawProjectStyles: rootFigmaApiResult.figmaProjectData.styles,
     globalData,
-    figmaNode: globalData.rootFigmaNode,
   })
 
-  log.success(successLogMessage)
+  await generateComponents({
+    globalData,
+    rootFigmaApiResult,
+  })
 }

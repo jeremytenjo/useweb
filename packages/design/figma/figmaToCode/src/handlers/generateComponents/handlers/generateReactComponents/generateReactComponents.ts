@@ -1,11 +1,11 @@
 import * as changeCase from 'change-case'
 
-import createFile from '../../utils/createFile.js'
-import { type GlobalDataProps } from '../../index.js'
-import log from '../../../../../../../devtools/utils/log.js'
-import createStorybookStory from '../createStorybookStory/createStorybookStory.js'
-import isFigmaNodeVisible from '../../utils/figma/isFigmaNodeVisible/isFigmaNodeVisible.js'
-import type FigmaNodeProps from '../../data/FigmaNodeProps.js'
+import createFile from '../../../../utils/createFile.js'
+import { type GlobalDataProps } from '../../../../index.js'
+import log from '../../../../../../../../../devtools/utils/log.js'
+import createStorybookStory from '../../../createStorybookStory/createStorybookStory.js'
+import isFigmaNodeVisible from '../../../../utils/figma/isFigmaNodeVisible/isFigmaNodeVisible.js'
+import type FigmaNodeProps from '../../../../data/FigmaNodeProps.js'
 
 import getComponentStyles from './handlers/getComponentStyles/getComponentStyles.js'
 import getSVGContent from './handlers/getSVGContent/getSVGContent.js'
