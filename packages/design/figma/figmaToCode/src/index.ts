@@ -1,3 +1,5 @@
+import fetch from 'node-fetch'
+
 import log from '../../../../../devtools/utils/log.js'
 
 import figmaApi from './handlers/figmaApi/figmaApi.js'
@@ -8,11 +10,11 @@ export type UserOptionsProps = {
   personalAccessToken: string
   figmaFileId: string
   pageName: string
-  outputDir?: string
+  outputDir: string
+  iconsDir: string
   storyTitle?: string
   overwrite?: boolean
   prettierConfig?: object
-  iconsDir?: string
   filterRootFigmaNodes?: (props: { figmaNode: FigmaNodeProps }) => boolean
 }
 
@@ -36,11 +38,9 @@ export default async function generateCodeFromFigma(props: UserOptionsProps) {
     iconsDir,
   }
 
-  const api = new figmaApi({
+  const res = await figmaApi({
     personalAccessToken: userOptions.personalAccessToken,
-  })
-
-  const res = await api.getFileNode({
+    fetch,
     figmaFileId: userOptions.figmaFileId,
     pageName: userOptions.pageName,
   })

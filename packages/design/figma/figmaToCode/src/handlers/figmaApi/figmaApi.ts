@@ -1,45 +1,30 @@
-import fetch from 'node-fetch'
-
-import assert from '../../../../../../node/assert/assert.js'
-
 export type FigmaApiProps = {
   personalAccessToken: string
+  fetch: any
+  figmaFileId: string
+  pageName?: string
 }
 
-export default class figmaApi {
-  props: FigmaApiProps
-
-  constructor(props: FigmaApiProps) {
-    this.props = props
-
-    assert({
-      condition: !Boolean(props.personalAccessToken),
-      message: 'Missing FIGMA_API_PERSONAL_ACCESS_TOKEN in .env.local',
-    })
+export default async function figmaApi(props: FigmaApiProps) {
+  if (!Boolean(props.personalAccessToken)) {
+    throw new Error('Missing FIGMA_API_PERSONAL_ACCESS_TOKEN in .env.local')
   }
 
-  async getFileNode({
-    figmaFileId,
-    pageName,
-  }: {
-    figmaFileId: string
-    pageName?: string
-  }) {
-    console.log('Getting data from Figma API...')
-    console.log(' ')
+  console.log('Getting data from Figma API...')
+  console.log(' ')
 
-    const fileNodeData: any = await fetch(
-      `https://api.figma.com/v1/files/${figmaFileId}`,
-      {
-        headers: {
-          'X-FIGMA-TOKEN': this.props.personalAccessToken,
-        },
+  const fileNodeData: any = await props
+    .fetch(`https://api.figma.com/v1/files/${props.figmaFileId}`, {
+      headers: {
+        'X-FIGMA-TOKEN': props.personalAccessToken,
       },
-    ).then((d) => d.json())
+    })
+    .then((d) => d.json())
 
-    const [figmaNode] = fileNodeData.document.children.filter((c) => c.name === pageName)
-    const figmaProjectName = fileNodeData.name
+  const [figmaNode] = fileNodeData.document.children.filter(
+    (c) => c.name === props.pageName,
+  )
+  const figmaProjectName = fileNodeData.name
 
-    return { figmaNode, figmaProjectName }
-  }
+  return { figmaNode, figmaProjectName, figmaProjectData: fileNodeData }
 }

@@ -46,6 +46,7 @@ module.exports = [
   '../../packages/design/figma/figmaToCode/generatedComponents/Page1/Examples/stories/Examples.stories.tsx',
   '../../packages/design/figma/figmaToCode/generatedComponents/Page1/LogIn/stories/LogIn.stories.tsx',
   '../../packages/design/figma/figmaToCode/generatedComponents/Page1/VerticalMenu/stories/VerticalMenu.stories.tsx',
+  '../../packages/design/figma/figmaToCode/src/handlers/figmaApi/stories/figmaApi.stories.tsx',
   '../../packages/feedback/drawer/stories/sb.stories.tsx',
   '../../packages/Introduction/stories/intro.stories.tsx',
   '../../packages/media/files/urlReader/stories/urlReader.stories.tsx',
