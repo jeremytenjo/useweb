@@ -1,4 +1,4 @@
-import getRgbaFromObject from '../../../../../../../../utils/figma/getRgbaFromObject/getRgbaFromObject.js'
+import getRgbaFromObject from '../../../../../getRgbaFromObject/getRgbaFromObject.js'
 
 export type GetDropShadowProps = {
   effect: {

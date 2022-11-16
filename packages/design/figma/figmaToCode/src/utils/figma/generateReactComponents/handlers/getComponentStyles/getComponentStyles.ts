@@ -1,10 +1,10 @@
-import getRgbaFromObject from '../../../../../../utils/figma/getRgbaFromObject/getRgbaFromObject.js'
-import getLinearGradientFromFill from '../../../../../../utils/figma/getLinearGradientFromFill/getLinearGradientFromFill.js'
-import getIsContainer from '../../../../../../utils/getIsContainer/getIsContainer.js'
-import type FigmaNodeProps from '../../../../../../data/FigmaNodeProps.js'
-import getIsShape from '../../../../../../utils/figma/getIsShape/getIsShape.js'
-import getImageFromImageRef from '../../../../../../utils/figma/figmaApi/getImageFromImageRef/getImageFromImageRef.js'
-import { type GlobalDataProps } from '../../../../../../index.js'
+import getRgbaFromObject from '../../../getRgbaFromObject/getRgbaFromObject.js'
+import getLinearGradientFromFill from '../../../getLinearGradientFromFill/getLinearGradientFromFill.js'
+import getIsContainer from '../../../../getIsContainer/getIsContainer.js'
+import type FigmaNodeProps from '../../../../../data/FigmaNodeProps.js'
+import getIsShape from '../../../getIsShape/getIsShape.js'
+import getImageFromImageRef from '../../../figmaApi/getImageFromImageRef/getImageFromImageRef.js'
+import { type GlobalDataProps } from '../../../../../index.js'
 
 import getDropShadow from './utils/getDropShadow/getDropShadow.js'
 

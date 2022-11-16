@@ -2,8 +2,8 @@ import fetch from 'node-fetch'
 
 import type FigmaNodeProps from './data/FigmaNodeProps.js'
 import figmaApi from './handlers/figmaApi/figmaApi.js'
-import generateComponents from './handlers/generateComponents/generateComponents.js'
-import getProjectComponents from './handlers/getProjectComponents/getProjectComponents.js'
+import generatePageComponents from './handlers/generatePageComponents/generatePageComponents.js'
+import generateCommonComponents from './handlers/generateCommonComponents/generateCommonComponents.js'
 
 export type UserOptionsProps = {
   personalAccessToken: string
@@ -52,12 +52,12 @@ export default async function generateCodeFromFigma(props: UserOptionsProps) {
     }/${rootFigmaApiResult.figmaProjectName.replace(/ /g, '-')}`,
   }
 
-  await getProjectComponents({
+  await generateCommonComponents({
     globalData,
     figmaNode: rootFigmaApiResult.figmaNode,
   })
 
-  await generateComponents({
+  await generatePageComponents({
     globalData,
     rootFigmaApiResult,
   })
