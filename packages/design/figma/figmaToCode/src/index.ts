@@ -3,7 +3,6 @@ import fetch from 'node-fetch'
 import type FigmaNodeProps from './data/FigmaNodeProps.js'
 import figmaApi from './handlers/figmaApi/figmaApi.js'
 import generateComponents from './handlers/generateComponents/generateComponents.js'
-import getProjectStyles from './handlers/getProjectStyles/getProjectStyles.js'
 
 export type UserOptionsProps = {
   personalAccessToken: string
@@ -50,11 +49,6 @@ export default async function generateCodeFromFigma(props: UserOptionsProps) {
       userOptions.figmaFileId
     }/${rootFigmaApiResult.figmaProjectName.replace(/ /g, '-')}`,
   }
-
-  // await getProjectStyles({
-  //   rawProjectStyles: rootFigmaApiResult.figmaProjectData.styles,
-  //   globalData,
-  // })
 
   await generateComponents({
     globalData,

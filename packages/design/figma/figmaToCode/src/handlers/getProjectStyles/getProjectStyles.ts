@@ -4,6 +4,7 @@ import figmaApiFetchApi from '../../utils/figma/figmaApi/figmaApiFetchApi/figmaA
 
 export type GetProjectStylesProps = { rawProjectStyles: any; globalData: GlobalDataProps }
 
+// CANT use intil API returns style values https://forum.figma.com/t/get-values-associated-with-styles-with-files-styles-api-call/1778/6
 export default async function getProjectStyles(props: GetProjectStylesProps) {
   const successLogMessage = 'Generating project styles...'
   console.log(successLogMessage)
@@ -12,6 +13,8 @@ export default async function getProjectStyles(props: GetProjectStylesProps) {
   await Promise.all(
     stylesArray.map(async (rs: any) => {
       const rawStyle: any = Object.values(rs)[0]
+      if (rawStyle.remote) return
+
       const url = `styles/${rawStyle.key}`
 
       const styleData = await figmaApiFetchApi({
