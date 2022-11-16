@@ -12,7 +12,7 @@ export default async function figmaToCode() {
     personalAccessToken,
     // https://www.figma.com/file/RtKeMMXoXeIytVrKIFhD5z/Figma-To-Code?node-id=102%3A103 Home Page
     figmaFileId: 'RtKeMMXoXeIytVrKIFhD5z',
-    pageName: 'Page 1',
+    figmaPageName: 'Page 1',
     outputPagesDir: 'generatedComponents/pages',
     outputIconsDir: 'generatedComponents/icons',
     overwrite: true,

@@ -2,7 +2,7 @@ export type FigmaApiProps = {
   personalAccessToken: string
   fetch: any
   figmaFileId: string
-  pageName: string
+  figmaPageName: string
 }
 
 export default async function figmaApi(props: FigmaApiProps) {
@@ -22,7 +22,7 @@ export default async function figmaApi(props: FigmaApiProps) {
     .then((d) => d.json())
 
   const [figmaNode] = fileNodeData.document.children.filter(
-    (c) => c.name === props.pageName,
+    (c) => c.name === props.figmaPageName,
   )
   const figmaProjectName = fileNodeData.name
 

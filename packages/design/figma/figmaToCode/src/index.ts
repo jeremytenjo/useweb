@@ -8,7 +8,7 @@ import getProjectStyles from './handlers/getProjectStyles/getProjectStyles.js'
 export type UserOptionsProps = {
   personalAccessToken: string
   figmaFileId: string
-  pageName: string
+  figmaPageName: string
   outputPagesDir: string
   outputIconsDir: string
   overwrite?: boolean
@@ -31,7 +31,7 @@ export default async function generateCodeFromFigma(props: UserOptionsProps) {
     personalAccessToken: userOptions.personalAccessToken,
     fetch,
     figmaFileId: userOptions.figmaFileId,
-    pageName: userOptions.pageName,
+    figmaPageName: userOptions.figmaPageName,
   })
 
   if (props.filterRootFigmaNodes) {
@@ -50,10 +50,10 @@ export default async function generateCodeFromFigma(props: UserOptionsProps) {
     }/${rootFigmaApiResult.figmaProjectName.replace(/ /g, '-')}`,
   }
 
-  // await getProjectStyles({
-  //   rawProjectStyles: rootFigmaApiResult.figmaProjectData.styles,
-  //   globalData,
-  // })
+  await getProjectStyles({
+    rawProjectStyles: rootFigmaApiResult.figmaProjectData.styles,
+    globalData,
+  })
 
   await generateComponents({
     globalData,
