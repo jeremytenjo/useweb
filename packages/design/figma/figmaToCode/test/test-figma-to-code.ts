@@ -19,6 +19,9 @@ export default async function figmaToCode() {
     storyTitlePrefix: 'design/FigmaToCode',
     overwrite: true,
     prettierConfig,
+    // filterRootFigmaNodes(props) {
+    //   return props.figmaNode.name === ''
+    // },
   })
 }
 
