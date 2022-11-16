@@ -16,8 +16,14 @@ export default async function generateCommonComponents(props: GetProjectComponen
   await generate({ figmaNode: props.figmaNode })
 
   const allFigmaNodes: FigmaNodeProps[] = global.allFigmaNodes
-  const componentSets = allFigmaNodes.filter((n) => n.type === 'COMPONENT_SET')
-  const components = allFigmaNodes.filter((n) => n.type === 'COMPONENT')
+  const componentSets: FigmaNodeProps[] = allFigmaNodes.filter(
+    (n) => n.type === 'COMPONENT_SET',
+  )
+  const components: FigmaNodeProps[] = allFigmaNodes.filter((n) => n.type === 'COMPONENT')
+  // TODO get componentsWithoutComponentSetVariants, remove component that are in component_sets
+  const componentsWithoutComponentSetVariants: FigmaNodeProps[] = components.filter((c) =>
+    componentSets.some((cs) => cs.id),
+  )
 
   console.log(componentSets)
   console.log(components)
