@@ -9,8 +9,8 @@ export type UserOptionsProps = {
   personalAccessToken: string
   figmaFileId: string
   pageName: string
-  outputDir: string
-  iconsDir: string
+  outputPagesDir: string
+  outputIconsDir: string
   storyTitle?: string
   overwrite?: boolean
   prettierConfig?: object
@@ -25,16 +25,16 @@ export type GlobalDataProps = {
 
 export default async function generateCodeFromFigma(props: UserOptionsProps) {
   const {
-    outputDir = 'FigmaToCode/stories/generatedComponents',
+    outputPagesDir = 'FigmaToCode/stories/generatedComponents',
     storyTitle = 'FigmaToCode',
-    iconsDir = 'src/lib/components/icons',
+    outputIconsDir = 'src/lib/components/icons',
   } = props
 
   const userOptions: UserOptionsProps = {
     ...props,
-    outputDir,
+    outputPagesDir,
     storyTitle,
-    iconsDir,
+    outputIconsDir,
   }
 
   const rootFigmaApiResult = await figmaApi({

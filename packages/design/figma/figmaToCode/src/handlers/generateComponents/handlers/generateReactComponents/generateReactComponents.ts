@@ -25,7 +25,7 @@ export default async function generateReactComponents(
   await Promise.all(
     props.figmaNode?.children?.map(async (figmaNodeChild) => {
       const componentOutputDir = `${
-        props.globalData.userOptions.outputDir
+        props.globalData.userOptions.outputPagesDir
       }/${props.globalData.userOptions.pageName.replace(/ /g, '')}`
 
       await generatePage({
@@ -93,7 +93,7 @@ const createComponentFile = async (props: GeneratePageProps) => {
   let componentFilePath = `${props.componentOutputDir}/${componentNameUpper}/${componentNameUpper}.tsx`
 
   if (isIcon) {
-    componentFilePath = `${props.globalData.userOptions.iconsDir}/${componentNameUpper}/${componentNameUpper}.tsx`
+    componentFilePath = `${props.globalData.userOptions.outputIconsDir}/${componentNameUpper}/${componentNameUpper}.tsx`
   }
 
   const sx = await getComponentStyles({

@@ -67,9 +67,9 @@ export default async function getChildrenComponents(props: GetChildrenComponents
       }
 
       if (isIcon) {
-        const outputDir = props.componentFilePath
-        const iconPath = `${props.globalData.userOptions.iconsDir}/${childNameUpper}/${childNameUpper}`
-        const iconImportPath = path.relative(outputDir, iconPath).replace('../', '')
+        const outputPagesDir = props.componentFilePath
+        const iconPath = `${props.globalData.userOptions.outputIconsDir}/${childNameUpper}/${childNameUpper}`
+        const iconImportPath = path.relative(outputPagesDir, iconPath).replace('../', '')
 
         localImports += `import ${uniqueName} from '${iconImportPath}'\n`
         comp += `<${uniqueName} sx={${childStyles.string}} viewBox='0 0 ${child.absoluteBoundingBox.width} ${child.absoluteBoundingBox.height}' />\n`
