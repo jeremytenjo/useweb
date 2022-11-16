@@ -2,7 +2,7 @@ export type FigmaApiProps = {
   personalAccessToken: string
   fetch: any
   figmaFileId: string
-  pageName?: string
+  pageName: string
 }
 
 export default async function figmaApi(props: FigmaApiProps) {
