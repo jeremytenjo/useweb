@@ -50,10 +50,10 @@ export default async function generateCodeFromFigma(props: UserOptionsProps) {
     }/${rootFigmaApiResult.figmaProjectName.replace(/ /g, '-')}`,
   }
 
-  await getProjectStyles({
-    rawProjectStyles: rootFigmaApiResult.figmaProjectData.styles,
-    globalData,
-  })
+  // await getProjectStyles({
+  //   rawProjectStyles: rootFigmaApiResult.figmaProjectData.styles,
+  //   globalData,
+  // })
 
   await generateComponents({
     globalData,
