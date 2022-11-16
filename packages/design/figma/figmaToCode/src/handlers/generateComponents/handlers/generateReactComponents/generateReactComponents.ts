@@ -119,26 +119,26 @@ const createComponentFile = async (props: GeneratePageProps) => {
     const componentProps = isButton ? `name='${componentNameNoCase}'` : ''
 
     outputComponent = `import React from 'react'
-  import ${wrapperComponent} from '@useweb/ui/${wrapperComponentImport}'
-  ${childrenComponents.npmPackageImports}
-
-  ${childrenComponents.localImports}
-
-  export default function ${componentNameUpper}() {
-    return <Wrapper>${childrenComponents.comp}</Wrapper>
-  }
+    import ${wrapperComponent} from '@useweb/ui/${wrapperComponentImport}'
+    ${childrenComponents.npmPackageImports}
   
-  const Wrapper = ({ children }) => {
-    return (
-      <${wrapperComponent} data-id='${componentNameUpper}' sx={${sx.string}} ${componentProps}>
-        {children}
-      </${wrapperComponent}>
-    )
-  }
-
-  ${childrenComponents.localComps}
-
-  `
+    ${childrenComponents.localImports}
+  
+    export default function ${componentNameUpper}() {
+      return <Wrapper>${childrenComponents.comp}</Wrapper>
+    }
+    
+    const Wrapper = ({ children }) => {
+      return (
+        <${wrapperComponent} data-id='${componentNameUpper}' sx={${sx.string}} ${componentProps}>
+          {children}
+        </${wrapperComponent}>
+      )
+    }
+  
+    ${childrenComponents.localComps}
+  
+    `
   }
 
   // Icon

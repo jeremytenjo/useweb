@@ -17,6 +17,7 @@ type FigmaNodeProps = {
   }
   characters: string
   visible: boolean
+  componentId: string
   type:
     | 'FRAME'
     | 'VECTOR'
@@ -29,6 +30,7 @@ type FigmaNodeProps = {
     | 'STAR'
     | 'REGULAR_POLYGON'
     | 'COMPONENT'
+    | 'COMPONENT_SET'
 }
 
 export default FigmaNodeProps
