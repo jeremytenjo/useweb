@@ -3,7 +3,7 @@ import log from '../../../../../../../devtools/utils/log.js'
 import type FigmaNodeProps from '../../data/FigmaNodeProps'
 
 export type GetProjectComponentsProps = {
-  figmaNode: any
+  figmaNode: FigmaNodeProps
   globalData: GlobalDataProps
 }
 
@@ -11,16 +11,23 @@ export default async function generateCommonComponents(props: GetProjectComponen
   const successLogMessage = 'Generating project components'
   log.progress(successLogMessage)
 
+  global.allFigmaNodes = []
+
   await generate({ figmaNode: props.figmaNode })
+
+  const allFigmaNodes: FigmaNodeProps[] = global.allFigmaNodes
+  const componentSets = allFigmaNodes.filter((n) => n.type === 'COMPONENT_SET')
+  const components = allFigmaNodes.filter((n) => n.type === 'COMPONENT')
+
+  console.log(componentSets)
+  console.log(components)
 
   log.success(successLogMessage)
   process.exit(0)
 }
 
 const generate = async (props: { figmaNode: FigmaNodeProps }) => {
-  if (props.figmaNode.type === 'COMPONENT') {
-    console.log(props.figmaNode.name)
-  }
+  global.allFigmaNodes.push(props.figmaNode)
 
   if (props.figmaNode?.children) {
     await Promise.all(
