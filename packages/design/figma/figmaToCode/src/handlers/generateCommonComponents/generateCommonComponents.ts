@@ -18,6 +18,9 @@ export default async function generateCommonComponents(props: GetProjectComponen
     figmaNode: props.figmaNode,
   })
 
+  console.log(allComponentsInFigmaPage)
+  process.exit(0)
+
   await generateComponents({ allComponentsInFigmaPage, globalData: props.globalData })
 
   log.success(successLogMessage)

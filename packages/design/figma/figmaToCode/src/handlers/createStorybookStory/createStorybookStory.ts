@@ -9,6 +9,7 @@ export type CreateStorybookStoryProps = {
   globalData: GlobalDataProps
   figmaNode: FigmaNodeProps
   componentOutputDir: string
+  storyFolder: string
 }
 
 export default async function createStorybookStory(props: CreateStorybookStoryProps) {
@@ -30,7 +31,7 @@ export default async function createStorybookStory(props: CreateStorybookStoryPr
     import ${childNameUpper}Component from '../${childNameUpper}'
     
     export default {
-      title: '${titlePrefix}pages',
+      title: '${titlePrefix}${props.storyFolder}',
     }
     
     export const ${childNameUpper} = {

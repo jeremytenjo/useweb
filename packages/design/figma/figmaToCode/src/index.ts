@@ -57,8 +57,8 @@ export default async function generateCodeFromFigma(props: UserOptionsProps) {
     figmaNode: rootFigmaApiResult.figmaNode,
   })
 
-  await generatePageComponents({
-    globalData,
-    rootFigmaApiResult,
-  })
+  // await generatePageComponents({
+  //   globalData,
+  //   rootFigmaApiResult,
+  // })
 }

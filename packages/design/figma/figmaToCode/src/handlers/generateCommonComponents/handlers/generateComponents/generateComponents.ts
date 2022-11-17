@@ -14,6 +14,7 @@ export default async function generateComponents(props: GenerateComponentProps) 
         globalData: props.globalData,
         figmaNode: c,
         outputDir: props.globalData.userOptions.outputComponentsDir,
+        storyFolder: 'lib/components',
       })
     }),
   )

@@ -14,7 +14,8 @@ import getChildrenComponents from './handlers/getChildrenComponents/getChildrenC
 export type GenerateReactComponentProps = {
   globalData: GlobalDataProps
   figmaNode: FigmaNodeProps
-  outputDir: string
+  outputDir: string | false
+  storyFolder: string
   figmaNodeUrl?: string
 }
 
@@ -37,7 +38,9 @@ export default async function generateReactComponents(
         figmaNode: figmaNodeChild,
         globalData: props.globalData,
         componentOutputDir,
+        storyFolder: props.storyFolder,
       })
+
       completedPages = completedPages + 1
       console.log(
         `Completed ${completedPages}/${props.figmaNode.children.length} - ${figmaNodeChild.name}`,
@@ -67,7 +70,8 @@ async function generatePage(props: GeneratePageProps) {
           componentOutputDir: `${props.componentOutputDir}/${componentNameUpper}/containers`,
           globalData: props.globalData,
           figmaNodeUrl: `${props.figmaNode.name} - ${props.globalData.figmaFileUrl}?node-id=${props.figmaNode.id}`,
-          outputDir: props.outputDir,
+          outputDir: false,
+          storyFolder: props.storyFolder,
         })
       }
     }
