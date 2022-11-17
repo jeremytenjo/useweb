@@ -12,7 +12,6 @@ import getComponentStyles from './handlers/getComponentStyles/getComponentStyles
 import getSVGContent from './handlers/getSVGContent/getSVGContent.js'
 import getChildrenComponents from './handlers/getChildrenComponents/getChildrenComponents.js'
 import removeUnusedContainers from './handlers/removeUnusedContainers/removeUnusedContainers.js'
-import cleanGeneratedFolders from './handlers/cleanGeneratedFolders/cleanGeneratedFolders.js'
 
 export type GenerateReactComponentProps = {
   globalData: GlobalDataProps
@@ -57,8 +56,6 @@ export default async function generateReactComponents(
     global.createdReactComponents || []
 
   await removeUnusedContainers({ createdReactComponents })
-
-  props.outputDir && (await cleanGeneratedFolders({ sourceFolder: props.outputDir }))
 }
 
 type GeneratePageProps = GenerateReactComponentProps & {

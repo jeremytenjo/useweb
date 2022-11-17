@@ -38,6 +38,12 @@ export default async function removeUnusedContainers(props: RemoveUnusedContaine
             if (!isContainerImportedInComponent) {
               const unusedContainerPath = path.join(containersFolder, cl)
               await removeFolder({ source: unusedContainerPath })
+
+              // 4.reomve empty container folder
+              if (containersList.length === 1) {
+                const parentFolder = path.resolve(unusedContainerPath, '..')
+                await removeFolder({ source: parentFolder })
+              }
             }
           }),
         )
