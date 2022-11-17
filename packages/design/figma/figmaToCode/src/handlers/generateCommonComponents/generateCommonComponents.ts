@@ -10,7 +10,7 @@ export type GetProjectComponentsProps = {
 }
 
 export default async function generateCommonComponents(props: GetProjectComponentsProps) {
-  const successLogMessage = 'Generating project components'
+  const successLogMessage = 'Generating components'
   log.progress(successLogMessage)
 
   await generateComponents({

@@ -8,7 +8,7 @@ export type GenerateComponentsProps = {
 }
 
 export default async function generatePageComponents(props: GenerateComponentsProps) {
-  const successLogMessage = `Generating code for ${props.rootFigmaApiResult.figmaProjectName} - ${props.rootFigmaApiResult.figmaNode.name} from ${props.globalData.figmaFileUrl}`
+  const successLogMessage = `Generating pages`
 
   log.progress(successLogMessage)
 

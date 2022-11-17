@@ -1,5 +1,7 @@
 import fetch from 'node-fetch'
 
+import log from '../../../../../devtools/utils/log.js'
+
 import type FigmaNodeProps from './data/FigmaNodeProps.js'
 import figmaApi from './handlers/figmaApi/figmaApi.js'
 import generatePageComponents from './handlers/generatePageComponents/generatePageComponents.js'
@@ -55,6 +57,10 @@ export default async function generateCodeFromFigma(props: UserOptionsProps) {
     allComponentsInFigmaPage: [],
   }
 
+  const successLogMessage = `Generating code from ${rootFigmaApiResult.figmaProjectName} - ${rootFigmaApiResult.figmaNode.name} - ${globalData.figmaFileUrl}`
+
+  log.progress(successLogMessage)
+
   const { allComponentsInFigmaPage } = await getAllComponentsInPage({
     figmaNode: rootFigmaApiResult.figmaNode,
   })
@@ -70,4 +76,6 @@ export default async function generateCodeFromFigma(props: UserOptionsProps) {
     globalData,
     rootFigmaApiResult,
   })
+
+  log.success(successLogMessage)
 }
