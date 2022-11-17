@@ -1,7 +1,7 @@
 import path from 'path'
 
 import { type GlobalDataProps } from '../..'
-import doesFolderOrFileExist from '../doesFolderOrFileExist.js'
+import doesFolderOrFileExist from '../fileSystem/doesFolderOrFileExist.js'
 
 export type GetComponentWasCreatedInCommonComponentsProps = {
   globalData: GlobalDataProps

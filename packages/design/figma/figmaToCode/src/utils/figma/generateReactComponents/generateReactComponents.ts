@@ -1,12 +1,16 @@
+import path from 'path'
+
 import * as changeCase from 'change-case'
 
-import createFile from '../../createFile.js'
+import createFile from '../../fileSystem/createFile.js'
 import { type GlobalDataProps } from '../../../index.js'
 import log from '../../../../../../../../devtools/utils/log.js'
 import createStorybookStory from '../../../handlers/createStorybookStory/createStorybookStory.js'
 import isFigmaNodeVisible from '../isFigmaNodeVisible/isFigmaNodeVisible.js'
 import type FigmaNodeProps from '../../../data/FigmaNodeProps.js'
-import getComponentWasCreatedInCommonComponents from '../../getComponentWasCreatedInCommonComponents/getComponentWasCreatedInCommonComponents.js'
+import doesFolderOrFileExist from '../../fileSystem/doesFolderOrFileExist.js'
+import getDirectories from '../../fileSystem/getDirectories/getDirectories.js'
+import removeFolder from '../../fileSystem/removeFolder.js'
 
 import getComponentStyles from './handlers/getComponentStyles/getComponentStyles.js'
 import getSVGContent from './handlers/getSVGContent/getSVGContent.js'
@@ -96,21 +100,12 @@ const createComponentFile = async (props: GeneratePageProps) => {
   const isContainerWithChildren = Boolean(props.figmaNode?.children?.length)
   const isIcon = props.figmaNode.type === 'VECTOR'
   const isImage = props.figmaNode?.fills?.some((f) => f.type === 'IMAGE') && isIcon
+  const componentFolder = `${props.componentOutputDir}/${componentNameUpper}`
   let outputComponent = ''
-  let componentFilePath = `${props.componentOutputDir}/${componentNameUpper}/${componentNameUpper}.tsx`
+  let componentFilePath = `${componentFolder}/${componentNameUpper}.tsx`
 
   if (isIcon) {
     componentFilePath = `${props.globalData.userOptions.outputIconsDir}/${componentNameUpper}/${componentNameUpper}.tsx`
-  }
-
-  const { componentWasCreatedInCommonComponents } =
-    getComponentWasCreatedInCommonComponents({
-      componentName: componentNameUpper,
-      globalData: props.globalData,
-    })
-
-  if (componentWasCreatedInCommonComponents && !props.forceGenerateComponents) {
-    return
   }
 
   const sx = await getComponentStyles({
@@ -168,6 +163,30 @@ const createComponentFile = async (props: GeneratePageProps) => {
     })
 
     outputComponent = svgContent.svgContent
+  }
+
+  // remove unused containers in components
+  if (props.figmaNode.name === 'Home Page') {
+    // 1. get component containers
+    const containersFolder = path.join(process.cwd(), componentFolder, 'containers')
+    const containersFolderExists = doesFolderOrFileExist(containersFolder)
+
+    if (containersFolderExists) {
+      const containersList = (await getDirectories({ source: containersFolder })) || []
+      // 2. check if containers are imported in the output
+      await Promise.all(
+        containersList.map(async (cl) => {
+          const isContainerImportedInComponent = outputComponent.includes(
+            `containers/${cl}`,
+          )
+          // 3 remove components from containers folder if not imported in the output
+          if (!isContainerImportedInComponent) {
+            const unusedContainerPath = path.join(containersFolder, cl)
+            await removeFolder({ source: unusedContainerPath })
+          }
+        }),
+      )
+    }
   }
 
   // Create file
