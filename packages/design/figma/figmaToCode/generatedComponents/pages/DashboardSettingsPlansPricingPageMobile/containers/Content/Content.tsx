@@ -2,7 +2,7 @@ import React from 'react'
 import Box from '@useweb/ui/Box'
 import UsewebText from '@useweb/ui/Text'
 
-import Dropdown from './containers/Dropdown/Dropdown'
+import Dropdown from '../../../../components/Dropdown/Dropdown'
 import Form from './containers/Form/Form'
 
 export default function Content() {

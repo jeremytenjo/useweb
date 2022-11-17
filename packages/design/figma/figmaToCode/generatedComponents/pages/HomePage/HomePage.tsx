@@ -1,7 +1,7 @@
 import React from 'react'
 import Box from '@useweb/ui/Box'
 
-import Menu from './containers/Menu/Menu'
+import Menu from '../../components/Menu/Menu'
 
 export default function HomePage() {
   return (

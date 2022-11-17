@@ -9,6 +9,7 @@ import getComponentStyles from '../getComponentStyles/getComponentStyles.js'
 import getIsShape from '../../../getIsShape/getIsShape.js'
 import isFigmaNodeVisible from '../../../isFigmaNodeVisible/isFigmaNodeVisible.js'
 import type FigmaNodeProps from '../../../../../data/FigmaNodeProps.js'
+import getComponentWasCreatedInCommonComponents from '../../../../getComponentWasCreatedInCommonComponents/getComponentWasCreatedInCommonComponents.js'
 
 export type GetChildrenComponentsProps = {
   figmaNode: FigmaNodeProps
@@ -61,11 +62,28 @@ export default async function getChildrenComponents(props: GetChildrenComponents
         childStyles = childStylesSx
       }
 
-      // Imports
-      if (isContainerWithChildren) {
+      // Common Components
+      const { componentWasCreatedInCommonComponents } =
+        getComponentWasCreatedInCommonComponents({
+          componentName: childNameUpper,
+          globalData: props.globalData,
+        })
+
+      if (componentWasCreatedInCommonComponents) {
+        const outputPagesDir = props.componentFilePath
+        const commonComponentPath = `${props.globalData.userOptions.outputComponentsDir}/${childNameUpper}/${childNameUpper}`
+        const commonComponentImportPath = path
+          .relative(outputPagesDir, commonComponentPath)
+          .replace('../', '')
+        localImports += `import ${childNameUpper} from '${commonComponentImportPath}'\n`
+      }
+
+      // Containers
+      if (isContainerWithChildren && !componentWasCreatedInCommonComponents) {
         localImports += `import ${uniqueName} from './containers/${childNameUpper}/${childNameUpper}'\n`
       }
 
+      // Icons
       if (isIcon) {
         const outputPagesDir = props.componentFilePath
         const iconPath = `${props.globalData.userOptions.outputIconsDir}/${childNameUpper}/${childNameUpper}`

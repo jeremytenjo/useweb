@@ -9,7 +9,7 @@ import createStorybookStory from '../../../handlers/createStorybookStory/createS
 import isFigmaNodeVisible from '../isFigmaNodeVisible/isFigmaNodeVisible.js'
 import type FigmaNodeProps from '../../../data/FigmaNodeProps.js'
 import doesFolderOrFileExist from '../../doesFolderOrFileExist.js'
-
+import getComponentWasCreatedInCommonComponents from '../../getComponentWasCreatedInCommonComponents/getComponentWasCreatedInCommonComponents.js'
 import getComponentStyles from './handlers/getComponentStyles/getComponentStyles.js'
 import getSVGContent from './handlers/getSVGContent/getSVGContent.js'
 import getChildrenComponents from './handlers/getChildrenComponents/getChildrenComponents.js'
@@ -105,14 +105,12 @@ const createComponentFile = async (props: GeneratePageProps) => {
     componentFilePath = `${props.globalData.userOptions.outputIconsDir}/${componentNameUpper}/${componentNameUpper}.tsx`
   }
 
-  const componentWasCreatedInCommonComponents = doesFolderOrFileExist(
-    path.join(
-      process.cwd(),
-      props.globalData.userOptions.outputComponentsDir,
-      componentNameUpper,
-      `${componentNameUpper}.tsx`,
-    ),
-  )
+  const { componentWasCreatedInCommonComponents } =
+    getComponentWasCreatedInCommonComponents({
+      componentName: componentNameUpper,
+      globalData: props.globalData,
+    })
+
   if (componentWasCreatedInCommonComponents && !props.forceGenerateComponents) {
     return
   }

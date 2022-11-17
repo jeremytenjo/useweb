@@ -2,7 +2,7 @@ import React from 'react'
 import Box from '@useweb/ui/Box'
 
 import FeedbackForm from './containers/FeedbackForm/FeedbackForm'
-import Dropdown from './containers/Dropdown/Dropdown'
+import Dropdown from '../../components/Dropdown/Dropdown'
 import Plan from './containers/Plan/Plan'
 import List from './containers/List/List'
 import HeroContent from './containers/HeroContent/HeroContent'
