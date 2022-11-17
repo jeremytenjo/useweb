@@ -4,12 +4,10 @@ import doesFolderOrFileExist from '../../../../fileSystem/doesFolderOrFileExist.
 import getDirectories from '../../../../fileSystem/getDirectories/getDirectories.js'
 import removeFolder from '../../../../fileSystem/removeFolder.js'
 import readFile from '../../../../fileSystem/readFile.js'
+import type CreatedComponentsProps from '../../../../../data/CreatedComponentsProps.js'
 
 export type RemoveUnusedContainersProps = {
-  createdReactComponents: {
-    createdReactComponentPath: string
-    createdReactComponentFolder: string
-  }[]
+  createdReactComponents: CreatedComponentsProps
 }
 
 // Remove unused imported containers

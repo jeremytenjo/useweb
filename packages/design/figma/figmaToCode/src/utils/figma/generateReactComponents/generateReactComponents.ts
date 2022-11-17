@@ -6,6 +6,7 @@ import log from '../../../../../../../../devtools/utils/log.js'
 import createStorybookStory from '../../../handlers/createStorybookStory/createStorybookStory.js'
 import isFigmaNodeVisible from '../isFigmaNodeVisible/isFigmaNodeVisible.js'
 import type FigmaNodeProps from '../../../data/FigmaNodeProps.js'
+import type CreatedComponentsProps from '../../../data/CreatedComponentsProps.js'
 
 import getComponentStyles from './handlers/getComponentStyles/getComponentStyles.js'
 import getSVGContent from './handlers/getSVGContent/getSVGContent.js'
@@ -51,10 +52,8 @@ export default async function generateReactComponents(
     }),
   )
 
-  const createdReactComponents: {
-    createdReactComponentPath: string
-    createdReactComponentFolder: string
-  }[] = global.createdReactComponents || []
+  const createdReactComponents: CreatedComponentsProps =
+    global.createdReactComponents || []
 
   await removeUnusedContainers({ createdReactComponents })
 }
