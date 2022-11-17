@@ -4,7 +4,7 @@ import UsewebText from '@useweb/ui/Text'
 
 import VectorIcon from '../../../../icons/Vector/Vector'
 
-export default function DropdownTwo() {
+export default function Dropdown() {
   return (
     <Wrapper>
       <LabelText />
@@ -24,7 +24,7 @@ export default function DropdownTwo() {
 const Wrapper = ({ children }) => {
   return (
     <Box
-      data-id='DropdownTwo'
+      data-id='Dropdown'
       sx={{
         display: 'grid',
         width: '100%',

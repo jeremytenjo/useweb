@@ -2,7 +2,7 @@ import React from 'react'
 import Box from '@useweb/ui/Box'
 
 import FeedbackForm from './containers/FeedbackForm/FeedbackForm'
-import DropdownTwo from './containers/DropdownTwo/DropdownTwo'
+import Dropdown from './containers/Dropdown/Dropdown'
 import Plan from './containers/Plan/Plan'
 import List from './containers/List/List'
 import HeroContent from './containers/HeroContent/HeroContent'
@@ -12,7 +12,7 @@ export default function Examples() {
   return (
     <Wrapper>
       <FeedbackForm />
-      <DropdownTwo />
+      <Dropdown />
       <Plan />
       <List />
       <HeroContent />

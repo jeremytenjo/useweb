@@ -67,8 +67,9 @@ export default async function getChildrenComponents(props: GetChildrenComponents
       // Common Components
       const { componentWasCreatedInCommonComponents } =
         getComponentWasCreatedInCommonComponents({
-          componentName: childNameUpper,
           globalData: props.globalData,
+          componentName: childNameUpper,
+          componentType: child.type,
         })
 
       if (componentWasCreatedInCommonComponents && !isText && !isIcon) {
@@ -83,7 +84,7 @@ export default async function getChildrenComponents(props: GetChildrenComponents
       }
 
       // Containers
-      if (isContainerWithChildren && !componentWasCreatedInCommonComponents) {
+      if (isContainerWithChildren) {
         localImports += `import ${uniqueName} from './containers/${childNameUpper}/${childNameUpper}'\n`
         comp += `<${uniqueName} />\n`
         continue

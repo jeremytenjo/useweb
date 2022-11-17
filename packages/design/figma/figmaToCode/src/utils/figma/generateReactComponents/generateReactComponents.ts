@@ -107,6 +107,7 @@ const createComponentFile = async (props: GeneratePageProps) => {
     getComponentWasCreatedInCommonComponents({
       componentName: componentNameUpper,
       globalData: props.globalData,
+      componentType: props.figmaNode.type,
     })
 
   if (componentWasCreatedInCommonComponents && !props.forceGenerateComponents) {
