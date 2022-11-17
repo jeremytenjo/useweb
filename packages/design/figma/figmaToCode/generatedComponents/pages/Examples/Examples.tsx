@@ -1,9 +1,8 @@
 import React from 'react'
 import Box from '@useweb/ui/Box'
 
-import Dropdown from '../../components/Dropdown/Dropdown'
-
 import FeedbackForm from './containers/FeedbackForm/FeedbackForm'
+import DropdownTwo from './containers/DropdownTwo/DropdownTwo'
 import Plan from './containers/Plan/Plan'
 import List from './containers/List/List'
 import HeroContent from './containers/HeroContent/HeroContent'
@@ -13,7 +12,7 @@ export default function Examples() {
   return (
     <Wrapper>
       <FeedbackForm />
-      <Dropdown />
+      <DropdownTwo />
       <Plan />
       <List />
       <HeroContent />
