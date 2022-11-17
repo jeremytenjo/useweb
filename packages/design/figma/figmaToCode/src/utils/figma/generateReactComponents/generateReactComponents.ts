@@ -10,6 +10,7 @@ import isFigmaNodeVisible from '../isFigmaNodeVisible/isFigmaNodeVisible.js'
 import type FigmaNodeProps from '../../../data/FigmaNodeProps.js'
 import doesFolderOrFileExist from '../../doesFolderOrFileExist.js'
 import getComponentWasCreatedInCommonComponents from '../../getComponentWasCreatedInCommonComponents/getComponentWasCreatedInCommonComponents.js'
+
 import getComponentStyles from './handlers/getComponentStyles/getComponentStyles.js'
 import getSVGContent from './handlers/getSVGContent/getSVGContent.js'
 import getChildrenComponents from './handlers/getChildrenComponents/getChildrenComponents.js'
@@ -172,6 +173,7 @@ const createComponentFile = async (props: GeneratePageProps) => {
     outputComponent = svgContent.svgContent
   }
 
+  // Create file
   if (isContainerWithChildren || isIcon || isImage) {
     await createFile({
       filePath: componentFilePath,

@@ -2,7 +2,6 @@ import React from 'react'
 import Box from '@useweb/ui/Box'
 import UsewebText from '@useweb/ui/Text'
 
-import LogIn from 'LogIn'
 import Form from './containers/Form/Form'
 
 export default function LogIn() {
