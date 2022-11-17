@@ -67,10 +67,10 @@ export default async function generateCodeFromFigma(props: UserOptionsProps) {
 
   globalData.allComponentsInFigmaPage = allComponentsInFigmaPage
 
-  // await generateCommonComponents({
-  //   globalData,
-  //   figmaNode: rootFigmaApiResult.figmaNode,
-  // })
+  await generateCommonComponents({
+    globalData,
+    figmaNode: rootFigmaApiResult.figmaNode,
+  })
 
   await generatePageComponents({
     globalData,

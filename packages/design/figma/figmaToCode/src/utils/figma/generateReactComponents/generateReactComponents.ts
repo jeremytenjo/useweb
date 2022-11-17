@@ -11,6 +11,7 @@ import type FigmaNodeProps from '../../../data/FigmaNodeProps.js'
 import doesFolderOrFileExist from '../../fileSystem/doesFolderOrFileExist.js'
 import getDirectories from '../../fileSystem/getDirectories/getDirectories.js'
 import removeFolder from '../../fileSystem/removeFolder.js'
+import readFile from '../../fileSystem/readFile.js'
 
 import getComponentStyles from './handlers/getComponentStyles/getComponentStyles.js'
 import getSVGContent from './handlers/getSVGContent/getSVGContent.js'
@@ -29,6 +30,7 @@ export default async function generateReactComponents(
   props: GenerateReactComponentProps,
 ) {
   let completedPages = 0
+  global.createdReactComponents = []
 
   await Promise.all(
     props.figmaNode?.children?.map(async (figmaNodeChild) => {
@@ -51,6 +53,44 @@ export default async function generateReactComponents(
       console.log(
         `Completed ${completedPages}/${props.figmaNode.children.length} - ${figmaNodeChild.name}`,
       )
+    }),
+  )
+
+  const createdReactComponents: {
+    createdReactComponentPath: string
+    createdReactComponentFolder: string
+  }[] = global.createdReactComponents || []
+
+  await Promise.all(
+    createdReactComponents.map(async (createdReactComponent) => {
+      const componentContent = await readFile(
+        createdReactComponent.createdReactComponentPath,
+      )
+      // remove unused containers in components
+      // 1. get component containers
+      const containersFolder = path.join(
+        process.cwd(),
+        createdReactComponent.createdReactComponentFolder,
+        'containers',
+      )
+      const containersFolderExists = doesFolderOrFileExist(containersFolder)
+
+      if (containersFolderExists) {
+        const containersList = (await getDirectories({ source: containersFolder })) || []
+        // 2. check if containers are imported in the output
+        await Promise.all(
+          containersList.map(async (cl) => {
+            const isContainerImportedInComponent = componentContent.includes(
+              `containers/${cl}`,
+            )
+            // 3 remove components from containers folder if not imported in the output
+            if (!isContainerImportedInComponent) {
+              const unusedContainerPath = path.join(containersFolder, cl)
+              await removeFolder({ source: unusedContainerPath })
+            }
+          }),
+        )
+      }
     }),
   )
 }
@@ -165,30 +205,6 @@ const createComponentFile = async (props: GeneratePageProps) => {
     outputComponent = svgContent.svgContent
   }
 
-  // remove unused containers in components
-  if (props.figmaNode.name === 'Home Page') {
-    // 1. get component containers
-    const containersFolder = path.join(process.cwd(), componentFolder, 'containers')
-    const containersFolderExists = doesFolderOrFileExist(containersFolder)
-
-    if (containersFolderExists) {
-      const containersList = (await getDirectories({ source: containersFolder })) || []
-      // 2. check if containers are imported in the output
-      await Promise.all(
-        containersList.map(async (cl) => {
-          const isContainerImportedInComponent = outputComponent.includes(
-            `containers/${cl}`,
-          )
-          // 3 remove components from containers folder if not imported in the output
-          if (!isContainerImportedInComponent) {
-            const unusedContainerPath = path.join(containersFolder, cl)
-            await removeFolder({ source: unusedContainerPath })
-          }
-        }),
-      )
-    }
-  }
-
   // Create file
   if (isContainerWithChildren || isIcon || isImage) {
     await createFile({
@@ -197,6 +213,11 @@ const createComponentFile = async (props: GeneratePageProps) => {
       noTimestamp: true,
       overwrite: props.globalData.userOptions.overwrite,
       prettierConfig: props.globalData.userOptions.prettierConfig,
+    })
+
+    global.createdReactComponents.push({
+      createdReactComponentPath: componentFilePath,
+      createdReactComponentFolder: componentFolder,
     })
   }
 }
