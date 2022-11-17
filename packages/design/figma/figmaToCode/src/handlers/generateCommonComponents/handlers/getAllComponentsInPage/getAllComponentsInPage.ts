@@ -1,0 +1,45 @@
+import type FigmaNodeProps from '../../../../data/FigmaNodeProps.js'
+
+export type GetAllComponentsInPageProps = { figmaNode: FigmaNodeProps }
+
+export default async function getAllComponentsInPage(props: GetAllComponentsInPageProps) {
+  global.allFigmaNodes = []
+
+  await getAllNodesInFigmaNodePageRaw({ figmaNode: props.figmaNode })
+
+  const allFigmaNodes: FigmaNodeProps[] = global.allFigmaNodes
+  const componentSets: FigmaNodeProps[] = allFigmaNodes.filter(
+    (n) => n.type === 'COMPONENT_SET',
+  )
+  const components: FigmaNodeProps[] = allFigmaNodes.filter((n) => n.type === 'COMPONENT')
+  const componentsWithoutComponentSetVariants: FigmaNodeProps[] = components.filter((c) =>
+    componentSets.some((cs) => !cs.children.some((cc) => cc.id === c.id)),
+  )
+
+  const componentSetsMainComponents: FigmaNodeProps[] = componentSets.map((cs) => ({
+    ...cs.children[0],
+    name: cs.name,
+    variants: cs.children,
+  }))
+
+  const allComponentsInFigmaPage = [
+    ...componentsWithoutComponentSetVariants,
+    ...componentSetsMainComponents,
+  ]
+
+  return { allComponentsInFigmaPage }
+}
+
+const getAllNodesInFigmaNodePageRaw = async (props: { figmaNode: FigmaNodeProps }) => {
+  global.allFigmaNodes.push(props.figmaNode)
+
+  if (props.figmaNode?.children) {
+    await Promise.all(
+      props.figmaNode.children.map(async (figmaNode) => {
+        await getAllNodesInFigmaNodePageRaw({
+          figmaNode,
+        })
+      }),
+    )
+  }
+}
