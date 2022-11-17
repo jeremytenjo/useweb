@@ -9,6 +9,7 @@ export type FigmaApiFetchApiProps = { url: string; personalAccessToken: string }
 export default async function figmaApiFetchApi(props: FigmaApiFetchApiProps) {
   try {
     const fetchRetry = withRetry(fetch as any)
+    // https://www.figma.com/developers/api
     const figmaData: any = await fetchRetry(`https://api.figma.com/v1/${props.url}`, {
       headers: {
         'X-FIGMA-TOKEN': props.personalAccessToken,
