@@ -45,6 +45,8 @@ export default async function getChildrenComponents(props: GetChildrenComponents
           ? `${childName + index}`.replace(/-/g, '')
           : childName
 
+      importedItems.push(uniqueName)
+
       let childStyles = {
         string: '',
         raw: {} as any,
@@ -169,7 +171,6 @@ export default async function getChildrenComponents(props: GetChildrenComponents
           }
         }
       }
-      importedItems.push(uniqueName)
     }
   }
 

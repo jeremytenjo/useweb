@@ -2,13 +2,13 @@ import React from 'react'
 import Box from '@useweb/ui/Box'
 
 import ButtonMain from './containers/ButtonMain/ButtonMain'
-import ButtonMain from './containers/ButtonMain/ButtonMain'
+import ButtonMain1 from './containers/ButtonMain/ButtonMain'
 
 export default function Frame191() {
   return (
     <Wrapper>
       <ButtonMain />
-      <ButtonMain />
+      <ButtonMain1 />
     </Wrapper>
   )
 }

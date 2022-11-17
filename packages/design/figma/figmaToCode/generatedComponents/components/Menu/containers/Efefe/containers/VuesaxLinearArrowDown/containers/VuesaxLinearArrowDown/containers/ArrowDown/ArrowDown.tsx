@@ -2,7 +2,7 @@ import React from 'react'
 import Box from '@useweb/ui/Box'
 
 import VectorIcon from '../../../../../../../../../../icons/Vector/Vector'
-import VectorIcon from '../../../../../../../../../../icons/Vector/Vector'
+import VectorIcon1 from '../../../../../../../../../../icons/Vector/Vector'
 
 export default function ArrowDown() {
   return (
@@ -16,7 +16,7 @@ export default function ArrowDown() {
         }}
         viewBox='0 0 7.9200439453125 3.548828125'
       />
-      <VectorIcon sx={{ width: '12px', height: '12px' }} viewBox='0 0 12 12' />
+      <VectorIcon1 sx={{ width: '12px', height: '12px' }} viewBox='0 0 12 12' />
     </Wrapper>
   )
 }
