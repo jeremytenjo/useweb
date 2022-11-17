@@ -13,7 +13,7 @@ export type GetSvgContentProps = {
 
 export default async function getSVGContent(props: GetSvgContentProps) {
   try {
-    const images: any = await figmaApiFetchApi({
+    const { figmaData: images } = await figmaApiFetchApi({
       url: `images/${props.figmaFileId}?ids=${props.figmaNode.id}&format=svg`,
       personalAccessToken: props.globalData.userOptions.personalAccessToken,
     })
