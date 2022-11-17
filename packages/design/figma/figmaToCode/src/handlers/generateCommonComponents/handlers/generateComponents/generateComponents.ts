@@ -8,14 +8,12 @@ export type GenerateComponentProps = {
 }
 
 export default async function generateComponents(props: GenerateComponentProps) {
-  await Promise.all(
-    props.allComponentsInFigmaPage.map(async (c) => {
-      await generateReactComponents({
-        globalData: props.globalData,
-        figmaNode: c,
-        outputDir: props.globalData.userOptions.outputComponentsDir,
-        storyFolder: 'lib/components',
-      })
-    }),
-  )
+  await generateReactComponents({
+    globalData: props.globalData,
+    figmaNode: {
+      children: props.allComponentsInFigmaPage,
+    } as any,
+    outputDir: props.globalData.userOptions.outputComponentsDir,
+    storyFolder: 'lib/components',
+  })
 }
