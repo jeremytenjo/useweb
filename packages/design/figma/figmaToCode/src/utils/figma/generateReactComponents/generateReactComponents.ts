@@ -14,6 +14,7 @@ import getChildrenComponents from './handlers/getChildrenComponents/getChildrenC
 export type GenerateReactComponentProps = {
   globalData: GlobalDataProps
   figmaNode: FigmaNodeProps
+  outputDir: string
   figmaNodeUrl?: string
 }
 
@@ -24,7 +25,7 @@ export default async function generateReactComponents(
 
   await Promise.all(
     props.figmaNode?.children?.map(async (figmaNodeChild) => {
-      const componentOutputDir = `${props.globalData.userOptions.outputPagesDir}`
+      const componentOutputDir = `${props.outputDir}`
 
       await generatePage({
         ...props,
@@ -66,6 +67,7 @@ async function generatePage(props: GeneratePageProps) {
           componentOutputDir: `${props.componentOutputDir}/${componentNameUpper}/containers`,
           globalData: props.globalData,
           figmaNodeUrl: `${props.figmaNode.name} - ${props.globalData.figmaFileUrl}?node-id=${props.figmaNode.id}`,
+          outputDir: props.outputDir,
         })
       }
     }

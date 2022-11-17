@@ -15,6 +15,7 @@ export default async function generatePageComponents(props: GenerateComponentsPr
   await generateReactComponents({
     globalData: props.globalData,
     figmaNode: props.globalData.rootFigmaNode,
+    outputDir: props.globalData.userOptions.outputPagesDir,
   })
 
   log.success(successLogMessage)
