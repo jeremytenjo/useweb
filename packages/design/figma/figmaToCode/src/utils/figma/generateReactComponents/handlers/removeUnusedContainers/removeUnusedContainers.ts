@@ -34,12 +34,12 @@ export default async function removeUnusedContainers(props: RemoveUnusedContaine
             const isContainerImportedInComponent = componentContent.includes(
               `containers/${cl}`,
             )
-            // 3 remove components from containers folder if not imported in the output
+            // 3. remove components from containers folder if not imported in the output
             if (!isContainerImportedInComponent) {
               const unusedContainerPath = path.join(containersFolder, cl)
               await removeFolder({ source: unusedContainerPath })
 
-              // 4.reomve empty container folder
+              // 4. reomve empty container folder
               if (containersList.length === 1) {
                 const parentFolder = path.resolve(unusedContainerPath, '..')
                 await removeFolder({ source: parentFolder })
