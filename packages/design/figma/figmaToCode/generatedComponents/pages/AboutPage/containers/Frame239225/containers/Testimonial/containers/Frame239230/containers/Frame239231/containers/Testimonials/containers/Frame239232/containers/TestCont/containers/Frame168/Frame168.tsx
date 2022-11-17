@@ -2,15 +2,15 @@ import React from 'react'
 import Box from '@useweb/ui/Box'
 
 import FeedbackCard from './containers/FeedbackCard/FeedbackCard'
-import FeedbackCard1 from './containers/FeedbackCard/FeedbackCard'
-import FeedbackCard2 from './containers/FeedbackCard/FeedbackCard'
+import FeedbackCard from './containers/FeedbackCard/FeedbackCard'
+import FeedbackCard from './containers/FeedbackCard/FeedbackCard'
 
 export default function Frame168() {
   return (
     <Wrapper>
       <FeedbackCard />
-      <FeedbackCard1 />
-      <FeedbackCard2 />
+      <FeedbackCard />
+      <FeedbackCard />
     </Wrapper>
   )
 }

@@ -69,18 +69,22 @@ export default async function getChildrenComponents(props: GetChildrenComponents
           globalData: props.globalData,
         })
 
-      if (componentWasCreatedInCommonComponents) {
+      if (componentWasCreatedInCommonComponents && !isText && !isIcon) {
         const outputPagesDir = props.componentFilePath
-        const commonComponentPath = `${props.globalData.userOptions.outputComponentsDir}/${childNameUpper}/${childNameUpper}`
+        const commonComponentPath = `${props.globalData.userOptions.outputComponentsDir}/${uniqueName}/${uniqueName}`
         const commonComponentImportPath = path
           .relative(outputPagesDir, commonComponentPath)
           .replace('../', '')
-        localImports += `import ${childNameUpper} from '${commonComponentImportPath}'\n`
+        localImports += `import ${uniqueName} from '${commonComponentImportPath}'\n`
+        comp += `<${uniqueName} />\n`
+        continue
       }
 
       // Containers
       if (isContainerWithChildren && !componentWasCreatedInCommonComponents) {
         localImports += `import ${uniqueName} from './containers/${childNameUpper}/${childNameUpper}'\n`
+        comp += `<${uniqueName} />\n`
+        continue
       }
 
       // Icons
@@ -91,11 +95,7 @@ export default async function getChildrenComponents(props: GetChildrenComponents
 
         localImports += `import ${uniqueName} from '${iconImportPath}'\n`
         comp += `<${uniqueName} sx={${childStyles.string}} viewBox='0 0 ${child.absoluteBoundingBox.width} ${child.absoluteBoundingBox.height}' />\n`
-      }
-
-      // Component Declarations
-      if (!isText && !isIcon) {
-        comp += `<${uniqueName} />\n`
+        continue
       }
 
       // Local Components
@@ -157,6 +157,7 @@ export default async function getChildrenComponents(props: GetChildrenComponents
     </Box>
   }
     `
+            comp += `<${uniqueName} />\n`
           } else {
             localComps += `        
             const ${uniqueName} = () => {
@@ -164,6 +165,7 @@ export default async function getChildrenComponents(props: GetChildrenComponents
               ${uniqueName}
               </Box>
             }`
+            comp += `<${uniqueName} />\n`
           }
         }
       }
