@@ -1,5 +1,3 @@
-import path from 'path'
-
 import * as changeCase from 'change-case'
 
 import createFile from '../../createFile.js'
@@ -8,7 +6,6 @@ import log from '../../../../../../../../devtools/utils/log.js'
 import createStorybookStory from '../../../handlers/createStorybookStory/createStorybookStory.js'
 import isFigmaNodeVisible from '../isFigmaNodeVisible/isFigmaNodeVisible.js'
 import type FigmaNodeProps from '../../../data/FigmaNodeProps.js'
-import doesFolderOrFileExist from '../../doesFolderOrFileExist.js'
 import getComponentWasCreatedInCommonComponents from '../../getComponentWasCreatedInCommonComponents/getComponentWasCreatedInCommonComponents.js'
 
 import getComponentStyles from './handlers/getComponentStyles/getComponentStyles.js'
