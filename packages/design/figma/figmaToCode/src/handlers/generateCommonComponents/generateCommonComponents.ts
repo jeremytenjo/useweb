@@ -21,5 +21,4 @@ export default async function generateCommonComponents(props: GetProjectComponen
   await generateComponents({ allComponentsInFigmaPage, globalData: props.globalData })
 
   log.success(successLogMessage)
-  process.exit(0)
 }
