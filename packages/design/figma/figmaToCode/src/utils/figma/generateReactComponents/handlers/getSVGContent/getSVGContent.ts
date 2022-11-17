@@ -3,6 +3,7 @@ import fetch from 'node-fetch'
 import { type GlobalDataProps } from '../../../../../index.js'
 import convertSVGToReactSVG from '../../../../convertSVGToReactSVG.js'
 import type FigmaNodeProps from '../../../../../data/FigmaNodeProps.js'
+import figmaApiFetchApi from '../../../figmaApi/figmaApiFetchApi/figmaApiFetchApi.js'
 
 export type GetSvgContentProps = {
   figmaNode: FigmaNodeProps
@@ -12,18 +13,10 @@ export type GetSvgContentProps = {
 
 export default async function getSVGContent(props: GetSvgContentProps) {
   try {
-    const images: any = await fetch(
-      `https://api.figma.com/v1/images/${props.figmaFileId}?ids=${props.figmaNode.id}&format=svg`,
-      {
-        headers: {
-          'X-FIGMA-TOKEN': props.globalData.userOptions.personalAccessToken,
-        },
-      },
-    ).then((d) => d.json())
-
-    if (images.err) {
-      throw new Error(images.err)
-    }
+    const images: any = await figmaApiFetchApi({
+      url: `images/${props.figmaFileId}?ids=${props.figmaNode.id}&format=svg`,
+      personalAccessToken: props.globalData.userOptions.personalAccessToken,
+    })
 
     const [imageUrl] = Object.values(images.images)
 
