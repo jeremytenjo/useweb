@@ -2,6 +2,7 @@ import chalk from 'chalk'
 
 export default {
   success: (text) => {
+    console.log(' ')
     console.log(`${chalk.green('✔')} ${text}`)
     console.log(' ')
   },

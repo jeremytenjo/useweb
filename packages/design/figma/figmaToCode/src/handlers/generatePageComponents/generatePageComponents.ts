@@ -11,9 +11,18 @@ export default async function generatePageComponents(props: GenerateComponentsPr
   const successLogMessage = `Generating pages`
   log.progress(successLogMessage)
 
+  const figmaPageComponents = props.globalData.rootFigmaNode.children.filter((child) => {
+    return (
+      !props.globalData.allComponentsInFigmaPage.some((c) => c.id === child.id) &&
+      child.type !== 'COMPONENT_SET'
+    )
+  })
+
   await generateReactComponents({
     globalData: props.globalData,
-    figmaNode: props.globalData.rootFigmaNode,
+    figmaNode: {
+      children: figmaPageComponents,
+    } as any,
     outputDir: props.globalData.userOptions.outputPagesDir,
     storyFolder: 'pages',
   })
