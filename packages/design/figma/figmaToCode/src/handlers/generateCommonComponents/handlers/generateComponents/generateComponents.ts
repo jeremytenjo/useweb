@@ -15,5 +15,6 @@ export default async function generateComponents(props: GenerateComponentProps) 
     } as any,
     outputDir: props.globalData.userOptions.outputComponentsDir,
     storyFolder: 'lib/components',
+    forceGenerateComponents: true,
   })
 }

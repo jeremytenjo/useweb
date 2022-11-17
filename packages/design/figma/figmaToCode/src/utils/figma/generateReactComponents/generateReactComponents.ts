@@ -1,3 +1,5 @@
+import path from 'path'
+
 import * as changeCase from 'change-case'
 
 import createFile from '../../createFile.js'
@@ -6,6 +8,7 @@ import log from '../../../../../../../../devtools/utils/log.js'
 import createStorybookStory from '../../../handlers/createStorybookStory/createStorybookStory.js'
 import isFigmaNodeVisible from '../isFigmaNodeVisible/isFigmaNodeVisible.js'
 import type FigmaNodeProps from '../../../data/FigmaNodeProps.js'
+import doesFolderOrFileExist from '../../doesFolderOrFileExist.js'
 
 import getComponentStyles from './handlers/getComponentStyles/getComponentStyles.js'
 import getSVGContent from './handlers/getSVGContent/getSVGContent.js'
@@ -17,6 +20,7 @@ export type GenerateReactComponentProps = {
   outputDir: string | false
   storyFolder: string
   figmaNodeUrl?: string
+  forceGenerateComponents?: boolean
 }
 
 export default async function generateReactComponents(
@@ -99,6 +103,18 @@ const createComponentFile = async (props: GeneratePageProps) => {
 
   if (isIcon) {
     componentFilePath = `${props.globalData.userOptions.outputIconsDir}/${componentNameUpper}/${componentNameUpper}.tsx`
+  }
+
+  const componentWasCreatedInCommonComponents = doesFolderOrFileExist(
+    path.join(
+      process.cwd(),
+      props.globalData.userOptions.outputComponentsDir,
+      componentNameUpper,
+      `${componentNameUpper}.tsx`,
+    ),
+  )
+  if (componentWasCreatedInCommonComponents && !props.forceGenerateComponents) {
+    return
   }
 
   const sx = await getComponentStyles({
