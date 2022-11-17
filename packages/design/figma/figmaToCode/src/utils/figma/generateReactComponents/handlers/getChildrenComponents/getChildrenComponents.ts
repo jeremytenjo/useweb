@@ -69,10 +69,14 @@ export default async function getChildrenComponents(props: GetChildrenComponents
         getComponentWasCreatedInCommonComponents({
           globalData: props.globalData,
           componentName: childNameUpper,
-          componentType: child.type,
         })
 
-      if (componentWasCreatedInCommonComponents && !isText && !isIcon) {
+      if (
+        componentWasCreatedInCommonComponents &&
+        !isText &&
+        !isIcon &&
+        (child.type === 'COMPONENT' || child.type === 'INSTANCE')
+      ) {
         const outputPagesDir = props.componentFilePath
         const commonComponentPath = `${props.globalData.userOptions.outputComponentsDir}/${uniqueName}/${uniqueName}`
         const commonComponentImportPath = path
