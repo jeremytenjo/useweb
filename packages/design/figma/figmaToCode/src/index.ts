@@ -6,7 +6,7 @@ import type FigmaNodeProps from './data/FigmaNodeProps.js'
 import figmaApi from './handlers/figmaApi/figmaApi.js'
 import generatePageComponents from './handlers/generatePageComponents/generatePageComponents.js'
 import generateCommonComponents from './handlers/generateCommonComponents/generateCommonComponents.js'
-import getAllComponentsInPage from './handlers/generateCommonComponents/handlers/getAllComponentsInPage/getAllComponentsInPage.js'
+import getAllComponentsInPage from './handlers/getAllComponentsInPage/getAllComponentsInPage.js'
 
 export type UserOptionsProps = {
   personalAccessToken: string
