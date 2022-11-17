@@ -9,7 +9,6 @@ export type GenerateComponentsProps = {
 
 export default async function generatePageComponents(props: GenerateComponentsProps) {
   const successLogMessage = `Generating pages`
-
   log.progress(successLogMessage)
 
   await generateReactComponents({
