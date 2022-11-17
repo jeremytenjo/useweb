@@ -13,32 +13,41 @@ export default async function generateCommonComponents(props: GetProjectComponen
 
   global.allFigmaNodes = []
 
-  await generate({ figmaNode: props.figmaNode })
+  await getAllNodesInFigmaNodePageRaw({ figmaNode: props.figmaNode })
 
   const allFigmaNodes: FigmaNodeProps[] = global.allFigmaNodes
   const componentSets: FigmaNodeProps[] = allFigmaNodes.filter(
     (n) => n.type === 'COMPONENT_SET',
   )
   const components: FigmaNodeProps[] = allFigmaNodes.filter((n) => n.type === 'COMPONENT')
-  // TODO get componentsWithoutComponentSetVariants, remove component that are in component_sets
   const componentsWithoutComponentSetVariants: FigmaNodeProps[] = components.filter((c) =>
-    componentSets.some((cs) => cs.id),
+    componentSets.some((cs) => !cs.children.some((cc) => cc.id === c.id)),
   )
 
-  console.log(componentSets)
-  console.log(components)
+  const componentSetsMainComponents: FigmaNodeProps[] = componentSets.map((cs) => ({
+    ...cs.children[0],
+    name: cs.name,
+    variants: cs.children,
+  }))
+
+  const allComponentsInFigmaNode = [
+    ...componentsWithoutComponentSetVariants,
+    ...componentSetsMainComponents,
+  ]
+
+  console.log(allComponentsInFigmaNode.length)
 
   log.success(successLogMessage)
   process.exit(0)
 }
 
-const generate = async (props: { figmaNode: FigmaNodeProps }) => {
+const getAllNodesInFigmaNodePageRaw = async (props: { figmaNode: FigmaNodeProps }) => {
   global.allFigmaNodes.push(props.figmaNode)
 
   if (props.figmaNode?.children) {
     await Promise.all(
       props.figmaNode.children.map(async (figmaNode) => {
-        await generate({
+        await getAllNodesInFigmaNodePageRaw({
           figmaNode,
         })
       }),
