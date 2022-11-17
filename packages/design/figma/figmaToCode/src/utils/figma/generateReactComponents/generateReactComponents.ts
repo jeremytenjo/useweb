@@ -1,5 +1,3 @@
-import path from 'path'
-
 import * as changeCase from 'change-case'
 
 import createFile from '../../fileSystem/createFile.js'
@@ -8,14 +6,11 @@ import log from '../../../../../../../../devtools/utils/log.js'
 import createStorybookStory from '../../../handlers/createStorybookStory/createStorybookStory.js'
 import isFigmaNodeVisible from '../isFigmaNodeVisible/isFigmaNodeVisible.js'
 import type FigmaNodeProps from '../../../data/FigmaNodeProps.js'
-import doesFolderOrFileExist from '../../fileSystem/doesFolderOrFileExist.js'
-import getDirectories from '../../fileSystem/getDirectories/getDirectories.js'
-import removeFolder from '../../fileSystem/removeFolder.js'
-import readFile from '../../fileSystem/readFile.js'
 
 import getComponentStyles from './handlers/getComponentStyles/getComponentStyles.js'
 import getSVGContent from './handlers/getSVGContent/getSVGContent.js'
 import getChildrenComponents from './handlers/getChildrenComponents/getChildrenComponents.js'
+import removeUnusedContainers from './handlers/removeUnusedContainers/removeUnusedContainers.js'
 
 export type GenerateReactComponentProps = {
   globalData: GlobalDataProps
@@ -61,38 +56,7 @@ export default async function generateReactComponents(
     createdReactComponentFolder: string
   }[] = global.createdReactComponents || []
 
-  await Promise.all(
-    createdReactComponents.map(async (createdReactComponent) => {
-      const componentContent = await readFile(
-        createdReactComponent.createdReactComponentPath,
-      )
-      // remove unused containers in components
-      // 1. get component containers
-      const containersFolder = path.join(
-        process.cwd(),
-        createdReactComponent.createdReactComponentFolder,
-        'containers',
-      )
-      const containersFolderExists = doesFolderOrFileExist(containersFolder)
-
-      if (containersFolderExists) {
-        const containersList = (await getDirectories({ source: containersFolder })) || []
-        // 2. check if containers are imported in the output
-        await Promise.all(
-          containersList.map(async (cl) => {
-            const isContainerImportedInComponent = componentContent.includes(
-              `containers/${cl}`,
-            )
-            // 3 remove components from containers folder if not imported in the output
-            if (!isContainerImportedInComponent) {
-              const unusedContainerPath = path.join(containersFolder, cl)
-              await removeFolder({ source: unusedContainerPath })
-            }
-          }),
-        )
-      }
-    }),
-  )
+  await removeUnusedContainers({ createdReactComponents })
 }
 
 type GeneratePageProps = GenerateReactComponentProps & {
