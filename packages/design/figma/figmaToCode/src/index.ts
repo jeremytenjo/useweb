@@ -26,6 +26,7 @@ export type GlobalDataProps = {
   rootFigmaNode: FigmaNodeProps
   figmaFileUrl: string
   allComponentsInFigmaPage: FigmaNodeProps[]
+  allFigmaNodes: FigmaNodeProps[]
 }
 
 export default async function generateCodeFromFigma(props: UserOptionsProps) {
@@ -55,17 +56,19 @@ export default async function generateCodeFromFigma(props: UserOptionsProps) {
       userOptions.figmaFileId
     }/${rootFigmaApiResult.figmaProjectName.replace(/ /g, '-')}`,
     allComponentsInFigmaPage: [],
+    allFigmaNodes: [],
   }
 
   const successLogMessage = `Generating code from ${rootFigmaApiResult.figmaProjectName} - ${rootFigmaApiResult.figmaNode.name} - ${globalData.figmaFileUrl}`
 
   log.progress(successLogMessage)
 
-  const { allComponentsInFigmaPage } = await getAllComponentsInPage({
+  const { allComponentsInFigmaPage, allFigmaNodes } = await getAllComponentsInPage({
     figmaNode: rootFigmaApiResult.figmaNode,
   })
 
   globalData.allComponentsInFigmaPage = allComponentsInFigmaPage
+  globalData.allFigmaNodes = allFigmaNodes
 
   await generateCommonComponents({
     globalData,

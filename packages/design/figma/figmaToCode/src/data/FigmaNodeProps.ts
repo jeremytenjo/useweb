@@ -19,6 +19,7 @@ type FigmaNodeProps = {
   visible: boolean
   componentId: string
   variants?: FigmaNodeProps[]
+  styles?: any
   type:
     | 'FRAME'
     | 'VECTOR'

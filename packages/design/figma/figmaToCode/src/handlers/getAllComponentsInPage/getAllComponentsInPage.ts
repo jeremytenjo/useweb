@@ -27,7 +27,7 @@ export default async function getAllComponentsInPage(props: GetAllComponentsInPa
     ...componentSetsMainComponents,
   ]
 
-  return { allComponentsInFigmaPage }
+  return { allComponentsInFigmaPage, allFigmaNodes }
 }
 
 const getAllNodesInFigmaNodePageRaw = async (props: { figmaNode: FigmaNodeProps }) => {
