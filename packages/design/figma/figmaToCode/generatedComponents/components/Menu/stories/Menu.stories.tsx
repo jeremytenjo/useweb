@@ -22,7 +22,7 @@ export const Menu = {
           assets={[
             {
               width: 0,
-              url: "https://figma-alpha-api.s3.us-west-2.amazonaws.com/images/814535bd-beac-4e24-8245-c8cf5a2e9a03",
+              url: "https://figma-alpha-api.s3.us-west-2.amazonaws.com/images/c9230315-bc8b-45dc-80af-8d2e0c72d518",
             },
           ]}
         />
