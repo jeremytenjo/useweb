@@ -2,8 +2,6 @@
 
 import fetch from 'node-fetch'
 
-export * from '../helpers/GenerateFigmaNodeCode/GenerateFigmaNodeCode.js'
-
 import log from '../../../../../../devtools/utils/log.js'
 import type FigmaNodeProps from '../data/FigmaNodeProps.js'
 

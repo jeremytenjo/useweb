@@ -41,7 +41,6 @@ export default async function removeUnusedContainers(props: RemoveUnusedContaine
 
               // 4. reomve empty container folder
               if (containersList.length === 1) {
-                console.log(unusedContainerPath)
                 const parentFolder = path.resolve(unusedContainerPath, '..')
                 await removeFolder({ source: parentFolder })
               }
