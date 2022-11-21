@@ -15,6 +15,7 @@ export type EnquireOptionsReturn = {
 export default async function enquireOptions(
   props: EnquireOptionsProps,
 ): Promise<EnquireOptionsReturn> {
+  console.log('')
   const { figmaFileId, figmaPageName, figmaNodeId }: EnquireOptionsReturn =
     await enquirer.prompt([
       {
