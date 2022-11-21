@@ -3,7 +3,7 @@ import path from 'path'
 import type FigmaNodeProps from '../../../data/FigmaNodeProps.js'
 import { type CommandLineArgsProps } from '../getCommandLineArgs/getCommandLineArgs.js'
 
-import enquireOptions from './handlers/enquireOptions/enquireOptions'
+import enquireOptions from './handlers/enquireOptions/enquireOptions.js'
 
 export type FigmaToCodeConfigProps = {
   personalAccessToken: string
@@ -47,7 +47,7 @@ export default async function getFigmaToCodeConfig(
     figmaToCodeConfig.figmaFileId = enquireResult.figmaFileId
     figmaToCodeConfig.figmaPageName = enquireResult.figmaPageName
     figmaToCodeConfig.filterRootFigmaNodes = ({ figmaNode }) =>
-      figmaNode.id === enquireResult.figmaNodeId
+      figmaNode.id === enquireResult.figmaNodeId.replace('%3A', ':')
   }
 
   return figmaToCodeConfig

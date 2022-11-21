@@ -19,6 +19,11 @@ export default async function enquireOptions(
     await enquirer.prompt([
       {
         type: 'input',
+        name: 'figmaNodeId',
+        message: 'Figma node id to convert',
+      },
+      {
+        type: 'input',
         name: 'figmaFileId',
         message: 'Figma File ID',
         initial: props.defaultFigmaFileId,
@@ -29,12 +34,9 @@ export default async function enquireOptions(
         message: 'Page Name',
         initial: props.defaultFigmaPageName,
       },
-      {
-        type: 'input',
-        name: 'figmaNodeId',
-        message: 'Figma node id to convert',
-      },
     ])
+
+  console.log('')
 
   return { figmaFileId, figmaPageName, figmaNodeId }
 }

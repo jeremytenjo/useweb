@@ -80,12 +80,10 @@ export default async function generateCodeFromFigma(
 
   await generateCommonComponents({
     globalData,
-    figmaNode: rootFigmaApiResult.figmaNode,
   })
 
   await generatePageComponents({
     globalData,
-    rootFigmaApiResult,
   })
 
   log.success(successLogMessage)

@@ -4,7 +4,6 @@ import generateReactComponents from '../../../utils/figma/generateReactComponent
 
 export type GenerateComponentsProps = {
   globalData: GlobalDataProps
-  rootFigmaApiResult: any
 }
 
 export default async function generatePageComponents(props: GenerateComponentsProps) {

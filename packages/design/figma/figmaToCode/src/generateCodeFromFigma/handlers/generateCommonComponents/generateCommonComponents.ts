@@ -1,11 +1,9 @@
 import { type GlobalDataProps } from '../../generateCodeFromFigma.js'
 import log from '../../../../../../../../devtools/utils/log.js'
-import type FigmaNodeProps from '../../../data/FigmaNodeProps'
 
 import generateComponents from './handlers/generateComponents/generateComponents.js'
 
 export type GetProjectComponentsProps = {
-  figmaNode: FigmaNodeProps
   globalData: GlobalDataProps
 }
 
