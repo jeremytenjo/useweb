@@ -23,13 +23,10 @@ export type GetFigmaToCodeConfigProps = {
 export default async function getFigmaToCodeConfig(
   props: GetFigmaToCodeConfigProps,
 ): Promise<any> {
-  console.log(props)
   const { default: figmaToCodeConfigFunction } = await import(
-    path.join(process.cwd(), 'figma-to-code.config.js')
+    path.join(process.cwd(), props.cliArgs.config || 'figma-to-code.config.js')
   )
   const figmaToCodeConfig = await figmaToCodeConfigFunction()
-
-  console.log({ figmaToCodeConfig })
 
   return figmaToCodeConfig
 }

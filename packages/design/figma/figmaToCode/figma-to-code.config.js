@@ -2,13 +2,11 @@ import dotenv from 'dotenv'
 
 import prettierConfig from '../../../../devtools/prettier/prettierConfig.cjs'
 
-import { type FigmaToCodeConfigProps } from './src/generateCodeFromFigma/generateCodeFromFigma.js'
-
 dotenv.config({ path: '.env.local' })
 
-const personalAccessToken: string = process.env.FIGMA_API_PERSONAL_ACCESS_TOKEN as any
+const personalAccessToken = process.env.FIGMA_API_PERSONAL_ACCESS_TOKEN
 
-export default function figmaToCodeConfig(): FigmaToCodeConfigProps {
+export default function figmaToCodeConfig() {
   return {
     personalAccessToken,
     figmaFileId: 'RtKeMMXoXeIytVrKIFhD5z',

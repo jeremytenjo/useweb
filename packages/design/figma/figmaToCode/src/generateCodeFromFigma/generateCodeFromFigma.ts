@@ -29,8 +29,8 @@ export default async function generateCodeFromFigma(
   props: FigmaToCodeConfigProps | undefined = {} as any,
 ) {
   const cliArgs = getCommandLineArgs()
-  process.exit(0)
   const figmaToCodeConfig = await getFigmaToCodeConfig({ cliArgs })
+  process.exit(0)
   const userOptions: FigmaToCodeConfigProps = {
     ...figmaToCodeConfig,
     ...props,
