@@ -14,6 +14,7 @@ import getAllComponentsInPage from './handlers/getAllComponentsInPage/getAllComp
 import getCommandLineArgs from './handlers/getCommandLineArgs/getCommandLineArgs.js'
 import { type FigmaToCodeConfigProps } from './handlers/getFigmaToCodeConfig/getFigmaToCodeConfig.js'
 import getFigmaToCodeConfig from './handlers/getFigmaToCodeConfig/getFigmaToCodeConfig.js'
+
 export { type FigmaToCodeConfigProps }
 
 export type GlobalDataProps = {
@@ -27,7 +28,8 @@ export type GlobalDataProps = {
 export default async function generateCodeFromFigma(
   props: FigmaToCodeConfigProps | undefined = {} as any,
 ) {
-  const cliArgs = await getCommandLineArgs()
+  const cliArgs = getCommandLineArgs()
+  process.exit(0)
   const figmaToCodeConfig = await getFigmaToCodeConfig({ cliArgs })
   const userOptions: FigmaToCodeConfigProps = {
     ...figmaToCodeConfig,
