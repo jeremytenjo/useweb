@@ -42,7 +42,7 @@ const Ellipse25 = () => {
       }}
     >
       <UsewebImage
-        src='https://s3-alpha-sig.figma.com/img/66fe/7622/ad3e5b6857f0526861ab10d633fcd3a5?Expires=1669593600&Signature=EcXOjjL-yRq-N4JoDmhDfPRi~LKIaW7m4r~6j-8VO1WTJu6PTAQhwaulp0qMjTXUPte5G4HMgh2dtC3oWzG7i4k5bvP8JjPc9EiI6Nfa2xw40uv-gqDkwZ-A~HCVIOiN-VoVkqPtQjY9utOmkJ0hqW85UKo-QMlO77qX5qqY8XHI5MNMaRm-13osLL70X3RoQAZcWH-P6yNjkwdCRbQREHMZLCGgbw6TvT2tjX8CHE~MyFknVNJE0U~OPSwd8ROSsINIf023mEbk1G~k9FiW-zRq74VVWt7kRR0xvxsF-KKTc43ZpffZSiaLWgrOzFUYHGS4lXSdyle4dtEdKCxxcw__&Key-Pair-Id=APKAINTVSUGEWH5XD5UA'
+        src='https://s3-alpha-sig.figma.com/img/66fe/7622/ad3e5b6857f0526861ab10d633fcd3a5?Expires=1670198400&Signature=dMh~RlxFfJpogxDClHDFRPjDzXEc4b6jykFrtkUk~i582QV4AoR4LzcTlp7INFifrZcqqtxAXIYjNfY0eiIF1ui0a9K0tFk83tSIwbJfU85zkI~8pvl4el9zbJcEbNsVzPgWIwP86WweC4pw0hxYk9ClOK8QG-yjsljNL~uBqbnXKHw2PAvU1ZI3Ud9eX1UJAVOgi4TxZpJsVOV-ojxpNaT05DhReNVBvtbCp4xUE3putlBuVp9I6DIVHHGiuS5u5bv0VDpOl~7nnqs49r9OdDBNHwCFoaJegXDgwYpxM~jBuQ1jOYpckc66lrTDJuF1KEb4Tt9nZnZn~JaGEM06zw__&Key-Pair-Id=APKAINTVSUGEWH5XD5UA'
         width={50}
         height={50}
         alt='Ellipse25'
