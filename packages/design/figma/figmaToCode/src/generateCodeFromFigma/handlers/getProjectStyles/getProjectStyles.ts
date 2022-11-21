@@ -1,5 +1,5 @@
-import { type GlobalDataProps } from '../..'
-import log from '../../../../../../../devtools/utils/log.js'
+import { type GlobalDataProps } from '../../../..'
+import log from '../../../../../../../../devtools/utils/log.js'
 // import figmaApiFetchApi from '../../utils/figma/figmaApi/figmaApiFetchApi/figmaApiFetchApi.js'
 
 export type GetProjectStylesProps = { globalData: GlobalDataProps }

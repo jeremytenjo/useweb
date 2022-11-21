@@ -2,7 +2,7 @@ import path from 'path'
 
 import * as changeCase from 'change-case'
 
-import { type GlobalDataProps } from '../../../../../index.js'
+import { type GlobalDataProps } from '../../../../../generateCodeFromFigma/generateCodeFromFigma.js'
 import getImageFromImageRef from '../../../figmaApi/getImageFromImageRef/getImageFromImageRef.js'
 import sanitizeComponentName from '../../../../sanitizeComponentName/sanitizeComponentName.js'
 import getComponentStyles from '../getComponentStyles/getComponentStyles.js'

@@ -1,9 +1,9 @@
 import * as changeCase from 'change-case'
 
 import createFile from '../../fileSystem/createFile.js'
-import { type GlobalDataProps } from '../../../index.js'
+import { type GlobalDataProps } from '../../../generateCodeFromFigma/generateCodeFromFigma.js'
 import log from '../../../../../../../../devtools/utils/log.js'
-import createStorybookStory from '../../../handlers/createStorybookStory/createStorybookStory.js'
+import createStorybookStory from '../../../generateCodeFromFigma/handlers/createStorybookStory/createStorybookStory.js'
 import isFigmaNodeVisible from '../isFigmaNodeVisible/isFigmaNodeVisible.js'
 import type FigmaNodeProps from '../../../data/FigmaNodeProps.js'
 import type CreatedComponentsProps from '../../../data/CreatedComponentsProps.js'

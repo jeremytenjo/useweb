@@ -1,4 +1,4 @@
-import type FigmaNodeProps from '../../data/FigmaNodeProps.js'
+import type FigmaNodeProps from '../../../data/FigmaNodeProps.js'
 
 export type GetAllComponentsInPageProps = { figmaNode: FigmaNodeProps }
 

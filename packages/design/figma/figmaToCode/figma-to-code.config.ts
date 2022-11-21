@@ -2,7 +2,7 @@ import dotenv from 'dotenv'
 
 import prettierConfig from '../../../../devtools/prettier/prettierConfig.cjs'
 
-import { type FigmaToCodeConfigProps } from './src/index.js'
+import { type FigmaToCodeConfigProps } from './src/generateCodeFromFigma/generateCodeFromFigma.js'
 
 dotenv.config({ path: '.env.local' })
 

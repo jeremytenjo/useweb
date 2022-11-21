@@ -1,6 +1,6 @@
 import path from 'path'
 
-import { type GlobalDataProps } from '../..'
+import { type GlobalDataProps } from '../../generateCodeFromFigma/generateCodeFromFigma.js'
 import doesFolderOrFileExist from '../fileSystem/doesFolderOrFileExist.js'
 
 export type GetComponentWasCreatedInCommonComponentsProps = {

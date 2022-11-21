@@ -4,7 +4,7 @@ import getIsContainer from '../../../../getIsContainer/getIsContainer.js'
 import type FigmaNodeProps from '../../../../../data/FigmaNodeProps.js'
 import getIsShape from '../../../getIsShape/getIsShape.js'
 import getImageFromImageRef from '../../../figmaApi/getImageFromImageRef/getImageFromImageRef.js'
-import { type GlobalDataProps } from '../../../../../index.js'
+import { type GlobalDataProps } from '../../../../../generateCodeFromFigma/generateCodeFromFigma.js'
 
 import getDropShadow from './utils/getDropShadow/getDropShadow.js'
 

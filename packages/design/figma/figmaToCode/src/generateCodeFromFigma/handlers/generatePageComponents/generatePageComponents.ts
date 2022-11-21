@@ -1,6 +1,6 @@
-import { type GlobalDataProps } from '../../index.js'
-import log from '../../../../../../../devtools/utils/log.js'
-import generateReactComponents from '../../utils/figma/generateReactComponents/generateReactComponents.js'
+import { type GlobalDataProps } from '../../generateCodeFromFigma.js'
+import log from '../../../../../../../../devtools/utils/log.js'
+import generateReactComponents from '../../../utils/figma/generateReactComponents/generateReactComponents.js'
 
 export type GenerateComponentsProps = {
   globalData: GlobalDataProps

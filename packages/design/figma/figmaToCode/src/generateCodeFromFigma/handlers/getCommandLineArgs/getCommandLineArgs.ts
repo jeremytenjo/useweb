@@ -1,0 +1,20 @@
+import commandLineArgs from 'command-line-args'
+
+export type CommandLineArgsProps = {
+  config: string
+  enquire: boolean
+}
+
+/**
+ * Get script options eg --watch
+ * {@link https://github.com/75lb/command-line-args#readme|Docs}
+ */
+export default function getCommandLineArgs(): CommandLineArgsProps {
+  const optionDefinitions = [
+    { name: 'config', alias: 'c', type: String },
+    { name: 'enquire', alias: 'e', type: Boolean },
+  ]
+  const options = commandLineArgs(optionDefinitions)
+
+  return options
+}

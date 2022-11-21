@@ -1,6 +1,7 @@
 import path from 'path'
 
-import type FigmaNodeProps from '../../data/FigmaNodeProps.js'
+import type FigmaNodeProps from '../../../data/FigmaNodeProps.js'
+import { type CommandLineArgsProps } from '../getCommandLineArgs/getCommandLineArgs.js'
 
 export type FigmaToCodeConfigProps = {
   personalAccessToken: string
@@ -15,11 +16,20 @@ export type FigmaToCodeConfigProps = {
   filterRootFigmaNodes?: (props: { figmaNode: FigmaNodeProps }) => boolean
 }
 
-export default async function getFigmaToCodeConfig(): Promise<any> {
+export type GetFigmaToCodeConfigProps = {
+  cliArgs: CommandLineArgsProps
+}
+
+export default async function getFigmaToCodeConfig(
+  props: GetFigmaToCodeConfigProps,
+): Promise<any> {
+  console.log(props)
   const { default: figmaToCodeConfigFunction } = await import(
-    path.join(process.cwd(), 'figma-to-code.config.ts')
+    path.join(process.cwd(), 'figma-to-code.config.js')
   )
   const figmaToCodeConfig = await figmaToCodeConfigFunction()
+
+  console.log({ figmaToCodeConfig })
 
   return figmaToCodeConfig
 }

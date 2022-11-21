@@ -1,6 +1,6 @@
-import { type GlobalDataProps } from '../..'
-import log from '../../../../../../../devtools/utils/log.js'
-import type FigmaNodeProps from '../../data/FigmaNodeProps'
+import { type GlobalDataProps } from '../../generateCodeFromFigma.js'
+import log from '../../../../../../../../devtools/utils/log.js'
+import type FigmaNodeProps from '../../../data/FigmaNodeProps'
 
 import generateComponents from './handlers/generateComponents/generateComponents.js'
 
