@@ -16,6 +16,7 @@
     "build:watch": "node ./node_modules/@useweb/compiler/build --watch --node --indexDtsDirPathFallback types",
     "test-figma-to-code": "ts-node-esm ./src/index.ts",
     "test-figma-to-code-cli": "npm run build && figma-to-code",
+    "test-figma-to-code-cli:figma-node-id": "npm run build && figma-to-code --figmaNodeId 150%3A169",
     "test-figma-to-code-cli:enquire": "npm run build && figma-to-code --enquire",
     "deploy": "npm run build && npm publish --access public"
   },
@@ -28,6 +29,7 @@
     "change-case": "4.1.2",
     "command-line-args": "5.2.1",
     "dotenv": "16.0.2",
+    "enquirer": "2.3.6",
     "fetch-retry": "5.0.3",
     "next": "12.3.3",
     "node-fetch": "3.2.10"
@@ -36,8 +38,9 @@
     "@svgr/core": "6.5.1",
     "chalk": "4.1.2",
     "change-case": "4.1.2",
-    "fetch-retry": "5.0.3",
     "command-line-args": "5.2.1",
+    "enquirer": "2.3.6",
+    "fetch-retry": "5.0.3",
     "node-fetch": "3.2.10"
   }
 }

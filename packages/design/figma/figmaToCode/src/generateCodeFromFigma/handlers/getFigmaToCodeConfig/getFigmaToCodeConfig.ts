@@ -3,6 +3,8 @@ import path from 'path'
 import type FigmaNodeProps from '../../../data/FigmaNodeProps.js'
 import { type CommandLineArgsProps } from '../getCommandLineArgs/getCommandLineArgs.js'
 
+import enquireOptions from './handlers/enquireOptions/enquireOptions'
+
 export type FigmaToCodeConfigProps = {
   personalAccessToken: string
   figmaFileId: string
@@ -28,9 +30,24 @@ export default async function getFigmaToCodeConfig(
   )
   const figmaToCodeConfig: FigmaToCodeConfigProps = await figmaToCodeConfigFunction()
 
+  if (props.cliArgs.figmaNodeId) {
+    figmaToCodeConfig.filterRootFigmaNodes = ({ figmaNode }) => {
+      return figmaNode.id === props.cliArgs.figmaNodeId.replace('%3A', ':')
+    }
+
+    return figmaToCodeConfig
+  }
+
   if (props.cliArgs.enquire) {
-    console.log('HERE!')
-    process.exit(0)
+    const enquireResult = await enquireOptions({
+      defaultFigmaFileId: figmaToCodeConfig.figmaFileId,
+      defaultFigmaPageName: figmaToCodeConfig.figmaPageName,
+    })
+
+    figmaToCodeConfig.figmaFileId = enquireResult.figmaFileId
+    figmaToCodeConfig.figmaPageName = enquireResult.figmaPageName
+    figmaToCodeConfig.filterRootFigmaNodes = ({ figmaNode }) =>
+      figmaNode.id === enquireResult.figmaNodeId
   }
 
   return figmaToCodeConfig

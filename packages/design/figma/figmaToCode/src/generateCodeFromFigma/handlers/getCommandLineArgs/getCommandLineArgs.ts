@@ -3,6 +3,7 @@ import commandLineArgs from 'command-line-args'
 export type CommandLineArgsProps = {
   config: string
   enquire: boolean
+  figmaNodeId: string
 }
 
 /**
@@ -13,6 +14,7 @@ export default function getCommandLineArgs(): CommandLineArgsProps {
   const optionDefinitions = [
     { name: 'config', alias: 'c', type: String },
     { name: 'enquire', alias: 'e', type: Boolean },
+    { name: 'figmaNodeId', type: String },
   ]
   const options = commandLineArgs(optionDefinitions)
 

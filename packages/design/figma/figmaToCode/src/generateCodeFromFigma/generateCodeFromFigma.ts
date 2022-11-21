@@ -45,9 +45,15 @@ export default async function generateCodeFromFigma(
   if (figmaToCodeConfig.filterRootFigmaNodes) {
     //eg filterRootFigmaNodes: ({ figmaNode }) => figmaNode.name.includes('Dropdown')
     const rootFigmaNodeChildren = rootFigmaApiResult.figmaNode.children.filter(
-      (figmaNode: FigmaNodeProps) =>
-        figmaToCodeConfig.filterRootFigmaNodes?.({ figmaNode }),
+      (figmaNode: FigmaNodeProps) => {
+        return figmaToCodeConfig.filterRootFigmaNodes?.({ figmaNode })
+      },
     )
+
+    if (!rootFigmaNodeChildren.length) {
+      log.error(`Did not find figma nodes in your filterRootFigmaNodes filter`)
+    }
+
     rootFigmaApiResult.figmaNode.children = rootFigmaNodeChildren
   }
 
