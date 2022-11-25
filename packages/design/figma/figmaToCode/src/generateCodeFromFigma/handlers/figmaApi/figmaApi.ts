@@ -22,8 +22,12 @@ export default async function figmaApi(props: FigmaApiProps) {
     .then((d) => d.json())
 
   const [figmaNode] = fileNodeData.document.children.filter(
-    (c) => c.name === props.figmaPageName,
+    (c) => c.name.replace(/ /g, '') === props.figmaPageName.replace(/ /g, ''),
   )
+  if (!figmaNode) {
+    throw new Error(`Could not find figma page ${props.figmaPageName}`)
+  }
+
   const figmaProjectName = fileNodeData.name
 
   return { figmaNode, figmaProjectName, figmaProjectData: fileNodeData }

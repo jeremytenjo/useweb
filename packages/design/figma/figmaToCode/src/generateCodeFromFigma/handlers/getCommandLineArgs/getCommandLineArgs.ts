@@ -4,6 +4,8 @@ export type CommandLineArgsProps = {
   config: string
   enquire: boolean
   figmaNodeId: string
+  figmaFileId: string
+  figmaPageName: string
 }
 
 /**
@@ -15,6 +17,8 @@ export default function getCommandLineArgs(): CommandLineArgsProps {
     { name: 'config', alias: 'c', type: String },
     { name: 'enquire', alias: 'e', type: Boolean },
     { name: 'figmaNodeId', type: String },
+    { name: 'figmaFileId', type: String },
+    { name: 'figmaPageName', type: String },
   ]
   const options = commandLineArgs(optionDefinitions)
 

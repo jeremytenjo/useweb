@@ -25,10 +25,22 @@ export type GetFigmaToCodeConfigProps = {
 export default async function getFigmaToCodeConfig(
   props: GetFigmaToCodeConfigProps,
 ): Promise<any> {
+  const allFigmaOptionsDefined =
+    props.cliArgs.figmaNodeId && props.cliArgs.figmaFileId && props.cliArgs.figmaPageName
+
   const { default: figmaToCodeConfigFunction } = await import(
     path.join(process.cwd(), props.cliArgs.config || 'figma-to-code.config.js')
   )
   const figmaToCodeConfig: FigmaToCodeConfigProps = await figmaToCodeConfigFunction()
+
+  if (allFigmaOptionsDefined) {
+    figmaToCodeConfig.figmaFileId = props.cliArgs.figmaFileId
+    figmaToCodeConfig.figmaPageName = props.cliArgs.figmaPageName
+    figmaToCodeConfig.filterRootFigmaNodes = ({ figmaNode }) =>
+      figmaNode.id === props.cliArgs.figmaNodeId.replace('%3A', ':')
+
+    return figmaToCodeConfig
+  }
 
   if (props.cliArgs.figmaNodeId) {
     figmaToCodeConfig.filterRootFigmaNodes = ({ figmaNode }) => {
@@ -48,6 +60,7 @@ export default async function getFigmaToCodeConfig(
     figmaToCodeConfig.figmaPageName = enquireResult.figmaPageName
     figmaToCodeConfig.filterRootFigmaNodes = ({ figmaNode }) =>
       figmaNode.id === enquireResult.figmaNodeId.replace('%3A', ':')
+    return figmaToCodeConfig
   }
 
   return figmaToCodeConfig

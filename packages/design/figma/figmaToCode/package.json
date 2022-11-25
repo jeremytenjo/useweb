@@ -1,6 +1,6 @@
 {
   "name": "@useweb/figma-to-code",
-  "version": "2.4.2",
+  "version": "2.4.3",
   "main": "./build/index.mjs",
   "author": "Jeremy Tenjo",
   "type": "module",
@@ -18,6 +18,7 @@
     "test-figma-to-code-cli": "npm run build && figma-to-code",
     "test-figma-to-code-cli:figma-node-id": "npm run build && figma-to-code --figmaNodeId 150%3A169",
     "test-figma-to-code-cli:enquire": "npm run build && figma-to-code --enquire",
+    "test-figma-to-code-cli:args": "npm run build && figma-to-code --figmaNodeId 483%3A398 --figmaFileId RtKeMMXoXeIytVrKIFhD5z --figmaPageName Page1",
     "deploy": "npm run build && npm publish --access public"
   },
   "devDependencies": {
