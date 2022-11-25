@@ -43,9 +43,7 @@ const ReactangleLinerarGradient = () => {
         background:
           'linear-gradient(0deg, rgba(0, 154, 117, 1) 0%, rgba(18, 3, 201, 0.92) 100%)',
       }}
-    >
-      ReactangleLinerarGradient
-    </Box>
+    ></Box>
   )
 }
 
@@ -80,8 +78,6 @@ const RectangleDropShadow = () => {
         boxShadow:
           '0px 0px 22px 2px rgba(238, 162, 48, 0.56),0px 4px 4px 0px rgba(0, 0, 0, 0.25)',
       }}
-    >
-      RectangleDropShadow
-    </Box>
+    ></Box>
   )
 }

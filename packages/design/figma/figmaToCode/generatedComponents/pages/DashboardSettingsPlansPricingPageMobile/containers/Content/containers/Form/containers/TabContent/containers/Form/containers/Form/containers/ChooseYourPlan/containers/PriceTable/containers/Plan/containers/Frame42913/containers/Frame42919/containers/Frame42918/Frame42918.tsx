@@ -57,14 +57,8 @@ const Line3763 = () => {
         height: '13.86px',
         borderWidth: '0.8661971092224121px',
         borderStyle: 'solid',
-        borderTop: 'undefinedpx solid rgba(182, 185, 206, 1)',
-        borderRight: 'undefinedpx solid rgba(182, 185, 206, 1)',
-        borderBottom: 'undefinedpx solid rgba(182, 185, 206, 1)',
-        borderLeft: 'undefinedpx solid rgba(182, 185, 206, 1)',
       }}
-    >
-      Line3763
-    </Box>
+    ></Box>
   )
 }
 const IntroText = () => {

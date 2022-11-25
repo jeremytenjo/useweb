@@ -168,9 +168,9 @@ export default async function getChildrenComponents(props: GetChildrenComponents
           } else {
             localComps += `        
             const ${uniqueName} = () => {
-              return <Box data-id='${uniqueName}' sx={${childStyles.string || '{}'}}>
-              ${uniqueName}
-              </Box>
+              return <Box data-id='${uniqueName}' sx={${
+              childStyles.string || '{}'
+            }}></Box>
             }`
             comp += `<${uniqueName} />\n`
           }

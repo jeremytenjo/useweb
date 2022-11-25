@@ -44,9 +44,7 @@ const Rectangle708 = () => {
         color: 'rgba(125, 23, 255, 1)',
         backgroundColor: 'rgba(125, 23, 255, 1)',
       }}
-    >
-      Rectangle708
-    </Box>
+    ></Box>
   )
 }
 const Rectangle710 = () => {
@@ -59,9 +57,7 @@ const Rectangle710 = () => {
         color: 'rgba(255, 51, 51, 1)',
         backgroundColor: 'rgba(255, 51, 51, 1)',
       }}
-    >
-      Rectangle710
-    </Box>
+    ></Box>
   )
 }
 const Rectangle709 = () => {
@@ -74,8 +70,6 @@ const Rectangle709 = () => {
         background:
           'linear-gradient(0deg, rgba(51, 255, 206, 1) 0%, rgba(129, 51, 255, 0.8) 100%)',
       }}
-    >
-      Rectangle709
-    </Box>
+    ></Box>
   )
 }

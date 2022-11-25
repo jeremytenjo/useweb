@@ -13,10 +13,6 @@ export default function Eye() {
           height: '11.03px',
           borderWidth: '0.9999999403953552px',
           borderStyle: 'solid',
-          borderTop: 'undefinedpx solid rgba(144, 144, 144, 1)',
-          borderRight: 'undefinedpx solid rgba(144, 144, 144, 1)',
-          borderBottom: 'undefinedpx solid rgba(144, 144, 144, 1)',
-          borderLeft: 'undefinedpx solid rgba(144, 144, 144, 1)',
         }}
         viewBox='0 0 13.04669189453125 11.033447265625'
       />

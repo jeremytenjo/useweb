@@ -13,10 +13,6 @@ export default function ArrowRight() {
           height: '7.92px',
           borderWidth: '0.7500001192092896px',
           borderStyle: 'solid',
-          borderTop: 'undefinedpx solid rgba(41, 41, 41, 1)',
-          borderRight: 'undefinedpx solid rgba(41, 41, 41, 1)',
-          borderBottom: 'undefinedpx solid rgba(41, 41, 41, 1)',
-          borderLeft: 'undefinedpx solid rgba(41, 41, 41, 1)',
         }}
         viewBox='0 0 3.5487060546875 7.919921875'
       />

@@ -14,10 +14,6 @@ export default function TickCircle() {
           color: 'rgba(100, 198, 97, 1)',
           borderWidth: '0.6666666269302368px',
           borderStyle: 'solid',
-          borderTop: 'undefinedpx solid rgba(100, 198, 97, 1)',
-          borderRight: 'undefinedpx solid rgba(100, 198, 97, 1)',
-          borderBottom: 'undefinedpx solid rgba(100, 198, 97, 1)',
-          borderLeft: 'undefinedpx solid rgba(100, 198, 97, 1)',
         }}
         viewBox='0 0 13.33331298828125 13.333251953125'
       />
@@ -27,10 +23,6 @@ export default function TickCircle() {
           height: '16px',
           borderWidth: '0.6666666269302368px',
           borderStyle: 'solid',
-          borderTop: 'undefinedpx solid rgba(100, 198, 97, 1)',
-          borderRight: 'undefinedpx solid rgba(100, 198, 97, 1)',
-          borderBottom: 'undefinedpx solid rgba(100, 198, 97, 1)',
-          borderLeft: 'undefinedpx solid rgba(100, 198, 97, 1)',
         }}
         viewBox='0 0 16 16'
       />

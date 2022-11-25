@@ -13,10 +13,6 @@ export default function ArrowDown() {
           height: '3.55px',
           borderWidth: '0.7500001192092896px',
           borderStyle: 'solid',
-          borderTop: 'undefinedpx solid rgba(255, 255, 255, 1)',
-          borderRight: 'undefinedpx solid rgba(255, 255, 255, 1)',
-          borderBottom: 'undefinedpx solid rgba(255, 255, 255, 1)',
-          borderLeft: 'undefinedpx solid rgba(255, 255, 255, 1)',
         }}
         viewBox='0 0 7.9200439453125 3.548828125'
       />

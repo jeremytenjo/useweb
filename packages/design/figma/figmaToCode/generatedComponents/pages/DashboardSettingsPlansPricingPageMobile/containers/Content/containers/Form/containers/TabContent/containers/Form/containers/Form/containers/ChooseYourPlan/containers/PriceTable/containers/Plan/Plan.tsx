@@ -49,13 +49,7 @@ const Line253 = () => {
         height: '0px',
         borderWidth: '0.8661971092224121px',
         borderStyle: 'solid',
-        borderTop: 'undefinedpx solid rgba(231, 234, 238, 1)',
-        borderRight: 'undefinedpx solid rgba(231, 234, 238, 1)',
-        borderBottom: 'undefinedpx solid rgba(231, 234, 238, 1)',
-        borderLeft: 'undefinedpx solid rgba(231, 234, 238, 1)',
       }}
-    >
-      Line253
-    </Box>
+    ></Box>
   )
 }

@@ -17,10 +17,6 @@ export default function Gift() {
           height: '6px',
           borderWidth: '0.7499999403953552px',
           borderStyle: 'solid',
-          borderTop: 'undefinedpx solid rgba(100, 100, 100, 1)',
-          borderRight: 'undefinedpx solid rgba(100, 100, 100, 1)',
-          borderBottom: 'undefinedpx solid rgba(100, 100, 100, 1)',
-          borderLeft: 'undefinedpx solid rgba(100, 100, 100, 1)',
         }}
         viewBox='0 0 8 6'
       />
@@ -30,10 +26,6 @@ export default function Gift() {
           height: '2.5px',
           borderWidth: '0.7499999403953552px',
           borderStyle: 'solid',
-          borderTop: 'undefinedpx solid rgba(100, 100, 100, 1)',
-          borderRight: 'undefinedpx solid rgba(100, 100, 100, 1)',
-          borderBottom: 'undefinedpx solid rgba(100, 100, 100, 1)',
-          borderLeft: 'undefinedpx solid rgba(100, 100, 100, 1)',
         }}
         viewBox='0 0 9.5 2.5'
       />
@@ -43,10 +35,6 @@ export default function Gift() {
           height: '1.5px',
           borderWidth: '0.7499999403953552px',
           borderStyle: 'solid',
-          borderTop: 'undefinedpx solid rgba(100, 100, 100, 1)',
-          borderRight: 'undefinedpx solid rgba(100, 100, 100, 1)',
-          borderBottom: 'undefinedpx solid rgba(100, 100, 100, 1)',
-          borderLeft: 'undefinedpx solid rgba(100, 100, 100, 1)',
         }}
         viewBox='0 0 2.88385009765625 1.498779296875'
       />
@@ -56,10 +44,6 @@ export default function Gift() {
           height: '1.5px',
           borderWidth: '0.7499999403953552px',
           borderStyle: 'solid',
-          borderTop: 'undefinedpx solid rgba(100, 100, 100, 1)',
-          borderRight: 'undefinedpx solid rgba(100, 100, 100, 1)',
-          borderBottom: 'undefinedpx solid rgba(100, 100, 100, 1)',
-          borderLeft: 'undefinedpx solid rgba(100, 100, 100, 1)',
         }}
         viewBox='0 0 2.88385009765625 1.498779296875'
       />
@@ -69,10 +53,6 @@ export default function Gift() {
           height: '3.07px',
           borderWidth: '0.7499999403953552px',
           borderStyle: 'solid',
-          borderTop: 'undefinedpx solid rgba(100, 100, 100, 1)',
-          borderRight: 'undefinedpx solid rgba(100, 100, 100, 1)',
-          borderBottom: 'undefinedpx solid rgba(100, 100, 100, 1)',
-          borderLeft: 'undefinedpx solid rgba(100, 100, 100, 1)',
         }}
         viewBox='0 0 3.0150146484375 3.071533203125'
       />
