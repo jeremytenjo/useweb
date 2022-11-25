@@ -4,12 +4,13 @@ import Box from '@useweb/ui/Box'
 import VectorIcon from '../../../../../../../../../../../../icons/Vector/Vector'
 import VectorIcon1 from '../../../../../../../../../../../../icons/Vector/Vector'
 import VectorIcon2 from '../../../../../../../../../../../../icons/Vector/Vector'
-import Vector from './containers/Vector/Vector'
 import VectorIcon4 from '../../../../../../../../../../../../icons/Vector/Vector'
 import VectorIcon5 from '../../../../../../../../../../../../icons/Vector/Vector'
 import VectorIcon6 from '../../../../../../../../../../../../icons/Vector/Vector'
 import VectorIcon7 from '../../../../../../../../../../../../icons/Vector/Vector'
 import VectorIcon8 from '../../../../../../../../../../../../icons/Vector/Vector'
+
+import Vector from './containers/Vector/Vector'
 
 export default function UsersThree() {
   return (
