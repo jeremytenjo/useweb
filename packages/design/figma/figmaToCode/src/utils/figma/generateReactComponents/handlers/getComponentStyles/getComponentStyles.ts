@@ -74,7 +74,7 @@ export default async function getComponentStyles(
       }
     }
 
-    if (key.includes('strokes')) {
+    if (key === 'strokes') {
       styleValue.forEach((fillStyle) => {
         if (fillStyle.type === 'SOLID') {
           componentStyles.borderColor = getRgbaFromObject(fillStyle.color).css

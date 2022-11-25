@@ -8,6 +8,8 @@ export type GetProjectComponentsProps = {
 }
 
 export default async function generateCommonComponents(props: GetProjectComponentsProps) {
+  if (!props.globalData.allComponentsInFigmaPage.length) return
+
   const successLogMessage = 'Generating components'
   log.progress(successLogMessage)
 

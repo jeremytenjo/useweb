@@ -1,5 +1,3 @@
-#!/usr/bin/env ts-node
-
 import fetch from 'node-fetch'
 
 import log from '../../../../../../devtools/utils/log.js'
