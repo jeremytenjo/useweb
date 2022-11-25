@@ -23,7 +23,6 @@ export default async function generatePageComponents(props: GenerateComponentsPr
       children: figmaPageComponents,
     } as any,
     outputDir: props.globalData.userOptions.outputPagesDir,
-    storyFolder: 'pages',
   })
 
   log.success(successLogMessage)

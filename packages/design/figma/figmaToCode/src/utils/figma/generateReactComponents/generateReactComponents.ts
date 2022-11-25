@@ -17,7 +17,6 @@ export type GenerateReactComponentProps = {
   globalData: GlobalDataProps
   figmaNode: FigmaNodeProps
   outputDir: string | false
-  storyFolder: string
   figmaNodeUrl?: string
   forceGenerateComponents?: boolean
 }
@@ -30,19 +29,25 @@ export default async function generateReactComponents(
 
   await Promise.all(
     props.figmaNode?.children?.map(async (figmaNodeChild) => {
-      const componentOutputDir = `${props.outputDir}`
+      const isComponent = figmaNodeChild.type === 'COMPONENT'
+      const storyFolder = isComponent ? 'lib/components' : 'pages'
+
+      const componentOutputDir = !isComponent
+        ? `${props.outputDir}`
+        : props.globalData.userOptions.outputComponentsDir
 
       await generatePage({
         ...props,
         figmaNode: figmaNodeChild,
         componentOutputDir,
+        storyFolder,
       })
 
       await createStorybookStory({
         figmaNode: figmaNodeChild,
         globalData: props.globalData,
         componentOutputDir,
-        storyFolder: props.storyFolder,
+        storyFolder,
       })
 
       completedPages = completedPages + 1
@@ -60,6 +65,7 @@ export default async function generateReactComponents(
 
 type GeneratePageProps = GenerateReactComponentProps & {
   componentOutputDir: string
+  storyFolder: string
 }
 
 async function generatePage(props: GeneratePageProps) {
