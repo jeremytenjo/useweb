@@ -1,24 +1,24 @@
 import React from 'react'
 import Box from '@useweb/ui/Box'
 
+import LeftButton from './containers/LeftButton/LeftButton'
+import Number from './containers/Number/Number'
 import Button from './containers/Button/Button'
-import Button1 from './containers/Button/Button'
-import Button2 from './containers/Button/Button'
 import Button3 from './containers/Button/Button'
 import Button4 from './containers/Button/Button'
 import Button5 from './containers/Button/Button'
-import Button6 from './containers/Button/Button'
+import RightButton from './containers/RightButton/RightButton'
 
 export default function Pagination() {
   return (
     <Wrapper>
+      <LeftButton />
+      <Number />
       <Button />
-      <Button1 />
-      <Button2 />
       <Button3 />
       <Button4 />
       <Button5 />
-      <Button6 />
+      <RightButton />
     </Wrapper>
   )
 }

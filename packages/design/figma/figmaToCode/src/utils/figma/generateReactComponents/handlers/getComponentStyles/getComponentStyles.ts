@@ -77,8 +77,26 @@ export default async function getComponentStyles(
     if (key === 'strokes') {
       styleValue.forEach((fillStyle) => {
         if (fillStyle.type === 'SOLID') {
-          componentStyles.borderColor = getRgbaFromObject(fillStyle.color).css
+          const borderColor = getRgbaFromObject(fillStyle.color).css
+
           componentStyles.borderWidth = `${props.figmaNode?.strokeWeight || 0}px`
+          componentStyles.borderStyle = `solid`
+
+          if (props.figmaNode?.individualStrokeWeights?.top !== 0) {
+            componentStyles.borderTop = `${props.figmaNode?.individualStrokeWeights?.top}px ${componentStyles.borderStyle} ${borderColor}`
+          }
+
+          if (props.figmaNode?.individualStrokeWeights?.right !== 0) {
+            componentStyles.borderRight = `${props.figmaNode?.individualStrokeWeights?.right}px ${componentStyles.borderStyle} ${borderColor}`
+          }
+
+          if (props.figmaNode?.individualStrokeWeights?.bottom !== 0) {
+            componentStyles.borderBottom = `${props.figmaNode?.individualStrokeWeights?.bottom}px ${componentStyles.borderStyle} ${borderColor}`
+          }
+
+          if (props.figmaNode?.individualStrokeWeights?.left !== 0) {
+            componentStyles.borderLeft = `${props.figmaNode?.individualStrokeWeights?.left}px ${componentStyles.borderStyle} ${borderColor}`
+          }
         }
       })
     }

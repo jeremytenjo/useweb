@@ -19,9 +19,6 @@ import TableRow14 from './containers/TableRow/TableRow'
 import TableRow15 from './containers/TableRow/TableRow'
 import TableRow16 from './containers/TableRow/TableRow'
 import TableRow17 from './containers/TableRow/TableRow'
-import TableRow18 from './containers/TableRow/TableRow'
-import TableRow19 from './containers/TableRow/TableRow'
-import TableRow20 from './containers/TableRow/TableRow'
 
 export default function Table() {
   return (
@@ -44,9 +41,6 @@ export default function Table() {
       <TableRow15 />
       <TableRow16 />
       <TableRow17 />
-      <TableRow18 />
-      <TableRow19 />
-      <TableRow20 />
     </Wrapper>
   )
 }
@@ -58,7 +52,7 @@ const Wrapper = ({ children }) => {
       sx={{
         display: 'grid',
         width: '100%',
-        height: '840px',
+        height: '720px',
         color: 'rgba(255, 255, 255, 1)',
         backgroundColor: 'rgba(255, 255, 255, 1)',
         gridAutoFlow: 'row',

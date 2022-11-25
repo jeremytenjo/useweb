@@ -22,7 +22,7 @@ export const DashboardJobsPage = {
           assets={[
             {
               width: 0,
-              url: "https://figma-alpha-api.s3.us-west-2.amazonaws.com/images/229a9e35-c981-4dbe-b31a-74a0f41a0497",
+              url: "https://figma-alpha-api.s3.us-west-2.amazonaws.com/images/8397081b-95fd-4567-9da8-ac608232fb1b",
             },
           ]}
         />

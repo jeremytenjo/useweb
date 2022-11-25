@@ -20,6 +20,12 @@ type FigmaNodeProps = {
   componentId: string
   variants?: FigmaNodeProps[]
   styles?: any
+  individualStrokeWeights?: {
+    top: number
+    right: number
+    bottom: number
+    left: number
+  }
   type:
     | 'FRAME'
     | 'VECTOR'

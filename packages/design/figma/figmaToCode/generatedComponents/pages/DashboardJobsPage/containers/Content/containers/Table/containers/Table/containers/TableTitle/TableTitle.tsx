@@ -1,24 +1,22 @@
 import React from 'react'
 import Box from '@useweb/ui/Box'
 
-import TableComponents from './containers/TableComponents/TableComponents'
-import TableComponents1 from './containers/TableComponents/TableComponents'
-import TableComponents2 from './containers/TableComponents/TableComponents'
-import TableComponents3 from './containers/TableComponents/TableComponents'
-import TableComponents4 from './containers/TableComponents/TableComponents'
-import TableComponents5 from './containers/TableComponents/TableComponents'
-import TableComponents6 from './containers/TableComponents/TableComponents'
+import Select from './containers/Select/Select'
+import Creator from './containers/Creator/Creator'
+import Product from './containers/Product/Product'
+import Status from './containers/Status/Status'
+import StartDate from './containers/StartDate/StartDate'
+import EndDate from './containers/EndDate/EndDate'
 
 export default function TableTitle() {
   return (
     <Wrapper>
-      <TableComponents />
-      <TableComponents1 />
-      <TableComponents2 />
-      <TableComponents3 />
-      <TableComponents4 />
-      <TableComponents5 />
-      <TableComponents6 />
+      <Select />
+      <Creator />
+      <Product />
+      <Status />
+      <StartDate />
+      <EndDate />
     </Wrapper>
   )
 }
@@ -31,8 +29,9 @@ const Wrapper = ({ children }) => {
         display: 'grid',
         width: '1668px',
         height: '40px',
-        borderColor: 'rgba(0, 0, 0, 1)',
         borderWidth: '1px',
+        borderStyle: 'solid',
+        borderBottom: '1px solid rgba(0, 0, 0, 1)',
         backgroundColor: 'rgba(0, 0, 0, 0)',
         gridAutoFlow: 'column',
         alignItems: 'center',

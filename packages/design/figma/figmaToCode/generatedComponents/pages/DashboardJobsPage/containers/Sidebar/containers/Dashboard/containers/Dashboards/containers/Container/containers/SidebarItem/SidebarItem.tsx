@@ -2,12 +2,15 @@ import React from 'react'
 import Box from '@useweb/ui/Box'
 import UsewebText from '@useweb/ui/Text'
 
-import ChartPieSlice from './containers/ChartPieSlice/ChartPieSlice'
+import IconJobsIcon from '../../../../../../../../../../../../icons/IconJobs/IconJobs'
 
 export default function SidebarItem() {
   return (
     <Wrapper>
-      <ChartPieSlice />
+      <IconJobsIcon
+        sx={{ width: '16.25px', height: '16.25px', color: 'rgba(28, 28, 28, 1)' }}
+        viewBox='0 0 16.249267578125 16.25'
+      />
       <TextText />
     </Wrapper>
   )
