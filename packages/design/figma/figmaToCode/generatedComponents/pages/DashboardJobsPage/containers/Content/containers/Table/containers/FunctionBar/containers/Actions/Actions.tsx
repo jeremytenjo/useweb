@@ -1,10 +1,11 @@
 import React from 'react'
 import Box from '@useweb/ui/Box'
 
+import MenuIcon from '../../../../../../../../../../icons/Menu/Menu'
+
 import Plus from './containers/Plus/Plus'
 import Filter from './containers/Filter/Filter'
 import Sort from './containers/Sort/Sort'
-import MenuIcon from '../../../../../../../../../../icons/Menu/Menu'
 
 export default function Actions() {
   return (
