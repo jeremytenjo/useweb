@@ -29,7 +29,7 @@ export default async function getFigmaToCodeConfig(
     props.cliArgs.figmaNodeId && props.cliArgs.figmaFileId && props.cliArgs.figmaPageName
 
   const { default: figmaToCodeConfigFunction } = await import(
-    path.join(process.cwd(), props.cliArgs.config || 'figma-to-code.config.js')
+    path.join(process.cwd(), props.cliArgs.config || 'figma-to-code.config.ts')
   )
   const figmaToCodeConfig: FigmaToCodeConfigProps = await figmaToCodeConfigFunction()
 

@@ -22,7 +22,7 @@ export const AboutPage = {
           assets={[
             {
               width: 0,
-              url: "https://figma-alpha-api.s3.us-west-2.amazonaws.com/images/e02c6908-c5b3-4393-ad62-af11e1fbc88d",
+              url: "https://figma-alpha-api.s3.us-west-2.amazonaws.com/images/866c27d9-7ff1-4d79-8c32-d5c30a27ca3c",
             },
           ]}
         />

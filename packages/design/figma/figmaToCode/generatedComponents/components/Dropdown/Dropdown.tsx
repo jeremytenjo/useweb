@@ -2,13 +2,21 @@ import React from 'react'
 import Box from '@useweb/ui/Box'
 import UsewebText from '@useweb/ui/Text'
 
-import VuesaxLinearArrowRight from './containers/VuesaxLinearArrowRight/VuesaxLinearArrowRight'
+import RightCarotIcon from '../../icons/RightCarot/RightCarot'
 
 export default function Dropdown() {
   return (
     <Wrapper>
       <Dropdown0Text />
-      <VuesaxLinearArrowRight />
+      <RightCarotIcon
+        sx={{
+          width: '3.55px',
+          height: '7.92px',
+          borderWidth: '0.7500001192092896px',
+          borderStyle: 'solid',
+        }}
+        viewBox='0 0 3.5487060546875 7.919921875'
+      />
     </Wrapper>
   )
 }

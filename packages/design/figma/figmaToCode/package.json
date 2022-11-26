@@ -1,6 +1,6 @@
 {
   "name": "@useweb/figma-to-code",
-  "version": "2.6.1",
+  "version": "2.6.2",
   "main": "./build/index.mjs",
   "author": "Jeremy Tenjo",
   "type": "module",
