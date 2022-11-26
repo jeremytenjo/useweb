@@ -1,6 +1,6 @@
 {
   "name": "@useweb/figma-to-code",
-  "version": "2.7.0",
+  "version": "2.8.0",
   "main": "./build/index.mjs",
   "author": "Jeremy Tenjo",
   "type": "module",
@@ -12,7 +12,7 @@
     "figma-to-code": "./build/index.mjs"
   },
   "scripts": {
-    "build": "node ./node_modules/@useweb/compiler/build --node --indexDtsDirPathFallback types --importRequire",
+    "build": "ts-node-esm ./scripts/buildFigmaTotCode/run.ts",
     "build:watch": "node ./node_modules/@useweb/compiler/build --watch --node --indexDtsDirPathFallback types",
     "test-figma-to-code": "ts-node-esm ./src/index.ts",
     "test-figma-to-code-cli": "npm run build && figma-to-code",
