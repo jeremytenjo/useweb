@@ -27,10 +27,24 @@ export default async function getFigmaToCodeConfig(
 ): Promise<any> {
   const allFigmaOptionsDefined =
     props.cliArgs.figmaNodeId && props.cliArgs.figmaFileId && props.cliArgs.figmaPageName
+  let figmaToCodeConfigFunction: any = undefined
 
-  const { default: figmaToCodeConfigFunction } = await import(
-    path.join(process.cwd(), props.cliArgs.config || 'figma-to-code.config.ts')
-  )
+  try {
+    const { default: tsConfig } = await import(
+      path.join(process.cwd(), props.cliArgs.config || 'figma-to-code.config.ts')
+    )
+    figmaToCodeConfigFunction = tsConfig
+  } catch (e) {
+    const { default: jsConfig } = await import(
+      path.join(process.cwd(), props.cliArgs.config || 'figma-to-code.config.js')
+    )
+    figmaToCodeConfigFunction = jsConfig
+  }
+
+  if (!figmaToCodeConfigFunction) {
+    throw new Error('figma-to-code.config.(ts|js)')
+  }
+
   const figmaToCodeConfig: FigmaToCodeConfigProps = await figmaToCodeConfigFunction()
 
   if (allFigmaOptionsDefined) {
