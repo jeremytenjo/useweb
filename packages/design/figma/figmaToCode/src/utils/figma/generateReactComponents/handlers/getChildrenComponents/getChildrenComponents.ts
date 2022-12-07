@@ -124,7 +124,7 @@ export default async function getChildrenComponents(props: GetChildrenComponents
 
           localComps += `
   const ${textName} = () => {
-    return <UsewebText text={"${textContent}"} sx={${childStyles.string}} />
+    return <UsewebText text={${'`'}${textContent}${'`'}} sx={${childStyles.string}} />
   }
   `
           comp += `<${textName} />`
