@@ -7,6 +7,7 @@ type FigmaNodeProps = {
     blendMode?: string
     type?: string
     color?: FigmaColorProps
+    imageRef: string
   }[]
   layoutPositioning: string
   layoutMode: 'HORIZONTAL' | 'VERTICAL'
