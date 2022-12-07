@@ -155,10 +155,10 @@ export default async function getChildrenComponents(props: GetChildrenComponents
         '& img': ${childStyles.string}
       }}> 
       <UsewebImage src='${imageUrl}'  width={${childStyles?.raw?.width.replace(
-              'px',
+              /(px|%)/,
               '',
             )}} height={${childStyles?.raw?.height.replace(
-              'px',
+              /(px|%)/,
               '',
             )}} alt='${uniqueName}' unoptimized />
     </Box>
