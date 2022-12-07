@@ -74,6 +74,8 @@ export default async function getFigmaToCodeConfig(
     figmaToCodeConfig.figmaPageName = enquireResult.figmaPageName
     figmaToCodeConfig.filterRootFigmaNodes = ({ figmaNode }) =>
       figmaNode.id === enquireResult.figmaNodeId.replace('%3A', ':')
+    figmaToCodeConfig.overwrite = true
+
     return figmaToCodeConfig
   }
 
