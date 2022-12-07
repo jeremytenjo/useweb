@@ -117,6 +117,12 @@ export default async function getComponentStyles(
       if (styleValue === 'SPACE_BETWEEN') {
         componentStyles.justifyContent = 'space-between'
       }
+
+      if (props.figmaNode.layoutMode === 'HORIZONTAL') {
+        if (styleValue === 'CENTER') {
+          componentStyles.justifyContent = 'center'
+        }
+      }
     }
 
     if (key.includes('padding')) {
