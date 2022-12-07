@@ -56,7 +56,7 @@ const ReactangleImage = () => {
       }}
     >
       <UsewebImage
-        src='https://s3-alpha-sig.figma.com/img/0cc3/8b65/7eef3b04ece586b2b549f56c820843ab?Expires=1670198400&Signature=EXJq2cn2kg1plxQUJL5PfFbuNidgZlTcvG3LY5eSEVwXDLTS7gkj26GRhOblpf7INaZ1XpySYBtzrErA5s8CEIUUs1z0ZdgPZzQiVlKv8Kj~4YM6RZyfbKPYTlKpskS206eNjwr9GboYHnmPOzXl5EjDBFlRHOxkDOPcQWXtYOzTvY~jj71s3qS7vnhy~aP4gPlVKSb1Nzy7ug~KNd44BS6-q3bA06VL0HN-KATlOi6dAKLbpl~yprnW730aX4xLCAf9BRXrK0YBl~OLfH0n5sQllWYDTUMaOoI15yGtv8uikYVsCfuA4w7qmrRoSKUoL31fRLSgwnuoXpECfLishQ__&Key-Pair-Id=APKAINTVSUGEWH5XD5UA'
+        src='https://s3-alpha-sig.figma.com/img/0cc3/8b65/7eef3b04ece586b2b549f56c820843ab?Expires=1671408000&Signature=UUv1uAjj1ORHlKHJ7g9d7SFD2qPpe3GYZVkKRjg~ZrGQf8dH4~twOXl-KfctOpqpK3iaSb6dDZINUdf~EMYnmOF2mJBO5htutymayBTIs0g6wcfQwPck5CG2wHVXZ9qFNBuMO-cjXgwnFhqqkkrvGdnUFKzEUad37nbWoQH~Li7tPG6LXMWPo26zNAVj7U3aneXbuZzKqxno9c2mGHHqEi-1FiaVFwB5H85YpHUk2AyHPHSJT9wprLpjeKhDNqoTMXQvFcft2UPJoDfpITSBXP7DGUycAe3FhJOMqYrUuSeplTDfQsZlfcwMZxwTKm9iu-Ce6rKkR500LyKc-Wz8ZA__&Key-Pair-Id=APKAINTVSUGEWH5XD5UA'
         width={318}
         height={143}
         alt='ReactangleImage'

@@ -40,6 +40,7 @@ module.exports = [
   '../../packages/dataDisplay/IconSpecial/ShareButton/stories/sb.stories.tsx',
   '../../packages/dates/calendar/stories/sb.stories.tsx',
   '../../packages/design/figma/figmaToCode/generatedComponents/components/ComponentChildrenComponentInstance/stories/ComponentChildrenComponentInstance.stories.tsx',
+  '../../packages/design/figma/figmaToCode/generatedComponents/components/CreatorDeliverYoutubeVideoLink/stories/CreatorDeliverYoutubeVideoLink.stories.tsx',
   '../../packages/design/figma/figmaToCode/generatedComponents/components/Dropdown/stories/Dropdown.stories.tsx',
   '../../packages/design/figma/figmaToCode/generatedComponents/components/LogIn/stories/LogIn.stories.tsx',
   '../../packages/design/figma/figmaToCode/generatedComponents/components/Menu/stories/Menu.stories.tsx',
