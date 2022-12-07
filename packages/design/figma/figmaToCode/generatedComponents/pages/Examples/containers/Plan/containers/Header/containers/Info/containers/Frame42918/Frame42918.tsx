@@ -57,6 +57,7 @@ const Line3763 = () => {
         height: '13.86px',
         borderWidth: '0.8661971092224121px',
         borderStyle: 'solid',
+        borderColor: 'rgba(60, 67, 83, 1)',
       }}
     ></Box>
   )
@@ -69,6 +70,7 @@ const IntroText = () => {
         color: 'rgba(255, 255, 255, 1)',
         borderWidth: '0px',
         borderStyle: 'solid',
+        borderColor: 'rgba(172, 180, 195, 1)',
         fontWeight: 400,
         fontSize: 13.859153747558594,
         fontFamily: 'Poppins',

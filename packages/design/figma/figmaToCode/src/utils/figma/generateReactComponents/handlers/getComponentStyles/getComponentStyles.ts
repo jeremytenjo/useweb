@@ -82,6 +82,10 @@ export default async function getComponentStyles(
           componentStyles.borderWidth = `${props.figmaNode?.strokeWeight || 0}px`
           componentStyles.borderStyle = `solid`
 
+          if (!props.figmaNode?.individualStrokeWeights) {
+            componentStyles.borderColor = borderColor
+          }
+
           if (
             props.figmaNode?.individualStrokeWeights?.top &&
             props.figmaNode?.individualStrokeWeights?.top !== 0

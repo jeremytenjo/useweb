@@ -2,13 +2,22 @@ import React from 'react'
 import Box from '@useweb/ui/Box'
 import UsewebText from '@useweb/ui/Text'
 
-import VuesaxLinearEye from './containers/VuesaxLinearEye/VuesaxLinearEye'
+import EyeIcon from '../../../../../../../../icons/Eye/Eye'
 
 export default function Placeholder() {
   return (
     <Wrapper>
       <Placeholder0Text />
-      <VuesaxLinearEye />
+      <EyeIcon
+        sx={{
+          width: '13.05px',
+          height: '11.03px',
+          borderWidth: '0.9999999403953552px',
+          borderStyle: 'solid',
+          borderColor: 'rgba(144, 144, 144, 1)',
+        }}
+        viewBox='0 0 13.04669189453125 11.033447265625'
+      />
     </Wrapper>
   )
 }
@@ -20,11 +29,12 @@ const Wrapper = ({ children }) => {
       sx={{
         display: 'grid',
         width: '100%',
-        height: '44px',
+        height: '42px',
         color: 'rgba(255, 255, 255, 1)',
         backgroundColor: 'rgba(255, 255, 255, 1)',
         borderWidth: '1px',
         borderStyle: 'solid',
+        borderColor: 'rgba(144, 144, 144, 1)',
         borderRadius: '8px',
         gridAutoFlow: 'column',
         alignItems: 'center',

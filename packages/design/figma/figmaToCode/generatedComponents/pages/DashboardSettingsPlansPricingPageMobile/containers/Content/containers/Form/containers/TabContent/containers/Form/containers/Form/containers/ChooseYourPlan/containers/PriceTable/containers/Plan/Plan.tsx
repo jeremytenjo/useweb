@@ -49,6 +49,7 @@ const Line253 = () => {
         height: '0px',
         borderWidth: '0.8661971092224121px',
         borderStyle: 'solid',
+        borderColor: 'rgba(231, 234, 238, 1)',
       }}
     ></Box>
   )
