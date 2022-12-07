@@ -11,7 +11,7 @@ export default function getLinearGradientFromStroke(
   let css = `linear-gradient(red, red), linear-gradient(to right, `
 
   props.gradientStops.forEach((fill, index) => {
-    const rgba = getRgbaFromObject(fill.color)
+    const rgba = getRgbaFromObject({ figmaColor: fill.color })
 
     if (index > 0) css += ` `
     css += `${rgba.css}`

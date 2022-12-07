@@ -77,7 +77,7 @@ export default async function getComponentStyles(
     if (key === 'strokes') {
       styleValue.forEach((fillStyle) => {
         if (fillStyle.type === 'SOLID') {
-          const borderColor = getRgbaFromObject(fillStyle.color).css
+          const borderColor = getRgbaFromObject({ figmaColor: fillStyle.color }).css
 
           componentStyles.borderWidth = `${props.figmaNode?.strokeWeight || 0}px`
           componentStyles.borderStyle = `solid`
@@ -177,7 +177,7 @@ export default async function getComponentStyles(
     }
 
     if (key.includes('backgroundColor')) {
-      componentStyles.backgroundColor = getRgbaFromObject(styleValue).css
+      componentStyles.backgroundColor = getRgbaFromObject({ figmaColor: styleValue }).css
     }
 
     if (key.includes('effects')) {
@@ -204,7 +204,7 @@ export default async function getComponentStyles(
       await Promise.all(
         styleValue.map(async (fillStyle) => {
           if (fillStyle.color) {
-            componentStyles.color = getRgbaFromObject(fillStyle.color).css
+            componentStyles.color = getRgbaFromObject({ figmaColor: fillStyle.color }).css
           }
 
           if (isShape || isContainer) {
@@ -216,7 +216,9 @@ export default async function getComponentStyles(
             }
 
             if (fillStyle.type === 'SOLID') {
-              componentStyles.backgroundColor = getRgbaFromObject(fillStyle.color).css
+              componentStyles.backgroundColor = getRgbaFromObject({
+                figmaColor: fillStyle.color,
+              }).css
             }
           }
 

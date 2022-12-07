@@ -26,7 +26,7 @@ export default function getDropShadow(props: GetDropShadowProps) {
     .map((e) => {
       const shadow = `${e.offset.x || 0}px ${e.offset.y || 0}px ${e.radius || 0}px ${
         e.spread || 0
-      }px ${getRgbaFromObject(e.color).css}`
+      }px ${getRgbaFromObject({ figmaColor: e.color }).css}`
       return shadow
     })
     .join(',')

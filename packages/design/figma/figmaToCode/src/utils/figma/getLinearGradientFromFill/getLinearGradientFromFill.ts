@@ -12,7 +12,7 @@ export default function getLinearGradientFromFill(props: GetLinearGradientFromFi
   let css = `linear-gradient(${deg}, `
 
   props.gradientStops.forEach((fill, index) => {
-    const rgba = getRgbaFromObject(fill.color)
+    const rgba = getRgbaFromObject({ figmaColor: fill.color })
     const pos = Math.round(fill.position * 100 * 100) / 100
 
     if (index > 0) css += ` `
