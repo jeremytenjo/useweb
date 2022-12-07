@@ -2,13 +2,16 @@ import React from 'react'
 import Box from '@useweb/ui/Box'
 import UsewebText from '@useweb/ui/Text'
 
-import VuesaxBoldTickCircle from './containers/VuesaxBoldTickCircle/VuesaxBoldTickCircle'
+import CheckIcon from '../../../../../../../../icons/Check/Check'
 
 export default function Placeholder() {
   return (
     <Wrapper>
       <Placeholder0Text />
-      <VuesaxBoldTickCircle />
+      <CheckIcon
+        sx={{ width: '13.33px', height: '13.33px', color: 'rgba(100, 198, 97, 1)' }}
+        viewBox='0 0 13.33331298828125 13.333251953125'
+      />
     </Wrapper>
   )
 }
@@ -20,11 +23,12 @@ const Wrapper = ({ children }) => {
       sx={{
         display: 'grid',
         width: '100%',
-        height: '44px',
+        height: '42px',
         color: 'rgba(255, 255, 255, 1)',
         backgroundColor: 'rgba(255, 255, 255, 1)',
         borderWidth: '1px',
         borderStyle: 'solid',
+        borderColor: 'rgba(100, 198, 97, 1)',
         borderRadius: '8px',
         gridAutoFlow: 'column',
         alignItems: 'center',

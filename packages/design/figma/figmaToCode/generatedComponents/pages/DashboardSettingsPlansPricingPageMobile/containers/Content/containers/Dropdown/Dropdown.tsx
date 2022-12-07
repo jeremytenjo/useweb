@@ -14,6 +14,7 @@ export default function Dropdown() {
           height: '5.03px',
           borderWidth: '1.6759357452392578px',
           borderStyle: 'solid',
+          borderColor: 'rgba(255, 255, 255, 1)',
         }}
         viewBox='0 0 10.055610656738281 5.02783203125'
       />

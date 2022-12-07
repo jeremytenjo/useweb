@@ -23,6 +23,7 @@ const Wrapper = ({ children }) => {
         backgroundColor: 'rgba(255, 255, 255, 1)',
         borderWidth: '2px',
         borderStyle: 'solid',
+        borderColor: 'rgba(146, 95, 240, 1)',
         borderRadius: '6px',
         gridAutoFlow: 'column',
         alignItems: 'center',

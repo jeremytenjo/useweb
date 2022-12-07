@@ -43,6 +43,7 @@ const Image = () => {
           height: '80px',
           borderWidth: '3px',
           borderStyle: 'solid',
+          borderColor: 'rgba(62, 102, 223, 1)',
           borderRadius: '200px',
         },
       }}

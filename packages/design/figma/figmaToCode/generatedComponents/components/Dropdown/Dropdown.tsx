@@ -14,6 +14,7 @@ export default function Dropdown() {
           height: '7.92px',
           borderWidth: '0.7500001192092896px',
           borderStyle: 'solid',
+          borderColor: 'rgba(41, 41, 41, 1)',
         }}
         viewBox='0 0 3.5487060546875 7.919921875'
       />
@@ -33,6 +34,7 @@ const Wrapper = ({ children }) => {
         backgroundColor: 'rgba(134, 219, 255, 1)',
         borderWidth: '0.5px',
         borderStyle: 'solid',
+        borderColor: 'rgba(230, 230, 230, 1)',
         borderRadius: '5px',
         gridAutoFlow: 'column',
         alignItems: 'center',
