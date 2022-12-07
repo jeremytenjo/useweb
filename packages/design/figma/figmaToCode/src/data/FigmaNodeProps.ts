@@ -3,7 +3,11 @@ type FigmaNodeProps = {
   id: string
   name: string
   children: FigmaNodeProps[]
-  fills: any[]
+  fills: {
+    blendMode?: string
+    type?: string
+    color?: FigmaColorProps
+  }[]
   layoutPositioning: string
   layoutMode: 'HORIZONTAL' | 'VERTICAL'
   primaryAxisAlignItems: 'MIN' | 'CENTER' | 'MAX' | 'SPACE_BETWEEN'
@@ -40,5 +44,7 @@ type FigmaNodeProps = {
     | 'COMPONENT'
     | 'COMPONENT_SET'
 }
+
+export type FigmaColorProps = { r: number; g: number; b: number; a: number }
 
 export default FigmaNodeProps

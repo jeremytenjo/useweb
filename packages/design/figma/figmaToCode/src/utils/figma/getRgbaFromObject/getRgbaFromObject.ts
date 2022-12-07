@@ -1,10 +1,14 @@
-export type GetRgbaFromObjectProps = { r: number; g: number; b: number; a: number }
+import { type FigmaColorProps } from '../../../data/FigmaNodeProps.js'
+
+export type GetRgbaFromObjectProps = { figmaColor: FigmaColorProps }
 
 export default function getRgbaFromObject(props: GetRgbaFromObjectProps) {
   const getrgbacssvalue = (value) => Math.round(value * 255)
-  const rgba = `${getrgbacssvalue(props.r)}, ${getrgbacssvalue(
-    props.g,
-  )}, ${getrgbacssvalue(props.b)}, ${Math.ceil(props.a * 100) / 100}`
+  const rgba = `${getrgbacssvalue(props.figmaColor.r)}, ${getrgbacssvalue(
+    props.figmaColor.g,
+  )}, ${getrgbacssvalue(props.figmaColor.b)}, ${
+    Math.ceil(props.figmaColor.a * 100) / 100
+  }`
 
   const css = `rgba(${rgba})`
 

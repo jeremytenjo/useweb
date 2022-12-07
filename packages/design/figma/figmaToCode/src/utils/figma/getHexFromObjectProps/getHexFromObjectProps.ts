@@ -4,10 +4,12 @@ import getRgbaFromObject, {
   type GetRgbaFromObjectProps,
 } from '../getRgbaFromObject/getRgbaFromObject.js'
 
-export type GetHexFromObjectPropsProps = GetRgbaFromObjectProps
+export type GetHexFromObjectPropsProps = {
+  rgba: GetRgbaFromObjectProps['figmaColor']
+}
 
 export default function getHexFromObjectProps(props: GetHexFromObjectPropsProps) {
-  const rgba = getRgbaFromObject(props)
+  const rgba = getRgbaFromObject({ figmaColor: props.rgba })
   const hex = rgbHex(rgba.css)
   const css = `#${hex}`
 
