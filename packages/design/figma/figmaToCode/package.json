@@ -16,9 +16,9 @@
     "build:watch": "node ./node_modules/@useweb/compiler/build --watch --node --indexDtsDirPathFallback types",
     "test-figma-to-code": "ts-node-esm ./src/index.ts",
     "test-figma-to-code-cli": "npm run build && figma-to-code",
-    "test-figma-to-code-cli:figma-node-id": "npm run build && figma-to-code --figmaNodeId 150%3A169",
-    "test-figma-to-code-cli:enquire": "npm run build && figma-to-code --enquire",
-    "test-figma-to-code-cli:args": "npm run build && figma-to-code --figmaNodeId 399%3A5724 --figmaFileId RtKeMMXoXeIytVrKIFhD5z --figmaPageName Page1",
+    "test-figma-to-code:figma-node-id": "ts-node-esm ./src/index.ts --figmaNodeId 499%3A296",
+    "test-figma-to-code:enquire": "ts-node-esm ./src/index.ts --enquire",
+    "test-figma-to-code:args": "ts-node-esm ./src/index.ts --figmaNodeId 399%3A5724 --figmaFileId RtKeMMXoXeIytVrKIFhD5z --figmaPageName Page1",
     "deploy": "npm run build && npm publish --access public"
   },
   "devDependencies": {
