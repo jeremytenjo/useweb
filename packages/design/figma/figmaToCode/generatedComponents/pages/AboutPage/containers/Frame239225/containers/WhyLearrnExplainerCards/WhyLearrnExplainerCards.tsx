@@ -40,7 +40,7 @@ const Wrapper = ({ children }) => {
 const WhatTheySayAboutText = () => {
   return (
     <UsewebText
-      text={'Why learn with our courses?'}
+      text={`Why learn with our courses?`}
       sx={{
         color: 'rgba(0, 31, 69, 1)',
         fontWeight: 700,

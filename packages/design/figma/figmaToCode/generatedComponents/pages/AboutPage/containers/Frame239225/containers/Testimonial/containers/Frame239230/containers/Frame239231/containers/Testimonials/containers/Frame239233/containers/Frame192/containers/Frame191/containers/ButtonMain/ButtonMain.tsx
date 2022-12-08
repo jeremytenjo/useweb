@@ -42,7 +42,7 @@ const Wrapper = ({ children }) => {
 const NextText = () => {
   return (
     <UsewebText
-      text={'Next'}
+      text={`Next`}
       sx={{
         color: 'rgba(19, 50, 64, 1)',
         fontWeight: 600,

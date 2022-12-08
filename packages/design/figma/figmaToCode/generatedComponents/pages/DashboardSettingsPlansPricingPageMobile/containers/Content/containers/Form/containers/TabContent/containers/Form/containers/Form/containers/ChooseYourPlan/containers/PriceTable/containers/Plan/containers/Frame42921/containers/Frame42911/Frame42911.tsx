@@ -34,7 +34,7 @@ const Wrapper = ({ children }) => {
 const SupportSystemText = () => {
   return (
     <UsewebText
-      text={'1 Support System'}
+      text={`1 Support System`}
       sx={{
         color: 'rgba(0, 31, 69, 1)',
         fontWeight: 400,

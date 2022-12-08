@@ -37,7 +37,7 @@ const Wrapper = ({ children }) => {
 const DocsText = () => {
   return (
     <UsewebText
-      text={'Login'}
+      text={`Login`}
       sx={{
         color: 'rgba(255, 255, 255, 1)',
         fontWeight: 700,

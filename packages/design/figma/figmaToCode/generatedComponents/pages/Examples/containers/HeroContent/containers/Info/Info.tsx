@@ -35,7 +35,7 @@ const Wrapper = ({ children }) => {
 const TitleText = () => {
   return (
     <UsewebText
-      text={'Learn to CreateRoblox games'}
+      text={`Learn to CreateRoblox games`}
       sx={{
         color: 'rgba(255, 255, 255, 1)',
         fontWeight: 100,
@@ -51,9 +51,7 @@ const TitleText = () => {
 const DescriptionText = () => {
   return (
     <UsewebText
-      text={
-        'Start your game design journey with interactive and engaging courses. Taught by developers, for developers'
-      }
+      text={`Start your game design journey with interactive and engaging courses. Taught by developers, for developers`}
       sx={{
         color: 'rgba(255, 255, 255, 1)',
         fontWeight: 400,

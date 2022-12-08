@@ -48,7 +48,7 @@ const Wrapper = ({ children }) => {
 const Placeholder0Text = () => {
   return (
     <UsewebText
-      text={'hola@soytian.tech'}
+      text={`hola@soytian.tech`}
       sx={{
         color: 'rgba(144, 144, 144, 1)',
         fontWeight: 400,

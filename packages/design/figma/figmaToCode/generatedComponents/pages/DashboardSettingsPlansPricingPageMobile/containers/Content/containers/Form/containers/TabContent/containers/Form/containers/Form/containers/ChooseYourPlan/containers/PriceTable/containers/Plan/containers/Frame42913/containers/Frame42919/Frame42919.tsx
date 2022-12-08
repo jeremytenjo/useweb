@@ -34,9 +34,7 @@ const Wrapper = ({ children }) => {
 const ForMostBusinessesText = () => {
   return (
     <UsewebText
-      text={
-        'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Mauris nulla tellus'
-      }
+      text={`Lorem ipsum dolor sit amet, consectetur adipiscing elit. Mauris nulla tellus`}
       sx={{
         width: '100%',
         color: 'rgba(60, 67, 83, 1)',

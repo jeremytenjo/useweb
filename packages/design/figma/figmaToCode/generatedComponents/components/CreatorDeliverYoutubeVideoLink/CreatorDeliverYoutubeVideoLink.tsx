@@ -37,7 +37,7 @@ const Wrapper = ({ children }) => {
 const SendYouTubeVideoLinkText = () => {
   return (
     <UsewebText
-      text={'Send YouTube video link'}
+      text={`Send YouTube video link`}
       sx={{
         color: 'rgba(94, 94, 94, 1)',
         fontWeight: 700,
@@ -53,7 +53,7 @@ const SendYouTubeVideoLinkText = () => {
 const Mar31203PmText = () => {
   return (
     <UsewebText
-      text={'Mar 31, 2:03 pm'}
+      text={`Mar 31, 2:03 pm`}
       sx={{
         color: 'rgba(94, 94, 94, 1)',
         fontWeight: 400,

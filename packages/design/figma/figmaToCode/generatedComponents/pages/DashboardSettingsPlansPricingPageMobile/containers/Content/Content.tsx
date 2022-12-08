@@ -40,7 +40,7 @@ const Wrapper = ({ children }) => {
 const SettingsText = () => {
   return (
     <UsewebText
-      text={'Settings'}
+      text={`Settings`}
       sx={{
         color: 'rgba(255, 255, 255, 1)',
         fontWeight: 700,

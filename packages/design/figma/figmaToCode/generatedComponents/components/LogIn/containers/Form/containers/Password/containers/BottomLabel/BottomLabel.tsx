@@ -35,7 +35,7 @@ const Wrapper = ({ children }) => {
 const HelperTextText = () => {
   return (
     <UsewebText
-      text={'Forgot your password'}
+      text={`Forgot your password`}
       sx={{
         color: 'rgba(0, 0, 0, 1)',
         fontWeight: 300,

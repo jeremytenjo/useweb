@@ -22,7 +22,7 @@ export const LogIn = {
           assets={[
             {
               width: 0,
-              url: "https://figma-alpha-api.s3.us-west-2.amazonaws.com/images/9c984255-2ee5-4ee4-b24b-2ed340be66dc",
+              url: "https://figma-alpha-api.s3.us-west-2.amazonaws.com/images/2131a95e-db96-41aa-855d-f53f1a31b110",
             },
           ]}
         />

@@ -40,7 +40,7 @@ const Wrapper = ({ children }) => {
 const TitleText = () => {
   return (
     <UsewebText
-      text={'Other'}
+      text={`Other`}
       sx={{
         color: 'rgba(74, 85, 104, 1)',
         fontWeight: 600,

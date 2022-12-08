@@ -34,7 +34,7 @@ const Wrapper = ({ children }) => {
 const StudentsText = () => {
   return (
     <UsewebText
-      text={'200 Students'}
+      text={`200 Students`}
       sx={{
         color: 'rgba(0, 31, 69, 1)',
         fontWeight: 400,

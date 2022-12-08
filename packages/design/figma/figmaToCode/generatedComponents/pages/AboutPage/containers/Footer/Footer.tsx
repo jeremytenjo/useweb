@@ -44,7 +44,7 @@ const Wrapper = ({ children }) => {
 const SplitBrickAcademyAllText = () => {
   return (
     <UsewebText
-      text={'@ 2022 SplitBrick Academy . All rights reserved.'}
+      text={`@ 2022 SplitBrick Academy . All rights reserved.`}
       sx={{
         color: 'rgba(255, 255, 255, 1)',
         fontWeight: 400,

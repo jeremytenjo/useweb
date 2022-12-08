@@ -34,7 +34,7 @@ const Wrapper = ({ children }) => {
 const PrioritySupportText = () => {
   return (
     <UsewebText
-      text={'Priority Support'}
+      text={`Priority Support`}
       sx={{
         color: 'rgba(0, 31, 69, 1)',
         fontWeight: 400,

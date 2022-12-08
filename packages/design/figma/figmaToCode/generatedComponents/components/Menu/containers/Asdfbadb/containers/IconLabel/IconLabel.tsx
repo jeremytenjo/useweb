@@ -36,7 +36,7 @@ const Wrapper = ({ children }) => {
 const MenuItemText = () => {
   return (
     <UsewebText
-      text={'Menu item'}
+      text={`Menu item`}
       sx={{
         color: 'rgba(100, 100, 100, 1)',
         fontWeight: 400,

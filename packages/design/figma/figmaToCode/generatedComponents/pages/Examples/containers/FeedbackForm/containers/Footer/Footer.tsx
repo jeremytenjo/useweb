@@ -38,7 +38,7 @@ const Wrapper = ({ children }) => {
 const WidgetByFirstClassFeText = () => {
   return (
     <UsewebText
-      text={'Widget by First Class Feedback'}
+      text={`Widget by First Class Feedback`}
       sx={{
         color: 'rgba(0, 0, 0, 1)',
         fontWeight: 400,

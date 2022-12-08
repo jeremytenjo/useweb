@@ -35,7 +35,7 @@ const Wrapper = ({ children }) => {
 const Text = () => {
   return (
     <UsewebText
-      text={'$19.99'}
+      text={`$19.99`}
       sx={{
         color: 'rgba(255, 255, 255, 1)',
         fontWeight: 700,
@@ -65,7 +65,7 @@ const Line3763 = () => {
 const IntroText = () => {
   return (
     <UsewebText
-      text={'Month'}
+      text={`Month`}
       sx={{
         color: 'rgba(255, 255, 255, 1)',
         borderWidth: '0px',

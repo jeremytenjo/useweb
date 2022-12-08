@@ -54,7 +54,7 @@ const Wrapper = ({ children }) => {
 const Dropdown0Text = () => {
   return (
     <UsewebText
-      text={'Dropdown'}
+      text={`Dropdown`}
       sx={{
         color: 'rgba(41, 41, 41, 1)',
         fontWeight: 400,

@@ -39,7 +39,7 @@ const Wrapper = ({ children }) => {
 const Text = () => {
   return (
     <UsewebText
-      text={'0'}
+      text={`0`}
       sx={{
         color: 'rgba(0, 0, 0, 1)',
         fontWeight: 400,
@@ -55,7 +55,7 @@ const Text = () => {
 const FfffffText = () => {
   return (
     <UsewebText
-      text={'#FFFFFF'}
+      text={`#FFFFFF`}
       sx={{
         color: 'rgba(0, 0, 0, 1)',
         fontWeight: 400,

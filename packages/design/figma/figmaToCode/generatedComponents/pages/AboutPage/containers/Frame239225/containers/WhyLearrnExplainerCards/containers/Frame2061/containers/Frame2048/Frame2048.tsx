@@ -67,7 +67,7 @@ const Rectangle703 = () => {
 const LearnText = () => {
   return (
     <UsewebText
-      text={'Learn'}
+      text={`Learn`}
       sx={{
         color: 'rgba(24, 45, 153, 1)',
         fontWeight: 700,
@@ -83,7 +83,7 @@ const LearnText = () => {
 const PlayAnEngagingGameToText = () => {
   return (
     <UsewebText
-      text={'Play an engaging gameto get you excited to create!'}
+      text={`Play an engaging gameto get you excited to create!`}
       sx={{
         color: 'rgba(124, 123, 144, 1)',
         fontWeight: 600,

@@ -33,7 +33,7 @@ const Wrapper = ({ children }) => {
 const CompanyText = () => {
   return (
     <UsewebText
-      text={'Company'}
+      text={`Company`}
       sx={{
         color: 'rgba(255, 255, 255, 1)',
         fontWeight: 700,
@@ -49,7 +49,7 @@ const CompanyText = () => {
 const PrivacyPolicyText = () => {
   return (
     <UsewebText
-      text={'Privacy Policy'}
+      text={`Privacy Policy`}
       sx={{
         color: 'rgba(255, 255, 255, 1)',
         fontWeight: 400,
@@ -65,7 +65,7 @@ const PrivacyPolicyText = () => {
 const TermsText = () => {
   return (
     <UsewebText
-      text={'Terms'}
+      text={`Terms`}
       sx={{
         color: 'rgba(255, 255, 255, 1)',
         fontWeight: 400,
@@ -81,7 +81,7 @@ const TermsText = () => {
 const AboutText = () => {
   return (
     <UsewebText
-      text={'About'}
+      text={`About`}
       sx={{
         color: 'rgba(255, 255, 255, 1)',
         fontWeight: 400,

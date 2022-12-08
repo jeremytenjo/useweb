@@ -41,7 +41,7 @@ const Wrapper = ({ children }) => {
 const LabelText = () => {
   return (
     <UsewebText
-      text={'Dashboard'}
+      text={`Dashboard`}
       sx={{
         color: 'rgba(0, 31, 69, 1)',
         fontWeight: 500,

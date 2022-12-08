@@ -31,7 +31,7 @@ const Wrapper = ({ children }) => {
 const EstherHillsText = () => {
   return (
     <UsewebText
-      text={'Emma Willa'}
+      text={`Emma Willa`}
       sx={{
         color: 'rgba(24, 45, 153, 1)',
         fontWeight: 800,

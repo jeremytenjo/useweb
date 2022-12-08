@@ -32,7 +32,7 @@ const Wrapper = ({ children }) => {
 const OurCustomerFeedbackText = () => {
   return (
     <UsewebText
-      text={'Our Customer Feedback'}
+      text={`Our Customer Feedback`}
       sx={{
         color: 'rgba(0, 31, 69, 1)',
         fontWeight: 700,
@@ -48,7 +48,7 @@ const OurCustomerFeedbackText = () => {
 const DonTTakeOurWordForItText = () => {
   return (
     <UsewebText
-      text={'Dont take our word for it. Trust our customers'}
+      text={`Dont take our word for it. Trust our customers`}
       sx={{
         color: 'rgba(0, 31, 69, 1)',
         fontWeight: 400,

@@ -41,7 +41,7 @@ const Wrapper = ({ children }) => {
 const Button0Text = () => {
   return (
     <UsewebText
-      text={'Start your Journey'}
+      text={`Start your Journey`}
       sx={{
         color: 'rgba(255, 255, 255, 1)',
         fontWeight: 500,

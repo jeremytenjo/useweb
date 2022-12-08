@@ -31,7 +31,7 @@ const Wrapper = ({ children }) => {
 const YouAreCurrentlyOnTheText = () => {
   return (
     <UsewebText
-      text={'You are currently on the Individual plan'}
+      text={`You are currently on the Individual plan`}
       sx={{
         color: 'rgba(255, 255, 255, 1)',
         fontWeight: 700,

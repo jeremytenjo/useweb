@@ -38,7 +38,7 @@ const Wrapper = ({ children }) => {
 const Label0Text = () => {
   return (
     <UsewebText
-      text={'Password'}
+      text={`Password`}
       sx={{
         color: 'rgba(41, 41, 41, 1)',
         fontWeight: 400,
@@ -54,7 +54,7 @@ const Label0Text = () => {
 const MandatoryText = () => {
   return (
     <UsewebText
-      text={'Mandatory'}
+      text={`Mandatory`}
       sx={{
         color: 'rgba(12, 8, 8, 1)',
         fontWeight: 400,

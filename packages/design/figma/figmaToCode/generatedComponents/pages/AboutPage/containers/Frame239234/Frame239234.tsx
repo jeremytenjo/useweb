@@ -34,7 +34,7 @@ const Wrapper = ({ children }) => {
 const WhatTheySayAboutText = () => {
   return (
     <UsewebText
-      text={'About Us'}
+      text={`About Us`}
       sx={{
         color: 'rgba(0, 31, 69, 1)',
         fontWeight: 700,
@@ -50,7 +50,7 @@ const WhatTheySayAboutText = () => {
 const WeReOnAMissionToDeliText = () => {
   return (
     <UsewebText
-      text={'Were on a mission to deliver engaging, curated courses.'}
+      text={`Were on a mission to deliver engaging, curated courses.`}
       sx={{
         color: 'rgba(0, 0, 0, 1)',
         fontWeight: 700,

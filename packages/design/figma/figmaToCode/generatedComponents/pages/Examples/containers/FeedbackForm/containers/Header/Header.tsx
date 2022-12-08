@@ -53,7 +53,7 @@ const Wrapper = ({ children }) => {
 const WhatSOnYourMindText = () => {
   return (
     <UsewebText
-      text={"What's on your mind?"}
+      text={`What's on your mind?`}
       sx={{
         color: 'rgba(26, 32, 44, 1)',
         fontWeight: 700,

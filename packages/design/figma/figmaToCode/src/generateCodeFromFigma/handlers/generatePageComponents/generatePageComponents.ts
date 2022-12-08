@@ -13,7 +13,8 @@ export default async function generatePageComponents(props: GenerateComponentsPr
   const figmaPageComponents = props.globalData.rootFigmaNode.children.filter((child) => {
     return (
       !props.globalData.allComponentsInFigmaPage.some((c) => c.id === child.id) &&
-      child.type !== 'COMPONENT_SET'
+      child.type !== 'COMPONENT_SET' &&
+      child.type !== 'TEXT'
     )
   })
 

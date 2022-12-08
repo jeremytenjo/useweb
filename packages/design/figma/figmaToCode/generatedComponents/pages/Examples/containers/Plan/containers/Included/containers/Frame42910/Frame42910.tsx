@@ -36,7 +36,7 @@ const Wrapper = ({ children }) => {
 const PdfAccessSosmedText = () => {
   return (
     <UsewebText
-      text={'2 PDF Access Sosmed'}
+      text={`2 PDF Access Sosmed`}
       sx={{
         color: 'rgba(246, 247, 249, 1)',
         fontWeight: 400,

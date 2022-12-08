@@ -41,7 +41,7 @@ const Wrapper = ({ children }) => {
 const Button0Text = () => {
   return (
     <UsewebText
-      text={'Choose Plan'}
+      text={`Choose Plan`}
       sx={{
         color: 'rgba(0, 31, 69, 1)',
         fontWeight: 500,

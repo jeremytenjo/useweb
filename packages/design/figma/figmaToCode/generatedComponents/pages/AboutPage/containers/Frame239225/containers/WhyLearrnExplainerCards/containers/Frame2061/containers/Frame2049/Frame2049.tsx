@@ -67,7 +67,7 @@ const Rectangle707 = () => {
 const CreateText = () => {
   return (
     <UsewebText
-      text={'Create'}
+      text={`Create`}
       sx={{
         color: 'rgba(24, 45, 153, 1)',
         fontWeight: 700,
@@ -83,7 +83,7 @@ const CreateText = () => {
 const LearnHowToBuildAndCoText = () => {
   return (
     <UsewebText
-      text={'Learn how to build and code the game.'}
+      text={`Learn how to build and code the game.`}
       sx={{
         color: 'rgba(124, 123, 144, 1)',
         fontWeight: 600,

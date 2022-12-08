@@ -67,7 +67,7 @@ const Rectangle705 = () => {
 const GrowText = () => {
   return (
     <UsewebText
-      text={'Grow'}
+      text={`Grow`}
       sx={{
         color: 'rgba(24, 45, 153, 1)',
         fontWeight: 700,
@@ -83,7 +83,7 @@ const GrowText = () => {
 const LearnHowToAdvertiseAText = () => {
   return (
     <UsewebText
-      text={'Learn how to advertise and market your game to get players!'}
+      text={`Learn how to advertise and market your game to get players!`}
       sx={{
         color: 'rgba(124, 123, 144, 1)',
         fontWeight: 600,

@@ -38,7 +38,7 @@ const Wrapper = ({ children }) => {
 const HomeText = () => {
   return (
     <UsewebText
-      text={'Home'}
+      text={`Home`}
       sx={{
         color: 'rgba(255, 255, 255, 1)',
         fontWeight: 500,
@@ -54,7 +54,7 @@ const HomeText = () => {
 const PagesText = () => {
   return (
     <UsewebText
-      text={'About'}
+      text={`About`}
       sx={{
         color: 'rgba(255, 255, 255, 1)',
         fontWeight: 500,
@@ -70,7 +70,7 @@ const PagesText = () => {
 const Home2Text2 = () => {
   return (
     <UsewebText
-      text={'Student Games'}
+      text={`Student Games`}
       sx={{
         color: 'rgba(255, 255, 255, 1)',
         fontWeight: 500,
@@ -86,7 +86,7 @@ const Home2Text2 = () => {
 const LandingsText = () => {
   return (
     <UsewebText
-      text={'Pricing'}
+      text={`Pricing`}
       sx={{
         color: 'rgba(255, 255, 255, 1)',
         fontWeight: 500,
@@ -102,7 +102,7 @@ const LandingsText = () => {
 const DocsText = () => {
   return (
     <UsewebText
-      text={'Support'}
+      text={`Support`}
       sx={{
         color: 'rgba(255, 255, 255, 1)',
         fontWeight: 500,
