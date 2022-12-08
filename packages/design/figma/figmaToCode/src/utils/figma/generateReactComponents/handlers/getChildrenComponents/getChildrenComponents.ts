@@ -39,11 +39,11 @@ export default async function getChildrenComponents(props: GetChildrenComponents
       const childNameUpper = changeCase.capitalCase(child.name).replace(/\s/g, '')
       const childName = `${childNameUpper}${isIcon ? 'Icon' : ''}`
       const isContainerWithChildren = Boolean(child?.children?.length)
-
-      const uniqueName =
+      const isRepeatedComponent =
         importedItems.includes(childName) || childName === props.wrapperName
-          ? `${childName + index}`.replace(/-/g, '')
-          : childName
+      const uniqueName = isRepeatedComponent
+        ? `${childName + index}`.replace(/-/g, '')
+        : childName
 
       importedItems.push(uniqueName)
 
@@ -77,14 +77,19 @@ export default async function getChildrenComponents(props: GetChildrenComponents
         !isIcon &&
         (child.type === 'COMPONENT' || child.type === 'INSTANCE')
       ) {
-        const outputPagesDir = props.componentFilePath
-        const commonComponentPath = `${props.globalData.userOptions.outputComponentsDir}/${childName}/${childName}`
-        const commonComponentImportPath = path
-          .relative(outputPagesDir, commonComponentPath)
-          .replace('../', '')
-        localImports += `import ${uniqueName} from '${commonComponentImportPath}'\n`
-        comp += `<${uniqueName} />\n`
-        continue
+        if (isRepeatedComponent) {
+          comp += `<${childName} />\n`
+          continue
+        } else {
+          const outputPagesDir = props.componentFilePath
+          const commonComponentPath = `${props.globalData.userOptions.outputComponentsDir}/${childName}/${childName}`
+          const commonComponentImportPath = path
+            .relative(outputPagesDir, commonComponentPath)
+            .replace('../', '')
+          localImports += `import ${childName} from '${commonComponentImportPath}'\n`
+          comp += `<${childName} />\n`
+          continue
+        }
       }
 
       // Containers
