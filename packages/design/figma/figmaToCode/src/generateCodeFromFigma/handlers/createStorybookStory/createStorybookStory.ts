@@ -58,5 +58,6 @@ export default async function createStorybookStory(props: CreateStorybookStoryPr
     filePath: storyFilePath,
     fileContent: storyFileContent,
     overwrite: true,
+    noTimestamp: true,
   })
 }
