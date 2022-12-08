@@ -1,6 +1,6 @@
 {
   "name": "@useweb/ui-builder",
-  "version": "5.4.6",
+  "version": "6.0.0",
   "description": "UI components to speed up app development",
   "main": "index.js",
   "type": "module",
@@ -20,7 +20,7 @@
     "@useweb/ui-theme": "^2.2.0",
     "@useweb/use-event-listener": "^1.0.0",
     "embla-carousel-react": "^7.0.3",
-    "next": "^12.0.0",
+    "next": "^13.0.0",
     "react": "^18.0.0",
     "react-dom": "^18.0.0",
     "react-hook-form": "^7.0.0",
