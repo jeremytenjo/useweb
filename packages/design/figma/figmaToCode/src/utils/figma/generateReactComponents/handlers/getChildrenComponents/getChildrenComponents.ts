@@ -45,8 +45,6 @@ export default async function getChildrenComponents(props: GetChildrenComponents
           ? `${childName + index}`.replace(/-/g, '')
           : childName
 
-      console.log(uniqueName)
-
       importedItems.push(uniqueName)
 
       let childStyles = {
