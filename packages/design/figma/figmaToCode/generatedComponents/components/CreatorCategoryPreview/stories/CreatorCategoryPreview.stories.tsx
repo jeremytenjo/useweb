@@ -1,8 +1,3 @@
-/**
- * DON'T EDIT THIS FILE
- * This file is auto generated
- */
-
 //https://storybook.js.org/docs/react/writing-docs/docs-page
 import React from "react";
 import PixelPerfect from "@useweb/pixel-perfect";
@@ -22,7 +17,7 @@ export const CreatorCategoryPreview = {
           assets={[
             {
               width: 0,
-              url: "https://figma-alpha-api.s3.us-west-2.amazonaws.com/images/4b5d1a99-ddcb-43a9-9610-ca28e49e46de",
+              url: "https://figma-alpha-api.s3.us-west-2.amazonaws.com/images/48726fb0-bee2-498c-9ee0-1d6075b6742b",
             },
           ]}
         />

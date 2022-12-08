@@ -78,7 +78,7 @@ export default async function getChildrenComponents(props: GetChildrenComponents
         (child.type === 'COMPONENT' || child.type === 'INSTANCE')
       ) {
         const outputPagesDir = props.componentFilePath
-        const commonComponentPath = `${props.globalData.userOptions.outputComponentsDir}/${uniqueName}/${uniqueName}`
+        const commonComponentPath = `${props.globalData.userOptions.outputComponentsDir}/${childName}/${childName}`
         const commonComponentImportPath = path
           .relative(outputPagesDir, commonComponentPath)
           .replace('../', '')
