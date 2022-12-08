@@ -21,7 +21,8 @@ export type GetChildrenComponentsProps = {
 
 export default async function getChildrenComponents(props: GetChildrenComponentsProps) {
   let npmPackageImports = ''
-  let localImports = ''
+  let localChildImports = ''
+  let localParentImports = ''
   let comp = ''
   let localComps = ``
 
@@ -87,7 +88,7 @@ export default async function getChildrenComponents(props: GetChildrenComponents
           const commonComponentImportPath = path
             .relative(outputPagesDir, commonComponentPath)
             .replace('../', '')
-          localImports += `import ${childName} from '${commonComponentImportPath}'\n`
+          localParentImports += `import ${childName} from '${commonComponentImportPath}'\n`
           comp += `<${childName} />\n`
           continue
         }
@@ -95,7 +96,7 @@ export default async function getChildrenComponents(props: GetChildrenComponents
 
       // Containers
       if (isContainerWithChildren) {
-        localImports += `import ${uniqueName} from './containers/${childNameUpper}/${childNameUpper}'\n`
+        localChildImports += `import ${uniqueName} from './containers/${childNameUpper}/${childNameUpper}'\n`
         comp += `<${uniqueName} />\n`
         continue
       }
@@ -106,7 +107,7 @@ export default async function getChildrenComponents(props: GetChildrenComponents
         const iconPath = `${props.globalData.userOptions.outputIconsDir}/${childNameUpper}/${childNameUpper}`
         const iconImportPath = path.relative(outputPagesDir, iconPath).replace('../', '')
 
-        localImports += `import ${uniqueName} from '${iconImportPath}'\n`
+        localParentImports += `import ${uniqueName} from '${iconImportPath}'\n`
         comp += `<${uniqueName} sx={${childStyles.string}} viewBox='0 0 ${child.absoluteBoundingBox.width} ${child.absoluteBoundingBox.height}' />\n`
         continue
       }
@@ -189,5 +190,5 @@ export default async function getChildrenComponents(props: GetChildrenComponents
     comp = props.figmaNode.name
   }
 
-  return { npmPackageImports, localImports, comp, localComps }
+  return { npmPackageImports, localChildImports, comp, localComps, localParentImports }
 }

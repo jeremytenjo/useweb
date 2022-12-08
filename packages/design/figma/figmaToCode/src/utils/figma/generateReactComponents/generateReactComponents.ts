@@ -144,7 +144,9 @@ const createComponentFile = async (props: GeneratePageProps) => {
     import ${wrapperComponent} from '@useweb/ui/${wrapperComponentImport}'
     ${childrenComponents.npmPackageImports}
   
-    ${childrenComponents.localImports}
+    ${childrenComponents.localParentImports}
+    
+    ${childrenComponents.localChildImports}
   
     export default function ${componentNameUpper}() {
       return <Wrapper>${childrenComponents.comp}</Wrapper>
