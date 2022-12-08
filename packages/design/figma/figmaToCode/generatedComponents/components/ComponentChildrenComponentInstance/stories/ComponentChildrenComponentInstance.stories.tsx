@@ -1,8 +1,3 @@
-/**
- * DON'T EDIT THIS FILE
- * This file is auto generated
- */
-
 //https://storybook.js.org/docs/react/writing-docs/docs-page
 import React from "react";
 import PixelPerfect from "@useweb/pixel-perfect";
@@ -22,7 +17,7 @@ export const ComponentChildrenComponentInstance = {
           assets={[
             {
               width: 0,
-              url: "https://figma-alpha-api.s3.us-west-2.amazonaws.com/images/f3c86f4a-18b8-41f7-91c2-8bd006ea31a4",
+              url: "https://figma-alpha-api.s3.us-west-2.amazonaws.com/images/7f24b12f-5d8a-4103-b3e7-62b0323a67dd",
             },
           ]}
         />

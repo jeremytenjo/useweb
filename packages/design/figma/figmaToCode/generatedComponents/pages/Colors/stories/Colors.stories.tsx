@@ -1,8 +1,3 @@
-/**
- * DON'T EDIT THIS FILE
- * This file is auto generated
- */
-
 //https://storybook.js.org/docs/react/writing-docs/docs-page
 import React from "react";
 import PixelPerfect from "@useweb/pixel-perfect";
@@ -22,7 +17,7 @@ export const Colors = {
           assets={[
             {
               width: 0,
-              url: "https://figma-alpha-api.s3.us-west-2.amazonaws.com/images/cc3f6df5-588d-4178-98f6-1bcbe94b50b6",
+              url: "https://figma-alpha-api.s3.us-west-2.amazonaws.com/images/5bc0c94b-ec87-4b07-ba9c-a3c0c865136f",
             },
           ]}
         />

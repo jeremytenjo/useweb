@@ -1,8 +1,3 @@
-/**
- * DON'T EDIT THIS FILE
- * This file is auto generated
- */
-
 //https://storybook.js.org/docs/react/writing-docs/docs-page
 import React from "react";
 import PixelPerfect from "@useweb/pixel-perfect";
@@ -22,7 +17,7 @@ export const CreatorDeliverYoutubeVideoLink = {
           assets={[
             {
               width: 0,
-              url: "https://figma-alpha-api.s3.us-west-2.amazonaws.com/images/bf33720b-1859-4c33-9b21-ed259b20710c",
+              url: "https://figma-alpha-api.s3.us-west-2.amazonaws.com/images/a1338bd3-400c-45da-8729-5ddd67d0cf81",
             },
           ]}
         />
