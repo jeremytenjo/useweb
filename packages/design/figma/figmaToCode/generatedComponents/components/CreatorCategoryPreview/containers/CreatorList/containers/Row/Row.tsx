@@ -1,14 +1,13 @@
 import React from 'react'
 import Box from '@useweb/ui/Box'
 
-import CreatorThumb from './containers/CreatorThumb/CreatorThumb'
-import CreatorThumb1 from './containers/CreatorThumb/CreatorThumb'
+import CreatorThumb from '../../../../../CreatorThumb/CreatorThumb'
 
 export default function Row() {
   return (
     <Wrapper>
       <CreatorThumb />
-      <CreatorThumb1 />
+      <CreatorThumb />
     </Wrapper>
   )
 }

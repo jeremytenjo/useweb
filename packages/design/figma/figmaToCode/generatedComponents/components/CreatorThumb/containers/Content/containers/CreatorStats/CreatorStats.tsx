@@ -7,7 +7,7 @@ export default function CreatorStats() {
     <Wrapper>
       <Cpm23Text />
       <MSubscribersText />
-      <mAvgVideoViewsText />
+      <MAvgVideoViewsText />
       <JobsCompletedText />
     </Wrapper>
   )
@@ -63,7 +63,7 @@ const MSubscribersText = () => {
   )
 }
 
-const mAvgVideoViewsText = () => {
+const MAvgVideoViewsText = () => {
   return (
     <UsewebText
       text={`30m avg video views`}
