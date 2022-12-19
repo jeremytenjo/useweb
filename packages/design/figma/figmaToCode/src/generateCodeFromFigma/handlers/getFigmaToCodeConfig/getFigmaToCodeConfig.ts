@@ -3,6 +3,7 @@ import path from 'path'
 import type FigmaNodeProps from '../../../data/FigmaNodeProps.js'
 import getFileNodeData from '../../../utils/figma/figmaApi/getFileNodeData/getFileNodeData.js'
 import { type CommandLineArgsProps } from '../getCommandLineArgs/getCommandLineArgs.js'
+import log from '../../../../../../../../devtools/utils/log.js'
 
 import enquireOptions from './handlers/enquireOptions/enquireOptions.js'
 import enquireFigmaUrl from './handlers/enquireFigmaUrl/enquireFigmaUrl.js'
@@ -55,6 +56,9 @@ export default async function getFigmaToCodeConfig(
     console.log('Creating component from figma URL')
 
     const figmaUrl = props.cliArgs.figmaUrl || (await enquireFigmaUrl()).figmaUrl
+
+    if (!figmaUrl) log.error('Missing Figma URL')
+
     const figmaFileId = figmaUrl.split('file/')[1].split('/')[0]
     const { fileNodeData }: any = await getFileNodeData({
       figmaFileId,

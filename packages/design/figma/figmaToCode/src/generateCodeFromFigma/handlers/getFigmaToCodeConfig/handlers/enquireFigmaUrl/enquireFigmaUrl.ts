@@ -12,6 +12,7 @@ export default async function enquireFigmaUrl(): Promise<EnquireFigmaUrlPropsRet
       type: 'input',
       name: 'figmaUrl',
       message: 'Figma URL',
+      required: true,
     },
   ])
 
