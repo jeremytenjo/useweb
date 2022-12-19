@@ -1,11 +1,11 @@
 import path from 'path'
 
-import log from '../../../../../../../../devtools/utils/log.js'
 import type FigmaNodeProps from '../../../data/FigmaNodeProps.js'
 import getFileNodeData from '../../../utils/figma/figmaApi/getFileNodeData/getFileNodeData.js'
 import { type CommandLineArgsProps } from '../getCommandLineArgs/getCommandLineArgs.js'
 
 import enquireOptions from './handlers/enquireOptions/enquireOptions.js'
+import enquireFigmaUrl from './handlers/enquireFigmaUrl/enquireFigmaUrl.js'
 
 export type FigmaToCodeConfigProps = {
   personalAccessToken: string
@@ -50,20 +50,17 @@ export default async function getFigmaToCodeConfig(
   const figmaToCodeConfig: FigmaToCodeConfigProps = await figmaToCodeConfigFunction()
 
   // Generate component from figma URL
-  if (props.cliArgs.figmaUrl) {
+  if (props.cliArgs.figmaUrl || props.cliArgs.enquireFigmaUrl) {
     console.clear()
-    const logMessage = 'Creating component from figma URL'
-    console.log(logMessage)
+    console.log('Creating component from figma URL')
 
-    const figmaFileId = props.cliArgs.figmaUrl.split('file/')[1].split('/')[0]
+    const figmaUrl = props.cliArgs.figmaUrl || (await enquireFigmaUrl()).figmaUrl
+    const figmaFileId = figmaUrl.split('file/')[1].split('/')[0]
     const { fileNodeData }: any = await getFileNodeData({
       figmaFileId,
       personalAccessToken: figmaToCodeConfig.personalAccessToken,
     })
-    const figmaNodeId = props.cliArgs.figmaUrl
-      .split('node-id=')[1]
-      .split('&t=')[0]
-      .replace('%3A', ':')
+    const figmaNodeId = figmaUrl.split('node-id=')[1].split('&t=')[0].replace('%3A', ':')
 
     let figmaPageName: boolean | string = false
 
@@ -98,7 +95,7 @@ export default async function getFigmaToCodeConfig(
 
       return figmaToCodeConfig
     } else {
-      throw new Error(`Could not find component in ${props.cliArgs.figmaUrl}`)
+      throw new Error(`Could not find component in ${figmaUrl}`)
     }
   }
 

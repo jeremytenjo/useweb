@@ -20,6 +20,7 @@
     "test-figma-to-code:enquire": "ts-node-esm ./src/index.ts --enquire",
     "test-figma-to-code:args": "ts-node-esm ./src/index.ts --figmaNodeId 399%3A5724 --figmaFileId RtKeMMXoXeIytVrKIFhD5z --figmaPageName Page1",
     "test-figma-to-code:figma-url": "ts-node-esm ./src/index.ts --figmaUrl 'https://www.figma.com/file/eg8sAdcWmoj6V3ttnJbDyn/Social-Seed?node-id=377%3A33480&t=Vp8I04QpXIohYgWp-0'",
+    "test-figma-to-code:enquire-figma-url": "ts-node-esm ./src/index.ts --enquireFigmaUrl",
     "deploy": "npm run build && npm publish --access public"
   },
   "devDependencies": {
