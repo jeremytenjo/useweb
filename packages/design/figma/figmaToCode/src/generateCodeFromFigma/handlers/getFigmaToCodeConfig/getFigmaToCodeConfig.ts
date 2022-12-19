@@ -7,6 +7,7 @@ import log from '../../../../../../../../devtools/utils/log.js'
 
 import enquireOptions from './handlers/enquireOptions/enquireOptions.js'
 import enquireFigmaUrl from './handlers/enquireFigmaUrl/enquireFigmaUrl.js'
+import getFigmaNodeInChildren from './handlers/getFigmaNodeInChildren/getFigmaNodeInChildren.js'
 
 export type FigmaToCodeConfigProps = {
   personalAccessToken: string
@@ -70,25 +71,15 @@ export default async function getFigmaToCodeConfig(
 
     await Promise.all(
       fileNodeData.document.children.map((figmaPage: FigmaNodeProps) => {
-        const figmaPageParent = getFigmaNodeInChildren(figmaPage.children, figmaNodeId)
+        const figmaPageParent = getFigmaNodeInChildren({
+          data: figmaPage.children,
+          id: figmaNodeId,
+        })
         if (figmaPageParent.figmaNode) {
           figmaPageName = figmaPage.name
         }
       }),
     )
-    function getFigmaNodeInChildren(data, id) {
-      function iter(a) {
-        if (a.id === id) {
-          figmaNode = a
-          return true
-        }
-        return Array.isArray(a.children) && a.children.some(iter)
-      }
-
-      let figmaNode
-      data.some(iter)
-      return { figmaNode }
-    }
 
     if (figmaPageName && figmaFileId) {
       figmaToCodeConfig.figmaFileId = figmaFileId
