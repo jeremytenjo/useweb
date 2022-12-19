@@ -26,9 +26,6 @@ export default async function generateCodeFromFigma(
 ) {
   const cliArgs = getCommandLineArgs()
 
-  if (cliArgs.figmaUrl || cliArgs.enquireFigmaUrl)
-    console.log('Creating component from figma URL')
-
   const figmaToCodeConfig = await getFigmaToCodeConfig({ cliArgs })
   const userOptions: FigmaToCodeConfigProps = {
     ...figmaToCodeConfig,
