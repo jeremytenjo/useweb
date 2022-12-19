@@ -69,6 +69,7 @@ export default async function generateCodeFromFigma(
 
   const { allComponentsInFigmaPage, allFigmaNodes } = await getAllComponentsInPage({
     figmaNode: rootFigmaApiResult.figmaNode,
+    cliArgs,
   })
 
   globalData.allComponentsInFigmaPage = allComponentsInFigmaPage

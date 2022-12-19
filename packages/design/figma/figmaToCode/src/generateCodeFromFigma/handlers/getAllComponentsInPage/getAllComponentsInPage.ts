@@ -1,6 +1,10 @@
 import type FigmaNodeProps from '../../../data/FigmaNodeProps.js'
+import { type CommandLineArgsProps } from '../getCommandLineArgs/getCommandLineArgs.js'
 
-export type GetAllComponentsInPageProps = { figmaNode: FigmaNodeProps }
+export type GetAllComponentsInPageProps = {
+  figmaNode: FigmaNodeProps
+  cliArgs: CommandLineArgsProps
+}
 
 export default async function getAllComponentsInPage(props: GetAllComponentsInPageProps) {
   global.allFigmaNodes = []
@@ -25,6 +29,7 @@ export default async function getAllComponentsInPage(props: GetAllComponentsInPa
   const allComponentsInFigmaPage = [
     ...componentsWithoutComponentSetVariants,
     ...componentSetsMainComponents,
+    ...(props?.cliArgs?.figmaUrl ? components : []),
   ]
 
   return { allComponentsInFigmaPage, allFigmaNodes }
