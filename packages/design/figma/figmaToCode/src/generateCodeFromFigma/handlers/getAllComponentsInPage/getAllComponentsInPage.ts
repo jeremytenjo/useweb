@@ -26,10 +26,12 @@ export default async function getAllComponentsInPage(props: GetAllComponentsInPa
     variants: cs.children,
   }))
 
+  const addRawComponents = props?.cliArgs?.figmaUrl || props?.cliArgs?.enquireFigmaUrl
+
   const allComponentsInFigmaPage = [
     ...componentsWithoutComponentSetVariants,
     ...componentSetsMainComponents,
-    ...(props?.cliArgs?.figmaUrl ? components : []),
+    ...(addRawComponents ? components : []),
   ]
 
   return { allComponentsInFigmaPage, allFigmaNodes }
