@@ -89,11 +89,13 @@ export default async function getFigmaToCodeConfig(
       return { figmaNode }
     }
 
-    if (figmaFileId && figmaFileId) {
+    if (figmaPageName && figmaFileId) {
       log.success(logMessage)
 
       figmaToCodeConfig.figmaFileId = figmaFileId
-      figmaToCodeConfig.figmaPageName = figmaPageName as any
+      figmaToCodeConfig.figmaPageName = figmaPageName
+      figmaToCodeConfig.filterRootFigmaNodes = ({ figmaNode }) =>
+        figmaNode.id === figmaNodeId.replace('%3A', ':')
 
       return figmaToCodeConfig
     } else {
