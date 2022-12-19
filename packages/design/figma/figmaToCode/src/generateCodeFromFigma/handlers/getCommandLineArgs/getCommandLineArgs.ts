@@ -6,6 +6,7 @@ export type CommandLineArgsProps = {
   figmaNodeId: string
   figmaFileId: string
   figmaPageName: string
+  figmaUrl: string
 }
 
 /**
@@ -19,6 +20,7 @@ export default function getCommandLineArgs(): CommandLineArgsProps {
     { name: 'figmaNodeId', type: String },
     { name: 'figmaFileId', type: String },
     { name: 'figmaPageName', type: String },
+    { name: 'figmaUrl', type: String },
   ]
   const options = commandLineArgs(optionDefinitions)
 

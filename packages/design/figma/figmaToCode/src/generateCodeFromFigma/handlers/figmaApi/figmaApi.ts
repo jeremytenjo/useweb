@@ -1,3 +1,5 @@
+import getFileNodeData from '../../../utils/figma/figmaApi/getFileNodeData/getFileNodeData.js'
+
 export type FigmaApiProps = {
   personalAccessToken: string
   fetch: any
@@ -13,13 +15,10 @@ export default async function figmaApi(props: FigmaApiProps) {
   console.log('Getting data from Figma API...')
   console.log(' ')
 
-  const fileNodeData: any = await props
-    .fetch(`https://api.figma.com/v1/files/${props.figmaFileId}`, {
-      headers: {
-        'X-FIGMA-TOKEN': props.personalAccessToken,
-      },
-    })
-    .then((d) => d.json())
+  const { fileNodeData }: any = await getFileNodeData({
+    figmaFileId: props.figmaFileId,
+    personalAccessToken: props.personalAccessToken,
+  })
 
   const [figmaNode] = fileNodeData.document.children.filter(
     (c) => c.name.replace(/ /g, '') === props.figmaPageName.replace(/ /g, ''),

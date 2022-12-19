@@ -1,6 +1,8 @@
 import path from 'path'
 
+import log from '../../../../../../../../devtools/utils/log.js'
 import type FigmaNodeProps from '../../../data/FigmaNodeProps.js'
+import getFileNodeData from '../../../utils/figma/figmaApi/getFileNodeData/getFileNodeData.js'
 import { type CommandLineArgsProps } from '../getCommandLineArgs/getCommandLineArgs.js'
 
 import enquireOptions from './handlers/enquireOptions/enquireOptions.js'
@@ -46,6 +48,58 @@ export default async function getFigmaToCodeConfig(
   }
 
   const figmaToCodeConfig: FigmaToCodeConfigProps = await figmaToCodeConfigFunction()
+
+  // Generate component from figma URL
+  if (props.cliArgs.figmaUrl) {
+    console.clear()
+    const logMessage = 'Creating component from figma URL'
+    console.log(logMessage)
+
+    const figmaFileId = props.cliArgs.figmaUrl.split('file/')[1].split('/')[0]
+    const { fileNodeData }: any = await getFileNodeData({
+      figmaFileId,
+      personalAccessToken: figmaToCodeConfig.personalAccessToken,
+    })
+    const figmaNodeId = props.cliArgs.figmaUrl
+      .split('node-id=')[1]
+      .split('&t=')[0]
+      .replace('%3A', ':')
+
+    let figmaPageName: boolean | string = false
+
+    await Promise.all(
+      fileNodeData.document.children.map((figmaPage: FigmaNodeProps) => {
+        const figmaPageParent = getFigmaNodeInChildren(figmaPage.children, figmaNodeId)
+        if (figmaPageParent.figmaNode) {
+          figmaPageName = figmaPage.name
+        }
+      }),
+    )
+    function getFigmaNodeInChildren(data, id) {
+      function iter(a) {
+        if (a.id === id) {
+          figmaNode = a
+          return true
+        }
+        return Array.isArray(a.children) && a.children.some(iter)
+      }
+
+      let figmaNode
+      data.some(iter)
+      return { figmaNode }
+    }
+
+    if (figmaFileId && figmaFileId) {
+      log.success(logMessage)
+
+      figmaToCodeConfig.figmaFileId = figmaFileId
+      figmaToCodeConfig.figmaPageName = figmaPageName as any
+
+      return figmaToCodeConfig
+    } else {
+      throw new Error(`Could not find component in ${props.cliArgs.figmaUrl}`)
+    }
+  }
 
   if (allFigmaOptionsDefined) {
     figmaToCodeConfig.figmaFileId = props.cliArgs.figmaFileId
