@@ -7,15 +7,22 @@ export type GenerateComponentsProps = {
 }
 
 export default async function generatePageComponents(props: GenerateComponentsProps) {
-  const successLogMessage = `Generating pages`
-  log.progress(successLogMessage)
-
   const figmaPageComponents = props.globalData.rootFigmaNode.children.filter((child) => {
     return (
       !props.globalData.allComponentsInFigmaPage.some((c) => c.id === child.id) &&
       (child.type === 'GROUP' || child.type === 'FRAME')
     )
   })
+
+  if (!figmaPageComponents.length) {
+    console.log(`No pages found`)
+    return {
+      noPagesFound: true,
+    }
+  }
+
+  const successLogMessage = `Generating pages`
+  log.progress(successLogMessage)
 
   await generateReactComponents({
     globalData: props.globalData,

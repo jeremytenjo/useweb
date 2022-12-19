@@ -90,12 +90,11 @@ export default async function getFigmaToCodeConfig(
     }
 
     if (figmaPageName && figmaFileId) {
-      log.success(logMessage)
-
       figmaToCodeConfig.figmaFileId = figmaFileId
       figmaToCodeConfig.figmaPageName = figmaPageName
-      figmaToCodeConfig.filterRootFigmaNodes = ({ figmaNode }) =>
-        figmaNode.id === figmaNodeId.replace('%3A', ':')
+      figmaToCodeConfig.filterRootFigmaNodes = ({ figmaNode }) => {
+        return figmaNode.id === figmaNodeId
+      }
 
       return figmaToCodeConfig
     } else {
