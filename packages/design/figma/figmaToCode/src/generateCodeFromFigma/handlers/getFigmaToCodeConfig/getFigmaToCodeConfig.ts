@@ -53,9 +53,6 @@ export default async function getFigmaToCodeConfig(
 
   // Generate component from figma URL
   if (props.cliArgs.figmaUrl || props.cliArgs.enquireFigmaUrl) {
-    console.clear()
-    console.log('Creating component from figma URL')
-
     const figmaUrl = props.cliArgs.figmaUrl || (await enquireFigmaUrl()).figmaUrl
 
     if (!figmaUrl) log.error('Missing Figma URL')
