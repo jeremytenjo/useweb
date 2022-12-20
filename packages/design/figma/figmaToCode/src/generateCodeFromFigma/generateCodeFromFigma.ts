@@ -24,6 +24,9 @@ export type GlobalDataProps = {
 export default async function generateCodeFromFigma(
   props: FigmaToCodeConfigProps | undefined = {} as any,
 ) {
+  console.log('Started generating components from Figma...')
+  console.log(' ')
+
   const cliArgs = getCommandLineArgs()
   const figmaToCodeConfig = await getFigmaToCodeConfig({ cliArgs })
   const userOptions: FigmaToCodeConfigProps = {

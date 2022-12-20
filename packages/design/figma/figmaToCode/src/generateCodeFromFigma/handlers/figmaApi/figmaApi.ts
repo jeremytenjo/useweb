@@ -10,9 +10,6 @@ export default async function figmaApi(props: FigmaApiProps) {
     throw new Error('Missing FIGMA_API_PERSONAL_ACCESS_TOKEN in .env.local')
   }
 
-  console.log('Getting data from Figma API...')
-  console.log(' ')
-
   const isNode = typeof window === 'undefined'
   const getFileNodeDataPath = `../../../utils/figma/figmaApi/getFileNodeData/getFileNodeData${
     isNode ? '.js' : ''
