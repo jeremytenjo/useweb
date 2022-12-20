@@ -74,7 +74,7 @@ export default async function getComponentStyles(
       }
     }
 
-    if (key === 'strokes') {
+    if (key === 'strokes' && !isIcon) {
       styleValue.forEach((fillStyle) => {
         if (fillStyle.type === 'SOLID') {
           const borderColor = getRgbaFromObject({ figmaColor: fillStyle.color }).css
