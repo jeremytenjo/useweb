@@ -19,8 +19,6 @@ export default function Tree() {
     data.onFileSelect(selectedFile)
   }
 
-  // TODO add icon to hide and show tree
-
   return (
     <Styles>
       {data.errorFetching && <p style={{ color: 'red' }}>Error Fetching Github Data</p>}
