@@ -1,5 +1,3 @@
-import getFileNodeData from '../../../utils/figma/figmaApi/getFileNodeData/getFileNodeData.js'
-
 export type FigmaApiProps = {
   personalAccessToken: string
   fetch: any
@@ -15,7 +13,15 @@ export default async function figmaApi(props: FigmaApiProps) {
   console.log('Getting data from Figma API...')
   console.log(' ')
 
+  const isNode = typeof window === 'undefined'
+  const getFileNodeDataPath = `../../../utils/figma/figmaApi/getFileNodeData/getFileNodeData${
+    isNode ? '.js' : ''
+  }`
+
+  const getFileNodeData = (await import(getFileNodeDataPath)).default
+
   const { fileNodeData }: any = await getFileNodeData({
+    fetch: props.fetch,
     figmaFileId: props.figmaFileId,
     personalAccessToken: props.personalAccessToken,
   })

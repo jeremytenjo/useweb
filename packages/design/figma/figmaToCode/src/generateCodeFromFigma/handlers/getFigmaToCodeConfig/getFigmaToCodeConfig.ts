@@ -1,5 +1,7 @@
 import path from 'path'
 
+import fetch from 'node-fetch'
+
 import type FigmaNodeProps from '../../../data/FigmaNodeProps.js'
 import getFileNodeData from '../../../utils/figma/figmaApi/getFileNodeData/getFileNodeData.js'
 import { type CommandLineArgsProps } from '../getCommandLineArgs/getCommandLineArgs.js'
@@ -62,6 +64,7 @@ export default async function getFigmaToCodeConfig(
 
     const figmaFileId = figmaUrl.split('file/')[1].split('/')[0]
     const { fileNodeData }: any = await getFileNodeData({
+      fetch,
       figmaFileId,
       personalAccessToken: figmaToCodeConfig.personalAccessToken,
     })

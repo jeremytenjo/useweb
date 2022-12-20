@@ -1,3 +1,5 @@
-import isNode from 'is-node'
+export default function getIsNode() {
+  const isNode = typeof window === 'undefined'
 
-export default isNode
+  return isNode
+}
