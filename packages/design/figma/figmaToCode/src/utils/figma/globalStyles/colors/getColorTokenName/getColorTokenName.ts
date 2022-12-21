@@ -3,7 +3,7 @@ import getHexFromObjectProps from '../../../getHexFromObjectProps/getHexFromObje
 import getRgbaFromObject from '../../../getRgbaFromObject/getRgbaFromObject.js'
 
 export type GetColorTokenNameProps = {
-  usersThemeColorTokens: {
+  colorTokens: {
     [key: string]: string | number
   }
   figmaColor: FigmaColorProps
