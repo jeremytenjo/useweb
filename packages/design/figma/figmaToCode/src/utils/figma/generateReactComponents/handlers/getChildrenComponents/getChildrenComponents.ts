@@ -39,9 +39,7 @@ export default async function getChildrenComponents(props: GetChildrenComponents
       const isText = child.type === 'TEXT'
       const isShape = getIsShape({ type: child.type })
       const sanitezedName = sanitizeComponentName({ name: child.name })
-      console.log({ sanitezedName })
       const childNameUpper = genComponentName({ name: sanitezedName }).componentName
-      console.log({ childNameUpper })
       const childName = `${childNameUpper}${isIcon ? 'Icon' : ''}`
       const isContainerWithChildren = Boolean(child?.children?.length)
       const isRepeatedComponent =

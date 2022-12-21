@@ -106,7 +106,6 @@ const createComponentFile = async (props: GeneratePageProps) => {
   const componentNameUpper = genComponentName({
     name: props.figmaNode.name,
   }).componentName
-  console.log({ componentNameUpper })
   const componentNameNoCase = changeCase.noCase(componentNameUpper)
   const isContainerWithChildren = Boolean(props.figmaNode?.children?.length)
   const isIcon = props.figmaNode.type === 'VECTOR'
