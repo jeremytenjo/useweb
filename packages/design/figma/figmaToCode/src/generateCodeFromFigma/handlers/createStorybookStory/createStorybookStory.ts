@@ -1,5 +1,3 @@
-import * as changeCase from 'change-case'
-
 import figmaApiFetchApi from '../../../utils/figma/figmaApi/figmaApiFetchApi/figmaApiFetchApi.js'
 import createFile from '../../../utils/fileSystem/createFile.js'
 import { type GlobalDataProps } from '../../generateCodeFromFigma.js'
