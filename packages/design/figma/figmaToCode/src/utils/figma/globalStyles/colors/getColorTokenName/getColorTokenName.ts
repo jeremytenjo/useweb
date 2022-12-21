@@ -2,12 +2,15 @@ import { type FigmaColorProps } from '../../../../../data/FigmaNodeProps.js'
 import getHexFromObjectProps from '../../../getHexFromObjectProps/getHexFromObjectProps.js'
 import getRgbaFromObject from '../../../getRgbaFromObject/getRgbaFromObject.js'
 
-export type GetColorGlobalStyleProps = {
-  usersThemeColorTokens: string
+export type GetColorTokenNameProps = {
+  usersThemeColorTokens: {
+    [key: string]: string | number
+  }
+
   figmaColor: FigmaColorProps
 }
 
-export default function getColorGlobalStyle(props: GetColorGlobalStyleProps) {
+export default function getColorTokenName(props: GetColorTokenNameProps) {
   // TODO get color from user tokens if rgba matches hex in user tokect color
 
   const rgba = getRgbaFromObject({ figmaColor: props.figmaColor })
