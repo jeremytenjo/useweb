@@ -10,6 +10,7 @@ import getIsShape from '../../../getIsShape/getIsShape.js'
 import isFigmaNodeVisible from '../../../isFigmaNodeVisible/isFigmaNodeVisible.js'
 import type FigmaNodeProps from '../../../../../data/FigmaNodeProps.js'
 import getComponentWasCreatedInCommonComponents from '../../../../getComponentWasCreatedInCommonComponents/getComponentWasCreatedInCommonComponents.js'
+import genComponentName from '../../utils/genComponentName/genComponentName.js'
 
 export type GetChildrenComponentsProps = {
   figmaNode: FigmaNodeProps
@@ -38,7 +39,7 @@ export default async function getChildrenComponents(props: GetChildrenComponents
       const isText = child.type === 'TEXT'
       const isShape = getIsShape({ type: child.type })
       const sanitezedName = sanitizeComponentName({ name: child.name })
-      const childNameUpper = changeCase.capitalCase(sanitezedName).replace(/\s/g, '')
+      const childNameUpper = genComponentName({ name: sanitezedName }).componentName
       const childName = `${childNameUpper}${isIcon ? 'Icon' : ''}`
       const isContainerWithChildren = Boolean(child?.children?.length)
       const isRepeatedComponent =

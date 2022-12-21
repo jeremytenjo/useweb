@@ -12,6 +12,7 @@ import getComponentStyles from './handlers/getComponentStyles/getComponentStyles
 import getSVGContent from './handlers/getSVGContent/getSVGContent.js'
 import getChildrenComponents from './handlers/getChildrenComponents/getChildrenComponents.js'
 import removeUnusedContainers from './handlers/removeUnusedContainers/removeUnusedContainers.js'
+import genComponentName from './utils/genComponentName/genComponentName.js'
 
 export type GenerateReactComponentProps = {
   globalData: GlobalDataProps
@@ -76,9 +77,9 @@ async function generatePage(props: GeneratePageProps) {
 
     if (props.figmaNode?.children) {
       for (const [, figmaNode] of Object.entries(props.figmaNode?.children)) {
-        const componentNameUpper = changeCase
-          .capitalCase(props.figmaNode.name)
-          .replace(/\s/g, '')
+        const componentNameUpper = genComponentName({
+          name: props.figmaNode.name,
+        }).componentName
 
         await generatePage({
           figmaNode,
@@ -102,9 +103,9 @@ async function generatePage(props: GeneratePageProps) {
 const createComponentFile = async (props: GeneratePageProps) => {
   if (!isFigmaNodeVisible({ figmaNode: props.figmaNode }).isVisible) return
 
-  const componentNameUpper = changeCase
-    .capitalCase(props.figmaNode.name)
-    .replace(/\s/g, '')
+  const componentNameUpper = genComponentName({
+    name: props.figmaNode.name,
+  }).componentName
   const componentNameNoCase = changeCase.noCase(componentNameUpper)
   const isContainerWithChildren = Boolean(props.figmaNode?.children?.length)
   const isIcon = props.figmaNode.type === 'VECTOR'
