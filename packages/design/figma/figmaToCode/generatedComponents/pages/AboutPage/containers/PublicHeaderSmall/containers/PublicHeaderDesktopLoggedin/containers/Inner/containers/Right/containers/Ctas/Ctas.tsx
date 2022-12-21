@@ -8,7 +8,7 @@ export default function Ctas() {
   return (
     <Wrapper>
       <Button />
-      <Ellipse25 />
+      <Ellipse_25 />
     </Wrapper>
   )
 }
@@ -34,19 +34,19 @@ const Wrapper = ({ children }) => {
   )
 }
 
-const Ellipse25 = () => {
+const Ellipse_25 = () => {
   return (
     <Box
-      data-id='Ellipse25'
+      data-id='Ellipse_25'
       sx={{
         '& img': { width: '50px', height: '50px' },
       }}
     >
       <UsewebImage
-        src='https://s3-alpha-sig.figma.com/img/66fe/7622/ad3e5b6857f0526861ab10d633fcd3a5?Expires=1671408000&Signature=ZC~5w7bsp~B~TBpxfLl6j9zCOjUU5dClgdTpM105tM~ocJ3zwvxDfNmyZSmqFonNWLGZ21ut2wqU3D-VogKdIaerA6k4uWE~uWR4G5N422hkaebAPD729uEnDPy0KrsLfxbG~HULuplFpbfpeHEp6~Z~vJwZ5BWaZkXqwSi-7wrPIf~sa-5fq1uW3mRO8rZtBcP3t7pel17dUQfx7k1gvgHE3gIfdgziCHhZI7xRat0dAgmk128RzKWxy6AVJzFHdn08aNU3-LzvyyZUl2C9WpKhOEtdVklvnbKm3toH-jVlrifbzuTaBOZ-d-sbkDUi1kXXhyAzOZeG-WpuvN7VNw__&Key-Pair-Id=APKAINTVSUGEWH5XD5UA'
+        src='https://s3-alpha-sig.figma.com/img/66fe/7622/ad3e5b6857f0526861ab10d633fcd3a5?Expires=1672617600&Signature=plRhA4Nr9hQNU2nPZFulUW5d6zRd2~DvLGyfGpYo6z0vGSr8IvvEITAujS7qS7YUDePYH-VMmq98dwR3yY87kGMAOXVzDq3OihxlWVehIK9OH-HC~2lwiQvZAAp3rCLhf3caVYd~~0EKKh~tlKndI9esgf6DNSqKDBMOTwvVJ2g~aABG1~IfdARy9RrvT4P5Et96bl9mXhHbdWLl0AIq3dYZXGMBBxZfKMrOL6bQerYhPViDf4ZieO8IbBX8lcuY5snQvd1JY6EFjnBBjpiR6hEH4BMcu-HUiH80mYJeOQ8X1rWEf-FRZSXGgOhGOp0wHCpsf~SVp7tJK17U86wn6Q__&Key-Pair-Id=APKAQ4GOSFWCVNEHN3O4'
         width={50}
         height={50}
-        alt='Ellipse25'
+        alt='Ellipse_25'
         unoptimized
       />
     </Box>

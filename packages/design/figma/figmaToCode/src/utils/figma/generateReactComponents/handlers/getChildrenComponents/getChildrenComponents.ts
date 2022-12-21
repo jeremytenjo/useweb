@@ -1,10 +1,7 @@
 import path from 'path'
 
-import * as changeCase from 'change-case'
-
 import { type GlobalDataProps } from '../../../../../generateCodeFromFigma/generateCodeFromFigma.js'
 import getImageFromImageRef from '../../../figmaApi/getImageFromImageRef/getImageFromImageRef.js'
-import sanitizeComponentName from '../../../../sanitizeComponentName/sanitizeComponentName.js'
 import getComponentStyles from '../getComponentStyles/getComponentStyles.js'
 import getIsShape from '../../../getIsShape/getIsShape.js'
 import isFigmaNodeVisible from '../../../isFigmaNodeVisible/isFigmaNodeVisible.js'
@@ -38,8 +35,7 @@ export default async function getChildrenComponents(props: GetChildrenComponents
       const isIcon = child.type === 'VECTOR'
       const isText = child.type === 'TEXT'
       const isShape = getIsShape({ type: child.type })
-      const sanitezedName = sanitizeComponentName({ name: child.name })
-      const childNameUpper = genComponentName({ name: sanitezedName }).componentName
+      const childNameUpper = genComponentName({ name: child.name }).componentName
       const childName = `${childNameUpper}${isIcon ? 'Icon' : ''}`
       const isContainerWithChildren = Boolean(child?.children?.length)
       const isRepeatedComponent =
@@ -120,7 +116,7 @@ export default async function getChildrenComponents(props: GetChildrenComponents
           const isDuplicateTextName = textNodesInComponent.includes(childName)
           const affix = isDuplicateTextName ? index : ''
           const textName =
-            sanitizeComponentName({ name: uniqueName }).substring(0, 20) + 'Text' + affix
+            uniqueName.replace(/^[0-9]+/g, '').substring(0, 20) + 'Text' + affix
 
           textNodesInComponent.push(childName)
 

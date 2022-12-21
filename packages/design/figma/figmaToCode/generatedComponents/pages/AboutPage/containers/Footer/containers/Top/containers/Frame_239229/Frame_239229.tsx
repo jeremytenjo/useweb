@@ -1,0 +1,34 @@
+import React from 'react'
+import Box from '@useweb/ui/Box'
+
+import Frame_239228 from './containers/Frame_239228/Frame_239228'
+import Frame_239194 from './containers/Frame_239194/Frame_239194'
+import SocialLinks from './containers/SocialLinks/SocialLinks'
+
+export default function Frame_239229() {
+  return (
+    <Wrapper>
+      <Frame_239228 />
+      <Frame_239194 />
+      <SocialLinks />
+    </Wrapper>
+  )
+}
+
+const Wrapper = ({ children }) => {
+  return (
+    <Box
+      data-id='Frame_239229'
+      sx={{
+        display: 'grid',
+        width: '224px',
+        height: '244.86px',
+        backgroundColor: 'rgba(0, 0, 0, 0)',
+        gridAutoFlow: 'row',
+        gridGap: '37px',
+      }}
+    >
+      {children}
+    </Box>
+  )
+}

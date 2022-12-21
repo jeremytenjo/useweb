@@ -9,13 +9,7 @@ export default function Dropdown() {
     <Wrapper>
       <LabelText />
       <VectorIcon
-        sx={{
-          width: '10.06px',
-          height: '5.03px',
-          borderWidth: '1.6759357452392578px',
-          borderStyle: 'solid',
-          borderColor: 'rgba(255, 255, 255, 1)',
-        }}
+        sx={{ width: '10.06px', height: '5.03px' }}
         viewBox='0 0 10.05560302734375 5.02783203125'
       />
     </Wrapper>

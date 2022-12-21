@@ -9,7 +9,7 @@ export default function CreatorDeliverYoutubeVideoLink() {
     <Wrapper>
       <PlaceOrderIcon />
       <SendYouTubeVideoLinkText />
-      <Mar31203PmText />
+      <Mar_31_2_03PmText />
     </Wrapper>
   )
 }
@@ -50,7 +50,7 @@ const SendYouTubeVideoLinkText = () => {
   )
 }
 
-const Mar31203PmText = () => {
+const Mar_31_2_03PmText = () => {
   return (
     <UsewebText
       text={`Mar 31, 2:03 pm`}

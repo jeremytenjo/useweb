@@ -1,14 +1,14 @@
 import React from 'react'
 import Box from '@useweb/ui/Box'
 
-import Frame42909 from './containers/Frame42909/Frame42909'
-import Frame42910 from './containers/Frame42910/Frame42910'
+import Frame_42909 from './containers/Frame_42909/Frame_42909'
+import Frame_42910 from './containers/Frame_42910/Frame_42910'
 
 export default function Included() {
   return (
     <Wrapper>
-      <Frame42909 />
-      <Frame42910 />
+      <Frame_42909 />
+      <Frame_42910 />
     </Wrapper>
   )
 }

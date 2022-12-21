@@ -5,7 +5,7 @@ import UsewebText from '@useweb/ui/Text'
 export default function CreatorStats() {
   return (
     <Wrapper>
-      <Cpm23Text />
+      <Cpm_2_3Text />
       <MSubscribersText />
       <MAvgVideoViewsText />
       <JobsCompletedText />
@@ -31,7 +31,7 @@ const Wrapper = ({ children }) => {
   )
 }
 
-const Cpm23Text = () => {
+const Cpm_2_3Text = () => {
   return (
     <UsewebText
       text={`CPM: $2.3`}

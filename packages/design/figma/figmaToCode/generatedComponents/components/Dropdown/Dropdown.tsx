@@ -9,13 +9,7 @@ export default function Dropdown() {
     <Wrapper>
       <Dropdown0Text />
       <RightCarotIcon
-        sx={{
-          width: '3.55px',
-          height: '7.92px',
-          borderWidth: '0.7500001192092896px',
-          borderStyle: 'solid',
-          borderColor: 'rgba(41, 41, 41, 1)',
-        }}
+        sx={{ width: '3.55px', height: '7.92px' }}
         viewBox='0 0 3.5487060546875 7.919921875'
       />
     </Wrapper>

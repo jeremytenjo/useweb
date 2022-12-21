@@ -4,9 +4,9 @@ import Box from '@useweb/ui/Box'
 export default function Theme() {
   return (
     <Wrapper>
-      <Rectangle708 />
-      <Rectangle710 />
-      <Rectangle709 />
+      <Rectangle_708 />
+      <Rectangle_710 />
+      <Rectangle_709 />
     </Wrapper>
   )
 }
@@ -34,10 +34,10 @@ const Wrapper = ({ children }) => {
   )
 }
 
-const Rectangle708 = () => {
+const Rectangle_708 = () => {
   return (
     <Box
-      data-id='Rectangle708'
+      data-id='Rectangle_708'
       sx={{
         width: '165px',
         height: '152px',
@@ -47,10 +47,10 @@ const Rectangle708 = () => {
     ></Box>
   )
 }
-const Rectangle710 = () => {
+const Rectangle_710 = () => {
   return (
     <Box
-      data-id='Rectangle710'
+      data-id='Rectangle_710'
       sx={{
         width: '165px',
         height: '152px',
@@ -60,10 +60,10 @@ const Rectangle710 = () => {
     ></Box>
   )
 }
-const Rectangle709 = () => {
+const Rectangle_709 = () => {
   return (
     <Box
-      data-id='Rectangle709'
+      data-id='Rectangle_709'
       sx={{
         width: '165px',
         height: '152px',

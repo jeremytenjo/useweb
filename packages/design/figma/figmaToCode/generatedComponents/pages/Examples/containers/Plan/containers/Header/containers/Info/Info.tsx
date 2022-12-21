@@ -2,12 +2,12 @@ import React from 'react'
 import Box from '@useweb/ui/Box'
 import UsewebText from '@useweb/ui/Text'
 
-import Frame42918 from './containers/Frame42918/Frame42918'
+import Frame_42918 from './containers/Frame_42918/Frame_42918'
 
 export default function Info() {
   return (
     <Wrapper>
-      <Frame42918 />
+      <Frame_42918 />
       <ForMostBusinessesText />
     </Wrapper>
   )

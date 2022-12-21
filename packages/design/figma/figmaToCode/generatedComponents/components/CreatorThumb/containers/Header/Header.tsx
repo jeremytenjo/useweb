@@ -48,7 +48,7 @@ const HeaderImage = () => {
       }}
     >
       <UsewebImage
-        src='https://s3-alpha-sig.figma.com/img/f4ca/d59e/29fc56ac882ecaaf33de82a0ef87cddd?Expires=1671408000&Signature=QnSzmk7IvabRmi1ha1chFhzqBsxAPPyF4HDosIu7hat1iBfCZqw2rrA7flVZxJKEoXZ8yfGZh-TF7C9oGOHb97~1KkP3aNkttEb6jtmsAlSNwGN9ufo5XE1-iKsyMa4Phr0NZrlKwHJQw6I~T2OSIbnkRB6rRy1~lxfLvXEsmTUrJzJqUFuUQNGvK~sSWh9cTnuLQQEBUU5VrnFPu06DA51aA1aGEEzrF0j-fj8hhQmfumAoe4SgmU8CjvlReYZ7V6sQ5LMR~NqdvCbAIVHUA2Tz6KaIhg9AUAoL2gdl1h0NApoIus2Exk8h1aBbG83fXUen1TK3j~6KwWEXZvOyeg__&Key-Pair-Id=APKAINTVSUGEWH5XD5UA'
+        src='https://s3-alpha-sig.figma.com/img/f4ca/d59e/29fc56ac882ecaaf33de82a0ef87cddd?Expires=1672617600&Signature=SnOL6Z0-qwuOHFWxxGxCuM-B~hx9ASCn9ABmajkzb7S7znGddIX0lZKm4fNMvOfAuJL1SZbKTYFBJk5-kPTatYnBkNoZWxfObFDjW8D5yhdAC6hxeGogjtb9k1OkeyJk9-or09pyWSuhPVpqBk9Jk-qPsQecx12cM8i33Crk1z5IKfHrFNTmihLhzntmlUjdtwrPx-kDH-jhc3AvxjyIajFUuFchdNH1DD-tm8XVJ3JABActe5fLGpydYAeauGIsqZTMlmwd8HMz0MthlcRfIMMUMyNOaLwuBe-CW67bV~EMISublz-~NerYZomgb7pypCF9G9EPDU9eVQpLt2SzVQ__&Key-Pair-Id=APKAQ4GOSFWCVNEHN3O4'
         width={54}
         height={54}
         alt='HeaderImage'

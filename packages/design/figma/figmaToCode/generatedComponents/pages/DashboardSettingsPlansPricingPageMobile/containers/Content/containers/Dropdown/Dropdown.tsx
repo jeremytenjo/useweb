@@ -9,13 +9,7 @@ export default function Dropdown() {
     <Wrapper>
       <LabelText />
       <CarotDownIcon
-        sx={{
-          width: '10.06px',
-          height: '5.03px',
-          borderWidth: '1.6759357452392578px',
-          borderStyle: 'solid',
-          borderColor: 'rgba(255, 255, 255, 1)',
-        }}
+        sx={{ width: '10.06px', height: '5.03px' }}
         viewBox='0 0 10.055610656738281 5.02783203125'
       />
     </Wrapper>

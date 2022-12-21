@@ -10,7 +10,7 @@ export default function Plan() {
     <Wrapper>
       <Header />
       <Cta />
-      <Line253 />
+      <Line_253 />
       <Included />
     </Wrapper>
   )
@@ -41,10 +41,10 @@ const Wrapper = ({ children }) => {
   )
 }
 
-const Line253 = () => {
+const Line_253 = () => {
   return (
     <Box
-      data-id='Line253'
+      data-id='Line_253'
       sx={{
         width: '235.61px',
         height: '0px',

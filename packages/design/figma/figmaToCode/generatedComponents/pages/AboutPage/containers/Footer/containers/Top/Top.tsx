@@ -1,13 +1,13 @@
 import React from 'react'
 import Box from '@useweb/ui/Box'
 
-import Frame239229 from './containers/Frame239229/Frame239229'
+import Frame_239229 from './containers/Frame_239229/Frame_239229'
 import Links from './containers/Links/Links'
 
 export default function Top() {
   return (
     <Wrapper>
-      <Frame239229 />
+      <Frame_239229 />
       <Links />
     </Wrapper>
   )
