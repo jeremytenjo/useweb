@@ -6,7 +6,6 @@ export type GetColorTokenNameProps = {
   usersThemeColorTokens: {
     [key: string]: string | number
   }
-
   figmaColor: FigmaColorProps
 }
 
