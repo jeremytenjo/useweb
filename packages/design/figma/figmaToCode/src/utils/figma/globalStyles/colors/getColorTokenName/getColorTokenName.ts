@@ -3,10 +3,20 @@ import getHexFromObjectProps from '../../../getHexFromObjectProps/getHexFromObje
 import getRgbaFromObject from '../../../getRgbaFromObject/getRgbaFromObject.js'
 
 export type GetColorTokenNameProps = {
+  figmaProjectStyles: {
+    [key: string]: {
+      key: string
+      name: string
+      styleType: string
+      remote: boolean
+      description: string
+    }
+  }
   colorTokens: {
     [key: string]: string | number
   }
   figmaColor: FigmaColorProps
+  fillKey: string
 }
 
 export default function getColorTokenName(props: GetColorTokenNameProps) {

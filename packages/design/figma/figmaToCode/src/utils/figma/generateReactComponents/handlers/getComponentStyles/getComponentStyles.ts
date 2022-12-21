@@ -5,6 +5,7 @@ import type FigmaNodeProps from '../../../../../data/FigmaNodeProps.js'
 import getIsShape from '../../../getIsShape/getIsShape.js'
 import getImageFromImageRef from '../../../figmaApi/getImageFromImageRef/getImageFromImageRef.js'
 import { type GlobalDataProps } from '../../../../../generateCodeFromFigma/generateCodeFromFigma.js'
+// import getColorTokenName from '../../../globalStyles/colors/getColorTokenName/getColorTokenName.js'
 
 import getDropShadow from './utils/getDropShadow/getDropShadow.js'
 
@@ -229,6 +230,19 @@ export default async function getComponentStyles(
               componentStyles.backgroundColor = getRgbaFromObject({
                 figmaColor: fillStyle.color,
               }).css
+
+              // // use to test color token matching
+              // // https://www.figma.com/file/RtKeMMXoXeIytVrKIFhD5z/Figma-To-Code?node-id=465%3A271&t=CN5Mq16X24M10ds0-0
+              // if (props.figmaNode.name === 'Rectangle 708') {
+              //   // rectangle fill style id is 432:493, get it from the global figma project styles
+              //   const colorWithNameTest = getColorTokenName({
+              //     figmaProjectStyles: props.globalData.figmaProjectData.styles,
+              //     colorTokens: {},
+              //     figmaColor: fillStyle.color,
+              //     fillKey: props.figmaNode.styles.fill,
+              //   })
+              //   process.exit(0)
+              // }
             }
           }
 

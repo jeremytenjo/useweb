@@ -19,6 +19,7 @@ export type GlobalDataProps = {
   figmaFileUrl: string
   allComponentsInFigmaPage: FigmaNodeProps[]
   allFigmaNodes: FigmaNodeProps[]
+  figmaProjectData: any
 }
 
 export default async function generateCodeFromFigma(
@@ -64,6 +65,7 @@ export default async function generateCodeFromFigma(
     }/${rootFigmaApiResult.figmaProjectName.replace(/ /g, '-')}`,
     allComponentsInFigmaPage: [],
     allFigmaNodes: [],
+    figmaProjectData: rootFigmaApiResult.figmaProjectData,
   }
 
   const successLogMessage = `Generating code from ${rootFigmaApiResult.figmaProjectName} - ${rootFigmaApiResult.figmaNode.name} - ${globalData.figmaFileUrl}`
