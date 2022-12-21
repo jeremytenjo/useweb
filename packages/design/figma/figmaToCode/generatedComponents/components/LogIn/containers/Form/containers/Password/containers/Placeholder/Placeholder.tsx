@@ -9,13 +9,7 @@ export default function Placeholder() {
     <Wrapper>
       <Placeholder0Text />
       <EyeIcon
-        sx={{
-          width: '13.05px',
-          height: '11.03px',
-          borderWidth: '0.9999999403953552px',
-          borderStyle: 'solid',
-          borderColor: 'rgba(144, 144, 144, 1)',
-        }}
+        sx={{ width: '13.05px', height: '11.03px' }}
         viewBox='0 0 13.04669189453125 11.033447265625'
       />
     </Wrapper>
