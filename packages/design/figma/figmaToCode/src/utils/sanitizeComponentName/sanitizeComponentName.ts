@@ -1,8 +1,8 @@
 export type SanitizeComponentNameProps = { name: string }
 
-// remove numbers toavoid issues
+// remove numbers to avoid issues
 export default function sanitizeComponentName(props: SanitizeComponentNameProps) {
-  const sanitezedName = capitalize(props.name.replace(/^[0-9]+/g, '').replace(/-/g, ''))
+  const sanitezedName = capitalize(props.name.replace(/^[0-9]+/g, '').replace(/-/g, ' '))
 
   return sanitezedName
 }

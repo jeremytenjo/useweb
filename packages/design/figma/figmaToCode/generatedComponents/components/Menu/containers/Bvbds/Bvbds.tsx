@@ -2,13 +2,13 @@ import React from 'react'
 import Box from '@useweb/ui/Box'
 
 import IconLabel from './containers/IconLabel/IconLabel'
-import VuesaxLinearArrowright from './containers/VuesaxLinearArrowright/VuesaxLinearArrowright'
+import VuesaxLinearArrowRight from './containers/VuesaxLinearArrowRight/VuesaxLinearArrowRight'
 
 export default function Bvbds() {
   return (
     <Wrapper>
       <IconLabel />
-      <VuesaxLinearArrowright />
+      <VuesaxLinearArrowRight />
     </Wrapper>
   )
 }

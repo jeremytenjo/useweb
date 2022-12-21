@@ -2,13 +2,13 @@ import React from 'react'
 import Box from '@useweb/ui/Box'
 
 import IconLabel from './containers/IconLabel/IconLabel'
-import VuesaxLinearArrowdown from './containers/VuesaxLinearArrowdown/VuesaxLinearArrowdown'
+import VuesaxLinearArrowDown from './containers/VuesaxLinearArrowDown/VuesaxLinearArrowDown'
 
 export default function Efefe() {
   return (
     <Wrapper>
       <IconLabel />
-      <VuesaxLinearArrowdown />
+      <VuesaxLinearArrowDown />
     </Wrapper>
   )
 }
