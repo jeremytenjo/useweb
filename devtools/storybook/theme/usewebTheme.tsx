@@ -15,7 +15,7 @@ const ButtonDefaults = {
       color: 'black.main',
       backgroundColor: 'white',
       '&:hover': {
-        backgroundColor: 'white',
+        backgroundColor: 'currentColor',
       },
     },
   },
