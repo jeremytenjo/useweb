@@ -5,6 +5,7 @@ import fetch from 'node-fetch'
 import type FigmaNodeProps from '../../../data/FigmaNodeProps.js'
 import { type CommandLineArgsProps } from '../getCommandLineArgs/getCommandLineArgs.js'
 import log from '../../../../../../../../devtools/utils/log.js'
+import getFileNodeData from '../../../utils/figma/figmaApi/getFileNodeData/getFileNodeData.js'
 
 import enquireOptions from './handlers/enquireOptions/enquireOptions.js'
 import enquireFigmaUrl from './handlers/enquireFigmaUrl/enquireFigmaUrl.js'
@@ -62,11 +63,6 @@ export default async function getFigmaToCodeConfig(
     if (!figmaUrl) log.error('Missing Figma URL')
 
     const figmaFileId = figmaUrl.split('file/')[1].split('/')[0]
-    const isNode = typeof window === 'undefined'
-    const getFileNodeDataPath = `../../../utils/figma/figmaApi/getFileNodeData/getFileNodeData${
-      isNode ? '.js' : ''
-    }`
-    const getFileNodeData = (await import(getFileNodeDataPath)).default
     const { fileNodeData }: any = await getFileNodeData({
       fetch,
       figmaFileId,

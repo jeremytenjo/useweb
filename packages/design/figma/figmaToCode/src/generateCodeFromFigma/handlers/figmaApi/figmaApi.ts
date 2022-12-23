@@ -1,3 +1,5 @@
+import getFileNodeData from '../../../utils/figma/figmaApi/getFileNodeData/getFileNodeData.js'
+
 export type FigmaApiProps = {
   personalAccessToken: string
   fetch: any
@@ -9,13 +11,6 @@ export default async function figmaApi(props: FigmaApiProps) {
   if (!Boolean(props.personalAccessToken)) {
     throw new Error('Missing FIGMA_API_PERSONAL_ACCESS_TOKEN in .env.local')
   }
-
-  const isNode = typeof window === 'undefined'
-  const getFileNodeDataPath = `../../../utils/figma/figmaApi/getFileNodeData/getFileNodeData${
-    isNode ? '.js' : ''
-  }`
-
-  const getFileNodeData = (await import(getFileNodeDataPath)).default
 
   const { fileNodeData }: any = await getFileNodeData({
     fetch: props.fetch,
