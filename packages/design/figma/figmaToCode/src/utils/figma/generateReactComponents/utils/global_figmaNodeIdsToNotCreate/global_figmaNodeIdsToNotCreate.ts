@@ -25,6 +25,5 @@ export function global_getIdIsInFigmaNodeIdsNotToCreate(props: {
     (n) => n === props.id,
   )
 
-  console.log({ idIsInFigmaNodeIdsNotToCreate })
   return { idIsInFigmaNodeIdsNotToCreate }
 }
