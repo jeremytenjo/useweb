@@ -1,0 +1,39 @@
+import React from 'react'
+import Box from '@useweb/ui/Box'
+
+import BannerImage from './containers/BannerImage/BannerImage'
+import CreatorList from './containers/CreatorList/CreatorList'
+import ShowMoreButton from './containers/ShowMoreButton/ShowMoreButton'
+
+export default function CreatorCategoryPreview() {
+  return (
+    <Wrapper>
+      <BannerImage />
+      <CreatorList />
+      <ShowMoreButton />
+    </Wrapper>
+  )
+}
+
+const Wrapper = ({ children }) => {
+  return (
+    <Box
+      data-id='CreatorCategoryPreview'
+      sx={{
+        display: 'grid',
+        width: '470px',
+        height: '732px',
+        color: 'rgba(255, 255, 255, 1)',
+        backgroundColor: 'rgba(255, 255, 255, 1)',
+        borderRadius: '19px',
+        gridAutoFlow: 'row',
+        gridGap: '20px',
+        justifyContent: 'center',
+        alignContent: 'start',
+        paddingBottom: '20px',
+      }}
+    >
+      {children}
+    </Box>
+  )
+}

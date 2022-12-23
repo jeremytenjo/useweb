@@ -9,9 +9,7 @@ export default function getIsComponentVariant(props: GetIsComponentVariantProps)
   const isComponentVariant =
     props.figmaNode.type === 'COMPONENT' && props.figmaNode.name.includes('=')
 
-  if (isComponentVariant) {
-    trackComponentVariants({ figmaNode: props.figmaNode })
-  }
+  trackComponentVariants({ figmaNode: props.figmaNode, isComponentVariant })
 
   return { isComponentVariant }
 }

@@ -39,8 +39,6 @@ module.exports = [
   '../../packages/dataDisplay/Icon/stories/Icon.stories.tsx',
   '../../packages/dataDisplay/IconSpecial/ShareButton/stories/sb.stories.tsx',
   '../../packages/dates/calendar/stories/sb.stories.tsx',
-  '../../packages/design/figma/figmaToCode/generatedComponents/components/BidAcceptedFalse/stories/BidAcceptedFalse.stories.tsx',
-  '../../packages/design/figma/figmaToCode/generatedComponents/components/BidAcceptedTrue/stories/BidAcceptedTrue.stories.tsx',
   '../../packages/design/figma/figmaToCode/generatedComponents/components/ComponentChildrenComponentInstance/stories/ComponentChildrenComponentInstance.stories.tsx',
   '../../packages/design/figma/figmaToCode/generatedComponents/components/ComponentWithVariations/stories/ComponentWithVariations.stories.tsx',
   '../../packages/design/figma/figmaToCode/generatedComponents/components/CreatorCategoryPreview/stories/CreatorCategoryPreview.stories.tsx',

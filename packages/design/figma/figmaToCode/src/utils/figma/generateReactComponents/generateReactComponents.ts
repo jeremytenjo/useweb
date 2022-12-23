@@ -110,24 +110,24 @@ async function generatePage(props: GeneratePageProps) {
 
 const createComponentFile = async (props: GeneratePageProps) => {
   if (!isFigmaNodeVisible({ figmaNode: props.figmaNode }).isVisible) return
-
+  const isContainerWithChildren = Boolean(props.figmaNode?.children?.length)
+  const isIcon = props.figmaNode.type === 'VECTOR'
+  const isImage = props.figmaNode?.fills?.some((f) => f.type === 'IMAGE') && isIcon
   // do not render children of component variants
   const { idIsInFigmaNodeIdsNotToCreate } = global_getIdIsInFigmaNodeIdsNotToCreate({
     id: props.figmaNode.id,
   })
-  if (idIsInFigmaNodeIdsNotToCreate) return
+  if (idIsInFigmaNodeIdsNotToCreate && !isIcon) return
+  const { isComponentVariant } = getIsComponentVariant({
+    figmaNode: props.figmaNode,
+  })
+
+  if (isComponentVariant) return
 
   const componentNameUpper = genComponentName({
     name: props.figmaNode.name,
   }).componentName
   const componentNameNoCase = changeCase.noCase(componentNameUpper)
-  const { isComponentVariant } = getIsComponentVariant({
-    figmaNode: props.figmaNode,
-  })
-  if (isComponentVariant) return
-  const isContainerWithChildren = Boolean(props.figmaNode?.children?.length)
-  const isIcon = props.figmaNode.type === 'VECTOR'
-  const isImage = props.figmaNode?.fills?.some((f) => f.type === 'IMAGE') && isIcon
   const componentFolder = `${props.componentOutputDir}/${componentNameUpper}`
   let outputComponent = ''
   let componentFilePath = `${componentFolder}/${componentNameUpper}.tsx`

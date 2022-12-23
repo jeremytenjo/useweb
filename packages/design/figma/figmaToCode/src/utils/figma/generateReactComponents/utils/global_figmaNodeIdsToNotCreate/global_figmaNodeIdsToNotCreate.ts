@@ -1,14 +1,34 @@
+type FigmaNodeIdsNotToreateId = string | number
+
+// ids to exclude from not to create list
+const getExludedIds = () => {
+  const excludedFigmaNodeIdsNotToCreate = global?.excludedFigmaNodeIdsNotToCreate || []
+  return { excludedFigmaNodeIdsNotToCreate }
+}
+
+const AddIdToExclude = (props: { id: FigmaNodeIdsNotToreateId }) => {
+  const { excludedFigmaNodeIdsNotToCreate } = getExludedIds()
+  excludedFigmaNodeIdsNotToCreate.push(props.id)
+  global.excludedFigmaNodeIdsNotToCreate = excludedFigmaNodeIdsNotToCreate
+}
+
+// ids not to create
 export function global_figmaNodeIdsNotToCreateGet() {
-  const figmaNodeIdsNotToCreate = global?.figmaNodeIdsNotToCreate || []
+  const figmaNodeIdsNotToCreateRaw = global?.figmaNodeIdsNotToCreate || []
+  const figmaNodeIdsNotToCreate = figmaNodeIdsNotToCreateRaw
 
   return { figmaNodeIdsNotToCreate }
 }
 
-type igmaNodeIdsNotToreateId = string | number
+export function global_figmaNodeIdsNotToreateAdd(props: {
+  id: FigmaNodeIdsNotToreateId
+  exclude?: boolean
+}) {
+  if (props.exclude) {
+    return AddIdToExclude({ id: props.id })
+  }
 
-export function global_figmaNodeIdsNotToreateAdd(props: { id: igmaNodeIdsNotToreateId }) {
   const { figmaNodeIdsNotToCreate } = global_figmaNodeIdsNotToCreateGet()
-
   const figmaNodeIdsNotToCreateCopy = [...figmaNodeIdsNotToCreate]
 
   figmaNodeIdsNotToCreateCopy.push(props.id)
@@ -17,13 +37,13 @@ export function global_figmaNodeIdsNotToreateAdd(props: { id: igmaNodeIdsNotTore
 }
 
 export function global_getIdIsInFigmaNodeIdsNotToCreate(props: {
-  id: igmaNodeIdsNotToreateId
+  id: FigmaNodeIdsNotToreateId
 }) {
   const { figmaNodeIdsNotToCreate } = global_figmaNodeIdsNotToCreateGet()
-
-  const idIsInFigmaNodeIdsNotToCreate = figmaNodeIdsNotToCreate.some(
-    (n) => n === props.id,
-  )
+  const idsExcludingExludedIds = figmaNodeIdsNotToCreate.filter((r) => {
+    return !getExludedIds().excludedFigmaNodeIdsNotToCreate.some((c) => c === r)
+  })
+  const idIsInFigmaNodeIdsNotToCreate = idsExcludingExludedIds.some((n) => n === props.id)
 
   return { idIsInFigmaNodeIdsNotToCreate }
 }
