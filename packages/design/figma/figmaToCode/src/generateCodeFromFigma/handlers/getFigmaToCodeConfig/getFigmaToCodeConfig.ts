@@ -5,7 +5,7 @@ import fetch from 'node-fetch'
 import type FigmaNodeProps from '../../../data/FigmaNodeProps.js'
 import { type CommandLineArgsProps } from '../getCommandLineArgs/getCommandLineArgs.js'
 import log from '../../../../../../../../devtools/utils/log.js'
-import getFileNodeData from '../../../utils/figma/figmaApi/getFileNodeData/getFileNodeData.js'
+import { getFileNodeData } from '../figmaApi/figmaApi.js'
 
 import enquireOptions from './handlers/enquireOptions/enquireOptions.js'
 import enquireFigmaUrl from './handlers/enquireFigmaUrl/enquireFigmaUrl.js'

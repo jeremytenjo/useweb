@@ -11,7 +11,7 @@ const defaultArgs: FigmaApiProps = {
   fetch: window.fetch.bind(window),
   // https://www.figma.com/file/RtKeMMXoXeIytVrKIFhD5z/Figma-To-Code?node-id=102%3A103 Home Page
   figmaFileId: 'RtKeMMXoXeIytVrKIFhD5z',
-  pageName: 'Page 1',
+  figmaPageName: 'Page 1',
 }
 
 export default {
