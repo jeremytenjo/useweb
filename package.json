@@ -30,6 +30,7 @@
     "prettify": "node --loader  ts-node/esm ./devtools/prettier/scripts/runPrettier/runPrettier.ts",
     "tests:lint": "eslint ./ --fix",
     "helpers:updateDepAndPublish": "node  --experimental-json-modules --loader ts-node/esm ./scripts/packages/updateDepAndPublish/run.ts",
+    "helpers:remove-empty-folders": "node --experimental-json-modules --loader ts-node/esm ././scripts/helpers/files/removeEmptyFoldersInSrc/run.ts",
     "prepare": "husky install"
   },
   "dependencies": {
