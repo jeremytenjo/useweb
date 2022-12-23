@@ -17,7 +17,7 @@ export const Examples = {
           assets={[
             {
               width: 0,
-              url: "https://figma-alpha-api.s3.us-west-2.amazonaws.com/images/d56d3a72-cd16-453d-86ce-481d6e40047d",
+              url: "https://figma-alpha-api.s3.us-west-2.amazonaws.com/images/a4be435b-da7e-4d17-9e1e-83d8ed05df7e",
             },
           ]}
         />

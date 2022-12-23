@@ -18,8 +18,8 @@ const Wrapper = ({ children }) => {
         display: 'grid',
         width: '108px',
         height: '34px',
-        color: 'rgba(229, 255, 240, 1)',
-        backgroundColor: 'rgba(229, 255, 240, 1)',
+        color: 'rgba(210, 255, 228, 1)',
+        backgroundColor: 'rgba(210, 255, 228, 1)',
         borderRadius: '10px',
         gridAutoFlow: 'column',
         gridGap: '10px',
@@ -43,7 +43,7 @@ const MakeOfferText = () => {
     <UsewebText
       text={`Make offer`}
       sx={{
-        color: 'rgba(10, 84, 40, 1)',
+        color: 'rgba(0, 136, 55, 1)',
         fontWeight: 700,
         fontSize: 13,
         fontFamily: 'Inter',

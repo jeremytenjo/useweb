@@ -13,6 +13,8 @@ import getSVGContent from './handlers/getSVGContent/getSVGContent.js'
 import getChildrenComponents from './handlers/getChildrenComponents/getChildrenComponents.js'
 import removeUnusedContainers from './handlers/removeUnusedContainers/removeUnusedContainers.js'
 import genComponentName from './utils/genComponentName/genComponentName.js'
+import getIsComponentVariant from './utils/componentVariants/getIsComponentVariant/getIsComponentVariant.js'
+import { global_getIdIsInFigmaNodeIdsNotToCreate } from './utils/global_figmaNodeIdsToNotCreate/global_figmaNodeIdsToNotCreate.js'
 
 export type GenerateReactComponentProps = {
   globalData: GlobalDataProps
@@ -32,6 +34,8 @@ export default async function generateReactComponents(
     props.figmaNode?.children?.map(async (figmaNodeChild) => {
       const isComponent = figmaNodeChild.type === 'COMPONENT'
       const storyFolder = isComponent ? 'lib/components' : 'pages'
+      const { isComponentVariant } = getIsComponentVariant({ figmaNode: figmaNodeChild })
+      if (isComponentVariant) return
 
       const componentOutputDir = !isComponent
         ? `${props.outputDir}`
@@ -53,7 +57,11 @@ export default async function generateReactComponents(
 
       completedPages = completedPages + 1
       console.log(
-        `Completed ${completedPages}/${props.figmaNode.children.length} - ${figmaNodeChild.name}`,
+        `Completed ${completedPages}/${
+          props.figmaNode.children.filter(
+            (c) => !getIsComponentVariant({ figmaNode: c }).isComponentVariant,
+          ).length
+        } - ${figmaNodeChild.name}`,
       )
     }),
   )
@@ -103,10 +111,20 @@ async function generatePage(props: GeneratePageProps) {
 const createComponentFile = async (props: GeneratePageProps) => {
   if (!isFigmaNodeVisible({ figmaNode: props.figmaNode }).isVisible) return
 
+  // do not render children of component variants
+  const { idIsInFigmaNodeIdsNotToCreate } = global_getIdIsInFigmaNodeIdsNotToCreate({
+    id: props.figmaNode.id,
+  })
+  if (idIsInFigmaNodeIdsNotToCreate) return
+
   const componentNameUpper = genComponentName({
     name: props.figmaNode.name,
   }).componentName
   const componentNameNoCase = changeCase.noCase(componentNameUpper)
+  const { isComponentVariant } = getIsComponentVariant({
+    figmaNode: props.figmaNode,
+  })
+  if (isComponentVariant) return
   const isContainerWithChildren = Boolean(props.figmaNode?.children?.length)
   const isIcon = props.figmaNode.type === 'VECTOR'
   const isImage = props.figmaNode?.fills?.some((f) => f.type === 'IMAGE') && isIcon

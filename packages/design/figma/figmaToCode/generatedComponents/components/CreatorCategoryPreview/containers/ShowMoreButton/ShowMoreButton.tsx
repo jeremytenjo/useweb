@@ -42,7 +42,7 @@ const ShowMoreGamingCreatoText = () => {
     <UsewebText
       text={`Show more gaming creators`}
       sx={{
-        color: 'rgba(10, 84, 40, 1)',
+        color: 'rgba(0, 136, 55, 1)',
         fontWeight: 700,
         fontSize: 14,
         fontFamily: 'Poppins',

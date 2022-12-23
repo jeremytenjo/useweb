@@ -17,7 +17,7 @@ export const CreatorDeliverYoutubeVideoLink = {
           assets={[
             {
               width: 0,
-              url: "https://figma-alpha-api.s3.us-west-2.amazonaws.com/images/09782447-2cff-40d4-a123-4aab81981176",
+              url: "https://figma-alpha-api.s3.us-west-2.amazonaws.com/images/2e0ce4c8-926c-4acb-80b1-8f3923334f42",
             },
           ]}
         />

@@ -3,6 +3,7 @@ import createFile from '../../../utils/fileSystem/createFile.js'
 import { type GlobalDataProps } from '../../generateCodeFromFigma.js'
 import type FigmaNodeProps from '../../../data/FigmaNodeProps.js'
 import genComponentName from '../../../utils/figma/generateReactComponents/utils/genComponentName/genComponentName.js'
+import getIsComponentVariant from '../../../utils/figma/generateReactComponents/utils/componentVariants/getIsComponentVariant/getIsComponentVariant.js'
 
 export type CreateStorybookStoryProps = {
   globalData: GlobalDataProps
@@ -12,6 +13,8 @@ export type CreateStorybookStoryProps = {
 }
 
 export default async function createStorybookStory(props: CreateStorybookStoryProps) {
+  const { isComponentVariant } = getIsComponentVariant({ figmaNode: props.figmaNode })
+  if (isComponentVariant) return
   const childNameUpper = genComponentName({ name: props.figmaNode.name }).componentName
   const { figmaData: images } = await figmaApiFetchApi({
     url: `images/${props.globalData.userOptions.figmaFileId}?ids=${props.figmaNode.id}&format=svg`,
