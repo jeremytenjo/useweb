@@ -2,6 +2,7 @@ import React from 'react'
 import Box from '@useweb/ui/Box'
 import UsewebText from '@useweb/ui/Text'
 import UsewebLink from '@useweb/ui/Link'
+import UsewebIconButton from '@useweb/ui/IconButton'
 
 import NotificationsLinkIcon from '../../icons/NotificationsLink/NotificationsLink'
 
@@ -15,10 +16,12 @@ export default function UsewebComponents() {
       <ContactMeButton />
       <HomePageLinkText />
       <UsewebLink href={'/notifications'}>
-        <NotificationsLinkIcon
-          sx={{ width: '14px', height: '15px' }}
-          viewBox='0 0 14 15'
-        />
+        <UsewebIconButton name='NotificationsLinkIcon'>
+          <NotificationsLinkIcon
+            sx={{ width: '14px', height: '15px' }}
+            viewBox='0 0 14 15'
+          />
+        </UsewebIconButton>
       </UsewebLink>
       <SettingsPagesTabs />
       <ExampleForm />

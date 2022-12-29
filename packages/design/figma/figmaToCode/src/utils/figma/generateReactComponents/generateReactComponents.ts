@@ -156,7 +156,7 @@ const createComponentFile = async (props: GeneratePageProps) => {
   if (isContainerWithChildren || isImage) {
     const isButton = componentNameUpper.includes('Button')
     const wrapperComponentImport = isButton ? 'Button' : 'Box'
-    const wrapperComponent = isButton ? 'MuiButton' : 'Box'
+    const wrapperComponent = isButton ? 'UsewebButton' : 'Box'
     const componentProps = isButton ? `name='${componentNameNoCase}'` : ''
 
     outputComponent = `import React from 'react'

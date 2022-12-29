@@ -105,21 +105,35 @@ export default async function getChildrenComponents(props: GetChildrenComponents
         const iconPath = `${props.globalData.userOptions.outputIconsDir}/${childNameUpper}/${childNameUpper}`
         const iconImportPath = path.relative(outputPagesDir, iconPath).replace('../', '')
         const isLink = uniqueName.toLowerCase().includes('link')
+        let wrapperOpenTag = ''
+        let wrapperOpenClose = ''
 
         if (isLink) {
           if (!npmPackageImports.includes(`import UsewebLink from '@useweb/ui/Link'`)) {
             npmPackageImports += `import UsewebLink from '@useweb/ui/Link'\n`
           }
+          const usewebIconButtonName = 'UsewebIconButton'
+          if (
+            !npmPackageImports.includes(
+              `import ${usewebIconButtonName} from '@useweb/ui/IconButton'`,
+            )
+          ) {
+            npmPackageImports += `import ${usewebIconButtonName} from '@useweb/ui/IconButton'\n`
+          }
+          const wrapperComponent = getUsewebComponentTags({
+            name: 'Link',
+            match: uniqueName,
+            formatHrefText: ({ hrefText }) => hrefText.replace('icon', ''),
+            childWrapperOpenTag: `<${usewebIconButtonName} name='${uniqueName}'>`,
+            childWrapperCloseTag: `</${usewebIconButtonName}>`,
+          })
+          wrapperOpenTag = wrapperComponent.openTag
+          wrapperOpenClose = wrapperComponent.closeTag
         }
 
-        const wrapperComponent = getUsewebComponentTags({
-          name: 'Link',
-          match: uniqueName,
-          formatHrefText: ({ hrefText }) => hrefText.replace('icon', ''),
-        })
-
         localParentImports += `import ${uniqueName} from '${iconImportPath}'\n`
-        comp += `${wrapperComponent.openTag}<${uniqueName} sx={${childStyles.string}} viewBox='0 0 ${child.absoluteBoundingBox.width} ${child.absoluteBoundingBox.height}' />${wrapperComponent.closeTag}\n`
+        comp += `${wrapperOpenTag}<${uniqueName} sx={${childStyles.string}} viewBox='0 0 ${child.absoluteBoundingBox.width} ${child.absoluteBoundingBox.height}' />${wrapperOpenClose}\n`
+
         continue
       }
 
