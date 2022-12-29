@@ -8,7 +8,6 @@ import UsewebIconButton from '@useweb/ui/IconButton'
 import NotificationsLinkIcon from '../../icons/NotificationsLink/NotificationsLink'
 
 import SettingsPagesTabs from './containers/SettingsPagesTabs/SettingsPagesTabs'
-import ExampleForm from './containers/ExampleForm/ExampleForm'
 
 export default function UsewebComponents() {
   return (
@@ -24,7 +23,6 @@ export default function UsewebComponents() {
         </UsewebIconButton>
       </UsewebLink>
       <SettingsPagesTabs />
-      <ExampleForm />
     </Wrapper>
   )
 }
@@ -36,7 +34,7 @@ const Wrapper = ({ children }) => {
       sx={{
         display: 'grid',
         width: '370px',
-        height: '345px',
+        height: '223px',
         color: 'rgba(255, 255, 255, 1)',
         backgroundColor: 'rgba(255, 255, 255, 1)',
         gridAutoFlow: 'row',
