@@ -65,10 +65,8 @@ export default async function getChildrenComponents(props: GetChildrenComponents
         ) {
           npmPackageImports += `import UsewebTextfield from '@useweb/ui/Textfield'\n`
         }
-        comp += `<UsewebTextfield name='${uniqueName.replace(
-          'Textfield',
-          '',
-        )}' placeholder='${uniqueName.replace('Textfield', '')}' />\n`
+        const textfieldValue = `${uniqueName.replace('Textfield', '')}`
+        comp += `<UsewebTextfield name='${textfieldValue}' placeholder='${textfieldValue}' />\n`
         continue
       }
 
