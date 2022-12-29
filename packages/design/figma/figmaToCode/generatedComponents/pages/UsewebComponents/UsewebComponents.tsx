@@ -1,5 +1,5 @@
 import React from 'react'
-import Box from '@useweb/ui/Box'
+import UsewebBox from '@useweb/ui/Box'
 import UsewebButton from '@useweb/ui/Button'
 import UsewebText from '@useweb/ui/Text'
 import UsewebLink from '@useweb/ui/Link'
@@ -7,6 +7,7 @@ import UsewebIconButton from '@useweb/ui/IconButton'
 
 import NotificationsLinkIcon from '../../icons/NotificationsLink/NotificationsLink'
 
+import ContainerLink from './containers/ContainerLink/ContainerLink'
 import SettingsPagesTabs from './containers/SettingsPagesTabs/SettingsPagesTabs'
 
 export default function UsewebComponents() {
@@ -22,6 +23,7 @@ export default function UsewebComponents() {
           />
         </UsewebIconButton>
       </UsewebLink>
+      <ContainerLink />
       <SettingsPagesTabs />
     </Wrapper>
   )
@@ -29,12 +31,12 @@ export default function UsewebComponents() {
 
 const Wrapper = ({ children }) => {
   return (
-    <Box
+    <UsewebBox
       data-id='UsewebComponents'
       sx={{
         display: 'grid',
         width: '370px',
-        height: '223px',
+        height: '297px',
         color: 'rgba(255, 255, 255, 1)',
         backgroundColor: 'rgba(255, 255, 255, 1)',
         gridAutoFlow: 'row',
@@ -46,7 +48,7 @@ const Wrapper = ({ children }) => {
       }}
     >
       {children}
-    </Box>
+    </UsewebBox>
   )
 }
 

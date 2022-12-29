@@ -156,16 +156,27 @@ const createComponentFile = async (props: GeneratePageProps) => {
   if (isContainerWithChildren || isImage) {
     const isForm = componentNameUpper.toLowerCase().includes('form')
     const isButton = componentNameUpper.toLowerCase().includes('button')
-    const wrapperComponentImport = isButton ? 'Button' : isForm ? 'Form' : 'Box'
-    const wrapperComponent = isButton ? 'UsewebButton' : isForm ? 'UsewebForm' : 'Box'
+    const isLink = componentNameUpper.toLowerCase().includes('link')
+    const wrapperComponentImport = isButton
+      ? 'Button'
+      : isForm
+      ? 'Form'
+      : isLink
+      ? 'Link'
+      : 'Box'
+
     const componentProps = isButton
       ? `name='${componentNameNoCase}'`
       : isForm
       ? `onSubmit={((formProps)=> console.log(formProps))}`
+      : isLink
+      ? `href='/${componentNameNoCase.toLowerCase().replace('link', '')}'`
       : ''
 
+    const componentDeclaration = `Useweb${wrapperComponentImport}`
+
     outputComponent = `import React from 'react'
-    import ${wrapperComponent} from '@useweb/ui/${wrapperComponentImport}'
+    import ${componentDeclaration} from '@useweb/ui/${wrapperComponentImport}'
     ${childrenComponents.npmPackageImports}
   
     ${childrenComponents.localParentImports}
@@ -178,9 +189,9 @@ const createComponentFile = async (props: GeneratePageProps) => {
     
     const Wrapper = ({ children }) => {
       return (
-        <${wrapperComponent} data-id='${componentNameUpper}' sx={${sx.string}} ${componentProps}>
+        <${componentDeclaration} data-id='${componentNameUpper}' sx={${sx.string}} ${componentProps}>
           {children}
-        </${wrapperComponent}>
+        </${componentDeclaration}>
       )
     }
   

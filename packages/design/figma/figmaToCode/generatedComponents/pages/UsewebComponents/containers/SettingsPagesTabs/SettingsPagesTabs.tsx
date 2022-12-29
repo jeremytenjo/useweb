@@ -1,5 +1,5 @@
 import React from 'react'
-import Box from '@useweb/ui/Box'
+import UsewebBox from '@useweb/ui/Box'
 
 import Tab from './containers/Tab/Tab'
 import Tab1 from './containers/Tab/Tab'
@@ -17,7 +17,7 @@ export default function SettingsPagesTabs() {
 
 const Wrapper = ({ children }) => {
   return (
-    <Box
+    <UsewebBox
       data-id='SettingsPagesTabs'
       sx={{
         display: 'grid',
@@ -29,6 +29,6 @@ const Wrapper = ({ children }) => {
       }}
     >
       {children}
-    </Box>
+    </UsewebBox>
   )
 }
