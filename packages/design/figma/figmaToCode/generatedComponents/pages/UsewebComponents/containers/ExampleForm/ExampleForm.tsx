@@ -5,8 +5,8 @@ import UsewebTextfield from '@useweb/ui/Textfield'
 export default function ExampleForm() {
   return (
     <Wrapper>
-      <UsewebTextfield name='CreatorSearch' />
-      <UsewebTextfield name='BrandSearch' />
+      <UsewebTextfield name='CreatorSearch' placeholder='CreatorSearch' />
+      <UsewebTextfield name='BrandSearch' placeholder='BrandSearch' />
     </Wrapper>
   )
 }
