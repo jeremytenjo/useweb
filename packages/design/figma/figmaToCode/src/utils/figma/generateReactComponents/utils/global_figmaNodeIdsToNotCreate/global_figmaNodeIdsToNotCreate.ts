@@ -20,7 +20,7 @@ export function global_figmaNodeIdsNotToCreateGet() {
   return { figmaNodeIdsNotToCreate }
 }
 
-export function global_figmaNodeIdsNotToreateAdd(props: {
+export function global_figmaNodeIdsNotToCreateAdd(props: {
   id: FigmaNodeIdsNotToreateId
   exclude?: boolean
 }) {

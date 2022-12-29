@@ -1,5 +1,5 @@
 import type FigmaNodeProps from '../../../../../../data/FigmaNodeProps.js'
-import { global_figmaNodeIdsNotToreateAdd } from '../../global_figmaNodeIdsToNotCreate/global_figmaNodeIdsToNotCreate.js'
+import { global_figmaNodeIdsNotToCreateAdd } from '../../global_figmaNodeIdsToNotCreate/global_figmaNodeIdsToNotCreate.js'
 
 export type TrackComponentVariantsProps = {
   figmaNode: FigmaNodeProps
@@ -19,7 +19,7 @@ const getAllChildrenIds = (props: {
   isComponentVariant: boolean
 }) => {
   props?.figmaNodeChildren?.forEach((c) => {
-    global_figmaNodeIdsNotToreateAdd({ id: c.id, exclude: !props.isComponentVariant })
+    global_figmaNodeIdsNotToCreateAdd({ id: c.id, exclude: !props.isComponentVariant })
 
     if (c?.children?.length) {
       getAllChildrenIds({
