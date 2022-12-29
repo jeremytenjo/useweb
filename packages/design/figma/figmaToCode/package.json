@@ -27,7 +27,7 @@
     "@svgr/core": "6.5.1",
     "@useweb/compiler": "2.9.2",
     "@useweb/pixel-perfect": "6.0.6",
-    "@useweb/ui": "5.4.6",
+    "@useweb/ui": "6.0.0",
     "chalk": "4.1.2",
     "change-case": "4.1.2",
     "command-line-args": "5.2.1",
@@ -35,8 +35,7 @@
     "enquirer": "2.3.6",
     "fetch-retry": "5.0.3",
     "next": "12.3.3",
-    "node-fetch": "3.2.10",
-    "react-hook-form": "7.41.2"
+    "node-fetch": "3.2.10"
   },
   "peerDependencies": {
     "@svgr/core": "6.5.1",

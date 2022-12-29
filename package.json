@@ -27,6 +27,7 @@
     "lerna:hard-install-deps": "lerna exec 'rm -rf node_modules && rm -rf package-lock.json && npm i' --no-bail",
     "lerna:soft-install-deps": "lerna exec 'npm i' --no-bail",
     "lerna:minor-update": "lerna exec 'npm i && npm version minor && npm run deploy' --no-bail",
+    "lerna:audit-fix": "lerna exec 'npm audit fix' --no-bail",
     "prettify": "node --loader  ts-node/esm ./devtools/prettier/scripts/runPrettier/runPrettier.ts",
     "tests:lint": "eslint ./ --fix",
     "helpers:updateDepAndPublish": "node  --experimental-json-modules --loader ts-node/esm ./scripts/packages/updateDepAndPublish/run.ts",
