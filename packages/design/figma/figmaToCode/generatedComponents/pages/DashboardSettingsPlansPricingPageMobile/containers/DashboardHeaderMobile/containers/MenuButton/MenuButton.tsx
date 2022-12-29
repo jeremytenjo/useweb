@@ -1,5 +1,5 @@
 import React from 'react'
-import MuiButton from '@useweb/ui/Button'
+import UsewebButton from '@useweb/ui/Button'
 
 import HamburgerMenuIcon from '../../../../../../icons/HamburgerMenu/HamburgerMenu'
 
@@ -16,7 +16,7 @@ export default function MenuButton() {
 
 const Wrapper = ({ children }) => {
   return (
-    <MuiButton
+    <UsewebButton
       data-id='MenuButton'
       sx={{
         display: 'grid',
@@ -32,6 +32,6 @@ const Wrapper = ({ children }) => {
       name='menu button'
     >
       {children}
-    </MuiButton>
+    </UsewebButton>
   )
 }

@@ -54,7 +54,7 @@ const Rectangle_707 = () => {
       }}
     >
       <UsewebImage
-        src='https://s3-alpha-sig.figma.com/img/ec60/7dec/74d9c75e16fd3c16cae344729472c266?Expires=1672617600&Signature=n2dDGD~iUH8TFiVEsPyzqYv4hJRksM0JG33QgLbs4ECPxvJdXCAqiXjj8U0w0xTUnW44V4~h6mgOWv9UYkH06nrMmMPpLe8uXfwaVrILFLAWsQJhdHraMOhabCHMF7wsTCFImx9genJLCQnVdJcK2UyA~C44t1BS9w813Lafggi1s~9IzqacQpfHCMG1mU0OclTJs2b~xZdmrpUNLKyLFc2RHPEofK53au2BN2lM2lJfrxDrL8nClTI~jgcgp64~F91Pm-KpUV~HoCuR~kXk3ngtlKWCgeCfpgttcOx~LYxOj2XJiJG2utQHbAoP029FTK9Kj~levp6CW4qAo9NHQQ__&Key-Pair-Id=APKAQ4GOSFWCVNEHN3O4'
+        src='https://s3-alpha-sig.figma.com/img/ec60/7dec/74d9c75e16fd3c16cae344729472c266?Expires=1673222400&Signature=kVCIpvaFPejpGUxAYD3sbToI3AaPEaF5N~7qem79Hl4cbwUfmArzVdCwbGFCe2Thp82dTgA6f7VCzbeSVt4LNXu9mD4QnC1458mxVtkfn4nNbcFFX1EK0NNnL0NzS-TerINKDebw0DeVDNnEBG6fkZ2hmrmaSEwnYmSdA~F~4sWISrbAD-a55Z09-EGc1pxBGLXEmPaSSCnH1l46f6wSQfBfCIdetvFtho6zciNYfdweI-izhFfkWAYNkS-v3fgFWK~D860PZJJOYTQTyKGTYuLsmt8RJzpwJEAIIDMA7YpqtUVA8Xc6YKcTawbr~ibcMklAJta9JnMvpAjmH-Su6A__&Key-Pair-Id=APKAQ4GOSFWCVNEHN3O4'
         width={274.93}
         height={231.04}
         alt='Rectangle_707'

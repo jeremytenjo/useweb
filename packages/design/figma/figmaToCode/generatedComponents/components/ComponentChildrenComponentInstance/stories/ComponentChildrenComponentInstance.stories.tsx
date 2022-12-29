@@ -17,7 +17,7 @@ export const ComponentChildrenComponentInstance = {
           assets={[
             {
               width: 0,
-              url: "https://figma-alpha-api.s3.us-west-2.amazonaws.com/images/3f56cf85-fd9d-4b44-ac41-8c7c021530bd",
+              url: "https://figma-alpha-api.s3.us-west-2.amazonaws.com/images/be1f756d-977f-4e19-a474-156f3a599fd0",
             },
           ]}
         />

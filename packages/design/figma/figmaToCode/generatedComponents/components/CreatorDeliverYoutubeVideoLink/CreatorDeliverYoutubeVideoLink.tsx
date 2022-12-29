@@ -1,6 +1,7 @@
 import React from 'react'
 import Box from '@useweb/ui/Box'
 import UsewebText from '@useweb/ui/Text'
+import UsewebLink from '@useweb/ui/Link'
 
 import PlaceOrderIcon from './containers/PlaceOrderIcon/PlaceOrderIcon'
 
@@ -36,17 +37,19 @@ const Wrapper = ({ children }) => {
 
 const SendYouTubeVideoLinkText = () => {
   return (
-    <UsewebText
-      text={`Send YouTube video link`}
-      sx={{
-        color: 'rgba(94, 94, 94, 1)',
-        fontWeight: 700,
-        fontSize: 16,
-        fontFamily: 'Inter',
-        lineHeight: '19.363636016845703px',
-        textAlign: 'center',
-      }}
-    />
+    <UsewebLink href={'/sendyoutubevideo'}>
+      <UsewebText
+        text={`Send YouTube video link`}
+        sx={{
+          color: 'rgba(94, 94, 94, 1)',
+          fontWeight: 700,
+          fontSize: 16,
+          fontFamily: 'Inter',
+          lineHeight: '19.363636016845703px',
+          textAlign: 'center',
+        }}
+      />
+    </UsewebLink>
   )
 }
 

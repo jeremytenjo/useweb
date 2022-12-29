@@ -1,5 +1,5 @@
 import React from 'react'
-import MuiButton from '@useweb/ui/Button'
+import UsewebButton from '@useweb/ui/Button'
 import UsewebText from '@useweb/ui/Text'
 
 import KeyboardArrowRight from './containers/KeyboardArrowRight/KeyboardArrowRight'
@@ -15,7 +15,7 @@ export default function ButtonMain() {
 
 const Wrapper = ({ children }) => {
   return (
-    <MuiButton
+    <UsewebButton
       data-id='ButtonMain'
       sx={{
         display: 'grid',
@@ -35,7 +35,7 @@ const Wrapper = ({ children }) => {
       name='button main'
     >
       {children}
-    </MuiButton>
+    </UsewebButton>
   )
 }
 

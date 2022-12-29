@@ -1,5 +1,5 @@
 import React from 'react'
-import MuiButton from '@useweb/ui/Button'
+import UsewebButton from '@useweb/ui/Button'
 import UsewebText from '@useweb/ui/Text'
 
 export default function StartCreatingButton() {
@@ -12,7 +12,7 @@ export default function StartCreatingButton() {
 
 const Wrapper = ({ children }) => {
   return (
-    <MuiButton
+    <UsewebButton
       data-id='StartCreatingButton'
       sx={{
         display: 'grid',
@@ -33,7 +33,7 @@ const Wrapper = ({ children }) => {
       name='start creating button'
     >
       {children}
-    </MuiButton>
+    </UsewebButton>
   )
 }
 

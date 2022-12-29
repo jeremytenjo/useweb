@@ -35,7 +35,7 @@ const Splitbrickacademynew_2 = () => {
       }}
     >
       <UsewebImage
-        src='https://s3-alpha-sig.figma.com/img/6b53/93e5/44f86623c933b86ba15328d454fc7c2d?Expires=1672617600&Signature=gyT41BGMghyuaXJk059~RZaeTBE6DLoJTSjKqe~ZWQqTAbRdidz45bCyjIJppRwK9hhFAJP5n8agHUiK0mYXiE4SPebbAYVLJZdS3P0Yoxd6M8~OXt5k9bNC~FMwUhH7Wwu8GrqoHUCVHMhKouvEAGBhj1PxgqjzKNFjjkQbRhulmv2zL0SQdJmkQM7o-pwrlzD91GQgYkapLyrwn4L6WiqZPCYHiRNsdQtMhR~tUwAeIBoFByN3lS3HBL89-K0zkr4EsPKuhBseoU~8~JUbNicQqASjr9rXPw0hkQw10zBCIlJ5yDtabIGR4zT1t2MYXrUvibTllIQtqs9urBQ7Ww__&Key-Pair-Id=APKAQ4GOSFWCVNEHN3O4'
+        src='https://s3-alpha-sig.figma.com/img/6b53/93e5/44f86623c933b86ba15328d454fc7c2d?Expires=1673222400&Signature=XzlcwR21EMH8Qc0WUlp6-qeqqIdiiOPh7RHAQCnnAaYAPZaYKZsooazGUN~028n8GekR4aJR7~FkHKDM6~PBKQxHdwKrTXplcLisbzlo9tyZLKc5Yv2gX5uydCMmDD16msLVhUb7wYM9npBzmlCcU8KI8J8kQ1wKU9lmKvP~OlA7Rj8eQwstgAPUtimYS9qfzEW0ueU0yJWcCxaENsXnd4L5Hxr9I~StTBhbtMEqytTFdf82RwvUq92cx4LwdKx1C0LpnVCzrZNe75-wg62uvKthDI-sIQbDR2~zmUxN5sdpAGjQlgitii-d7zYCmYWHt5BSLKytBN97CnG~xQCKrQ__&Key-Pair-Id=APKAQ4GOSFWCVNEHN3O4'
         width={202}
         height={48}
         alt='Splitbrickacademynew_2'

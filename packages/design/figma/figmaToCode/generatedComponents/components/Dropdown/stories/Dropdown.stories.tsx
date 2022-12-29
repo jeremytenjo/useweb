@@ -17,7 +17,7 @@ export const Dropdown = {
           assets={[
             {
               width: 0,
-              url: "https://figma-alpha-api.s3.us-west-2.amazonaws.com/images/c5bb5192-4e6e-4757-9480-e1930cf8655f",
+              url: "https://figma-alpha-api.s3.us-west-2.amazonaws.com/images/aaa9b09a-57d0-46a4-bceb-681161a445fc",
             },
           ]}
         />
