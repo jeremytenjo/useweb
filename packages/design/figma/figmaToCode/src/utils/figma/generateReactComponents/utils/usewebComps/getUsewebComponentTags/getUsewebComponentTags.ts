@@ -1,7 +1,7 @@
 export type GetUsewebComponentTagsProps = {
   name: string
   match: string
-  formatHrefText?: ({ hrefText }) => string
+  formatHrefText?: (props: { hrefText: string }) => string
 }
 
 export default function getUsewebComponentTags(props: GetUsewebComponentTagsProps) {
