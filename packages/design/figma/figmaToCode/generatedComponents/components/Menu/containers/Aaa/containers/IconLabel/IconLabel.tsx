@@ -1,5 +1,5 @@
 import React from 'react'
-import Box from '@useweb/ui/Box'
+import UsewebBox from '@useweb/ui/Box'
 import UsewebText from '@useweb/ui/Text'
 
 import VuesaxLinearGift from './containers/VuesaxLinearGift/VuesaxLinearGift'
@@ -15,7 +15,7 @@ export default function IconLabel() {
 
 const Wrapper = ({ children }) => {
   return (
-    <Box
+    <UsewebBox
       data-id='IconLabel'
       sx={{
         display: 'grid',
@@ -29,7 +29,7 @@ const Wrapper = ({ children }) => {
       }}
     >
       {children}
-    </Box>
+    </UsewebBox>
   )
 }
 

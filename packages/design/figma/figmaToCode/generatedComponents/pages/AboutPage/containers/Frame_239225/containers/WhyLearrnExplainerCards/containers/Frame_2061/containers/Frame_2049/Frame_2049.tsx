@@ -1,5 +1,5 @@
 import React from 'react'
-import Box from '@useweb/ui/Box'
+import UsewebBox from '@useweb/ui/Box'
 import UsewebImage from '@useweb/ui/Image'
 import UsewebText from '@useweb/ui/Text'
 
@@ -15,7 +15,7 @@ export default function Frame_2049() {
 
 const Wrapper = ({ children }) => {
   return (
-    <Box
+    <UsewebBox
       data-id='Frame_2049'
       sx={{
         display: 'grid',
@@ -35,13 +35,13 @@ const Wrapper = ({ children }) => {
       }}
     >
       {children}
-    </Box>
+    </UsewebBox>
   )
 }
 
 const Rectangle_707 = () => {
   return (
-    <Box
+    <UsewebBox
       data-id='Rectangle_707'
       sx={{
         '& img': {
@@ -60,7 +60,7 @@ const Rectangle_707 = () => {
         alt='Rectangle_707'
         unoptimized
       />
-    </Box>
+    </UsewebBox>
   )
 }
 

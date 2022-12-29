@@ -1,5 +1,5 @@
 import React from 'react'
-import Box from '@useweb/ui/Box'
+import UsewebBox from '@useweb/ui/Box'
 
 import PriceTable from './containers/PriceTable/PriceTable'
 
@@ -13,7 +13,7 @@ export default function ChooseYourPlan() {
 
 const Wrapper = ({ children }) => {
   return (
-    <Box
+    <UsewebBox
       data-id='ChooseYourPlan'
       sx={{
         display: 'grid',
@@ -27,6 +27,6 @@ const Wrapper = ({ children }) => {
       }}
     >
       {children}
-    </Box>
+    </UsewebBox>
   )
 }

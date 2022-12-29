@@ -1,5 +1,5 @@
 import React from 'react'
-import Box from '@useweb/ui/Box'
+import UsewebBox from '@useweb/ui/Box'
 import UsewebImage from '@useweb/ui/Image'
 
 import PlayButtonVideoIcon from '../../../../../../icons/PlayButtonVideo/PlayButtonVideo'
@@ -24,7 +24,7 @@ export default function IntroVideo() {
 
 const Wrapper = ({ children }) => {
   return (
-    <Box
+    <UsewebBox
       data-id='IntroVideo'
       sx={{
         display: 'grid',
@@ -39,13 +39,13 @@ const Wrapper = ({ children }) => {
       }}
     >
       {children}
-    </Box>
+    </UsewebBox>
   )
 }
 
 const Videoplacholder = () => {
   return (
-    <Box
+    <UsewebBox
       data-id='Videoplacholder'
       sx={{
         '& img': { width: '592px', height: '444.5px', borderRadius: '16px' },
@@ -58,6 +58,6 @@ const Videoplacholder = () => {
         alt='Videoplacholder'
         unoptimized
       />
-    </Box>
+    </UsewebBox>
   )
 }

@@ -1,5 +1,5 @@
 import React from 'react'
-import Box from '@useweb/ui/Box'
+import UsewebBox from '@useweb/ui/Box'
 
 import BrickBackground from './containers/BrickBackground/BrickBackground'
 import PublicHeaderDesktopLoggedin from './containers/PublicHeaderDesktopLoggedin/PublicHeaderDesktopLoggedin'
@@ -15,7 +15,7 @@ export default function PublicHeaderSmall() {
 
 const Wrapper = ({ children }) => {
   return (
-    <Box
+    <UsewebBox
       data-id='PublicHeaderSmall'
       sx={{
         display: 'grid',
@@ -31,6 +31,6 @@ const Wrapper = ({ children }) => {
       }}
     >
       {children}
-    </Box>
+    </UsewebBox>
   )
 }

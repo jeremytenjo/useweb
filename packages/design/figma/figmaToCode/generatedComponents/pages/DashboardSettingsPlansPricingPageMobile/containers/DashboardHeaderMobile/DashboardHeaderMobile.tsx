@@ -1,5 +1,5 @@
 import React from 'react'
-import Box from '@useweb/ui/Box'
+import UsewebBox from '@useweb/ui/Box'
 
 import HamburgerMenuIcon from '../../../../icons/HamburgerMenu/HamburgerMenu'
 
@@ -19,7 +19,7 @@ export default function DashboardHeaderMobile() {
 
 const Wrapper = ({ children }) => {
   return (
-    <Box
+    <UsewebBox
       data-id='DashboardHeaderMobile'
       sx={{
         display: 'grid',
@@ -38,6 +38,6 @@ const Wrapper = ({ children }) => {
       }}
     >
       {children}
-    </Box>
+    </UsewebBox>
   )
 }

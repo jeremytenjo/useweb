@@ -1,5 +1,5 @@
 import React from 'react'
-import Box from '@useweb/ui/Box'
+import UsewebBox from '@useweb/ui/Box'
 import UsewebButton from '@useweb/ui/Button'
 
 import BannerImage from './containers/BannerImage/BannerImage'
@@ -17,7 +17,7 @@ export default function CreatorCategoryPreview() {
 
 const Wrapper = ({ children }) => {
   return (
-    <Box
+    <UsewebBox
       data-id='CreatorCategoryPreview'
       sx={{
         display: 'grid',
@@ -34,6 +34,6 @@ const Wrapper = ({ children }) => {
       }}
     >
       {children}
-    </Box>
+    </UsewebBox>
   )
 }

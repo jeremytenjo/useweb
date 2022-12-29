@@ -1,5 +1,5 @@
 import React from 'react'
-import Box from '@useweb/ui/Box'
+import UsewebBox from '@useweb/ui/Box'
 
 import VuesaxLinearArrowRight0 from './containers/VuesaxLinearArrowRight/VuesaxLinearArrowRight'
 
@@ -13,7 +13,7 @@ export default function VuesaxLinearArrowRight() {
 
 const Wrapper = ({ children }) => {
   return (
-    <Box
+    <UsewebBox
       data-id='VuesaxLinearArrowRight'
       sx={{
         display: 'grid',
@@ -24,6 +24,6 @@ const Wrapper = ({ children }) => {
       }}
     >
       {children}
-    </Box>
+    </UsewebBox>
   )
 }

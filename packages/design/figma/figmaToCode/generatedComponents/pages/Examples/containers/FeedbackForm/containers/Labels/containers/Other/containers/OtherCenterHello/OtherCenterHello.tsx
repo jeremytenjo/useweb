@@ -1,5 +1,5 @@
 import React from 'react'
-import Box from '@useweb/ui/Box'
+import UsewebBox from '@useweb/ui/Box'
 import UsewebText from '@useweb/ui/Text'
 
 import IconOtherIcon from '../../../../../../../../../../icons/IconOther/IconOther'
@@ -18,7 +18,7 @@ export default function OtherCenterHello() {
 
 const Wrapper = ({ children }) => {
   return (
-    <Box
+    <UsewebBox
       data-id='OtherCenterHello'
       sx={{
         display: 'grid',
@@ -33,7 +33,7 @@ const Wrapper = ({ children }) => {
       }}
     >
       {children}
-    </Box>
+    </UsewebBox>
   )
 }
 

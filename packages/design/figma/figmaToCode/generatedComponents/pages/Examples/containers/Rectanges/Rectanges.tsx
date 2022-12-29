@@ -1,5 +1,5 @@
 import React from 'react'
-import Box from '@useweb/ui/Box'
+import UsewebBox from '@useweb/ui/Box'
 import UsewebImage from '@useweb/ui/Image'
 
 import FrameWithImage from './containers/FrameWithImage/FrameWithImage'
@@ -17,7 +17,7 @@ export default function Rectanges() {
 
 const Wrapper = ({ children }) => {
   return (
-    <Box
+    <UsewebBox
       data-id='Rectanges'
       sx={{
         display: 'grid',
@@ -29,13 +29,13 @@ const Wrapper = ({ children }) => {
       }}
     >
       {children}
-    </Box>
+    </UsewebBox>
   )
 }
 
 const ReactangleLinerarGradient = () => {
   return (
-    <Box
+    <UsewebBox
       data-id='ReactangleLinerarGradient'
       sx={{
         width: '318px',
@@ -43,13 +43,13 @@ const ReactangleLinerarGradient = () => {
         background:
           'linear-gradient(0deg, rgba(0, 154, 117, 1) 0%, rgba(18, 3, 201, 0.92) 100%)',
       }}
-    ></Box>
+    ></UsewebBox>
   )
 }
 
 const ReactangleImage = () => {
   return (
-    <Box
+    <UsewebBox
       data-id='ReactangleImage'
       sx={{
         '& img': { width: '318px', height: '143px' },
@@ -62,13 +62,13 @@ const ReactangleImage = () => {
         alt='ReactangleImage'
         unoptimized
       />
-    </Box>
+    </UsewebBox>
   )
 }
 
 const RectangleDropShadow = () => {
   return (
-    <Box
+    <UsewebBox
       data-id='RectangleDropShadow'
       sx={{
         width: '318px',
@@ -78,6 +78,6 @@ const RectangleDropShadow = () => {
         boxShadow:
           '0px 0px 22px 2px rgba(238, 162, 48, 0.56),0px 4px 4px 0px rgba(0, 0, 0, 0.25)',
       }}
-    ></Box>
+    ></UsewebBox>
   )
 }

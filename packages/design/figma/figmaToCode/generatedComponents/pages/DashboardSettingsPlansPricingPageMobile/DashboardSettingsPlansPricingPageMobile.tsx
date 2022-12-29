@@ -1,5 +1,5 @@
 import React from 'react'
-import Box from '@useweb/ui/Box'
+import UsewebBox from '@useweb/ui/Box'
 
 import DashboardHeaderMobile from './containers/DashboardHeaderMobile/DashboardHeaderMobile'
 import Content from './containers/Content/Content'
@@ -15,7 +15,7 @@ export default function DashboardSettingsPlansPricingPageMobile() {
 
 const Wrapper = ({ children }) => {
   return (
-    <Box
+    <UsewebBox
       data-id='DashboardSettingsPlansPricingPageMobile'
       sx={{
         display: 'grid',
@@ -27,6 +27,6 @@ const Wrapper = ({ children }) => {
       }}
     >
       {children}
-    </Box>
+    </UsewebBox>
   )
 }

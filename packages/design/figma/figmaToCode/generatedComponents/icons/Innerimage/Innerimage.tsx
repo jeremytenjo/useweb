@@ -1,5 +1,5 @@
 import React from 'react'
-import Box from '@useweb/ui/Box'
+import UsewebBox from '@useweb/ui/Box'
 
 export default function Innerimage() {
   return <Wrapper>innerimage</Wrapper>
@@ -7,7 +7,7 @@ export default function Innerimage() {
 
 const Wrapper = ({ children }) => {
   return (
-    <Box
+    <UsewebBox
       data-id='Innerimage'
       sx={{
         width: '172.14px',
@@ -18,6 +18,6 @@ const Wrapper = ({ children }) => {
       }}
     >
       {children}
-    </Box>
+    </UsewebBox>
   )
 }

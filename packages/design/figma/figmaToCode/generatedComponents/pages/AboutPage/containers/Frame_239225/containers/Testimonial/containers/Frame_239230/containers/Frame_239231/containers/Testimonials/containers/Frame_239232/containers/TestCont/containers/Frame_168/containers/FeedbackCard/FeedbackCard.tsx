@@ -1,5 +1,5 @@
 import React from 'react'
-import Box from '@useweb/ui/Box'
+import UsewebBox from '@useweb/ui/Box'
 import UsewebText from '@useweb/ui/Text'
 
 import NameCompany from './containers/NameCompany/NameCompany'
@@ -15,7 +15,7 @@ export default function FeedbackCard() {
 
 const Wrapper = ({ children }) => {
   return (
-    <Box
+    <UsewebBox
       data-id='FeedbackCard'
       sx={{
         display: 'grid',
@@ -33,7 +33,7 @@ const Wrapper = ({ children }) => {
       }}
     >
       {children}
-    </Box>
+    </UsewebBox>
   )
 }
 

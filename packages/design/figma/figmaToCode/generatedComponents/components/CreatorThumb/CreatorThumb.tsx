@@ -1,5 +1,5 @@
 import React from 'react'
-import Box from '@useweb/ui/Box'
+import UsewebBox from '@useweb/ui/Box'
 
 import Header from './containers/Header/Header'
 import Content from './containers/Content/Content'
@@ -15,7 +15,7 @@ export default function CreatorThumb() {
 
 const Wrapper = ({ children }) => {
   return (
-    <Box
+    <UsewebBox
       data-id='CreatorThumb'
       sx={{
         display: 'grid',
@@ -36,6 +36,6 @@ const Wrapper = ({ children }) => {
       }}
     >
       {children}
-    </Box>
+    </UsewebBox>
   )
 }

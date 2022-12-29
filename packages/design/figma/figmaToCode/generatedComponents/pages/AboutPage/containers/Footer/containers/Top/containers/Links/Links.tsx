@@ -1,5 +1,5 @@
 import React from 'react'
-import Box from '@useweb/ui/Box'
+import UsewebLink from '@useweb/ui/Link'
 
 import Item from './containers/Item/Item'
 import Item1 from './containers/Item/Item'
@@ -17,7 +17,7 @@ export default function Links() {
 
 const Wrapper = ({ children }) => {
   return (
-    <Box
+    <UsewebLink
       data-id='Links'
       sx={{
         display: 'grid',
@@ -27,8 +27,9 @@ const Wrapper = ({ children }) => {
         gridAutoFlow: 'column',
         gridGap: '25px',
       }}
+      href='/s'
     >
       {children}
-    </Box>
+    </UsewebLink>
   )
 }

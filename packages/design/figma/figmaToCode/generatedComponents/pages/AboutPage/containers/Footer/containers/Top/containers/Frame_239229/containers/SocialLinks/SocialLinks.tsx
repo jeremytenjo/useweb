@@ -1,5 +1,5 @@
 import React from 'react'
-import Box from '@useweb/ui/Box'
+import UsewebLink from '@useweb/ui/Link'
 
 import FacebookIcon from '../../../../../../../../../../icons/Facebook/Facebook'
 import TwitterIcon from '../../../../../../../../../../icons/Twitter/Twitter'
@@ -31,7 +31,7 @@ export default function SocialLinks() {
 
 const Wrapper = ({ children }) => {
   return (
-    <Box
+    <UsewebLink
       data-id='SocialLinks'
       sx={{
         display: 'grid',
@@ -42,8 +42,9 @@ const Wrapper = ({ children }) => {
         gridAutoFlow: 'column',
         gridGap: '11px',
       }}
+      href='/social s'
     >
       {children}
-    </Box>
+    </UsewebLink>
   )
 }

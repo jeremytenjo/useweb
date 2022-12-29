@@ -1,5 +1,5 @@
 import React from 'react'
-import Box from '@useweb/ui/Box'
+import UsewebBox from '@useweb/ui/Box'
 import UsewebText from '@useweb/ui/Text'
 
 import SocialIcon from './containers/SocialIcon/SocialIcon'
@@ -15,7 +15,7 @@ export default function ComponentWithVariations() {
 
 const Wrapper = ({ children }) => {
   return (
-    <Box
+    <UsewebBox
       data-id='ComponentWithVariations'
       sx={{
         display: 'grid',
@@ -35,7 +35,7 @@ const Wrapper = ({ children }) => {
       }}
     >
       {children}
-    </Box>
+    </UsewebBox>
   )
 }
 

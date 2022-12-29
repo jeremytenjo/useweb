@@ -1,5 +1,5 @@
 import React from 'react'
-import Box from '@useweb/ui/Box'
+import UsewebLink from '@useweb/ui/Link'
 import UsewebText from '@useweb/ui/Text'
 
 export default function NavLinks() {
@@ -16,7 +16,7 @@ export default function NavLinks() {
 
 const Wrapper = ({ children }) => {
   return (
-    <Box
+    <UsewebLink
       data-id='NavLinks'
       sx={{
         display: 'grid',
@@ -29,9 +29,10 @@ const Wrapper = ({ children }) => {
         alignItems: 'center',
         alignContent: 'center',
       }}
+      href='/nav s'
     >
       {children}
-    </Box>
+    </UsewebLink>
   )
 }
 

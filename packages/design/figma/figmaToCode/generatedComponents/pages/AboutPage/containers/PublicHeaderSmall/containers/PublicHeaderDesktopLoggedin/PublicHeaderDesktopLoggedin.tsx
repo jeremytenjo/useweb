@@ -1,5 +1,5 @@
 import React from 'react'
-import Box from '@useweb/ui/Box'
+import UsewebBox from '@useweb/ui/Box'
 
 import Inner from './containers/Inner/Inner'
 
@@ -13,7 +13,7 @@ export default function PublicHeaderDesktopLoggedin() {
 
 const Wrapper = ({ children }) => {
   return (
-    <Box
+    <UsewebBox
       data-id='PublicHeaderDesktopLoggedin'
       sx={{
         display: 'grid',
@@ -23,6 +23,6 @@ const Wrapper = ({ children }) => {
       }}
     >
       {children}
-    </Box>
+    </UsewebBox>
   )
 }

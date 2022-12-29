@@ -1,5 +1,5 @@
 import React from 'react'
-import Box from '@useweb/ui/Box'
+import UsewebBox from '@useweb/ui/Box'
 
 import Info from './containers/Info/Info'
 import IntroVideo from './containers/IntroVideo/IntroVideo'
@@ -15,7 +15,7 @@ export default function HeroContent() {
 
 const Wrapper = ({ children }) => {
   return (
-    <Box
+    <UsewebBox
       data-id='HeroContent'
       sx={{
         display: 'grid',
@@ -36,6 +36,6 @@ const Wrapper = ({ children }) => {
       }}
     >
       {children}
-    </Box>
+    </UsewebBox>
   )
 }

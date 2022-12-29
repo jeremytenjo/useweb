@@ -1,5 +1,5 @@
 import React from 'react'
-import Box from '@useweb/ui/Box'
+import UsewebBox from '@useweb/ui/Box'
 
 import Frame_239231 from './containers/Frame_239231/Frame_239231'
 
@@ -13,7 +13,7 @@ export default function Frame_239230() {
 
 const Wrapper = ({ children }) => {
   return (
-    <Box
+    <UsewebBox
       data-id='Frame_239230'
       sx={{
         display: 'grid',
@@ -29,6 +29,6 @@ const Wrapper = ({ children }) => {
       }}
     >
       {children}
-    </Box>
+    </UsewebBox>
   )
 }

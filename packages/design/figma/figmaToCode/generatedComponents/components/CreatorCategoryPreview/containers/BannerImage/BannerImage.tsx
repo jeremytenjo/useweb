@@ -1,5 +1,5 @@
 import React from 'react'
-import Box from '@useweb/ui/Box'
+import UsewebBox from '@useweb/ui/Box'
 import UsewebText from '@useweb/ui/Text'
 
 export default function BannerImage() {
@@ -13,7 +13,7 @@ export default function BannerImage() {
 
 const Wrapper = ({ children }) => {
   return (
-    <Box
+    <UsewebBox
       data-id='BannerImage'
       sx={{
         display: 'grid',
@@ -34,13 +34,13 @@ const Wrapper = ({ children }) => {
       }}
     >
       {children}
-    </Box>
+    </UsewebBox>
   )
 }
 
 const Overlay = () => {
   return (
-    <Box
+    <UsewebBox
       data-id='Overlay'
       sx={{
         width: '470px',
@@ -51,7 +51,7 @@ const Overlay = () => {
         color: 'rgba(255, 255, 255, 1)',
         backgroundColor: 'rgba(255, 255, 255, 1)',
       }}
-    ></Box>
+    ></UsewebBox>
   )
 }
 const TitleText = () => {

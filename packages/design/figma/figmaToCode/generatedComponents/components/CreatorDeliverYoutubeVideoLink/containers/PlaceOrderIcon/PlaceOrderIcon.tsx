@@ -1,5 +1,5 @@
 import React from 'react'
-import Box from '@useweb/ui/Box'
+import UsewebBox from '@useweb/ui/Box'
 
 import DocumentIcon from '../../../../icons/Document/Document'
 
@@ -16,7 +16,7 @@ export default function PlaceOrderIcon() {
 
 const Wrapper = ({ children }) => {
   return (
-    <Box
+    <UsewebBox
       data-id='PlaceOrderIcon'
       sx={{
         display: 'grid',
@@ -37,6 +37,6 @@ const Wrapper = ({ children }) => {
       }}
     >
       {children}
-    </Box>
+    </UsewebBox>
   )
 }

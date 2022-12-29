@@ -1,5 +1,5 @@
 import React from 'react'
-import Box from '@useweb/ui/Box'
+import UsewebBox from '@useweb/ui/Box'
 
 import Header from './containers/Header/Header'
 import Cta from './containers/Cta/Cta'
@@ -18,7 +18,7 @@ export default function Plan() {
 
 const Wrapper = ({ children }) => {
   return (
-    <Box
+    <UsewebBox
       data-id='Plan'
       sx={{
         display: 'grid',
@@ -37,13 +37,13 @@ const Wrapper = ({ children }) => {
       }}
     >
       {children}
-    </Box>
+    </UsewebBox>
   )
 }
 
 const Line_253 = () => {
   return (
-    <Box
+    <UsewebBox
       data-id='Line_253'
       sx={{
         width: '235.61px',
@@ -52,6 +52,6 @@ const Line_253 = () => {
         borderStyle: 'solid',
         borderColor: 'rgba(60, 67, 83, 1)',
       }}
-    ></Box>
+    ></UsewebBox>
   )
 }

@@ -1,5 +1,5 @@
 import React from 'react'
-import Box from '@useweb/ui/Box'
+import UsewebBox from '@useweb/ui/Box'
 
 import CheckwhiteIcon from '../../../../../../../../../../icons/Checkwhite/Checkwhite'
 
@@ -16,7 +16,7 @@ export default function FillSystemCheckDoubleFill() {
 
 const Wrapper = ({ children }) => {
   return (
-    <Box
+    <UsewebBox
       data-id='FillSystemCheckDoubleFill'
       sx={{
         display: 'grid',
@@ -27,6 +27,6 @@ const Wrapper = ({ children }) => {
       }}
     >
       {children}
-    </Box>
+    </UsewebBox>
   )
 }

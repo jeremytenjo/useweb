@@ -1,7 +1,6 @@
 import React from 'react'
-import Box from '@useweb/ui/Box'
-import UsewebText from '@useweb/ui/Text'
 import UsewebLink from '@useweb/ui/Link'
+import UsewebText from '@useweb/ui/Text'
 
 import PlaceOrderIcon from './containers/PlaceOrderIcon/PlaceOrderIcon'
 
@@ -9,7 +8,7 @@ export default function CreatorDeliverYoutubeVideoLink() {
   return (
     <Wrapper>
       <PlaceOrderIcon />
-      <SendYouTubeVideoLinkText />
+      <SendYouTubeVideoUrlText />
       <Mar_31_2_03PmText />
     </Wrapper>
   )
@@ -17,11 +16,11 @@ export default function CreatorDeliverYoutubeVideoLink() {
 
 const Wrapper = ({ children }) => {
   return (
-    <Box
+    <UsewebLink
       data-id='CreatorDeliverYoutubeVideoLink'
       sx={{
         display: 'grid',
-        width: '369px',
+        width: '362px',
         height: '50px',
         backgroundColor: 'rgba(0, 0, 0, 0)',
         gridAutoFlow: 'column',
@@ -29,27 +28,26 @@ const Wrapper = ({ children }) => {
         alignItems: 'center',
         alignContent: 'center',
       }}
+      href='/creator deliver youtube video '
     >
       {children}
-    </Box>
+    </UsewebLink>
   )
 }
 
-const SendYouTubeVideoLinkText = () => {
+const SendYouTubeVideoUrlText = () => {
   return (
-    <UsewebLink href={'/sendyoutubevideo'}>
-      <UsewebText
-        text={`Send YouTube video link`}
-        sx={{
-          color: 'rgba(94, 94, 94, 1)',
-          fontWeight: 700,
-          fontSize: 16,
-          fontFamily: 'Inter',
-          lineHeight: '19.363636016845703px',
-          textAlign: 'center',
-        }}
-      />
-    </UsewebLink>
+    <UsewebText
+      text={`Send YouTube video url`}
+      sx={{
+        color: 'rgba(94, 94, 94, 1)',
+        fontWeight: 700,
+        fontSize: 16,
+        fontFamily: 'Inter',
+        lineHeight: '19.363636016845703px',
+        textAlign: 'center',
+      }}
+    />
   )
 }
 

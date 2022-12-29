@@ -1,5 +1,5 @@
 import React from 'react'
-import Box from '@useweb/ui/Box'
+import UsewebBox from '@useweb/ui/Box'
 
 export default function Theme() {
   return (
@@ -13,7 +13,7 @@ export default function Theme() {
 
 const Wrapper = ({ children }) => {
   return (
-    <Box
+    <UsewebBox
       data-id='Theme'
       sx={{
         display: 'grid',
@@ -30,13 +30,13 @@ const Wrapper = ({ children }) => {
       }}
     >
       {children}
-    </Box>
+    </UsewebBox>
   )
 }
 
 const Rectangle_708 = () => {
   return (
-    <Box
+    <UsewebBox
       data-id='Rectangle_708'
       sx={{
         width: '165px',
@@ -44,12 +44,12 @@ const Rectangle_708 = () => {
         color: 'rgba(125, 23, 255, 1)',
         backgroundColor: 'rgba(125, 23, 255, 1)',
       }}
-    ></Box>
+    ></UsewebBox>
   )
 }
 const Rectangle_710 = () => {
   return (
-    <Box
+    <UsewebBox
       data-id='Rectangle_710'
       sx={{
         width: '165px',
@@ -57,12 +57,12 @@ const Rectangle_710 = () => {
         color: 'rgba(255, 51, 51, 1)',
         backgroundColor: 'rgba(255, 51, 51, 1)',
       }}
-    ></Box>
+    ></UsewebBox>
   )
 }
 const Rectangle_709 = () => {
   return (
-    <Box
+    <UsewebBox
       data-id='Rectangle_709'
       sx={{
         width: '165px',
@@ -70,6 +70,6 @@ const Rectangle_709 = () => {
         background:
           'linear-gradient(0deg, rgba(51, 255, 206, 1) 0%, rgba(129, 51, 255, 0.8) 100%)',
       }}
-    ></Box>
+    ></UsewebBox>
   )
 }

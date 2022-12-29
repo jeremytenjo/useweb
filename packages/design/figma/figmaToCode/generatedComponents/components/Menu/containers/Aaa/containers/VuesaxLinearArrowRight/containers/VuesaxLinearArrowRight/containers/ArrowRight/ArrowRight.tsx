@@ -1,5 +1,5 @@
 import React from 'react'
-import Box from '@useweb/ui/Box'
+import UsewebBox from '@useweb/ui/Box'
 
 import VectorIcon from '../../../../../../../../../../icons/Vector/Vector'
 
@@ -16,7 +16,7 @@ export default function ArrowRight() {
 
 const Wrapper = ({ children }) => {
   return (
-    <Box
+    <UsewebBox
       data-id='ArrowRight'
       sx={{
         display: 'grid',
@@ -26,6 +26,6 @@ const Wrapper = ({ children }) => {
       }}
     >
       {children}
-    </Box>
+    </UsewebBox>
   )
 }

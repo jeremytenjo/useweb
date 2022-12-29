@@ -1,5 +1,5 @@
 import React from 'react'
-import Box from '@useweb/ui/Box'
+import UsewebBox from '@useweb/ui/Box'
 import UsewebImage from '@useweb/ui/Image'
 
 export default function Logo() {
@@ -12,7 +12,7 @@ export default function Logo() {
 
 const Wrapper = ({ children }) => {
   return (
-    <Box
+    <UsewebBox
       data-id='Logo'
       sx={{
         display: 'grid',
@@ -23,13 +23,13 @@ const Wrapper = ({ children }) => {
       }}
     >
       {children}
-    </Box>
+    </UsewebBox>
   )
 }
 
 const Logo0 = () => {
   return (
-    <Box
+    <UsewebBox
       data-id='Logo0'
       sx={{
         '& img': { width: '145px', height: '34.34px' },
@@ -42,6 +42,6 @@ const Logo0 = () => {
         alt='Logo0'
         unoptimized
       />
-    </Box>
+    </UsewebBox>
   )
 }

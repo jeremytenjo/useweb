@@ -1,5 +1,5 @@
 import React from 'react'
-import Box from '@useweb/ui/Box'
+import UsewebBox from '@useweb/ui/Box'
 import UsewebText from '@useweb/ui/Text'
 
 import CarotDownIcon from '../../../../../../icons/CarotDown/CarotDown'
@@ -18,7 +18,7 @@ export default function Dropdown() {
 
 const Wrapper = ({ children }) => {
   return (
-    <Box
+    <UsewebBox
       data-id='Dropdown'
       sx={{
         display: 'grid',
@@ -39,7 +39,7 @@ const Wrapper = ({ children }) => {
       }}
     >
       {children}
-    </Box>
+    </UsewebBox>
   )
 }
 
