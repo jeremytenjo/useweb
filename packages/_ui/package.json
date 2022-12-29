@@ -17,7 +17,7 @@
     "@emotion/styled": "^11.0.0",
     "@mui/material": "^5.0.0",
     "@mui/system": "^5.0.0",
-    "@useweb/ui-theme": "^2.2.0",
+    "@useweb/ui-theme": "^2.2.1",
     "@useweb/use-event-listener": "^1.0.0",
     "embla-carousel-react": "^7.0.3",
     "next": "^13.0.0",

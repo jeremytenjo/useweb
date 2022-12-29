@@ -179,7 +179,7 @@ export default function Textfield(defaultProps: TextfieldProps) {
       </Box>
       {error && (
         <Text
-          text={error.message}
+          text={JSON.stringify(error.message)}
           sx={{
             color: 'error.main',
             mt: 2,
