@@ -30,7 +30,7 @@ export type TextfieldProps = {
  * @example
  * <Textfield name='recipeQuery' placeholder='Search recipe' />
  */
-export default function TextField(defaultProps: TextfieldProps) {
+export default function Textfield(defaultProps: TextfieldProps) {
   const inputRef = useRef<any>(null)
 
   const { props, themeStyleOverrides } = useComponentUiTheme<TextfieldProps>({

@@ -96,7 +96,7 @@ export default function Textarea({
 
       {error && error.type === 'required' && value === '' && (
         <Text
-          text={error.message}
+          text={JSON.stringify(error.message)}
           sx={{
             color: 'error.main',
             mt: 2,

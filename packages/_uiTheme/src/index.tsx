@@ -79,9 +79,9 @@ type UseComponentUiThemeProps<PropsSchema> = {
   defaultProps: PropsSchema
 }
 
-export function useComponentUiTheme<PropsSchema>(
+export const useComponentUiTheme = <PropsSchema,>(
   props: UseComponentUiThemeProps<PropsSchema>,
-): GetComponentOverridesReturn<PropsSchema> {
+): GetComponentOverridesReturn<PropsSchema> => {
   const uiTheme = useTheme()
   const componentData = useMemo(() => {
     return getComponentOverrides({ uiTheme, ...props })
