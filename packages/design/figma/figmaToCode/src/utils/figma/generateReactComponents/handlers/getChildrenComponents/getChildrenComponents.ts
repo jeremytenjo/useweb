@@ -58,7 +58,15 @@ export default async function getChildrenComponents(props: GetChildrenComponents
       }
       const isTextfield = child.name.toLowerCase().includes('textfield')
       if (isTextfield) {
-        console.log({ isTextfield })
+        if (
+          !npmPackageImports.includes(
+            `import UsewebTextfield from '@useweb/ui/Textfield'`,
+          )
+        ) {
+          npmPackageImports += `import UsewebTextfield from '@useweb/ui/Textfield'\n`
+        }
+        comp += `<UsewebTextfield name='${uniqueName.replace('Textfield', '')}' />\n`
+        continue
       }
 
       let childStyles = {

@@ -1,12 +1,12 @@
 import React from 'react'
 import Form from '@useweb/ui/Form'
-
-import CreatorSearchTextfield from './containers/CreatorSearchTextfield/CreatorSearchTextfield'
+import UsewebTextfield from '@useweb/ui/Textfield'
 
 export default function ExampleForm() {
   return (
     <Wrapper>
-      <CreatorSearchTextfield />
+      <UsewebTextfield name='CreatorSearch' />
+      <UsewebTextfield name='BrandSearch' />
     </Wrapper>
   )
 }
@@ -18,7 +18,7 @@ const Wrapper = ({ children }) => {
       sx={{
         display: 'grid',
         width: '238.2px',
-        height: '36px',
+        height: '82px',
         backgroundColor: 'rgba(0, 0, 0, 0)',
         gridAutoFlow: 'row',
         gridGap: '10px',
