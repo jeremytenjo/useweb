@@ -23,7 +23,7 @@ const Wrapper = ({ children }) => {
         gridAutoFlow: 'row',
         gridGap: '10px',
       }}
-      onSubmit={({ values }) => console.log(values)}
+      onSubmit={(formProps) => console.log(formProps)}
     >
       {children}
     </Form>

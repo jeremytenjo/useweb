@@ -1,19 +1,19 @@
 import React from 'react'
 import Box from '@useweb/ui/Box'
+import UsewebButton from '@useweb/ui/Button'
 import UsewebText from '@useweb/ui/Text'
 import UsewebLink from '@useweb/ui/Link'
 import UsewebIconButton from '@useweb/ui/IconButton'
 
 import NotificationsLinkIcon from '../../icons/NotificationsLink/NotificationsLink'
 
-import ContactMeButton from './containers/ContactMeButton/ContactMeButton'
 import SettingsPagesTabs from './containers/SettingsPagesTabs/SettingsPagesTabs'
 import ExampleForm from './containers/ExampleForm/ExampleForm'
 
 export default function UsewebComponents() {
   return (
     <Wrapper>
-      <ContactMeButton />
+      <UsewebButton name='ContactMeButton'>Contact Me</UsewebButton>
       <HomePageLinkText />
       <UsewebLink href={'/notifications'}>
         <UsewebIconButton name='NotificationsLinkIcon'>

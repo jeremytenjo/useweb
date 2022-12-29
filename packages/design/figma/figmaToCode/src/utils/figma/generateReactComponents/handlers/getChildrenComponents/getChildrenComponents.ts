@@ -33,6 +33,7 @@ export default async function getChildrenComponents(props: GetChildrenComponents
       const child: FigmaNodeProps = figmaNodeChild
 
       if (!isFigmaNodeVisible({ figmaNode: child }).isVisible) continue
+      const isButton = child.name.toLowerCase().includes('button')
       const isIcon = child.type === 'VECTOR'
       const isText = child.type === 'TEXT'
       const isShape = getIsShape({ type: child.type })
@@ -46,6 +47,15 @@ export default async function getChildrenComponents(props: GetChildrenComponents
         : childName
 
       importedItems.push(uniqueName)
+
+      // Useweb components
+      if (isButton) {
+        const buttonChildren =
+          child?.children?.filter((c) => c.type === 'TEXT')?.[0]?.characters || uniqueName
+        npmPackageImports += `import UsewebButton from '@useweb/ui/Button'\n`
+        comp += `<UsewebButton name='${uniqueName}'>${buttonChildren}</UsewebButton>\n`
+        continue
+      }
 
       let childStyles = {
         string: '',

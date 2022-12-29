@@ -5,6 +5,10 @@ import colors from './tokens/colors'
 import { variants as typography } from './tokens/typography/typography'
 
 const ButtonDefaults = {
+  defaultProps: {
+    variant: 'contained',
+    name: 'default name',
+  },
   styleOverrides: {
     root: {
       borderRadius: '10px',
@@ -12,10 +16,12 @@ const ButtonDefaults = {
       width: '100%',
       textTransform: 'none' as const,
       fontFamily: 'PoppinsRegular',
-      color: 'black.main',
-      backgroundColor: 'white',
+      color: '#008837',
+      backgroundColor: '#D2FFE4',
+      boxShadow: 'none',
       '&:hover': {
-        backgroundColor: 'currentColor',
+        backgroundColor: '#D2FFE4',
+        boxShadow: 'none',
       },
     },
   },
