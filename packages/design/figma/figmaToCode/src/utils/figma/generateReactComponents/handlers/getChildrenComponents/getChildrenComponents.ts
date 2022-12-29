@@ -8,6 +8,7 @@ import isFigmaNodeVisible from '../../../isFigmaNodeVisible/isFigmaNodeVisible.j
 import type FigmaNodeProps from '../../../../../data/FigmaNodeProps.js'
 import getComponentWasCreatedInCommonComponents from '../../../../getComponentWasCreatedInCommonComponents/getComponentWasCreatedInCommonComponents.js'
 import genComponentName from '../../utils/genComponentName/genComponentName.js'
+import getUsewebComponentTags from '../../utils/usewebComps/getUsewebComponentTags/getUsewebComponentTags.js'
 
 export type GetChildrenComponentsProps = {
   figmaNode: FigmaNodeProps
@@ -103,9 +104,22 @@ export default async function getChildrenComponents(props: GetChildrenComponents
         const outputPagesDir = props.componentFilePath
         const iconPath = `${props.globalData.userOptions.outputIconsDir}/${childNameUpper}/${childNameUpper}`
         const iconImportPath = path.relative(outputPagesDir, iconPath).replace('../', '')
+        const isLink = uniqueName.toLowerCase().includes('link')
+
+        if (isLink) {
+          if (!npmPackageImports.includes(`import UsewebLink from '@useweb/ui/Link'`)) {
+            npmPackageImports += `import UsewebLink from '@useweb/ui/Link'\n`
+          }
+        }
+
+        const wrapperComponent = getUsewebComponentTags({
+          name: 'Link',
+          match: uniqueName,
+          formatHrefText: ({ hrefText }) => hrefText.replace('icon', ''),
+        })
 
         localParentImports += `import ${uniqueName} from '${iconImportPath}'\n`
-        comp += `<${uniqueName} sx={${childStyles.string}} viewBox='0 0 ${child.absoluteBoundingBox.width} ${child.absoluteBoundingBox.height}' />\n`
+        comp += `${wrapperComponent.openTag}<${uniqueName} sx={${childStyles.string}} viewBox='0 0 ${child.absoluteBoundingBox.width} ${child.absoluteBoundingBox.height}' />${wrapperComponent.closeTag}\n`
         continue
       }
 
@@ -133,18 +147,16 @@ export default async function getChildrenComponents(props: GetChildrenComponents
             }
           }
 
-          const wrapperCompOpen = isLink
-            ? `<UsewebLink href={'/${childName
-                .toLocaleLowerCase()
-                .replace('link', '')}'}>`
-            : ''
-          const wrapperCompClose = isLink ? '</UsewebLink>' : ''
+          const wrapperComponent = getUsewebComponentTags({
+            name: 'Link',
+            match: childName,
+          })
 
           localComps += `
   const ${textName} = () => {
-    return ${wrapperCompOpen}<UsewebText text={${'`'}${textContent}${'`'}} sx={${
+    return ${wrapperComponent.openTag}<UsewebText text={${'`'}${textContent}${'`'}} sx={${
             childStyles.string
-          }} />${wrapperCompClose}
+          }} />${wrapperComponent.closeTag}
   }
   `
           comp += `<${textName} />`

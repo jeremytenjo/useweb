@@ -3,6 +3,8 @@ import Box from '@useweb/ui/Box'
 import UsewebText from '@useweb/ui/Text'
 import UsewebLink from '@useweb/ui/Link'
 
+import NotificationsLinkIcon from '../../icons/NotificationsLink/NotificationsLink'
+
 import ContactMeButton from './containers/ContactMeButton/ContactMeButton'
 import SettingsPagesTabs from './containers/SettingsPagesTabs/SettingsPagesTabs'
 import ExampleForm from './containers/ExampleForm/ExampleForm'
@@ -12,6 +14,12 @@ export default function UsewebComponents() {
     <Wrapper>
       <ContactMeButton />
       <HomePageLinkText />
+      <UsewebLink href={'/notifications'}>
+        <NotificationsLinkIcon
+          sx={{ width: '14px', height: '15px' }}
+          viewBox='0 0 14 15'
+        />
+      </UsewebLink>
       <SettingsPagesTabs />
       <ExampleForm />
     </Wrapper>
@@ -25,7 +33,7 @@ const Wrapper = ({ children }) => {
       sx={{
         display: 'grid',
         width: '370px',
-        height: '244px',
+        height: '299px',
         color: 'rgba(255, 255, 255, 1)',
         backgroundColor: 'rgba(255, 255, 255, 1)',
         gridAutoFlow: 'row',
