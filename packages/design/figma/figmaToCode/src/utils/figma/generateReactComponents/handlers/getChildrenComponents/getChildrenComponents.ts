@@ -48,11 +48,13 @@ export default async function getChildrenComponents(props: GetChildrenComponents
       importedItems.push(uniqueName)
 
       // Useweb components
-      const isButton = child.name.toLowerCase().includes('button')
+      const isButton = child.name.toLowerCase().includes('button') && !isIcon
       if (isButton) {
         const buttonChildren =
           child?.children?.filter((c) => c.type === 'TEXT')?.[0]?.characters || uniqueName
-        npmPackageImports += `import UsewebButton from '@useweb/ui/Button'\n`
+        if (!npmPackageImports.includes(`import UsewebButton from '@useweb/ui/Button'`)) {
+          npmPackageImports += `import UsewebButton from '@useweb/ui/Button'\n`
+        }
         comp += `<UsewebButton name='${uniqueName}'>${buttonChildren}</UsewebButton>\n`
         continue
       }

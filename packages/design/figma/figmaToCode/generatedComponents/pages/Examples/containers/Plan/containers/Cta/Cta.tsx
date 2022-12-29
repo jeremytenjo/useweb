@@ -1,12 +1,11 @@
 import React from 'react'
 import Box from '@useweb/ui/Box'
-
-import Button from './containers/Button/Button'
+import UsewebButton from '@useweb/ui/Button'
 
 export default function Cta() {
   return (
     <Wrapper>
-      <Button />
+      <UsewebButton name='Button'>Cancel Plan</UsewebButton>
     </Wrapper>
   )
 }

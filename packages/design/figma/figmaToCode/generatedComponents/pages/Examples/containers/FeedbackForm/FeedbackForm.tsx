@@ -1,5 +1,5 @@
 import React from 'react'
-import Box from '@useweb/ui/Box'
+import UsewebForm from '@useweb/ui/Form'
 
 import Header from './containers/Header/Header'
 import Labels from './containers/Labels/Labels'
@@ -17,7 +17,7 @@ export default function FeedbackForm() {
 
 const Wrapper = ({ children }) => {
   return (
-    <Box
+    <UsewebForm
       data-id='FeedbackForm'
       sx={{
         display: 'grid',
@@ -34,8 +34,9 @@ const Wrapper = ({ children }) => {
         paddingRight: '16px',
         backdropFilter: 'blur(2px)',
       }}
+      onSubmit={(formProps) => console.log(formProps)}
     >
       {children}
-    </Box>
+    </UsewebForm>
   )
 }

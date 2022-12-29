@@ -17,7 +17,7 @@ export const ComponentWithVariations = {
           assets={[
             {
               width: 0,
-              url: "https://figma-alpha-api.s3.us-west-2.amazonaws.com/images/241bad84-336c-4adb-96b6-a165afdb3d98",
+              url: "https://figma-alpha-api.s3.us-west-2.amazonaws.com/images/40120af8-b446-4e71-a04c-1b82aa2a2051",
             },
           ]}
         />

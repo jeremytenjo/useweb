@@ -17,7 +17,7 @@ export const CreatorThumb = {
           assets={[
             {
               width: 0,
-              url: "https://figma-alpha-api.s3.us-west-2.amazonaws.com/images/d8d9c529-d8e1-4a45-ad04-f20f744c0e32",
+              url: "https://figma-alpha-api.s3.us-west-2.amazonaws.com/images/e7475b76-cee0-43fb-ab83-22ed47ce575b",
             },
           ]}
         />

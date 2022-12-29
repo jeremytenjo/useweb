@@ -1,15 +1,14 @@
 import React from 'react'
 import Box from '@useweb/ui/Box'
 import UsewebText from '@useweb/ui/Text'
-
-import StartCreatingButton from './containers/StartCreatingButton/StartCreatingButton'
+import UsewebButton from '@useweb/ui/Button'
 
 export default function Info() {
   return (
     <Wrapper>
       <TitleText />
       <DescriptionText />
-      <StartCreatingButton />
+      <UsewebButton name='StartCreatingButton'>Start Creating</UsewebButton>
     </Wrapper>
   )
 }

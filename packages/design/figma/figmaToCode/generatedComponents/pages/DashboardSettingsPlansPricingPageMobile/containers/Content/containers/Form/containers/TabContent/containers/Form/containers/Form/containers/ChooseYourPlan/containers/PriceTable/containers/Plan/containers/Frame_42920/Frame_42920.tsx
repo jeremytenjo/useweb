@@ -1,12 +1,11 @@
 import React from 'react'
 import Box from '@useweb/ui/Box'
-
-import Button from './containers/Button/Button'
+import UsewebButton from '@useweb/ui/Button'
 
 export default function Frame_42920() {
   return (
     <Wrapper>
-      <Button />
+      <UsewebButton name='Button'>Choose Plan</UsewebButton>
     </Wrapper>
   )
 }

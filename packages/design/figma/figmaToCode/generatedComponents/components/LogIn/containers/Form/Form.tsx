@@ -1,23 +1,23 @@
 import React from 'react'
-import Box from '@useweb/ui/Box'
+import UsewebForm from '@useweb/ui/Form'
+import UsewebButton from '@useweb/ui/Button'
 
 import Email from './containers/Email/Email'
 import Password from './containers/Password/Password'
-import Buttons from './containers/Buttons/Buttons'
 
 export default function Form() {
   return (
     <Wrapper>
       <Email />
       <Password />
-      <Buttons />
+      <UsewebButton name='Buttons'>Continue</UsewebButton>
     </Wrapper>
   )
 }
 
 const Wrapper = ({ children }) => {
   return (
-    <Box
+    <UsewebForm
       data-id='Form'
       sx={{
         display: 'grid',
@@ -27,8 +27,9 @@ const Wrapper = ({ children }) => {
         gridAutoFlow: 'row',
         gridGap: '20px',
       }}
+      onSubmit={(formProps) => console.log(formProps)}
     >
       {children}
-    </Box>
+    </UsewebForm>
   )
 }

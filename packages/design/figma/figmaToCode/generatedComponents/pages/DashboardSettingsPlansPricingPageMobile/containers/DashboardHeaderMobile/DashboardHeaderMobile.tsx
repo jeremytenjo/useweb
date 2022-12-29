@@ -1,14 +1,14 @@
 import React from 'react'
 import Box from '@useweb/ui/Box'
+import UsewebButton from '@useweb/ui/Button'
 
 import Logo from './containers/Logo/Logo'
-import MenuButton from './containers/MenuButton/MenuButton'
 
 export default function DashboardHeaderMobile() {
   return (
     <Wrapper>
       <Logo />
-      <MenuButton />
+      <UsewebButton name='MenuButton'>MenuButton</UsewebButton>
     </Wrapper>
   )
 }

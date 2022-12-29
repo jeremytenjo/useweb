@@ -157,7 +157,7 @@ const createComponentFile = async (props: GeneratePageProps) => {
     const isForm = componentNameUpper.toLowerCase().includes('form')
     const isButton = componentNameUpper.toLowerCase().includes('button')
     const wrapperComponentImport = isButton ? 'Button' : isForm ? 'Form' : 'Box'
-    const wrapperComponent = isButton ? 'UsewebButton' : isForm ? 'Form' : 'Box'
+    const wrapperComponent = isButton ? 'UsewebButton' : isForm ? 'UsewebForm' : 'Box'
     const componentProps = isButton
       ? `name='${componentNameNoCase}'`
       : isForm

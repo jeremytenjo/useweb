@@ -1,5 +1,5 @@
 import React from 'react'
-import Box from '@useweb/ui/Box'
+import UsewebForm from '@useweb/ui/Form'
 
 import Header from './containers/Header/Header'
 import ChooseYourPlan from './containers/ChooseYourPlan/ChooseYourPlan'
@@ -15,7 +15,7 @@ export default function Form() {
 
 const Wrapper = ({ children }) => {
   return (
-    <Box
+    <UsewebForm
       data-id='Form'
       sx={{
         display: 'grid',
@@ -27,8 +27,9 @@ const Wrapper = ({ children }) => {
         justifyContent: 'center',
         alignContent: 'start',
       }}
+      onSubmit={(formProps) => console.log(formProps)}
     >
       {children}
-    </Box>
+    </UsewebForm>
   )
 }

@@ -1,14 +1,13 @@
 import React from 'react'
 import Box from '@useweb/ui/Box'
 import UsewebText from '@useweb/ui/Text'
-
-import Button from './containers/Button/Button'
+import UsewebButton from '@useweb/ui/Button'
 
 export default function Info() {
   return (
     <Wrapper>
       <WelcomeToSplitBrickEText />
-      <Button />
+      <UsewebButton name='Button'>Start Creating</UsewebButton>
     </Wrapper>
   )
 }

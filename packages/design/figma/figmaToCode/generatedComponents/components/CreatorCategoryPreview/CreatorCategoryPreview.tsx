@@ -1,16 +1,16 @@
 import React from 'react'
 import Box from '@useweb/ui/Box'
+import UsewebButton from '@useweb/ui/Button'
 
 import BannerImage from './containers/BannerImage/BannerImage'
 import CreatorList from './containers/CreatorList/CreatorList'
-import ShowMoreButton from './containers/ShowMoreButton/ShowMoreButton'
 
 export default function CreatorCategoryPreview() {
   return (
     <Wrapper>
       <BannerImage />
       <CreatorList />
-      <ShowMoreButton />
+      <UsewebButton name='ShowMoreButton'>Show more gaming creators</UsewebButton>
     </Wrapper>
   )
 }

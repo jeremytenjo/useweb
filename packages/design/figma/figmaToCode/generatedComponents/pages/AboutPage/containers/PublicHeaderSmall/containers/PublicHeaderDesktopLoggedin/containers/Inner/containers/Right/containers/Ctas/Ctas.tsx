@@ -1,13 +1,12 @@
 import React from 'react'
 import Box from '@useweb/ui/Box'
+import UsewebButton from '@useweb/ui/Button'
 import UsewebImage from '@useweb/ui/Image'
-
-import Button from './containers/Button/Button'
 
 export default function Ctas() {
   return (
     <Wrapper>
-      <Button />
+      <UsewebButton name='Button'>Dashboard</UsewebButton>
       <Ellipse_25 />
     </Wrapper>
   )

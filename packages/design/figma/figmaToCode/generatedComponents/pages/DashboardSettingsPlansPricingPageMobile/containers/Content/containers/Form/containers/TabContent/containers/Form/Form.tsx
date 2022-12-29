@@ -1,5 +1,5 @@
 import React from 'react'
-import Box from '@useweb/ui/Box'
+import UsewebForm from '@useweb/ui/Form'
 
 import Form0 from './containers/Form/Form'
 
@@ -13,7 +13,7 @@ export default function Form() {
 
 const Wrapper = ({ children }) => {
   return (
-    <Box
+    <UsewebForm
       data-id='Form'
       sx={{
         display: 'grid',
@@ -23,8 +23,9 @@ const Wrapper = ({ children }) => {
         gridAutoFlow: 'row',
         gridGap: '17.238162994384766px',
       }}
+      onSubmit={(formProps) => console.log(formProps)}
     >
       {children}
-    </Box>
+    </UsewebForm>
   )
 }

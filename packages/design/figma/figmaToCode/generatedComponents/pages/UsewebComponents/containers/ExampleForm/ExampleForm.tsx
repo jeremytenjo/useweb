@@ -1,5 +1,5 @@
 import React from 'react'
-import Form from '@useweb/ui/Form'
+import UsewebForm from '@useweb/ui/Form'
 import UsewebTextfield from '@useweb/ui/Textfield'
 
 export default function ExampleForm() {
@@ -13,7 +13,7 @@ export default function ExampleForm() {
 
 const Wrapper = ({ children }) => {
   return (
-    <Form
+    <UsewebForm
       data-id='ExampleForm'
       sx={{
         display: 'grid',
@@ -26,6 +26,6 @@ const Wrapper = ({ children }) => {
       onSubmit={(formProps) => console.log(formProps)}
     >
       {children}
-    </Form>
+    </UsewebForm>
   )
 }

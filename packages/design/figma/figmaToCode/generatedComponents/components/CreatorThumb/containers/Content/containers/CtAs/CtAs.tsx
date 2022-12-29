@@ -1,12 +1,11 @@
 import React from 'react'
 import Box from '@useweb/ui/Box'
-
-import MakeOfferButton from './containers/MakeOfferButton/MakeOfferButton'
+import UsewebButton from '@useweb/ui/Button'
 
 export default function CtAs() {
   return (
     <Wrapper>
-      <MakeOfferButton />
+      <UsewebButton name='MakeOfferButton'>Make offer</UsewebButton>
     </Wrapper>
   )
 }
