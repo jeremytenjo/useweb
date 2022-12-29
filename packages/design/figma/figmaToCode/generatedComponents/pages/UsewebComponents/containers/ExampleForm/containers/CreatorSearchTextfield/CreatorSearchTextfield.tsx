@@ -1,0 +1,32 @@
+import React from 'react'
+import Box from '@useweb/ui/Box'
+
+import CreatorQuery from './containers/CreatorQuery/CreatorQuery'
+
+export default function CreatorSearchTextfield() {
+  return (
+    <Wrapper>
+      <CreatorQuery />
+    </Wrapper>
+  )
+}
+
+const Wrapper = ({ children }) => {
+  return (
+    <Box
+      data-id='CreatorSearchTextfield'
+      sx={{
+        display: 'grid',
+        position: 'relative',
+        overflow: 'hidden',
+        width: '238.2px',
+        height: '36px',
+        borderRadius: '20px',
+        backgroundColor: 'rgba(0, 0, 0, 0)',
+        gridAutoFlow: 'row',
+      }}
+    >
+      {children}
+    </Box>
+  )
+}

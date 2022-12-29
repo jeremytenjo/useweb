@@ -117,18 +117,34 @@ export default async function getChildrenComponents(props: GetChildrenComponents
           const affix = isDuplicateTextName ? index : ''
           const textName =
             uniqueName.replace(/^[0-9]+/g, '').substring(0, 20) + 'Text' + affix
+          // https://stackoverflow.com/questions/10805125/how-to-remove-all-line-breaks-from-a-string
+          const textContent = child.characters.replace(/[^\x20-\x7E]/gim, '').trim()
+          const isLink = childName.toLowerCase().includes('link')
 
           textNodesInComponent.push(childName)
 
           if (!npmPackageImports.includes(`import UsewebText from '@useweb/ui/Text'`)) {
             npmPackageImports += `import UsewebText from '@useweb/ui/Text'\n`
           }
-          // https://stackoverflow.com/questions/10805125/how-to-remove-all-line-breaks-from-a-string
-          const textContent = child.characters.replace(/[^\x20-\x7E]/gim, '').trim()
+
+          if (isLink) {
+            if (!npmPackageImports.includes(`import UsewebLink from '@useweb/ui/Link'`)) {
+              npmPackageImports += `import UsewebLink from '@useweb/ui/Link'\n`
+            }
+          }
+
+          const wrapperCompOpen = isLink
+            ? `<UsewebLink href={'/${childName
+                .toLocaleLowerCase()
+                .replace('link', '')}'}>`
+            : ''
+          const wrapperCompClose = isLink ? '</UsewebLink>' : ''
 
           localComps += `
   const ${textName} = () => {
-    return <UsewebText text={${'`'}${textContent}${'`'}} sx={${childStyles.string}} />
+    return ${wrapperCompOpen}<UsewebText text={${'`'}${textContent}${'`'}} sx={${
+            childStyles.string
+          }} />${wrapperCompClose}
   }
   `
           comp += `<${textName} />`

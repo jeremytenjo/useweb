@@ -53,6 +53,7 @@ module.exports = [
   '../../packages/design/figma/figmaToCode/generatedComponents/pages/Examples/stories/Examples.stories.tsx',
   '../../packages/design/figma/figmaToCode/generatedComponents/pages/HomePage/stories/HomePage.stories.tsx',
   '../../packages/design/figma/figmaToCode/generatedComponents/pages/Theme/stories/Theme.stories.tsx',
+  '../../packages/design/figma/figmaToCode/generatedComponents/pages/UsewebComponents/stories/UsewebComponents.stories.tsx',
   '../../packages/design/figma/figmaToCode/src/generateCodeFromFigma/handlers/figmaApi/stories/figmaApi.stories.tsx',
   '../../packages/feedback/drawer/stories/sb.stories.tsx',
   '../../packages/Introduction/stories/intro.stories.tsx',
