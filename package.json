@@ -44,7 +44,6 @@
     "@storybook/addon-links": "6.5.9",
     "@storybook/react": "6.5.9",
     "@tippyjs/react": "4.2.6",
-    "@types/webpack": "5.28.0",
     "@useweb/starter-website-code-gen-templates": "6.12.0",
     "@useweb/ui": "6.0.3",
     "@useweb/ui-theme": "1.0.2",
@@ -65,6 +64,7 @@
   "devDependencies": {
     "@typescript-eslint/eslint-plugin": "5.27.1",
     "@typescript-eslint/parser": "5.27.1",
+    "@types/webpack": "5.28.0",
     "@useweb/async-tester": "2.7.2",
     "@useweb/use-async": "4.4.2",
     "chalk": "4.1.2",
