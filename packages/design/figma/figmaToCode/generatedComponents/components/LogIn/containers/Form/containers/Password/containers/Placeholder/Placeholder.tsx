@@ -51,9 +51,9 @@ const Placeholder0Text = () => {
       text={`Placeholder`}
       sx={{
         color: 'rgba(159, 159, 159, 1)',
-        fontWeight: 400,
+        fontWeight: 100,
         fontSize: 14,
-        fontFamily: 'Gotham',
+        fontFamily: 'Inter',
         lineHeight: '14px',
         textAlign: 'left',
       }}

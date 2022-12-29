@@ -51,9 +51,9 @@ const Dropdown0Text = () => {
       text={`Dropdown`}
       sx={{
         color: 'rgba(41, 41, 41, 1)',
-        fontWeight: 400,
+        fontWeight: 100,
         fontSize: 14,
-        fontFamily: 'Gotham',
+        fontFamily: 'Inter',
         lineHeight: '14px',
         textAlign: 'left',
       }}

@@ -16,7 +16,7 @@ const Wrapper = ({ children }) => {
       data-id='IconLabel'
       sx={{
         display: 'grid',
-        width: '69px',
+        width: '64px',
         height: '14px',
         backgroundColor: 'rgba(0, 0, 0, 0)',
         gridAutoFlow: 'column',
@@ -36,9 +36,9 @@ const MenuItemText = () => {
       text={`Menu item`}
       sx={{
         color: 'rgba(120, 77, 199, 1)',
-        fontWeight: 400,
+        fontWeight: 100,
         fontSize: 14,
-        fontFamily: 'Gotham',
+        fontFamily: 'Inter',
         lineHeight: '14px',
         textAlign: 'left',
       }}

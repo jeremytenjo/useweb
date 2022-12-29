@@ -5,7 +5,7 @@ import UsewebText from '@useweb/ui/Text'
 export default function Label() {
   return (
     <Wrapper>
-      <Label0Text />
+      <PasswordText />
       <MandatoryText />
     </Wrapper>
   )
@@ -35,15 +35,15 @@ const Wrapper = ({ children }) => {
   )
 }
 
-const Label0Text = () => {
+const PasswordText = () => {
   return (
     <UsewebText
       text={`Password`}
       sx={{
         color: 'rgba(41, 41, 41, 1)',
-        fontWeight: 400,
+        fontWeight: 100,
         fontSize: 16,
-        fontFamily: 'Gotham',
+        fontFamily: 'Inter',
         lineHeight: '16px',
         textAlign: 'left',
       }}
@@ -57,9 +57,9 @@ const MandatoryText = () => {
       text={`Mandatory`}
       sx={{
         color: 'rgba(12, 8, 8, 1)',
-        fontWeight: 400,
+        fontWeight: 100,
         fontSize: 14,
-        fontFamily: 'Gotham',
+        fontFamily: 'Inter',
         lineHeight: '14px',
         textAlign: 'left',
       }}

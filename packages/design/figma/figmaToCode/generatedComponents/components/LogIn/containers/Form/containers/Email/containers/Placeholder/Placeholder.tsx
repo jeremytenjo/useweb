@@ -7,7 +7,7 @@ import CheckIcon from '../../../../../../../../icons/Check/Check'
 export default function Placeholder() {
   return (
     <Wrapper>
-      <Placeholder0Text />
+      <HolaSoytianTechText />
       <CheckIcon
         sx={{ width: '13.33px', height: '13.33px', color: 'rgba(100, 198, 97, 1)' }}
         viewBox='0 0 13.33331298828125 13.333251953125'
@@ -45,15 +45,15 @@ const Wrapper = ({ children }) => {
   )
 }
 
-const Placeholder0Text = () => {
+const HolaSoytianTechText = () => {
   return (
     <UsewebText
       text={`hola@soytian.tech`}
       sx={{
         color: 'rgba(144, 144, 144, 1)',
-        fontWeight: 400,
+        fontWeight: 100,
         fontSize: 14,
-        fontFamily: 'Gotham',
+        fontFamily: 'Inter',
         lineHeight: '14px',
         textAlign: 'left',
       }}

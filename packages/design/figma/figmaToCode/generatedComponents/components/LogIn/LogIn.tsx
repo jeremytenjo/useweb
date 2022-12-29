@@ -45,7 +45,7 @@ const LogIn0Text = () => {
         color: 'rgba(41, 41, 41, 1)',
         fontWeight: 700,
         fontSize: 22,
-        fontFamily: 'Gotham',
+        fontFamily: 'Inter',
         lineHeight: '22px',
         textAlign: 'left',
       }}

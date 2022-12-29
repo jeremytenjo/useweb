@@ -1,6 +1,7 @@
 import React from 'react'
 import Box from '@useweb/ui/Box'
-import UsewebButton from '@useweb/ui/Button'
+
+import HamburgerMenuIcon from '../../../../icons/HamburgerMenu/HamburgerMenu'
 
 import Logo from './containers/Logo/Logo'
 
@@ -8,7 +9,10 @@ export default function DashboardHeaderMobile() {
   return (
     <Wrapper>
       <Logo />
-      <UsewebButton name='MenuButton'>MenuButton</UsewebButton>
+      <HamburgerMenuIcon
+        sx={{ width: '29.59px', height: '19.5px', color: 'rgba(255, 255, 255, 1)' }}
+        viewBox='0 0 29.586334228515625 19.5'
+      />
     </Wrapper>
   )
 }
@@ -20,7 +24,7 @@ const Wrapper = ({ children }) => {
       sx={{
         display: 'grid',
         width: '360px',
-        height: '71.38px',
+        height: '64.34px',
         color: 'rgba(0, 31, 69, 1)',
         backgroundColor: 'rgba(0, 31, 69, 1)',
         gridAutoFlow: 'column',
