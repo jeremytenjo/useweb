@@ -154,10 +154,15 @@ const createComponentFile = async (props: GeneratePageProps) => {
 
   // Container
   if (isContainerWithChildren || isImage) {
-    const isButton = componentNameUpper.includes('Button')
-    const wrapperComponentImport = isButton ? 'Button' : 'Box'
-    const wrapperComponent = isButton ? 'UsewebButton' : 'Box'
-    const componentProps = isButton ? `name='${componentNameNoCase}'` : ''
+    const isForm = componentNameUpper.toLowerCase().includes('form')
+    const isButton = componentNameUpper.toLowerCase().includes('button')
+    const wrapperComponentImport = isButton ? 'Button' : isForm ? 'Form' : 'Box'
+    const wrapperComponent = isButton ? 'UsewebButton' : isForm ? 'Form' : 'Box'
+    const componentProps = isButton
+      ? `name='${componentNameNoCase}'`
+      : isForm
+      ? `onSubmit={((formProps)=> console.log(formProps))}`
+      : ''
 
     outputComponent = `import React from 'react'
     import ${wrapperComponent} from '@useweb/ui/${wrapperComponentImport}'

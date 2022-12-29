@@ -1,5 +1,5 @@
 import React from 'react'
-import Box from '@useweb/ui/Box'
+import Form from '@useweb/ui/Form'
 
 import CreatorSearchTextfield from './containers/CreatorSearchTextfield/CreatorSearchTextfield'
 
@@ -13,7 +13,7 @@ export default function ExampleForm() {
 
 const Wrapper = ({ children }) => {
   return (
-    <Box
+    <Form
       data-id='ExampleForm'
       sx={{
         display: 'grid',
@@ -23,8 +23,9 @@ const Wrapper = ({ children }) => {
         gridAutoFlow: 'row',
         gridGap: '10px',
       }}
+      onSubmit={({ values }) => console.log(values)}
     >
       {children}
-    </Box>
+    </Form>
   )
 }
