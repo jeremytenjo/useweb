@@ -45,8 +45,8 @@ export default function getUsewebComponent(props: GetUsewebComponentProps) {
   else if (isTextfield) {
     const importStatement = `import UsewebTextfield from '@useweb/ui/Textfield'`
 
-    if (!props.npmPackageImports.includes(`${importStatement}'`)) {
-      npmPackageImports += `${importStatement}'\n`
+    if (!props.npmPackageImports.includes(`${importStatement}`)) {
+      npmPackageImports += `${importStatement}\n`
     }
     const textfieldValue = `${props.name.replace('Textfield', '')}`
     comp += `<UsewebTextfield name='${textfieldValue}' placeholder='${textfieldValue}' />\n`
