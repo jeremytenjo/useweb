@@ -7,13 +7,16 @@ import UsewebIconButton from '@useweb/ui/IconButton'
 
 import NotificationsLinkIcon from '../../icons/NotificationsLink/NotificationsLink'
 
+import ContactMeButton from './containers/ContactMeButton/ContactMeButton'
 import ContainerLink from './containers/ContainerLink/ContainerLink'
 import SettingsPagesTabs from './containers/SettingsPagesTabs/SettingsPagesTabs'
+import VehiclesDropdown from './containers/VehiclesDropdown/VehiclesDropdown'
 
 export default function UsewebComponents() {
   return (
     <Wrapper>
       <UsewebButton name='ContactMeButton'>Contact Me</UsewebButton>
+      <ContactMeButton />
       <HomePageLinkText />
       <UsewebLink href={'/notifications'}>
         <UsewebIconButton name='NotificationsLinkIcon'>
@@ -25,6 +28,7 @@ export default function UsewebComponents() {
       </UsewebLink>
       <ContainerLink />
       <SettingsPagesTabs />
+      <VehiclesDropdown />
     </Wrapper>
   )
 }
@@ -36,7 +40,7 @@ const Wrapper = ({ children }) => {
       sx={{
         display: 'grid',
         width: '370px',
-        height: '297px',
+        height: '377px',
         color: 'rgba(255, 255, 255, 1)',
         backgroundColor: 'rgba(255, 255, 255, 1)',
         gridAutoFlow: 'row',

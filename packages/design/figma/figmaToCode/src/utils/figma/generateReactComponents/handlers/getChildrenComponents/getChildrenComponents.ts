@@ -9,6 +9,7 @@ import type FigmaNodeProps from '../../../../../data/FigmaNodeProps.js'
 import getComponentWasCreatedInCommonComponents from '../../../../getComponentWasCreatedInCommonComponents/getComponentWasCreatedInCommonComponents.js'
 import genComponentName from '../../utils/genComponentName/genComponentName.js'
 import getUsewebComponentTags from '../../utils/usewebComps/getUsewebComponentTags/getUsewebComponentTags.js'
+import getUsewebComponent from '../../utils/getUsewebComponent/getUsewebComponent.js'
 
 export type GetChildrenComponentsProps = {
   figmaNode: FigmaNodeProps
@@ -47,32 +48,19 @@ export default async function getChildrenComponents(props: GetChildrenComponents
 
       importedItems.push(uniqueName)
 
-      // Useweb components
-      const isButton = child.name.toLowerCase().includes('button') && !isIcon
-      if (isButton) {
-        const buttonChildren =
-          child?.children?.filter((c) => c.type === 'TEXT')?.[0]?.characters || uniqueName
-        if (!npmPackageImports.includes(`import UsewebButton from '@useweb/ui/Button'`)) {
-          npmPackageImports += `import UsewebButton from '@useweb/ui/Button'\n`
-        }
-        comp += `<UsewebButton name='${uniqueName}'>${buttonChildren}</UsewebButton>\n`
-        continue
-      }
-      const isTextfield = child.name.toLowerCase().includes('textfield')
-      if (isTextfield) {
-        if (
-          !npmPackageImports.includes(
-            `import UsewebTextfield from '@useweb/ui/Textfield'`,
-          )
-        ) {
-          npmPackageImports += `import UsewebTextfield from '@useweb/ui/Textfield'\n`
-        }
-        const textfieldValue = `${uniqueName.replace('Textfield', '')}`
-        comp += `<UsewebTextfield name='${textfieldValue}' placeholder='${textfieldValue}' />\n`
-        continue
-      }
+      const usewebComponent = getUsewebComponent({
+        figmaNode: child,
+        name: uniqueName,
+        comp,
+        npmPackageImports,
+      })
 
-      // END Useweb components
+      if (usewebComponent.isUsewebComponent) {
+        usewebComponent.npmPackageImports &&
+          (npmPackageImports += usewebComponent.npmPackageImports)
+        usewebComponent.comp && (comp += usewebComponent.comp)
+        continue
+      }
 
       let childStyles = {
         string: '',
