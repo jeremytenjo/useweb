@@ -31,7 +31,7 @@ module.exports = [
   '../../packages/data/FetchTester/stories/FetchTester.stories.tsx',
   '../../packages/data/NextApiTester/stories/NextApiTester.stories.tsx',
   '../../packages/data/UseAsyncUi/stories/UseAsyncUi.stories.tsx',
-  '../../packages/data/useData/stories/stories.tsx',
+  '../../packages/data/useData/stories/UseData.stories.tsx',
   '../../packages/data/UseDataUi/stories/UseDataUi.stories.tsx',
   '../../packages/data/useNextApi/stories/useNextApi.stories.tsx',
   '../../packages/dataDisplay/Carousel/stories/stories.tsx',
