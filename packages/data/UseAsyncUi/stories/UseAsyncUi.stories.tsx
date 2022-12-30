@@ -8,7 +8,7 @@ import UseAsyncUi from '../src/index'
 import Docs from './UseAsyncUi.docs'
 
 export default {
-  title: 'Users/jeremytenjo/Dev/useweb/packages/data/UseAsyncUi',
+  title: 'Data/UseAsyncUi',
   // https://storybook.js.org/docs/react/writing-docs/docs-page#remixing-docspage-using-doc-blocks
   parameters: {
     docs: {

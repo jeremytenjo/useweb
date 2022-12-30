@@ -11,7 +11,7 @@ const defaultArgs: TaskProps = {
 }
 
 export default {
-  title: 'Users/jeremytenjo/Dev/useweb/packages/utils/logging/task',
+  title: 'Utils/logging/task',
   args: defaultArgs,
   // https://storybook.js.org/docs/react/writing-docs/docs-page#remixing-docspage-using-doc-blocks
   parameters: {
