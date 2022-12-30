@@ -17,7 +17,7 @@ export const UsewebComponents = {
           assets={[
             {
               width: 0,
-              url: "https://figma-alpha-api.s3.us-west-2.amazonaws.com/images/2520d9bc-9570-450c-8883-c7c6a5ad46ee",
+              url: "https://figma-alpha-api.s3.us-west-2.amazonaws.com/images/3722dd8a-e1d9-4fa9-8a81-735ecd322b52",
             },
           ]}
         />

@@ -15,28 +15,38 @@ export default function getUsewebComponent(props: GetUsewebComponentProps) {
 
   const isButton = props.figmaNode.name.toLowerCase().includes('button') && !isIcon
   const isTextfield = props.figmaNode.name.toLowerCase().includes('textfield')
+  const isDropdown = props.figmaNode.name.toLowerCase().includes('dropdown')
+
+  // Dropdown
+  if (isDropdown) {
+    const importStatement = `import UsewebSelect from '@useweb/ui/Select'`
+    if (!props.npmPackageImports.includes(`${importStatement}`)) {
+      npmPackageImports += `${importStatement}\n`
+    }
+
+    const label = props.figmaNode.name.replace(/(D|d)ropdown/, '')
+    comp += `<UsewebSelect name='${label}' label='${label}' options={[{ value: 'option', label: 'Option 1' }]} />\n`
+  }
 
   // Button
   if (isButton) {
+    const importStatement = `import UsewebButton from '@useweb/ui/Button'`
+    if (!props.npmPackageImports.includes(`${importStatement}`)) {
+      npmPackageImports += `${importStatement}\n`
+    }
+
     const buttonChildren =
       props.figmaNode?.children?.filter((c) => c.type === 'TEXT')?.[0]?.characters ||
       props.name
-    if (
-      !props.npmPackageImports.includes(`import UsewebButton from '@useweb/ui/Button'`)
-    ) {
-      npmPackageImports += `import UsewebButton from '@useweb/ui/Button'\n`
-    }
     comp += `<UsewebButton name='${props.name}'>${buttonChildren}</UsewebButton>\n`
   }
 
   // Textfield
   else if (isTextfield) {
-    if (
-      !props.npmPackageImports.includes(
-        `import UsewebTextfield from '@useweb/ui/Textfield'`,
-      )
-    ) {
-      npmPackageImports += `import UsewebTextfield from '@useweb/ui/Textfield'\n`
+    const importStatement = `import UsewebTextfield from '@useweb/ui/Textfield'`
+
+    if (!props.npmPackageImports.includes(`${importStatement}'`)) {
+      npmPackageImports += `${importStatement}'\n`
     }
     const textfieldValue = `${props.name.replace('Textfield', '')}`
     comp += `<UsewebTextfield name='${textfieldValue}' placeholder='${textfieldValue}' />\n`
