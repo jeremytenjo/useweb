@@ -1,3 +1,3 @@
-import buildFigmaTotCode from "./buildFigmaTotCode.js";
-console.clear();
-buildFigmaTotCode();
+import buildFigmaTotCode from './buildFigmaTotCode.js'
+console.clear()
+buildFigmaTotCode()

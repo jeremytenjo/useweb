@@ -1,12 +1,12 @@
 //https://storybook.js.org/docs/react/writing-docs/docs-page
-import React from "react";
-import PixelPerfect from "@useweb/pixel-perfect";
+import React from 'react'
+import PixelPerfect from '@useweb/pixel-perfect'
 
-import AboutPageComponent from "../AboutPage";
+import AboutPageComponent from '../AboutPage'
 
 export default {
-  title: "design/FigmaToCode/pages",
-};
+  title: 'design/FigmaToCode/pages',
+}
 
 export const AboutPage = {
   render: () => {
@@ -17,12 +17,12 @@ export const AboutPage = {
           assets={[
             {
               width: 0,
-              url: "https://figma-alpha-api.s3.us-west-2.amazonaws.com/images/06b1c9ad-f282-4ca7-a1b5-c59868e595a4",
+              url: 'https://figma-alpha-api.s3.us-west-2.amazonaws.com/images/06b1c9ad-f282-4ca7-a1b5-c59868e595a4',
             },
           ]}
         />
         <AboutPageComponent />
       </>
-    );
+    )
   },
-};
+}
