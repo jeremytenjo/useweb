@@ -2,7 +2,7 @@ import React from 'react'
 
 import useData from '../src'
 
-import Docs from './docs'
+import Docs from './UseData.docs'
 
 export default {
   title: 'Data/useData',
