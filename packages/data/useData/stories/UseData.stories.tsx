@@ -1,6 +1,6 @@
 import React from 'react'
 
-import useData, { type CreatorProps } from '../src'
+import useData, { type CreatorProps, type UpdaterProps, type RemoverProps } from '../src'
 
 import Docs from './UseData.docs'
 
@@ -41,16 +41,16 @@ const creator = async (props: CreatorProps<DataSchema>) => {
   }
 }
 
-const updater = async ({ updatedItem, latestData }) => {
+const updater = async (props: UpdaterProps<DataSchema>) => {
   // make database call here
-  console.log(updatedItem, latestData)
+  console.log(props.updatedItem, props.latestData)
   return ''
 }
 
-const remover = ({ removedItemId, latestData }) => {
+const remover = (props: RemoverProps<DataSchema>) => {
   // make database call here
-  console.log(removedItemId, latestData)
-  return { removedItemId, latestData }
+  console.log(props.removedItemId, props.latestData)
+  return { removedItemId: props.removedItemId, latestData: props.latestData }
 }
 
 const useLatestMovies = () => {
