@@ -1,6 +1,6 @@
 import React from 'react'
 
-import useData from '../src'
+import useData, { type CreatorProps } from '../src'
 
 import Docs from './UseData.docs'
 
@@ -33,11 +33,11 @@ const fetcher = async () => {
   return data
 }
 
-const creator: any = async ({ newItem, latestData }) => {
+const creator = async (props: CreatorProps<DataSchema>) => {
   // make database call here
-  console.log(newItem, latestData)
+  console.log(props.value, props.latestData)
   return {
-    newItem: '',
+    newItem: props.value,
   }
 }
 
