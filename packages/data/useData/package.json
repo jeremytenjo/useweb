@@ -1,6 +1,6 @@
 {
   "name": "@useweb/use-data",
-  "version": "15.0.0",
+  "version": "15.1.0",
   "main": "./build/index.js",
   "author": "Jeremy Tenjo",
   "types": "./build/types/index.d.ts",
@@ -22,7 +22,7 @@
   },
   "devDependencies": {
     "@useweb/compiler": "2.9.2",
-    "swr": "^1.1.2",
+    "swr": "2.0.0",
     "ts-toolbelt": "^9.6.0"
   }
 }

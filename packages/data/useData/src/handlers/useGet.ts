@@ -113,7 +113,7 @@ export default function useGet<DataSchema, FetcherPayloadProps extends object = 
 
     if (swrKeyData) {
       dataIsEmpty =
-        swrKeyData.length === 0 &&
+        swrKeyData.data.length === 0 &&
         (enableLocalStorage ? localStorageData?.data?.length === 0 : true)
     }
 
