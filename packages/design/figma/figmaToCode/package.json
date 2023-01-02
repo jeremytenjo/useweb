@@ -26,7 +26,6 @@
   },
   "devDependencies": {
     "@svgr/core": "6.5.1",
-    "@useweb/compiler": "2.9.2",
     "@useweb/pixel-perfect": "6.0.6",
     "chalk": "4.1.2",
     "change-case": "4.1.2",

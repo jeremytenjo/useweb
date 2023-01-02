@@ -18,7 +18,6 @@
     "ts-toolbelt": "^9.6.0"
   },
   "devDependencies": {
-    "@useweb/compiler": "2.9.2",
     "@useweb/use-async": "^4.4.2",
     "react-json-view": "^1.21.3",
     "ts-toolbelt": "^9.6.0"

@@ -23,7 +23,6 @@
     "functions:serve": "firebase emulators:start --only functions",
     "functions:deploy": "firebase deploy --only functions",
     "lerna:build": "lerna exec 'npm run build'",
-    "lerna:update-compiler": "lerna exec 'npm i @useweb/compiler@latest' --no-bail",
     "lerna:hard-install-deps": "lerna exec 'rm -rf node_modules && rm -rf package-lock.json && npm i' --no-bail",
     "lerna:soft-install-deps": "lerna exec 'npm i' --no-bail",
     "lerna:minor-update": "lerna exec 'npm i && npm version minor && npm run deploy' --no-bail",
@@ -62,12 +61,12 @@
     "styled-components": "5.3.5"
   },
   "devDependencies": {
-    "@useweb/compiler": "2.9.2",
-    "@useweb/starter-website-code-gen-templates": "6.12.0",
     "@types/webpack": "5.28.0",
+    "@useweb/compiler": "2.9.2",
     "@typescript-eslint/eslint-plugin": "5.27.1",
     "@typescript-eslint/parser": "5.27.1",
     "@useweb/async-tester": "2.30.0",
+    "@useweb/starter-website-code-gen-templates": "6.12.0",
     "@useweb/use-async": "7.0.1",
     "chalk": "4.1.2",
     "command-line-args": "5.2.0",

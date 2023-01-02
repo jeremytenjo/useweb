@@ -18,7 +18,6 @@
     "react": "^18.0.0"
   },
   "devDependencies": {
-    "@useweb/compiler": "2.9.2",
     "@useweb/decamelize": "^0.1.1",
     "@useweb/remove-duplicates-from-array": "^0.1.1"
   }

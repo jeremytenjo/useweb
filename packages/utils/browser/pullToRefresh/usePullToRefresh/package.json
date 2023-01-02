@@ -16,7 +16,6 @@
     "react": "^18.0.0"
   },
   "devDependencies": {
-    "@useweb/compiler": "2.9.2",
     "mobile-pull-to-refresh": "^0.2.2"
   }
 }

@@ -21,7 +21,6 @@
     "@useweb/use-local-storage": "2.3.2"
   },
   "devDependencies": {
-    "@useweb/compiler": "2.9.2",
     "swr": "2.0.0",
     "ts-toolbelt": "^9.6.0"
   }
