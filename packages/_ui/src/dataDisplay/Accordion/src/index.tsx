@@ -22,5 +22,6 @@ export type AccordionProps = {
  * <Rating />
  */
 export default function Accordion(props: AccordionProps) {
+  console.log(props, AccordionSummary, AccordionDetails)
   return <MuiAccordion>hola</MuiAccordion>
 }

@@ -6,6 +6,7 @@ import Accordion, { type AccordionProps } from '../src/index'
 import Docs from './Accordion.docs'
 
 const defaultArgs: AccordionProps = {
+  // TODO add propeort test data
   accordions: [],
 }
 

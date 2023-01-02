@@ -1,6 +1,5 @@
 import React from 'react'
 import UsewebBox from '@useweb/ui/Box'
-
 import UsewebText from '@useweb/ui/Text'
 
 export default function Accordion() {

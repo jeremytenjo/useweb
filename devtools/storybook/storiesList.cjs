@@ -4,6 +4,7 @@
  */
 
 module.exports = [
+  '../../packages/_ui/src/dataDisplay/Accordion/stories/Accordion.stories.tsx',
   '../../packages/_ui/src/dataDisplay/Carousel/stories/Carousel.stories.tsx',
   '../../packages/_ui/src/dataDisplay/List/stories/List.stories.tsx',
   '../../packages/_ui/src/feedback/Alert/stories/Alert.stories.tsx',
@@ -39,6 +40,7 @@ module.exports = [
   '../../packages/dataDisplay/Icon/stories/Icon.stories.tsx',
   '../../packages/dataDisplay/IconSpecial/ShareButton/stories/sb.stories.tsx',
   '../../packages/dates/calendar/stories/sb.stories.tsx',
+  '../../packages/design/figma/figmaToCode/generatedComponents/components/CarsModal/stories/CarsModal.stories.tsx',
   '../../packages/design/figma/figmaToCode/generatedComponents/components/ComponentChildrenComponentInstance/stories/ComponentChildrenComponentInstance.stories.tsx',
   '../../packages/design/figma/figmaToCode/generatedComponents/components/ComponentWithVariations/stories/ComponentWithVariations.stories.tsx',
   '../../packages/design/figma/figmaToCode/generatedComponents/components/CreatorCategoryPreview/stories/CreatorCategoryPreview.stories.tsx',
