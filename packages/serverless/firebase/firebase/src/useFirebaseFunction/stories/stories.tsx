@@ -6,7 +6,6 @@ import { Meta } from '@storybook/react'
 import { FirebaseProvider } from '../../../../firebase/src/useFirebase/src'
 import useFirebaseFunction from '../../useFirebaseFunction/src'
 import ErrorMessage from '../../../../../../dataDisplay/ErrorMessage'
-import Donut from '../../../../../../feedback/Progress/Donut'
 import firebaseConfig from '../../../../../../../firebase/firebase.config'
 
 import Docs from './docs.mdx'
@@ -59,7 +58,7 @@ const Examp = () => {
       <p>Result:</p>
       <br />
 
-      {helloWorld.loading && <Donut />}
+      {helloWorld.loading && 'Loading...'}
       {helloWorld.result && <div>{helloWorld?.result?.hello}</div>}
       {helloWorld.error && <ErrorMessage error={helloWorld.error} />}
     </div>

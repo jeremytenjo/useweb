@@ -1,7 +1,6 @@
 import React from 'react'
 
 import FileTree from '../../../../../dataDisplay/FileTree'
-import Donut from '../../../../../feedback/Progress/Donut'
 import useGithubFolderViewerProps from '../../DataProvider/useGithubFolderViewerProps'
 import useGithubFolderViewerData from '../../DataProvider/useGithubFolderViewerData'
 
@@ -23,7 +22,7 @@ export default function Tree() {
     <Styles>
       {data.errorFetching && <p style={{ color: 'red' }}>Error Fetching Github Data</p>}
 
-      {data.fetchingStories && <Donut />}
+      {data.fetchingStories && 'Loading...'}
 
       {!data.errorFetching && !data.fetchingStories && (
         <>
