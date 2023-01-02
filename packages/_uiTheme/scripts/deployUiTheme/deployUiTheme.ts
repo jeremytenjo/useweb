@@ -9,7 +9,6 @@ type DeployUiThemeProps = {
 export default async function deployUiTheme(props: DeployUiThemeProps) {
   await createComponentNamesEnum()
 
-  process.exit(0)
   await shell(
     `${
       props.bumpMinorVersion ? 'npm version minor && ' : ''
