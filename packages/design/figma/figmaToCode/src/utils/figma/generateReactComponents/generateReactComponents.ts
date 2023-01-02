@@ -1,5 +1,3 @@
-import * as changeCase from 'change-case'
-
 import createFile from '../../fileSystem/createFile.js'
 import { type GlobalDataProps } from '../../../generateCodeFromFigma/generateCodeFromFigma.js'
 import log from '../../../../../../../../devtools/utils/log.js'
@@ -15,6 +13,7 @@ import removeUnusedContainers from './handlers/removeUnusedContainers/removeUnus
 import genComponentName from './utils/genComponentName/genComponentName.js'
 import getIsComponentVariant from './utils/componentVariants/getIsComponentVariant/getIsComponentVariant.js'
 import { global_getIdIsInFigmaNodeIdsNotToCreate } from './utils/global_figmaNodeIdsToNotCreate/global_figmaNodeIdsToNotCreate.js'
+import getUsewebComponentWrapper from './utils/getUsewebComponentWrapper/getUsewebComponentWrapper.js'
 
 export type GenerateReactComponentProps = {
   globalData: GlobalDataProps
@@ -127,7 +126,6 @@ const createComponentFile = async (props: GeneratePageProps) => {
   const componentNameUpper = genComponentName({
     name: props.figmaNode.name,
   }).componentName
-  const componentNameNoCase = changeCase.noCase(componentNameUpper)
   const componentFolder = `${props.componentOutputDir}/${componentNameUpper}`
   let outputComponent = ''
   let componentFilePath = `${componentFolder}/${componentNameUpper}.tsx`
@@ -154,31 +152,16 @@ const createComponentFile = async (props: GeneratePageProps) => {
 
   // Container
   if (isContainerWithChildren || isImage) {
-    // TODO extract into util function, getUsewebComponentWrapper that returns wrapperComponentImport and wrapperComponentImport
-    const isForm = componentNameUpper.toLowerCase().includes('form')
-    const isButton = componentNameUpper.toLowerCase().includes('button')
-    const isLink = componentNameUpper.toLowerCase().includes('link')
-    // TODO Add List
-    const wrapperComponentImport = isButton
-      ? 'Button'
-      : isForm
-      ? 'Form'
-      : isLink
-      ? 'Link'
-      : 'Box'
+    const UsewebComponentWrapper = getUsewebComponentWrapper({ name: componentNameUpper })
+    const componentDeclaration = `Useweb${UsewebComponentWrapper.wrapperComponentImport}`
 
-    const componentProps = isButton
-      ? `name='${componentNameNoCase}'`
-      : isForm
-      ? `onSubmit={((formProps)=> console.log(formProps))}`
-      : isLink
-      ? `href='/${componentNameNoCase.toLowerCase().replace('link', '')}'`
-      : ''
-
-    const componentDeclaration = `Useweb${wrapperComponentImport}`
-
-    outputComponent = `import React from 'react'
-    import ${componentDeclaration} from '@useweb/ui/${wrapperComponentImport}'
+    outputComponent = `import React${
+      UsewebComponentWrapper.componentStates.reactImports
+    } from 'react'
+    import ${componentDeclaration} from '@useweb/ui/${
+      UsewebComponentWrapper.wrapperComponentImport
+    }'
+    ${UsewebComponentWrapper.componentStates.imports}
     ${childrenComponents.npmPackageImports}
   
     ${childrenComponents.localParentImports}
@@ -190,10 +173,16 @@ const createComponentFile = async (props: GeneratePageProps) => {
     }
     
     const Wrapper = ({ children }) => {
+    ${UsewebComponentWrapper.componentStates.declarations}
       return (
-        <${componentDeclaration} data-id='${componentNameUpper}' sx={${sx.string}} ${componentProps}>
+       ${UsewebComponentWrapper.childrenSiblings ? '<>' : ''}
+        <${componentDeclaration} data-id='${componentNameUpper}' sx={${sx.string}} ${
+      UsewebComponentWrapper.componentProps
+    }>
           {children}
         </${componentDeclaration}>
+        ${UsewebComponentWrapper.childrenSiblings}
+       ${UsewebComponentWrapper.childrenSiblings ? '</>' : ''}
       )
     }
   

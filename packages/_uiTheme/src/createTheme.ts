@@ -67,6 +67,11 @@ const muiComponents = [
   'Select',
   'TextField',
   'InputFile',
+  'Divider',
+  'Avatar',
+  'Rating',
+  'DatePicker',
+  'Accordion',
 ] as const
 
 // https://steveholgado.com/typescript-types-from-arrays/

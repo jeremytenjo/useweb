@@ -13,11 +13,34 @@ export default function getUsewebComponent(props: GetUsewebComponentProps) {
   let comp = ''
   let npmPackageImports = ''
 
-  // TODO add Modal, Date Picker, Avatar, Divider, Textarea, Accordion, Rating
+  // TODO add Date Picker, Avatar, Rating
   const isButton = props.figmaNode.name.toLowerCase().includes('button') && !isIcon
   const isTextfield = props.figmaNode.name.toLowerCase().includes('textfield')
   const isTextarea = props.figmaNode.name.toLowerCase().includes('textarea')
   const isDropdown = props.figmaNode.name.toLowerCase().includes('dropdown')
+  const isDatePicker = props.figmaNode.name.toLowerCase().includes('date picker')
+  const isDivider = props.figmaNode.name.toLowerCase().includes('divider')
+
+  // DatePicker
+  if (isDatePicker) {
+    console.log(props.figmaNode)
+    const importStatement = `import UsewebDatePicker from '@useweb/ui/DatePicker'`
+    if (!props.npmPackageImports.includes(`${importStatement}`)) {
+      npmPackageImports += `${importStatement}\n`
+    }
+
+    // comp += `<UsewebDatePicker  />\n`
+  }
+
+  // Divider
+  if (isDivider) {
+    const importStatement = `import UsewebDivider from '@useweb/ui/Divider'`
+    if (!props.npmPackageImports.includes(`${importStatement}`)) {
+      npmPackageImports += `${importStatement}\n`
+    }
+
+    comp += `<UsewebDivider />\n`
+  }
 
   // Dropdown
   if (isDropdown) {

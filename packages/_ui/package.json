@@ -1,6 +1,6 @@
 {
   "name": "@useweb/ui-builder",
-  "version": "6.4.0",
+  "version": "6.5.0",
   "description": "UI components to speed up app development",
   "main": "index.js",
   "type": "module",
@@ -17,7 +17,7 @@
     "@emotion/styled": "^11.0.0",
     "@mui/material": "^5.0.0",
     "@mui/system": "^5.0.0",
-    "@useweb/ui-theme": "^2.2.2",
+    "@useweb/ui-theme": "2.4.0",
     "@useweb/use-event-listener": "^1.0.0",
     "embla-carousel-react": "^7.0.3",
     "next": "^13.0.0",

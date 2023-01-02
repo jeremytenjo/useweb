@@ -4,15 +4,13 @@ import UsewebButton from '@useweb/ui/Button'
 import UsewebText from '@useweb/ui/Text'
 import UsewebLink from '@useweb/ui/Link'
 import UsewebIconButton from '@useweb/ui/IconButton'
+import UsewebDivider from '@useweb/ui/Divider'
 
 import NotificationsLinkIcon from '../../icons/NotificationsLink/NotificationsLink'
+import CarsModal from '../../components/CarsModal/CarsModal'
 
 import ContainerLink from './containers/ContainerLink/ContainerLink'
 import SettingsPagesTabs from './containers/SettingsPagesTabs/SettingsPagesTabs'
-import Modal from './containers/Modal/Modal'
-import DatePicker from './containers/DatePicker/DatePicker'
-import Avatar from './containers/Avatar/Avatar'
-import Divider from './containers/Divider/Divider'
 import Accordion from './containers/Accordion/Accordion'
 import Rating from './containers/Rating/Rating'
 
@@ -31,10 +29,10 @@ export default function UsewebComponents() {
       </UsewebLink>
       <ContainerLink />
       <SettingsPagesTabs />
-      <Modal />
-      <DatePicker />
-      <Avatar />
-      <Divider />
+      <CarsModal />
+      <UsewebDivider
+        sx={{ width: '100%', backgroundColor: 'grey.main', height: '2px' }}
+      />
       <Accordion />
       <Rating />
     </Wrapper>
@@ -47,8 +45,8 @@ const Wrapper = ({ children }) => {
       data-id='UsewebComponents'
       sx={{
         display: 'grid',
-        width: '370px',
-        height: '753px',
+        width: '538px',
+        height: '1028px',
         color: 'rgba(255, 255, 255, 1)',
         backgroundColor: 'rgba(255, 255, 255, 1)',
         gridAutoFlow: 'row',
