@@ -1,11 +1,9 @@
 import React from 'react'
 import UsewebBox from '@useweb/ui/Box'
-
 import UsewebButton from '@useweb/ui/Button'
 import UsewebText from '@useweb/ui/Text'
 import UsewebLink from '@useweb/ui/Link'
 import UsewebIconButton from '@useweb/ui/IconButton'
-import UsewebDatePicker from '@useweb/ui/DatePicker'
 import UsewebDivider from '@useweb/ui/Divider'
 
 import NotificationsLinkIcon from '../../icons/NotificationsLink/NotificationsLink'

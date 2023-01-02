@@ -23,5 +23,13 @@ export type AccordionProps = {
  */
 export default function Accordion(props: AccordionProps) {
   console.log(props, AccordionSummary, AccordionDetails)
-  return <MuiAccordion>hola</MuiAccordion>
+  return (
+    <MuiAccordion>
+      {' '}
+      <AccordionSummary aria-controls='panel1bh-content' id='panel1bh-header'>
+        asdf
+      </AccordionSummary>
+      <AccordionDetails>asdf</AccordionDetails>
+    </MuiAccordion>
+  )
 }

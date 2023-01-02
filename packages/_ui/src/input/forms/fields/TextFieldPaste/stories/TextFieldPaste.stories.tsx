@@ -4,17 +4,9 @@ import React from 'react'
 import Form from '../../../Form/src'
 import TextFieldPaste, { type TextFieldPasteProps } from '../src'
 
-import Docs from './TextFieldPaste.docs.mdx'
-
 export default {
-  title: 'lib/input/forms/TextFieldPaste',
+  title: 'input/forms/TextFieldPaste',
   args: {},
-  // https://storybook.js.org/docs/react/writing-docs/docs-page#remixing-docspage-using-doc-blocks
-  parameters: {
-    docs: {
-      page: Docs,
-    },
-  },
 }
 
 const Template = (args) => {
