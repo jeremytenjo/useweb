@@ -9,6 +9,12 @@ import NotificationsLinkIcon from '../../icons/NotificationsLink/NotificationsLi
 
 import ContainerLink from './containers/ContainerLink/ContainerLink'
 import SettingsPagesTabs from './containers/SettingsPagesTabs/SettingsPagesTabs'
+import Modal from './containers/Modal/Modal'
+import DatePicker from './containers/DatePicker/DatePicker'
+import Avatar from './containers/Avatar/Avatar'
+import Divider from './containers/Divider/Divider'
+import Accordion from './containers/Accordion/Accordion'
+import Rating from './containers/Rating/Rating'
 
 export default function UsewebComponents() {
   return (
@@ -25,6 +31,12 @@ export default function UsewebComponents() {
       </UsewebLink>
       <ContainerLink />
       <SettingsPagesTabs />
+      <Modal />
+      <DatePicker />
+      <Avatar />
+      <Divider />
+      <Accordion />
+      <Rating />
     </Wrapper>
   )
 }
@@ -36,7 +48,7 @@ const Wrapper = ({ children }) => {
       sx={{
         display: 'grid',
         width: '370px',
-        height: '297px',
+        height: '753px',
         color: 'rgba(255, 255, 255, 1)',
         backgroundColor: 'rgba(255, 255, 255, 1)',
         gridAutoFlow: 'row',

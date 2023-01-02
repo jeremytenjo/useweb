@@ -16,6 +16,7 @@ export default function getUsewebComponent(props: GetUsewebComponentProps) {
   // TODO add Modal, Date Picker, Avatar, Divider, Textarea, Accordion, Rating
   const isButton = props.figmaNode.name.toLowerCase().includes('button') && !isIcon
   const isTextfield = props.figmaNode.name.toLowerCase().includes('textfield')
+  const isTextarea = props.figmaNode.name.toLowerCase().includes('textarea')
   const isDropdown = props.figmaNode.name.toLowerCase().includes('dropdown')
 
   // Dropdown
@@ -42,15 +43,17 @@ export default function getUsewebComponent(props: GetUsewebComponentProps) {
     comp += `<UsewebButton name='${props.name}'>${buttonChildren}</UsewebButton>\n`
   }
 
-  // Textfield
-  else if (isTextfield) {
+  // Textfield - Textarea
+  else if (isTextfield || isTextarea) {
     const importStatement = `import UsewebTextfield from '@useweb/ui/Textfield'`
 
     if (!props.npmPackageImports.includes(`${importStatement}`)) {
       npmPackageImports += `${importStatement}\n`
     }
     const textfieldValue = `${props.name.replace('Textfield', '')}`
-    comp += `<UsewebTextfield name='${textfieldValue}' placeholder='${textfieldValue}' />\n`
+    comp += `<UsewebTextfield name='${textfieldValue}' placeholder='${textfieldValue}' ${
+      isTextarea ? 'multine' : ''
+    } />\n`
   }
 
   // End

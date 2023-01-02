@@ -24,6 +24,7 @@ export type TextfieldProps = {
   registerProps?: RegisterOptions
   label?: ReactElement
   labelWrapperSx?: BoxProps['sx']
+  multine?: boolean
 }
 
 /**
@@ -121,7 +122,7 @@ export default function Textfield(defaultProps: TextfieldProps) {
         )}
 
         <Box
-          component='input'
+          component={props.multine ? 'textarea' : 'input'}
           placeholder={props.placeholder || props.name}
           {...restRegister}
           ref={(e) => {
