@@ -3,17 +3,9 @@ import React from 'react'
 
 import PasteButton, { type PasteButtonProps } from '../src/index'
 
-import Docs from './PasteButton.docs.mdx'
-
 export default {
-  title: 'lib/components/basic/misc/PasteButton',
+  title: 'Input/PasteButton',
   args: {},
-  // https://storybook.js.org/docs/react/writing-docs/docs-page#remixing-docspage-using-doc-blocks
-  parameters: {
-    docs: {
-      page: Docs,
-    },
-  },
 }
 
 const Template = (args) => {

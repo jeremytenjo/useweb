@@ -11,7 +11,7 @@ const defaultArgs: AccordionProps = {
 }
 
 export default {
-  title: 'dataDisplay/Accordion',
+  title: 'Data Display/Accordion',
   args: defaultArgs,
   // https://storybook.js.org/docs/react/writing-docs/docs-page#remixing-docspage-using-doc-blocks
   parameters: {

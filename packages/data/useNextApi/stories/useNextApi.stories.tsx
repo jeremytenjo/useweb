@@ -9,7 +9,7 @@ const defaultArgs = {
 }
 
 export default {
-  title: 'useNextApi',
+  title: 'data/useNextApi',
   args: defaultArgs,
   // https://storybook.js.org/docs/react/writing-docs/docs-page#remixing-docspage-using-doc-blocks
   parameters: {

@@ -10,7 +10,7 @@ const defaultArgs: CarouselProps = {
 }
 
 export default {
-  title: 'ui/dataDisplay/Carousel',
+  title: 'data Display/Carousel',
   args: defaultArgs,
   // https://storybook.js.org/docs/react/writing-docs/docs-page#remixing-docspage-using-doc-blocks
   parameters: {

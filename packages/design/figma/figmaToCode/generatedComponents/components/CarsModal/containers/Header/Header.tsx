@@ -1,5 +1,6 @@
 import React from 'react'
 import UsewebBox from '@useweb/ui/Box'
+
 import UsewebText from '@useweb/ui/Text'
 
 import CloseButtonIcon from '../../../../icons/CloseButton/CloseButton'

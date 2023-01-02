@@ -9,7 +9,7 @@ const defaultArgs: InViewProps = {
 }
 
 export default {
-  title: 'InView',
+  title: 'Data Display/InView',
   args: defaultArgs,
   // https://storybook.js.org/docs/react/writing-docs/docs-page#remixing-docspage-using-doc-blocks
   parameters: {
@@ -22,7 +22,7 @@ export default {
 const Template = (args) => {
   return (
     <>
-      <InView {...args} />
+      <InView>InView</InView>
     </>
   )
 }
