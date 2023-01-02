@@ -29,5 +29,7 @@ const muiComponents = [
   'DesignSystemTypography',
 ] as const
 
+export { muiComponents }
+
 // https://steveholgado.com/typescript-types-from-arrays/
 export type ComponentNamesEnum = typeof muiComponents[number]

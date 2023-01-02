@@ -5,6 +5,11 @@ import {
 } from '@mui/material/styles'
 import { type BoxProps } from '@mui/material/Box'
 
+import {
+  muiComponents,
+  type ComponentNamesEnum as ComponentNamesEnumInit,
+} from './componentNamesEnum'
+
 export type ComponentProps<ComponentPropsTypes = any> = {
   defaultProps?: ComponentPropsTypes
   styleOverrides?:
@@ -54,25 +59,4 @@ export const getComponentName = ({ name }) => {
 }
 
 // List of component that export @mui/material/* internally
-const muiComponents = [
-  'CssBaseline',
-  'Button',
-  'Dialog',
-  'Box',
-  'IconButton',
-  'Alert',
-  'LinearProgress',
-  'Modal',
-  'MenuItem',
-  'Select',
-  'TextField',
-  'InputFile',
-  'Divider',
-  'Avatar',
-  'Rating',
-  'DatePicker',
-  'Accordion',
-] as const
-
-// https://steveholgado.com/typescript-types-from-arrays/
-export type ComponentNamesEnum = typeof muiComponents[number]
+export type ComponentNamesEnum = ComponentNamesEnumInit
