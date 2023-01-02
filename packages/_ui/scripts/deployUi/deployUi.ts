@@ -18,6 +18,6 @@ export default async function deployUi() {
   })
 
   await sleep({ ms: 5000 })
-  shell(`npm run build && npm publish --access public`)
+  shell(`npm run build && cd build && npm publish --access public`)
   log.success('Deployed Ui')
 }
