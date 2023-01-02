@@ -24,6 +24,8 @@ export default async function createComponentNamesEnum() {
 const muiComponents = [
 ${componentsList}] as const
 
+export { muiComponents }
+
 // https://steveholgado.com/typescript-types-from-arrays/
 export type ComponentNamesEnum = typeof muiComponents[number]`
   const filePath = `${rootPath}packages/_uiTheme/src/componentNamesEnum.ts`
