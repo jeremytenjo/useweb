@@ -13,7 +13,7 @@ export default function getUsewebComponent(props: GetUsewebComponentProps) {
   let comp = ''
   let npmPackageImports = ''
 
-  // TODO add Modal, Date Picker
+  // TODO add Modal, Date Picker, Avatar, Divider, Textarea, Accordion, Rating
   const isButton = props.figmaNode.name.toLowerCase().includes('button') && !isIcon
   const isTextfield = props.figmaNode.name.toLowerCase().includes('textfield')
   const isDropdown = props.figmaNode.name.toLowerCase().includes('dropdown')
