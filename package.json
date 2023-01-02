@@ -32,6 +32,7 @@
     "tests:lint": "eslint ./ --fix",
     "helpers:updateDepAndPublish": "node  --experimental-json-modules --loader ts-node/esm ./scripts/packages/updateDepAndPublish/run.ts",
     "helpers:remove-empty-folders": "node --experimental-json-modules --loader ts-node/esm ././scripts/helpers/files/removeEmptyFoldersInSrc/run.ts",
+    "helpers:update-useweb-deps": "npm-check-updates -f /@useweb/*/ -u && npm i",
     "prepare": "husky install"
   },
   "dependencies": {
@@ -45,8 +46,8 @@
     "@storybook/react": "6.5.9",
     "@tippyjs/react": "4.2.6",
     "@useweb/starter-website-code-gen-templates": "6.12.0",
-    "@useweb/ui": "6.0.3",
-    "@useweb/ui-theme": "1.0.2",
+    "@useweb/ui": "6.4.0",
+    "@useweb/ui-theme": "2.2.2",
     "airtable": "0.11.4",
     "eslint-config-next": "13.1.1",
     "firebase-admin": "11.4.1",
@@ -62,11 +63,12 @@
     "styled-components": "5.3.5"
   },
   "devDependencies": {
+    "npm-check-updates": "16.6.2",
+    "@types/webpack": "5.28.0",
     "@typescript-eslint/eslint-plugin": "5.27.1",
     "@typescript-eslint/parser": "5.27.1",
-    "@types/webpack": "5.28.0",
-    "@useweb/async-tester": "2.7.2",
-    "@useweb/use-async": "4.4.2",
+    "@useweb/async-tester": "2.30.0",
+    "@useweb/use-async": "7.0.1",
     "chalk": "4.1.2",
     "command-line-args": "5.2.0",
     "concurrently": "7.2.1",
