@@ -1,6 +1,6 @@
 {
   "name": "@useweb/ui-theme",
-  "version": "2.5.0",
+  "version": "2.27.0",
   "description": "Customize @useweb/ui",
   "main": "./build/index.js",
   "author": "Jeremy Tenjo",
@@ -12,7 +12,7 @@
   "scripts": {
     "build": "node ./node_modules/@useweb/compiler/build",
     "build:watch": "node ./node_modules/@useweb/compiler/build --watch",
-    "deploy": "ts-node-esm ./scripts/deployUiTheme/run.ts"
+    "deploy": "node --experimental-json-modules --loader ts-node/esm ./scripts/deployUiTheme/run.ts"
   },
   "peerDependencies": {
     "@emotion/react": "^11.0.0",
