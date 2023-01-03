@@ -7,6 +7,7 @@ import type FigmaNodeProps from '../../../data/FigmaNodeProps.js'
 import type CreatedComponentsProps from '../../../data/CreatedComponentsProps.js'
 import doesFolderOrFileExist from '../../fileSystem/doesFolderOrFileExist.js'
 import readFile from '../../fileSystem/readFile.js'
+import groupArrayData from '../../../../../../../utils/array/groupArrayData/groupArrayData.js'
 
 import getComponentStyles from './handlers/getComponentStyles/getComponentStyles.js'
 import getSVGContent from './handlers/getSVGContent/getSVGContent.js'
@@ -30,42 +31,48 @@ export default async function generateReactComponents(
 ) {
   let completedPages = 0
   global.createdReactComponents = []
+  const allFigmaNodes = props.figmaNode?.children || []
+  const groupedArray = groupArrayData({ array: allFigmaNodes, groupLength: 10 })
 
-  await Promise.all(
-    props.figmaNode?.children?.map(async (figmaNodeChild) => {
-      const isComponent = figmaNodeChild.type === 'COMPONENT'
-      const storyFolder = isComponent ? 'lib/components' : 'pages'
-      const { isComponentVariant } = getIsComponentVariant({ figmaNode: figmaNodeChild })
-      if (isComponentVariant) return
+  for (const figmaNodesGroup of groupedArray.groupedArray) {
+    await Promise.all(
+      figmaNodesGroup.map(async (figmaNodeChild) => {
+        const isComponent = figmaNodeChild.type === 'COMPONENT'
+        const storyFolder = isComponent ? 'lib/components' : 'pages'
+        const { isComponentVariant } = getIsComponentVariant({
+          figmaNode: figmaNodeChild,
+        })
+        if (isComponentVariant) return
 
-      const componentOutputDir = !isComponent
-        ? `${props.outputDir}`
-        : props.globalData.userOptions.outputComponentsDir
+        const componentOutputDir = !isComponent
+          ? `${props.outputDir}`
+          : props.globalData.userOptions.outputComponentsDir
 
-      await generatePage({
-        ...props,
-        figmaNode: figmaNodeChild,
-        componentOutputDir,
-        storyFolder,
-      })
+        await generatePage({
+          ...props,
+          figmaNode: figmaNodeChild,
+          componentOutputDir,
+          storyFolder,
+        })
 
-      await createStorybookStory({
-        figmaNode: figmaNodeChild,
-        globalData: props.globalData,
-        componentOutputDir,
-        storyFolder,
-      })
+        await createStorybookStory({
+          figmaNode: figmaNodeChild,
+          globalData: props.globalData,
+          componentOutputDir,
+          storyFolder,
+        })
 
-      completedPages = completedPages + 1
-      console.log(
-        `Completed ${completedPages}/${
-          props.figmaNode.children.filter(
-            (c) => !getIsComponentVariant({ figmaNode: c }).isComponentVariant,
-          ).length
-        } - ${figmaNodeChild.name}`,
-      )
-    }),
-  )
+        completedPages = completedPages + 1
+        console.log(
+          `Completed ${completedPages}/${
+            allFigmaNodes.filter(
+              (c) => !getIsComponentVariant({ figmaNode: c }).isComponentVariant,
+            ).length
+          } - ${figmaNodeChild.name}`,
+        )
+      }),
+    )
+  }
 
   const createdReactComponents: CreatedComponentsProps =
     global.createdReactComponents || []

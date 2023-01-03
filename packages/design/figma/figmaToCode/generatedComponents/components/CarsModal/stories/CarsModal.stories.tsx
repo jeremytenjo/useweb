@@ -17,7 +17,7 @@ export const CarsModal = {
           assets={[
             {
               width: 0,
-              url: "https://figma-alpha-api.s3.us-west-2.amazonaws.com/images/e8d378c9-eae3-458f-8ea1-fa24cef77c62",
+              url: "",
             },
           ]}
         />

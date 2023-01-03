@@ -1,10 +1,10 @@
 import chalk from 'chalk'
 
 export default {
-  success: (text) => {
-    console.log(' ')
+  success: (text, options: { noSpaces?: boolean } = {}) => {
+    !options.noSpaces && console.log(' ')
     console.log(`${chalk.green('✔')} ${text}`)
-    console.log(' ')
+    !options.noSpaces && console.log(' ')
   },
   progress: (text) => {
     console.log(`${chalk.yellowBright('⚡')}${text}`)

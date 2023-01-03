@@ -15,9 +15,9 @@ export default async function figmaApiFetchApi(props: FigmaApiFetchApiProps) {
         'X-FIGMA-TOKEN': props.personalAccessToken,
       },
       // wait 1 minute to try again in case rate limit hit
-      retryDelay: 60000,
+      retryDelay: 30000,
       retryOn: async function (attempt, error, response) {
-        if (attempt > 4) return false
+        if (attempt > 5) return false
 
         if (response) {
           // Rate limit exceeded
