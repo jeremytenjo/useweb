@@ -1,6 +1,5 @@
 import type FigmaNodeProps from '../../../../../data/FigmaNodeProps.js'
 import { type GlobalDataProps } from '../../../../../generateCodeFromFigma/generateCodeFromFigma.js'
-import getImageFromImageRef from '../../../figmaApi/getImageFromImageRef/getImageFromImageRef.js'
 
 export type GetUsewebComponentProps = {
   figmaNode: FigmaNodeProps
@@ -48,16 +47,11 @@ export default async function getUsewebComponent(props: GetUsewebComponentProps)
   if (isAvatar) {
     const primaryFill = props?.figmaNode?.fills[0]
     if (primaryFill) {
-      const avatarImageSrc = await getImageFromImageRef({
-        figmaFileId: props.globalData.userOptions.figmaFileId,
-        personalAccessToken: props.globalData.userOptions.personalAccessToken,
-        imageRef: primaryFill.imageRef,
-      })
       const importStatement = `import UsewebAvatar from '@useweb/ui/Avatar'`
       if (!props.npmPackageImports.includes(`${importStatement}`)) {
         npmPackageImports += `${importStatement}\n`
       }
-      comp += `<UsewebAvatar src={'${avatarImageSrc.imageUrl}'} alt='avatar' />\n`
+      comp += `<UsewebAvatar src={'https://via.placeholder.com/100'} alt='avatar' />\n`
     }
   }
 
