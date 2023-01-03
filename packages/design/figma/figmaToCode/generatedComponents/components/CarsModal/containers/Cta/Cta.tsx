@@ -13,19 +13,7 @@ export default function Cta() {
 
 const Wrapper = ({ children }) => {
   return (
-    <UsewebBox
-      data-id='Cta'
-      sx={{
-        display: 'grid',
-        width: '100%',
-        height: '35px',
-        backgroundColor: 'rgba(0, 0, 0, 0)',
-        gridAutoFlow: 'column',
-        gridGap: '20px',
-        alignItems: 'center',
-        alignContent: 'center',
-      }}
-    >
+    <UsewebBox data-id='Cta' sx={{}}>
       {children}
     </UsewebBox>
   )

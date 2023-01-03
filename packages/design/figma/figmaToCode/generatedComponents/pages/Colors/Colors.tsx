@@ -19,18 +19,7 @@ export default function Colors() {
 
 const Wrapper = ({ children }) => {
   return (
-    <UsewebBox
-      data-id='Colors'
-      sx={{
-        display: 'grid',
-        alignContent: 'start',
-        width: '300px',
-        height: '200px',
-        color: 'rgba(255, 255, 255, 1)',
-        backgroundColor: 'rgba(255, 255, 255, 1)',
-        gridAutoFlow: 'row',
-      }}
-    >
+    <UsewebBox data-id='Colors' sx={{}}>
       {children}
     </UsewebBox>
   )

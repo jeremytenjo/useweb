@@ -15,25 +15,7 @@ export default function Asdfbadb() {
 
 const Wrapper = ({ children }) => {
   return (
-    <UsewebBox
-      data-id='Asdfbadb'
-      sx={{
-        display: 'grid',
-        width: '260px',
-        height: '34px',
-        color: 'rgba(255, 255, 255, 1)',
-        backgroundColor: 'rgba(255, 255, 255, 1)',
-        borderRadius: '6px',
-        gridAutoFlow: 'column',
-        alignItems: 'center',
-        alignContent: 'center',
-        justifyContent: 'space-between',
-        paddingLeft: '16px',
-        paddingTop: '0px',
-        paddingBottom: '0px',
-        paddingRight: '16px',
-      }}
-    >
+    <UsewebBox data-id='Asdfbadb' sx={{}}>
       {children}
     </UsewebBox>
   )

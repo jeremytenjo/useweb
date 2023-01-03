@@ -18,40 +18,12 @@ export default function Plan() {
 
 const Wrapper = ({ children }) => {
   return (
-    <UsewebBox
-      data-id='Plan'
-      sx={{
-        display: 'grid',
-        alignContent: 'start',
-        width: '304.9px',
-        height: '459.28px',
-        color: 'rgba(255, 255, 255, 1)',
-        backgroundColor: 'rgba(255, 255, 255, 1)',
-        borderRadius: '10.394365310668945px',
-        gridAutoFlow: 'row',
-        gridGap: '20.78873062133789px',
-        paddingLeft: '34.647884368896484px',
-        paddingRight: '34.647884368896484px',
-        paddingTop: '34.647884368896484px',
-        paddingBottom: '34.647884368896484px',
-      }}
-    >
+    <UsewebBox data-id='Plan' sx={{}}>
       {children}
     </UsewebBox>
   )
 }
 
 const Line_253 = () => {
-  return (
-    <UsewebBox
-      data-id='Line_253'
-      sx={{
-        width: '235.61px',
-        height: '0px',
-        borderWidth: '0.8661971092224121px',
-        borderStyle: 'solid',
-        borderColor: 'rgba(231, 234, 238, 1)',
-      }}
-    ></UsewebBox>
-  )
+  return <UsewebBox data-id='Line_253' sx={{}}></UsewebBox>
 }

@@ -14,37 +14,12 @@ export default function Ctas() {
 
 const Wrapper = ({ children }) => {
   return (
-    <UsewebBox
-      data-id='Ctas'
-      sx={{
-        display: 'grid',
-        width: '225px',
-        height: '50px',
-        backgroundColor: 'rgba(0, 0, 0, 0)',
-        gridAutoFlow: 'column',
-        gridGap: '20px',
-        alignItems: 'center',
-        alignContent: 'center',
-        justifyContent: 'center',
-      }}
-    >
+    <UsewebBox data-id='Ctas' sx={{}}>
       {children}
     </UsewebBox>
   )
 }
 
 const DocsText = () => {
-  return (
-    <UsewebText
-      text={`Login`}
-      sx={{
-        color: 'rgba(255, 255, 255, 1)',
-        fontWeight: 700,
-        fontSize: 18,
-        fontFamily: 'Poppins',
-        lineHeight: '27px',
-        textAlign: 'center',
-      }}
-    />
-  )
+  return <UsewebText text={`Login`} sx={{}} />
 }

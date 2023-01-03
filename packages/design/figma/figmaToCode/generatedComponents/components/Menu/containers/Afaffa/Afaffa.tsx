@@ -15,25 +15,7 @@ export default function Afaffa() {
 
 const Wrapper = ({ children }) => {
   return (
-    <UsewebBox
-      data-id='Afaffa'
-      sx={{
-        display: 'grid',
-        width: '260px',
-        height: '34px',
-        color: 'rgba(255, 255, 255, 1)',
-        backgroundColor: 'rgba(255, 255, 255, 1)',
-        borderRadius: '6px',
-        gridAutoFlow: 'column',
-        alignItems: 'center',
-        alignContent: 'center',
-        justifyContent: 'space-between',
-        paddingLeft: '16px',
-        paddingTop: '0px',
-        paddingBottom: '0px',
-        paddingRight: '16px',
-      }}
-    >
+    <UsewebBox data-id='Afaffa' sx={{}}>
       {children}
     </UsewebBox>
   )

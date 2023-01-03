@@ -15,41 +15,12 @@ export default function WhyLearrnExplainerCards() {
 
 const Wrapper = ({ children }) => {
   return (
-    <UsewebBox
-      data-id='WhyLearrnExplainerCards'
-      sx={{
-        display: 'grid',
-        alignContent: 'start',
-        width: '1441.78px',
-        height: '730.04px',
-        color: 'rgba(245, 245, 245, 1)',
-        backgroundColor: 'rgba(245, 245, 245, 1)',
-        gridAutoFlow: 'row',
-        justifyContent: 'center',
-        justifyItems: 'center',
-        paddingLeft: '120px',
-        paddingRight: '120px',
-        paddingTop: '81px',
-        paddingBottom: '81px',
-      }}
-    >
+    <UsewebBox data-id='WhyLearrnExplainerCards' sx={{}}>
       {children}
     </UsewebBox>
   )
 }
 
 const WhatTheySayAboutText = () => {
-  return (
-    <UsewebText
-      text={`Why learn with our courses?`}
-      sx={{
-        color: 'rgba(0, 31, 69, 1)',
-        fontWeight: 700,
-        fontSize: 38,
-        fontFamily: 'Poppins',
-        lineHeight: '64px',
-        textAlign: 'center',
-      }}
-    />
-  )
+  return <UsewebText text={`Why learn with our courses?`} sx={{}} />
 }

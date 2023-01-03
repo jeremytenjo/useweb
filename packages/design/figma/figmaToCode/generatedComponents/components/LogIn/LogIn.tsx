@@ -15,41 +15,12 @@ export default function LogIn() {
 
 const Wrapper = ({ children }) => {
   return (
-    <UsewebBox
-      data-id='LogIn'
-      sx={{
-        display: 'grid',
-        alignContent: 'start',
-        width: '311px',
-        height: '355px',
-        color: 'rgba(251, 255, 251, 1)',
-        backgroundColor: 'rgba(251, 255, 251, 1)',
-        borderRadius: '10px',
-        gridAutoFlow: 'row',
-        gridGap: '30px',
-        paddingLeft: '30px',
-        paddingRight: '30px',
-        paddingTop: '40px',
-        paddingBottom: '40px',
-      }}
-    >
+    <UsewebBox data-id='LogIn' sx={{}}>
       {children}
     </UsewebBox>
   )
 }
 
 const LogIn0Text = () => {
-  return (
-    <UsewebText
-      text={`LogIn`}
-      sx={{
-        color: 'rgba(41, 41, 41, 1)',
-        fontWeight: 700,
-        fontSize: 22,
-        fontFamily: 'Inter',
-        lineHeight: '22px',
-        textAlign: 'left',
-      }}
-    />
-  )
+  return <UsewebText text={`LogIn`} sx={{}} />
 }

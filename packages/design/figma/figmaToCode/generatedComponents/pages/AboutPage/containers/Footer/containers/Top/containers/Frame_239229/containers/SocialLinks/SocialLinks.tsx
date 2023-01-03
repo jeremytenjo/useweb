@@ -9,41 +9,17 @@ import DiscordIcon from '../../../../../../../../../../icons/Discord/Discord'
 export default function SocialLinks() {
   return (
     <Wrapper>
-      <FacebookIcon
-        sx={{ width: '27px', height: '27px', color: 'rgba(255, 255, 255, 1)' }}
-        viewBox='0 0 27 27'
-      />
-      <TwitterIcon
-        sx={{ width: '27px', height: '27px', color: 'rgba(255, 255, 255, 1)' }}
-        viewBox='0 0 27 27'
-      />
-      <InstagramIcon
-        sx={{ width: '27px', height: '27px', color: 'rgba(255, 255, 255, 1)' }}
-        viewBox='0 0 27 27'
-      />
-      <DiscordIcon
-        sx={{ width: '27px', height: '30.86px', color: 'rgba(255, 255, 255, 1)' }}
-        viewBox='0 0 27 30.85711669921875'
-      />
+      <FacebookIcon sx={{}} viewBox='0 0 27 27' />
+      <TwitterIcon sx={{}} viewBox='0 0 27 27' />
+      <InstagramIcon sx={{}} viewBox='0 0 27 27' />
+      <DiscordIcon sx={{}} viewBox='0 0 27 30.85711669921875' />
     </Wrapper>
   )
 }
 
 const Wrapper = ({ children }) => {
   return (
-    <UsewebLink
-      data-id='SocialLinks'
-      sx={{
-        display: 'grid',
-        width: '141px',
-        height: '30.86px',
-        color: 'rgba(255, 255, 255, 1)',
-        backgroundColor: 'rgba(0, 0, 0, 0)',
-        gridAutoFlow: 'column',
-        gridGap: '11px',
-      }}
-      href='/social s'
-    >
+    <UsewebLink data-id='SocialLinks' sx={{}} href='/social s'>
       {children}
     </UsewebLink>
   )

@@ -17,23 +17,7 @@ export default function CreatorCategoryPreview() {
 
 const Wrapper = ({ children }) => {
   return (
-    <UsewebBox
-      data-id='CreatorCategoryPreview'
-      sx={{
-        display: 'grid',
-        alignContent: 'start',
-        width: '470px',
-        height: '732px',
-        color: 'rgba(255, 255, 255, 1)',
-        backgroundColor: 'rgba(255, 255, 255, 1)',
-        borderRadius: '19px',
-        gridAutoFlow: 'row',
-        gridGap: '20px',
-        justifyContent: 'center',
-        justifyItems: 'center',
-        paddingBottom: '20px',
-      }}
-    >
+    <UsewebBox data-id='CreatorCategoryPreview' sx={{}}>
       {children}
     </UsewebBox>
   )

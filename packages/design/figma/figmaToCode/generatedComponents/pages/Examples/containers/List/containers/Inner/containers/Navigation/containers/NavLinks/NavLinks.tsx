@@ -16,102 +16,28 @@ export default function NavLinks() {
 
 const Wrapper = ({ children }) => {
   return (
-    <UsewebLink
-      data-id='NavLinks'
-      sx={{
-        display: 'grid',
-        width: '387px',
-        height: '19px',
-        color: 'rgba(255, 255, 255, 1)',
-        backgroundColor: 'rgba(0, 0, 0, 0)',
-        gridAutoFlow: 'column',
-        gridGap: '20px',
-        alignItems: 'center',
-        alignContent: 'center',
-      }}
-      href='/nav s'
-    >
+    <UsewebLink data-id='NavLinks' sx={{}} href='/nav s'>
       {children}
     </UsewebLink>
   )
 }
 
 const HomeText = () => {
-  return (
-    <UsewebText
-      text={`Home`}
-      sx={{
-        color: 'rgba(255, 255, 255, 1)',
-        fontWeight: 500,
-        fontSize: 16,
-        fontFamily: 'Roboto',
-        lineHeight: '18.75px',
-        textAlign: 'center',
-      }}
-    />
-  )
+  return <UsewebText text={`Home`} sx={{}} />
 }
 
 const PagesText = () => {
-  return (
-    <UsewebText
-      text={`About`}
-      sx={{
-        color: 'rgba(255, 255, 255, 1)',
-        fontWeight: 500,
-        fontSize: 16,
-        fontFamily: 'Roboto',
-        lineHeight: '18.75px',
-        textAlign: 'center',
-      }}
-    />
-  )
+  return <UsewebText text={`About`} sx={{}} />
 }
 
 const StudeText = () => {
-  return (
-    <UsewebText
-      text={`Student Games`}
-      sx={{
-        color: 'rgba(255, 255, 255, 1)',
-        fontWeight: 500,
-        fontSize: 16,
-        fontFamily: 'Roboto',
-        lineHeight: '18.75px',
-        textAlign: 'center',
-      }}
-    />
-  )
+  return <UsewebText text={`Student Games`} sx={{}} />
 }
 
 const LandingsText = () => {
-  return (
-    <UsewebText
-      text={`Pricing`}
-      sx={{
-        color: 'rgba(255, 255, 255, 1)',
-        fontWeight: 500,
-        fontSize: 16,
-        fontFamily: 'Roboto',
-        lineHeight: '18.75px',
-        textAlign: 'center',
-      }}
-    />
-  )
+  return <UsewebText text={`Pricing`} sx={{}} />
 }
 
 const DocsText = () => {
-  return (
-    <UsewebText
-      text={`Support`}
-      sx={{
-        color: 'rgba(255, 255, 255, 1)',
-        fontWeight: 500,
-        fontSize: 16,
-        fontFamily: 'Roboto',
-        lineHeight: '18.75px',
-        textAlign: 'center',
-      }}
-    />
-  )
+  return <UsewebText text={`Support`} sx={{}} />
 }

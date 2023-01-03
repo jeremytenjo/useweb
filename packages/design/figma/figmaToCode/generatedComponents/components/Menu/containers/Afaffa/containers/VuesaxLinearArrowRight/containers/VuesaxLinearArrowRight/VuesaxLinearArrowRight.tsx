@@ -13,15 +13,7 @@ export default function VuesaxLinearArrowRight() {
 
 const Wrapper = ({ children }) => {
   return (
-    <UsewebBox
-      data-id='VuesaxLinearArrowRight'
-      sx={{
-        display: 'grid',
-        width: '12px',
-        height: '12px',
-        backgroundColor: 'rgba(0, 0, 0, 0)',
-      }}
-    >
+    <UsewebBox data-id='VuesaxLinearArrowRight' sx={{}}>
       {children}
     </UsewebBox>
   )

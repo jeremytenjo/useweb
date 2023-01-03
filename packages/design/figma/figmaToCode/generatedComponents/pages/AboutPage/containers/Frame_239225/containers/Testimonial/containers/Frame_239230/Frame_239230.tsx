@@ -13,22 +13,7 @@ export default function Frame_239230() {
 
 const Wrapper = ({ children }) => {
   return (
-    <UsewebBox
-      data-id='Frame_239230'
-      sx={{
-        display: 'grid',
-        alignContent: 'start',
-        width: '1385.07px',
-        height: '624.03px',
-        backgroundColor: 'rgba(0, 0, 0, 0)',
-        gridAutoFlow: 'row',
-        gridGap: '10px',
-        paddingLeft: '10px',
-        paddingRight: '10px',
-        paddingTop: '10px',
-        paddingBottom: '10px',
-      }}
-    >
+    <UsewebBox data-id='Frame_239230' sx={{}}>
       {children}
     </UsewebBox>
   )

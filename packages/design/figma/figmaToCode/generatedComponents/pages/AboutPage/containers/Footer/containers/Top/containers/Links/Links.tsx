@@ -17,18 +17,7 @@ export default function Links() {
 
 const Wrapper = ({ children }) => {
   return (
-    <UsewebLink
-      data-id='Links'
-      sx={{
-        display: 'grid',
-        width: '529px',
-        height: '262px',
-        backgroundColor: 'rgba(0, 0, 0, 0)',
-        gridAutoFlow: 'column',
-        gridGap: '25px',
-      }}
-      href='/s'
-    >
+    <UsewebLink data-id='Links' sx={{}} href='/s'>
       {children}
     </UsewebLink>
   )

@@ -32,7 +32,7 @@ export default async function generateReactComponents(
   let completedPages = 0
   global.createdReactComponents = []
   const allFigmaNodes = props.figmaNode?.children || []
-  const groupedArray = groupArrayData({ array: allFigmaNodes, groupLength: 10 })
+  const groupedArray = groupArrayData({ array: allFigmaNodes, groupLength: 100 })
 
   for (const figmaNodesGroup of groupedArray.groupedArray) {
     await Promise.all(
@@ -136,6 +136,7 @@ const createComponentFile = async (props: GeneratePageProps) => {
   const componentNameUpper = genComponentName({
     name: props.figmaNode.name,
   }).componentName
+
   const componentFolder = `${props.componentOutputDir}/${componentNameUpper}`
   let outputComponent = ''
   let componentFilePath = `${componentFolder}/${componentNameUpper}.tsx`

@@ -15,18 +15,7 @@ export default function Content() {
 
 const Wrapper = ({ children }) => {
   return (
-    <UsewebBox
-      data-id='Content'
-      sx={{
-        display: 'grid',
-        alignContent: 'start',
-        width: '100%',
-        height: '164px',
-        backgroundColor: 'rgba(0, 0, 0, 0)',
-        gridAutoFlow: 'row',
-        gridGap: '20px',
-      }}
-    >
+    <UsewebBox data-id='Content' sx={{}}>
       {children}
     </UsewebBox>
   )

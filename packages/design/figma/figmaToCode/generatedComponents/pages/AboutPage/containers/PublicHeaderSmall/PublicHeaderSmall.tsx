@@ -15,22 +15,7 @@ export default function PublicHeaderSmall() {
 
 const Wrapper = ({ children }) => {
   return (
-    <UsewebBox
-      data-id='PublicHeaderSmall'
-      sx={{
-        display: 'grid',
-        alignContent: 'start',
-        position: 'relative',
-        overflow: 'hidden',
-        width: '1918.67px',
-        height: '81.58px',
-        color: 'rgba(14, 35, 148, 1)',
-        backgroundColor: 'rgba(14, 35, 148, 1)',
-        gridAutoFlow: 'row',
-        justifyContent: 'center',
-        justifyItems: 'center',
-      }}
-    >
+    <UsewebBox data-id='PublicHeaderSmall' sx={{}}>
       {children}
     </UsewebBox>
   )

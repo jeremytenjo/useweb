@@ -15,83 +15,24 @@ export default function CreatorStats() {
 
 const Wrapper = ({ children }) => {
   return (
-    <UsewebBox
-      data-id='CreatorStats'
-      sx={{
-        display: 'grid',
-        alignContent: 'start',
-        width: '139px',
-        height: '110px',
-        backgroundColor: 'rgba(0, 0, 0, 0)',
-        gridAutoFlow: 'row',
-        gridGap: '10px',
-      }}
-    >
+    <UsewebBox data-id='CreatorStats' sx={{}}>
       {children}
     </UsewebBox>
   )
 }
 
 const Cpm_2_3Text = () => {
-  return (
-    <UsewebText
-      text={`CPM: $2.3`}
-      sx={{
-        color: 'rgba(4, 15, 5, 1)',
-        fontWeight: 400,
-        fontSize: 14,
-        fontFamily: 'Gilroy-Bold',
-        lineHeight: '21px',
-        textAlign: 'left',
-      }}
-    />
-  )
+  return <UsewebText text={`CPM: $2.3`} sx={{}} />
 }
 
 const MSubscribersText = () => {
-  return (
-    <UsewebText
-      text={`113M subscribers`}
-      sx={{
-        color: 'rgba(4, 15, 5, 1)',
-        fontWeight: 400,
-        fontSize: 14,
-        fontFamily: 'Gilroy-Regular',
-        lineHeight: '19px',
-        textAlign: 'left',
-      }}
-    />
-  )
+  return <UsewebText text={`113M subscribers`} sx={{}} />
 }
 
 const MAvgVideoViewsText = () => {
-  return (
-    <UsewebText
-      text={`30m avg video views`}
-      sx={{
-        color: 'rgba(4, 15, 5, 1)',
-        fontWeight: 400,
-        fontSize: 14,
-        fontFamily: 'Gilroy-Regular',
-        lineHeight: '19px',
-        textAlign: 'left',
-      }}
-    />
-  )
+  return <UsewebText text={`30m avg video views`} sx={{}} />
 }
 
 const JobsCompletedText = () => {
-  return (
-    <UsewebText
-      text={`101 jobs completed`}
-      sx={{
-        color: 'rgba(4, 15, 5, 1)',
-        fontWeight: 400,
-        fontSize: 14,
-        fontFamily: 'Inter',
-        lineHeight: '21px',
-        textAlign: 'left',
-      }}
-    />
-  )
+  return <UsewebText text={`101 jobs completed`} sx={{}} />
 }

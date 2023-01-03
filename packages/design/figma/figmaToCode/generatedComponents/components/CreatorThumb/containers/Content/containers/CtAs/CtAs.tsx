@@ -12,20 +12,7 @@ export default function CtAs() {
 
 const Wrapper = ({ children }) => {
   return (
-    <UsewebBox
-      data-id='CtAs'
-      sx={{
-        display: 'grid',
-        alignContent: 'start',
-        width: '100%',
-        height: '34px',
-        backgroundColor: 'rgba(0, 0, 0, 0)',
-        gridAutoFlow: 'row',
-        gridGap: '10px',
-        justifyContent: 'center',
-        justifyItems: 'center',
-      }}
-    >
+    <UsewebBox data-id='CtAs' sx={{}}>
       {children}
     </UsewebBox>
   )

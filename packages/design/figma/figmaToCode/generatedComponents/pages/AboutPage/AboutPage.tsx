@@ -19,21 +19,7 @@ export default function AboutPage() {
 
 const Wrapper = ({ children }) => {
   return (
-    <UsewebBox
-      data-id='AboutPage'
-      sx={{
-        display: 'grid',
-        alignContent: 'start',
-        width: '1918.67px',
-        height: '3552.66px',
-        color: 'rgba(248, 249, 250, 1)',
-        backgroundColor: 'rgba(248, 249, 250, 1)',
-        gridAutoFlow: 'row',
-        gridGap: '191px',
-        justifyContent: 'center',
-        justifyItems: 'center',
-      }}
-    >
+    <UsewebBox data-id='AboutPage' sx={{}}>
       {children}
     </UsewebBox>
   )

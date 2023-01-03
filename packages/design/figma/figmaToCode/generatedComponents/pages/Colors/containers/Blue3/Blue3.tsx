@@ -13,15 +13,7 @@ export default function Blue3() {
 
 const Wrapper = ({ children }) => {
   return (
-    <UsewebBox
-      data-id='Blue3'
-      sx={{
-        display: 'grid',
-        width: '300px',
-        height: '50px',
-        backgroundColor: 'rgba(0, 0, 0, 0)',
-      }}
-    >
+    <UsewebBox data-id='Blue3' sx={{}}>
       {children}
     </UsewebBox>
   )

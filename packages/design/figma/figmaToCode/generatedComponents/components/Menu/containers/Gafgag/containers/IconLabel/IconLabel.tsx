@@ -12,36 +12,12 @@ export default function IconLabel() {
 
 const Wrapper = ({ children }) => {
   return (
-    <UsewebBox
-      data-id='IconLabel'
-      sx={{
-        display: 'grid',
-        width: '64px',
-        height: '14px',
-        backgroundColor: 'rgba(0, 0, 0, 0)',
-        gridAutoFlow: 'column',
-        gridGap: '5px',
-        alignItems: 'center',
-        alignContent: 'center',
-      }}
-    >
+    <UsewebBox data-id='IconLabel' sx={{}}>
       {children}
     </UsewebBox>
   )
 }
 
 const MenuItemText = () => {
-  return (
-    <UsewebText
-      text={`Menu item`}
-      sx={{
-        color: 'rgba(120, 77, 199, 1)',
-        fontWeight: 100,
-        fontSize: 14,
-        fontFamily: 'Inter',
-        lineHeight: '14px',
-        textAlign: 'left',
-      }}
-    />
-  )
+  return <UsewebText text={`Menu item`} sx={{}} />
 }
