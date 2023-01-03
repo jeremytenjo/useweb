@@ -17,7 +17,7 @@ export const CreatorCategoryPreview = {
           assets={[
             {
               width: 0,
-              url: "https://figma-alpha-api.s3.us-west-2.amazonaws.com/images/6d5f546c-53bb-44d0-9d1a-4e3ae15a289f",
+              url: "https://figma-alpha-api.s3.us-west-2.amazonaws.com/images/11648969-61eb-421e-bf0a-4706d9c86d7a",
             },
           ]}
         />

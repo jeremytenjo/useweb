@@ -5,6 +5,7 @@ import createStorybookStory from '../../../generateCodeFromFigma/handlers/create
 import isFigmaNodeVisible from '../isFigmaNodeVisible/isFigmaNodeVisible.js'
 import type FigmaNodeProps from '../../../data/FigmaNodeProps.js'
 import type CreatedComponentsProps from '../../../data/CreatedComponentsProps.js'
+import doesFolderOrFileExist from '../../fileSystem/doesFolderOrFileExist.js'
 
 import getComponentStyles from './handlers/getComponentStyles/getComponentStyles.js'
 import getSVGContent from './handlers/getSVGContent/getSVGContent.js'
@@ -199,6 +200,8 @@ const createComponentFile = async (props: GeneratePageProps) => {
   // Icon
   if (isIcon && !isImage) {
     // TODO only get svg if vecor not in icons folder
+    const iconExists = doesFolderOrFileExist(componentFilePath)
+    console.log({ iconExists })
     const svgContent = await getSVGContent({
       globalData: props.globalData,
       figmaNode: props.figmaNode,

@@ -26,6 +26,7 @@ const Wrapper = ({ children }) => {
         gridAutoFlow: 'row',
         gridGap: '21.547704696655273px',
         justifyContent: 'center',
+        justifyItems: 'center',
       }}
       onSubmit={(formProps) => console.log(formProps)}
     >

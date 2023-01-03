@@ -6,7 +6,10 @@ import UsewebSelect from '@useweb/ui/Select'
 export default function UsewebExampleForm() {
   return (
     <Wrapper>
-      <UsewebTextField name='CreatorSearch' placeholder='CreatorSearch' />
+      <UsewebTextField
+        name='CreatorSearchTextfield'
+        placeholder='CreatorSearchTextfield'
+      />
       <UsewebSelect
         name='Vehicles '
         label='Vehicles '

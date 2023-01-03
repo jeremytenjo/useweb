@@ -17,7 +17,7 @@ export const UsewebExampleForm = {
           assets={[
             {
               width: 0,
-              url: "https://figma-alpha-api.s3.us-west-2.amazonaws.com/images/024c146b-3dc0-4543-9f71-ce65562eb224",
+              url: "https://figma-alpha-api.s3.us-west-2.amazonaws.com/images/dfa08265-d3a2-4b3f-b6b4-26fc1e23f10b",
             },
           ]}
         />

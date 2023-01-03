@@ -24,6 +24,7 @@ const Wrapper = ({ children }) => {
         gridAutoFlow: 'row',
         gridGap: '50px',
         justifyContent: 'center',
+        justifyItems: 'center',
       }}
     >
       {children}
