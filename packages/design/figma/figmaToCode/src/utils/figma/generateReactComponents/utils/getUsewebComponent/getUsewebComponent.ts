@@ -51,6 +51,8 @@ export default async function getUsewebComponent(props: GetUsewebComponentProps)
       if (!props.npmPackageImports.includes(`${importStatement}`)) {
         npmPackageImports += `${importStatement}\n`
       }
+      console.log(props.figmaNode)
+      process.exit(0)
       comp += `<UsewebAvatar src={'https://via.placeholder.com/100'} alt='avatar' />\n`
     }
   }
