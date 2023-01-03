@@ -8,7 +8,8 @@ import AccordionDetails, { AccordionDetailsProps } from '@mui/material/Accordion
 export type AccordionProps = {
   wrapperProps?: Omit<MuiAccordionProps, 'children'>
   header: AccordionSummaryProps
-  content: AccordionDetailsProps
+  contentProps?: AccordionDetailsProps
+  children: any
 }
 
 /**
@@ -20,10 +21,13 @@ export type AccordionProps = {
  * <Accordion header={{children: 'header'}} content={{children: 'content'}}  />
  */
 export default function Accordion(props: AccordionProps) {
+  // TODO add useComponentUiTheme like Textfield/src/index
   return (
     <MuiAccordion {...(props.wrapperProps || {})}>
-      <AccordionSummary {...props.header} />
-      <AccordionDetails {...props.content} />
+      <AccordionSummary {...(props.header || {})} />
+      <AccordionDetails {...(props.contentProps || {})}>
+        {props.children}
+      </AccordionDetails>
     </MuiAccordion>
   )
 }

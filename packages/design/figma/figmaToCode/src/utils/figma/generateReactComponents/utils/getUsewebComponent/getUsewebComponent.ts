@@ -23,7 +23,7 @@ export default function getUsewebComponent(props: GetUsewebComponentProps) {
 
   // DatePicker
   if (isDatePicker) {
-    console.log(props.figmaNode)
+    // console.log(props.figmaNode)
     const importStatement = `import UsewebDatePicker from '@useweb/ui/DatePicker'`
     if (!props.npmPackageImports.includes(`${importStatement}`)) {
       npmPackageImports += `${importStatement}\n`

@@ -12,9 +12,7 @@ const defaultArgs: AccordionProps = {
   header: {
     children: 'header',
   },
-  content: {
-    children: 'content',
-  },
+  children: 'content',
 }
 
 export default {

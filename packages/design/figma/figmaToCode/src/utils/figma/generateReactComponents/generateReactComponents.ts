@@ -152,7 +152,10 @@ const createComponentFile = async (props: GeneratePageProps) => {
 
   // Container
   if (isContainerWithChildren || isImage) {
-    const UsewebComponentWrapper = getUsewebComponentWrapper({ name: componentNameUpper })
+    const UsewebComponentWrapper = getUsewebComponentWrapper({
+      name: componentNameUpper,
+      figmaNode: props.figmaNode,
+    })
     const componentDeclaration = `Useweb${UsewebComponentWrapper.wrapperComponentImport}`
 
     outputComponent = `import React${
@@ -161,8 +164,8 @@ const createComponentFile = async (props: GeneratePageProps) => {
     import ${componentDeclaration} from '@useweb/ui/${
       UsewebComponentWrapper.wrapperComponentImport
     }'
-    ${UsewebComponentWrapper.componentStates.imports}
     ${childrenComponents.npmPackageImports}
+    ${UsewebComponentWrapper.componentStates.imports}
   
     ${childrenComponents.localParentImports}
     
@@ -176,9 +179,11 @@ const createComponentFile = async (props: GeneratePageProps) => {
     ${UsewebComponentWrapper.componentStates.declarations}
       return (
        ${UsewebComponentWrapper.childrenSiblings ? '<>' : ''}
-        <${componentDeclaration} data-id='${componentNameUpper}' sx={${sx.string}} ${
-      UsewebComponentWrapper.componentProps
-    }>
+        <${componentDeclaration} ${
+      !UsewebComponentWrapper.resetProps
+        ? `data-id='${componentNameUpper}' sx={${sx.string}}`
+        : ''
+    } ${UsewebComponentWrapper.componentProps}>
           {children}
         </${componentDeclaration}>
         ${UsewebComponentWrapper.childrenSiblings}

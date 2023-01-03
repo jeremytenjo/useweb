@@ -2,10 +2,10 @@ import React from 'react'
 import UsewebBox from '@useweb/ui/Box'
 import UsewebText from '@useweb/ui/Text'
 
-export default function Rating() {
+export default function CarsRating() {
   return (
     <Wrapper>
-      <Rating0Text />
+      <RatingText />
     </Wrapper>
   )
 }
@@ -13,7 +13,7 @@ export default function Rating() {
 const Wrapper = ({ children }) => {
   return (
     <UsewebBox
-      data-id='Rating'
+      data-id='CarsRating'
       sx={{
         display: 'grid',
         width: '62px',
@@ -33,7 +33,7 @@ const Wrapper = ({ children }) => {
   )
 }
 
-const Rating0Text = () => {
+const RatingText = () => {
   return (
     <UsewebText
       text={`Rating`}

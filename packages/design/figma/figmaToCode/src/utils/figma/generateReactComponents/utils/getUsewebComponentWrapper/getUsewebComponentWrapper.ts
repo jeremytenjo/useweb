@@ -1,6 +1,8 @@
 import * as changeCase from 'change-case'
 
-export type GetUsewebComponentWrapperProps = { name: string }
+import type FigmaNodeProps from '../../../../../data/FigmaNodeProps'
+
+export type GetUsewebComponentWrapperProps = { name: string; figmaNode: FigmaNodeProps }
 
 export default function getUsewebComponentWrapper(props: GetUsewebComponentWrapperProps) {
   const componentNameNoCase = changeCase.noCase(props.name)
@@ -11,6 +13,7 @@ export default function getUsewebComponentWrapper(props: GetUsewebComponentWrapp
   const isButton = props.name.toLowerCase().includes('button')
   const isLink = props.name.toLowerCase().includes('link')
   const isModal = props.name.toLowerCase().includes('modal')
+  const isAccordion = props.name.toLowerCase().includes('accordion')
 
   const wrapperComponentImport = isButton
     ? 'Button'
@@ -20,6 +23,8 @@ export default function getUsewebComponentWrapper(props: GetUsewebComponentWrapp
     ? 'Link'
     : isModal
     ? 'Modal'
+    : isAccordion
+    ? 'Accordion'
     : 'Box'
 
   const componentProps = isButton
@@ -30,6 +35,8 @@ export default function getUsewebComponentWrapper(props: GetUsewebComponentWrapp
     ? `href='/${componentNameNoCase.toLowerCase().replace('link', '')}'`
     : isModal
     ? 'open={openModal} onClose={() => setOpenModal(false)}'
+    : isAccordion
+    ? `header={{ children: '${props.name}' }}`
     : ''
 
   const componentStates = {
@@ -42,7 +49,15 @@ export default function getUsewebComponentWrapper(props: GetUsewebComponentWrapp
     ? '<button onClick={() => setOpenModal((s) => !s)}>Toggle Modal</button>'
     : ''
 
-  return { wrapperComponentImport, componentProps, componentStates, childrenSiblings }
+  const resetProps = isAccordion
+
+  return {
+    wrapperComponentImport,
+    componentProps,
+    componentStates,
+    childrenSiblings,
+    resetProps,
+  }
 }
 
 export type GetUsewebComponentWrapperReturn = ReturnType<typeof getUsewebComponentWrapper>
