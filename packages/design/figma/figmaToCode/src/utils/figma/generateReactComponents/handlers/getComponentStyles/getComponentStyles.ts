@@ -83,11 +83,12 @@ export default async function getComponentStyles(
       styleValue.forEach((fillStyle) => {
         if (fillStyle.type === 'SOLID') {
           const borderColor = getRgbaFromObject({ figmaColor: fillStyle.color }).css
+          const borderStyle = 'solid'
 
           componentStyles.borderWidth = `${props.figmaNode?.strokeWeight || 0}px`
 
           if (!props.figmaNode?.individualStrokeWeights) {
-            componentStyles.borderStyle = `solid`
+            componentStyles.borderStyle = borderStyle
             componentStyles.borderColor = borderColor
           }
 
@@ -95,32 +96,32 @@ export default async function getComponentStyles(
             props.figmaNode?.individualStrokeWeights?.top &&
             props.figmaNode?.individualStrokeWeights?.top !== 0
           ) {
-            componentStyles.borderTop = `${props.figmaNode?.individualStrokeWeights?.top}px solid ${borderColor}`
-            componentStyles.borderTopStyle = `solid`
+            componentStyles.borderTop = `${props.figmaNode?.individualStrokeWeights?.top}px ${borderStyle} ${borderColor}`
+            componentStyles.borderTopStyle = borderStyle
           }
 
           if (
             props.figmaNode?.individualStrokeWeights?.right &&
             props.figmaNode?.individualStrokeWeights?.right !== 0
           ) {
-            componentStyles.borderRight = `${props.figmaNode?.individualStrokeWeights?.right}px solid ${borderColor}`
-            componentStyles.borderRightStyle = `solid`
+            componentStyles.borderRight = `${props.figmaNode?.individualStrokeWeights?.right}px ${borderStyle} ${borderColor}`
+            componentStyles.borderRightStyle = borderStyle
           }
 
           if (
             props.figmaNode?.individualStrokeWeights?.bottom &&
             props.figmaNode?.individualStrokeWeights?.bottom !== 0
           ) {
-            componentStyles.borderBottom = `${props.figmaNode?.individualStrokeWeights?.bottom}px solid ${borderColor}`
-            componentStyles.borderBottomStyle = `solid`
+            componentStyles.borderBottom = `${props.figmaNode?.individualStrokeWeights?.bottom}px ${borderStyle} ${borderColor}`
+            componentStyles.borderBottomStyle = borderStyle
           }
 
           if (
             props.figmaNode?.individualStrokeWeights?.left &&
             props.figmaNode?.individualStrokeWeights?.left !== 0
           ) {
-            componentStyles.borderLeft = `${props.figmaNode?.individualStrokeWeights?.left}px solid ${borderColor}`
-            componentStyles.borderLeftStyle = `solid`
+            componentStyles.borderLeft = `${props.figmaNode?.individualStrokeWeights?.left}px ${borderStyle} ${borderColor}`
+            componentStyles.borderLeftStyle = borderStyle
           }
         }
       })
