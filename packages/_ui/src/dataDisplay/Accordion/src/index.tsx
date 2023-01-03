@@ -6,11 +6,9 @@ import AccordionSummary, { AccordionSummaryProps } from '@mui/material/Accordion
 import AccordionDetails, { AccordionDetailsProps } from '@mui/material/AccordionDetails'
 
 export type AccordionProps = {
-  wrapperProps?: MuiAccordionProps
-  accordions: {
-    header: AccordionSummaryProps
-    content: AccordionDetailsProps
-  }[]
+  wrapperProps?: Omit<MuiAccordionProps, 'children'>
+  header: AccordionSummaryProps
+  content: AccordionDetailsProps
 }
 
 /**
@@ -19,29 +17,13 @@ export type AccordionProps = {
  * [Demo](https://mui.com/material-ui/react-accordion/)
  *
  * @example
- * <Accordion accordion={ accordions: [
-    {
-      header: {
-        children: 'header',
-      },
-      content: {
-        children: 'content',
-      },
-    },
-  ]} />
+ * <Accordion header={{children: 'header'}} content={{children: 'content'}}  />
  */
 export default function Accordion(props: AccordionProps) {
-  const wrapperProps = props.wrapperProps || {}
-  const accordions = props.accordions || []
-
   return (
-    <MuiAccordion {...wrapperProps}>
-      {accordions.map((a) => (
-        <>
-          <AccordionSummary {...a.header} />
-          <AccordionDetails {...a.content} />
-        </>
-      ))}
+    <MuiAccordion {...(props.wrapperProps || {})}>
+      <AccordionSummary {...props.header} />
+      <AccordionDetails {...props.content} />
     </MuiAccordion>
   )
 }
