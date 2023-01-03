@@ -198,6 +198,7 @@ const createComponentFile = async (props: GeneratePageProps) => {
 
   // Icon
   if (isIcon && !isImage) {
+    // TODO only get svg if vecor not in icons folder
     const svgContent = await getSVGContent({
       globalData: props.globalData,
       figmaNode: props.figmaNode,

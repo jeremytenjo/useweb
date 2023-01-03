@@ -76,6 +76,8 @@ export default async function getComponentStyles(
           props.figmaNode.primaryAxisAlignItems === 'SPACE_BETWEEN'
             ? 'space-between'
             : 'start'
+
+        componentStyles.justifyItems = styleValue === 'CENTER' ? 'center' : 'start'
       }
     }
 
