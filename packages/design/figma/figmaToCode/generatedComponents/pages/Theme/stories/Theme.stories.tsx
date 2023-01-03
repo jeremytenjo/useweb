@@ -17,7 +17,7 @@ export const Theme = {
           assets={[
             {
               width: 0,
-              url: "https://figma-alpha-api.s3.us-west-2.amazonaws.com/images/cf1540bf-0c2f-4945-af81-30564e54ef73",
+              url: "https://figma-alpha-api.s3.us-west-2.amazonaws.com/images/f2de91cc-44a4-41a6-8f6a-b9d111e0c820",
             },
           ]}
         />
