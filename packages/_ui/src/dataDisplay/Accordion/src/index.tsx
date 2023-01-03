@@ -19,17 +19,29 @@ export type AccordionProps = {
  * [Demo](https://mui.com/material-ui/react-accordion/)
  *
  * @example
- * <Rating />
+ * <Accordion accordion={ accordions: [
+    {
+      header: {
+        children: 'header',
+      },
+      content: {
+        children: 'content',
+      },
+    },
+  ]} />
  */
 export default function Accordion(props: AccordionProps) {
-  console.log(props, AccordionSummary, AccordionDetails)
+  const wrapperProps = props.wrapperProps || {}
+  const accordions = props.accordions || []
+
   return (
-    <MuiAccordion>
-      {' '}
-      <AccordionSummary aria-controls='panel1bh-content' id='panel1bh-header'>
-        asdf
-      </AccordionSummary>
-      <AccordionDetails>asdf</AccordionDetails>
+    <MuiAccordion {...wrapperProps}>
+      {accordions.map((a) => (
+        <>
+          <AccordionSummary {...a.header} />
+          <AccordionDetails {...a.content} />
+        </>
+      ))}
     </MuiAccordion>
   )
 }
