@@ -8,7 +8,6 @@ export default function getUsewebComponentWrapper(props: GetUsewebComponentWrapp
   const componentNameNoCase = changeCase.noCase(props.name)
 
   // components
-  // TODO add Accordion
   const isForm = props.name.toLowerCase().includes('form')
   const isButton = props.name.toLowerCase().includes('button')
   const isLink = props.name.toLowerCase().includes('link')
