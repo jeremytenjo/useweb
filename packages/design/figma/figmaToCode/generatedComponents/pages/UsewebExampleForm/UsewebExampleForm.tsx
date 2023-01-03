@@ -1,6 +1,6 @@
 import React from 'react'
 import UsewebForm from '@useweb/ui/Form'
-import UsewebTextfield from '@useweb/ui/Textfield'
+import UsewebTextfield from '@useweb/ui/TextField'
 import UsewebSelect from '@useweb/ui/Select'
 
 export default function UsewebExampleForm() {

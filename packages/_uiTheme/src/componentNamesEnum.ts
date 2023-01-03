@@ -18,7 +18,7 @@ const muiComponents = [
   'DatePicker', 
   'Select', 
   'Textarea', 
-  'Textfield', 
+  'TextField', 
   'TextFieldPaste', 
   'Form', 
   'IconButton', 

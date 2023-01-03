@@ -97,7 +97,7 @@ export default async function getUsewebComponent(props: GetUsewebComponentProps)
 
   // Textfield - Textarea
   else if (isTextfield || isTextarea) {
-    const importStatement = `import UsewebTextfield from '@useweb/ui/Textfield'`
+    const importStatement = `import UsewebTextfield from '@useweb/ui/TextField'`
 
     if (!props.npmPackageImports.includes(`${importStatement}`)) {
       npmPackageImports += `${importStatement}\n`

@@ -1,6 +1,6 @@
 {
   "name": "@useweb/ui-builder",
-  "version": "6.11.1",
+  "version": "6.11.2",
   "description": "UI components to speed up app development",
   "main": "index.js",
   "type": "module",
@@ -10,12 +10,12 @@
   "private": "true",
   "scripts": {
     "build": "node  --experimental-json-modules --loader ts-node/esm ./scripts/buildUiPackage/run.ts",
+    "updateRootUsewebDeps": "cd ../../ && npm run helpers:update-useweb-deps",
     "deploy": "npm run build && cd build && npm publish --access public && npm run updateRootUsewebDeps",
-    "deploy:with-ui-theme-update": "node --experimental-json-modules --loader ts-node/esm ./scripts/deployUi/run.ts && npm run updateRootUsewebDeps",
-    "updateRootUsewebDeps": "cd ../../ && npm run helpers:update-useweb-deps"
+    "deploy:with-ui-theme-update": "node --experimental-json-modules --loader ts-node/esm ./scripts/deployUi/run.ts && npm run updateRootUsewebDeps"
   },
   "peerDependencies": {
-    "@useweb/ui-theme": "2.33.0",
+    "@useweb/ui-theme": "2.35.0",
     "@emotion/react": "^11.0.0",
     "@emotion/styled": "^11.0.0",
     "@mui/material": "^5.0.0",
