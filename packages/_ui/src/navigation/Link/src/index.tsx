@@ -43,7 +43,7 @@ export type LinkProps = {
   sx?: MuiLinkProps['sx']
   newTab?: boolean
 } & Omit<NextLinkComposedProps, 'to' | 'linkAs' | 'href'> &
-  Omit<MuiLinkProps, 'href'>
+  Omit<MuiLinkProps, 'href' | 'nonce' | 'onResize' | 'onResizeCapture'>
 
 // A styled version of the Next.js Link component:
 // https://nextjs.org/docs/api-reference/next/link
