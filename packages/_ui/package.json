@@ -29,17 +29,7 @@
     "ts-toolbelt": "^9.6.0"
   },
   "devDependencies": {
-    "@emotion/react": "^11.0.0",
-    "@emotion/styled": "^11.0.0",
-    "@mui/material": "^5.0.0",
-    "@mui/system": "^5.0.0",
-    "@useweb/flatten-object": "^1.0.1",
-    "@useweb/object-to-array": "^1.0.0",
-    "@useweb/use-event-listener": "^1.0.0",
-    "embla-carousel-react": "^7.0.3",
-    "next": "^12.0.0",
-    "ts-node": "^10.8.1",
-    "ts-toolbelt": "^9.6.0"
+    "embla-carousel-react": "^7.0.3"
   },
   "peerDependenciesMeta": {
     "next": {

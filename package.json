@@ -44,8 +44,11 @@
     "@storybook/addon-links": "6.5.9",
     "@storybook/react": "6.5.9",
     "@tippyjs/react": "4.2.6",
+    "@useweb/flatten-object": "1.2.0",
+    "@useweb/object-to-array": "1.2.0",
     "@useweb/ui": "6.11.3",
     "@useweb/ui-theme": "2.36.0",
+    "@useweb/use-event-listener": "1.2.0",
     "airtable": "0.11.4",
     "eslint-config-next": "13.1.1",
     "firebase-admin": "11.4.1",
@@ -58,10 +61,10 @@
     "react-hook-form": "7.41.2",
     "react-stars": "2.2.5",
     "react-tweet-embed": "2.0.0",
-    "styled-components": "5.3.5"
+    "styled-components": "5.3.5",
+    "zustand": "4.2.0"
   },
   "devDependencies": {
-    "modify-json-file": "1.2.2",
     "@types/webpack": "5.28.0",
     "@typescript-eslint/eslint-plugin": "5.27.1",
     "@typescript-eslint/parser": "5.27.1",
@@ -87,6 +90,7 @@
     "fs-extra": "10.0.0",
     "glob": "7.2.0",
     "husky": "8.0.1",
+    "modify-json-file": "1.2.2",
     "npm-check-updates": "16.6.2",
     "prettier": "2.6.2",
     "react-json-view": "1.21.3",
