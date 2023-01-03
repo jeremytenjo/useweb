@@ -19,6 +19,7 @@ const Wrapper = ({ children }) => {
       data-id='Frame_2049'
       sx={{
         display: 'grid',
+        alignContent: 'start',
         width: '347.93px',
         height: '429.04px',
         color: 'rgba(255, 255, 255, 1)',
@@ -27,7 +28,6 @@ const Wrapper = ({ children }) => {
         gridAutoFlow: 'row',
         gridGap: '18px',
         justifyContent: 'center',
-        alignContent: 'start',
         paddingLeft: '36px',
         paddingRight: '36px',
         paddingTop: '36px',
@@ -54,7 +54,7 @@ const Rectangle_707 = () => {
       }}
     >
       <UsewebImage
-        src='https://s3-alpha-sig.figma.com/img/ec60/7dec/74d9c75e16fd3c16cae344729472c266?Expires=1673222400&Signature=kVCIpvaFPejpGUxAYD3sbToI3AaPEaF5N~7qem79Hl4cbwUfmArzVdCwbGFCe2Thp82dTgA6f7VCzbeSVt4LNXu9mD4QnC1458mxVtkfn4nNbcFFX1EK0NNnL0NzS-TerINKDebw0DeVDNnEBG6fkZ2hmrmaSEwnYmSdA~F~4sWISrbAD-a55Z09-EGc1pxBGLXEmPaSSCnH1l46f6wSQfBfCIdetvFtho6zciNYfdweI-izhFfkWAYNkS-v3fgFWK~D860PZJJOYTQTyKGTYuLsmt8RJzpwJEAIIDMA7YpqtUVA8Xc6YKcTawbr~ibcMklAJta9JnMvpAjmH-Su6A__&Key-Pair-Id=APKAQ4GOSFWCVNEHN3O4'
+        src='https://s3-alpha-sig.figma.com/img/ec60/7dec/74d9c75e16fd3c16cae344729472c266?Expires=1673827200&Signature=XHTXZnLRxfKrHZfHgje2jxy6cSiYPTr4iDq~5~f72Ru9C97H5tLNLkYxiRNeb~vg5Pb2K3arHR5eU6rYwAgcwh-9Iv7TJGEna49ItgJ-5C0hQKRHVuNjQYY1Mgbc-CeUF7pMe3rWiGUJcUAtvlaAkxjiS8j8glLdYYVea7jeavnbb1H1GiT9fuCYnmpi5OKiJs5kxhHW7QfCDAJdQFMyG8ceP~HDy3QJgimK90MLko6CCklEnrOliS49wtc-rtgX3puyVYXzHjoP8~7qbiPN70xTKo9AYB9INy~jKjRmNaXNDUSpbx8MAsoYuX95koM9iRcijlNd6TNEj0wz8KScYw__&Key-Pair-Id=APKAQ4GOSFWCVNEHN3O4'
         width={274.93}
         height={231.04}
         alt='Rectangle_707'

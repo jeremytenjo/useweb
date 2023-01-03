@@ -17,6 +17,7 @@ const Wrapper = ({ children }) => {
       data-id='TestCont'
       sx={{
         display: 'grid',
+        alignContent: 'start',
         width: '1169px',
         height: '288px',
         backgroundColor: 'rgba(0, 0, 0, 0)',

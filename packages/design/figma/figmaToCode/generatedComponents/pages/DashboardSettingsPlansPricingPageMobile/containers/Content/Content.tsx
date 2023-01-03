@@ -1,15 +1,15 @@
 import React from 'react'
 import UsewebBox from '@useweb/ui/Box'
 import UsewebText from '@useweb/ui/Text'
+import UsewebSelect from '@useweb/ui/Select'
 
-import Dropdown from './containers/Dropdown/Dropdown'
 import Form from './containers/Form/Form'
 
 export default function Content() {
   return (
     <Wrapper>
       <SettingsText />
-      <Dropdown />
+      <UsewebSelect name='' label='' options={[{ value: 'option', label: 'Option 1' }]} />
       <Form />
     </Wrapper>
   )
@@ -21,6 +21,7 @@ const Wrapper = ({ children }) => {
       data-id='Content'
       sx={{
         display: 'grid',
+        alignContent: 'start',
         width: '100%',
         height: '1593.71px',
         backgroundColor: 'rgba(0, 0, 0, 0)',

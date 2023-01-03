@@ -36,7 +36,7 @@ const Logo0 = () => {
       }}
     >
       <UsewebImage
-        src='https://s3-alpha-sig.figma.com/img/6b53/93e5/44f86623c933b86ba15328d454fc7c2d?Expires=1673222400&Signature=XzlcwR21EMH8Qc0WUlp6-qeqqIdiiOPh7RHAQCnnAaYAPZaYKZsooazGUN~028n8GekR4aJR7~FkHKDM6~PBKQxHdwKrTXplcLisbzlo9tyZLKc5Yv2gX5uydCMmDD16msLVhUb7wYM9npBzmlCcU8KI8J8kQ1wKU9lmKvP~OlA7Rj8eQwstgAPUtimYS9qfzEW0ueU0yJWcCxaENsXnd4L5Hxr9I~StTBhbtMEqytTFdf82RwvUq92cx4LwdKx1C0LpnVCzrZNe75-wg62uvKthDI-sIQbDR2~zmUxN5sdpAGjQlgitii-d7zYCmYWHt5BSLKytBN97CnG~xQCKrQ__&Key-Pair-Id=APKAQ4GOSFWCVNEHN3O4'
+        src='https://s3-alpha-sig.figma.com/img/6b53/93e5/44f86623c933b86ba15328d454fc7c2d?Expires=1673827200&Signature=BTEjzyBpqTB0-UhUQWDWVwoJ7nqFAAUTon2kRFvLo-1nxmEFkqG5l0gkBXF7f3hx9ciE33LucXO67corEbAsyxmyN3sgbZ~2DnILbF4zfXDYuGz0~FDS02YKpspoPJI0CyzgC6~5RNqMj1nlOyUq0HZ9Vw3PdBdB0-NZKcBrnlbyqFCIUv6RgQXAnL9v3tQkV6Morj5yMrGmE1TZ~jYHHdqr-2a30kf1afYPLTtMsKxdmR3yHPdlHkyCpHIiKQuTGfkv63P1rf21Tq6U-ZrSUEWuh3nHF6m-rxWZqZaqmn-3O40bQab9H9jIW~orKmlv45HWdnXZYta6b-bNKooiEg__&Key-Pair-Id=APKAQ4GOSFWCVNEHN3O4'
         width={145}
         height={34.34}
         alt='Logo0'

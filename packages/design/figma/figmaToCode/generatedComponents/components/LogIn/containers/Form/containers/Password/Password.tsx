@@ -21,6 +21,7 @@ const Wrapper = ({ children }) => {
       data-id='Password'
       sx={{
         display: 'grid',
+        alignContent: 'start',
         width: '250px',
         height: '80px',
         backgroundColor: 'rgba(0, 0, 0, 0)',

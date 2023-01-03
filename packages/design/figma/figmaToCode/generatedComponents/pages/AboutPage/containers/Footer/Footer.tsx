@@ -21,6 +21,7 @@ const Wrapper = ({ children }) => {
       data-id='Footer'
       sx={{
         display: 'grid',
+        alignContent: 'start',
         position: 'relative',
         overflow: 'hidden',
         width: '1454px',

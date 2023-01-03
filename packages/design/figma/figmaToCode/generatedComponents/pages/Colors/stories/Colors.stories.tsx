@@ -1,12 +1,12 @@
 //https://storybook.js.org/docs/react/writing-docs/docs-page
-import React from 'react'
-import PixelPerfect from '@useweb/pixel-perfect'
+import React from "react";
+import PixelPerfect from "@useweb/pixel-perfect";
 
-import ColorsComponent from '../Colors'
+import ColorsComponent from "../Colors";
 
 export default {
-  title: 'design/FigmaToCode/pages',
-}
+  title: "design/FigmaToCode/pages",
+};
 
 export const Colors = {
   render: () => {
@@ -17,12 +17,12 @@ export const Colors = {
           assets={[
             {
               width: 0,
-              url: 'https://figma-alpha-api.s3.us-west-2.amazonaws.com/images/6954da4d-ae62-4cec-ac7c-71ab8ff5dfd5',
+              url: "https://figma-alpha-api.s3.us-west-2.amazonaws.com/images/94a614b2-2ce6-4885-abf4-ce4e9d330c81",
             },
           ]}
         />
         <ColorsComponent />
       </>
-    )
+    );
   },
-}
+};

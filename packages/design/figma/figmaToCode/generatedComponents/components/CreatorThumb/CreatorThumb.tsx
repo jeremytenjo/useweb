@@ -19,6 +19,7 @@ const Wrapper = ({ children }) => {
       data-id='CreatorThumb'
       sx={{
         display: 'grid',
+        alignContent: 'start',
         width: '204px',
         height: '270px',
         color: 'rgba(255, 255, 255, 1)',

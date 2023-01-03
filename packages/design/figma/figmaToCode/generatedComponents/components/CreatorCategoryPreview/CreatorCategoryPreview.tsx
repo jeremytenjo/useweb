@@ -21,6 +21,7 @@ const Wrapper = ({ children }) => {
       data-id='CreatorCategoryPreview'
       sx={{
         display: 'grid',
+        alignContent: 'start',
         width: '470px',
         height: '732px',
         color: 'rgba(255, 255, 255, 1)',
@@ -29,7 +30,6 @@ const Wrapper = ({ children }) => {
         gridAutoFlow: 'row',
         gridGap: '20px',
         justifyContent: 'center',
-        alignContent: 'start',
         paddingBottom: '20px',
       }}
     >

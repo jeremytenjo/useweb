@@ -1,12 +1,18 @@
 import React from 'react'
 import UsewebForm from '@useweb/ui/Form'
 import UsewebTextfield from '@useweb/ui/Textfield'
+import UsewebSelect from '@useweb/ui/Select'
 
 export default function UsewebExampleForm() {
   return (
     <Wrapper>
       <UsewebTextfield name='CreatorSearch' placeholder='CreatorSearch' />
-      <UsewebTextfield name='BrandSearch' placeholder='BrandSearch' />
+      <UsewebSelect
+        name='Vehicles '
+        label='Vehicles '
+        options={[{ value: 'option', label: 'Option 1' }]}
+      />
+      <UsewebTextfield name='Textarea' placeholder='Textarea' multine />
     </Wrapper>
   )
 }
@@ -17,8 +23,9 @@ const Wrapper = ({ children }) => {
       data-id='UsewebExampleForm'
       sx={{
         display: 'grid',
+        alignContent: 'start',
         width: '238.2px',
-        height: '82px',
+        height: '132px',
         backgroundColor: 'rgba(0, 0, 0, 0)',
         gridAutoFlow: 'row',
         gridGap: '10px',

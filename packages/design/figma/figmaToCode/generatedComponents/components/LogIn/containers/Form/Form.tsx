@@ -21,6 +21,7 @@ const Wrapper = ({ children }) => {
       data-id='Form'
       sx={{
         display: 'grid',
+        alignContent: 'start',
         width: '250px',
         height: '223px',
         backgroundColor: 'rgba(0, 0, 0, 0)',

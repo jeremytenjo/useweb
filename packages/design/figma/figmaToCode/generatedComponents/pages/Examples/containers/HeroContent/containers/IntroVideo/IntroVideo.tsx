@@ -28,6 +28,7 @@ const Wrapper = ({ children }) => {
       data-id='IntroVideo'
       sx={{
         display: 'grid',
+        alignContent: 'start',
         position: 'relative',
         overflow: 'hidden',
         width: '592px',
@@ -35,7 +36,6 @@ const Wrapper = ({ children }) => {
         backgroundColor: 'rgba(0, 0, 0, 0)',
         gridAutoFlow: 'row',
         justifyContent: 'center',
-        alignContent: 'start',
       }}
     >
       {children}
@@ -52,7 +52,7 @@ const Videoplacholder = () => {
       }}
     >
       <UsewebImage
-        src='https://s3-alpha-sig.figma.com/img/798c/d22a/d24267d6ced85793a61bce3c16029be7?Expires=1673222400&Signature=Qxv4cimJnH9TzSOhabYleqMTYwP6DQwUm7ypxWlyUUyGDnRUPw~HjaKOvU5Mi0fea1HNG96VScgApkI-49MfLHXJU-OeeZYmCqiiaITZ0UI5r4jcq8gXr5ZepF1Zo0FKJgrauGEWATyQFGtm1iqIWOal8j2CqnsEhcJ2yhStqlEEgmWkWVeodqiopf~VPMEnx3TW2pvg19UelP2vYloSitulazDw~L3EosU2K4WlimHH5PVOZ-LjYWnWE2SVbtmEX72Myx6Yv3xF2oP~IXoYjx9G18mLwSmpo~gB-WGS1ERpe-5PzPGlsZEAorBYPYwyBf-36GqwXZwLSin~kCXk8w__&Key-Pair-Id=APKAQ4GOSFWCVNEHN3O4'
+        src='https://s3-alpha-sig.figma.com/img/798c/d22a/d24267d6ced85793a61bce3c16029be7?Expires=1673827200&Signature=ZPl7ZNwLUHM47vjhJWX~CNHNjBanevxf040OEq3moHj0aoW0K3IVxUS-ywpY8pFbEvbWY-4~yJ3J2RrCjQAtLoq-OV3KRHGZ8aMWRW7Sa8w52W3X9OzGq8TB75ulAZ95Sj1Ge90EpJuAg66F4pwf36K4R9XD8-KlGG5gZm8mm5sIATEdmF3X4zv5SrG5bt3YSuJwJy4SbAuQX0yVemky4IOYAxdT~ckn-O~DG6aOTWHLYiEbSQPM3xaqV4ArBW-csDzZZ8T7pHkB8q27W7JkeZ9iWHppUvWsD-RxaGS2Fsqg8~MeTeNRY37n6qYSpFxZ~9smwUy3CtPd3Hn5KDFFfw__&Key-Pair-Id=APKAQ4GOSFWCVNEHN3O4'
         width={592}
         height={444.5}
         alt='Videoplacholder'

@@ -19,6 +19,7 @@ const Wrapper = ({ children }) => {
       data-id='FeedbackCard'
       sx={{
         display: 'grid',
+        alignContent: 'start',
         width: '502px',
         height: '288px',
         color: 'rgba(255, 255, 255, 1)',

@@ -17,6 +17,7 @@ const Wrapper = ({ children }) => {
       data-id='List'
       sx={{
         display: 'grid',
+        alignContent: 'start',
         width: '1440px',
         height: '90px',
         color: 'rgba(0, 17, 77, 1)',
@@ -24,7 +25,6 @@ const Wrapper = ({ children }) => {
         gridAutoFlow: 'row',
         gridGap: '-178px',
         justifyContent: 'center',
-        alignContent: 'start',
         paddingTop: '20px',
         paddingBottom: '20px',
       }}

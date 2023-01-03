@@ -22,6 +22,7 @@ const Wrapper = ({ children }) => {
       data-id='Center'
       sx={{
         display: 'grid',
+        alignContent: 'start',
         width: '29px',
         height: '70px',
         backgroundColor: 'rgba(0, 0, 0, 0)',

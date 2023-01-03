@@ -19,6 +19,7 @@ const Wrapper = ({ children }) => {
       data-id='PublicHeaderSmall'
       sx={{
         display: 'grid',
+        alignContent: 'start',
         position: 'relative',
         overflow: 'hidden',
         width: '1918.67px',
@@ -27,7 +28,6 @@ const Wrapper = ({ children }) => {
         backgroundColor: 'rgba(14, 35, 148, 1)',
         gridAutoFlow: 'row',
         justifyContent: 'center',
-        alignContent: 'start',
       }}
     >
       {children}

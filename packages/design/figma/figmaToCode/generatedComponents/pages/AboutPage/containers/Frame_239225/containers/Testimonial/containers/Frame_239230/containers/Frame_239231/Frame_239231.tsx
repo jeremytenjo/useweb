@@ -17,6 +17,7 @@ const Wrapper = ({ children }) => {
       data-id='Frame_239231'
       sx={{
         display: 'grid',
+        alignContent: 'start',
         width: '1365.07px',
         height: '604.03px',
         backgroundColor: 'rgba(0, 0, 0, 0)',

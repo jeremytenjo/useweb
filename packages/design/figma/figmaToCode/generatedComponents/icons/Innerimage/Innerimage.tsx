@@ -13,7 +13,7 @@ const Wrapper = ({ children }) => {
         width: '172.14px',
         height: '172.14px',
         backgroundImage:
-          'url("https://s3-alpha-sig.figma.com/img/7eb5/b94f/0f094ff8702516fb9fcc88ddcf1c34a8?Expires=1673222400&Signature=OU7meaLLcfKvdhlNfcqo-J~Hn9f6qWIy4d-2Wm9dO8cHEdOzTFvz~rezHjicTiZuRvnAU1L5IGzMhMcevoiOFDwXhl~RWbpwYT8-7Be~-l~ZhAAhvoQbMdTvnNti3VCNmTioJDrNJpRpRmijL8kJz16deoTQ7rrfIKZ~xQwlwcVd-~QO-r661TrZQJvQWhKKwgYuKRYROh5-skPuvtFgG9gppHkySFvQPS6F9VtfgPTZFeCqCMrq2TQqX5mE1LVq3T3bU3uStGp7USXl9TuYHftXEuh2wzFgCg3cgKxj2skVHP6a~jsB0v6RGDjRZjZN2kAt514nPSdX2ZeFei0m1A__&Key-Pair-Id=APKAQ4GOSFWCVNEHN3O4")',
+          'url("https://s3-alpha-sig.figma.com/img/7eb5/b94f/0f094ff8702516fb9fcc88ddcf1c34a8?Expires=1673827200&Signature=kfadp4p4grrtv~ph0QHqYn7EuMqMd0oQOa13Nzq2zDQHa-FlTAfZJj-0k~9m2CLWvu9piPlCVGw~49wrFqcWwQASzgTvNz92XvUK5loecH~Qzn9qfer~dRn5vH1I~-xyU62ocjJYTLBjD7xeNDPz~viGt8-dqUBmUqjztTciT1iwGZOQCiU5oIEIDZACn5Bz-TWBL0T~1ytKWmIRb4qPfkP0TkRTiYHLHpnqm~~Ut1fMlYEBBJVZzMJy0iREu03GH~NgJJwSDv-~bTFnhOQ6BfytmhGlLCLsntxhwUHh3D8JwZ6fRu4PXc-VCOXb8RQLA~iYspJ1adorTLaBGXmCkA__&Key-Pair-Id=APKAQ4GOSFWCVNEHN3O4")',
         borderRadius: '4.485788345336914px',
       }}
     >

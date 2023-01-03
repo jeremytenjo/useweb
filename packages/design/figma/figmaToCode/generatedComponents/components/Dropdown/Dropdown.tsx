@@ -1,13 +1,13 @@
 import React from 'react'
 import UsewebBox from '@useweb/ui/Box'
-import UsewebText from '@useweb/ui/Text'
+import UsewebSelect from '@useweb/ui/Select'
 
 import RightCarotIcon from '../../icons/RightCarot/RightCarot'
 
 export default function Dropdown() {
   return (
     <Wrapper>
-      <Dropdown0Text />
+      <UsewebSelect name='' label='' options={[{ value: 'option', label: 'Option 1' }]} />
       <RightCarotIcon
         sx={{ width: '3.55px', height: '7.92px' }}
         viewBox='0 0 3.5487060546875 7.919921875'
@@ -42,21 +42,5 @@ const Wrapper = ({ children }) => {
     >
       {children}
     </UsewebBox>
-  )
-}
-
-const Dropdown0Text = () => {
-  return (
-    <UsewebText
-      text={`Dropdown`}
-      sx={{
-        color: 'rgba(41, 41, 41, 1)',
-        fontWeight: 100,
-        fontSize: 14,
-        fontFamily: 'Inter',
-        lineHeight: '14px',
-        textAlign: 'left',
-      }}
-    />
   )
 }

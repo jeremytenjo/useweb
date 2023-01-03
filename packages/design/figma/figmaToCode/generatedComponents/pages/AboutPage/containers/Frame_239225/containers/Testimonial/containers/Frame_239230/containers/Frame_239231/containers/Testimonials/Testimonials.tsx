@@ -21,6 +21,7 @@ const Wrapper = ({ children }) => {
       data-id='Testimonials'
       sx={{
         display: 'grid',
+        alignContent: 'start',
         width: '1345.07px',
         height: '584.03px',
         backgroundColor: 'rgba(0, 0, 0, 0)',

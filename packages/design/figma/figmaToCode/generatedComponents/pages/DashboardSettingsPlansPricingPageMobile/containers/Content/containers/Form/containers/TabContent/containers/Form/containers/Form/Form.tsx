@@ -19,13 +19,13 @@ const Wrapper = ({ children }) => {
       data-id='Form'
       sx={{
         display: 'grid',
+        alignContent: 'start',
         width: '100%',
         height: '1395.89px',
         backgroundColor: 'rgba(0, 0, 0, 0)',
         gridAutoFlow: 'row',
         gridGap: '21.547704696655273px',
         justifyContent: 'center',
-        alignContent: 'start',
       }}
       onSubmit={(formProps) => console.log(formProps)}
     >

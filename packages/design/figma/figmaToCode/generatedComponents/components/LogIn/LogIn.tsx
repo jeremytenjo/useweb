@@ -19,6 +19,7 @@ const Wrapper = ({ children }) => {
       data-id='LogIn'
       sx={{
         display: 'grid',
+        alignContent: 'start',
         width: '311px',
         height: '355px',
         color: 'rgba(251, 255, 251, 1)',

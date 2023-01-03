@@ -21,13 +21,13 @@ const Wrapper = ({ children }) => {
       data-id='Frame_239225'
       sx={{
         display: 'grid',
+        alignContent: 'start',
         width: '1440.78px',
         height: '2377.08px',
         backgroundColor: 'rgba(0, 0, 0, 0)',
         gridAutoFlow: 'row',
         gridGap: '116px',
         justifyContent: 'center',
-        alignContent: 'start',
       }}
     >
       {children}

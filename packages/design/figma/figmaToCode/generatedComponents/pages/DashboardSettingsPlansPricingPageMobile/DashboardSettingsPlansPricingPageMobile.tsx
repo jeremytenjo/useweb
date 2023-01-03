@@ -19,6 +19,7 @@ const Wrapper = ({ children }) => {
       data-id='DashboardSettingsPlansPricingPageMobile'
       sx={{
         display: 'grid',
+        alignContent: 'start',
         width: '360px',
         height: '1658.06px',
         color: 'rgba(0, 31, 69, 1)',

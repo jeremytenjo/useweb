@@ -1,8 +1,8 @@
 import React from 'react'
 import UsewebBox from '@useweb/ui/Box'
+import UsewebSelect from '@useweb/ui/Select'
 
 import FeedbackForm from './containers/FeedbackForm/FeedbackForm'
-import Dropdown from './containers/Dropdown/Dropdown'
 import Plan from './containers/Plan/Plan'
 import List from './containers/List/List'
 import HeroContent from './containers/HeroContent/HeroContent'
@@ -12,7 +12,7 @@ export default function Examples() {
   return (
     <Wrapper>
       <FeedbackForm />
-      <Dropdown />
+      <UsewebSelect name='' label='' options={[{ value: 'option', label: 'Option 1' }]} />
       <Plan />
       <List />
       <HeroContent />
@@ -27,6 +27,7 @@ const Wrapper = ({ children }) => {
       data-id='Examples'
       sx={{
         display: 'grid',
+        alignContent: 'start',
         width: '1440px',
         height: '1433.87px',
         backgroundColor: 'rgba(0, 0, 0, 0)',
