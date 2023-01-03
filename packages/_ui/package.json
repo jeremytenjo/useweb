@@ -1,6 +1,6 @@
 {
   "name": "@useweb/ui-builder",
-  "version": "6.15.4",
+  "version": "6.15.5",
   "description": "UI components to speed up app development",
   "main": "index.js",
   "type": "module",
@@ -15,7 +15,7 @@
     "deploy:with-ui-theme-update": "node --experimental-json-modules --loader ts-node/esm ./scripts/deployUi/run.ts && npm run updateRootUsewebDeps"
   },
   "peerDependencies": {
-    "@useweb/ui-theme": "2.42.0",
+    "@useweb/ui-theme": "2.43.0",
     "@emotion/react": "^11.0.0",
     "@emotion/styled": "^11.0.0",
     "@mui/material": "5.10.1",
@@ -30,7 +30,7 @@
   },
   "devDependencies": {
     "embla-carousel-react": "^7.0.3",
-    "@useweb/compiler": "^2.11.1"
+    "@useweb/compiler": "^2.14.0"
   },
   "peerDependenciesMeta": {
     "next": {

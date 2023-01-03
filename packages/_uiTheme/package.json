@@ -1,6 +1,6 @@
 {
   "name": "@useweb/ui-theme",
-  "version": "2.42.0",
+  "version": "2.43.0",
   "description": "Customize @useweb/ui",
   "main": "./build/index.js",
   "author": "Jeremy Tenjo",
@@ -23,6 +23,6 @@
     "ts-toolbelt": "^9.6.0"
   },
   "devDependencies": {
-    "@useweb/compiler": "^2.11.1"
+    "@useweb/compiler": "^2.14.0"
   }
 }

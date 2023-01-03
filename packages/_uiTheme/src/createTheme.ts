@@ -8,7 +8,7 @@ import { type BoxProps } from '@mui/material/Box'
 import {
   muiComponents,
   type ComponentNamesEnum as ComponentNamesEnumInit,
-} from './componentNamesEnum.js'
+} from './componentNamesEnum'
 
 export type ComponentProps<ComponentPropsTypes = any> = {
   defaultProps?: ComponentPropsTypes

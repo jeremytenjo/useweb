@@ -22,7 +22,7 @@
   },
   "devDependencies": {
     "react-json-view": "^1.21.3",
-    "@useweb/compiler": "^2.11.1"
+    "@useweb/compiler": "^2.14.0"
   },
   "dependencies": {
     "@useweb/fetching-ui": "6.4.3",

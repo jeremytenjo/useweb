@@ -23,6 +23,6 @@
   "devDependencies": {
     "swr": "2.0.0",
     "ts-toolbelt": "^9.6.0",
-    "@useweb/compiler": "^2.11.1"
+    "@useweb/compiler": "^2.14.0"
   }
 }
