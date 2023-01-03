@@ -23,7 +23,7 @@
     "functions:serve": "firebase emulators:start --only functions",
     "functions:deploy": "firebase deploy --only functions",
     "lerna:build": "lerna exec 'npm run build'",
-    "lerna:update-compiler": "lerna exec 'npm update @useweb/compiler@latest --include=dev' --no-bail",
+    "lerna:update-compiler": "lerna exec 'npm update @useweb/compiler@latest' --no-bail",
     "lerna:hard-install-deps": "lerna exec 'rm -rf node_modules && rm -rf package-lock.json && npm i' --no-bail",
     "lerna:soft-install-deps": "lerna exec 'npm i' --no-bail",
     "lerna:minor-update": "lerna exec 'npm i && npm version minor && npm run deploy' --no-bail",

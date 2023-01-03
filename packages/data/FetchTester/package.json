@@ -1,6 +1,6 @@
 {
   "name": "@useweb/fetch-tester",
-  "version": "1.29.0",
+  "version": "1.30.0",
   "main": "./build/index.js",
   "author": "Jeremy Tenjo",
   "types": "./build/types/index.d.ts",
@@ -24,7 +24,7 @@
     "@useweb/fetching-ui": "6.4.3",
     "@useweb/use-fetch": "^1.2.1"
   },
-   "devDependencies": {
+  "devDependencies": {
     "@useweb/compiler": "^2.11.1"
   }
 }

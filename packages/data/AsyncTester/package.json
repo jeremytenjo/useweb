@@ -1,6 +1,6 @@
 {
   "name": "@useweb/async-tester",
-  "version": "2.31.0",
+  "version": "2.32.0",
   "main": "./build/index.js",
   "author": "Jeremy Tenjo",
   "types": "./build/types/index.d.ts",

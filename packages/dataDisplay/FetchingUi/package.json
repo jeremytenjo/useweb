@@ -1,6 +1,6 @@
 {
   "name": "@useweb/fetching-ui",
-  "version": "6.5.0",
+  "version": "6.6.0",
   "main": "./build/index.js",
   "author": "Jeremy Tenjo",
   "types": "./build/types/index.d.ts",
@@ -20,7 +20,7 @@
     "react-dom": "^18.0.0",
     "react-json-view": "^1.21.3"
   },
-   "devDependencies": {
+  "devDependencies": {
     "@useweb/compiler": "^2.11.1"
   },
   "dependencies": {
