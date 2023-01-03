@@ -16,7 +16,6 @@ export default async function getUsewebComponent(props: GetUsewebComponentProps)
   let comp = ''
   let npmPackageImports = ''
 
-  // TODO add Date Picker
   const isButton = props.figmaNode.name.toLowerCase().includes('button') && !isIcon
   const isTextfield = props.figmaNode.name.toLowerCase().includes('textfield')
   const isTextarea = props.figmaNode.name.toLowerCase().includes('textarea')
@@ -28,12 +27,10 @@ export default async function getUsewebComponent(props: GetUsewebComponentProps)
 
   // DatePicker
   if (isDatePicker) {
-    // console.log(props.figmaNode)
     const importStatement = `import UsewebDatePicker from '@useweb/ui/DatePicker'`
     if (!props.npmPackageImports.includes(`${importStatement}`)) {
       npmPackageImports += `${importStatement}\n`
     }
-
     // comp += `<UsewebDatePicker  />\n`
   }
 
