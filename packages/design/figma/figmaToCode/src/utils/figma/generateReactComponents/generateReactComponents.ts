@@ -120,6 +120,7 @@ async function generatePage(props: GeneratePageProps) {
 
 const createComponentFile = async (props: GeneratePageProps) => {
   if (!isFigmaNodeVisible({ figmaNode: props.figmaNode }).isVisible) return
+
   let genFile = true
   const isContainerWithChildren = Boolean(props.figmaNode?.children?.length)
   const isIcon = props.figmaNode.type === 'VECTOR'
