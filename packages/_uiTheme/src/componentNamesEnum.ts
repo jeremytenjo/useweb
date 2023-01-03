@@ -14,6 +14,7 @@ const muiComponents = [
   'Modal', 
   'Snackbar', 
   'Button', 
+  'DatePicker', 
   'Select', 
   'Textarea', 
   'Textfield', 
