@@ -35,6 +35,10 @@ export default async function getComponentStyles(
     componentStyles.display = 'grid'
   }
 
+  if (props.figmaNode.layoutMode === 'VERTICAL') {
+    componentStyles.alignContent = 'start'
+  }
+
   // make positoin relative if child is absolute
   props.figmaNode?.children?.forEach((child) => {
     if (child.layoutPositioning === 'ABSOLUTE') {

@@ -16,6 +16,7 @@ const Wrapper = ({ children }) => {
       data-id='CarsRating'
       sx={{
         display: 'grid',
+        alignContent: 'start',
         width: '62px',
         height: '36px',
         color: 'rgba(255, 255, 255, 1)',

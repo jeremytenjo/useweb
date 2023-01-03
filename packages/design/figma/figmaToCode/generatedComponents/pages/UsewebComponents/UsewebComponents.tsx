@@ -44,6 +44,7 @@ const Wrapper = ({ children }) => {
       data-id='UsewebComponents'
       sx={{
         display: 'grid',
+        alignContent: 'start',
         width: '538px',
         height: '1028px',
         color: 'rgba(255, 255, 255, 1)',

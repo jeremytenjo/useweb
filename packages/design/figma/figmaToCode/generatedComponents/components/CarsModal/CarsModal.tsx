@@ -21,6 +21,7 @@ const Wrapper = ({ children }) => {
         data-id='CarsModal'
         sx={{
           display: 'grid',
+          alignContent: 'start',
           width: '517px',
           height: '311px',
           color: 'rgba(255, 255, 255, 1)',
