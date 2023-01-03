@@ -39,6 +39,7 @@ export default async function getChildrenComponents(props: GetChildrenComponents
       const isShape = getIsShape({ type: child.type })
       const childNameUpper = genComponentName({ name: child.name }).componentName
       const childName = `${childNameUpper}${isIcon ? 'Icon' : ''}`
+      const linkImportStatement = `import UsewebLink from '@useweb/ui/Link'`
       const isContainerWithChildren = Boolean(child?.children?.length)
       const isRepeatedComponent =
         importedItems.includes(childName) || childName === props.wrapperName
@@ -125,8 +126,8 @@ export default async function getChildrenComponents(props: GetChildrenComponents
         let wrapperOpenClose = ''
 
         if (isLink) {
-          if (!npmPackageImports.includes(`import UsewebLink from '@useweb/ui/Link'`)) {
-            npmPackageImports += `import UsewebLink from '@useweb/ui/Link'\n`
+          if (!npmPackageImports.includes(`${linkImportStatement}`)) {
+            npmPackageImports += `${linkImportStatement}\n`
           }
           const usewebIconButtonName = 'UsewebIconButton'
           if (
@@ -172,8 +173,8 @@ export default async function getChildrenComponents(props: GetChildrenComponents
           }
 
           if (isLink) {
-            if (!npmPackageImports.includes(`import UsewebLink from '@useweb/ui/Link'`)) {
-              npmPackageImports += `import UsewebLink from '@useweb/ui/Link'\n`
+            if (!npmPackageImports.includes(`${linkImportStatement}`)) {
+              npmPackageImports += `${linkImportStatement}\n`
             }
           }
 
@@ -204,10 +205,9 @@ export default async function getChildrenComponents(props: GetChildrenComponents
 
           // image
           if (imageUrl) {
-            if (
-              !npmPackageImports.includes(`import UsewebImage from '@useweb/ui/Image'`)
-            ) {
-              npmPackageImports += `import UsewebImage from '@useweb/ui/Image'\n`
+            const imageImportStatement = `import UsewebImage from '@useweb/ui/Image'`
+            if (!npmPackageImports.includes(`${imageImportStatement}`)) {
+              npmPackageImports += `${imageImportStatement}\n`
             }
 
             localComps += `     
