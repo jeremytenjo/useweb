@@ -16,7 +16,7 @@ export default async function getUsewebComponent(props: GetUsewebComponentProps)
   let comp = ''
   let npmPackageImports = ''
 
-  // TODO add Date Picker, Rating
+  // TODO add Date Picker
   const isButton = props.figmaNode.name.toLowerCase().includes('button') && !isIcon
   const isTextfield = props.figmaNode.name.toLowerCase().includes('textfield')
   const isTextarea = props.figmaNode.name.toLowerCase().includes('textarea')
@@ -24,6 +24,7 @@ export default async function getUsewebComponent(props: GetUsewebComponentProps)
   const isDatePicker = props.figmaNode.name.toLowerCase().includes('date picker')
   const isDivider = props.figmaNode.name.toLowerCase().includes('divider')
   const isAvatar = props.figmaNode.name.toLowerCase().includes('avatar')
+  const isStarRating = props.figmaNode.name.toLowerCase().includes('star rating')
 
   // DatePicker
   if (isDatePicker) {
@@ -34,6 +35,16 @@ export default async function getUsewebComponent(props: GetUsewebComponentProps)
     }
 
     // comp += `<UsewebDatePicker  />\n`
+  }
+
+  // Rating
+  if (isStarRating) {
+    const importStatement = `import UsewebRating from '@useweb/ui/Rating'`
+    if (!props.npmPackageImports.includes(`${importStatement}`)) {
+      npmPackageImports += `${importStatement}\n`
+    }
+
+    comp += `<UsewebRating name='${props.figmaNode.name}' value={5} />\n`
   }
 
   // Avatar

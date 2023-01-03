@@ -7,6 +7,7 @@ import UsewebIconButton from '@useweb/ui/IconButton'
 import UsewebDatePicker from '@useweb/ui/DatePicker'
 import UsewebAvatar from '@useweb/ui/Avatar'
 import UsewebDivider from '@useweb/ui/Divider'
+import UsewebRating from '@useweb/ui/Rating'
 
 import NotificationsLinkIcon from '../../icons/NotificationsLink/NotificationsLink'
 import CarsModal from '../../components/CarsModal/CarsModal'
@@ -14,7 +15,6 @@ import CarsModal from '../../components/CarsModal/CarsModal'
 import ContainerLink from './containers/ContainerLink/ContainerLink'
 import SettingsPagesTabs from './containers/SettingsPagesTabs/SettingsPagesTabs'
 import CarsAccordion from './containers/CarsAccordion/CarsAccordion'
-import CarsRating from './containers/CarsRating/CarsRating'
 
 export default function UsewebComponents() {
   return (
@@ -40,7 +40,7 @@ export default function UsewebComponents() {
       />
       <UsewebDivider />
       <CarsAccordion />
-      <CarsRating />
+      <UsewebRating name='Cars Star Rating' value={5} />
     </Wrapper>
   )
 }
