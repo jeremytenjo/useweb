@@ -16,9 +16,8 @@
     "react": "18.1.0",
     "react-dom": "18.1.0"
   },
-  "devDependencies": {
-    "react": "18.1.0",
-    "react-dom": "18.1.0"
+ "devDependencies": {
+    "@useweb/compiler": "^2.11.1"
   },
   "dependencies": {
     "@useweb/use-async": "6.0.0"

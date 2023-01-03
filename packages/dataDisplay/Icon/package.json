@@ -17,6 +17,6 @@
     "styled-components": "^5.3.3"
   },
   "devDependencies": {
-    "styled-components": "^5.3.3"
+    "@useweb/compiler": "^2.11.1"
   }
 }

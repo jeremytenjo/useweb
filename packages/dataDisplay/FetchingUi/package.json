@@ -20,6 +20,9 @@
     "react-dom": "^18.0.0",
     "react-json-view": "^1.21.3"
   },
+   "devDependencies": {
+    "@useweb/compiler": "^2.11.1"
+  },
   "dependencies": {
     "json-to-ts": "^1.7.0",
     "react-code-blocks": "^0.0.9-0"

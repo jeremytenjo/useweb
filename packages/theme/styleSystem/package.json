@@ -19,6 +19,7 @@
   },
   "devDependencies": {
     "@useweb/decamelize": "^0.1.1",
-    "@useweb/remove-duplicates-from-array": "^0.1.1"
+    "@useweb/remove-duplicates-from-array": "^0.1.1",
+    "@useweb/compiler": "^2.11.1"
   }
 }

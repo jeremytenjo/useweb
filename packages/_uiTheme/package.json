@@ -21,5 +21,8 @@
     "react": "^18.0.0",
     "react-dom": "^18.0.0",
     "ts-toolbelt": "^9.6.0"
+  },
+  "devDependencies": {
+    "@useweb/compiler": "^2.11.1"
   }
 }

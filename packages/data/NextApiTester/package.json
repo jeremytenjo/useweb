@@ -23,5 +23,8 @@
   "dependencies": {
     "@useweb/fetch-tester": "^1.3.0",
     "@useweb/use-fetch": "^1.2.1"
+  },
+  "devDependencies": {
+    "@useweb/compiler": "^2.11.1"
   }
 }

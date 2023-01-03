@@ -16,6 +16,7 @@
     "react": "^18.0.0"
   },
   "devDependencies": {
-    "@useweb/on-swipe": "^1.0.0"
+    "@useweb/on-swipe": "^1.0.0",
+    "@useweb/compiler": "^2.11.1"
   }
 }

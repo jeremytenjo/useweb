@@ -17,6 +17,7 @@
     "swr": "^1.1.0"
   },
   "devDependencies": {
-    "swr": "^1.1.0"
+    "swr": "^1.1.0",
+    "@useweb/compiler": "^2.11.1"
   }
 }

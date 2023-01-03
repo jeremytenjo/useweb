@@ -23,5 +23,8 @@
   "dependencies": {
     "@useweb/fetching-ui": "6.4.3",
     "@useweb/use-fetch": "^1.2.1"
+  },
+   "devDependencies": {
+    "@useweb/compiler": "^2.11.1"
   }
 }
