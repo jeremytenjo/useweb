@@ -216,10 +216,10 @@ export default async function getChildrenComponents(props: GetChildrenComponents
       return <UsewebBox data-id='${uniqueName}' sx={{
         '& img': ${childStyles.string}
       }}> 
-      <UsewebImage src='${imageUrl}'  width={${childStyles?.raw?.width.replace(
+      <UsewebImage src='${imageUrl}'  width={${childStyles?.raw?.width?.replace(
               /(px|%)/,
               '',
-            )}} height={${childStyles?.raw?.height.replace(
+            )}} height={${childStyles?.raw?.height?.replace(
               /(px|%)/,
               '',
             )}} alt='${uniqueName}' unoptimized />
