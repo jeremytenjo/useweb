@@ -51,9 +51,11 @@ export default async function getUsewebComponent(props: GetUsewebComponentProps)
       if (!props.npmPackageImports.includes(`${importStatement}`)) {
         npmPackageImports += `${importStatement}\n`
       }
-      console.log(props.figmaNode)
-      process.exit(0)
-      comp += `<UsewebAvatar src={'https://via.placeholder.com/100'} alt='avatar' />\n`
+
+      const avatarWidth = `${props.figmaNode.absoluteBoundingBox.width}px`
+      const avatarHeight = `${props.figmaNode.absoluteBoundingBox.height}px`
+
+      comp += `<UsewebAvatar src={'https://via.placeholder.com/100'} alt='avatar' sx={{width: '${avatarWidth}', height: '${avatarHeight}'}} />\n`
     }
   }
 

@@ -3,14 +3,13 @@ import UsewebBox from '@useweb/ui/Box'
 import UsewebButton from '@useweb/ui/Button'
 import UsewebText from '@useweb/ui/Text'
 import UsewebLink from '@useweb/ui/Link'
-import UsewebIconButton from '@useweb/ui/IconButton'
 import UsewebAvatar from '@useweb/ui/Avatar'
 import UsewebDivider from '@useweb/ui/Divider'
 import UsewebRating from '@useweb/ui/Rating'
 
-import NotificationsLinkIcon from '../../icons/NotificationsLink/NotificationsLink'
 import CarsModal from '../../components/CarsModal/CarsModal'
 
+import NotificatonsLink from './containers/NotificatonsLink/NotificatonsLink'
 import ContainerLink from './containers/ContainerLink/ContainerLink'
 import SettingsPagesTabs from './containers/SettingsPagesTabs/SettingsPagesTabs'
 import CarsDatePicker from './containers/CarsDatePicker/CarsDatePicker'
@@ -21,19 +20,16 @@ export default function UsewebComponents() {
     <Wrapper>
       <UsewebButton name='ContactMeButton'>Contact Me</UsewebButton>
       <HomePageLinkText />
-      <UsewebLink href={'/notifications'}>
-        <UsewebIconButton name='NotificationsLinkIcon'>
-          <NotificationsLinkIcon
-            sx={{ width: '14px', height: '15px' }}
-            viewBox='0 0 14 15'
-          />
-        </UsewebIconButton>
-      </UsewebLink>
+      <NotificatonsLink />
       <ContainerLink />
       <SettingsPagesTabs />
       <CarsModal />
       <CarsDatePicker />
-      <UsewebAvatar src={'https://via.placeholder.com/100'} alt='avatar' />
+      <UsewebAvatar
+        src={'https://via.placeholder.com/100'}
+        alt='avatar'
+        sx={{ width: '50px', height: '50px' }}
+      />
       <UsewebDivider />
       <CarsAccordion />
       <UsewebRating name='Cars Star Rating' value={5} />
@@ -49,7 +45,7 @@ const Wrapper = ({ children }) => {
         display: 'grid',
         alignContent: 'start',
         width: '538px',
-        height: '1028px',
+        height: '1062px',
         color: 'rgba(255, 255, 255, 1)',
         backgroundColor: 'rgba(255, 255, 255, 1)',
         gridAutoFlow: 'row',

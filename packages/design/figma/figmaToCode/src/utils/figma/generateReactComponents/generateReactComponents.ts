@@ -6,6 +6,7 @@ import isFigmaNodeVisible from '../isFigmaNodeVisible/isFigmaNodeVisible.js'
 import type FigmaNodeProps from '../../../data/FigmaNodeProps.js'
 import type CreatedComponentsProps from '../../../data/CreatedComponentsProps.js'
 import doesFolderOrFileExist from '../../fileSystem/doesFolderOrFileExist.js'
+import readFile from '../../fileSystem/readFile.js'
 
 import getComponentStyles from './handlers/getComponentStyles/getComponentStyles.js'
 import getSVGContent from './handlers/getSVGContent/getSVGContent.js'
@@ -110,6 +111,7 @@ async function generatePage(props: GeneratePageProps) {
 
 const createComponentFile = async (props: GeneratePageProps) => {
   if (!isFigmaNodeVisible({ figmaNode: props.figmaNode }).isVisible) return
+  let genFile = true
   const isContainerWithChildren = Boolean(props.figmaNode?.children?.length)
   const isIcon = props.figmaNode.type === 'VECTOR'
   const isImage = props.figmaNode?.fills?.some((f) => f.type === 'IMAGE') && isIcon
@@ -200,18 +202,22 @@ const createComponentFile = async (props: GeneratePageProps) => {
   // Icon
   if (isIcon && !isImage) {
     const iconExists = doesFolderOrFileExist(componentFilePath)
-    if (!iconExists) {
+    const isFileEmpty = await readFile(componentFilePath)
+
+    if (!iconExists || isFileEmpty === '') {
       const svgContent = await getSVGContent({
         globalData: props.globalData,
         figmaNode: props.figmaNode,
         figmaFileId: props.globalData.userOptions.figmaFileId,
       })
       outputComponent = svgContent.svgContent
+    } else {
+      genFile = false
     }
   }
 
   // Create file
-  if (isContainerWithChildren || isIcon || isImage) {
+  if ((isContainerWithChildren || isIcon || isImage) && genFile) {
     await createFile({
       filePath: componentFilePath,
       fileContent: outputComponent,
