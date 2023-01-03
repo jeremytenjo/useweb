@@ -15,12 +15,35 @@ export default function Frame_42913() {
 
 const Wrapper = ({ children }) => {
   return (
-    <UsewebBox data-id='Frame_42913' sx={{}}>
+    <UsewebBox
+      data-id='Frame_42913'
+      sx={{
+        display: 'grid',
+        alignContent: 'start',
+        width: '236.61px',
+        height: '160.25px',
+        backgroundColor: 'rgba(0, 0, 0, 0)',
+        gridAutoFlow: 'row',
+        gridGap: '13.859153747558594px',
+      }}
+    >
       {children}
     </UsewebBox>
   )
 }
 
 const SchoolPlanText = () => {
-  return <UsewebText text={`school plan`} sx={{}} />
+  return (
+    <UsewebText
+      text={`school plan`}
+      sx={{
+        color: 'rgba(0, 31, 69, 1)',
+        fontWeight: 500,
+        fontSize: 12.126760482788086,
+        fontFamily: 'Poppins',
+        lineHeight: '20.78873062133789px',
+        textAlign: 'left',
+      }}
+    />
+  )
 }

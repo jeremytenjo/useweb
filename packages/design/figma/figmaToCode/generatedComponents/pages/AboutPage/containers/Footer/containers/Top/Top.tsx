@@ -15,7 +15,17 @@ export default function Top() {
 
 const Wrapper = ({ children }) => {
   return (
-    <UsewebBox data-id='Top' sx={{}}>
+    <UsewebBox
+      data-id='Top'
+      sx={{
+        display: 'grid',
+        width: '797px',
+        height: '262px',
+        backgroundColor: 'rgba(0, 0, 0, 0)',
+        gridAutoFlow: 'column',
+        gridGap: '44px',
+      }}
+    >
       {children}
     </UsewebBox>
   )

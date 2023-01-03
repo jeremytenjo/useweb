@@ -17,5 +17,17 @@ const Wrapper = ({ children }) => {
 }
 
 const AccordionText = () => {
-  return <UsewebText text={`Accordion`} sx={{}} />
+  return (
+    <UsewebText
+      text={`Accordion`}
+      sx={{
+        color: 'rgba(0, 0, 0, 1)',
+        fontWeight: 400,
+        fontSize: 13,
+        fontFamily: 'Inter',
+        lineHeight: '15.732954025268555px',
+        textAlign: 'left',
+      }}
+    />
+  )
 }

@@ -15,7 +15,18 @@ export default function Email() {
 
 const Wrapper = ({ children }) => {
   return (
-    <UsewebBox data-id='Email' sx={{}}>
+    <UsewebBox
+      data-id='Email'
+      sx={{
+        display: 'grid',
+        alignContent: 'start',
+        width: '250px',
+        height: '63px',
+        backgroundColor: 'rgba(0, 0, 0, 0)',
+        gridAutoFlow: 'row',
+        gridGap: '5px',
+      }}
+    >
       {children}
     </UsewebBox>
   )

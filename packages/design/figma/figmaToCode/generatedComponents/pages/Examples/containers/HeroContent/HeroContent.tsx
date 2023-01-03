@@ -15,7 +15,26 @@ export default function HeroContent() {
 
 const Wrapper = ({ children }) => {
   return (
-    <UsewebBox data-id='HeroContent' sx={{}}>
+    <UsewebBox
+      data-id='HeroContent'
+      sx={{
+        display: 'grid',
+        width: '1440px',
+        height: '444.5px',
+        color: 'rgba(0, 17, 77, 1)',
+        backgroundColor: 'rgba(0, 17, 77, 1)',
+        borderRadius: '17px',
+        gridAutoFlow: 'column',
+        gridGap: '105px',
+        alignItems: 'center',
+        alignContent: 'center',
+        justifyContent: 'center',
+        paddingLeft: '117px',
+        paddingTop: '0px',
+        paddingBottom: '0px',
+        paddingRight: '117px',
+      }}
+    >
       {children}
     </UsewebBox>
   )

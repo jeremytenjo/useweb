@@ -15,7 +15,18 @@ export default function TabContent() {
 
 const Wrapper = ({ children }) => {
   return (
-    <UsewebBox data-id='TabContent' sx={{}}>
+    <UsewebBox
+      data-id='TabContent'
+      sx={{
+        display: 'grid',
+        alignContent: 'start',
+        width: '100%',
+        height: '1468.12px',
+        backgroundColor: 'rgba(0, 0, 0, 0)',
+        gridAutoFlow: 'row',
+        paddingBottom: '17.238162994384766px',
+      }}
+    >
       {children}
     </UsewebBox>
   )

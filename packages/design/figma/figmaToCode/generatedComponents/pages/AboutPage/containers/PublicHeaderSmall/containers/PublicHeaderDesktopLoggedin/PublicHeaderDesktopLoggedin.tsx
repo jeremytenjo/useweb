@@ -13,7 +13,15 @@ export default function PublicHeaderDesktopLoggedin() {
 
 const Wrapper = ({ children }) => {
   return (
-    <UsewebBox data-id='PublicHeaderDesktopLoggedin' sx={{}}>
+    <UsewebBox
+      data-id='PublicHeaderDesktopLoggedin'
+      sx={{
+        display: 'grid',
+        width: '1918.67px',
+        height: '81.58px',
+        backgroundColor: 'rgba(0, 0, 0, 0)',
+      }}
+    >
       {children}
     </UsewebBox>
   )

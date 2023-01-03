@@ -12,12 +12,35 @@ export default function NameCompany() {
 
 const Wrapper = ({ children }) => {
   return (
-    <UsewebBox data-id='NameCompany' sx={{}}>
+    <UsewebBox
+      data-id='NameCompany'
+      sx={{
+        display: 'grid',
+        alignContent: 'start',
+        width: '126px',
+        height: '30px',
+        backgroundColor: 'rgba(0, 0, 0, 0)',
+        gridAutoFlow: 'row',
+        gridGap: '4px',
+      }}
+    >
       {children}
     </UsewebBox>
   )
 }
 
 const EstherHillsText = () => {
-  return <UsewebText text={`Emma Willa`} sx={{}} />
+  return (
+    <UsewebText
+      text={`Emma Willa`}
+      sx={{
+        color: 'rgba(24, 45, 153, 1)',
+        fontWeight: 800,
+        fontSize: 20,
+        fontFamily: 'Poppins',
+        lineHeight: '30px',
+        textAlign: 'left',
+      }}
+    />
+  )
 }

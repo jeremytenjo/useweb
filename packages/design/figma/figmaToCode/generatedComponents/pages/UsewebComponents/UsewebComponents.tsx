@@ -39,7 +39,23 @@ export default function UsewebComponents() {
 
 const Wrapper = ({ children }) => {
   return (
-    <UsewebBox data-id='UsewebComponents' sx={{}}>
+    <UsewebBox
+      data-id='UsewebComponents'
+      sx={{
+        display: 'grid',
+        alignContent: 'start',
+        width: '538px',
+        height: '1062px',
+        color: 'rgba(255, 255, 255, 1)',
+        backgroundColor: 'rgba(255, 255, 255, 1)',
+        gridAutoFlow: 'row',
+        gridGap: '40px',
+        paddingLeft: '10px',
+        paddingRight: '10px',
+        paddingTop: '10px',
+        paddingBottom: '10px',
+      }}
+    >
       {children}
     </UsewebBox>
   )
@@ -48,7 +64,17 @@ const Wrapper = ({ children }) => {
 const HomePageLinkText = () => {
   return (
     <UsewebLink href={'/homepage'}>
-      <UsewebText text={`Home page Link`} sx={{}} />
+      <UsewebText
+        text={`Home page Link`}
+        sx={{
+          color: 'rgba(0, 0, 0, 1)',
+          fontWeight: 400,
+          fontSize: 12,
+          fontFamily: 'Inter',
+          lineHeight: '14.522727012634277px',
+          textAlign: 'left',
+        }}
+      />
     </UsewebLink>
   )
 }

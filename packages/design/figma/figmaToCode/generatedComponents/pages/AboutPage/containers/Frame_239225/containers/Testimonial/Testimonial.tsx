@@ -13,7 +13,22 @@ export default function Testimonial() {
 
 const Wrapper = ({ children }) => {
   return (
-    <UsewebBox data-id='Testimonial' sx={{}}>
+    <UsewebBox
+      data-id='Testimonial'
+      sx={{
+        display: 'grid',
+        alignContent: 'start',
+        width: '1425.07px',
+        height: '844.03px',
+        backgroundColor: 'rgba(0, 0, 0, 0)',
+        gridAutoFlow: 'row',
+        gridGap: '10px',
+        paddingLeft: '20px',
+        paddingRight: '20px',
+        paddingTop: '110px',
+        paddingBottom: '110px',
+      }}
+    >
       {children}
     </UsewebBox>
   )

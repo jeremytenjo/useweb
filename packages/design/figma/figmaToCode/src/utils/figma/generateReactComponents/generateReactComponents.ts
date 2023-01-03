@@ -8,6 +8,7 @@ import type CreatedComponentsProps from '../../../data/CreatedComponentsProps.js
 import doesFolderOrFileExist from '../../fileSystem/doesFolderOrFileExist.js'
 import readFile from '../../fileSystem/readFile.js'
 import groupArrayData from '../../../../../../../utils/array/groupArrayData/groupArrayData.js'
+import sleep from '../../../../../../../utils/misc/sleep/sleep.js'
 
 import getComponentStyles from './handlers/getComponentStyles/getComponentStyles.js'
 import getSVGContent from './handlers/getSVGContent/getSVGContent.js'
@@ -32,9 +33,10 @@ export default async function generateReactComponents(
   let completedPages = 0
   global.createdReactComponents = []
   const allFigmaNodes = props.figmaNode?.children || []
-  const groupedArray = groupArrayData({ array: allFigmaNodes, groupLength: 100 })
+  const groupedArray = groupArrayData({ array: allFigmaNodes, groupLength: 40 })
 
   for (const figmaNodesGroup of groupedArray.groupedArray) {
+    await sleep({ ms: 10000 })
     await Promise.all(
       figmaNodesGroup.map(async (figmaNodeChild) => {
         const isComponent = figmaNodeChild.type === 'COMPONENT'

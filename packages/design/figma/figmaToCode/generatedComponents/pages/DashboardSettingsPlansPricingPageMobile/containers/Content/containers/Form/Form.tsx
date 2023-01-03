@@ -13,7 +13,19 @@ export default function Form() {
 
 const Wrapper = ({ children }) => {
   return (
-    <UsewebForm data-id='Form' sx={{}} onSubmit={(formProps) => console.log(formProps)}>
+    <UsewebForm
+      data-id='Form'
+      sx={{
+        display: 'grid',
+        alignContent: 'start',
+        width: '100%',
+        height: '1468.12px',
+        backgroundColor: 'rgba(0, 0, 0, 0)',
+        gridAutoFlow: 'row',
+        gridGap: '10px',
+      }}
+      onSubmit={(formProps) => console.log(formProps)}
+    >
       {children}
     </UsewebForm>
   )

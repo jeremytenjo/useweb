@@ -13,7 +13,17 @@ export default function TestCont() {
 
 const Wrapper = ({ children }) => {
   return (
-    <UsewebBox data-id='TestCont' sx={{}}>
+    <UsewebBox
+      data-id='TestCont'
+      sx={{
+        display: 'grid',
+        alignContent: 'start',
+        width: '1169px',
+        height: '288px',
+        backgroundColor: 'rgba(0, 0, 0, 0)',
+        gridAutoFlow: 'row',
+      }}
+    >
       {children}
     </UsewebBox>
   )

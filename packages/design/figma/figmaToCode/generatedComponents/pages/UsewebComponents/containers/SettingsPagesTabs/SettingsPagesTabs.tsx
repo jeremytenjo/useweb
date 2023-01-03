@@ -17,7 +17,17 @@ export default function SettingsPagesTabs() {
 
 const Wrapper = ({ children }) => {
   return (
-    <UsewebBox data-id='SettingsPagesTabs' sx={{}}>
+    <UsewebBox
+      data-id='SettingsPagesTabs'
+      sx={{
+        display: 'grid',
+        width: '247px',
+        height: '19px',
+        backgroundColor: 'rgba(0, 0, 0, 0)',
+        gridAutoFlow: 'column',
+        gridGap: '30px',
+      }}
+    >
       {children}
     </UsewebBox>
   )

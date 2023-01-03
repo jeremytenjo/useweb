@@ -15,12 +15,33 @@ export default function ComponentChildrenComponentInstance() {
 
 const Wrapper = ({ children }) => {
   return (
-    <UsewebBox data-id='ComponentChildrenComponentInstance' sx={{}}>
+    <UsewebBox
+      data-id='ComponentChildrenComponentInstance'
+      sx={{
+        display: 'grid',
+        width: '431px',
+        height: '465px',
+        color: 'rgba(255, 255, 255, 1)',
+        backgroundColor: 'rgba(255, 255, 255, 1)',
+      }}
+    >
       {children}
     </UsewebBox>
   )
 }
 
 const HelloText = () => {
-  return <UsewebText text={`Hello`} sx={{}} />
+  return (
+    <UsewebText
+      text={`Hello`}
+      sx={{
+        color: 'rgba(0, 0, 0, 1)',
+        fontWeight: 400,
+        fontSize: 12,
+        fontFamily: 'Inter',
+        lineHeight: '12px',
+        textAlign: 'left',
+      }}
+    />
+  )
 }

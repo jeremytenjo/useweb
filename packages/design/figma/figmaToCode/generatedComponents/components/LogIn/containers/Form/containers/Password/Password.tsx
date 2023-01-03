@@ -17,7 +17,18 @@ export default function Password() {
 
 const Wrapper = ({ children }) => {
   return (
-    <UsewebBox data-id='Password' sx={{}}>
+    <UsewebBox
+      data-id='Password'
+      sx={{
+        display: 'grid',
+        alignContent: 'start',
+        width: '250px',
+        height: '80px',
+        backgroundColor: 'rgba(0, 0, 0, 0)',
+        gridAutoFlow: 'row',
+        gridGap: '5px',
+      }}
+    >
       {children}
     </UsewebBox>
   )

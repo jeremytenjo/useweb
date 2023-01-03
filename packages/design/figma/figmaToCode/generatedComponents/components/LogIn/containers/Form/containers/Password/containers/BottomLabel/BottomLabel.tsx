@@ -12,12 +12,38 @@ export default function BottomLabel() {
 
 const Wrapper = ({ children }) => {
   return (
-    <UsewebBox data-id='BottomLabel' sx={{}}>
+    <UsewebBox
+      data-id='BottomLabel'
+      sx={{
+        display: 'grid',
+        width: '251px',
+        height: '12px',
+        backgroundColor: 'rgba(0, 0, 0, 0)',
+        gridAutoFlow: 'column',
+        gridGap: '10px',
+        paddingLeft: '5px',
+        paddingTop: '0px',
+        paddingBottom: '0px',
+        paddingRight: '5px',
+      }}
+    >
       {children}
     </UsewebBox>
   )
 }
 
 const ForgotYourPasswordText = () => {
-  return <UsewebText text={`Forgot your password`} sx={{}} />
+  return (
+    <UsewebText
+      text={`Forgot your password`}
+      sx={{
+        color: 'rgba(0, 0, 0, 1)',
+        fontWeight: 300,
+        fontSize: 12,
+        fontFamily: 'Inter',
+        lineHeight: '12px',
+        textAlign: 'left',
+      }}
+    />
+  )
 }

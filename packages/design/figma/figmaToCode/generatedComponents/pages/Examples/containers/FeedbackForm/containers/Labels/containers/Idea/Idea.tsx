@@ -13,7 +13,26 @@ export default function Idea() {
 
 const Wrapper = ({ children }) => {
   return (
-    <UsewebBox data-id='Idea' sx={{}}>
+    <UsewebBox
+      data-id='Idea'
+      sx={{
+        display: 'grid',
+        width: '90px',
+        height: '110px',
+        color: 'rgba(247, 250, 252, 1)',
+        backgroundColor: 'rgba(247, 250, 252, 1)',
+        borderRadius: '10px',
+        gridAutoFlow: 'column',
+        gridGap: '10px',
+        alignItems: 'center',
+        alignContent: 'center',
+        justifyContent: 'center',
+        paddingLeft: '31px',
+        paddingRight: '31px',
+        paddingTop: '20px',
+        paddingBottom: '20px',
+      }}
+    >
       {children}
     </UsewebBox>
   )

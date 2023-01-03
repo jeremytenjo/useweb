@@ -7,7 +7,10 @@ import IconIdeaIcon from '../../../../../../../../../../icons/IconIdea/IconIdea'
 export default function Center() {
   return (
     <Wrapper>
-      <IconIdeaIcon sx={{}} viewBox='0 0 28 46.577392578125' />
+      <IconIdeaIcon
+        sx={{ width: '28px', height: '46.58px' }}
+        viewBox='0 0 28 46.577392578125'
+      />
       <TitleText />
     </Wrapper>
   )
@@ -15,12 +18,35 @@ export default function Center() {
 
 const Wrapper = ({ children }) => {
   return (
-    <UsewebBox data-id='Center' sx={{}}>
+    <UsewebBox
+      data-id='Center'
+      sx={{
+        display: 'grid',
+        alignContent: 'start',
+        width: '29px',
+        height: '70px',
+        backgroundColor: 'rgba(0, 0, 0, 0)',
+        gridAutoFlow: 'row',
+        gridGap: '8px',
+      }}
+    >
       {children}
     </UsewebBox>
   )
 }
 
 const TitleText = () => {
-  return <UsewebText text={`Idea`} sx={{}} />
+  return (
+    <UsewebText
+      text={`Idea`}
+      sx={{
+        color: 'rgba(74, 85, 104, 1)',
+        fontWeight: 600,
+        fontSize: 14,
+        fontFamily: 'Roboto',
+        lineHeight: '14px',
+        textAlign: 'center',
+      }}
+    />
+  )
 }

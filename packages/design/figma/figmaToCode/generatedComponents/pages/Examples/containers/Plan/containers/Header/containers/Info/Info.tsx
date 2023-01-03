@@ -15,7 +15,18 @@ export default function Info() {
 
 const Wrapper = ({ children }) => {
   return (
-    <UsewebBox data-id='Info' sx={{}}>
+    <UsewebBox
+      data-id='Info'
+      sx={{
+        display: 'grid',
+        alignContent: 'start',
+        width: '100%',
+        height: '125.39px',
+        backgroundColor: 'rgba(0, 0, 0, 0)',
+        gridAutoFlow: 'row',
+        gridGap: '10.394365310668945px',
+      }}
+    >
       {children}
     </UsewebBox>
   )
@@ -25,7 +36,15 @@ const ForMostBusinessesText = () => {
   return (
     <UsewebText
       text={`Lorem ipsum dolor sit amet, consectetur adipiscing elit. Mauris nulla tellus`}
-      sx={{}}
+      sx={{
+        width: '100%',
+        color: 'rgba(255, 255, 255, 1)',
+        fontWeight: 400,
+        fontSize: 14,
+        fontFamily: 'Poppins',
+        lineHeight: '20.78873062133789px',
+        textAlign: 'left',
+      }}
     />
   )
 }

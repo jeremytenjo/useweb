@@ -14,19 +14,66 @@ export default function Frame_42918() {
 
 const Wrapper = ({ children }) => {
   return (
-    <UsewebBox data-id='Frame_42918' sx={{}}>
+    <UsewebBox
+      data-id='Frame_42918'
+      sx={{
+        display: 'grid',
+        width: '213.69px',
+        height: '52px',
+        backgroundColor: 'rgba(0, 0, 0, 0)',
+        gridAutoFlow: 'column',
+        gridGap: '13.859153747558594px',
+        alignItems: 'center',
+        alignContent: 'center',
+      }}
+    >
       {children}
     </UsewebBox>
   )
 }
 
 const _000Text = () => {
-  return <UsewebText text={`$5,000`} sx={{}} />
+  return (
+    <UsewebText
+      text={`$5,000`}
+      sx={{
+        color: 'rgba(0, 31, 69, 1)',
+        fontWeight: 700,
+        fontSize: 38.112674713134766,
+        fontFamily: 'Poppins',
+        lineHeight: '51.971824645996094px',
+        textAlign: 'left',
+      }}
+    />
+  )
 }
 
 const Line_3763 = () => {
-  return <UsewebBox data-id='Line_3763' sx={{}}></UsewebBox>
+  return (
+    <UsewebBox
+      data-id='Line_3763'
+      sx={{
+        width: '0px',
+        height: '13.86px',
+        borderWidth: '0.8661971092224121px',
+        borderStyle: 'solid',
+        borderColor: 'rgba(182, 185, 206, 1)',
+      }}
+    ></UsewebBox>
+  )
 }
 const IntroText = () => {
-  return <UsewebText text={`Month`} sx={{}} />
+  return (
+    <UsewebText
+      text={`Month`}
+      sx={{
+        color: 'rgba(0, 31, 69, 1)',
+        fontWeight: 400,
+        fontSize: 13.859153747558594,
+        fontFamily: 'Poppins',
+        lineHeight: '24.253520965576172px',
+        textAlign: 'left',
+      }}
+    />
+  )
 }

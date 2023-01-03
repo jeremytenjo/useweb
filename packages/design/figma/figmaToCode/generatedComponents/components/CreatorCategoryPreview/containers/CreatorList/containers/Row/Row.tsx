@@ -14,7 +14,17 @@ export default function Row() {
 
 const Wrapper = ({ children }) => {
   return (
-    <UsewebBox data-id='Row' sx={{}}>
+    <UsewebBox
+      data-id='Row'
+      sx={{
+        display: 'grid',
+        width: '430px',
+        height: '270px',
+        backgroundColor: 'rgba(0, 0, 0, 0)',
+        gridAutoFlow: 'column',
+        gridGap: '22px',
+      }}
+    >
       {children}
     </UsewebBox>
   )

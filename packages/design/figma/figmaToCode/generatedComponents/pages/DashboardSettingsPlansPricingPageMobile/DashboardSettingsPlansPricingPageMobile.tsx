@@ -15,7 +15,18 @@ export default function DashboardSettingsPlansPricingPageMobile() {
 
 const Wrapper = ({ children }) => {
   return (
-    <UsewebBox data-id='DashboardSettingsPlansPricingPageMobile' sx={{}}>
+    <UsewebBox
+      data-id='DashboardSettingsPlansPricingPageMobile'
+      sx={{
+        display: 'grid',
+        alignContent: 'start',
+        width: '360px',
+        height: '1658.06px',
+        color: 'rgba(0, 31, 69, 1)',
+        backgroundColor: 'rgba(0, 31, 69, 1)',
+        gridAutoFlow: 'row',
+      }}
+    >
       {children}
     </UsewebBox>
   )

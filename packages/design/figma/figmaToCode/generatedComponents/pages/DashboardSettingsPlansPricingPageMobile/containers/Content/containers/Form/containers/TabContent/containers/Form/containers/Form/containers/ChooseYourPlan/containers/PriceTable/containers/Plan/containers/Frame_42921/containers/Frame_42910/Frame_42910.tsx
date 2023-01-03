@@ -15,12 +15,34 @@ export default function Frame_42910() {
 
 const Wrapper = ({ children }) => {
   return (
-    <UsewebBox data-id='Frame_42910' sx={{}}>
+    <UsewebBox
+      data-id='Frame_42910'
+      sx={{
+        display: 'grid',
+        width: '236.61px',
+        height: '21px',
+        backgroundColor: 'rgba(0, 0, 0, 0)',
+        gridAutoFlow: 'column',
+        gridGap: '10.394365310668945px',
+      }}
+    >
       {children}
     </UsewebBox>
   )
 }
 
 const PdfAccessSosmedText = () => {
-  return <UsewebText text={`2 PDF Access Sosmed`} sx={{}} />
+  return (
+    <UsewebText
+      text={`2 PDF Access Sosmed`}
+      sx={{
+        color: 'rgba(0, 31, 69, 1)',
+        fontWeight: 400,
+        fontSize: 12.126760482788086,
+        fontFamily: 'Poppins',
+        lineHeight: '20.78873062133789px',
+        textAlign: 'center',
+      }}
+    />
+  )
 }

@@ -23,7 +23,18 @@ export default function Examples() {
 
 const Wrapper = ({ children }) => {
   return (
-    <UsewebBox data-id='Examples' sx={{}}>
+    <UsewebBox
+      data-id='Examples'
+      sx={{
+        display: 'grid',
+        alignContent: 'start',
+        width: '1440px',
+        height: '1433.87px',
+        backgroundColor: 'rgba(0, 0, 0, 0)',
+        gridAutoFlow: 'row',
+        gridGap: '20px',
+      }}
+    >
       {children}
     </UsewebBox>
   )

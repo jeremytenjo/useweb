@@ -24,7 +24,15 @@ const Wrapper = ({ children }) => {
   return (
     <UsewebForm
       data-id='UsewebExampleForm'
-      sx={{}}
+      sx={{
+        display: 'grid',
+        alignContent: 'start',
+        width: '238.2px',
+        height: '132px',
+        backgroundColor: 'rgba(0, 0, 0, 0)',
+        gridAutoFlow: 'row',
+        gridGap: '10px',
+      }}
       onSubmit={(formProps) => console.log(formProps)}
     >
       {children}

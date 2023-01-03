@@ -19,7 +19,21 @@ const Wrapper = ({ children }) => {
     <>
       <UsewebModal
         data-id='CarsModal'
-        sx={{}}
+        sx={{
+          display: 'grid',
+          alignContent: 'start',
+          width: '517px',
+          height: '311px',
+          color: 'rgba(255, 255, 255, 1)',
+          backgroundColor: 'rgba(255, 255, 255, 1)',
+          borderRadius: '11px',
+          gridAutoFlow: 'row',
+          gridGap: '20px',
+          paddingLeft: '20px',
+          paddingRight: '20px',
+          paddingTop: '20px',
+          paddingBottom: '20px',
+        }}
         open={openModal}
         onClose={() => setOpenModal(false)}
       >
