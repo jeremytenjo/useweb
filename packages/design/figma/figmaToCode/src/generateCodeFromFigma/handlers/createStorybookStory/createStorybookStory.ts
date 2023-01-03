@@ -27,7 +27,7 @@ export default async function createStorybookStory(props: CreateStorybookStoryPr
   const storyFilePath = `${props.componentOutputDir}/${childNameUpper}/stories/${childNameUpper}.stories.tsx`
   const storyFileContent = `//https://storybook.js.org/docs/react/writing-docs/docs-page
     import React from 'react'
-    // import PixelPerfect from '@useweb/pixel-perfect'
+    import PixelPerfect from '@useweb/pixel-perfect'
     
     import ${childNameUpper}Component from '../${childNameUpper}'
     
@@ -39,6 +39,15 @@ export default async function createStorybookStory(props: CreateStorybookStoryPr
       render: () => {
         return (
           <>
+            <PixelPerfect
+              hide={true}
+              assets={[
+                {
+                  width: 0,
+                  url: '',
+                },
+              ]}
+            />
             <${childNameUpper}Component />
           </>
         )
