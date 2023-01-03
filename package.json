@@ -36,8 +36,9 @@
     "prepare": "husky install"
   },
   "dependencies": {
-    "@emotion/cache": "11.10.1",
-    "@emotion/react": "11.10.0",
+    "@emotion/cache": "11.10.5",
+    "@emotion/react": "11.10.5",
+    "@emotion/styled": "11.10.5",
     "@mui/material": "5.10.1",
     "@mui/system": "5.10.1",
     "@storybook/addon-actions": "6.5.9",
