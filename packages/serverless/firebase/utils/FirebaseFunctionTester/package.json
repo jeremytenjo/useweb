@@ -1,6 +1,6 @@
 {
   "name": "@useweb/firebase-function-tester",
-  "version": "4.26.0",
+  "version": "4.27.0",
   "main": "./build/index.js",
   "author": "Jeremy Tenjo",
   "types": "./build/types/index.d.ts",
@@ -24,8 +24,7 @@
     "zustand": "^3.7.2"
   },
   "devDependencies": {
-    "@useweb/firebase": "^3.0.0",
-    "firebase": "^9.8.4"
+    "@useweb/firebase": "^3.0.0"
   },
   "dependencies": {
     "@useweb/fetching-ui": "6.4.3"

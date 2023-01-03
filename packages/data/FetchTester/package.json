@@ -1,6 +1,6 @@
 {
   "name": "@useweb/fetch-tester",
-  "version": "1.28.0",
+  "version": "1.29.0",
   "main": "./build/index.js",
   "author": "Jeremy Tenjo",
   "types": "./build/types/index.d.ts",

@@ -1,6 +1,6 @@
 {
   "name": "@useweb/firebase-builder",
-  "version": "7.1.0",
+  "version": "7.2.0",
   "author": "Jeremy Tenjo",
   "type": "module",
   "private": true,
@@ -17,10 +17,7 @@
     "zustand": "^3.7.1"
   },
   "devDependencies": {
-    "firebase": "^9.6.0",
-    "swr": "^1.1.0",
-    "ts-node": "^10.8.1",
-    "zustand": "^3.7.1"
+    "swr": "^1.1.0"
   },
   "dependencies": {
     "@useweb/array-db": "^0.6.0",
