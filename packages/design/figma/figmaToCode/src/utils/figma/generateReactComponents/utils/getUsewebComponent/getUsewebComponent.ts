@@ -29,7 +29,7 @@ export default async function getUsewebComponent(props: GetUsewebComponentProps)
   if (isDatePicker) {
     const importStatement = `import UsewebDatePicker from '@useweb/ui/DatePicker'`
     if (!props.npmPackageImports.includes(`${importStatement}`)) {
-      npmPackageImports += `${importStatement}\n`
+      // npmPackageImports += `${importStatement}\n`
     }
     // comp += `<UsewebDatePicker  />\n`
   }

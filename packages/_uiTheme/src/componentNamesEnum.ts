@@ -1,5 +1,6 @@
 // List of component that export @mui/material/* internally
 const muiComponents = [
+  'CssBaseline',
   'Accordion', 
   'Avatar', 
   'Box', 

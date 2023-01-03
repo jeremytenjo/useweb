@@ -22,6 +22,7 @@ export default async function createComponentNamesEnum() {
 
   const fileContent = `// List of component that export @mui/material/* internally
 const muiComponents = [
+  'CssBaseline',
 ${componentsList}] as const
 
 export { muiComponents }
