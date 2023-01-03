@@ -38,7 +38,7 @@ export default async function generateReactComponents(
   for (const figmaNodesGroup of groupedArray.groupedArray) {
     await sleep({ ms: 10000 })
     await Promise.all(
-      figmaNodesGroup.map(async (figmaNodeChild) => {
+      figmaNodesGroup.map(async (figmaNodeChild: FigmaNodeProps) => {
         const isComponent = figmaNodeChild.type === 'COMPONENT'
         const storyFolder = isComponent ? 'lib/components' : 'pages'
         const { isComponentVariant } = getIsComponentVariant({
