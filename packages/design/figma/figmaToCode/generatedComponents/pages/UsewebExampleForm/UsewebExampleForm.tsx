@@ -1,18 +1,18 @@
 import React from 'react'
 import UsewebForm from '@useweb/ui/Form'
-import UsewebTextfield from '@useweb/ui/TextField'
+import UsewebTextField from '@useweb/ui/TextField'
 import UsewebSelect from '@useweb/ui/Select'
 
 export default function UsewebExampleForm() {
   return (
     <Wrapper>
-      <UsewebTextfield name='CreatorSearch' placeholder='CreatorSearch' />
+      <UsewebTextField name='CreatorSearch' placeholder='CreatorSearch' />
       <UsewebSelect
         name='Vehicles '
         label='Vehicles '
         options={[{ value: 'option', label: 'Option 1' }]}
       />
-      <UsewebTextfield name='Textarea' placeholder='Textarea' multine />
+      <UsewebTextField name='Textarea' placeholder='Textarea' multine />
     </Wrapper>
   )
 }

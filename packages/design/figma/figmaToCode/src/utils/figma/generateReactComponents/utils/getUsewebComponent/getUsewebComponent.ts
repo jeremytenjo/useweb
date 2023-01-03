@@ -17,7 +17,7 @@ export default async function getUsewebComponent(props: GetUsewebComponentProps)
   let npmPackageImports = ''
 
   const isButton = props.figmaNode.name.toLowerCase().includes('button') && !isIcon
-  const isTextfield = props.figmaNode.name.toLowerCase().includes('textfield')
+  const isTextField = props.figmaNode.name.toLowerCase().includes('textfield')
   const isTextarea = props.figmaNode.name.toLowerCase().includes('textarea')
   const isDropdown = props.figmaNode.name.toLowerCase().includes('dropdown')
   const isDatePicker = props.figmaNode.name.toLowerCase().includes('date picker')
@@ -95,15 +95,15 @@ export default async function getUsewebComponent(props: GetUsewebComponentProps)
     comp += `<UsewebButton name='${props.name}'>${buttonChildren}</UsewebButton>\n`
   }
 
-  // Textfield - Textarea
-  else if (isTextfield || isTextarea) {
-    const importStatement = `import UsewebTextfield from '@useweb/ui/TextField'`
+  // TextField - Textarea
+  else if (isTextField || isTextarea) {
+    const importStatement = `import UsewebTextField from '@useweb/ui/TextField'`
 
     if (!props.npmPackageImports.includes(`${importStatement}`)) {
       npmPackageImports += `${importStatement}\n`
     }
-    const textfieldValue = `${props.name.replace('Textfield', '')}`
-    comp += `<UsewebTextfield name='${textfieldValue}' placeholder='${textfieldValue}' ${
+    const textfieldValue = `${props.name.replace('TextField', '')}`
+    comp += `<UsewebTextField name='${textfieldValue}' placeholder='${textfieldValue}' ${
       isTextarea ? 'multine' : ''
     } />\n`
   }

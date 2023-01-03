@@ -21,7 +21,7 @@ export type AccordionProps = {
  * <Accordion header={{children: 'header'}} content={{children: 'content'}}  />
  */
 export default function Accordion(props: AccordionProps) {
-  // TODO add useComponentUiTheme like Textfield/src/index
+  // TODO add useComponentUiTheme like TextField/src/index
   return (
     <MuiAccordion {...(props.wrapperProps || {})}>
       <AccordionSummary {...(props.header || {})} />

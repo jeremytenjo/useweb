@@ -27,7 +27,7 @@ const ButtonDefaults = {
   },
 }
 
-const TextfieldDefaults = {
+const TextFieldDefaults = {
   defaultProps: {
     testdefaultProps: true,
   },
@@ -52,7 +52,7 @@ const theme = createTheme({
   typography,
   components: {
     Button: ButtonDefaults,
-    TextField: TextfieldDefaults,
+    TextField: TextFieldDefaults,
   },
 })
 

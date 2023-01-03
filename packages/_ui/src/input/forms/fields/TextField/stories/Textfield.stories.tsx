@@ -4,15 +4,15 @@ import React from 'react'
 import Text from '../../../../../dataDisplay/Text/src'
 import Form from '../../../Form/src'
 
-import { Textfield, type TextfieldProps } from './component'
-import Docs from './Textfield.docs'
+import { TextField, type TextFieldProps } from './component'
+import Docs from './TextField.docs'
 
-const defaultArgs: TextfieldProps = {
-  name: 'Textfield',
+const defaultArgs: TextFieldProps = {
+  name: 'TextField',
 }
 
 export default {
-  title: 'Input/Forms/fields/Textfield',
+  title: 'Input/Forms/fields/TextField',
   args: defaultArgs,
   // https://storybook.js.org/docs/react/writing-docs/docs-page#remixing-docspage-using-doc-blocks
   parameters: {
@@ -29,7 +29,7 @@ const Template = (args) => {
 
   return (
     <Form onSubmit={onSubmit}>
-      <Textfield {...args} />
+      <TextField {...args} />
     </Form>
   )
 }
@@ -40,7 +40,7 @@ export const Default = {
   },
 }
 
-const variantArgs: TextfieldProps = {
+const variantArgs: TextFieldProps = {
   name: 'World',
   registerProps: {
     pattern: {
@@ -56,7 +56,7 @@ export const Validate = {
   args: variantArgs,
 }
 
-const RequiredArgs: TextfieldProps = {
+const RequiredArgs: TextFieldProps = {
   name: 'World',
   required: 'required field',
 }
@@ -66,7 +66,7 @@ export const Required = {
   args: RequiredArgs,
 }
 
-const LabelArgs: TextfieldProps = {
+const LabelArgs: TextFieldProps = {
   name: 'World',
   required: 'required field',
   label: <Text text='Video Url' />,

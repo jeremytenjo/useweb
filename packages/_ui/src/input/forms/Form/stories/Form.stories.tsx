@@ -2,7 +2,7 @@
 import React from 'react'
 import Button from '@mui/material/Button'
 
-import TextField from '../../fields/Textfield/src'
+import TextField from '../../fields/TextField/src'
 import Textarea from '../../fields/Textarea/src'
 import Select, { OptionProps } from '../../fields/Select/src'
 

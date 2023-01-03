@@ -12,7 +12,7 @@ export default function Docs() {
   return (
     <>
       <Title />
-      <Description>This is a Textfield</Description>
+      <Description>This is a TextField</Description>
       <Primary />
       <ArgsTable story={PRIMARY_STORY} />
     </>

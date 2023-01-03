@@ -6,7 +6,7 @@ import { useComponentUiTheme } from '@useweb/ui-theme'
 
 import Text from '../../../../../dataDisplay/Text/src'
 
-export type TextfieldProps = {
+export type TextFieldProps = {
   name: string
   placeholder?: string
   sx?: BoxProps['sx']
@@ -29,12 +29,12 @@ export type TextfieldProps = {
 
 /**
  * @example
- * <Textfield name='recipeQuery' placeholder='Search recipe' />
+ * <TextField name='recipeQuery' placeholder='Search recipe' />
  */
-export default function Textfield(defaultProps: TextfieldProps) {
+export default function TextField(defaultProps: TextFieldProps) {
   const inputRef = useRef<any>(null)
 
-  const { props, themeStyleOverrides } = useComponentUiTheme<TextfieldProps>({
+  const { props, themeStyleOverrides } = useComponentUiTheme<TextFieldProps>({
     defaultProps,
     componentName: 'TextField',
   })
@@ -74,7 +74,7 @@ export default function Textfield(defaultProps: TextfieldProps) {
     >
       {props.label && (
         <Box
-          data-id='useweb_Textfield_label'
+          data-id='useweb_TextField_label'
           sx={{ mb: '10px', ...(props.labelWrapperSx || {}) }}
         >
           {props.label}
@@ -151,7 +151,7 @@ export default function Textfield(defaultProps: TextfieldProps) {
           </Box>
         ) : (
           <IconButton
-            name='Textfield button'
+            name='TextField button'
             aria-label='reset'
             onClick={clearInput}
             sx={{

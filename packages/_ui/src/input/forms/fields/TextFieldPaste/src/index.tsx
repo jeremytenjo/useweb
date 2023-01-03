@@ -2,7 +2,7 @@ import React from 'react'
 import Box from '@mui/material/Box'
 import { useFormContext } from 'react-hook-form'
 
-import TextField from '../../Textfield/src'
+import TextField from '../../TextField/src'
 import PasteButton from '../../../../PasteButton/src'
 
 export type TextFieldPasteProps = {
