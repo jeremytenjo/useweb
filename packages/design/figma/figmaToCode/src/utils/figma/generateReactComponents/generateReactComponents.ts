@@ -202,9 +202,14 @@ const createComponentFile = async (props: GeneratePageProps) => {
   // Icon
   if (isIcon && !isImage) {
     const iconExists = doesFolderOrFileExist(componentFilePath)
-    const isFileEmpty = await readFile(componentFilePath)
+    let createIcon = !iconExists
 
-    if (!iconExists || isFileEmpty === '') {
+    if (iconExists) {
+      const isFileEmpty = (await readFile(componentFilePath)) === ''
+      createIcon = isFileEmpty
+    }
+
+    if (createIcon) {
       const svgContent = await getSVGContent({
         globalData: props.globalData,
         figmaNode: props.figmaNode,
