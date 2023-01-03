@@ -49,14 +49,14 @@ export const ThemeContext = createContext<UiThemeProviderReturn>({
     return <ThemeProvider theme={theme}>{children}</ThemeProvider>
   }
  */
-export const ThemeProvider = ({ children, theme: usewebTheme }: UiThemeProviderProps) => {
+export const ThemeProvider = ({ children, theme: UsewebTheme }: UiThemeProviderProps) => {
   return (
     <ThemeContext.Provider
       value={{
-        theme: usewebTheme,
+        theme: UsewebTheme,
       }}
     >
-      <MuiThemeProvider theme={usewebTheme}>
+      <MuiThemeProvider theme={UsewebTheme}>
         {/* CssBaseline kickstart an elegant, consistent, and simple baseline to build upon. */}
         <CssBaseline />
         {children}
