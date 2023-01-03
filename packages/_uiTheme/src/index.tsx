@@ -1,5 +1,4 @@
 import React, { createContext, useContext, useMemo } from 'react'
-import CssBaseline from '@mui/material/CssBaseline'
 import {
   ThemeProvider as MuiThemeProvider,
   ThemeOptions as MuiThemeOptions,
@@ -56,11 +55,7 @@ export const ThemeProvider = ({ children, theme: UsewebTheme }: UiThemeProviderP
         theme: UsewebTheme,
       }}
     >
-      <MuiThemeProvider theme={UsewebTheme}>
-        {/* CssBaseline kickstart an elegant, consistent, and simple baseline to build upon. */}
-        <CssBaseline />
-        {children}
-      </MuiThemeProvider>
+      <MuiThemeProvider theme={UsewebTheme}>{children}</MuiThemeProvider>
     </ThemeContext.Provider>
   )
 }
