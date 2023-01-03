@@ -48,11 +48,12 @@ export default async function getChildrenComponents(props: GetChildrenComponents
 
       importedItems.push(uniqueName)
 
-      const usewebComponent = getUsewebComponent({
+      const usewebComponent = await getUsewebComponent({
         figmaNode: child,
         name: uniqueName,
         comp,
         npmPackageImports,
+        globalData: props.globalData,
       })
 
       if (usewebComponent.isUsewebComponent) {

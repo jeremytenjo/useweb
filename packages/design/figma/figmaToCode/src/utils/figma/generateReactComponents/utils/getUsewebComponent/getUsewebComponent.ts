@@ -1,25 +1,29 @@
 import type FigmaNodeProps from '../../../../../data/FigmaNodeProps.js'
+import { type GlobalDataProps } from '../../../../../generateCodeFromFigma/generateCodeFromFigma.js'
+import getImageFromImageRef from '../../../figmaApi/getImageFromImageRef/getImageFromImageRef.js'
 
 export type GetUsewebComponentProps = {
   figmaNode: FigmaNodeProps
   name: string
   npmPackageImports: string
   comp: string
+  globalData: GlobalDataProps
 }
 
-export default function getUsewebComponent(props: GetUsewebComponentProps) {
+export default async function getUsewebComponent(props: GetUsewebComponentProps) {
   const isIcon = props.figmaNode.type === 'VECTOR'
 
   let comp = ''
   let npmPackageImports = ''
 
-  // TODO add Date Picker, Avatar, Rating
+  // TODO add Date Picker, Rating
   const isButton = props.figmaNode.name.toLowerCase().includes('button') && !isIcon
   const isTextfield = props.figmaNode.name.toLowerCase().includes('textfield')
   const isTextarea = props.figmaNode.name.toLowerCase().includes('textarea')
   const isDropdown = props.figmaNode.name.toLowerCase().includes('dropdown')
   const isDatePicker = props.figmaNode.name.toLowerCase().includes('date picker')
   const isDivider = props.figmaNode.name.toLowerCase().includes('divider')
+  const isAvatar = props.figmaNode.name.toLowerCase().includes('avatar')
 
   // DatePicker
   if (isDatePicker) {
@@ -30,6 +34,23 @@ export default function getUsewebComponent(props: GetUsewebComponentProps) {
     }
 
     // comp += `<UsewebDatePicker  />\n`
+  }
+
+  // Avatar
+  if (isAvatar) {
+    const primaryFill = props?.figmaNode?.fills[0]
+    if (primaryFill) {
+      const avatarImageSrc = await getImageFromImageRef({
+        figmaFileId: props.globalData.userOptions.figmaFileId,
+        personalAccessToken: props.globalData.userOptions.personalAccessToken,
+        imageRef: primaryFill.imageRef,
+      })
+      const importStatement = `import UsewebAvatar from '@useweb/ui/Avatar'`
+      if (!props.npmPackageImports.includes(`${importStatement}`)) {
+        npmPackageImports += `${importStatement}\n`
+      }
+      comp += `<UsewebAvatar src={'${avatarImageSrc.imageUrl}'} alt='avatar' />\n`
+    }
   }
 
   // Divider
