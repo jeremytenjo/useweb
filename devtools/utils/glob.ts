@@ -8,7 +8,7 @@ type GlobProps = {
 /**
  * [Docs](https://github.com/isaacs/node-glob#usage)
  */
-export default async function glob({ pattern, options = {} }: GlobProps) {
+export default async function glob({ pattern, options = {} }: GlobProps): Promise<any[]> {
   return new Promise(async (resolve, reject) => {
     globLib(pattern, options, (err, files) => {
       if (err) reject(err)

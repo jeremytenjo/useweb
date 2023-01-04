@@ -9,6 +9,7 @@ import doesFolderOrFileExist from '../../fileSystem/doesFolderOrFileExist.js'
 import readFile from '../../fileSystem/readFile.js'
 import groupArrayData from '../../../../../../../utils/array/groupArrayData/groupArrayData.js'
 import sleep from '../../../../../../../utils/misc/sleep/sleep.js'
+import getIsComponentInLibFolder from '../../getIsComponentInLibFolder/getIsComponentInLibFolder.js'
 
 import getComponentStyles from './handlers/getComponentStyles/getComponentStyles.js'
 import getSVGContent from './handlers/getSVGContent/getSVGContent.js'
@@ -123,8 +124,6 @@ async function generatePage(props: GeneratePageProps) {
 const createComponentFile = async (props: GeneratePageProps) => {
   if (!isFigmaNodeVisible({ figmaNode: props.figmaNode }).isVisible) return
 
-  // TODO stop if component name is in outputComponentsDir
-
   let genFile = true
   const isContainerWithChildren = Boolean(props.figmaNode?.children?.length)
   const isIcon = props.figmaNode.type === 'VECTOR'
@@ -145,6 +144,13 @@ const createComponentFile = async (props: GeneratePageProps) => {
   const componentNameUpper = genComponentName({
     name: props.figmaNode.name,
   }).componentName
+
+  // TODO stop if component name is in outputComponentsDir
+  const isComponentInLibFolder = await getIsComponentInLibFolder({
+    globalData: props.globalData,
+    name: componentNameUpper,
+  })
+  if (isComponentInLibFolder.isComponentInLibFolder) return
 
   const componentFolder = `${props.componentOutputDir}/${componentNameUpper}`
   let outputComponent = ''
