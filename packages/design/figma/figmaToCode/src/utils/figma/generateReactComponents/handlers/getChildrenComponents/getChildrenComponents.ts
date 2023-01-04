@@ -48,6 +48,8 @@ export default async function getChildrenComponents(props: GetChildrenComponents
         ? `${childName + index}`.replace(/-/g, '')
         : childName
 
+      // TODO stop if component name is in outputComponentsDir
+
       importedItems.push(uniqueName)
 
       const usewebComponent = await getUsewebComponent({

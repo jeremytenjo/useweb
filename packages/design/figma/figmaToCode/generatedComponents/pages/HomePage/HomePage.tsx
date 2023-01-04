@@ -1,12 +1,12 @@
 import React from 'react'
 import UsewebBox from '@useweb/ui/Box'
 
-import Menu from '../../components/Menu/Menu'
+import LibraryComponent from './containers/LibraryComponent/LibraryComponent'
 
 export default function HomePage() {
   return (
     <Wrapper>
-      <Menu />
+      <LibraryComponent />
     </Wrapper>
   )
 }
