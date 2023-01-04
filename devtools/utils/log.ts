@@ -6,9 +6,9 @@ export default {
     console.log(`${chalk.green('✔')} ${text}`)
     !options.noSpaces && console.log(' ')
   },
-  progress: (text) => {
+  progress: (text, options: { noSpaces?: boolean } = {}) => {
     console.log(`${chalk.yellowBright('⚡')}${text}`)
-    console.log(' ')
+    !options.noSpaces && console.log(' ')
   },
   error: (text) => {
     const message = typeof text === 'object' ? JSON.stringify(text, null, 2) : text
