@@ -34,6 +34,7 @@ export default async function getChildrenComponents(props: GetChildrenComponents
       const child: FigmaNodeProps = figmaNodeChild
 
       if (!isFigmaNodeVisible({ figmaNode: child }).isVisible) continue
+
       const isIcon = child.type === 'VECTOR'
       const isText = child.type === 'TEXT'
       const isShape = getIsShape({ type: child.type })
