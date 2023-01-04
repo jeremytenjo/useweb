@@ -76,8 +76,7 @@ export default async function generateReactComponents(
     )
   }
 
-  const createdReactComponents: CreatedComponentsProps =
-    global.createdReactComponents || []
+  const createdReactComponents: CreatedComponentsProps = []
 
   await removeUnusedContainers({ createdReactComponents })
 }

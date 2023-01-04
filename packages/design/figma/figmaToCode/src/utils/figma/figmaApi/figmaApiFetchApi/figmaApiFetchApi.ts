@@ -22,6 +22,7 @@ export default async function figmaApiFetchApi(props: FigmaApiFetchApiProps) {
         if (response) {
           // Rate limit exceeded
           if (response.status === 429) {
+            console.log('Rate limit reached')
             return true
           } else {
             return false
@@ -29,6 +30,8 @@ export default async function figmaApiFetchApi(props: FigmaApiFetchApiProps) {
         }
 
         if (error) {
+          console.log({ figmaApiFetchApiError: error })
+
           return false
         }
 
