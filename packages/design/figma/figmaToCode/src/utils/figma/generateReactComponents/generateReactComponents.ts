@@ -126,7 +126,9 @@ const createComponentFile = async (props: GeneratePageProps) => {
   const { idIsInFigmaNodeIdsNotToCreate } = global_getIdIsInFigmaNodeIdsNotToCreate({
     id: props.figmaNode.id,
   })
+
   if (idIsInFigmaNodeIdsNotToCreate && !isIcon) return
+
   const { isComponentVariant } = getIsComponentVariant({
     figmaNode: props.figmaNode,
   })
