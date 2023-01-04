@@ -91,9 +91,9 @@ async function generatePage(props: GeneratePageProps) {
     if (!isFigmaNodeVisible({ figmaNode: props.figmaNode }).isVisible) return
 
     console.log('')
-    log.progress(`Creating ${props.figmaNode.name}`, { noSpaces: true })
+    log.progress(`Creating ${props.figmaNodeUrl}`, { noSpaces: true })
     await createComponentFile(props)
-    log.success(`Creating ${props.figmaNode.name}`, { noSpaces: true })
+    log.success(`Creating ${props.figmaNodeUrl}`, { noSpaces: true })
 
     if (props.figmaNode?.children) {
       for (const [, figmaNode] of Object.entries(props.figmaNode?.children)) {
