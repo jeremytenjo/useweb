@@ -17,7 +17,7 @@ const Wrapper = ({ children }) => {
       data-id='PageWithLibComponent'
       sx={{
         display: 'grid',
-        width: '235px',
+        width: '264px',
         height: '104px',
         color: 'rgba(255, 255, 255, 1)',
         backgroundColor: 'rgba(255, 255, 255, 1)',

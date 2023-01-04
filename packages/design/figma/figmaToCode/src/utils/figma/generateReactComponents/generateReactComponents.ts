@@ -104,6 +104,7 @@ async function generatePage(props: GeneratePageProps) {
         }).componentName
 
         await generatePage({
+          ...props,
           figmaNode,
           componentOutputDir: `${props.componentOutputDir}/${componentNameUpper}/containers`,
           globalData: props.globalData,
@@ -146,6 +147,7 @@ const createComponentFile = async (props: GeneratePageProps) => {
     name: props.figmaNode.name,
   }).componentName
 
+  // dont render containers that are in lib components
   if (props.parentsArePages) {
     const isComponentInLibFolder = await getIsComponentInLibFolder({
       globalData: props.globalData,
