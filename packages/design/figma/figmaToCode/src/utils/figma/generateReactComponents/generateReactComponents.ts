@@ -17,7 +17,10 @@ import getChildrenComponents from './handlers/getChildrenComponents/getChildrenC
 import removeUnusedContainers from './handlers/removeUnusedContainers/removeUnusedContainers.js'
 import genComponentName from './utils/genComponentName/genComponentName.js'
 import getIsComponentVariant from './utils/componentVariants/getIsComponentVariant/getIsComponentVariant.js'
-import { global_getIdIsInFigmaNodeIdsNotToCreate } from './utils/global_figmaNodeIdsToNotCreate/global_figmaNodeIdsToNotCreate.js'
+import {
+  global_getIdIsInFigmaNodeIdsNotToCreate,
+  global_addFigmaNodeChildrenToIdsNotToCreate,
+} from './utils/global_figmaNodeIdsToNotCreate/global_figmaNodeIdsToNotCreate.js'
 import getUsewebComponentWrapper from './utils/getUsewebComponentWrapper/getUsewebComponentWrapper.js'
 
 export type GenerateReactComponentProps = {
@@ -131,11 +134,17 @@ const createComponentFile = async (props: GeneratePageProps) => {
   const isIcon = props.figmaNode.type === 'VECTOR'
   const isImage = props.figmaNode?.fills?.some((f) => f.type === 'IMAGE') && isIcon
   // do not render children of component variants
-  const { idIsInFigmaNodeIdsNotToCreate } = global_getIdIsInFigmaNodeIdsNotToCreate({
-    id: props.figmaNode.id,
-  })
+  const { idIsInFigmaNodeIdsNotToCreate, figmaNodeIdsNotToCreate } =
+    global_getIdIsInFigmaNodeIdsNotToCreate({
+      id: props.figmaNode.id,
+    })
 
-  if (idIsInFigmaNodeIdsNotToCreate && !isIcon) return
+  if (
+    (idIsInFigmaNodeIdsNotToCreate && !isIcon) ||
+    figmaNodeIdsNotToCreate.some((fn) => fn === props.figmaNode.id)
+  ) {
+    return
+  }
 
   const { isComponentVariant } = getIsComponentVariant({
     figmaNode: props.figmaNode,
@@ -153,7 +162,12 @@ const createComponentFile = async (props: GeneratePageProps) => {
       globalData: props.globalData,
       name: componentNameUpper,
     })
-    if (isComponentInLibFolder.isComponentInLibFolder) return
+    if (isComponentInLibFolder.isComponentInLibFolder) {
+      global_addFigmaNodeChildrenToIdsNotToCreate({
+        figmaNodeChildren: props.figmaNode.children,
+      })
+      return
+    }
   }
 
   const componentFolder = `${props.componentOutputDir}/${componentNameUpper}`

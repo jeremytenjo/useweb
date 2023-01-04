@@ -1,3 +1,5 @@
+import type FigmaNodeProps from '../../../../../data/FigmaNodeProps.js'
+
 type FigmaNodeIdsNotToreateId = string | number
 
 // ids to exclude from not to create list
@@ -43,7 +45,25 @@ export function global_getIdIsInFigmaNodeIdsNotToCreate(props: {
   const idsExcludingExludedIds = figmaNodeIdsNotToCreate.filter((r) => {
     return !getExludedIds().excludedFigmaNodeIdsNotToCreate.some((c) => c === r)
   })
-  const idIsInFigmaNodeIdsNotToCreate = idsExcludingExludedIds.some((n) => n === props.id)
+  const idIsInFigmaNodeIdsNotToCreate = idsExcludingExludedIds.some((n) => {
+    return n === props.id
+  })
 
-  return { idIsInFigmaNodeIdsNotToCreate }
+  return { idIsInFigmaNodeIdsNotToCreate, figmaNodeIdsNotToCreate }
+}
+
+export const global_addFigmaNodeChildrenToIdsNotToCreate = (props: {
+  figmaNodeChildren: FigmaNodeProps[]
+}) => {
+  const figmaNodeChildren = props.figmaNodeChildren || []
+
+  figmaNodeChildren?.forEach((c) => {
+    global_figmaNodeIdsNotToCreateAdd({ id: c.id })
+
+    if (c?.children?.length) {
+      global_addFigmaNodeChildrenToIdsNotToCreate({
+        figmaNodeChildren: c.children,
+      })
+    }
+  })
 }
