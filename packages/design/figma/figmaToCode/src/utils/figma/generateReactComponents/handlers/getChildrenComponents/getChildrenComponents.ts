@@ -10,6 +10,7 @@ import getComponentWasCreatedInCommonComponents from '../../../../getComponentWa
 import genComponentName from '../../utils/genComponentName/genComponentName.js'
 import getUsewebComponentTags from '../../utils/usewebComps/getUsewebComponentTags/getUsewebComponentTags.js'
 import getUsewebComponent from '../../utils/getUsewebComponent/getUsewebComponent.js'
+import getIsComponentInLibFolder from '../../../../getIsComponentInLibFolder/getIsComponentInLibFolder.js'
 
 export type GetChildrenComponentsProps = {
   figmaNode: FigmaNodeProps
@@ -47,8 +48,16 @@ export default async function getChildrenComponents(props: GetChildrenComponents
       const uniqueName = isRepeatedComponent
         ? `${childName + index}`.replace(/-/g, '')
         : childName
-
       // TODO import from lib if child name is in outputComponentsDir
+      const isComponentInLibFolder = await getIsComponentInLibFolder({
+        name: childName,
+        globalData: props.globalData,
+      })
+
+      if (isComponentInLibFolder.isComponentInLibFolder) {
+        console.log(isComponentInLibFolder)
+        console.log(childName)
+      }
 
       importedItems.push(uniqueName)
 

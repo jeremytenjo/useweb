@@ -26,6 +26,7 @@ export type GenerateReactComponentProps = {
   outputDir: string | false
   figmaNodeUrl?: string
   forceGenerateComponents?: boolean
+  parentsArePages?: boolean
 }
 
 export default async function generateReactComponents(
@@ -145,12 +146,13 @@ const createComponentFile = async (props: GeneratePageProps) => {
     name: props.figmaNode.name,
   }).componentName
 
-  // TODO stop if component name is in outputComponentsDir
-  const isComponentInLibFolder = await getIsComponentInLibFolder({
-    globalData: props.globalData,
-    name: componentNameUpper,
-  })
-  if (isComponentInLibFolder.isComponentInLibFolder) return
+  if (props.parentsArePages) {
+    const isComponentInLibFolder = await getIsComponentInLibFolder({
+      globalData: props.globalData,
+      name: componentNameUpper,
+    })
+    if (isComponentInLibFolder.isComponentInLibFolder) return
+  }
 
   const componentFolder = `${props.componentOutputDir}/${componentNameUpper}`
   let outputComponent = ''
