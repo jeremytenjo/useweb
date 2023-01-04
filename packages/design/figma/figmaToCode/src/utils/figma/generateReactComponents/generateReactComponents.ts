@@ -139,7 +139,10 @@ const createComponentFile = async (props: GeneratePageProps) => {
       id: props.figmaNode.id,
     })
 
-  if (idIsInFigmaNodeIdsNotToCreate && !isIcon) {
+  if (
+    (idIsInFigmaNodeIdsNotToCreate && !isIcon) ||
+    figmaNodeIdsNotToCreate.some((fn) => fn === props.figmaNode.id)
+  ) {
     return
   }
 
