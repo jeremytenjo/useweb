@@ -88,9 +88,9 @@ export default async function generateCodeFromFigma(
     globalData,
   })
 
-  if (genCommonComponentsResult?.noComponentsFound && genPagesResult?.noPagesFound) {
-    log.error('No pages and common components found')
-  } else {
-    log.success(successLogMessage)
-  }
+  // if (genCommonComponentsResult?.noComponentsFound && genPagesResult?.noPagesFound) {
+  //   log.error('No pages and common components found')
+  // } else {
+  //   log.success(successLogMessage)
+  // }
 }

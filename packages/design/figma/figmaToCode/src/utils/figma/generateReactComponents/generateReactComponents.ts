@@ -20,9 +20,9 @@ import getIsComponentVariant from './utils/componentVariants/getIsComponentVaria
 import {
   global_getIdIsInFigmaNodeIdsNotToCreate,
   global_addFigmaNodeChildrenToIdsNotToCreate,
-  global_removeFigmaNodeChildrenToIdsNotToCreate,
 } from './utils/global_figmaNodeIdsToNotCreate/global_figmaNodeIdsToNotCreate.js'
 import getUsewebComponentWrapper from './utils/getUsewebComponentWrapper/getUsewebComponentWrapper.js'
+import { global_containersNotToCreate_get } from './utils/global_containersNotToCreate/global_containersNotToCreate.js'
 
 export type GenerateReactComponentProps = {
   globalData: GlobalDataProps
@@ -134,15 +134,23 @@ const createComponentFile = async (props: GeneratePageProps) => {
   const isContainerWithChildren = Boolean(props.figmaNode?.children?.length)
   const isIcon = props.figmaNode.type === 'VECTOR'
   const isImage = props.figmaNode?.fills?.some((f) => f.type === 'IMAGE') && isIcon
+
   // do not render children of component variants
-  const { idIsInFigmaNodeIdsNotToCreate, figmaNodeIdsNotToCreate } =
-    global_getIdIsInFigmaNodeIdsNotToCreate({
-      id: props.figmaNode.id,
-    })
+  const { idIsInFigmaNodeIdsNotToCreate } = global_getIdIsInFigmaNodeIdsNotToCreate({
+    id: props.figmaNode.id,
+  })
+
+  if (idIsInFigmaNodeIdsNotToCreate && !isIcon) {
+    return
+  }
+
+  // do not render containers in pages that match lib files
+  const { containersNotToCreate } = global_containersNotToCreate_get()
 
   if (
-    (idIsInFigmaNodeIdsNotToCreate && !isIcon) ||
-    figmaNodeIdsNotToCreate.some((fn) => fn === props.figmaNode.id)
+    containersNotToCreate.some((fn) => fn === props.figmaNode.id) &&
+    !isIcon &&
+    props.parentsArePages
   ) {
     return
   }
@@ -168,11 +176,6 @@ const createComponentFile = async (props: GeneratePageProps) => {
         figmaNodeChildren: props.figmaNode.children,
       })
       return
-    } else {
-      console.log(props.figmaNode.id)
-      global_removeFigmaNodeChildrenToIdsNotToCreate({
-        figmaNodeChildren: [...(props.figmaNode.children || []), props.figmaNode],
-      })
     }
   }
 
