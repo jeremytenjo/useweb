@@ -2,7 +2,7 @@ import type FigmaNodeProps from '../../../../../data/FigmaNodeProps.js'
 
 type ContainersNotToCreate = string | number
 
-// ids not to create
+// containers not to create
 export function global_containersNotToCreate_get() {
   const containersNotToCreateRaw = global?.containersNotToCreate || []
   const containersNotToCreate = containersNotToCreateRaw
