@@ -67,3 +67,24 @@ export const global_addFigmaNodeChildrenToIdsNotToCreate = (props: {
     }
   })
 }
+
+export const global_removeFigmaNodeChildrenToIdsNotToCreate = (props: {
+  figmaNodeChildren: FigmaNodeProps[]
+}) => {
+  const figmaNodeChildren = props.figmaNodeChildren || []
+
+  figmaNodeChildren?.forEach((c) => {
+    const { figmaNodeIdsNotToCreate } = global_figmaNodeIdsNotToCreateGet()
+    const figmaNodeIdsNotToCreateCopy = figmaNodeIdsNotToCreate.filter(
+      (fn) => fn !== c.id,
+    )
+
+    global.figmaNodeIdsNotToCreate = figmaNodeIdsNotToCreateCopy
+
+    if (c?.children?.length) {
+      global_removeFigmaNodeChildrenToIdsNotToCreate({
+        figmaNodeChildren: c.children,
+      })
+    }
+  })
+}

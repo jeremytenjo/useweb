@@ -20,6 +20,7 @@ import getIsComponentVariant from './utils/componentVariants/getIsComponentVaria
 import {
   global_getIdIsInFigmaNodeIdsNotToCreate,
   global_addFigmaNodeChildrenToIdsNotToCreate,
+  global_removeFigmaNodeChildrenToIdsNotToCreate,
 } from './utils/global_figmaNodeIdsToNotCreate/global_figmaNodeIdsToNotCreate.js'
 import getUsewebComponentWrapper from './utils/getUsewebComponentWrapper/getUsewebComponentWrapper.js'
 
@@ -167,6 +168,11 @@ const createComponentFile = async (props: GeneratePageProps) => {
         figmaNodeChildren: props.figmaNode.children,
       })
       return
+    } else {
+      console.log(props.figmaNode.id)
+      global_removeFigmaNodeChildrenToIdsNotToCreate({
+        figmaNodeChildren: [...(props.figmaNode.children || []), props.figmaNode],
+      })
     }
   }
 
