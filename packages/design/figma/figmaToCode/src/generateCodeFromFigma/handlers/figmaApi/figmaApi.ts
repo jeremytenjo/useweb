@@ -16,6 +16,14 @@ export default async function figmaApi(props: FigmaApiProps) {
     personalAccessToken: props.personalAccessToken,
   })
 
+  if (fileNodeData.err) {
+    console.log('Figma API error')
+    console.log('')
+    console.log(fileNodeData.err)
+    console.log('')
+    process.exit(1)
+  }
+
   const [figmaNode] = fileNodeData.document.children.filter(
     (c) => c.name.replace(/ /g, '') === props.figmaPageName.replace(/ /g, ''),
   )
