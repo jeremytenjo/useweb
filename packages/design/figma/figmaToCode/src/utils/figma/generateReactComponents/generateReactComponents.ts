@@ -155,6 +155,7 @@ const createComponentFile = async (props: GeneratePageProps) => {
     return
   }
 
+  // get component data
   const { isComponentVariant } = getIsComponentVariant({
     figmaNode: props.figmaNode,
   })
