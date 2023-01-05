@@ -22,7 +22,10 @@ import {
   global_addFigmaNodeChildrenToIdsNotToCreate,
 } from './utils/global_figmaNodeIdsToNotCreate/global_figmaNodeIdsToNotCreate.js'
 import getUsewebComponentWrapper from './utils/getUsewebComponentWrapper/getUsewebComponentWrapper.js'
-import { global_containersNotToCreate_get } from './utils/global_containersNotToCreate/global_containersNotToCreate.js'
+import {
+  global_containersNotToCreate_add_children,
+  global_containersNotToCreate_get,
+} from './utils/global_containersNotToCreate/global_containersNotToCreate.js'
 
 export type GenerateReactComponentProps = {
   globalData: GlobalDataProps
@@ -96,10 +99,10 @@ async function generatePage(props: GeneratePageProps) {
   try {
     if (!isFigmaNodeVisible({ figmaNode: props.figmaNode }).isVisible) return
 
-    console.log('')
-    log.progress(`Creating ${props.figmaNode.name}`, { noSpaces: true })
+    // console.log('')
+    // log.progress(`Creating ${props.figmaNode.name}`, { noSpaces: true })
     await createComponentFile(props)
-    log.success(`Creating ${props.figmaNode.name}`, { noSpaces: true })
+    // log.success(`Creating ${props.figmaNode.name}`, { noSpaces: true })
 
     if (props.figmaNode?.children) {
       for (const [, figmaNode] of Object.entries(props.figmaNode?.children)) {
@@ -173,7 +176,7 @@ const createComponentFile = async (props: GeneratePageProps) => {
       name: componentNameUpper,
     })
     if (isComponentInLibFolder.isComponentInLibFolder) {
-      global_addFigmaNodeChildrenToIdsNotToCreate({
+      global_containersNotToCreate_add_children({
         figmaNodeChildren: props.figmaNode.children,
       })
       return
