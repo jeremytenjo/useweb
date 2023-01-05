@@ -80,9 +80,11 @@ export default async function generateCodeFromFigma(
   globalData.allComponentsInFigmaPage = allComponentsInFigmaPage
   globalData.allFigmaNodes = allFigmaNodes
 
-  const genCommonComponentsResult = await generateCommonComponents({
-    globalData,
-  })
+  const genCommonComponentsResult = userOptions.disableCommonComponentsCreation
+    ? { noComponentsFound: false }
+    : await generateCommonComponents({
+        globalData,
+      })
 
   const genPagesResult = await generatePageComponents({
     globalData,

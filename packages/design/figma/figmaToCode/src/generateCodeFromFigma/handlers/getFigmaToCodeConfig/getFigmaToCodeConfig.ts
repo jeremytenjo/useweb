@@ -22,6 +22,7 @@ export type FigmaToCodeConfigProps = {
   overwrite?: boolean
   prettierConfig?: object
   filterRootFigmaNodes?: (props: { figmaNode: FigmaNodeProps }) => boolean
+  disableCommonComponentsCreation?: boolean
 }
 
 export type GetFigmaToCodeConfigProps = {
