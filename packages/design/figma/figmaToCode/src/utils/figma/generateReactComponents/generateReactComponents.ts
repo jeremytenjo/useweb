@@ -46,10 +46,10 @@ export default async function generateReactComponents(
       figmaNodesGroup.map(async (figmaNodeChild: FigmaNodeProps) => {
         const isComponent = figmaNodeChild.type === 'COMPONENT'
         const storyFolder = isComponent ? 'lib/components' : 'pages'
-        const { isComponentVariant } = getIsComponentVariant({
-          figmaNode: figmaNodeChild,
-        })
-        if (isComponentVariant) return
+        // const { isComponentVariant } = getIsComponentVariant({
+        //   figmaNode: figmaNodeChild,
+        // })
+        // if (isComponentVariant) return
 
         const componentOutputDir = !isComponent
           ? `${props.outputDir}`
