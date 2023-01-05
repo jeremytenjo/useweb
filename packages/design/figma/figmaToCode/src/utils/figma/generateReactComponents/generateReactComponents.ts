@@ -17,10 +17,7 @@ import getChildrenComponents from './handlers/getChildrenComponents/getChildrenC
 import removeUnusedContainers from './handlers/removeUnusedContainers/removeUnusedContainers.js'
 import genComponentName from './utils/genComponentName/genComponentName.js'
 import getIsComponentVariant from './utils/componentVariants/getIsComponentVariant/getIsComponentVariant.js'
-import {
-  global_getIdIsInFigmaNodeIdsNotToCreate,
-  global_addFigmaNodeChildrenToIdsNotToCreate,
-} from './utils/global_figmaNodeIdsToNotCreate/global_figmaNodeIdsToNotCreate.js'
+import { global_getIdIsInFigmaNodeIdsNotToCreate } from './utils/global_figmaNodeIdsToNotCreate/global_figmaNodeIdsToNotCreate.js'
 import getUsewebComponentWrapper from './utils/getUsewebComponentWrapper/getUsewebComponentWrapper.js'
 import {
   global_containersNotToCreate_add_children,
