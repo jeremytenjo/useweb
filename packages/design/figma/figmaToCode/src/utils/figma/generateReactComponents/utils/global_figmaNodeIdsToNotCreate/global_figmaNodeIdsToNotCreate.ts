@@ -1,5 +1,3 @@
-import type FigmaNodeProps from '../../../../../data/FigmaNodeProps.js'
-
 type FigmaNodeIdsNotToreateId = string | number
 
 // ids to exclude from not to create list
