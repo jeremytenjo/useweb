@@ -1,4 +1,3 @@
-'use client'
 import React from 'react'
 import MuiAvatar, { type AvatarProps as MuiAvatarProps } from '@mui/material/Avatar'
 

@@ -1,4 +1,3 @@
-'use client'
 import React from 'react'
 import MuiIconButton, {
   type IconButtonProps as MuiIconButtonProps,

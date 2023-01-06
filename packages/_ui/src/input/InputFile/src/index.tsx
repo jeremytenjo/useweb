@@ -1,4 +1,3 @@
-'use client'
 import React from 'react'
 import Button, { type ButtonProps } from '@mui/material/Button'
 import { useComponentUiTheme } from '@useweb/ui-theme'

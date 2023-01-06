@@ -1,4 +1,3 @@
-'use client'
 import React from 'react'
 import MuiDialog, { type DialogProps as MuiDialogProps } from '@mui/material/Dialog'
 

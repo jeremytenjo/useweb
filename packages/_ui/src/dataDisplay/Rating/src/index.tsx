@@ -1,4 +1,3 @@
-'use client'
 import React from 'react'
 import MuiRating, { type RatingProps as MuiRatingProps } from '@mui/material/Rating'
 
