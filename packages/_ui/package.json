@@ -1,6 +1,6 @@
 {
   "name": "@useweb/ui-builder",
-  "version": "6.16.0",
+  "version": "6.16.1",
   "description": "UI components to speed up app development",
   "main": "index.js",
   "type": "module",
@@ -30,7 +30,7 @@
   },
   "devDependencies": {
     "embla-carousel-react": "^7.0.3",
-    "@useweb/compiler": "^2.14.0"
+    "@useweb/compiler": "^2.15.0"
   },
   "peerDependenciesMeta": {
     "next": {

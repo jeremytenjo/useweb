@@ -33,7 +33,7 @@
     "dotenv": "16.0.2",
     "enquirer": "2.3.6",
     "fetch-retry": "5.0.3",
-    "@useweb/compiler": "2.14.0",
+    "@useweb/compiler": "2.15.0",
     "node-fetch": "3.2.10"
   },
   "peerDependencies": {

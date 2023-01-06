@@ -43,6 +43,12 @@
     }
   }
 
+  if (args.addUseClientDirective) {
+    banner = {
+      js: `'use client'`,
+    }
+  }
+
   await removeBuildFolder()
   await generateTypes({
     outputPath,

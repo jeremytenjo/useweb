@@ -22,7 +22,7 @@ export default async function compileSubPackages({
       console.log('')
 
       await shell(
-        `node ./node_modules/@useweb/compiler/build --packageDir ${packageDir} --outputPath ${outputPath} --packageJsonPath ${subPackagePackageJsonPath} --dontOutputInBuildFolder --typesOutputDir '/' --indexDtsDirPathFallback ${indexDtsDirPathFallback}`,
+        `node ./node_modules/@useweb/compiler/build --packageDir ${packageDir} --outputPath ${outputPath} --packageJsonPath ${subPackagePackageJsonPath} --dontOutputInBuildFolder --typesOutputDir '/' --indexDtsDirPathFallback ${indexDtsDirPathFallback} --addUseClientDirective`,
       )
 
       console.log('')

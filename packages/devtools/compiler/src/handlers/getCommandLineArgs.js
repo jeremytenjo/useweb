@@ -16,6 +16,7 @@ module.exports = function getCommandLineArgs() {
     { name: 'indexDtsDirPathFallback', type: String },
     { name: 'importRequire', type: Boolean },
     { name: 'debug', type: Boolean },
+    { name: 'addUseClientDirective', type: Boolean },
   ]
   const commandLineArgs = require('command-line-args')
   const options = commandLineArgs(optionDefinitions)
