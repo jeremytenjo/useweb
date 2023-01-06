@@ -1,3 +1,4 @@
+'use client'
 import React from 'react'
 import MenuItem, { type MenuItemProps } from '@mui/material/MenuItem'
 import MuiSelect, { type SelectProps as MuiSelectProps } from '@mui/material/Select'

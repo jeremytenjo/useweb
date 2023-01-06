@@ -1,3 +1,4 @@
+'use client'
 import React from 'react'
 import MuiDivider, { type DividerProps as MuiDividerProps } from '@mui/material/Divider'
 

@@ -1,3 +1,4 @@
+'use client'
 import React from 'react'
 import MuiBox, { type BoxProps as MuiBoxProps } from '@mui/material/Box'
 

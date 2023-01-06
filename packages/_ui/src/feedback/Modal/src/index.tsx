@@ -1,3 +1,4 @@
+'use client'
 import React from 'react'
 import Box, { type BoxProps } from '@mui/material/Box'
 import Backdrop from '@mui/material/Backdrop'
