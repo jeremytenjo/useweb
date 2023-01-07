@@ -62,7 +62,7 @@ export default function useFirebaseAuth<SignInFetcherReturn, SignInFetcherProps>
   const signIn = useAsync({
     fn: signInFetcher,
     onResult: (result) => {
-      onSignIn({ result })
+      onSignIn({ result } as any)
     },
     onLoading: (loading) => {
       onSignInLoading({ loading })

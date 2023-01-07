@@ -41,7 +41,7 @@ export default function useUpdate(
 
   const update = useAsync({
     fn: fetcher,
-    onResult: (result) => {
+    onResult: (result: any) => {
       updateData(result.updatedItems)
       callbacks?.onUpdate && callbacks.onUpdate(result)
     },

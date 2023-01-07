@@ -17,6 +17,7 @@
     "zustand": "^3.7.1"
   },
   "devDependencies": {
+    "@useweb/compiler": "^2.15.0",
     "swr": "^1.1.0"
   },
   "dependencies": {

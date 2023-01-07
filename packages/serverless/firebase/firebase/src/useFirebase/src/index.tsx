@@ -59,7 +59,7 @@ type FirebaseProviderProps = {
   }
 }
 
-type Return = Omit<FirebaseProviderProps, 'children'>
+type UseFirebaseReturn = Omit<FirebaseProviderProps, 'children'>
 
 declare global {
   interface Window {
@@ -86,7 +86,7 @@ export const FirebaseProvider = (props: FirebaseProviderProps) => {
   return props.children
 }
 
-export default function useFirebase(): Return {
+export default function useFirebase(): UseFirebaseReturn {
   return getFirebaseData()
 }
 

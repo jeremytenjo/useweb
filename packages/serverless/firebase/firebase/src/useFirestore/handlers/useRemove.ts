@@ -33,7 +33,7 @@ export default function useRemove(
 
   const remove = useAsync({
     fn: fetcher,
-    onResult: (result) => {
+    onResult: (result: any) => {
       updateData(result.remainingItems)
       callbacks?.onRemove && callbacks.onRemove(result)
     },

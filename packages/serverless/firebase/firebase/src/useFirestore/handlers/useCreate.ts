@@ -53,7 +53,7 @@ export default function useCreate(
 
   const create = useAsync({
     fn: fetcher,
-    onResult: (result) => {
+    onResult: (result: any) => {
       updateData(result.updatedData)
       callbacks?.onCreate && callbacks.onCreate(result)
     },
