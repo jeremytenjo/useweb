@@ -17,9 +17,9 @@ const useAuthStore = create<StoreTypes>((set) => ({
   setUser: (newValue) => set(() => ({ user: newValue })),
 }))
 
-export type UseFirebaseAuthProps<SignInFetcherReturn> = {
+export type UseFirebaseAuthProps<SignInFetcherReturn, SignInFetcherProps> = {
   auth: AuthInterface
-  signInFetcher: () => any
+  signInFetcher: (props: SignInFetcherProps) => SignInFetcherReturn
   onSignIn?: (props: { result: SignInFetcherReturn }) => any
   onSignInLoading?: (props: { loading: boolean }) => any
   onSignInError?: (props: { error: any }) => any
@@ -32,7 +32,7 @@ export type UseFirebaseAuthProps<SignInFetcherReturn> = {
  *
  * [Firebase Auth docs](https://firebase.google.com/docs/auth/web/start)
  */
-export default function useFirebaseAuth<SignInFetcherReturn>({
+export default function useFirebaseAuth<SignInFetcherReturn, SignInFetcherProps>({
   auth,
   signInFetcher,
   onSignIn = () => null,
@@ -40,7 +40,7 @@ export default function useFirebaseAuth<SignInFetcherReturn>({
   onSignInError = () => null,
   onSignOut = () => null,
   onAuthChange = () => null,
-}: UseFirebaseAuthProps<SignInFetcherReturn>) {
+}: UseFirebaseAuthProps<SignInFetcherReturn, SignInFetcherProps>) {
   const authStore = useAuthStore()
 
   useEffect(() => {
