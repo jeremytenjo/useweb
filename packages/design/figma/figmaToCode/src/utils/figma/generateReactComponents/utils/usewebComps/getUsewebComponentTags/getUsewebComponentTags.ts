@@ -18,7 +18,7 @@ export default function getUsewebComponentTags(props: GetUsewebComponentTagsProp
   const openTag = matches
     ? `<${componentName} href={'/${formatHrefText({
         hrefText: props.match.toLocaleLowerCase().replace(props.name.toLowerCase(), ''),
-      })}'}>${childWrapperOpenTag}`
+      })}'}>${childWrapperOpenTag}`.trim()
     : ''
   const closeTag = matches ? `${childWrapperCloseTag}</${componentName}>` : ''
 

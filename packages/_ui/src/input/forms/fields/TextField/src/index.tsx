@@ -15,7 +15,7 @@ export type TextFieldProps = {
   id?: string
   inputProps?: React.HTMLProps<HTMLInputElement>
   required?: string
-  onChange?: (newValue: any) => any
+  onChange?: (newValue: { value: string | number }) => any
   onInputClear?: () => any
   LeftIcon?: any
   resetIcon?: any
@@ -48,7 +48,7 @@ export default function TextField(defaultProps: TextFieldProps) {
   } = useFormContext()
   const { ref, ...restRegister } = register(props.name, {
     required: props.required,
-    onChange: () => props.onChange && props.onChange(getValues(props.name)),
+    onChange: () => props.onChange && props.onChange({ value: getValues(props.name) }),
     ...(props.registerProps || {}),
   })
   const value = watch(props.name)
