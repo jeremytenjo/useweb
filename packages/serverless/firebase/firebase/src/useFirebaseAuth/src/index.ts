@@ -19,7 +19,9 @@ const useAuthStore = create<StoreTypes>((set) => ({
 
 export type UseFirebaseAuthProps<SignInFetcherReturn, SignInFetcherProps> = {
   auth: AuthInterface
-  signInFetcher: (props: SignInFetcherProps) => SignInFetcherReturn
+  signInFetcher: (
+    props: SignInFetcherProps,
+  ) => SignInFetcherReturn | Promise<SignInFetcherReturn>
   onSignIn?: (props: { result: SignInFetcherReturn }) => any
   onSignInLoading?: (props: { loading: boolean }) => any
   onSignInError?: (props: { error: any }) => any
