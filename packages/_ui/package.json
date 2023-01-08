@@ -4,10 +4,10 @@
   "description": "UI components to speed up app development",
   "main": "index.js",
   "type": "module",
+  "private": true,
   "author": "Jeremy Tenjo",
   "license": "ISC",
   "types": "index.d.ts",
-  "private": "true",
   "scripts": {
     "build": "node  --experimental-json-modules --loader ts-node/esm ./scripts/buildUiPackage/run.ts",
     "updateRootUsewebDeps": "cd ../../ && npm run helpers:update-useweb-deps",

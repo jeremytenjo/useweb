@@ -88,3 +88,5 @@ export default function useFirebaseAuth<SignInFetcherReturn, SignInFetcherProps>
     auth,
   }
 }
+
+export type UseFirebaseAuthReturn = ReturnType<typeof useFirebaseAuth>
