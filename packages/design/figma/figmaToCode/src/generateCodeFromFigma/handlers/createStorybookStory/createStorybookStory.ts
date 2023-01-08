@@ -1,4 +1,4 @@
-// import figmaApiFetchApi from '../../../utils/figma/figmaApi/figmaApiFetchApi/figmaApiFetchApi.js'
+import figmaApiFetchApi from '../../../utils/figma/figmaApi/figmaApiFetchApi/figmaApiFetchApi.js'
 import createFile from '../../../utils/fileSystem/createFile.js'
 import { type GlobalDataProps } from '../../generateCodeFromFigma.js'
 import type FigmaNodeProps from '../../../data/FigmaNodeProps.js'
@@ -16,14 +16,14 @@ export default async function createStorybookStory(props: CreateStorybookStoryPr
   const { isComponentVariant } = getIsComponentVariant({ figmaNode: props.figmaNode })
   if (isComponentVariant) return
   const childNameUpper = genComponentName({ name: props.figmaNode.name }).componentName
-  // const { figmaData: images } = await figmaApiFetchApi({
-  //   url: `images/${props.globalData.userOptions.figmaFileId}?ids=${props.figmaNode.id}&format=svg`,
-  //   personalAccessToken: props.globalData.userOptions.personalAccessToken,
-  // })
+  const { figmaData: images } = await figmaApiFetchApi({
+    url: `images/${props.globalData.userOptions.figmaFileId}?ids=${props.figmaNode.id}&format=svg`,
+    personalAccessToken: props.globalData.userOptions.personalAccessToken,
+  })
   const titlePrefix = props.globalData.userOptions.storyTitlePrefix
     ? `${props.globalData.userOptions.storyTitlePrefix}/`
     : ''
-  // const [imageUrl] = Object.values(images.images)
+  const [imageUrl] = Object.values(images.images)
   const storyFilePath = `${props.componentOutputDir}/${childNameUpper}/stories/${childNameUpper}.stories.tsx`
   const storyFileContent = `//https://storybook.js.org/docs/react/writing-docs/docs-page
     import React from 'react'
@@ -44,7 +44,7 @@ export default async function createStorybookStory(props: CreateStorybookStoryPr
               assets={[
                 {
                   width: 0,
-                  url: '',
+                  url: '${imageUrl}',
                 },
               ]}
             />
