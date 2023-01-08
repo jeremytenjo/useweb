@@ -1,4 +1,4 @@
-import React, { forwardRef } from 'react'
+import React, { forwardRef, useEffect } from 'react'
 import Box from '@mui/material/Box'
 // http://localhost:6006/?path=/story/api-tiktok-watermark-remover--test
 import { FormProvider, useForm, useFormContext } from 'react-hook-form'
@@ -9,6 +9,7 @@ export type FormProps = {
   defaultValues?: object
   sx?: object
   resetOnSubmission?: boolean
+  onChange?: (props: { values: any; changedValue: string }) => any
 }
 
 /**
@@ -18,7 +19,14 @@ export type FormProps = {
  */
 const Form = forwardRef(
   (
-    { children, onSubmit, defaultValues = {}, sx = {}, resetOnSubmission }: FormProps,
+    {
+      children,
+      onSubmit,
+      defaultValues = {},
+      sx = {},
+      resetOnSubmission,
+      onChange,
+    }: FormProps,
     ref,
   ) => {
     const methods = useForm({ defaultValues })
@@ -30,6 +38,7 @@ const Form = forwardRef(
           ref={ref}
           sx={sx}
           resetOnSubmission={resetOnSubmission}
+          onChange={onChange}
         >
           {children}
         </FormElement>
@@ -39,13 +48,23 @@ const Form = forwardRef(
 )
 
 const FormElement = forwardRef(
-  ({ children, onSubmit, sx, resetOnSubmission }: FormProps, ref) => {
-    const { handleSubmit, register, reset } = useFormContext()
+  ({ children, onSubmit, sx, resetOnSubmission, onChange }: FormProps, ref) => {
+    const { handleSubmit, register, reset, watch } = useFormContext()
 
     const handleSumbit = (props) => {
       resetOnSubmission && reset()
       onSubmit(props)
     }
+
+    useEffect(() => {
+      const subscription = watch((value, { name }) => {
+        onChange && onChange({ values: value, changedValue: name as string })
+      })
+
+      return () => {
+        subscription.unsubscribe()
+      }
+    }, [watch, onChange])
 
     return (
       <Box component='form' ref={ref} onSubmit={handleSubmit(handleSumbit)} sx={sx}>

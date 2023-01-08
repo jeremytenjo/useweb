@@ -43,7 +43,11 @@ const Template = () => {
 
   return (
     <>
-      <Form onSubmit={onSubmit} sx={{ display: 'grid', gap: 2, width: '400px' }}>
+      <Form
+        onSubmit={onSubmit}
+        sx={{ display: 'grid', gap: 2, width: '400px' }}
+        onChange={(props) => console.log(props)}
+      >
         <TextField name='test-textfield' />
         <Textarea name='test-Textarea' />
         <Select label='Season' name='selected_season' options={options} />
