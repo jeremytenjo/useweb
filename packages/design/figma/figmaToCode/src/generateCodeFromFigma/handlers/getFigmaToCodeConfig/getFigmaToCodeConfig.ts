@@ -23,6 +23,7 @@ export type FigmaToCodeConfigProps = {
   prettierConfig?: object
   filterRootFigmaNodes?: (props: { figmaNode: FigmaNodeProps }) => boolean
   disableCommonComponentsCreation?: boolean
+  onlyCreatePages?: boolean
 }
 
 export type GetFigmaToCodeConfigProps = {
