@@ -17,7 +17,7 @@ export const LibraryComponent = {
           assets={[
             {
               width: 0,
-              url: "",
+              url: "https://figma-alpha-api.s3.us-west-2.amazonaws.com/images/f4e9ff63-3c90-4b8d-8278-63a305461eff",
             },
           ]}
         />

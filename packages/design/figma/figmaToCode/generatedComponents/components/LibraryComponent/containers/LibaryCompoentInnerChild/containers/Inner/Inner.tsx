@@ -44,7 +44,6 @@ const HolaText = () => {
         color: 'rgba(255, 255, 255, 1)',
         fontWeight: 400,
         fontSize: 14,
-        fontFamily: 'Inter',
         lineHeight: '14px',
         textAlign: 'left',
       }}

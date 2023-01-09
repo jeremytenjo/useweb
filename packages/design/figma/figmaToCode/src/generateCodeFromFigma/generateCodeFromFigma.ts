@@ -7,7 +7,9 @@ import figmaApi from './handlers/figmaApi/figmaApi.js'
 import generatePageComponents from './handlers/generatePageComponents/generatePageComponents.js'
 import generateCommonComponents from './handlers/generateCommonComponents/generateCommonComponents.js'
 import getAllComponentsInPage from './handlers/getAllComponentsInPage/getAllComponentsInPage.js'
-import getCommandLineArgs from './handlers/getCommandLineArgs/getCommandLineArgs.js'
+import getCommandLineArgs, {
+  type CommandLineArgsProps,
+} from './handlers/getCommandLineArgs/getCommandLineArgs.js'
 import { type FigmaToCodeConfigProps } from './handlers/getFigmaToCodeConfig/getFigmaToCodeConfig.js'
 import getFigmaToCodeConfig from './handlers/getFigmaToCodeConfig/getFigmaToCodeConfig.js'
 
@@ -20,6 +22,7 @@ export type GlobalDataProps = {
   allComponentsInFigmaPage: FigmaNodeProps[]
   allFigmaNodes: FigmaNodeProps[]
   figmaProjectData: any
+  cliArgs: CommandLineArgsProps
 }
 
 export default async function generateCodeFromFigma(
@@ -58,6 +61,7 @@ export default async function generateCodeFromFigma(
   }
 
   const globalData: GlobalDataProps = {
+    cliArgs,
     userOptions,
     rootFigmaNode: rootFigmaApiResult.figmaNode,
     figmaFileUrl: `https://www.figma.com/file/${
