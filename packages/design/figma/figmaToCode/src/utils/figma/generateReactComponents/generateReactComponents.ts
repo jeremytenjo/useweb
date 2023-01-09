@@ -289,7 +289,7 @@ const createComponentFile = async (props: GeneratePageProps) => {
   if ((isContainerWithChildren || isIcon || isImage) && genFile) {
     if (
       props.globalData.allComponentsInFigmaPage.length === 1 &&
-      !global.createdReactComponents.length
+      global.createdReactComponents.length === 0
     ) {
       shell(`open ${componentFilePath}`)
     }
