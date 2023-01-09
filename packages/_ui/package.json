@@ -15,7 +15,7 @@
     "deploy:with-ui-theme-update": "node --experimental-json-modules --loader ts-node/esm ./scripts/deployUi/run.ts && npm run updateRootUsewebDeps"
   },
   "peerDependencies": {
-    "@useweb/ui-theme": "2.50.0",
+    "@useweb/ui-theme": "2.51.0",
     "@emotion/react": "^11.0.0",
     "@emotion/styled": "^11.0.0",
     "@mui/material": "5.10.1",
