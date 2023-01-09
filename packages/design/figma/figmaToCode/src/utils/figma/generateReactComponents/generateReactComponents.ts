@@ -231,9 +231,7 @@ const createComponentFile = async (props: GeneratePageProps) => {
     }'
     ${childrenComponents.npmPackageImports}
     ${UsewebComponentWrapper.componentStates.imports}
-  
     ${childrenComponents.localParentImports}
-    
     ${childrenComponents.localChildImports}
 
     export type ${componentNameUpper}Props = any
