@@ -32,10 +32,10 @@ export default async function createStorybookStory(props: CreateStorybookStoryPr
     import ${childNameUpper}Component from '../${childNameUpper}'
     
     export default {
-      title: '${titlePrefix}${props.storyFolder}',
+      title: '${titlePrefix}${props.storyFolder}/${childNameUpper}',
     }
     
-    export const ${childNameUpper} = {
+    export const Default = {
       render: () => {
         return (
           <>
