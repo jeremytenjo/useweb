@@ -3,6 +3,8 @@ import UsewebBox from '@useweb/ui/Box'
 
 import YoutubeIconIcon from '../../../../icons/YoutubeIcon/YoutubeIcon'
 
+export type SocialIconProps = any
+
 export default function SocialIcon() {
   return (
     <Wrapper>

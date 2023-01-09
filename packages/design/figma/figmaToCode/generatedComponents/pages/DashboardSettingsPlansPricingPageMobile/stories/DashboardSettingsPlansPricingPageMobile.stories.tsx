@@ -5,10 +5,10 @@ import PixelPerfect from "@useweb/pixel-perfect";
 import DashboardSettingsPlansPricingPageMobileComponent from "../DashboardSettingsPlansPricingPageMobile";
 
 export default {
-  title: "design/FigmaToCode/pages",
+  title: "design/FigmaToCode/pages/DashboardSettingsPlansPricingPageMobile",
 };
 
-export const DashboardSettingsPlansPricingPageMobile = {
+export const Default = {
   render: () => {
     return (
       <>
@@ -17,7 +17,7 @@ export const DashboardSettingsPlansPricingPageMobile = {
           assets={[
             {
               width: 0,
-              url: "",
+              url: "https://figma-alpha-api.s3.us-west-2.amazonaws.com/images/d86cddc9-d703-4d84-8320-20ed52794e37",
             },
           ]}
         />

@@ -1,6 +1,8 @@
 import React from 'react'
 import UsewebBox from '@useweb/ui/Box'
 
+export type ThemeProps = any
+
 export default function Theme() {
   return (
     <Wrapper>

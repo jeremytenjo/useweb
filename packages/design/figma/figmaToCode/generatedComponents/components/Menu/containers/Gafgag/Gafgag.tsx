@@ -3,6 +3,8 @@ import UsewebBox from '@useweb/ui/Box'
 
 import IconLabel from './containers/IconLabel/IconLabel'
 
+export type GafgagProps = any
+
 export default function Gafgag() {
   return (
     <Wrapper>

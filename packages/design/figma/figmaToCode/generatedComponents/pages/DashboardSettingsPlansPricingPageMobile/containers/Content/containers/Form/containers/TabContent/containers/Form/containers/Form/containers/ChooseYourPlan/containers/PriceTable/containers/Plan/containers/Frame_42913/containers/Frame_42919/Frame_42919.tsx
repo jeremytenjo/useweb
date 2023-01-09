@@ -4,6 +4,8 @@ import UsewebText from '@useweb/ui/Text'
 
 import Frame_42918 from './containers/Frame_42918/Frame_42918'
 
+export type Frame_42919Props = any
+
 export default function Frame_42919() {
   return (
     <Wrapper>
@@ -41,7 +43,6 @@ const ForMostBusinessesText = () => {
         color: 'rgba(60, 67, 83, 1)',
         fontWeight: 400,
         fontSize: 14,
-        fontFamily: 'Poppins',
         lineHeight: '20.78873062133789px',
         textAlign: 'left',
       }}

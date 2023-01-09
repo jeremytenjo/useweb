@@ -2,6 +2,8 @@ import React from 'react'
 import UsewebBox from '@useweb/ui/Box'
 import UsewebText from '@useweb/ui/Text'
 
+export type HeaderProps = any
+
 export default function Header() {
   return (
     <Wrapper>
@@ -36,7 +38,6 @@ const YouAreCurrentlyOnTheText = () => {
         color: 'rgba(255, 255, 255, 1)',
         fontWeight: 700,
         fontSize: 15,
-        fontFamily: 'Poppins',
         lineHeight: '11.635760307312012px',
         textAlign: 'left',
       }}

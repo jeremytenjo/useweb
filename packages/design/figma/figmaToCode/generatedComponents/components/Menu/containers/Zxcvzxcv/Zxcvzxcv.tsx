@@ -3,6 +3,8 @@ import UsewebBox from '@useweb/ui/Box'
 
 import IconLabel from './containers/IconLabel/IconLabel'
 
+export type ZxcvzxcvProps = any
+
 export default function Zxcvzxcv() {
   return (
     <Wrapper>

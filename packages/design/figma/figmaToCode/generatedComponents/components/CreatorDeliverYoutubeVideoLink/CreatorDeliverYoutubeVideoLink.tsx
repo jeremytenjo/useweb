@@ -4,6 +4,8 @@ import UsewebText from '@useweb/ui/Text'
 
 import PlaceOrderIcon from './containers/PlaceOrderIcon/PlaceOrderIcon'
 
+export type CreatorDeliverYoutubeVideoLinkProps = any
+
 export default function CreatorDeliverYoutubeVideoLink() {
   return (
     <Wrapper>
@@ -43,7 +45,6 @@ const SendYouTubeVideoUrlText = () => {
         color: 'rgba(94, 94, 94, 1)',
         fontWeight: 700,
         fontSize: 16,
-        fontFamily: 'Inter',
         lineHeight: '19.363636016845703px',
         textAlign: 'center',
       }}
@@ -59,7 +60,6 @@ const Mar_31_2_03PmText = () => {
         color: 'rgba(94, 94, 94, 1)',
         fontWeight: 400,
         fontSize: 14,
-        fontFamily: 'Inter',
         lineHeight: '16.94318199157715px',
         textAlign: 'center',
       }}

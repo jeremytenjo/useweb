@@ -8,6 +8,8 @@ import VectorIcon3 from '../../../../../../../../../../../../icons/Vector/Vector
 import VectorIcon4 from '../../../../../../../../../../../../icons/Vector/Vector'
 import VectorIcon5 from '../../../../../../../../../../../../icons/Vector/Vector'
 
+export type GiftProps = any
+
 export default function Gift() {
   return (
     <Wrapper>

@@ -5,10 +5,10 @@ import PixelPerfect from "@useweb/pixel-perfect";
 import AboutPageComponent from "../AboutPage";
 
 export default {
-  title: "design/FigmaToCode/pages",
+  title: "design/FigmaToCode/pages/AboutPage",
 };
 
-export const AboutPage = {
+export const Default = {
   render: () => {
     return (
       <>
@@ -17,7 +17,7 @@ export const AboutPage = {
           assets={[
             {
               width: 0,
-              url: "",
+              url: "https://figma-alpha-api.s3.us-west-2.amazonaws.com/images/09253528-7d10-4193-adff-e79d2d8b2071",
             },
           ]}
         />

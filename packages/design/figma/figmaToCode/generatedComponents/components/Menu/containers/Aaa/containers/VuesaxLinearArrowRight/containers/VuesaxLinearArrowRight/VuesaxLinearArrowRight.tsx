@@ -3,6 +3,8 @@ import UsewebBox from '@useweb/ui/Box'
 
 import ArrowRight from './containers/ArrowRight/ArrowRight'
 
+export type VuesaxLinearArrowRightProps = any
+
 export default function VuesaxLinearArrowRight() {
   return (
     <Wrapper>

@@ -4,6 +4,8 @@ import UsewebBox from '@useweb/ui/Box'
 import Frame_239229 from './containers/Frame_239229/Frame_239229'
 import Links from './containers/Links/Links'
 
+export type TopProps = any
+
 export default function Top() {
   return (
     <Wrapper>

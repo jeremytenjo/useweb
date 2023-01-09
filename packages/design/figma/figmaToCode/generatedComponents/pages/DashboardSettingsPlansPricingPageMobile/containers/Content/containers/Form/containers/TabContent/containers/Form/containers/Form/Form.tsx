@@ -4,6 +4,8 @@ import UsewebForm from '@useweb/ui/Form'
 import Header from './containers/Header/Header'
 import ChooseYourPlan from './containers/ChooseYourPlan/ChooseYourPlan'
 
+export type FormProps = any
+
 export default function Form() {
   return (
     <Wrapper>

@@ -5,10 +5,10 @@ import PixelPerfect from "@useweb/pixel-perfect";
 import ThemeComponent from "../Theme";
 
 export default {
-  title: "design/FigmaToCode/pages",
+  title: "design/FigmaToCode/pages/Theme",
 };
 
-export const Theme = {
+export const Default = {
   render: () => {
     return (
       <>
@@ -17,7 +17,7 @@ export const Theme = {
           assets={[
             {
               width: 0,
-              url: "",
+              url: "https://figma-alpha-api.s3.us-west-2.amazonaws.com/images/14eba877-c529-4aab-b1b9-6f5a7c909321",
             },
           ]}
         />

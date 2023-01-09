@@ -4,6 +4,8 @@ import UsewebText from '@useweb/ui/Text'
 
 import CaretDownIcon from '../../../../icons/CaretDown/CaretDown'
 
+export type VehiclesDropdownProps = any
+
 export default function VehiclesDropdown() {
   return (
     <Wrapper>
@@ -53,7 +55,6 @@ const VehiclesText = () => {
         color: 'rgba(0, 0, 0, 1)',
         fontWeight: 400,
         fontSize: 13,
-        fontFamily: 'Inter',
         lineHeight: '20px',
         textAlign: 'left',
       }}

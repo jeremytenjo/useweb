@@ -1,12 +1,12 @@
 import React from 'react'
 import UsewebBox from '@useweb/ui/Box'
 
-import VuesaxLinearGift0 from './containers/VuesaxLinearGift/VuesaxLinearGift'
+export type VuesaxLinearGiftProps = any
 
 export default function VuesaxLinearGift() {
   return (
     <Wrapper>
-      <VuesaxLinearGift0 />
+      <VuesaxLinearGift />
     </Wrapper>
   )
 }

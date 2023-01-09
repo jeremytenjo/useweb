@@ -2,6 +2,8 @@ import React from 'react'
 import UsewebBox from '@useweb/ui/Box'
 import UsewebText from '@useweb/ui/Text'
 
+export type TabProps = any
+
 export default function Tab() {
   return (
     <Wrapper>
@@ -36,7 +38,6 @@ const Tab0Text = () => {
         color: 'rgba(94, 94, 94, 1)',
         fontWeight: 700,
         fontSize: 16,
-        fontFamily: 'Inter',
         lineHeight: '19.363636016845703px',
         textAlign: 'center',
       }}

@@ -2,6 +2,8 @@ import React from 'react'
 import UsewebBox from '@useweb/ui/Box'
 import UsewebDivider from '@useweb/ui/Divider'
 
+export type DividerProps = any
+
 export default function Divider() {
   return (
     <Wrapper>

@@ -2,6 +2,8 @@ import React from 'react'
 import UsewebBox from '@useweb/ui/Box'
 import UsewebText from '@useweb/ui/Text'
 
+export type LabelProps = any
+
 export default function Label() {
   return (
     <Wrapper>
@@ -43,7 +45,6 @@ const EmailText = () => {
         color: 'rgba(41, 41, 41, 1)',
         fontWeight: 100,
         fontSize: 16,
-        fontFamily: 'Inter',
         lineHeight: '16px',
         textAlign: 'left',
       }}
@@ -59,7 +60,6 @@ const MandatoryText = () => {
         color: 'rgba(12, 8, 8, 1)',
         fontWeight: 100,
         fontSize: 14,
-        fontFamily: 'Inter',
         lineHeight: '14px',
         textAlign: 'left',
       }}

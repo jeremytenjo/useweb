@@ -4,6 +4,8 @@ import UsewebText from '@useweb/ui/Text'
 
 import CloseButtonIcon from '../../../../../../icons/CloseButton/CloseButton'
 
+export type HeaderProps = any
+
 export default function Header() {
   return (
     <Wrapper>
@@ -58,7 +60,6 @@ const WhatSOnYourMindText = () => {
         color: 'rgba(26, 32, 44, 1)',
         fontWeight: 700,
         fontSize: 20,
-        fontFamily: 'Roboto',
         lineHeight: '20px',
         textAlign: 'center',
       }}

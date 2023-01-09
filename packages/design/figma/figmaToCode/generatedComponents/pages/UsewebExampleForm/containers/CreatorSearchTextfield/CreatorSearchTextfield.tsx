@@ -3,6 +3,8 @@ import UsewebBox from '@useweb/ui/Box'
 
 import CreatorQuery from './containers/CreatorQuery/CreatorQuery'
 
+export type CreatorSearchTextfieldProps = any
+
 export default function CreatorSearchTextfield() {
   return (
     <Wrapper>

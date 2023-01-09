@@ -2,13 +2,14 @@ import React from 'react'
 import UsewebBox from '@useweb/ui/Box'
 
 import Row from './containers/Row/Row'
-import Row1 from './containers/Row/Row'
+
+export type CreatorListProps = any
 
 export default function CreatorList() {
   return (
     <Wrapper>
       <Row />
-      <Row1 />
+      <Row />
     </Wrapper>
   )
 }

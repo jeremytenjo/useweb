@@ -4,6 +4,8 @@ import UsewebText from '@useweb/ui/Text'
 
 import CloseButtonIcon from '../../../../icons/CloseButton/CloseButton'
 
+export type HeaderProps = any
+
 export default function Header() {
   return (
     <Wrapper>
@@ -45,7 +47,6 @@ const TitleText = () => {
         color: 'rgba(4, 15, 5, 1)',
         fontWeight: 600,
         fontSize: 16,
-        fontFamily: 'Inter',
         lineHeight: '19.363636016845703px',
         textAlign: 'left',
       }}

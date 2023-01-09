@@ -5,6 +5,8 @@ import Header from './containers/Header/Header'
 import Labels from './containers/Labels/Labels'
 import Footer from './containers/Footer/Footer'
 
+export type FeedbackProps = any
+
 export default function Feedback() {
   return (
     <Wrapper>

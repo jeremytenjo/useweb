@@ -4,6 +4,8 @@ import UsewebBox from '@useweb/ui/Box'
 import Frame_177 from './containers/Frame_177/Frame_177'
 import Frame_191 from './containers/Frame_191/Frame_191'
 
+export type Frame_192Props = any
+
 export default function Frame_192() {
   return (
     <Wrapper>

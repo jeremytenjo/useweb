@@ -4,6 +4,8 @@ import UsewebBox from '@useweb/ui/Box'
 import Label from './containers/Label/Label'
 import Placeholder from './containers/Placeholder/Placeholder'
 
+export type EmailProps = any
+
 export default function Email() {
   return (
     <Wrapper>

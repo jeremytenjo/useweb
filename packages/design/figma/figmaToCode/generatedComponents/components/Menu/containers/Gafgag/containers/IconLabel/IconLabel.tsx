@@ -2,6 +2,8 @@ import React from 'react'
 import UsewebBox from '@useweb/ui/Box'
 import UsewebText from '@useweb/ui/Text'
 
+export type IconLabelProps = any
+
 export default function IconLabel() {
   return (
     <Wrapper>
@@ -38,7 +40,6 @@ const MenuItemText = () => {
         color: 'rgba(120, 77, 199, 1)',
         fontWeight: 100,
         fontSize: 14,
-        fontFamily: 'Inter',
         lineHeight: '14px',
         textAlign: 'left',
       }}

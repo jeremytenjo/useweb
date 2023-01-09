@@ -2,6 +2,8 @@ import React from 'react'
 import UsewebBox from '@useweb/ui/Box'
 import UsewebText from '@useweb/ui/Text'
 
+export type NavigationProps = any
+
 export default function Navigation() {
   return (
     <Wrapper>
@@ -43,7 +45,6 @@ const HomeText = () => {
         color: 'rgba(255, 255, 255, 1)',
         fontWeight: 500,
         fontSize: 16,
-        fontFamily: 'Poppins',
         lineHeight: '24px',
         textAlign: 'center',
       }}
@@ -59,7 +60,6 @@ const PagesText = () => {
         color: 'rgba(255, 255, 255, 1)',
         fontWeight: 500,
         fontSize: 16,
-        fontFamily: 'Poppins',
         lineHeight: '24px',
         textAlign: 'center',
       }}
@@ -75,7 +75,6 @@ const Home2Text2 = () => {
         color: 'rgba(255, 255, 255, 1)',
         fontWeight: 500,
         fontSize: 16,
-        fontFamily: 'Poppins',
         lineHeight: '24px',
         textAlign: 'center',
       }}
@@ -91,7 +90,6 @@ const LandingsText = () => {
         color: 'rgba(255, 255, 255, 1)',
         fontWeight: 500,
         fontSize: 16,
-        fontFamily: 'Poppins',
         lineHeight: '24px',
         textAlign: 'center',
       }}
@@ -107,7 +105,6 @@ const DocsText = () => {
         color: 'rgba(255, 255, 255, 1)',
         fontWeight: 500,
         fontSize: 16,
-        fontFamily: 'Poppins',
         lineHeight: '24px',
         textAlign: 'center',
       }}

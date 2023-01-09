@@ -3,6 +3,8 @@ import UsewebLink from '@useweb/ui/Link'
 
 import NotificationsIcon from '../../../../icons/Notifications/Notifications'
 
+export type NotificatonsLinkProps = any
+
 export default function NotificatonsLink() {
   return (
     <Wrapper>

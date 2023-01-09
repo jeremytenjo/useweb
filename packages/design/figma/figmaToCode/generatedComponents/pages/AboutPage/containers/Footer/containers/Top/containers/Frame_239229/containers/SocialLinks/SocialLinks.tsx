@@ -6,6 +6,8 @@ import TwitterIcon from '../../../../../../../../../../icons/Twitter/Twitter'
 import InstagramIcon from '../../../../../../../../../../icons/Instagram/Instagram'
 import DiscordIcon from '../../../../../../../../../../icons/Discord/Discord'
 
+export type SocialLinksProps = any
+
 export default function SocialLinks() {
   return (
     <Wrapper>

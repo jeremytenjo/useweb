@@ -5,6 +5,8 @@ import Header from './containers/Header/Header'
 import Cta from './containers/Cta/Cta'
 import Included from './containers/Included/Included'
 
+export type PlanProps = any
+
 export default function Plan() {
   return (
     <Wrapper>

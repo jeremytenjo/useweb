@@ -2,6 +2,8 @@ import React from 'react'
 import UsewebBox from '@useweb/ui/Box'
 import UsewebText from '@useweb/ui/Text'
 
+export type NameCompanyProps = any
+
 export default function NameCompany() {
   return (
     <Wrapper>
@@ -37,7 +39,6 @@ const EstherHillsText = () => {
         color: 'rgba(24, 45, 153, 1)',
         fontWeight: 800,
         fontSize: 20,
-        fontFamily: 'Poppins',
         lineHeight: '30px',
         textAlign: 'left',
       }}

@@ -4,6 +4,8 @@ import UsewebSelect from '@useweb/ui/Select'
 
 import RightCarotIcon from '../../icons/RightCarot/RightCarot'
 
+export type DropdownProps = any
+
 export default function Dropdown() {
   return (
     <Wrapper>

@@ -5,10 +5,10 @@ import PixelPerfect from "@useweb/pixel-perfect";
 import ComponentChildrenComponentInstanceComponent from "../ComponentChildrenComponentInstance";
 
 export default {
-  title: "design/FigmaToCode/lib/components",
+  title: "design/FigmaToCode/lib/components/ComponentChildrenComponentInstance",
 };
 
-export const ComponentChildrenComponentInstance = {
+export const Default = {
   render: () => {
     return (
       <>
@@ -17,7 +17,7 @@ export const ComponentChildrenComponentInstance = {
           assets={[
             {
               width: 0,
-              url: "",
+              url: "https://figma-alpha-api.s3.us-west-2.amazonaws.com/images/60d3a7c4-fb77-42c9-b15d-361693371672",
             },
           ]}
         />

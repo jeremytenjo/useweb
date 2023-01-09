@@ -4,6 +4,8 @@ import UsewebImage from '@useweb/ui/Image'
 
 import Info from './containers/Info/Info'
 
+export type AboutHeroProps = any
+
 export default function AboutHero() {
   return (
     <Wrapper>
@@ -43,7 +45,7 @@ const Image = () => {
       }}
     >
       <UsewebImage
-        src='https://s3-alpha-sig.figma.com/img/6f4a/6777/04a70c81280e6534e9f16c6951a7d9d9?Expires=1673827200&Signature=UaA36FG20wtKJgQFMsOovdWtToov~MulfViEA9xBG7wUTycFUBRFnClNjIxPFo4dbde813QDAz~f6LmHFfNxUXSPrDNhIajJ9gpNQBybZ2PYvYxKKkuLisIQFbWkx0YmaXVtm3BpIqqGESnYIBFKPICuskmCeRCCAYe8ahjhEscOuapVoLWt6~5-qklkl3wAsTVx-TvPwlv08lv-q7m895SY04tb5XwmHiBHnMFaUJ3KElNVm8KToB3cOT9NlhES6qeEtbLtaWGG~BbzJg8GBA7q6HJ26Tm4oQVTfEsaJ5A8W4eFQwT7rO7soRUuTsvz2UF~jO7AE4AMbsoG2k8PXA__&Key-Pair-Id=APKAQ4GOSFWCVNEHN3O4'
+        src='https://s3-alpha-sig.figma.com/img/6f4a/6777/04a70c81280e6534e9f16c6951a7d9d9?Expires=1674432000&Signature=FYYaLymUz19TPvE2~vhBATN8Dck8H83CC4jCGL8RwCRglN1x-mYD2Wau46p-ucHZ6Fp7vr6YPAG9Lk8pGC8BNn1APn6vUEQqaJAn3Q2gAYvDp8w5drL9zBsLNCCR2gN~cnegfqn5GFcfaO5RzNR5kN30zKQF8BWWmqI1Y88TimKMqUE3yDD049UBpEQ~yr9NwFjZDo6PzgOrwO2jt58SO2ifUHuthAmhmpnMIXOckPDiWgy69L~bxCbK6vmOI3uJd3Bo0Plfigr--cCmSZi1ltM9M1~nnwhaZ~taMJ0UN7SBTDoKsQgTHFF0TqL58tKV4HcT8n2mxcpCWLHFWjNEIA__&Key-Pair-Id=APKAQ4GOSFWCVNEHN3O4'
         width={740}
         height={571}
         alt='Image'

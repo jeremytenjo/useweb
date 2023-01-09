@@ -3,6 +3,8 @@ import UsewebForm from '@useweb/ui/Form'
 import UsewebTextField from '@useweb/ui/TextField'
 import UsewebSelect from '@useweb/ui/Select'
 
+export type UsewebExampleFormProps = any
+
 export default function UsewebExampleForm() {
   return (
     <Wrapper>

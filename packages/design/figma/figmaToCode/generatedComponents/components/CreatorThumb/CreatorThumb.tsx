@@ -4,6 +4,8 @@ import UsewebBox from '@useweb/ui/Box'
 import Header from './containers/Header/Header'
 import Content from './containers/Content/Content'
 
+export type CreatorThumbProps = any
+
 export default function CreatorThumb() {
   return (
     <Wrapper>

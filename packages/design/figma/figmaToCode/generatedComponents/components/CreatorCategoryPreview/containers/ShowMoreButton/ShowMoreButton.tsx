@@ -2,6 +2,8 @@ import React from 'react'
 import UsewebButton from '@useweb/ui/Button'
 import UsewebText from '@useweb/ui/Text'
 
+export type ShowMoreButtonProps = any
+
 export default function ShowMoreButton() {
   return (
     <Wrapper>
@@ -45,7 +47,6 @@ const ShowMoreGamingCreatoText = () => {
         color: 'rgba(0, 136, 55, 1)',
         fontWeight: 700,
         fontSize: 14,
-        fontFamily: 'Poppins',
         lineHeight: '21px',
         textAlign: 'center',
       }}

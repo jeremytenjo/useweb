@@ -2,6 +2,8 @@ import React from 'react'
 import UsewebBox from '@useweb/ui/Box'
 import UsewebTextField from '@useweb/ui/TextField'
 
+export type TextareaProps = any
+
 export default function Textarea() {
   return (
     <Wrapper>

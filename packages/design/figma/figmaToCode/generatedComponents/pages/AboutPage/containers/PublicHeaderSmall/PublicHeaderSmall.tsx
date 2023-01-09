@@ -4,6 +4,8 @@ import UsewebBox from '@useweb/ui/Box'
 import BrickBackground from './containers/BrickBackground/BrickBackground'
 import PublicHeaderDesktopLoggedin from './containers/PublicHeaderDesktopLoggedin/PublicHeaderDesktopLoggedin'
 
+export type PublicHeaderSmallProps = any
+
 export default function PublicHeaderSmall() {
   return (
     <Wrapper>

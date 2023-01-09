@@ -3,6 +3,8 @@ import UsewebBox from '@useweb/ui/Box'
 
 import HolaHola from './containers/HolaHola/HolaHola'
 
+export type AsdfasdfProps = any
+
 export default function Asdfasdf() {
   return (
     <Wrapper>

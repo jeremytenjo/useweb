@@ -4,6 +4,8 @@ import UsewebImage from '@useweb/ui/Image'
 
 import FrameWithImage from './containers/FrameWithImage/FrameWithImage'
 
+export type RectangesProps = any
+
 export default function Rectanges() {
   return (
     <Wrapper>
@@ -56,7 +58,7 @@ const ReactangleImage = () => {
       }}
     >
       <UsewebImage
-        src='https://s3-alpha-sig.figma.com/img/0cc3/8b65/7eef3b04ece586b2b549f56c820843ab?Expires=1673827200&Signature=CFBebNzOLkqXkXhEJjE7WxRT5vhFPKctLQWE7e2aZ2ks--wBYHuHFifkozUP77bFaptenwgn~qWOAIPgP7dpXmgmCbRN~iD-hiWx28rbYgAx~7Y7wxi-pQ16Va6loyev2T5uahPllMYaX9yyP2SeWAMHwd1Fj4p7M6ErVeMVaQp5mFXx40RGk-TUGFBlQT58UkNDIXx8z7ZtZRA8VNG6NnPALkGjX1-gumvduqyyMeJUHlmI~1q2Z1iyZ0VwDabWToBvQAPh3mq30t6aBOJ0sbCp9qJ6ElySVw3GXc7q8Lt-nVI1EK3IusbWZpM2o5MC0XcsRp37AfAt13~SHceFjQ__&Key-Pair-Id=APKAQ4GOSFWCVNEHN3O4'
+        src='https://s3-alpha-sig.figma.com/img/0cc3/8b65/7eef3b04ece586b2b549f56c820843ab?Expires=1674432000&Signature=g2Vr2-1cNt-YHQMt18DyneG-OxTA9FAQUI2UOYPAYwZKjTqDyCVyn~ID95QoDujwF7n6KyXSv6rLa32JX7WtNSOYXHM~ubFq0Y5RviL5alzSwWhCUlRK1DHzhIK-6NDy2DfrNaMt7PZYP5PvQ468Bik~05AleJIUibtXO8Ow8DmiHmJS3UZokLL~wLY6t1gWoFs~OS5Lr25tMM7-8fLVRJZ1eB~CMnKfwW1EIkxeHCr~FPn4A8aLY~yrA22kFMjvvVHgUhZFT~FVlwNCy7ViWJ7e1-ADhH2jTbiQLY30QY4TtZQO5tB73pYVOY15q300LHnHqO5TjtdXU7SYvGzfCw__&Key-Pair-Id=APKAQ4GOSFWCVNEHN3O4'
         width={318}
         height={143}
         alt='ReactangleImage'

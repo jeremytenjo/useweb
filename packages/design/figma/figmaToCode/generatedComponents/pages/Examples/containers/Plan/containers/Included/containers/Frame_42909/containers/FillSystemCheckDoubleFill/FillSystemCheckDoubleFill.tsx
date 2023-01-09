@@ -3,6 +3,8 @@ import UsewebBox from '@useweb/ui/Box'
 
 import CheckwhiteIcon from '../../../../../../../../../../icons/Checkwhite/Checkwhite'
 
+export type FillSystemCheckDoubleFillProps = any
+
 export default function FillSystemCheckDoubleFill() {
   return (
     <Wrapper>

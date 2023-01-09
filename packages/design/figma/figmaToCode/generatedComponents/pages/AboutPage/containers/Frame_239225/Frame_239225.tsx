@@ -5,6 +5,8 @@ import AboutHero from './containers/AboutHero/AboutHero'
 import WhyLearrnExplainerCards from './containers/WhyLearrnExplainerCards/WhyLearrnExplainerCards'
 import Testimonial from './containers/Testimonial/Testimonial'
 
+export type Frame_239225Props = any
+
 export default function Frame_239225() {
   return (
     <Wrapper>

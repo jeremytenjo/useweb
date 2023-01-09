@@ -3,6 +3,8 @@ import UsewebBox from '@useweb/ui/Box'
 
 import Frame_239230 from './containers/Frame_239230/Frame_239230'
 
+export type TestimonialProps = any
+
 export default function Testimonial() {
   return (
     <Wrapper>

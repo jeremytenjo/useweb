@@ -3,6 +3,8 @@ import UsewebBox from '@useweb/ui/Box'
 
 import Center from './containers/Center/Center'
 
+export type IdeaProps = any
+
 export default function Idea() {
   return (
     <Wrapper>

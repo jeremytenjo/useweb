@@ -5,6 +5,8 @@ import UsewebSelect from '@useweb/ui/Select'
 
 import Form from './containers/Form/Form'
 
+export type ContentProps = any
+
 export default function Content() {
   return (
     <Wrapper>
@@ -46,7 +48,6 @@ const SettingsText = () => {
         color: 'rgba(255, 255, 255, 1)',
         fontWeight: 700,
         fontSize: 22,
-        fontFamily: 'Poppins',
         lineHeight: '33px',
         textAlign: 'left',
       }}

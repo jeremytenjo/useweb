@@ -3,6 +3,8 @@ import UsewebBox from '@useweb/ui/Box'
 
 import LabelEbf6ff from './containers/LabelEbf6ff/LabelEbf6ff'
 
+export type Blue2Props = any
+
 export default function Blue2() {
   return (
     <Wrapper>

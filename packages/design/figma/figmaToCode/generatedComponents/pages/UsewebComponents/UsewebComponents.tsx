@@ -15,6 +15,8 @@ import SettingsPagesTabs from './containers/SettingsPagesTabs/SettingsPagesTabs'
 import CarsDatePicker from './containers/CarsDatePicker/CarsDatePicker'
 import CarsAccordion from './containers/CarsAccordion/CarsAccordion'
 
+export type UsewebComponentsProps = any
+
 export default function UsewebComponents() {
   return (
     <Wrapper>
@@ -70,7 +72,6 @@ const HomePageLinkText = () => {
           color: 'rgba(0, 0, 0, 1)',
           fontWeight: 400,
           fontSize: 12,
-          fontFamily: 'Inter',
           lineHeight: '14.522727012634277px',
           textAlign: 'left',
         }}

@@ -4,6 +4,8 @@ import UsewebModal from '@useweb/ui/Modal'
 import Header from './containers/Header/Header'
 import Cta from './containers/Cta/Cta'
 
+export type CarsModalProps = any
+
 export default function CarsModal() {
   return (
     <Wrapper>

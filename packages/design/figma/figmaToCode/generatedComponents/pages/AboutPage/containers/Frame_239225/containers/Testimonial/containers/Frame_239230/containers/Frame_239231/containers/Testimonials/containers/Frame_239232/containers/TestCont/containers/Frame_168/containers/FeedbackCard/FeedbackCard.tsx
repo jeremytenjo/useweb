@@ -4,6 +4,8 @@ import UsewebText from '@useweb/ui/Text'
 
 import NameCompany from './containers/NameCompany/NameCompany'
 
+export type FeedbackCardProps = any
+
 export default function FeedbackCard() {
   return (
     <Wrapper>
@@ -47,7 +49,6 @@ const OmnisTotamMolestiaeDText = () => {
         color: 'rgba(32, 32, 32, 1)',
         fontWeight: 400,
         fontSize: 16,
-        fontFamily: 'Poppins',
         lineHeight: '26px',
         textAlign: 'left',
       }}

@@ -3,6 +3,8 @@ import UsewebBox from '@useweb/ui/Box'
 
 import BrickBackgroundIcon from '../../../../../../icons/BrickBackground/BrickBackground'
 
+export type BrickBackgroundProps = any
+
 export default function BrickBackground() {
   return (
     <Wrapper>

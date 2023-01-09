@@ -5,6 +5,8 @@ import UsewebButton from '@useweb/ui/Button'
 import Frame_239233 from './containers/Frame_239233/Frame_239233'
 import Frame_239232 from './containers/Frame_239232/Frame_239232'
 
+export type TestimonialsProps = any
+
 export default function Testimonials() {
   return (
     <Wrapper>

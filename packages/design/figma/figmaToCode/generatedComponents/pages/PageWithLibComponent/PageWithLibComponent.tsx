@@ -5,6 +5,8 @@ import LibraryComponent from '../../components/LibraryComponent/LibraryComponent
 
 import Asdfasdf from './containers/Asdfasdf/Asdfasdf'
 
+export type PageWithLibComponentProps = any
+
 export default function PageWithLibComponent() {
   return (
     <Wrapper>

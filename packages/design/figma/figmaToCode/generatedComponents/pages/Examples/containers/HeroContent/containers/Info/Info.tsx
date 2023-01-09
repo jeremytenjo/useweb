@@ -3,6 +3,8 @@ import UsewebBox from '@useweb/ui/Box'
 import UsewebText from '@useweb/ui/Text'
 import UsewebButton from '@useweb/ui/Button'
 
+export type InfoProps = any
+
 export default function Info() {
   return (
     <Wrapper>
@@ -40,7 +42,6 @@ const TitleText = () => {
         color: 'rgba(255, 255, 255, 1)',
         fontWeight: 100,
         fontSize: 60,
-        fontFamily: 'Inter',
         lineHeight: '68px',
         textAlign: 'left',
       }}
@@ -56,7 +57,6 @@ const DescriptionText = () => {
         color: 'rgba(255, 255, 255, 1)',
         fontWeight: 400,
         fontSize: 20,
-        fontFamily: 'Roboto',
         lineHeight: '27.200000762939453px',
         textAlign: 'left',
       }}

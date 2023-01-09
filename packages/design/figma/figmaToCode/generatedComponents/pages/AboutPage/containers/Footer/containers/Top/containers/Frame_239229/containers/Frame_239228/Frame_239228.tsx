@@ -4,6 +4,8 @@ import UsewebText from '@useweb/ui/Text'
 
 import Logo from './containers/Logo/Logo'
 
+export type Frame_239228Props = any
+
 export default function Frame_239228() {
   return (
     <Wrapper>
@@ -40,7 +42,6 @@ const BuildAModernAndCText = () => {
         color: 'rgba(255, 255, 255, 1)',
         fontWeight: 400,
         fontSize: 14,
-        fontFamily: 'Poppins',
         lineHeight: '28px',
         textAlign: 'left',
       }}

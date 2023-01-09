@@ -4,6 +4,8 @@ import UsewebText from '@useweb/ui/Text'
 
 import LogIn from '../LogIn/LogIn'
 
+export type ComponentChildrenComponentInstanceProps = any
+
 export default function ComponentChildrenComponentInstance() {
   return (
     <Wrapper>
@@ -38,7 +40,6 @@ const HelloText = () => {
         color: 'rgba(0, 0, 0, 1)',
         fontWeight: 400,
         fontSize: 12,
-        fontFamily: 'Inter',
         lineHeight: '12px',
         textAlign: 'left',
       }}

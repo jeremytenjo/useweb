@@ -2,6 +2,8 @@ import React from 'react'
 import UsewebLink from '@useweb/ui/Link'
 import UsewebText from '@useweb/ui/Text'
 
+export type ContainerLinkProps = any
+
 export default function ContainerLink() {
   return (
     <Wrapper>
@@ -46,7 +48,6 @@ const OpenContactPageText = () => {
         color: 'rgba(0, 136, 55, 1)',
         fontWeight: 700,
         fontSize: 13,
-        fontFamily: 'Inter',
         lineHeight: '15.732954025268555px',
         textAlign: 'center',
       }}

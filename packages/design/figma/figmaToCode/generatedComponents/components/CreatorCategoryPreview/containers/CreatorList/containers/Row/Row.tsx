@@ -3,6 +3,8 @@ import UsewebBox from '@useweb/ui/Box'
 
 import CreatorThumb from '../../../../../CreatorThumb/CreatorThumb'
 
+export type RowProps = any
+
 export default function Row() {
   return (
     <Wrapper>

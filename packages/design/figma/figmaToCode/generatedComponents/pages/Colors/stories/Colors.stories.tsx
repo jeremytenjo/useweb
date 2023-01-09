@@ -5,10 +5,10 @@ import PixelPerfect from "@useweb/pixel-perfect";
 import ColorsComponent from "../Colors";
 
 export default {
-  title: "design/FigmaToCode/pages",
+  title: "design/FigmaToCode/pages/Colors",
 };
 
-export const Colors = {
+export const Default = {
   render: () => {
     return (
       <>
@@ -17,7 +17,7 @@ export const Colors = {
           assets={[
             {
               width: 0,
-              url: "",
+              url: "https://figma-alpha-api.s3.us-west-2.amazonaws.com/images/fc39dc00-a47a-4124-96fa-32f83fcc1b56",
             },
           ]}
         />

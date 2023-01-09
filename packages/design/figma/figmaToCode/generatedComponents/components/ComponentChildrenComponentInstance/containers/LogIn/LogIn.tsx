@@ -4,6 +4,8 @@ import UsewebText from '@useweb/ui/Text'
 
 import Form from './containers/Form/Form'
 
+export type LogInProps = any
+
 export default function LogIn() {
   return (
     <Wrapper>
@@ -46,7 +48,6 @@ const LogIn0Text = () => {
         color: 'rgba(41, 41, 41, 1)',
         fontWeight: 700,
         fontSize: 22,
-        fontFamily: 'Inter',
         lineHeight: '22px',
         textAlign: 'left',
       }}

@@ -5,10 +5,10 @@ import PixelPerfect from "@useweb/pixel-perfect";
 import LibraryComponentComponent from "../LibraryComponent";
 
 export default {
-  title: "design/FigmaToCode/lib/components",
+  title: "design/FigmaToCode/lib/components/LibraryComponent",
 };
 
-export const LibraryComponent = {
+export const Default = {
   render: () => {
     return (
       <>
@@ -17,7 +17,7 @@ export const LibraryComponent = {
           assets={[
             {
               width: 0,
-              url: "https://figma-alpha-api.s3.us-west-2.amazonaws.com/images/f4e9ff63-3c90-4b8d-8278-63a305461eff",
+              url: "https://figma-alpha-api.s3.us-west-2.amazonaws.com/images/75fceb4d-48f4-4843-99a3-d93f3a3f57e7",
             },
           ]}
         />

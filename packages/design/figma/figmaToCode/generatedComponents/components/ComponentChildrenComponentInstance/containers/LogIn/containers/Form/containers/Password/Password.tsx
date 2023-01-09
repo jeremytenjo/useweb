@@ -5,6 +5,8 @@ import Label from './containers/Label/Label'
 import Placeholder from './containers/Placeholder/Placeholder'
 import BottomLabel from './containers/BottomLabel/BottomLabel'
 
+export type PasswordProps = any
+
 export default function Password() {
   return (
     <Wrapper>

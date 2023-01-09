@@ -3,6 +3,8 @@ import UsewebBox from '@useweb/ui/Box'
 import UsewebText from '@useweb/ui/Text'
 import UsewebButton from '@useweb/ui/Button'
 
+export type InfoProps = any
+
 export default function Info() {
   return (
     <Wrapper>
@@ -39,7 +41,6 @@ const WelcomeToSplitBrickEText = () => {
         color: 'rgba(0, 0, 0, 1)',
         fontWeight: 700,
         fontSize: 15,
-        fontFamily: 'Poppins',
         lineHeight: '23.5px',
         textAlign: 'left',
       }}

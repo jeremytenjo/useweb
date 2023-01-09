@@ -6,6 +6,8 @@ import Blue2 from './containers/Blue2/Blue2'
 import Blue3 from './containers/Blue3/Blue3'
 import Blue4 from './containers/Blue4/Blue4'
 
+export type ColorsProps = any
+
 export default function Colors() {
   return (
     <Wrapper>

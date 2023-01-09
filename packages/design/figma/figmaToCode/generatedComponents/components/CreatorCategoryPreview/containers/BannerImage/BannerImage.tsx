@@ -2,6 +2,8 @@ import React from 'react'
 import UsewebBox from '@useweb/ui/Box'
 import UsewebText from '@useweb/ui/Text'
 
+export type BannerImageProps = any
+
 export default function BannerImage() {
   return (
     <Wrapper>
@@ -62,7 +64,6 @@ const TitleText = () => {
         color: 'rgba(4, 15, 5, 1)',
         fontWeight: 700,
         fontSize: 22,
-        fontFamily: 'Inter',
         lineHeight: '42px',
         textAlign: 'center',
       }}

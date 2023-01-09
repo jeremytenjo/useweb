@@ -3,6 +3,8 @@ import UsewebBox from '@useweb/ui/Box'
 
 import Frame_168 from './containers/Frame_168/Frame_168'
 
+export type TestContProps = any
+
 export default function TestCont() {
   return (
     <Wrapper>

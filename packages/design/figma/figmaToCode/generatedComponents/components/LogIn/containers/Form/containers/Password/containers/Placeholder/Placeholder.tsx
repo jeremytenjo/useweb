@@ -4,6 +4,8 @@ import UsewebText from '@useweb/ui/Text'
 
 import EyeIcon from '../../../../../../../../icons/Eye/Eye'
 
+export type PlaceholderProps = any
+
 export default function Placeholder() {
   return (
     <Wrapper>
@@ -53,7 +55,6 @@ const Placeholder0Text = () => {
         color: 'rgba(159, 159, 159, 1)',
         fontWeight: 100,
         fontSize: 14,
-        fontFamily: 'Inter',
         lineHeight: '14px',
         textAlign: 'left',
       }}

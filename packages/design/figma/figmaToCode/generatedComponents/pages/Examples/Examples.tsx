@@ -8,6 +8,8 @@ import List from './containers/List/List'
 import HeroContent from './containers/HeroContent/HeroContent'
 import Rectanges from './containers/Rectanges/Rectanges'
 
+export type ExamplesProps = any
+
 export default function Examples() {
   return (
     <Wrapper>

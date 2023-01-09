@@ -2,6 +2,8 @@ import React from 'react'
 import UsewebButton from '@useweb/ui/Button'
 import UsewebText from '@useweb/ui/Text'
 
+export type ButtonsProps = any
+
 export default function Buttons() {
   return (
     <Wrapper>
@@ -46,7 +48,6 @@ const ContinueText = () => {
         color: 'rgba(255, 255, 255, 1)',
         fontWeight: 100,
         fontSize: 16,
-        fontFamily: 'Inter',
         lineHeight: '16px',
         textAlign: 'left',
       }}

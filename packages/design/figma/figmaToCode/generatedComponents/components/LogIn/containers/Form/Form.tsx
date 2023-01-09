@@ -5,6 +5,8 @@ import UsewebButton from '@useweb/ui/Button'
 import Email from './containers/Email/Email'
 import Password from './containers/Password/Password'
 
+export type FormProps = any
+
 export default function Form() {
   return (
     <Wrapper>

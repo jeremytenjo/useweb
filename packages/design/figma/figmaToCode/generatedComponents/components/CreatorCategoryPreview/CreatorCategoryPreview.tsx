@@ -5,6 +5,8 @@ import UsewebButton from '@useweb/ui/Button'
 import BannerImage from './containers/BannerImage/BannerImage'
 import CreatorList from './containers/CreatorList/CreatorList'
 
+export type CreatorCategoryPreviewProps = any
+
 export default function CreatorCategoryPreview() {
   return (
     <Wrapper>

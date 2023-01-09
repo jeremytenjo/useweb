@@ -2,6 +2,8 @@ import React from 'react'
 import UsewebBox from '@useweb/ui/Box'
 import UsewebText from '@useweb/ui/Text'
 
+export type CarsStarRatingProps = any
+
 export default function CarsStarRating() {
   return (
     <Wrapper>
@@ -42,7 +44,6 @@ const RatingText = () => {
         color: 'rgba(0, 0, 0, 1)',
         fontWeight: 400,
         fontSize: 13,
-        fontFamily: 'Inter',
         lineHeight: '15.732954025268555px',
         textAlign: 'left',
       }}

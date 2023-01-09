@@ -4,6 +4,8 @@ import UsewebBox from '@useweb/ui/Box'
 import IconLabel from './containers/IconLabel/IconLabel'
 import VuesaxLinearArrowDown from './containers/VuesaxLinearArrowDown/VuesaxLinearArrowDown'
 
+export type EfefeProps = any
+
 export default function Efefe() {
   return (
     <Wrapper>

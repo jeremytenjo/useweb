@@ -2,6 +2,8 @@ import React from 'react'
 import UsewebBox from '@useweb/ui/Box'
 import UsewebButton from '@useweb/ui/Button'
 
+export type Frame_42920Props = any
+
 export default function Frame_42920() {
   return (
     <Wrapper>

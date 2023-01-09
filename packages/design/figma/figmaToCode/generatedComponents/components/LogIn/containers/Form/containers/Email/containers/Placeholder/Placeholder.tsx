@@ -4,6 +4,8 @@ import UsewebText from '@useweb/ui/Text'
 
 import CheckIcon from '../../../../../../../../icons/Check/Check'
 
+export type PlaceholderProps = any
+
 export default function Placeholder() {
   return (
     <Wrapper>
@@ -53,7 +55,6 @@ const HolaSoytianTechText = () => {
         color: 'rgba(144, 144, 144, 1)',
         fontWeight: 100,
         fontSize: 14,
-        fontFamily: 'Inter',
         lineHeight: '14px',
         textAlign: 'left',
       }}

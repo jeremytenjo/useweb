@@ -3,6 +3,8 @@ import UsewebBox from '@useweb/ui/Box'
 
 import DocumentIcon from '../../../../icons/Document/Document'
 
+export type PlaceOrderIconProps = any
+
 export default function PlaceOrderIcon() {
   return (
     <Wrapper>

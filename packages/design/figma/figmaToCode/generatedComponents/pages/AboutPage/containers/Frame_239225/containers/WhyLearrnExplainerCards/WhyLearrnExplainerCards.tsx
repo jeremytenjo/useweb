@@ -4,6 +4,8 @@ import UsewebText from '@useweb/ui/Text'
 
 import Frame_2061 from './containers/Frame_2061/Frame_2061'
 
+export type WhyLearrnExplainerCardsProps = any
+
 export default function WhyLearrnExplainerCards() {
   return (
     <Wrapper>
@@ -46,7 +48,6 @@ const WhatTheySayAboutText = () => {
         color: 'rgba(0, 31, 69, 1)',
         fontWeight: 700,
         fontSize: 38,
-        fontFamily: 'Poppins',
         lineHeight: '64px',
         textAlign: 'center',
       }}

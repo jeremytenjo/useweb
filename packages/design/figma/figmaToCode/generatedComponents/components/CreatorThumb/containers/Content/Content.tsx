@@ -4,6 +4,8 @@ import UsewebBox from '@useweb/ui/Box'
 import CreatorStats from './containers/CreatorStats/CreatorStats'
 import CtAs from './containers/CtAs/CtAs'
 
+export type ContentProps = any
+
 export default function Content() {
   return (
     <Wrapper>

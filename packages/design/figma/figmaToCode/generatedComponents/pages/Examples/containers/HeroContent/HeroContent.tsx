@@ -4,6 +4,8 @@ import UsewebBox from '@useweb/ui/Box'
 import Info from './containers/Info/Info'
 import IntroVideo from './containers/IntroVideo/IntroVideo'
 
+export type HeroContentProps = any
+
 export default function HeroContent() {
   return (
     <Wrapper>

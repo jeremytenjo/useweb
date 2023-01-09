@@ -2,15 +2,15 @@ import React from 'react'
 import UsewebLink from '@useweb/ui/Link'
 
 import Item from './containers/Item/Item'
-import Item1 from './containers/Item/Item'
-import Item2 from './containers/Item/Item'
+
+export type LinksProps = any
 
 export default function Links() {
   return (
     <Wrapper>
       <Item />
-      <Item1 />
-      <Item2 />
+      <Item />
+      <Item />
     </Wrapper>
   )
 }

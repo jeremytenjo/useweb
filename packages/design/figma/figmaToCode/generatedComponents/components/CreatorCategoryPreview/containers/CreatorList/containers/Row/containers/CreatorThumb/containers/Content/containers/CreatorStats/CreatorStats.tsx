@@ -2,6 +2,8 @@ import React from 'react'
 import UsewebBox from '@useweb/ui/Box'
 import UsewebText from '@useweb/ui/Text'
 
+export type CreatorStatsProps = any
+
 export default function CreatorStats() {
   return (
     <Wrapper>
@@ -40,7 +42,6 @@ const Cpm_2_3Text = () => {
         color: 'rgba(4, 15, 5, 1)',
         fontWeight: 400,
         fontSize: 14,
-        fontFamily: 'Gilroy-Bold',
         lineHeight: '21px',
         textAlign: 'left',
       }}
@@ -56,7 +57,6 @@ const MSubscribersText = () => {
         color: 'rgba(4, 15, 5, 1)',
         fontWeight: 400,
         fontSize: 14,
-        fontFamily: 'Gilroy-Regular',
         lineHeight: '19px',
         textAlign: 'left',
       }}
@@ -72,7 +72,6 @@ const MAvgVideoViewsText = () => {
         color: 'rgba(4, 15, 5, 1)',
         fontWeight: 400,
         fontSize: 14,
-        fontFamily: 'Gilroy-Regular',
         lineHeight: '19px',
         textAlign: 'left',
       }}
@@ -88,7 +87,6 @@ const JobsCompletedText = () => {
         color: 'rgba(4, 15, 5, 1)',
         fontWeight: 400,
         fontSize: 14,
-        fontFamily: 'Inter',
         lineHeight: '21px',
         textAlign: 'left',
       }}

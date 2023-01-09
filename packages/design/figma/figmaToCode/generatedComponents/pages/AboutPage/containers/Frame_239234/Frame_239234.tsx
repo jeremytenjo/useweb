@@ -2,6 +2,8 @@ import React from 'react'
 import UsewebBox from '@useweb/ui/Box'
 import UsewebText from '@useweb/ui/Text'
 
+export type Frame_239234Props = any
+
 export default function Frame_239234() {
   return (
     <Wrapper>
@@ -40,7 +42,6 @@ const WhatTheySayAboutText = () => {
         color: 'rgba(0, 31, 69, 1)',
         fontWeight: 700,
         fontSize: 50,
-        fontFamily: 'Poppins',
         lineHeight: '64px',
         textAlign: 'center',
       }}
@@ -56,7 +57,6 @@ const WeReOnAMissionToDeliText = () => {
         color: 'rgba(0, 0, 0, 1)',
         fontWeight: 700,
         fontSize: 50,
-        fontFamily: 'Poppins',
         lineHeight: '64px',
         textAlign: 'center',
       }}

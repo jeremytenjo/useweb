@@ -5,6 +5,8 @@ import UsewebText from '@useweb/ui/Text'
 import Top from './containers/Top/Top'
 import BrickBackground from './containers/BrickBackground/BrickBackground'
 
+export type FooterProps = any
+
 export default function Footer() {
   return (
     <Wrapper>
@@ -50,7 +52,6 @@ const SplitBrickAcademyAllText = () => {
         color: 'rgba(255, 255, 255, 1)',
         fontWeight: 400,
         fontSize: 14,
-        fontFamily: 'Poppins',
         lineHeight: '21px',
         textAlign: 'center',
       }}

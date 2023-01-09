@@ -4,6 +4,8 @@ import UsewebText from '@useweb/ui/Text'
 
 import VuesaxLinearGift from './containers/VuesaxLinearGift/VuesaxLinearGift'
 
+export type IconLabelProps = any
+
 export default function IconLabel() {
   return (
     <Wrapper>
@@ -41,7 +43,6 @@ const MenuItemText = () => {
         color: 'rgba(100, 100, 100, 1)',
         fontWeight: 100,
         fontSize: 14,
-        fontFamily: 'Inter',
         lineHeight: '14px',
         textAlign: 'left',
       }}

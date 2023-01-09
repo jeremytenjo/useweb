@@ -2,6 +2,8 @@ import React from 'react'
 import UsewebBox from '@useweb/ui/Box'
 import UsewebText from '@useweb/ui/Text'
 
+export type FooterProps = any
+
 export default function Footer() {
   return (
     <Wrapper>
@@ -43,7 +45,6 @@ const WidgetByFirstClassFeText = () => {
         color: 'rgba(0, 0, 0, 1)',
         fontWeight: 400,
         fontSize: 10,
-        fontFamily: 'Roboto',
         lineHeight: '16.25px',
         textAlign: 'center',
       }}

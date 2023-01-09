@@ -112,8 +112,12 @@ export default async function getChildrenComponents(props: GetChildrenComponents
 
       // Containers
       if (isContainerWithChildren) {
-        localChildImports += `import ${uniqueName} from './containers/${childNameUpper}/${childNameUpper}'\n`
-        comp += `<${uniqueName} />\n`
+        if (!isRepeatedComponent) {
+          localChildImports += `import ${uniqueName} from './containers/${childNameUpper}/${childNameUpper}'\n`
+          comp += `<${uniqueName} />\n`
+        } else {
+          comp += `<${childName} />\n`
+        }
         continue
       }
 

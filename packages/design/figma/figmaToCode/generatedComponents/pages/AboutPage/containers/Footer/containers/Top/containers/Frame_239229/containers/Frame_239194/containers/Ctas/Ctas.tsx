@@ -3,6 +3,8 @@ import UsewebBox from '@useweb/ui/Box'
 import UsewebText from '@useweb/ui/Text'
 import UsewebButton from '@useweb/ui/Button'
 
+export type CtasProps = any
+
 export default function Ctas() {
   return (
     <Wrapper>
@@ -41,7 +43,6 @@ const DocsText = () => {
         color: 'rgba(255, 255, 255, 1)',
         fontWeight: 700,
         fontSize: 18,
-        fontFamily: 'Poppins',
         lineHeight: '27px',
         textAlign: 'center',
       }}

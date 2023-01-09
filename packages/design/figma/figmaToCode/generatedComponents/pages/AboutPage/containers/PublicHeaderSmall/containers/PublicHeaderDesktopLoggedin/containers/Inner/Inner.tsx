@@ -4,6 +4,8 @@ import UsewebImage from '@useweb/ui/Image'
 
 import Right from './containers/Right/Right'
 
+export type InnerProps = any
+
 export default function Inner() {
   return (
     <Wrapper>
@@ -47,7 +49,7 @@ const Logo = () => {
       }}
     >
       <UsewebImage
-        src='https://s3-alpha-sig.figma.com/img/6b53/93e5/44f86623c933b86ba15328d454fc7c2d?Expires=1673827200&Signature=BTEjzyBpqTB0-UhUQWDWVwoJ7nqFAAUTon2kRFvLo-1nxmEFkqG5l0gkBXF7f3hx9ciE33LucXO67corEbAsyxmyN3sgbZ~2DnILbF4zfXDYuGz0~FDS02YKpspoPJI0CyzgC6~5RNqMj1nlOyUq0HZ9Vw3PdBdB0-NZKcBrnlbyqFCIUv6RgQXAnL9v3tQkV6Morj5yMrGmE1TZ~jYHHdqr-2a30kf1afYPLTtMsKxdmR3yHPdlHkyCpHIiKQuTGfkv63P1rf21Tq6U-ZrSUEWuh3nHF6m-rxWZqZaqmn-3O40bQab9H9jIW~orKmlv45HWdnXZYta6b-bNKooiEg__&Key-Pair-Id=APKAQ4GOSFWCVNEHN3O4'
+        src='https://s3-alpha-sig.figma.com/img/6b53/93e5/44f86623c933b86ba15328d454fc7c2d?Expires=1674432000&Signature=InrDVoP4uR3BZv88LdA~S08fyxAVQ1PJplix~YhW-UtHKheiRyBjIF8~RO~h9bWj37lAnKuCF~j1S271IEmVD0mQOX1hwWXIMhYC2i4ZNCimbEEVDPWpuptw2zmGr798A5dPXCK3bT8IzD6Geyo2BTr7IROpfrQbTOq-kYggIYP52-EPDvrhONowx-o6M9J1-3fR3yFtJdcfmy8NBofKrkBaIEHvJexD0dAyEIztcVDixQ43FIv4hdNVobC6ErGCncdj7tZ1YJLZUEo9CdLl2ySG4S2xW5IJ6lnzL7fX4yiFAmIY5Ob6WiZ2Jrd7~3Z5h7wLdh~qQvcHGgUJFI1VHw__&Key-Pair-Id=APKAQ4GOSFWCVNEHN3O4'
         width={196}
         height={47}
         alt='Logo'

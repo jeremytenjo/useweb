@@ -4,6 +4,8 @@ import UsewebBox from '@useweb/ui/Box'
 import DashboardHeaderMobile from './containers/DashboardHeaderMobile/DashboardHeaderMobile'
 import Content from './containers/Content/Content'
 
+export type DashboardSettingsPlansPricingPageMobileProps = any
+
 export default function DashboardSettingsPlansPricingPageMobile() {
   return (
     <Wrapper>

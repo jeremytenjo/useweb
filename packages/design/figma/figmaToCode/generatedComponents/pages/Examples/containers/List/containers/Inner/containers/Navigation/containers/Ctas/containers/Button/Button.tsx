@@ -2,6 +2,8 @@ import React from 'react'
 import UsewebButton from '@useweb/ui/Button'
 import UsewebText from '@useweb/ui/Text'
 
+export type ButtonProps = any
+
 export default function Button() {
   return (
     <Wrapper>
@@ -46,7 +48,6 @@ const LabelText = () => {
         color: 'rgba(0, 31, 69, 1)',
         fontWeight: 500,
         fontSize: 16,
-        fontFamily: 'Roboto',
         lineHeight: '18.75px',
         textAlign: 'center',
       }}

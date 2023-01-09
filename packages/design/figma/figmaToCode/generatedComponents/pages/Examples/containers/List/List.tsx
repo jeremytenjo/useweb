@@ -3,6 +3,8 @@ import UsewebBox from '@useweb/ui/Box'
 
 import Inner from './containers/Inner/Inner'
 
+export type ListProps = any
+
 export default function List() {
   return (
     <Wrapper>

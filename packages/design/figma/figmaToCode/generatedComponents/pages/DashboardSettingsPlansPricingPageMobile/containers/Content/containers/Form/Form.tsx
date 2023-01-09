@@ -3,6 +3,8 @@ import UsewebForm from '@useweb/ui/Form'
 
 import TabContent from './containers/TabContent/TabContent'
 
+export type FormProps = any
+
 export default function Form() {
   return (
     <Wrapper>

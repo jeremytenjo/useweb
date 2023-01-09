@@ -5,10 +5,10 @@ import PixelPerfect from "@useweb/pixel-perfect";
 import CreatorCategoryPreviewComponent from "../CreatorCategoryPreview";
 
 export default {
-  title: "design/FigmaToCode/lib/components",
+  title: "design/FigmaToCode/lib/components/CreatorCategoryPreview",
 };
 
-export const CreatorCategoryPreview = {
+export const Default = {
   render: () => {
     return (
       <>
@@ -17,7 +17,7 @@ export const CreatorCategoryPreview = {
           assets={[
             {
               width: 0,
-              url: "",
+              url: "https://figma-alpha-api.s3.us-west-2.amazonaws.com/images/1320f65d-0ad4-4a97-924e-518adadc7400",
             },
           ]}
         />

@@ -4,6 +4,8 @@ import UsewebText from '@useweb/ui/Text'
 
 import LibaryCompoentInnerChild from './containers/LibaryCompoentInnerChild/LibaryCompoentInnerChild'
 
+export type LibraryComponentProps = any
+
 export default function LibraryComponent() {
   return (
     <Wrapper>

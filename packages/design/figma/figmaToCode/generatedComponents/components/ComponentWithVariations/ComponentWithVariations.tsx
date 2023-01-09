@@ -4,6 +4,8 @@ import UsewebText from '@useweb/ui/Text'
 
 import SocialIcon from './containers/SocialIcon/SocialIcon'
 
+export type ComponentWithVariationsProps = any
+
 export default function ComponentWithVariations() {
   return (
     <Wrapper>
@@ -47,7 +49,6 @@ const BidsText = () => {
         color: 'rgba(4, 15, 5, 1)',
         fontWeight: 400,
         fontSize: 13,
-        fontFamily: 'Inter',
         lineHeight: '21px',
         textAlign: 'left',
       }}

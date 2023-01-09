@@ -4,6 +4,8 @@ import UsewebText from '@useweb/ui/Text'
 
 import IconOtherIcon from '../../../../../../../../../../icons/IconOther/IconOther'
 
+export type OtherCenterHelloProps = any
+
 export default function OtherCenterHello() {
   return (
     <Wrapper>
@@ -46,7 +48,6 @@ const TitleText = () => {
         color: 'rgba(74, 85, 104, 1)',
         fontWeight: 600,
         fontSize: 14,
-        fontFamily: 'Roboto',
         lineHeight: '14px',
         textAlign: 'center',
       }}

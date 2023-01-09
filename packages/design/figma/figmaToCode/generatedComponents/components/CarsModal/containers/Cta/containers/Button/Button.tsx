@@ -2,6 +2,8 @@ import React from 'react'
 import UsewebButton from '@useweb/ui/Button'
 import UsewebText from '@useweb/ui/Text'
 
+export type ButtonProps = any
+
 export default function Button() {
   return (
     <Wrapper>
@@ -46,7 +48,6 @@ const JoinAsCreatorText = () => {
         color: 'rgba(4, 15, 5, 1)',
         fontWeight: 700,
         fontSize: 14,
-        fontFamily: 'Inter',
         lineHeight: '16.94318199157715px',
         textAlign: 'center',
       }}

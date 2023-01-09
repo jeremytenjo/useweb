@@ -11,6 +11,8 @@ import Gafgag from './containers/Gafgag/Gafgag'
 import Zxcvzxcv from './containers/Zxcvzxcv/Zxcvzxcv'
 import Asdfasdf from './containers/Asdfasdf/Asdfasdf'
 
+export type MenuProps = any
+
 export default function Menu() {
   return (
     <Wrapper>

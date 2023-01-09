@@ -4,6 +4,8 @@ import UsewebImage from '@useweb/ui/Image'
 
 import PlayButtonVideoIcon from '../../../../../../icons/PlayButtonVideo/PlayButtonVideo'
 
+export type IntroVideoProps = any
+
 export default function IntroVideo() {
   return (
     <Wrapper>
@@ -53,7 +55,7 @@ const Videoplacholder = () => {
       }}
     >
       <UsewebImage
-        src='https://s3-alpha-sig.figma.com/img/798c/d22a/d24267d6ced85793a61bce3c16029be7?Expires=1673827200&Signature=ZPl7ZNwLUHM47vjhJWX~CNHNjBanevxf040OEq3moHj0aoW0K3IVxUS-ywpY8pFbEvbWY-4~yJ3J2RrCjQAtLoq-OV3KRHGZ8aMWRW7Sa8w52W3X9OzGq8TB75ulAZ95Sj1Ge90EpJuAg66F4pwf36K4R9XD8-KlGG5gZm8mm5sIATEdmF3X4zv5SrG5bt3YSuJwJy4SbAuQX0yVemky4IOYAxdT~ckn-O~DG6aOTWHLYiEbSQPM3xaqV4ArBW-csDzZZ8T7pHkB8q27W7JkeZ9iWHppUvWsD-RxaGS2Fsqg8~MeTeNRY37n6qYSpFxZ~9smwUy3CtPd3Hn5KDFFfw__&Key-Pair-Id=APKAQ4GOSFWCVNEHN3O4'
+        src='https://s3-alpha-sig.figma.com/img/798c/d22a/d24267d6ced85793a61bce3c16029be7?Expires=1674432000&Signature=hwYgFmfS7OcDlOAgrlZ-hqR~VwZugqh8F5TaA2YJj~yMIEWBYSsSfHDgci~L5ReQqOA19gMgWft-ukxrH5yVN~ta4z1HqUlmuAdsA0xM6bGDlma-fWihvT7SuMz~13Y3qseOgWAqiQ78-woz7EzP08T6hs0ZnFmX6vKB5pSxhztnu78Y9U~IS4qJw-dJLvSD-ul3~8dH9flGNPjkCL80sy2iYDAQX-fNY7DBSL6fiNJmxeaRANGKLjUSd5Ehq5JQE5YPCOvRt9MzWCSZ6Y8LoSwBHaduJ1WS4SHjLYz3UWIQRY9C1AfCo1jJRwvJUhqxrA5QK2Mq8LJ4SCAYIGjfdg__&Key-Pair-Id=APKAQ4GOSFWCVNEHN3O4'
         width={592}
         height={444.5}
         alt='Videoplacholder'

@@ -4,6 +4,8 @@ import UsewebBox from '@useweb/ui/Box'
 import NavLinks from './containers/NavLinks/NavLinks'
 import Ctas from './containers/Ctas/Ctas'
 
+export type NavigationProps = any
+
 export default function Navigation() {
   return (
     <Wrapper>

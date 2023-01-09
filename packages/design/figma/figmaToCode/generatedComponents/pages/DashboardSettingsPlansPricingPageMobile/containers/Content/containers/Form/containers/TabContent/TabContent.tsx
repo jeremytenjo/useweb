@@ -4,6 +4,8 @@ import UsewebBox from '@useweb/ui/Box'
 import Header from './containers/Header/Header'
 import Form from './containers/Form/Form'
 
+export type TabContentProps = any
+
 export default function TabContent() {
   return (
     <Wrapper>

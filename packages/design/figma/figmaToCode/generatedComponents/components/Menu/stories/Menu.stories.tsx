@@ -5,10 +5,10 @@ import PixelPerfect from "@useweb/pixel-perfect";
 import MenuComponent from "../Menu";
 
 export default {
-  title: "design/FigmaToCode/lib/components",
+  title: "design/FigmaToCode/lib/components/Menu",
 };
 
-export const Menu = {
+export const Default = {
   render: () => {
     return (
       <>
@@ -17,7 +17,7 @@ export const Menu = {
           assets={[
             {
               width: 0,
-              url: "",
+              url: "https://figma-alpha-api.s3.us-west-2.amazonaws.com/images/67a53f88-a96a-4e7b-a671-af8d6fc20a59",
             },
           ]}
         />

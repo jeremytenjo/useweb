@@ -3,6 +3,8 @@ import UsewebBox from '@useweb/ui/Box'
 
 import OtherCenterHello from './containers/OtherCenterHello/OtherCenterHello'
 
+export type OtherProps = any
+
 export default function Other() {
   return (
     <Wrapper>

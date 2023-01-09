@@ -2,13 +2,13 @@ import React from 'react'
 import UsewebBox from '@useweb/ui/Box'
 import UsewebImage from '@useweb/ui/Image'
 
-import NameCompany1 from './containers/NameCompany/NameCompany'
+export type NameCompanyProps = any
 
 export default function NameCompany() {
   return (
     <Wrapper>
       <Image />
-      <NameCompany1 />
+      <NameCompany />
     </Wrapper>
   )
 }
@@ -49,7 +49,7 @@ const Image = () => {
       }}
     >
       <UsewebImage
-        src='https://s3-alpha-sig.figma.com/img/c210/a521/a2da38325c10379ffc5b1c2c3dfc57f1?Expires=1673827200&Signature=CTYEQn3mZGUbxolhS5o2WlK1DV7MtXnVSjYRAZbWatWxbqtqMNHSrsflJOkV-T0Rnjh2-mY-pf4amyFS1YH~u68d50KZyHtm~1up5BQ3AstZSgnpiY~lBqRZ-dL~w3jPED1bhpt5xiBb7labQwMd9zeZhd1z5aX0L4zxwsjD0jlG0rQUN3Fs-YzKqaeOuuOXy4UPQN~KtGL9fqUtdP4LjDlBdrpMRf3uErKkq9BC-Zvuym4T2PX16C7A6vZpWckSlc-8feQP9uoYMOAhbyxN8vcgaLboIHrA8K~05VCiWQxHlyu3E61sqo8eIFoajZMyvs1JUFyKcBMzG9D7ouL7SA__&Key-Pair-Id=APKAQ4GOSFWCVNEHN3O4'
+        src='https://s3-alpha-sig.figma.com/img/c210/a521/a2da38325c10379ffc5b1c2c3dfc57f1?Expires=1674432000&Signature=d9C8VJ9bbj4tapSxs~u1Ueh7lf~lN1fMj8C4AsgYaAr~56u2el4AIinJkawODieIBIONC7hxTQDjyqCjs5UzEBgSjWBnyL3FCg87XYbJA-9I6jM1D4iWFpLAaB5jCOXDX5pmP8Vpjc45U7CRKZuJky9XLdbjI28VH-cXXic7wcjcOp6~VgDFuPD0zu3bdl4mjXfqx4BL0b6RJ0DpbUGsA9TUKJlVdCuHNgHP0khwIpYpvNLrzyyCsk40NBHBz3tjPqAddEVCQFP19qHWciW8etYeoNwsFBn48LA3qdJ3DOQNmN9kKp9OFSDxMybG64607ELyDR593t273EtnPew1Bg__&Key-Pair-Id=APKAQ4GOSFWCVNEHN3O4'
         width={80}
         height={80}
         alt='Image'

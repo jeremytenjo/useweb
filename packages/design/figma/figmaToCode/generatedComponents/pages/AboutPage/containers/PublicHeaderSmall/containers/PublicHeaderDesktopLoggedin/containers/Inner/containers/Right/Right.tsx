@@ -4,6 +4,8 @@ import UsewebBox from '@useweb/ui/Box'
 import Navigation from './containers/Navigation/Navigation'
 import Ctas from './containers/Ctas/Ctas'
 
+export type RightProps = any
+
 export default function Right() {
   return (
     <Wrapper>

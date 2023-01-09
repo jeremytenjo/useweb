@@ -4,6 +4,8 @@ import UsewebText from '@useweb/ui/Text'
 
 import IconIdeaIcon from '../../../../../../../../../../icons/IconIdea/IconIdea'
 
+export type CenterProps = any
+
 export default function Center() {
   return (
     <Wrapper>
@@ -43,7 +45,6 @@ const TitleText = () => {
         color: 'rgba(74, 85, 104, 1)',
         fontWeight: 600,
         fontSize: 14,
-        fontFamily: 'Roboto',
         lineHeight: '14px',
         textAlign: 'center',
       }}

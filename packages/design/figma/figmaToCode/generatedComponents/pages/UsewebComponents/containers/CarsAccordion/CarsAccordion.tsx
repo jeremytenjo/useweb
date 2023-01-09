@@ -2,6 +2,8 @@ import React from 'react'
 import UsewebAccordion from '@useweb/ui/Accordion'
 import UsewebText from '@useweb/ui/Text'
 
+export type CarsAccordionProps = any
+
 export default function CarsAccordion() {
   return (
     <Wrapper>
@@ -24,7 +26,6 @@ const AccordionText = () => {
         color: 'rgba(0, 0, 0, 1)',
         fontWeight: 400,
         fontSize: 13,
-        fontFamily: 'Inter',
         lineHeight: '15.732954025268555px',
         textAlign: 'left',
       }}

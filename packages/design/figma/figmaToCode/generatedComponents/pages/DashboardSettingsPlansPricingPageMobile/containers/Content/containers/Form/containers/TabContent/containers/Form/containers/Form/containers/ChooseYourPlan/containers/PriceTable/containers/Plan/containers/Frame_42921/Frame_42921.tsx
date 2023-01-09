@@ -6,6 +6,8 @@ import Frame_42910 from './containers/Frame_42910/Frame_42910'
 import Frame_42911 from './containers/Frame_42911/Frame_42911'
 import Frame_42912 from './containers/Frame_42912/Frame_42912'
 
+export type Frame_42921Props = any
+
 export default function Frame_42921() {
   return (
     <Wrapper>

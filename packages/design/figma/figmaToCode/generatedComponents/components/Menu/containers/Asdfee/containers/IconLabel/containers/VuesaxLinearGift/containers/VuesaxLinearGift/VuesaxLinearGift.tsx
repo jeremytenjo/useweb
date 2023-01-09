@@ -3,6 +3,8 @@ import UsewebBox from '@useweb/ui/Box'
 
 import Gift from './containers/Gift/Gift'
 
+export type VuesaxLinearGiftProps = any
+
 export default function VuesaxLinearGift() {
   return (
     <Wrapper>

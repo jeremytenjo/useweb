@@ -5,6 +5,8 @@ import Frame_42913 from './containers/Frame_42913/Frame_42913'
 import Frame_42920 from './containers/Frame_42920/Frame_42920'
 import Frame_42921 from './containers/Frame_42921/Frame_42921'
 
+export type PlanProps = any
+
 export default function Plan() {
   return (
     <Wrapper>

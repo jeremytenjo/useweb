@@ -2,6 +2,8 @@ import React from 'react'
 import UsewebBox from '@useweb/ui/Box'
 import UsewebText from '@useweb/ui/Text'
 
+export type LabelC2e5ffProps = any
+
 export default function LabelC2e5ff() {
   return (
     <Wrapper>
@@ -44,7 +46,6 @@ const Text = () => {
         color: 'rgba(0, 0, 0, 1)',
         fontWeight: 400,
         fontSize: 12,
-        fontFamily: 'Inter',
         lineHeight: '14.522727012634277px',
         textAlign: 'left',
       }}
@@ -60,7 +61,6 @@ const C2E5FfText = () => {
         color: 'rgba(0, 0, 0, 1)',
         fontWeight: 400,
         fontSize: 12,
-        fontFamily: 'Inter',
         lineHeight: '14.522727012634277px',
         textAlign: 'left',
       }}

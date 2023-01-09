@@ -2,6 +2,8 @@ import React from 'react'
 import UsewebBox from '@useweb/ui/Box'
 import UsewebButton from '@useweb/ui/Button'
 
+export type CtAsProps = any
+
 export default function CtAs() {
   return (
     <Wrapper>

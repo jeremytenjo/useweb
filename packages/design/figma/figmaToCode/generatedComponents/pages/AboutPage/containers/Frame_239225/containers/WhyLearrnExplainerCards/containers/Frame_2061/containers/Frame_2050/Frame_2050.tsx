@@ -3,6 +3,8 @@ import UsewebBox from '@useweb/ui/Box'
 import UsewebImage from '@useweb/ui/Image'
 import UsewebText from '@useweb/ui/Text'
 
+export type Frame_2050Props = any
+
 export default function Frame_2050() {
   return (
     <Wrapper>
@@ -55,7 +57,7 @@ const Rectangle_705 = () => {
       }}
     >
       <UsewebImage
-        src='https://s3-alpha-sig.figma.com/img/3367/5909/b98bee46507cb0436889b8f3b85a664a?Expires=1673827200&Signature=iVPrqY6EXnIkLFVGIUURicXQzdK7c1ocHGROeL~JFZI8sHndNfZhjX~swDI5xJ0OSnR5XjGX1Bep7W79jE2c6N2WDsFgkJLGUwo2h7rntiCaI2tusFo~CQM7gUDv~TrP52N-s0dDvCwpXMCUMFUQ9cw5KPpYCcNDlvqUCIOaF9mpTDzgavB4MdgV8KO8w21y~97EiXCiuA8SM7JDOp7WelV-Ep4HdqA~oQQA2caNtJ~JLQy7evCvKKicKP7evcgxngOdb7srZVf6YmH67nS9GE2DgD3cax0Awy2UTYB2d-nZRt8KueHkkjxhMAxrHQPBrHPR7zoc-BPygvSoXKdZ6w__&Key-Pair-Id=APKAQ4GOSFWCVNEHN3O4'
+        src='https://s3-alpha-sig.figma.com/img/3367/5909/b98bee46507cb0436889b8f3b85a664a?Expires=1674432000&Signature=jXq3q0BK~LaxUaNtCnljdwK9e1a3vFSmjdpHtlqzL8fbcBR65hS0TTGk6ectU7IbebfZqfzBBobLNZswGgAx0ezzn5hxzC6JFRv-f8jlVeOvqLX4Q8vkVzXf9noauczpp3ujquTu57uVch9O5rvUrlJzMNe585G6dOxbl72udqDuaUw0nYKYxRjFbzNuIjgMNIpk-kxBjxAq~PftOVTp~ImhO00TZjmS0RXfEuM-iIgEpWo0cTlcah0y90Bvnpq7vic~ssz8ZfIjxLhEH4nZMRaWZfzWs4bBz3qxRw7hzu-QXD-oNISTUE7ZWvixL23E0S4pcTPwf5QJ4l3izHGPPw__&Key-Pair-Id=APKAQ4GOSFWCVNEHN3O4'
         width={274.93}
         height={231.04}
         alt='Rectangle_705'
@@ -73,7 +75,6 @@ const GrowText = () => {
         color: 'rgba(24, 45, 153, 1)',
         fontWeight: 700,
         fontSize: 21.492538452148438,
-        fontFamily: 'Poppins',
         lineHeight: '29.5522403717041px',
         textAlign: 'center',
       }}
@@ -89,7 +90,6 @@ const LearnHowToAdvertiseAText = () => {
         color: 'rgba(124, 123, 144, 1)',
         fontWeight: 600,
         fontSize: 16.119403839111328,
-        fontFamily: 'Poppins',
         lineHeight: '29.5522403717041px',
         textAlign: 'center',
       }}

@@ -3,6 +3,8 @@ import UsewebBox from '@useweb/ui/Box'
 
 import ArrowDown from './containers/ArrowDown/ArrowDown'
 
+export type VuesaxLinearArrowDownProps = any
+
 export default function VuesaxLinearArrowDown() {
   return (
     <Wrapper>

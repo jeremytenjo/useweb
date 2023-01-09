@@ -2,6 +2,8 @@ import React from 'react'
 import UsewebBox from '@useweb/ui/Box'
 import UsewebText from '@useweb/ui/Text'
 
+export type ItemProps = any
+
 export default function Item() {
   return (
     <Wrapper>
@@ -38,7 +40,6 @@ const CompanyText = () => {
         color: 'rgba(255, 255, 255, 1)',
         fontWeight: 700,
         fontSize: 18,
-        fontFamily: 'Poppins',
         lineHeight: '27px',
         textAlign: 'left',
       }}
@@ -54,7 +55,6 @@ const PrivacyPolicyText = () => {
         color: 'rgba(255, 255, 255, 1)',
         fontWeight: 400,
         fontSize: 16,
-        fontFamily: 'Poppins',
         lineHeight: '24px',
         textAlign: 'left',
       }}
@@ -70,7 +70,6 @@ const TermsText = () => {
         color: 'rgba(255, 255, 255, 1)',
         fontWeight: 400,
         fontSize: 16,
-        fontFamily: 'Poppins',
         lineHeight: '24px',
         textAlign: 'left',
       }}
@@ -86,7 +85,6 @@ const AboutText = () => {
         color: 'rgba(255, 255, 255, 1)',
         fontWeight: 400,
         fontSize: 16,
-        fontFamily: 'Poppins',
         lineHeight: '24px',
         textAlign: 'left',
       }}

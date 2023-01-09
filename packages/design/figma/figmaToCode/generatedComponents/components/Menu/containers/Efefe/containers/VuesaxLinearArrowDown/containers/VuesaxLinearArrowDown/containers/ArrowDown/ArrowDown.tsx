@@ -4,6 +4,8 @@ import UsewebBox from '@useweb/ui/Box'
 import VectorIcon from '../../../../../../../../../../icons/Vector/Vector'
 import VectorIcon1 from '../../../../../../../../../../icons/Vector/Vector'
 
+export type ArrowDownProps = any
+
 export default function ArrowDown() {
   return (
     <Wrapper>

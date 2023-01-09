@@ -5,10 +5,10 @@ import PixelPerfect from "@useweb/pixel-perfect";
 import CreatorThumbComponent from "../CreatorThumb";
 
 export default {
-  title: "design/FigmaToCode/lib/components",
+  title: "design/FigmaToCode/lib/components/CreatorThumb",
 };
 
-export const CreatorThumb = {
+export const Default = {
   render: () => {
     return (
       <>
@@ -17,7 +17,7 @@ export const CreatorThumb = {
           assets={[
             {
               width: 0,
-              url: "",
+              url: "https://figma-alpha-api.s3.us-west-2.amazonaws.com/images/136589d5-b3e3-4398-b440-0173a9ff0a37",
             },
           ]}
         />

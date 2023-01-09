@@ -5,6 +5,8 @@ import HamburgerMenuIcon from '../../../../icons/HamburgerMenu/HamburgerMenu'
 
 import Logo from './containers/Logo/Logo'
 
+export type DashboardHeaderMobileProps = any
+
 export default function DashboardHeaderMobile() {
   return (
     <Wrapper>

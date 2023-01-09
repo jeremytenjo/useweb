@@ -2,6 +2,8 @@ import React from 'react'
 import UsewebLink from '@useweb/ui/Link'
 import UsewebText from '@useweb/ui/Text'
 
+export type NavLinksProps = any
+
 export default function NavLinks() {
   return (
     <Wrapper>
@@ -44,7 +46,6 @@ const HomeText = () => {
         color: 'rgba(255, 255, 255, 1)',
         fontWeight: 500,
         fontSize: 16,
-        fontFamily: 'Roboto',
         lineHeight: '18.75px',
         textAlign: 'center',
       }}
@@ -60,7 +61,6 @@ const PagesText = () => {
         color: 'rgba(255, 255, 255, 1)',
         fontWeight: 500,
         fontSize: 16,
-        fontFamily: 'Roboto',
         lineHeight: '18.75px',
         textAlign: 'center',
       }}
@@ -76,7 +76,6 @@ const StudeText = () => {
         color: 'rgba(255, 255, 255, 1)',
         fontWeight: 500,
         fontSize: 16,
-        fontFamily: 'Roboto',
         lineHeight: '18.75px',
         textAlign: 'center',
       }}
@@ -92,7 +91,6 @@ const LandingsText = () => {
         color: 'rgba(255, 255, 255, 1)',
         fontWeight: 500,
         fontSize: 16,
-        fontFamily: 'Roboto',
         lineHeight: '18.75px',
         textAlign: 'center',
       }}
@@ -108,7 +106,6 @@ const DocsText = () => {
         color: 'rgba(255, 255, 255, 1)',
         fontWeight: 500,
         fontSize: 16,
-        fontFamily: 'Roboto',
         lineHeight: '18.75px',
         textAlign: 'center',
       }}

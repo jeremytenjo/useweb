@@ -4,6 +4,8 @@ import UsewebBox from '@useweb/ui/Box'
 import IconLabel from './containers/IconLabel/IconLabel'
 import VuesaxLinearArrowRight from './containers/VuesaxLinearArrowRight/VuesaxLinearArrowRight'
 
+export type BvbdsProps = any
+
 export default function Bvbds() {
   return (
     <Wrapper>

@@ -4,6 +4,8 @@ import UsewebText from '@useweb/ui/Text'
 
 import IconSearchIcon from '../../../../../../icons/IconSearch/IconSearch'
 
+export type CreatorQueryProps = any
+
 export default function CreatorQuery() {
   return (
     <Wrapper>
@@ -52,7 +54,6 @@ const SearchForCreatorText = () => {
         color: 'rgba(94, 94, 94, 1)',
         fontWeight: 400,
         fontSize: 13,
-        fontFamily: 'Inter',
         lineHeight: '15.732954025268555px',
         textAlign: 'left',
       }}

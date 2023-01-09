@@ -4,6 +4,8 @@ import UsewebBox from '@useweb/ui/Box'
 import Frame_42909 from './containers/Frame_42909/Frame_42909'
 import Frame_42910 from './containers/Frame_42910/Frame_42910'
 
+export type IncludedProps = any
+
 export default function Included() {
   return (
     <Wrapper>

@@ -3,6 +3,8 @@ import UsewebBox from '@useweb/ui/Box'
 
 import VectorIcon from '../../../../../../../../../../icons/Vector/Vector'
 
+export type ArrowRightProps = any
+
 export default function ArrowRight() {
   return (
     <Wrapper>

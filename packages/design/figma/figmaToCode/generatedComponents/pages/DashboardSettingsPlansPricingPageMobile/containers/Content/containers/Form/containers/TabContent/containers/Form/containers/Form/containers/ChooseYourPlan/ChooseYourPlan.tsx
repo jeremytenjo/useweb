@@ -3,6 +3,8 @@ import UsewebBox from '@useweb/ui/Box'
 
 import PriceTable from './containers/PriceTable/PriceTable'
 
+export type ChooseYourPlanProps = any
+
 export default function ChooseYourPlan() {
   return (
     <Wrapper>

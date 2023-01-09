@@ -2,6 +2,8 @@ import React from 'react'
 import UsewebButton from '@useweb/ui/Button'
 import UsewebButton from '@useweb/ui/Button'
 
+export type StartCreatingButtonProps = any
+
 export default function StartCreatingButton() {
   return (
     <Wrapper>

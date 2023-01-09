@@ -4,6 +4,8 @@ import UsewebText from '@useweb/ui/Text'
 
 import FillSystemCheckDoubleFill from './containers/FillSystemCheckDoubleFill/FillSystemCheckDoubleFill'
 
+export type Frame_42912Props = any
+
 export default function Frame_42912() {
   return (
     <Wrapper>
@@ -39,7 +41,6 @@ const PrioritySupportText = () => {
         color: 'rgba(0, 31, 69, 1)',
         fontWeight: 400,
         fontSize: 12.126760482788086,
-        fontFamily: 'Poppins',
         lineHeight: '20.78873062133789px',
         textAlign: 'center',
       }}

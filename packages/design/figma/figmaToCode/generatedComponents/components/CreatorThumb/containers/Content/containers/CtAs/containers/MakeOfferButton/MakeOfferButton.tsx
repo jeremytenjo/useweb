@@ -2,6 +2,8 @@ import React from 'react'
 import UsewebButton from '@useweb/ui/Button'
 import UsewebText from '@useweb/ui/Text'
 
+export type MakeOfferButtonProps = any
+
 export default function MakeOfferButton() {
   return (
     <Wrapper>
@@ -46,7 +48,6 @@ const MakeOfferText = () => {
         color: 'rgba(0, 136, 55, 1)',
         fontWeight: 700,
         fontSize: 13,
-        fontFamily: 'Inter',
         lineHeight: '15.732954025268555px',
         textAlign: 'center',
       }}
