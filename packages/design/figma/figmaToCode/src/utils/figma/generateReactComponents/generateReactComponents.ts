@@ -287,7 +287,6 @@ const createComponentFile = async (props: GeneratePageProps) => {
 
   // Create file
   if ((isContainerWithChildren || isIcon || isImage) && genFile) {
-    console.log(props.globalData.allComponentsInFigmaPage.length)
     if (
       props.globalData.allComponentsInFigmaPage.length === 1 &&
       !global.createdReactComponents.length
