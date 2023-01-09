@@ -53,7 +53,7 @@ export default async function generateReactComponents(
         if (isComponentVariant) return
 
         const componentOutputDir = props.globalData.cliArgs.enquireFigmaUrl
-          ? process.cwd()
+          ? props.globalData.userOptions.outputComponentsDir
           : !isComponent
           ? `${props.outputDir}`
           : props.globalData.userOptions.outputComponentsDir
