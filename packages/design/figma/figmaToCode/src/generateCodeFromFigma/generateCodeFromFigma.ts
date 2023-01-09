@@ -12,6 +12,7 @@ import getCommandLineArgs, {
 } from './handlers/getCommandLineArgs/getCommandLineArgs.js'
 import { type FigmaToCodeConfigProps } from './handlers/getFigmaToCodeConfig/getFigmaToCodeConfig.js'
 import getFigmaToCodeConfig from './handlers/getFigmaToCodeConfig/getFigmaToCodeConfig.js'
+import getFigmaNodeScreenshot from './handlers/getFigmaNodeScreenshot/getFigmaNodeScreenshot.js'
 
 export { type FigmaToCodeConfigProps }
 
@@ -70,6 +71,14 @@ export default async function generateCodeFromFigma(
     allComponentsInFigmaPage: [],
     allFigmaNodes: [],
     figmaProjectData: rootFigmaApiResult.figmaProjectData,
+  }
+
+  // getFigmaNodeScreenshot
+  if (cliArgs.getFigmaNodeScreenshot) {
+    return await getFigmaNodeScreenshot({
+      globalData,
+      figmaNode: rootFigmaApiResult.figmaNode,
+    })
   }
 
   const successLogMessage = `Generating code from ${rootFigmaApiResult.figmaProjectName} - ${rootFigmaApiResult.figmaNode.name} - ${globalData.figmaFileUrl}`

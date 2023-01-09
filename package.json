@@ -54,6 +54,7 @@
     "@useweb/ui-theme": "2.50.0",
     "@useweb/use-event-listener": "1.4.0",
     "airtable": "0.11.4",
+    "clipboardy": "3.0.0",
     "eslint-config-next": "13.1.1",
     "firebase": "9.15.0",
     "firebase-admin": "11.4.1",

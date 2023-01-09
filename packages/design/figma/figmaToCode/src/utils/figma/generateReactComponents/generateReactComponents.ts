@@ -65,10 +65,6 @@ export default async function generateReactComponents(
           '-',
         )}?node-id=${figmaNodeChild.id.replace(/:/, '%3A')}`
 
-        // https://www.figma.com/file/RtKeMMXoXeIytVrKIFhD5z/Figma-To-Code?node-id=0%3A1&t=P6dVENoX4AMMWm0n-0
-
-        // https://www.figma.com/file/RtKeMMXoXeIytVrKIFhD5z/Figma-To-Code?node-id=656%3A241&t=P6dVENoX4AMMWm0n-0
-
         await generatePage({
           ...props,
           figmaNode: figmaNodeChild,

@@ -8,6 +8,7 @@ export type CommandLineArgsProps = {
   figmaPageName: string
   figmaUrl: string
   enquireFigmaUrl: boolean
+  getFigmaNodeScreenshot: boolean
 }
 
 /**
@@ -23,6 +24,7 @@ export default function getCommandLineArgs(): CommandLineArgsProps {
     { name: 'figmaPageName', type: String },
     { name: 'figmaUrl', type: String },
     { name: 'enquireFigmaUrl', type: Boolean },
+    { name: 'getFigmaNodeScreenshot', type: Boolean },
   ]
   const options = commandLineArgs(optionDefinitions)
 

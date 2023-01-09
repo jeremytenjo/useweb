@@ -55,10 +55,18 @@ export default async function getFigmaToCodeConfig(
 
   const figmaToCodeConfig: FigmaToCodeConfigProps = await figmaToCodeConfigFunction()
 
-  // Generate component from figma URL
-  if (props.cliArgs.figmaUrl || props.cliArgs.enquireFigmaUrl) {
+  // Generate component from figma URL or generate screenshot
+  if (
+    props.cliArgs.figmaUrl ||
+    props.cliArgs.enquireFigmaUrl ||
+    props.cliArgs.getFigmaNodeScreenshot
+  ) {
     console.clear()
-    console.log('Creating component from figma URL')
+    if (props.cliArgs.getFigmaNodeScreenshot) {
+      console.log('Get Figma node Screenshot')
+    } else {
+      console.log('Creating component from figma URL')
+    }
 
     const figmaUrl = props.cliArgs.figmaUrl || (await enquireFigmaUrl()).figmaUrl
 
