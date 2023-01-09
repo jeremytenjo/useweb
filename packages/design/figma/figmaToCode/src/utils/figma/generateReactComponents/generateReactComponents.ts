@@ -10,6 +10,7 @@ import readFile from '../../fileSystem/readFile.js'
 import groupArrayData from '../../../../../../../utils/array/groupArrayData/groupArrayData.js'
 import sleep from '../../../../../../../utils/misc/sleep/sleep.js'
 import getIsComponentInLibFolder from '../../getIsComponentInLibFolder/getIsComponentInLibFolder.js'
+import shell from '../../../../../../../node/shell/shell.js'
 
 import getComponentStyles from './handlers/getComponentStyles/getComponentStyles.js'
 import getSVGContent from './handlers/getSVGContent/getSVGContent.js'
@@ -286,6 +287,10 @@ const createComponentFile = async (props: GeneratePageProps) => {
 
   // Create file
   if ((isContainerWithChildren || isIcon || isImage) && genFile) {
+    if (!global.createdReactComponents.length) {
+      shell(`open ${componentFilePath}`)
+    }
+
     await createFile({
       filePath: componentFilePath,
       fileContent: outputComponent,
