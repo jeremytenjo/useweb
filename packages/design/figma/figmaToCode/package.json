@@ -20,7 +20,7 @@
     "test-figma-to-code:figma-node-id": "ts-node-esm ./src/index.ts --figmaNodeId 515%3A304",
     "test-figma-to-code:enquire": "ts-node-esm ./src/index.ts --enquire",
     "test-figma-to-code:args": "ts-node-esm ./src/index.ts --figmaNodeId 399%3A5724 --figmaFileId RtKeMMXoXeIytVrKIFhD5z --figmaPageName Page1",
-    "test-figma-to-code:figma-url": "ts-node-esm ./src/index.ts --figmaUrl 'https://www.figma.com/file/RtKeMMXoXeIytVrKIFhD5z/Figma-To-Code?node-id=438%3A486&t=QNvjtGlaKL1d1ADc-0'",
+    "test-figma-to-code:figma-url": "ts-node-esm ./src/index.ts --figmaUrl 'https://www.figma.com/file/RtKeMMXoXeIytVrKIFhD5z/Figma-To-Code?node-id=656%3A241&t=P6dVENoX4AMMWm0n-0'",
     "test-figma-to-code:enquire-figma-url": "ts-node-esm ./src/index.ts --enquireFigmaUrl",
     "deploy": "npm run build && npm publish --access public"
   },
