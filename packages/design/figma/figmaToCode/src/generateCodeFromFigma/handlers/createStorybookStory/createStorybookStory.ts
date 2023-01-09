@@ -10,6 +10,7 @@ export type CreateStorybookStoryProps = {
   figmaNode: FigmaNodeProps
   componentOutputDir: string
   storyFolder: string
+  figmaNodeUrl: string
 }
 
 export default async function createStorybookStory(props: CreateStorybookStoryProps) {
@@ -44,6 +45,7 @@ export default async function createStorybookStory(props: CreateStorybookStoryPr
               assets={[
                 {
                   width: 0,
+                  // Design ${props.figmaNodeUrl}
                   url: '${imageUrl}',
                 },
               ]}

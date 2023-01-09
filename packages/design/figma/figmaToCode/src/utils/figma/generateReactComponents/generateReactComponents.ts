@@ -58,6 +58,17 @@ export default async function generateReactComponents(
           ? `${props.outputDir}`
           : props.globalData.userOptions.outputComponentsDir
 
+        const figmaNodeUrl = `https://www.figma.com/file/${
+          props.globalData.userOptions.figmaFileId
+        }/${props.globalData.figmaProjectData.name.replace(
+          / /g,
+          '-',
+        )}?node-id=${figmaNodeChild.id.replace(/:/, '%3A')}`
+
+        // https://www.figma.com/file/RtKeMMXoXeIytVrKIFhD5z/Figma-To-Code?node-id=0%3A1&t=P6dVENoX4AMMWm0n-0
+
+        // https://www.figma.com/file/RtKeMMXoXeIytVrKIFhD5z/Figma-To-Code?node-id=656%3A241&t=P6dVENoX4AMMWm0n-0
+
         await generatePage({
           ...props,
           figmaNode: figmaNodeChild,
@@ -70,6 +81,7 @@ export default async function generateReactComponents(
           globalData: props.globalData,
           componentOutputDir,
           storyFolder,
+          figmaNodeUrl,
         })
 
         completedPages = completedPages + 1
