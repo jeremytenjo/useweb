@@ -226,6 +226,8 @@ const createComponentFile = async (props: GeneratePageProps) => {
     ${childrenComponents.localParentImports}
     
     ${childrenComponents.localChildImports}
+
+    export type ${componentNameUpper}Props = any
   
     export default function ${componentNameUpper}() {
       return <Wrapper>${childrenComponents.comp}</Wrapper>
