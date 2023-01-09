@@ -17,6 +17,7 @@ export const Default = {
           assets={[
             {
               width: 0,
+              // Design https://www.figma.com/file/RtKeMMXoXeIytVrKIFhD5z/Figma-To-Code?node-id=536%3A337
               url: "https://figma-alpha-api.s3.us-west-2.amazonaws.com/images/87e320da-d470-432b-b87e-6309cd20c1ec",
             },
           ]}
