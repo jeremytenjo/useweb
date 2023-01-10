@@ -286,13 +286,6 @@ const createComponentFile = async (props: GeneratePageProps) => {
 
   // Create file
   if ((isContainerWithChildren || isIcon || isImage) && genFile) {
-    if (
-      props.globalData.allComponentsInFigmaPage.length === 1 &&
-      global.createdReactComponents.length === 0
-    ) {
-      shell(`open ${componentFilePath}`)
-    }
-
     await createFile({
       filePath: componentFilePath,
       fileContent: outputComponent,
@@ -300,6 +293,13 @@ const createComponentFile = async (props: GeneratePageProps) => {
       overwrite: props.globalData.userOptions.overwrite,
       prettierConfig: props.globalData.userOptions.prettierConfig,
     })
+
+    if (
+      props.globalData.allComponentsInFigmaPage.length === 0 &&
+      global.createdReactComponents.length === 0
+    ) {
+      shell(`open ${componentFilePath}`)
+    }
 
     global.createdReactComponents.push({
       createdReactComponentPath: componentFilePath,
