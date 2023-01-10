@@ -11,6 +11,7 @@ import groupArrayData from '../../../../../../../utils/array/groupArrayData/grou
 import sleep from '../../../../../../../utils/misc/sleep/sleep.js'
 import getIsComponentInLibFolder from '../../getIsComponentInLibFolder/getIsComponentInLibFolder.js'
 import shell from '../../../../../../../node/shell/shell.js'
+import clipboardy from '../../../../../../../../devtools/utils/copyToClipboard/copyToClipboard.js'
 
 import getComponentStyles from './handlers/getComponentStyles/getComponentStyles.js'
 import getSVGContent from './handlers/getSVGContent/getSVGContent.js'
@@ -299,6 +300,7 @@ const createComponentFile = async (props: GeneratePageProps) => {
       global.createdReactComponents.length === 0
     ) {
       shell(`open ${componentFilePath}`)
+      await clipboardy.write(componentNameUpper)
     }
 
     global.createdReactComponents.push({
