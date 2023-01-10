@@ -10,6 +10,7 @@ module.exports = [
   '../../packages/_ui/src/dataDisplay/Tooltip/stories/Tooltip.stories.tsx',
   '../../packages/_ui/src/feedback/Alert/stories/Alert.stories.tsx',
   '../../packages/_ui/src/feedback/Dialog/stories/Dialog.stories.tsx',
+  '../../packages/_ui/src/feedback/Drawer/stories/Drawer.stories.tsx',
   '../../packages/_ui/src/feedback/Modal/stories/Modal.stories.tsx',
   '../../packages/_ui/src/feedback/Snackbar/stories/Snackbar.stories.tsx',
   '../../packages/_ui/src/input/Button/stories/Button.stories.tsx',

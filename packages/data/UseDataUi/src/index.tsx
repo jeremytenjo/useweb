@@ -24,30 +24,30 @@ export type UseDataUiProps<DataSchema> = {
 
 export default function UseDataUi<DataSchema>(props: UseDataUiProps<DataSchema>) {
   const commonPayload: CommonProps = {
-    exec: props.asyncFunctionVariable.get.exec,
+    exec: props.asyncFunctionVariable?.get?.exec,
     commonProps: props.commonProps || {},
   }
 
   // error
-  if (props.asyncFunctionVariable.get.error) {
+  if (props.asyncFunctionVariable?.get?.error) {
     return (
-      <props.error {...commonPayload} error={props.asyncFunctionVariable.get.error} />
+      <props.error {...commonPayload} error={props.asyncFunctionVariable?.get?.error} />
     )
   }
 
   // loading
-  if (props.asyncFunctionVariable.get.fetching) {
+  if (props.asyncFunctionVariable?.get?.fetching) {
     return <props.loading {...commonPayload} />
   }
 
   // emptyData
-  if (props.asyncFunctionVariable.get.dataIsEmpty) {
+  if (props.asyncFunctionVariable?.get?.dataIsEmpty) {
     return <props.emptyData {...commonPayload} />
   }
 
   // data
-  if (props.asyncFunctionVariable.get.data) {
-    return <props.data {...commonPayload} data={props.asyncFunctionVariable.get.data} />
+  if (props.asyncFunctionVariable?.get?.data) {
+    return <props.data {...commonPayload} data={props.asyncFunctionVariable?.get?.data} />
   }
 
   return null
