@@ -1,6 +1,6 @@
 {
   "name": "@useweb/figma-to-code",
-  "version": "2.26.5",
+  "version": "2.26.6",
   "description": "Convert Figma designs into code",
   "main": "./build/index.mjs",
   "author": "Jeremy Tenjo",
@@ -28,7 +28,6 @@
   "devDependencies": {
     "@svgr/core": "6.5.1",
     "@useweb/pixel-perfect": "6.0.6",
-    "chalk": "4.1.2",
     "change-case": "4.1.2",
     "command-line-args": "5.2.1",
     "dotenv": "16.0.2",
@@ -39,7 +38,6 @@
   },
   "peerDependencies": {
     "@svgr/core": "6.5.1",
-    "chalk": "4.1.2",
     "change-case": "4.1.2",
     "command-line-args": "5.2.1",
     "enquirer": "2.3.6",
