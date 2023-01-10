@@ -15,6 +15,7 @@ const muiComponents = [
   'Dialog', 
   'Drawer', 
   'Modal', 
+  'Popover', 
   'Snackbar', 
   'Button', 
   'DatePicker', 
