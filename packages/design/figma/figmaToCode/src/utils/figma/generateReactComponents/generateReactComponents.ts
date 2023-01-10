@@ -53,11 +53,12 @@ export default async function generateReactComponents(
         })
         if (isComponentVariant) return
 
-        const componentOutputDir = props.globalData.cliArgs.enquireFigmaUrl
-          ? props.globalData.userOptions.outputComponentsDir
-          : !isComponent
-          ? `${props.outputDir}`
-          : props.globalData.userOptions.outputComponentsDir
+        const componentOutputDir =
+          props.globalData.cliArgs.enquireFigmaUrl || props.globalData.cliArgs.figmaUrl
+            ? props.globalData.userOptions.outputComponentsDir
+            : !isComponent
+            ? `${props.outputDir}`
+            : props.globalData.userOptions.outputComponentsDir
 
         const figmaNodeUrl = `https://www.figma.com/file/${
           props.globalData.userOptions.figmaFileId
