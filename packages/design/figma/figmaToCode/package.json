@@ -23,7 +23,9 @@
     "test-figma-to-code:figma-url": "ts-node-esm ./src/index.ts --figmaUrl 'https://www.figma.com/file/RtKeMMXoXeIytVrKIFhD5z/Figma-To-Code?node-id=701%3A250&t=U8ia63gVZskacUB2-0'",
     "test-figma-to-code:enquire-figma-url": "ts-node-esm ./src/index.ts --enquireFigmaUrl",
     "test-figma-to-code:get-figma-node-screenshot": "ts-node-esm ./src/index.ts --getFigmaNodeScreenshot",
-    "deploy": "npm run build && npm publish --access public"
+    "deploy:major": "npm run build && npm version major && npm publish --access public",
+    "deploy:minor": "npm run build && npm version minor && npm publish --access public",
+    "deploy:patch": "npm run build && npm version patch && npm publish --access public"
   },
   "devDependencies": {
     "@svgr/core": "6.5.1",
