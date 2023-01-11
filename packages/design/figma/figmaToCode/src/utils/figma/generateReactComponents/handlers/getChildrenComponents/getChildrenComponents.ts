@@ -212,7 +212,7 @@ export default async function getChildrenComponents(props: GetChildrenComponents
   <Box data-id='${uniqueName}' sx={{
         '& img': ${childStyles.string}
       }}> 
-      <Image src='${imageUrl}'  width={${childStyles?.raw?.width?.replace(
+      <Image src={'${imageUrl}'}  width={${childStyles?.raw?.width?.replace(
               /(px|%)/,
               '',
             )}} height={${childStyles?.raw?.height?.replace(

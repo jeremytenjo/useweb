@@ -224,6 +224,16 @@ const createComponentFile = async (props: GeneratePageProps) => {
       figmaNode: props.figmaNode,
     })
     const componentDeclaration = `${UsewebComponentWrapper.wrapperComponentImport}`
+    const functionsNameIsEqualToUsewebComponent =
+      componentNameUpper === componentDeclaration
+
+    const functionName = functionsNameIsEqualToUsewebComponent
+      ? `My${componentDeclaration}`
+      : componentNameUpper
+
+    if (functionsNameIsEqualToUsewebComponent) {
+      componentFilePath = componentFilePath.replace(componentNameUpper, functionName)
+    }
 
     outputComponent = `import React${
       UsewebComponentWrapper.componentStates.reactImports
@@ -238,7 +248,7 @@ const createComponentFile = async (props: GeneratePageProps) => {
 
     export type ${componentNameUpper}Props = any
   
-    export default function ${componentNameUpper}() {
+    export default function ${functionName}() {
       return <Wrapper>${childrenComponents.comp}</Wrapper>
     }
     
