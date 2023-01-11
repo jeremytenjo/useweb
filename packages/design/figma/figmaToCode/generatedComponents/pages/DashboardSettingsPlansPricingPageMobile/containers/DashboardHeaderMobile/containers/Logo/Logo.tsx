@@ -20,7 +20,6 @@ const Wrapper = ({ children }) => {
         display: 'grid',
         width: '145px',
         height: '34.34px',
-        color: 'rgba(255, 255, 255, 1)',
         backgroundColor: 'rgba(0, 0, 0, 0)',
       }}
     >

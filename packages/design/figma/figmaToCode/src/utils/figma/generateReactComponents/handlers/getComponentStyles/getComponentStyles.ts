@@ -225,7 +225,11 @@ export default async function getComponentStyles(
       await Promise.all(
         styleValue.map(async (fillStyle) => {
           if (fillStyle.color) {
-            componentStyles.color = getRgbaFromObject({ figmaColor: fillStyle.color }).css
+            if (props.figmaNode.type === 'TEXT') {
+              componentStyles.color = getRgbaFromObject({
+                figmaColor: fillStyle.color,
+              }).css
+            }
           }
 
           if (isShape || isContainer) {

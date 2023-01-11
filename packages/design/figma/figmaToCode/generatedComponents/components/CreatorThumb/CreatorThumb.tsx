@@ -24,7 +24,6 @@ const Wrapper = ({ children }) => {
         alignContent: 'start',
         width: '204px',
         height: '270px',
-        color: 'rgba(255, 255, 255, 1)',
         backgroundColor: 'rgba(255, 255, 255, 1)',
         borderWidth: '2px',
         borderStyle: 'solid',

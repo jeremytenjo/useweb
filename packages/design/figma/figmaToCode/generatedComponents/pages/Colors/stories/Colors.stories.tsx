@@ -18,7 +18,7 @@ export const Default = {
             {
               width: 0,
               // Design https://www.figma.com/file/RtKeMMXoXeIytVrKIFhD5z/Figma-To-Code?node-id=397%3A88
-              url: "https://figma-alpha-api.s3.us-west-2.amazonaws.com/images/fc39dc00-a47a-4124-96fa-32f83fcc1b56",
+              url: "https://figma-alpha-api.s3.us-west-2.amazonaws.com/images/5be3f9c2-0ca2-4351-b742-3d1029b4a3dc",
             },
           ]}
         />

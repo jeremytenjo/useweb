@@ -24,7 +24,6 @@ const Wrapper = ({ children }) => {
         alignContent: 'start',
         width: '311px',
         height: '355px',
-        color: 'rgba(182, 255, 185, 1)',
         backgroundColor: 'rgba(182, 255, 185, 1)',
         borderRadius: '10px',
         gridAutoFlow: 'row',

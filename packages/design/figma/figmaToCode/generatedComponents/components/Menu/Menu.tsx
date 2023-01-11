@@ -37,7 +37,6 @@ const Wrapper = ({ children }) => {
         display: 'grid',
         width: '260px',
         height: '306px',
-        color: 'rgba(255, 255, 255, 1)',
         backgroundColor: 'rgba(0, 0, 0, 0)',
       }}
     >

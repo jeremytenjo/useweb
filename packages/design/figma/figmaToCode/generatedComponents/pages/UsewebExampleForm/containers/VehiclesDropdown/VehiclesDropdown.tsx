@@ -11,7 +11,7 @@ export default function VehiclesDropdown() {
     <Wrapper>
       <VehiclesText />
       <CaretDownIcon
-        sx={{ width: '12px', height: '7.41px', color: 'rgba(94, 94, 94, 1)' }}
+        sx={{ width: '12px', height: '7.41px' }}
         viewBox='0 0 12 7.40997314453125'
       />
     </Wrapper>
@@ -26,7 +26,6 @@ const Wrapper = ({ children }) => {
         display: 'grid',
         width: '107px',
         height: '40px',
-        color: 'rgba(255, 255, 255, 1)',
         backgroundColor: 'rgba(255, 255, 255, 1)',
         borderWidth: '1px',
         borderStyle: 'solid',

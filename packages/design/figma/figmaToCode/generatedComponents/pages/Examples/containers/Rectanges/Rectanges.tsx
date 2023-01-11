@@ -75,7 +75,6 @@ const RectangleDropShadow = () => {
       sx={{
         width: '318px',
         height: '143px',
-        color: 'rgba(80, 235, 207, 1)',
         backgroundColor: 'rgba(80, 235, 207, 1)',
         boxShadow:
           '0px 0px 22px 2px rgba(238, 162, 48, 0.56),0px 4px 4px 0px rgba(0, 0, 0, 0.25)',

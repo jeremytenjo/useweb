@@ -17,7 +17,6 @@ export default function Header() {
           position: 'absolute',
           left: '264px',
           top: '22px',
-          color: 'rgba(160, 174, 192, 1)',
         }}
         viewBox='0 0 11 11'
       />

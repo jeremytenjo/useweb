@@ -8,10 +8,7 @@ export type PlaceOrderIconProps = any
 export default function PlaceOrderIcon() {
   return (
     <Wrapper>
-      <DocumentIcon
-        sx={{ width: '20px', height: '28px', color: 'rgba(78, 33, 114, 1)' }}
-        viewBox='0 0 20 28'
-      />
+      <DocumentIcon sx={{ width: '20px', height: '28px' }} viewBox='0 0 20 28' />
     </Wrapper>
   )
 }
@@ -24,7 +21,6 @@ const Wrapper = ({ children }) => {
         display: 'grid',
         width: '50px',
         height: '50px',
-        color: 'rgba(230, 199, 255, 1)',
         backgroundColor: 'rgba(230, 199, 255, 1)',
         borderRadius: '81px',
         gridAutoFlow: 'column',

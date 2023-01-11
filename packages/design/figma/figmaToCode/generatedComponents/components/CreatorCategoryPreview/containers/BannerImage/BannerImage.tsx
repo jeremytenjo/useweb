@@ -50,7 +50,6 @@ const Overlay = () => {
         position: 'absolute',
         left: '0px',
         top: '0px',
-        color: 'rgba(255, 255, 255, 1)',
         backgroundColor: 'rgba(255, 255, 255, 1)',
       }}
     ></UsewebBox>

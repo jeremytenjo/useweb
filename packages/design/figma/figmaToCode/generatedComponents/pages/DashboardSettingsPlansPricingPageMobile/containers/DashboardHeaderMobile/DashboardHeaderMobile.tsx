@@ -12,7 +12,7 @@ export default function DashboardHeaderMobile() {
     <Wrapper>
       <Logo />
       <HamburgerMenuIcon
-        sx={{ width: '29.59px', height: '19.5px', color: 'rgba(255, 255, 255, 1)' }}
+        sx={{ width: '29.59px', height: '19.5px' }}
         viewBox='0 0 29.586334228515625 19.5'
       />
     </Wrapper>
@@ -27,7 +27,6 @@ const Wrapper = ({ children }) => {
         display: 'grid',
         width: '360px',
         height: '64.34px',
-        color: 'rgba(0, 31, 69, 1)',
         backgroundColor: 'rgba(0, 31, 69, 1)',
         gridAutoFlow: 'column',
         alignItems: 'center',

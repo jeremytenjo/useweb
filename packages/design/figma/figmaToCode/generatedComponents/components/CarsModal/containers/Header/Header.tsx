@@ -10,10 +10,7 @@ export default function Header() {
   return (
     <Wrapper>
       <TitleText />
-      <CloseButtonIcon
-        sx={{ width: '12px', height: '12px', color: 'rgba(4, 15, 5, 1)' }}
-        viewBox='0 0 12 12'
-      />
+      <CloseButtonIcon sx={{ width: '12px', height: '12px' }} viewBox='0 0 12 12' />
     </Wrapper>
   )
 }

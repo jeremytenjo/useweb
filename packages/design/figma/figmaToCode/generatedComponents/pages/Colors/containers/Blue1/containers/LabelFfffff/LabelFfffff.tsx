@@ -21,7 +21,6 @@ const Wrapper = ({ children }) => {
         display: 'grid',
         width: '301px',
         height: '50px',
-        color: 'rgba(255, 255, 255, 1)',
         backgroundColor: 'rgba(255, 255, 255, 1)',
         gridAutoFlow: 'column',
         alignItems: 'center',

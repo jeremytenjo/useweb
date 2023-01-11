@@ -24,7 +24,6 @@ const Wrapper = ({ children }) => {
         alignContent: 'start',
         width: '347.93px',
         height: '429.04px',
-        color: 'rgba(255, 255, 255, 1)',
         backgroundColor: 'rgba(255, 255, 255, 1)',
         borderRadius: '17.91044807434082px',
         gridAutoFlow: 'row',
@@ -50,7 +49,6 @@ const Rectangle_703 = () => {
         '& img': {
           width: '274.93px',
           height: '231.04px',
-          color: 'rgba(237, 242, 242, 1)',
           backgroundColor: 'rgba(237, 242, 242, 1)',
           borderRadius: '7.16417932510376px',
         },
