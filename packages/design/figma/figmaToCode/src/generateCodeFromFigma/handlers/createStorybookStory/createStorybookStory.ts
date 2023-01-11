@@ -4,7 +4,6 @@ import { type GlobalDataProps } from '../../generateCodeFromFigma.js'
 import type FigmaNodeProps from '../../../data/FigmaNodeProps.js'
 import genComponentName from '../../../utils/figma/generateReactComponents/utils/genComponentName/genComponentName.js'
 import getIsComponentVariant from '../../../utils/figma/generateReactComponents/utils/componentVariants/getIsComponentVariant/getIsComponentVariant.js'
-import { global_containersNotToCreate_get } from '../../../utils/figma/generateReactComponents/utils/global_containersNotToCreate/global_containersNotToCreate.js'
 
 export type CreateStorybookStoryProps = {
   globalData: GlobalDataProps
@@ -15,14 +14,6 @@ export type CreateStorybookStoryProps = {
 }
 
 export default async function createStorybookStory(props: CreateStorybookStoryProps) {
-  // do not render containers in pages that match lib files
-  const { containersNotToCreate } = global_containersNotToCreate_get()
-
-  if (containersNotToCreate.some((fn) => fn === props.figmaNode.id)) {
-    console.log(props.figmaNode.name)
-    return
-  }
-
   const { isComponentVariant } = getIsComponentVariant({ figmaNode: props.figmaNode })
   if (isComponentVariant) return
   const childNameUpper = genComponentName({ name: props.figmaNode.name }).componentName
