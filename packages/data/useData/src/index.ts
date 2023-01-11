@@ -33,8 +33,8 @@ export type UseDataProps<DataSchema, FetcherPayloadProps extends object = any> =
   update?: UpdateOptions<DataSchema>
 }
 
-export type UseDataReturn<DataSchema> = {
-  get: GetReturn<DataSchema>
+export type UseDataReturn<DataSchema, FetcherPayloadProps extends object = any> = {
+  get: GetReturn<DataSchema, FetcherPayloadProps>
   create: CreateReturn<DataSchema>
   update: UpdateReturn<DataSchema>
   remove: RemoveReturn
@@ -63,7 +63,10 @@ export default function useData<
   create: createOptions,
   update: updateOptions,
   remove: removeOptions,
-}: UseDataProps<DataSchema, FetcherPayloadProps>): UseDataReturn<DataSchema> {
+}: UseDataProps<DataSchema, FetcherPayloadProps>): UseDataReturn<
+  DataSchema,
+  FetcherPayloadProps
+> {
   const handlerPayload: HandlerPayloadType<DataSchema, FetcherPayloadProps> = {
     id,
     defaultData,

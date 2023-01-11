@@ -20,12 +20,12 @@ export type GetOptions<DataSchema, FetcherPayloadProps extends object> = {
   localStorageOptions?: LocalStorageOptionsTypes
 }
 
-export type GetReturn<DataSchema> = {
+export type GetReturn<DataSchema, FetcherPayloadProps extends object = any> = {
   data: DataSchema[]
   dataIsEmpty: boolean
   fetching: boolean
   error: Error
-  exec: () => void
+  exec: (props: { fetcherPayload?: FetcherPayloadProps }) => void
   update: ({ newData }: { newData: DataSchema[] | undefined }) => any
   fetchingNewData: boolean
 }
@@ -102,8 +102,8 @@ export default function useGet<DataSchema, FetcherPayloadProps extends object = 
     return defaultData
   }
 
-  const exec = () => {
-    globalMutate(swrKey())
+  const exec = ({ fetcherPayload } = { fetcherPayload: undefined }) => {
+    globalMutate(swrKey(), fetcherPayload)
   }
 
   const getDatsIsEmpty = () => {
