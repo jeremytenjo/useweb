@@ -1,5 +1,5 @@
 import React from 'react'
-import UsewebBox from '@useweb/ui/Box'
+import Box from '@useweb/ui/Box'
 
 import Blue1 from './containers/Blue1/Blue1'
 import Blue2 from './containers/Blue2/Blue2'
@@ -21,7 +21,7 @@ export default function Colors() {
 
 const Wrapper = ({ children }) => {
   return (
-    <UsewebBox
+    <Box
       data-id='Colors'
       sx={{
         display: 'grid',
@@ -33,6 +33,6 @@ const Wrapper = ({ children }) => {
       }}
     >
       {children}
-    </UsewebBox>
+    </Box>
   )
 }

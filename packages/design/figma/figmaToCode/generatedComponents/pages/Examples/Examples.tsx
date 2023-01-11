@@ -1,5 +1,5 @@
 import React from 'react'
-import UsewebBox from '@useweb/ui/Box'
+import Box from '@useweb/ui/Box'
 import UsewebSelect from '@useweb/ui/Select'
 
 import Feedback from './containers/Feedback/Feedback'
@@ -25,7 +25,7 @@ export default function Examples() {
 
 const Wrapper = ({ children }) => {
   return (
-    <UsewebBox
+    <Box
       data-id='Examples'
       sx={{
         display: 'grid',
@@ -38,6 +38,6 @@ const Wrapper = ({ children }) => {
       }}
     >
       {children}
-    </UsewebBox>
+    </Box>
   )
 }

@@ -1,5 +1,5 @@
 import React from 'react'
-import UsewebBox from '@useweb/ui/Box'
+import Box from '@useweb/ui/Box'
 import UsewebButton from '@useweb/ui/Button'
 import UsewebImage from '@useweb/ui/Image'
 
@@ -16,7 +16,7 @@ export default function Ctas() {
 
 const Wrapper = ({ children }) => {
   return (
-    <UsewebBox
+    <Box
       data-id='Ctas'
       sx={{
         display: 'grid',
@@ -31,13 +31,13 @@ const Wrapper = ({ children }) => {
       }}
     >
       {children}
-    </UsewebBox>
+    </Box>
   )
 }
 
 const Ellipse_25 = () => {
   return (
-    <UsewebBox
+    <Box
       data-id='Ellipse_25'
       sx={{
         '& img': { width: '50px', height: '50px' },
@@ -50,6 +50,6 @@ const Ellipse_25 = () => {
         alt='Ellipse_25'
         unoptimized
       />
-    </UsewebBox>
+    </Box>
   )
 }

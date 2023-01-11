@@ -1,5 +1,5 @@
 import React from 'react'
-import UsewebBox from '@useweb/ui/Box'
+import Box from '@useweb/ui/Box'
 import UsewebDivider from '@useweb/ui/Divider'
 
 export type DividerProps = any
@@ -14,7 +14,7 @@ export default function Divider() {
 
 const Wrapper = ({ children }) => {
   return (
-    <UsewebBox
+    <Box
       data-id='Divider'
       sx={{
         display: 'grid',
@@ -31,6 +31,6 @@ const Wrapper = ({ children }) => {
       }}
     >
       {children}
-    </UsewebBox>
+    </Box>
   )
 }

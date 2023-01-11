@@ -1,5 +1,5 @@
 import React from 'react'
-import UsewebBox from '@useweb/ui/Box'
+import Box from '@useweb/ui/Box'
 
 import BrickBackgroundIcon from '../../../../../../icons/BrickBackground/BrickBackground'
 
@@ -18,7 +18,7 @@ export default function BrickBackground() {
 
 const Wrapper = ({ children }) => {
   return (
-    <UsewebBox
+    <Box
       data-id='BrickBackground'
       sx={{
         display: 'grid',
@@ -31,6 +31,6 @@ const Wrapper = ({ children }) => {
       }}
     >
       {children}
-    </UsewebBox>
+    </Box>
   )
 }

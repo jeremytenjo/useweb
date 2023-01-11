@@ -1,5 +1,5 @@
 import React from 'react'
-import UsewebBox from '@useweb/ui/Box'
+import Box from '@useweb/ui/Box'
 
 import Frame_42913 from './containers/Frame_42913/Frame_42913'
 import Frame_42920 from './containers/Frame_42920/Frame_42920'
@@ -20,7 +20,7 @@ export default function Plan() {
 
 const Wrapper = ({ children }) => {
   return (
-    <UsewebBox
+    <Box
       data-id='Plan'
       sx={{
         display: 'grid',
@@ -38,13 +38,13 @@ const Wrapper = ({ children }) => {
       }}
     >
       {children}
-    </UsewebBox>
+    </Box>
   )
 }
 
 const Line_253 = () => {
   return (
-    <UsewebBox
+    <Box
       data-id='Line_253'
       sx={{
         width: '235.61px',
@@ -53,6 +53,6 @@ const Line_253 = () => {
         borderStyle: 'solid',
         borderColor: 'rgba(231, 234, 238, 1)',
       }}
-    ></UsewebBox>
+    ></Box>
   )
 }

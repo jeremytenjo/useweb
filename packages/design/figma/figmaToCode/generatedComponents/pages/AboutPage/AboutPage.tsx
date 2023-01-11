@@ -1,5 +1,5 @@
 import React from 'react'
-import UsewebBox from '@useweb/ui/Box'
+import Box from '@useweb/ui/Box'
 
 import PublicHeaderSmall from './containers/PublicHeaderSmall/PublicHeaderSmall'
 import Frame_239234 from './containers/Frame_239234/Frame_239234'
@@ -21,7 +21,7 @@ export default function AboutPage() {
 
 const Wrapper = ({ children }) => {
   return (
-    <UsewebBox
+    <Box
       data-id='AboutPage'
       sx={{
         display: 'grid',
@@ -36,6 +36,6 @@ const Wrapper = ({ children }) => {
       }}
     >
       {children}
-    </UsewebBox>
+    </Box>
   )
 }

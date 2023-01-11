@@ -1,5 +1,5 @@
 import React from 'react'
-import UsewebBox from '@useweb/ui/Box'
+import Box from '@useweb/ui/Box'
 
 import IconLabel from './containers/IconLabel/IconLabel'
 
@@ -15,7 +15,7 @@ export default function Asdfasdf() {
 
 const Wrapper = ({ children }) => {
   return (
-    <UsewebBox
+    <Box
       data-id='Asdfasdf'
       sx={{
         display: 'grid',
@@ -33,6 +33,6 @@ const Wrapper = ({ children }) => {
       }}
     >
       {children}
-    </UsewebBox>
+    </Box>
   )
 }

@@ -1,5 +1,5 @@
 import React from 'react'
-import UsewebBox from '@useweb/ui/Box'
+import Box from '@useweb/ui/Box'
 
 import Aaa from './containers/Aaa/Aaa'
 import Asdfee from './containers/Asdfee/Asdfee'
@@ -31,7 +31,7 @@ export default function Menu() {
 
 const Wrapper = ({ children }) => {
   return (
-    <UsewebBox
+    <Box
       data-id='Menu'
       sx={{
         display: 'grid',
@@ -41,6 +41,6 @@ const Wrapper = ({ children }) => {
       }}
     >
       {children}
-    </UsewebBox>
+    </Box>
   )
 }

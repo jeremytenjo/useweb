@@ -1,5 +1,5 @@
 import React from 'react'
-import UsewebBox from '@useweb/ui/Box'
+import Box from '@useweb/ui/Box'
 
 import LibraryComponent from '../../components/LibraryComponent/LibraryComponent'
 
@@ -18,7 +18,7 @@ export default function PageWithLibComponent() {
 
 const Wrapper = ({ children }) => {
   return (
-    <UsewebBox
+    <Box
       data-id='PageWithLibComponent'
       sx={{
         display: 'grid',
@@ -34,6 +34,6 @@ const Wrapper = ({ children }) => {
       }}
     >
       {children}
-    </UsewebBox>
+    </Box>
   )
 }

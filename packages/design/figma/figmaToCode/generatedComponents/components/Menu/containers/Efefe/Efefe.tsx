@@ -1,5 +1,5 @@
 import React from 'react'
-import UsewebBox from '@useweb/ui/Box'
+import Box from '@useweb/ui/Box'
 
 import IconLabel from './containers/IconLabel/IconLabel'
 import VuesaxLinearArrowDown from './containers/VuesaxLinearArrowDown/VuesaxLinearArrowDown'
@@ -17,7 +17,7 @@ export default function Efefe() {
 
 const Wrapper = ({ children }) => {
   return (
-    <UsewebBox
+    <Box
       data-id='Efefe'
       sx={{
         display: 'grid',
@@ -36,6 +36,6 @@ const Wrapper = ({ children }) => {
       }}
     >
       {children}
-    </UsewebBox>
+    </Box>
   )
 }

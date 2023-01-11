@@ -54,6 +54,7 @@ module.exports = [
   '../../packages/design/figma/figmaToCode/generatedComponents/components/LibraryComponent/stories/LibraryComponent.stories.tsx',
   '../../packages/design/figma/figmaToCode/generatedComponents/components/LogIn/stories/LogIn.stories.tsx',
   '../../packages/design/figma/figmaToCode/generatedComponents/components/Menu/stories/Menu.stories.tsx',
+  '../../packages/design/figma/figmaToCode/generatedComponents/components/NotificationItem/stories/NotificationItem.stories.tsx',
   '../../packages/design/figma/figmaToCode/generatedComponents/components/UserViewToggle/stories/UserViewToggle.stories.tsx',
   '../../packages/design/figma/figmaToCode/generatedComponents/pages/AboutPage/stories/AboutPage.stories.tsx',
   '../../packages/design/figma/figmaToCode/generatedComponents/pages/Colors/stories/Colors.stories.tsx',

@@ -1,5 +1,5 @@
 import React from 'react'
-import UsewebBox from '@useweb/ui/Box'
+import Box from '@useweb/ui/Box'
 import UsewebButton from '@useweb/ui/Button'
 
 export type CtaProps = any
@@ -15,7 +15,7 @@ export default function Cta() {
 
 const Wrapper = ({ children }) => {
   return (
-    <UsewebBox
+    <Box
       data-id='Cta'
       sx={{
         display: 'grid',
@@ -29,6 +29,6 @@ const Wrapper = ({ children }) => {
       }}
     >
       {children}
-    </UsewebBox>
+    </Box>
   )
 }

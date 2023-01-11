@@ -1,5 +1,5 @@
 import React from 'react'
-import UsewebBox from '@useweb/ui/Box'
+import Box from '@useweb/ui/Box'
 
 import Frame_42909 from './containers/Frame_42909/Frame_42909'
 import Frame_42910 from './containers/Frame_42910/Frame_42910'
@@ -17,7 +17,7 @@ export default function Included() {
 
 const Wrapper = ({ children }) => {
   return (
-    <UsewebBox
+    <Box
       data-id='Included'
       sx={{
         display: 'grid',
@@ -30,6 +30,6 @@ const Wrapper = ({ children }) => {
       }}
     >
       {children}
-    </UsewebBox>
+    </Box>
   )
 }

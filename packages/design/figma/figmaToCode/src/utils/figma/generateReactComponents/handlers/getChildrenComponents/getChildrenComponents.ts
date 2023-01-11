@@ -218,7 +218,7 @@ export default async function getChildrenComponents(props: GetChildrenComponents
             localComps += `     
   
     const ${uniqueName} = () => {
-      return <UsewebBox data-id='${uniqueName}' sx={{
+      return <Box data-id='${uniqueName}' sx={{
         '& img': ${childStyles.string}
       }}> 
       <UsewebImage src='${imageUrl}'  width={${childStyles?.raw?.width?.replace(
@@ -228,16 +228,16 @@ export default async function getChildrenComponents(props: GetChildrenComponents
               /(px|%)/,
               '',
             )}} alt='${uniqueName}' unoptimized />
-    </UsewebBox>
+    </Box>
   }
     `
             comp += `<${uniqueName} />\n`
           } else {
             localComps += `        
             const ${uniqueName} = () => {
-              return <UsewebBox data-id='${uniqueName}' sx={${
+              return <Box data-id='${uniqueName}' sx={${
               childStyles.string || '{}'
-            }}></UsewebBox>
+            }}></Box>
             }`
             comp += `<${uniqueName} />\n`
           }

@@ -1,5 +1,5 @@
 import React from 'react'
-import UsewebBox from '@useweb/ui/Box'
+import Box from '@useweb/ui/Box'
 
 import LabelFfffff from './containers/LabelFfffff/LabelFfffff'
 
@@ -15,7 +15,7 @@ export default function Blue1() {
 
 const Wrapper = ({ children }) => {
   return (
-    <UsewebBox
+    <Box
       data-id='Blue1'
       sx={{
         display: 'grid',
@@ -25,6 +25,6 @@ const Wrapper = ({ children }) => {
       }}
     >
       {children}
-    </UsewebBox>
+    </Box>
   )
 }

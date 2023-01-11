@@ -1,5 +1,5 @@
 import React from 'react'
-import UsewebBox from '@useweb/ui/Box'
+import Box from '@useweb/ui/Box'
 
 import Label from './containers/Label/Label'
 import Placeholder from './containers/Placeholder/Placeholder'
@@ -19,7 +19,7 @@ export default function Password() {
 
 const Wrapper = ({ children }) => {
   return (
-    <UsewebBox
+    <Box
       data-id='Password'
       sx={{
         display: 'grid',
@@ -32,6 +32,6 @@ const Wrapper = ({ children }) => {
       }}
     >
       {children}
-    </UsewebBox>
+    </Box>
   )
 }

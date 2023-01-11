@@ -1,5 +1,5 @@
 import React from 'react'
-import UsewebBox from '@useweb/ui/Box'
+import Box from '@useweb/ui/Box'
 import UsewebText from '@useweb/ui/Text'
 
 export type LabelEbf6ffProps = any
@@ -15,7 +15,7 @@ export default function LabelEbf6ff() {
 
 const Wrapper = ({ children }) => {
   return (
-    <UsewebBox
+    <Box
       data-id='LabelEbf6ff'
       sx={{
         display: 'grid',
@@ -33,7 +33,7 @@ const Wrapper = ({ children }) => {
       }}
     >
       {children}
-    </UsewebBox>
+    </Box>
   )
 }
 

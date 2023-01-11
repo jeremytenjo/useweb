@@ -1,5 +1,5 @@
 import React from 'react'
-import UsewebBox from '@useweb/ui/Box'
+import Box from '@useweb/ui/Box'
 import UsewebImage from '@useweb/ui/Image'
 import UsewebText from '@useweb/ui/Text'
 
@@ -16,7 +16,7 @@ export default function Header() {
 
 const Wrapper = ({ children }) => {
   return (
-    <UsewebBox
+    <Box
       data-id='Header'
       sx={{
         display: 'grid',
@@ -30,13 +30,13 @@ const Wrapper = ({ children }) => {
       }}
     >
       {children}
-    </UsewebBox>
+    </Box>
   )
 }
 
 const HeaderImage = () => {
   return (
-    <UsewebBox
+    <Box
       data-id='HeaderImage'
       sx={{
         '& img': {
@@ -56,7 +56,7 @@ const HeaderImage = () => {
         alt='HeaderImage'
         unoptimized
       />
-    </UsewebBox>
+    </Box>
   )
 }
 

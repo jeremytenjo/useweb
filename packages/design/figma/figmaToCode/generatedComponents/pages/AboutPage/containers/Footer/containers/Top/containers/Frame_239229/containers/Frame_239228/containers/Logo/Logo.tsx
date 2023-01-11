@@ -1,5 +1,5 @@
 import React from 'react'
-import UsewebBox from '@useweb/ui/Box'
+import Box from '@useweb/ui/Box'
 import UsewebImage from '@useweb/ui/Image'
 
 export type LogoProps = any
@@ -14,7 +14,7 @@ export default function Logo() {
 
 const Wrapper = ({ children }) => {
   return (
-    <UsewebBox
+    <Box
       data-id='Logo'
       sx={{
         display: 'grid',
@@ -24,13 +24,13 @@ const Wrapper = ({ children }) => {
       }}
     >
       {children}
-    </UsewebBox>
+    </Box>
   )
 }
 
 const Splitbrickacademynew_2 = () => {
   return (
-    <UsewebBox
+    <Box
       data-id='Splitbrickacademynew_2'
       sx={{
         '& img': { width: '202px', height: '48px' },
@@ -43,6 +43,6 @@ const Splitbrickacademynew_2 = () => {
         alt='Splitbrickacademynew_2'
         unoptimized
       />
-    </UsewebBox>
+    </Box>
   )
 }

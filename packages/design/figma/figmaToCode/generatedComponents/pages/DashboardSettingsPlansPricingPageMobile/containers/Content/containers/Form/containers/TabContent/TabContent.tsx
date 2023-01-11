@@ -1,5 +1,5 @@
 import React from 'react'
-import UsewebBox from '@useweb/ui/Box'
+import Box from '@useweb/ui/Box'
 
 import Header from './containers/Header/Header'
 import Form from './containers/Form/Form'
@@ -17,7 +17,7 @@ export default function TabContent() {
 
 const Wrapper = ({ children }) => {
   return (
-    <UsewebBox
+    <Box
       data-id='TabContent'
       sx={{
         display: 'grid',
@@ -30,6 +30,6 @@ const Wrapper = ({ children }) => {
       }}
     >
       {children}
-    </UsewebBox>
+    </Box>
   )
 }

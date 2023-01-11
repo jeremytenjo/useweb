@@ -1,5 +1,5 @@
 import React from 'react'
-import UsewebBox from '@useweb/ui/Box'
+import Box from '@useweb/ui/Box'
 
 export type VuesaxLinearGiftProps = any
 
@@ -13,7 +13,7 @@ export default function VuesaxLinearGift() {
 
 const Wrapper = ({ children }) => {
   return (
-    <UsewebBox
+    <Box
       data-id='VuesaxLinearGift'
       sx={{
         display: 'grid',
@@ -23,6 +23,6 @@ const Wrapper = ({ children }) => {
       }}
     >
       {children}
-    </UsewebBox>
+    </Box>
   )
 }

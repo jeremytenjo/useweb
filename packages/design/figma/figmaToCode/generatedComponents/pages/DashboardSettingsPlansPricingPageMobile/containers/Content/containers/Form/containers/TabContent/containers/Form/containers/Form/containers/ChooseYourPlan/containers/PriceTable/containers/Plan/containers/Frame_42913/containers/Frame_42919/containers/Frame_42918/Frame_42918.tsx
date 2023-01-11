@@ -1,5 +1,5 @@
 import React from 'react'
-import UsewebBox from '@useweb/ui/Box'
+import Box from '@useweb/ui/Box'
 import UsewebText from '@useweb/ui/Text'
 
 export type Frame_42918Props = any
@@ -16,7 +16,7 @@ export default function Frame_42918() {
 
 const Wrapper = ({ children }) => {
   return (
-    <UsewebBox
+    <Box
       data-id='Frame_42918'
       sx={{
         display: 'grid',
@@ -30,7 +30,7 @@ const Wrapper = ({ children }) => {
       }}
     >
       {children}
-    </UsewebBox>
+    </Box>
   )
 }
 
@@ -51,7 +51,7 @@ const _000Text = () => {
 
 const Line_3763 = () => {
   return (
-    <UsewebBox
+    <Box
       data-id='Line_3763'
       sx={{
         width: '0px',
@@ -60,7 +60,7 @@ const Line_3763 = () => {
         borderStyle: 'solid',
         borderColor: 'rgba(182, 185, 206, 1)',
       }}
-    ></UsewebBox>
+    ></Box>
   )
 }
 const IntroText = () => {
