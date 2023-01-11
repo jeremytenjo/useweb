@@ -6,9 +6,25 @@ export type ThemeProps = any
 export default function Theme() {
   return (
     <Wrapper>
-      <Rectangle_708 />
-      <Rectangle_710 />
-      <Rectangle_709 />
+      <Box
+        data-id='Rectangle_708'
+        sx={{ width: '165px', height: '152px', backgroundColor: 'rgba(125, 23, 255, 1)' }}
+      ></Box>
+
+      <Box
+        data-id='Rectangle_710'
+        sx={{ width: '165px', height: '152px', backgroundColor: 'rgba(255, 51, 51, 1)' }}
+      ></Box>
+
+      <Box
+        data-id='Rectangle_709'
+        sx={{
+          width: '165px',
+          height: '152px',
+          background:
+            'linear-gradient(0deg, rgba(51, 255, 206, 1) 0%, rgba(129, 51, 255, 0.8) 100%)',
+        }}
+      ></Box>
     </Wrapper>
   )
 }
@@ -32,35 +48,5 @@ const Wrapper = ({ children }) => {
     >
       {children}
     </Box>
-  )
-}
-
-const Rectangle_708 = () => {
-  return (
-    <Box
-      data-id='Rectangle_708'
-      sx={{ width: '165px', height: '152px', backgroundColor: 'rgba(125, 23, 255, 1)' }}
-    ></Box>
-  )
-}
-const Rectangle_710 = () => {
-  return (
-    <Box
-      data-id='Rectangle_710'
-      sx={{ width: '165px', height: '152px', backgroundColor: 'rgba(255, 51, 51, 1)' }}
-    ></Box>
-  )
-}
-const Rectangle_709 = () => {
-  return (
-    <Box
-      data-id='Rectangle_709'
-      sx={{
-        width: '165px',
-        height: '152px',
-        background:
-          'linear-gradient(0deg, rgba(51, 255, 206, 1) 0%, rgba(129, 51, 255, 0.8) 100%)',
-      }}
-    ></Box>
   )
 }

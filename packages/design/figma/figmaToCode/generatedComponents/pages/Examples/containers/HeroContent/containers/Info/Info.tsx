@@ -1,16 +1,35 @@
 import React from 'react'
 import Box from '@useweb/ui/Box'
-import UsewebText from '@useweb/ui/Text'
-import UsewebButton from '@useweb/ui/Button'
+import Text from '@useweb/ui/Text'
+import Button from '@useweb/ui/Button'
 
 export type InfoProps = any
 
 export default function Info() {
   return (
     <Wrapper>
-      <TitleText />
-      <DescriptionText />
-      <UsewebButton name='StartCreatingButton'>Start Creating</UsewebButton>
+      <Text
+        text={`Learn to CreateRoblox games`}
+        sx={{
+          color: 'rgba(255, 255, 255, 1)',
+          fontWeight: 100,
+          fontSize: 60,
+          lineHeight: '68px',
+          textAlign: 'left',
+        }}
+      />
+
+      <Text
+        text={`Start your game design journey with interactive and engaging courses. Taught by developers, for developers`}
+        sx={{
+          color: 'rgba(255, 255, 255, 1)',
+          fontWeight: 400,
+          fontSize: 20,
+          lineHeight: '27.200000762939453px',
+          textAlign: 'left',
+        }}
+      />
+      <Button name='StartCreatingButton'>Start Creating</Button>
     </Wrapper>
   )
 }
@@ -31,35 +50,5 @@ const Wrapper = ({ children }) => {
     >
       {children}
     </Box>
-  )
-}
-
-const TitleText = () => {
-  return (
-    <UsewebText
-      text={`Learn to CreateRoblox games`}
-      sx={{
-        color: 'rgba(255, 255, 255, 1)',
-        fontWeight: 100,
-        fontSize: 60,
-        lineHeight: '68px',
-        textAlign: 'left',
-      }}
-    />
-  )
-}
-
-const DescriptionText = () => {
-  return (
-    <UsewebText
-      text={`Start your game design journey with interactive and engaging courses. Taught by developers, for developers`}
-      sx={{
-        color: 'rgba(255, 255, 255, 1)',
-        fontWeight: 400,
-        fontSize: 20,
-        lineHeight: '27.200000762939453px',
-        textAlign: 'left',
-      }}
-    />
   )
 }

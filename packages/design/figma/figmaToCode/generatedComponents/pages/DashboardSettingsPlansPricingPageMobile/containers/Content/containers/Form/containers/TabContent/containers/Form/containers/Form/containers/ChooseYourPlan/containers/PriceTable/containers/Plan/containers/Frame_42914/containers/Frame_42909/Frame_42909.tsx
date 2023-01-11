@@ -1,6 +1,6 @@
 import React from 'react'
 import Box from '@useweb/ui/Box'
-import UsewebText from '@useweb/ui/Text'
+import Text from '@useweb/ui/Text'
 
 import FillSystemCheckDoubleFill from './containers/FillSystemCheckDoubleFill/FillSystemCheckDoubleFill'
 
@@ -10,7 +10,17 @@ export default function Frame_42909() {
   return (
     <Wrapper>
       <FillSystemCheckDoubleFill />
-      <LoginText />
+
+      <Text
+        text={`4 Login`}
+        sx={{
+          color: 'rgba(0, 31, 69, 1)',
+          fontWeight: 400,
+          fontSize: 12.126760482788086,
+          lineHeight: '20.78873062133789px',
+          textAlign: 'center',
+        }}
+      />
     </Wrapper>
   )
 }
@@ -30,20 +40,5 @@ const Wrapper = ({ children }) => {
     >
       {children}
     </Box>
-  )
-}
-
-const LoginText = () => {
-  return (
-    <UsewebText
-      text={`4 Login`}
-      sx={{
-        color: 'rgba(0, 31, 69, 1)',
-        fontWeight: 400,
-        fontSize: 12.126760482788086,
-        lineHeight: '20.78873062133789px',
-        textAlign: 'center',
-      }}
-    />
   )
 }

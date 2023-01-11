@@ -1,6 +1,6 @@
 import React from 'react'
 import Box from '@useweb/ui/Box'
-import UsewebText from '@useweb/ui/Text'
+import Text from '@useweb/ui/Text'
 
 import Info from './containers/Info/Info'
 
@@ -9,7 +9,16 @@ export type HeaderProps = any
 export default function Header() {
   return (
     <Wrapper>
-      <IndividualPlanText />
+      <Text
+        text={`Individual plan`}
+        sx={{
+          color: 'rgba(255, 255, 255, 1)',
+          fontWeight: 500,
+          fontSize: 12.126760482788086,
+          lineHeight: '20.78873062133789px',
+          textAlign: 'left',
+        }}
+      />
       <Info />
     </Wrapper>
   )
@@ -31,20 +40,5 @@ const Wrapper = ({ children }) => {
     >
       {children}
     </Box>
-  )
-}
-
-const IndividualPlanText = () => {
-  return (
-    <UsewebText
-      text={`Individual plan`}
-      sx={{
-        color: 'rgba(255, 255, 255, 1)',
-        fontWeight: 500,
-        fontSize: 12.126760482788086,
-        lineHeight: '20.78873062133789px',
-        textAlign: 'left',
-      }}
-    />
   )
 }

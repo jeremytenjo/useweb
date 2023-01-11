@@ -1,6 +1,6 @@
 import React from 'react'
 import Box from '@useweb/ui/Box'
-import UsewebText from '@useweb/ui/Text'
+import Text from '@useweb/ui/Text'
 
 import IconOtherIcon from '../../../../../../../../../../icons/IconOther/IconOther'
 
@@ -10,7 +10,17 @@ export default function OtherCenterHello() {
   return (
     <Wrapper>
       <IconOtherIcon sx={{ width: '35px', height: '7px' }} viewBox='0 0 35 7' />
-      <TitleText />
+
+      <Text
+        text={`Other`}
+        sx={{
+          color: 'rgba(74, 85, 104, 1)',
+          fontWeight: 600,
+          fontSize: 14,
+          lineHeight: '14px',
+          textAlign: 'center',
+        }}
+      />
     </Wrapper>
   )
 }
@@ -34,20 +44,5 @@ const Wrapper = ({ children }) => {
     >
       {children}
     </Box>
-  )
-}
-
-const TitleText = () => {
-  return (
-    <UsewebText
-      text={`Other`}
-      sx={{
-        color: 'rgba(74, 85, 104, 1)',
-        fontWeight: 600,
-        fontSize: 14,
-        lineHeight: '14px',
-        textAlign: 'center',
-      }}
-    />
   )
 }

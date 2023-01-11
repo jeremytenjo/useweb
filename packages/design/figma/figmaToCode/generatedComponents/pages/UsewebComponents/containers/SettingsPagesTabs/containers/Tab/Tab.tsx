@@ -1,13 +1,22 @@
 import React from 'react'
 import Box from '@useweb/ui/Box'
-import UsewebText from '@useweb/ui/Text'
+import Text from '@useweb/ui/Text'
 
 export type TabProps = any
 
 export default function Tab() {
   return (
     <Wrapper>
-      <Tab0Text />
+      <Text
+        text={`Account`}
+        sx={{
+          color: 'rgba(94, 94, 94, 1)',
+          fontWeight: 700,
+          fontSize: 16,
+          lineHeight: '19.363636016845703px',
+          textAlign: 'center',
+        }}
+      />
     </Wrapper>
   )
 }
@@ -26,20 +35,5 @@ const Wrapper = ({ children }) => {
     >
       {children}
     </Box>
-  )
-}
-
-const Tab0Text = () => {
-  return (
-    <UsewebText
-      text={`Account`}
-      sx={{
-        color: 'rgba(94, 94, 94, 1)',
-        fontWeight: 700,
-        fontSize: 16,
-        lineHeight: '19.363636016845703px',
-        textAlign: 'center',
-      }}
-    />
   )
 }

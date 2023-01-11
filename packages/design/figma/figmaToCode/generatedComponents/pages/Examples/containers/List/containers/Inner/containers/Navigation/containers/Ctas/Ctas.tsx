@@ -1,15 +1,24 @@
 import React from 'react'
 import Box from '@useweb/ui/Box'
-import UsewebText from '@useweb/ui/Text'
-import UsewebButton from '@useweb/ui/Button'
+import Text from '@useweb/ui/Text'
+import Button from '@useweb/ui/Button'
 
 export type CtasProps = any
 
 export default function Ctas() {
   return (
     <Wrapper>
-      <DocsText />
-      <UsewebButton name='Button'>Start Creating </UsewebButton>
+      <Text
+        text={`Login`}
+        sx={{
+          color: 'rgba(255, 255, 255, 1)',
+          fontWeight: 500,
+          fontSize: 16,
+          lineHeight: '18.75px',
+          textAlign: 'center',
+        }}
+      />
+      <Button name='Button'>Start Creating </Button>
     </Wrapper>
   )
 }
@@ -32,20 +41,5 @@ const Wrapper = ({ children }) => {
     >
       {children}
     </Box>
-  )
-}
-
-const DocsText = () => {
-  return (
-    <UsewebText
-      text={`Login`}
-      sx={{
-        color: 'rgba(255, 255, 255, 1)',
-        fontWeight: 500,
-        fontSize: 16,
-        lineHeight: '18.75px',
-        textAlign: 'center',
-      }}
-    />
   )
 }

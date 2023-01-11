@@ -1,18 +1,27 @@
 import React from 'react'
 import Box from '@useweb/ui/Box'
-import UsewebText from '@useweb/ui/Text'
+import Text from '@useweb/ui/Text'
 import UsewebSelect from '@useweb/ui/Select'
 
-import Form from './containers/Form/Form'
+import PlanForm from './containers/PlanForm/PlanForm'
 
 export type ContentProps = any
 
 export default function Content() {
   return (
     <Wrapper>
-      <SettingsText />
+      <Text
+        text={`Settings`}
+        sx={{
+          color: 'rgba(255, 255, 255, 1)',
+          fontWeight: 700,
+          fontSize: 22,
+          lineHeight: '33px',
+          textAlign: 'left',
+        }}
+      />
       <UsewebSelect name='' label='' options={[{ value: 'option', label: 'Option 1' }]} />
-      <Form />
+      <PlanForm />
     </Wrapper>
   )
 }
@@ -37,20 +46,5 @@ const Wrapper = ({ children }) => {
     >
       {children}
     </Box>
-  )
-}
-
-const SettingsText = () => {
-  return (
-    <UsewebText
-      text={`Settings`}
-      sx={{
-        color: 'rgba(255, 255, 255, 1)',
-        fontWeight: 700,
-        fontSize: 22,
-        lineHeight: '33px',
-        textAlign: 'left',
-      }}
-    />
   )
 }

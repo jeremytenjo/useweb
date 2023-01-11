@@ -1,10 +1,10 @@
 import React from 'react'
 import Box from '@useweb/ui/Box'
-import UsewebButton from '@useweb/ui/Button'
-import UsewebText from '@useweb/ui/Text'
+import Button from '@useweb/ui/Button'
+import Text from '@useweb/ui/Text'
 import UsewebLink from '@useweb/ui/Link'
 import UsewebAvatar from '@useweb/ui/Avatar'
-import UsewebDivider from '@useweb/ui/Divider'
+import Divider from '@useweb/ui/Divider'
 import UsewebRating from '@useweb/ui/Rating'
 
 import CarsModal from '../../components/CarsModal/CarsModal'
@@ -20,8 +20,20 @@ export type UsewebComponentsProps = any
 export default function UsewebComponents() {
   return (
     <Wrapper>
-      <UsewebButton name='ContactMeButton'>Contact Me</UsewebButton>
-      <HomePageLinkText />
+      <Button name='ContactMeButton'>Contact Me</Button>
+
+      <UsewebLink href={'/homepage'}>
+        <Text
+          text={`Home page Link`}
+          sx={{
+            color: 'rgba(0, 0, 0, 1)',
+            fontWeight: 400,
+            fontSize: 12,
+            lineHeight: '14.522727012634277px',
+            textAlign: 'left',
+          }}
+        />
+      </UsewebLink>
       <NotificatonsLink />
       <ContainerLink />
       <SettingsPagesTabs />
@@ -32,7 +44,7 @@ export default function UsewebComponents() {
         alt='avatar'
         sx={{ width: '50px', height: '50px' }}
       />
-      <UsewebDivider />
+      <Divider />
       <CarsAccordion />
       <UsewebRating name='Cars Star Rating' value={5} />
     </Wrapper>
@@ -59,22 +71,5 @@ const Wrapper = ({ children }) => {
     >
       {children}
     </Box>
-  )
-}
-
-const HomePageLinkText = () => {
-  return (
-    <UsewebLink href={'/homepage'}>
-      <UsewebText
-        text={`Home page Link`}
-        sx={{
-          color: 'rgba(0, 0, 0, 1)',
-          fontWeight: 400,
-          fontSize: 12,
-          lineHeight: '14.522727012634277px',
-          textAlign: 'left',
-        }}
-      />
-    </UsewebLink>
   )
 }

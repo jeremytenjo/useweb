@@ -15,15 +15,15 @@ export default function getUsewebComponentWrapper(props: GetUsewebComponentWrapp
   const isAccordion = props.name.toLowerCase().includes('accordion')
 
   const wrapperComponentImport = isButton
-    ? 'UsewebButton'
+    ? 'Button'
     : isForm
-    ? 'UsewebForm'
+    ? 'Form'
     : isLink
-    ? 'UsewebLink'
+    ? 'Link'
     : isModal
-    ? 'UsewebModal'
+    ? 'Modal'
     : isAccordion
-    ? 'UsewebAccordion'
+    ? 'Accordion'
     : 'Box'
 
   const componentProps = isButton

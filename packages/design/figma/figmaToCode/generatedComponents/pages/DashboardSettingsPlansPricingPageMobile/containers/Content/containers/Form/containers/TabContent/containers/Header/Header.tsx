@@ -1,13 +1,22 @@
 import React from 'react'
 import Box from '@useweb/ui/Box'
-import UsewebText from '@useweb/ui/Text'
+import Text from '@useweb/ui/Text'
 
 export type HeaderProps = any
 
 export default function Header() {
   return (
     <Wrapper>
-      <SimplePricingNoHiddeText />
+      <Text
+        text={`Simple Pricing. No Hidden Fees. Great courses for your success.`}
+        sx={{
+          color: 'rgba(255, 255, 255, 1)',
+          fontWeight: 400,
+          fontSize: 14,
+          lineHeight: '21.547704696655273px',
+          textAlign: 'left',
+        }}
+      />
     </Wrapper>
   )
 }
@@ -28,20 +37,5 @@ const Wrapper = ({ children }) => {
     >
       {children}
     </Box>
-  )
-}
-
-const SimplePricingNoHiddeText = () => {
-  return (
-    <UsewebText
-      text={`Simple Pricing. No Hidden Fees. Great courses for your success.`}
-      sx={{
-        color: 'rgba(255, 255, 255, 1)',
-        fontWeight: 400,
-        fontSize: 14,
-        lineHeight: '21.547704696655273px',
-        textAlign: 'left',
-      }}
-    />
   )
 }

@@ -1,6 +1,6 @@
 import React from 'react'
 import Box from '@useweb/ui/Box'
-import UsewebText from '@useweb/ui/Text'
+import Text from '@useweb/ui/Text'
 
 import Top from './containers/Top/Top'
 import BrickBackground from './containers/BrickBackground/BrickBackground'
@@ -11,7 +11,17 @@ export default function Footer() {
   return (
     <Wrapper>
       <Top />
-      <SplitBrickAcademyAllText />
+
+      <Text
+        text={`@ 2022 SplitBrick Academy . All rights reserved.`}
+        sx={{
+          color: 'rgba(255, 255, 255, 1)',
+          fontWeight: 400,
+          fontSize: 14,
+          lineHeight: '21px',
+          textAlign: 'center',
+        }}
+      />
       <BrickBackground />
     </Wrapper>
   )
@@ -41,20 +51,5 @@ const Wrapper = ({ children }) => {
     >
       {children}
     </Box>
-  )
-}
-
-const SplitBrickAcademyAllText = () => {
-  return (
-    <UsewebText
-      text={`@ 2022 SplitBrick Academy . All rights reserved.`}
-      sx={{
-        color: 'rgba(255, 255, 255, 1)',
-        fontWeight: 400,
-        fontSize: 14,
-        lineHeight: '21px',
-        textAlign: 'center',
-      }}
-    />
   )
 }

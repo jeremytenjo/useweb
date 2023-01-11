@@ -1,6 +1,6 @@
 import React from 'react'
 import Box from '@useweb/ui/Box'
-import UsewebText from '@useweb/ui/Text'
+import Text from '@useweb/ui/Text'
 
 import SocialIcon from './containers/SocialIcon/SocialIcon'
 
@@ -10,7 +10,17 @@ export default function ComponentWithVariations() {
   return (
     <Wrapper>
       <SocialIcon />
-      <BidsText />
+
+      <Text
+        text={`3 bids`}
+        sx={{
+          color: 'rgba(4, 15, 5, 1)',
+          fontWeight: 400,
+          fontSize: 13,
+          lineHeight: '21px',
+          textAlign: 'left',
+        }}
+      />
     </Wrapper>
   )
 }
@@ -37,20 +47,5 @@ const Wrapper = ({ children }) => {
     >
       {children}
     </Box>
-  )
-}
-
-const BidsText = () => {
-  return (
-    <UsewebText
-      text={`3 bids`}
-      sx={{
-        color: 'rgba(4, 15, 5, 1)',
-        fontWeight: 400,
-        fontSize: 13,
-        lineHeight: '21px',
-        textAlign: 'left',
-      }}
-    />
   )
 }

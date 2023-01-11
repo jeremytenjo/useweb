@@ -1,13 +1,22 @@
 import React from 'react'
 import Box from '@useweb/ui/Box'
-import UsewebText from '@useweb/ui/Text'
+import Text from '@useweb/ui/Text'
 
 export type HeaderProps = any
 
 export default function Header() {
   return (
     <Wrapper>
-      <YouAreCurrentlyOnTheText />
+      <Text
+        text={`You are currently on the Individual plan`}
+        sx={{
+          color: 'rgba(255, 255, 255, 1)',
+          fontWeight: 700,
+          fontSize: 15,
+          lineHeight: '11.635760307312012px',
+          textAlign: 'left',
+        }}
+      />
     </Wrapper>
   )
 }
@@ -27,20 +36,5 @@ const Wrapper = ({ children }) => {
     >
       {children}
     </Box>
-  )
-}
-
-const YouAreCurrentlyOnTheText = () => {
-  return (
-    <UsewebText
-      text={`You are currently on the Individual plan`}
-      sx={{
-        color: 'rgba(255, 255, 255, 1)',
-        fontWeight: 700,
-        fontSize: 15,
-        lineHeight: '11.635760307312012px',
-        textAlign: 'left',
-      }}
-    />
   )
 }

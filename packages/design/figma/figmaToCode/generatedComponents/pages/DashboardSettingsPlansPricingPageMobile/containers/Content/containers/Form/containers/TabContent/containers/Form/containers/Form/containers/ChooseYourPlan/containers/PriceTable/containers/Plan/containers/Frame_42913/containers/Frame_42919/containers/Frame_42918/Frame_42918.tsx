@@ -1,15 +1,44 @@
 import React from 'react'
 import Box from '@useweb/ui/Box'
-import UsewebText from '@useweb/ui/Text'
+import Text from '@useweb/ui/Text'
 
 export type Frame_42918Props = any
 
 export default function Frame_42918() {
   return (
     <Wrapper>
-      <_000Text />
-      <Line_3763 />
-      <IntroText />
+      <Text
+        text={`$5,000`}
+        sx={{
+          color: 'rgba(0, 31, 69, 1)',
+          fontWeight: 700,
+          fontSize: 38.112674713134766,
+          lineHeight: '51.971824645996094px',
+          textAlign: 'left',
+        }}
+      />
+
+      <Box
+        data-id='Line_3763'
+        sx={{
+          width: '0px',
+          height: '13.86px',
+          borderWidth: '0.8661971092224121px',
+          borderStyle: 'solid',
+          borderColor: 'rgba(182, 185, 206, 1)',
+        }}
+      ></Box>
+
+      <Text
+        text={`Month`}
+        sx={{
+          color: 'rgba(0, 31, 69, 1)',
+          fontWeight: 400,
+          fontSize: 13.859153747558594,
+          lineHeight: '24.253520965576172px',
+          textAlign: 'left',
+        }}
+      />
     </Wrapper>
   )
 }
@@ -31,49 +60,5 @@ const Wrapper = ({ children }) => {
     >
       {children}
     </Box>
-  )
-}
-
-const _000Text = () => {
-  return (
-    <UsewebText
-      text={`$5,000`}
-      sx={{
-        color: 'rgba(0, 31, 69, 1)',
-        fontWeight: 700,
-        fontSize: 38.112674713134766,
-        lineHeight: '51.971824645996094px',
-        textAlign: 'left',
-      }}
-    />
-  )
-}
-
-const Line_3763 = () => {
-  return (
-    <Box
-      data-id='Line_3763'
-      sx={{
-        width: '0px',
-        height: '13.86px',
-        borderWidth: '0.8661971092224121px',
-        borderStyle: 'solid',
-        borderColor: 'rgba(182, 185, 206, 1)',
-      }}
-    ></Box>
-  )
-}
-const IntroText = () => {
-  return (
-    <UsewebText
-      text={`Month`}
-      sx={{
-        color: 'rgba(0, 31, 69, 1)',
-        fontWeight: 400,
-        fontSize: 13.859153747558594,
-        lineHeight: '24.253520965576172px',
-        textAlign: 'left',
-      }}
-    />
   )
 }

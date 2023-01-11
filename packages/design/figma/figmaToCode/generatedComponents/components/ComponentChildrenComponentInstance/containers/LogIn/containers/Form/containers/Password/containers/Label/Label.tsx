@@ -1,14 +1,33 @@
 import React from 'react'
 import Box from '@useweb/ui/Box'
-import UsewebText from '@useweb/ui/Text'
+import Text from '@useweb/ui/Text'
 
 export type LabelProps = any
 
 export default function Label() {
   return (
     <Wrapper>
-      <PasswordText />
-      <MandatoryText />
+      <Text
+        text={`Password`}
+        sx={{
+          color: 'rgba(41, 41, 41, 1)',
+          fontWeight: 100,
+          fontSize: 16,
+          lineHeight: '16px',
+          textAlign: 'left',
+        }}
+      />
+
+      <Text
+        text={`Mandatory`}
+        sx={{
+          color: 'rgba(12, 8, 8, 1)',
+          fontWeight: 100,
+          fontSize: 14,
+          lineHeight: '14px',
+          textAlign: 'left',
+        }}
+      />
     </Wrapper>
   )
 }
@@ -34,35 +53,5 @@ const Wrapper = ({ children }) => {
     >
       {children}
     </Box>
-  )
-}
-
-const PasswordText = () => {
-  return (
-    <UsewebText
-      text={`Password`}
-      sx={{
-        color: 'rgba(41, 41, 41, 1)',
-        fontWeight: 100,
-        fontSize: 16,
-        lineHeight: '16px',
-        textAlign: 'left',
-      }}
-    />
-  )
-}
-
-const MandatoryText = () => {
-  return (
-    <UsewebText
-      text={`Mandatory`}
-      sx={{
-        color: 'rgba(12, 8, 8, 1)',
-        fontWeight: 100,
-        fontSize: 14,
-        lineHeight: '14px',
-        textAlign: 'left',
-      }}
-    />
   )
 }

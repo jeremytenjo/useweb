@@ -1,6 +1,6 @@
 import React from 'react'
 import Box from '@useweb/ui/Box'
-import UsewebText from '@useweb/ui/Text'
+import Text from '@useweb/ui/Text'
 
 import CaretDownIcon from '../../../../icons/CaretDown/CaretDown'
 
@@ -9,7 +9,16 @@ export type VehiclesDropdownProps = any
 export default function VehiclesDropdown() {
   return (
     <Wrapper>
-      <VehiclesText />
+      <Text
+        text={`Vehicles`}
+        sx={{
+          color: 'rgba(0, 0, 0, 1)',
+          fontWeight: 400,
+          fontSize: 13,
+          lineHeight: '20px',
+          textAlign: 'left',
+        }}
+      />
       <CaretDownIcon
         sx={{ width: '12px', height: '7.41px' }}
         viewBox='0 0 12 7.40997314453125'
@@ -43,20 +52,5 @@ const Wrapper = ({ children }) => {
     >
       {children}
     </Box>
-  )
-}
-
-const VehiclesText = () => {
-  return (
-    <UsewebText
-      text={`Vehicles`}
-      sx={{
-        color: 'rgba(0, 0, 0, 1)',
-        fontWeight: 400,
-        fontSize: 13,
-        lineHeight: '20px',
-        textAlign: 'left',
-      }}
-    />
   )
 }

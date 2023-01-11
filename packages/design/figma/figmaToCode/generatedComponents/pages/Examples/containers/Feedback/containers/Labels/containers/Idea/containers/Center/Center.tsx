@@ -1,6 +1,6 @@
 import React from 'react'
 import Box from '@useweb/ui/Box'
-import UsewebText from '@useweb/ui/Text'
+import Text from '@useweb/ui/Text'
 
 import IconIdeaIcon from '../../../../../../../../../../icons/IconIdea/IconIdea'
 
@@ -13,7 +13,17 @@ export default function Center() {
         sx={{ width: '28px', height: '46.58px' }}
         viewBox='0 0 28 46.577392578125'
       />
-      <TitleText />
+
+      <Text
+        text={`Idea`}
+        sx={{
+          color: 'rgba(74, 85, 104, 1)',
+          fontWeight: 600,
+          fontSize: 14,
+          lineHeight: '14px',
+          textAlign: 'center',
+        }}
+      />
     </Wrapper>
   )
 }
@@ -34,20 +44,5 @@ const Wrapper = ({ children }) => {
     >
       {children}
     </Box>
-  )
-}
-
-const TitleText = () => {
-  return (
-    <UsewebText
-      text={`Idea`}
-      sx={{
-        color: 'rgba(74, 85, 104, 1)',
-        fontWeight: 600,
-        fontSize: 14,
-        lineHeight: '14px',
-        textAlign: 'center',
-      }}
-    />
   )
 }

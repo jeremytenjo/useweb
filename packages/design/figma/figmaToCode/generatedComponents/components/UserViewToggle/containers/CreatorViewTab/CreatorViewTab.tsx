@@ -1,13 +1,22 @@
 import React from 'react'
 import Box from '@useweb/ui/Box'
-import UsewebText from '@useweb/ui/Text'
+import Text from '@useweb/ui/Text'
 
 export type CreatorViewTabProps = any
 
 export default function CreatorViewTab() {
   return (
     <Wrapper>
-      <CreatorViewText />
+      <Text
+        text={`Brand View`}
+        sx={{
+          color: 'rgba(4, 15, 5, 1)',
+          fontWeight: 400,
+          fontSize: 11,
+          lineHeight: '20px',
+          textAlign: 'left',
+        }}
+      />
     </Wrapper>
   )
 }
@@ -33,20 +42,5 @@ const Wrapper = ({ children }) => {
     >
       {children}
     </Box>
-  )
-}
-
-const CreatorViewText = () => {
-  return (
-    <UsewebText
-      text={`Brand View`}
-      sx={{
-        color: 'rgba(4, 15, 5, 1)',
-        fontWeight: 400,
-        fontSize: 11,
-        lineHeight: '20px',
-        textAlign: 'left',
-      }}
-    />
   )
 }

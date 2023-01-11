@@ -1,13 +1,22 @@
 import React from 'react'
 import Box from '@useweb/ui/Box'
-import UsewebText from '@useweb/ui/Text'
+import Text from '@useweb/ui/Text'
 
 export type MessageProps = any
 
 export default function Message() {
   return (
     <Wrapper>
-      <ThankYouForGettingBaText />
+      <Text
+        text={`Thank you for getting back to so quickly!`}
+        sx={{
+          color: 'rgba(0, 0, 0, 1)',
+          fontWeight: 400,
+          fontSize: 14,
+          lineHeight: '16.94318199157715px',
+          textAlign: 'left',
+        }}
+      />
     </Wrapper>
   )
 }
@@ -35,20 +44,5 @@ const Wrapper = ({ children }) => {
     >
       {children}
     </Box>
-  )
-}
-
-const ThankYouForGettingBaText = () => {
-  return (
-    <UsewebText
-      text={`Thank you for getting back to so quickly!`}
-      sx={{
-        color: 'rgba(0, 0, 0, 1)',
-        fontWeight: 400,
-        fontSize: 14,
-        lineHeight: '16.94318199157715px',
-        textAlign: 'left',
-      }}
-    />
   )
 }

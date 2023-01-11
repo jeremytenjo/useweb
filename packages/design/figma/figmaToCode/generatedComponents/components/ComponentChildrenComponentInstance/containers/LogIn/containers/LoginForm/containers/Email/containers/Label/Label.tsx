@@ -1,0 +1,57 @@
+import React from 'react'
+import Box from '@useweb/ui/Box'
+import Text from '@useweb/ui/Text'
+
+export type LabelProps = any
+
+export default function Label() {
+  return (
+    <Wrapper>
+      <Text
+        text={`Email`}
+        sx={{
+          color: 'rgba(41, 41, 41, 1)',
+          fontWeight: 100,
+          fontSize: 16,
+          lineHeight: '16px',
+          textAlign: 'left',
+        }}
+      />
+
+      <Text
+        text={`Mandatory`}
+        sx={{
+          color: 'rgba(12, 8, 8, 1)',
+          fontWeight: 100,
+          fontSize: 14,
+          lineHeight: '14px',
+          textAlign: 'left',
+        }}
+      />
+    </Wrapper>
+  )
+}
+
+const Wrapper = ({ children }) => {
+  return (
+    <Box
+      data-id='Label'
+      sx={{
+        display: 'grid',
+        width: '100%',
+        height: '16px',
+        backgroundColor: 'rgba(0, 0, 0, 0)',
+        gridAutoFlow: 'column',
+        alignItems: 'center',
+        alignContent: 'center',
+        justifyContent: 'space-between',
+        paddingLeft: '5px',
+        paddingTop: '0px',
+        paddingBottom: '0px',
+        paddingRight: '5px',
+      }}
+    >
+      {children}
+    </Box>
+  )
+}

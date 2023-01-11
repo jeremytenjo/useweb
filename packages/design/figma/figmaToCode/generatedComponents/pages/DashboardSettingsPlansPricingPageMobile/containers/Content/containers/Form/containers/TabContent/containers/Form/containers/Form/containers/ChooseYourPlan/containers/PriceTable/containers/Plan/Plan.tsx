@@ -12,7 +12,18 @@ export default function Plan() {
     <Wrapper>
       <Frame_42913 />
       <Frame_42920 />
-      <Line_253 />
+
+      <Box
+        data-id='Line_253'
+        sx={{
+          width: '235.61px',
+          height: '0px',
+          borderWidth: '0.8661971092224121px',
+          borderStyle: 'solid',
+          borderColor: 'rgba(231, 234, 238, 1)',
+        }}
+      ></Box>
+
       <Frame_42921 />
     </Wrapper>
   )
@@ -39,20 +50,5 @@ const Wrapper = ({ children }) => {
     >
       {children}
     </Box>
-  )
-}
-
-const Line_253 = () => {
-  return (
-    <Box
-      data-id='Line_253'
-      sx={{
-        width: '235.61px',
-        height: '0px',
-        borderWidth: '0.8661971092224121px',
-        borderStyle: 'solid',
-        borderColor: 'rgba(231, 234, 238, 1)',
-      }}
-    ></Box>
   )
 }

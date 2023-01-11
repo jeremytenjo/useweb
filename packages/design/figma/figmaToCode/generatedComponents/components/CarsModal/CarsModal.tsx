@@ -1,5 +1,5 @@
 import React, { useState } from 'react'
-import UsewebModal from '@useweb/ui/Modal'
+import Modal from '@useweb/ui/Modal'
 
 import Header from './containers/Header/Header'
 import Cta from './containers/Cta/Cta'
@@ -19,7 +19,7 @@ const Wrapper = ({ children }) => {
   const [openModal, setOpenModal] = useState(false)
   return (
     <>
-      <UsewebModal
+      <Modal
         data-id='CarsModal'
         sx={{
           display: 'grid',
@@ -39,7 +39,7 @@ const Wrapper = ({ children }) => {
         onClose={() => setOpenModal(false)}
       >
         {children}
-      </UsewebModal>
+      </Modal>
       <button onClick={() => setOpenModal((s) => !s)}>Toggle Modal</button>
     </>
   )

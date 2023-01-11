@@ -1,6 +1,6 @@
 import React from 'react'
 import Box from '@useweb/ui/Box'
-import UsewebText from '@useweb/ui/Text'
+import Text from '@useweb/ui/Text'
 
 import LibaryCompoentInnerChild from './containers/LibaryCompoentInnerChild/LibaryCompoentInnerChild'
 
@@ -9,7 +9,16 @@ export type LibraryComponentProps = any
 export default function LibraryComponent() {
   return (
     <Wrapper>
-      <LibraryComponent0Text />
+      <Text
+        text={`Library Component`}
+        sx={{
+          color: 'rgba(0, 0, 0, 1)',
+          fontWeight: 400,
+          fontSize: 14,
+          lineHeight: '14px',
+          textAlign: 'left',
+        }}
+      />
       <LibaryCompoentInnerChild />
     </Wrapper>
   )
@@ -36,20 +45,5 @@ const Wrapper = ({ children }) => {
     >
       {children}
     </Box>
-  )
-}
-
-const LibraryComponent0Text = () => {
-  return (
-    <UsewebText
-      text={`Library Component`}
-      sx={{
-        color: 'rgba(0, 0, 0, 1)',
-        fontWeight: 400,
-        fontSize: 14,
-        lineHeight: '14px',
-        textAlign: 'left',
-      }}
-    />
   )
 }

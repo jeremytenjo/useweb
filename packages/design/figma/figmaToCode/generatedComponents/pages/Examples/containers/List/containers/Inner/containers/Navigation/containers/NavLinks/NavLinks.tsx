@@ -1,24 +1,73 @@
 import React from 'react'
-import UsewebLink from '@useweb/ui/Link'
-import UsewebText from '@useweb/ui/Text'
+import Link from '@useweb/ui/Link'
+import Text from '@useweb/ui/Text'
 
 export type NavLinksProps = any
 
 export default function NavLinks() {
   return (
     <Wrapper>
-      <HomeText />
-      <PagesText />
-      <StudeText />
-      <LandingsText />
-      <DocsText />
+      <Text
+        text={`Home`}
+        sx={{
+          color: 'rgba(255, 255, 255, 1)',
+          fontWeight: 500,
+          fontSize: 16,
+          lineHeight: '18.75px',
+          textAlign: 'center',
+        }}
+      />
+
+      <Text
+        text={`About`}
+        sx={{
+          color: 'rgba(255, 255, 255, 1)',
+          fontWeight: 500,
+          fontSize: 16,
+          lineHeight: '18.75px',
+          textAlign: 'center',
+        }}
+      />
+
+      <Text
+        text={`Student Games`}
+        sx={{
+          color: 'rgba(255, 255, 255, 1)',
+          fontWeight: 500,
+          fontSize: 16,
+          lineHeight: '18.75px',
+          textAlign: 'center',
+        }}
+      />
+
+      <Text
+        text={`Pricing`}
+        sx={{
+          color: 'rgba(255, 255, 255, 1)',
+          fontWeight: 500,
+          fontSize: 16,
+          lineHeight: '18.75px',
+          textAlign: 'center',
+        }}
+      />
+
+      <Text
+        text={`Support`}
+        sx={{
+          color: 'rgba(255, 255, 255, 1)',
+          fontWeight: 500,
+          fontSize: 16,
+          lineHeight: '18.75px',
+          textAlign: 'center',
+        }}
+      />
     </Wrapper>
   )
 }
 
 const Wrapper = ({ children }) => {
   return (
-    <UsewebLink
+    <Link
       data-id='NavLinks'
       sx={{
         display: 'grid',
@@ -33,81 +82,6 @@ const Wrapper = ({ children }) => {
       href='/nav s'
     >
       {children}
-    </UsewebLink>
-  )
-}
-
-const HomeText = () => {
-  return (
-    <UsewebText
-      text={`Home`}
-      sx={{
-        color: 'rgba(255, 255, 255, 1)',
-        fontWeight: 500,
-        fontSize: 16,
-        lineHeight: '18.75px',
-        textAlign: 'center',
-      }}
-    />
-  )
-}
-
-const PagesText = () => {
-  return (
-    <UsewebText
-      text={`About`}
-      sx={{
-        color: 'rgba(255, 255, 255, 1)',
-        fontWeight: 500,
-        fontSize: 16,
-        lineHeight: '18.75px',
-        textAlign: 'center',
-      }}
-    />
-  )
-}
-
-const StudeText = () => {
-  return (
-    <UsewebText
-      text={`Student Games`}
-      sx={{
-        color: 'rgba(255, 255, 255, 1)',
-        fontWeight: 500,
-        fontSize: 16,
-        lineHeight: '18.75px',
-        textAlign: 'center',
-      }}
-    />
-  )
-}
-
-const LandingsText = () => {
-  return (
-    <UsewebText
-      text={`Pricing`}
-      sx={{
-        color: 'rgba(255, 255, 255, 1)',
-        fontWeight: 500,
-        fontSize: 16,
-        lineHeight: '18.75px',
-        textAlign: 'center',
-      }}
-    />
-  )
-}
-
-const DocsText = () => {
-  return (
-    <UsewebText
-      text={`Support`}
-      sx={{
-        color: 'rgba(255, 255, 255, 1)',
-        fontWeight: 500,
-        fontSize: 16,
-        lineHeight: '18.75px',
-        textAlign: 'center',
-      }}
-    />
+    </Link>
   )
 }

@@ -1,13 +1,22 @@
 import React from 'react'
 import Box from '@useweb/ui/Box'
-import UsewebText from '@useweb/ui/Text'
+import Text from '@useweb/ui/Text'
 
 export type IconLabelProps = any
 
 export default function IconLabel() {
   return (
     <Wrapper>
-      <MenuItemText />
+      <Text
+        text={`Menu item`}
+        sx={{
+          color: 'rgba(120, 77, 199, 1)',
+          fontWeight: 100,
+          fontSize: 14,
+          lineHeight: '14px',
+          textAlign: 'left',
+        }}
+      />
     </Wrapper>
   )
 }
@@ -29,20 +38,5 @@ const Wrapper = ({ children }) => {
     >
       {children}
     </Box>
-  )
-}
-
-const MenuItemText = () => {
-  return (
-    <UsewebText
-      text={`Menu item`}
-      sx={{
-        color: 'rgba(120, 77, 199, 1)',
-        fontWeight: 100,
-        fontSize: 14,
-        lineHeight: '14px',
-        textAlign: 'left',
-      }}
-    />
   )
 }

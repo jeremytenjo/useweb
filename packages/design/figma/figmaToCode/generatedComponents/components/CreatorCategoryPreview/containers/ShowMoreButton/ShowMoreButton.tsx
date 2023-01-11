@@ -1,20 +1,29 @@
 import React from 'react'
-import UsewebButton from '@useweb/ui/Button'
-import UsewebText from '@useweb/ui/Text'
+import Button from '@useweb/ui/Button'
+import Text from '@useweb/ui/Text'
 
 export type ShowMoreButtonProps = any
 
 export default function ShowMoreButton() {
   return (
     <Wrapper>
-      <ShowMoreGamingCreatoText />
+      <Text
+        text={`Show more gaming creators`}
+        sx={{
+          color: 'rgba(0, 136, 55, 1)',
+          fontWeight: 700,
+          fontSize: 14,
+          lineHeight: '21px',
+          textAlign: 'center',
+        }}
+      />
     </Wrapper>
   )
 }
 
 const Wrapper = ({ children }) => {
   return (
-    <UsewebButton
+    <Button
       data-id='ShowMoreButton'
       sx={{
         display: 'grid',
@@ -35,21 +44,6 @@ const Wrapper = ({ children }) => {
       name='show more button'
     >
       {children}
-    </UsewebButton>
-  )
-}
-
-const ShowMoreGamingCreatoText = () => {
-  return (
-    <UsewebText
-      text={`Show more gaming creators`}
-      sx={{
-        color: 'rgba(0, 136, 55, 1)',
-        fontWeight: 700,
-        fontSize: 14,
-        lineHeight: '21px',
-        textAlign: 'center',
-      }}
-    />
+    </Button>
   )
 }

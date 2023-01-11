@@ -1,20 +1,29 @@
 import React from 'react'
-import UsewebButton from '@useweb/ui/Button'
-import UsewebText from '@useweb/ui/Text'
+import Button from '@useweb/ui/Button'
+import Text from '@useweb/ui/Text'
 
 export type MakeOfferButtonProps = any
 
 export default function MakeOfferButton() {
   return (
     <Wrapper>
-      <MakeOfferText />
+      <Text
+        text={`Make offer`}
+        sx={{
+          color: 'rgba(0, 136, 55, 1)',
+          fontWeight: 700,
+          fontSize: 13,
+          lineHeight: '15.732954025268555px',
+          textAlign: 'center',
+        }}
+      />
     </Wrapper>
   )
 }
 
 const Wrapper = ({ children }) => {
   return (
-    <UsewebButton
+    <Button
       data-id='MakeOfferButton'
       sx={{
         display: 'grid',
@@ -35,21 +44,6 @@ const Wrapper = ({ children }) => {
       name='make offer button'
     >
       {children}
-    </UsewebButton>
-  )
-}
-
-const MakeOfferText = () => {
-  return (
-    <UsewebText
-      text={`Make offer`}
-      sx={{
-        color: 'rgba(0, 136, 55, 1)',
-        fontWeight: 700,
-        fontSize: 13,
-        lineHeight: '15.732954025268555px',
-        textAlign: 'center',
-      }}
-    />
+    </Button>
   )
 }

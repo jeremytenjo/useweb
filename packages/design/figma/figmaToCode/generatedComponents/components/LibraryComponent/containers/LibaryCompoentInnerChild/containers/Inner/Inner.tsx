@@ -1,13 +1,22 @@
 import React from 'react'
 import Box from '@useweb/ui/Box'
-import UsewebText from '@useweb/ui/Text'
+import Text from '@useweb/ui/Text'
 
 export type InnerProps = any
 
 export default function Inner() {
   return (
     <Wrapper>
-      <HolaText />
+      <Text
+        text={`Hola`}
+        sx={{
+          color: 'rgba(255, 255, 255, 1)',
+          fontWeight: 400,
+          fontSize: 14,
+          lineHeight: '14px',
+          textAlign: 'left',
+        }}
+      />
     </Wrapper>
   )
 }
@@ -34,20 +43,5 @@ const Wrapper = ({ children }) => {
     >
       {children}
     </Box>
-  )
-}
-
-const HolaText = () => {
-  return (
-    <UsewebText
-      text={`Hola`}
-      sx={{
-        color: 'rgba(255, 255, 255, 1)',
-        fontWeight: 400,
-        fontSize: 14,
-        lineHeight: '14px',
-        textAlign: 'left',
-      }}
-    />
   )
 }

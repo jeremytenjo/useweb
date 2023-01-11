@@ -1,16 +1,55 @@
 import React from 'react'
 import Box from '@useweb/ui/Box'
-import UsewebText from '@useweb/ui/Text'
+import Text from '@useweb/ui/Text'
 
 export type CreatorStatsProps = any
 
 export default function CreatorStats() {
   return (
     <Wrapper>
-      <Cpm_2_3Text />
-      <MSubscribersText />
-      <MAvgVideoViewsText />
-      <JobsCompletedText />
+      <Text
+        text={`CPM: $2.3`}
+        sx={{
+          color: 'rgba(4, 15, 5, 1)',
+          fontWeight: 400,
+          fontSize: 14,
+          lineHeight: '21px',
+          textAlign: 'left',
+        }}
+      />
+
+      <Text
+        text={`113M subscribers`}
+        sx={{
+          color: 'rgba(4, 15, 5, 1)',
+          fontWeight: 400,
+          fontSize: 14,
+          lineHeight: '19px',
+          textAlign: 'left',
+        }}
+      />
+
+      <Text
+        text={`30m avg video views`}
+        sx={{
+          color: 'rgba(4, 15, 5, 1)',
+          fontWeight: 400,
+          fontSize: 14,
+          lineHeight: '19px',
+          textAlign: 'left',
+        }}
+      />
+
+      <Text
+        text={`101 jobs completed`}
+        sx={{
+          color: 'rgba(4, 15, 5, 1)',
+          fontWeight: 400,
+          fontSize: 14,
+          lineHeight: '21px',
+          textAlign: 'left',
+        }}
+      />
     </Wrapper>
   )
 }
@@ -31,65 +70,5 @@ const Wrapper = ({ children }) => {
     >
       {children}
     </Box>
-  )
-}
-
-const Cpm_2_3Text = () => {
-  return (
-    <UsewebText
-      text={`CPM: $2.3`}
-      sx={{
-        color: 'rgba(4, 15, 5, 1)',
-        fontWeight: 400,
-        fontSize: 14,
-        lineHeight: '21px',
-        textAlign: 'left',
-      }}
-    />
-  )
-}
-
-const MSubscribersText = () => {
-  return (
-    <UsewebText
-      text={`113M subscribers`}
-      sx={{
-        color: 'rgba(4, 15, 5, 1)',
-        fontWeight: 400,
-        fontSize: 14,
-        lineHeight: '19px',
-        textAlign: 'left',
-      }}
-    />
-  )
-}
-
-const MAvgVideoViewsText = () => {
-  return (
-    <UsewebText
-      text={`30m avg video views`}
-      sx={{
-        color: 'rgba(4, 15, 5, 1)',
-        fontWeight: 400,
-        fontSize: 14,
-        lineHeight: '19px',
-        textAlign: 'left',
-      }}
-    />
-  )
-}
-
-const JobsCompletedText = () => {
-  return (
-    <UsewebText
-      text={`101 jobs completed`}
-      sx={{
-        color: 'rgba(4, 15, 5, 1)',
-        fontWeight: 400,
-        fontSize: 14,
-        lineHeight: '21px',
-        textAlign: 'left',
-      }}
-    />
   )
 }

@@ -1,14 +1,33 @@
 import React from 'react'
 import Box from '@useweb/ui/Box'
-import UsewebText from '@useweb/ui/Text'
+import Text from '@useweb/ui/Text'
 
 export type LabelEbf6ffProps = any
 
 export default function LabelEbf6ff() {
   return (
     <Wrapper>
-      <HelloText />
-      <Hello1Text1 />
+      <Text
+        text={`0.5`}
+        sx={{
+          color: 'rgba(0, 0, 0, 1)',
+          fontWeight: 400,
+          fontSize: 12,
+          lineHeight: '14.522727012634277px',
+          textAlign: 'left',
+        }}
+      />
+
+      <Text
+        text={`#EBF6FF`}
+        sx={{
+          color: 'rgba(0, 0, 0, 1)',
+          fontWeight: 400,
+          fontSize: 12,
+          lineHeight: '14.522727012634277px',
+          textAlign: 'left',
+        }}
+      />
     </Wrapper>
   )
 }
@@ -34,35 +53,5 @@ const Wrapper = ({ children }) => {
     >
       {children}
     </Box>
-  )
-}
-
-const HelloText = () => {
-  return (
-    <UsewebText
-      text={`0.5`}
-      sx={{
-        color: 'rgba(0, 0, 0, 1)',
-        fontWeight: 400,
-        fontSize: 12,
-        lineHeight: '14.522727012634277px',
-        textAlign: 'left',
-      }}
-    />
-  )
-}
-
-const Hello1Text1 = () => {
-  return (
-    <UsewebText
-      text={`#EBF6FF`}
-      sx={{
-        color: 'rgba(0, 0, 0, 1)',
-        fontWeight: 400,
-        fontSize: 12,
-        lineHeight: '14.522727012634277px',
-        textAlign: 'left',
-      }}
-    />
   )
 }

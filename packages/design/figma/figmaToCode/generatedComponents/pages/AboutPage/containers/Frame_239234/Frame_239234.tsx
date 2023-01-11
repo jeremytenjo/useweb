@@ -1,14 +1,33 @@
 import React from 'react'
 import Box from '@useweb/ui/Box'
-import UsewebText from '@useweb/ui/Text'
+import Text from '@useweb/ui/Text'
 
 export type Frame_239234Props = any
 
 export default function Frame_239234() {
   return (
     <Wrapper>
-      <WhatTheySayAboutText />
-      <WeReOnAMissionToDeliText />
+      <Text
+        text={`About Us`}
+        sx={{
+          color: 'rgba(0, 31, 69, 1)',
+          fontWeight: 700,
+          fontSize: 50,
+          lineHeight: '64px',
+          textAlign: 'center',
+        }}
+      />
+
+      <Text
+        text={`Were on a mission to deliver engaging, curated courses.`}
+        sx={{
+          color: 'rgba(0, 0, 0, 1)',
+          fontWeight: 700,
+          fontSize: 50,
+          lineHeight: '64px',
+          textAlign: 'center',
+        }}
+      />
     </Wrapper>
   )
 }
@@ -31,35 +50,5 @@ const Wrapper = ({ children }) => {
     >
       {children}
     </Box>
-  )
-}
-
-const WhatTheySayAboutText = () => {
-  return (
-    <UsewebText
-      text={`About Us`}
-      sx={{
-        color: 'rgba(0, 31, 69, 1)',
-        fontWeight: 700,
-        fontSize: 50,
-        lineHeight: '64px',
-        textAlign: 'center',
-      }}
-    />
-  )
-}
-
-const WeReOnAMissionToDeliText = () => {
-  return (
-    <UsewebText
-      text={`Were on a mission to deliver engaging, curated courses.`}
-      sx={{
-        color: 'rgba(0, 0, 0, 1)',
-        fontWeight: 700,
-        fontSize: 50,
-        lineHeight: '64px',
-        textAlign: 'center',
-      }}
-    />
   )
 }

@@ -1,6 +1,6 @@
 import React from 'react'
 import Box from '@useweb/ui/Box'
-import UsewebText from '@useweb/ui/Text'
+import Text from '@useweb/ui/Text'
 
 import VuesaxLinearGift from './containers/VuesaxLinearGift/VuesaxLinearGift'
 
@@ -10,7 +10,17 @@ export default function IconLabel() {
   return (
     <Wrapper>
       <VuesaxLinearGift />
-      <MenuItemText />
+
+      <Text
+        text={`Menu item`}
+        sx={{
+          color: 'rgba(255, 255, 255, 1)',
+          fontWeight: 100,
+          fontSize: 14,
+          lineHeight: '14px',
+          textAlign: 'left',
+        }}
+      />
     </Wrapper>
   )
 }
@@ -32,20 +42,5 @@ const Wrapper = ({ children }) => {
     >
       {children}
     </Box>
-  )
-}
-
-const MenuItemText = () => {
-  return (
-    <UsewebText
-      text={`Menu item`}
-      sx={{
-        color: 'rgba(255, 255, 255, 1)',
-        fontWeight: 100,
-        fontSize: 14,
-        lineHeight: '14px',
-        textAlign: 'left',
-      }}
-    />
   )
 }

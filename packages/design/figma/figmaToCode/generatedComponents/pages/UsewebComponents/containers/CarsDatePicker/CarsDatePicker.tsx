@@ -1,13 +1,22 @@
 import React from 'react'
 import Box from '@useweb/ui/Box'
-import UsewebText from '@useweb/ui/Text'
+import Text from '@useweb/ui/Text'
 
 export type CarsDatePickerProps = any
 
 export default function CarsDatePicker() {
   return (
     <Wrapper>
-      <DatePickerText />
+      <Text
+        text={`date picker`}
+        sx={{
+          color: 'rgba(0, 0, 0, 1)',
+          fontWeight: 400,
+          fontSize: 13,
+          lineHeight: '15.732954025268555px',
+          textAlign: 'left',
+        }}
+      />
     </Wrapper>
   )
 }
@@ -32,20 +41,5 @@ const Wrapper = ({ children }) => {
     >
       {children}
     </Box>
-  )
-}
-
-const DatePickerText = () => {
-  return (
-    <UsewebText
-      text={`date picker`}
-      sx={{
-        color: 'rgba(0, 0, 0, 1)',
-        fontWeight: 400,
-        fontSize: 13,
-        lineHeight: '15.732954025268555px',
-        textAlign: 'left',
-      }}
-    />
   )
 }

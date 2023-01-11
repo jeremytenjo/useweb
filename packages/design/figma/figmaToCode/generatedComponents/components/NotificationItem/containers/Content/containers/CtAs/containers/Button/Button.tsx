@@ -1,20 +1,29 @@
 import React from 'react'
-import UsewebButton from '@useweb/ui/UsewebButton'
-import UsewebText from '@useweb/ui/Text'
+import Text from '@useweb/ui/Text'
+import Button from '@useweb/ui/Button'
 
 export type ButtonProps = any
 
-export default function Button() {
+export default function ReplyButton() {
   return (
     <Wrapper>
-      <JoinAsCreatorText />
+      <Text
+        text={`Reply`}
+        sx={{
+          color: 'rgba(0, 136, 55, 1)',
+          fontWeight: 600,
+          fontSize: 13,
+          lineHeight: '15.732954025268555px',
+          textAlign: 'center',
+        }}
+      />
     </Wrapper>
   )
 }
 
 const Wrapper = ({ children }) => {
   return (
-    <UsewebButton
+    <Button
       data-id='Button'
       sx={{
         display: 'grid',
@@ -35,21 +44,6 @@ const Wrapper = ({ children }) => {
       name='button'
     >
       {children}
-    </UsewebButton>
-  )
-}
-
-const JoinAsCreatorText = () => {
-  return (
-    <UsewebText
-      text={`Reply`}
-      sx={{
-        color: 'rgba(0, 136, 55, 1)',
-        fontWeight: 600,
-        fontSize: 13,
-        lineHeight: '15.732954025268555px',
-        textAlign: 'center',
-      }}
-    />
+    </Button>
   )
 }

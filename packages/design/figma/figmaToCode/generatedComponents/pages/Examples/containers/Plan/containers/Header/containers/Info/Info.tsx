@@ -1,6 +1,6 @@
 import React from 'react'
 import Box from '@useweb/ui/Box'
-import UsewebText from '@useweb/ui/Text'
+import Text from '@useweb/ui/Text'
 
 import Frame_42918 from './containers/Frame_42918/Frame_42918'
 
@@ -10,7 +10,18 @@ export default function Info() {
   return (
     <Wrapper>
       <Frame_42918 />
-      <ForMostBusinessesText />
+
+      <Text
+        text={`Lorem ipsum dolor sit amet, consectetur adipiscing elit. Mauris nulla tellus`}
+        sx={{
+          width: '100%',
+          color: 'rgba(255, 255, 255, 1)',
+          fontWeight: 400,
+          fontSize: 14,
+          lineHeight: '20.78873062133789px',
+          textAlign: 'left',
+        }}
+      />
     </Wrapper>
   )
 }
@@ -31,21 +42,5 @@ const Wrapper = ({ children }) => {
     >
       {children}
     </Box>
-  )
-}
-
-const ForMostBusinessesText = () => {
-  return (
-    <UsewebText
-      text={`Lorem ipsum dolor sit amet, consectetur adipiscing elit. Mauris nulla tellus`}
-      sx={{
-        width: '100%',
-        color: 'rgba(255, 255, 255, 1)',
-        fontWeight: 400,
-        fontSize: 14,
-        lineHeight: '20.78873062133789px',
-        textAlign: 'left',
-      }}
-    />
   )
 }

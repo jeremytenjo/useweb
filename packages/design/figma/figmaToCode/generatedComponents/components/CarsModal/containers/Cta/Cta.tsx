@@ -1,14 +1,14 @@
 import React from 'react'
 import Box from '@useweb/ui/Box'
-import UsewebButton from '@useweb/ui/Button'
+import Button from '@useweb/ui/Button'
 
 export type CtaProps = any
 
 export default function Cta() {
   return (
     <Wrapper>
-      <UsewebButton name='Button'>Report</UsewebButton>
-      <UsewebButton name='Button1'>Cancel</UsewebButton>
+      <Button name='Button'>Report</Button>
+      <Button name='Button1'>Cancel</Button>
     </Wrapper>
   )
 }

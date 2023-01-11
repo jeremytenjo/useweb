@@ -24,7 +24,7 @@ export default async function getChildrenComponents(props: GetChildrenComponents
   let localChildImports = ''
   let localParentImports = ''
   let comp = ''
-  let localComps = ``
+  const localComps = ``
 
   const importedItems: string[] = []
   const textNodesInComponent: string[] = []
@@ -163,18 +163,14 @@ export default async function getChildrenComponents(props: GetChildrenComponents
       if (!isContainerWithChildren) {
         // Text
         if (isText) {
-          const isDuplicateTextName = textNodesInComponent.includes(childName)
-          const affix = isDuplicateTextName ? index : ''
-          const textName =
-            uniqueName.replace(/^[0-9]+/g, '').substring(0, 20) + 'Text' + affix
           // https://stackoverflow.com/questions/10805125/how-to-remove-all-line-breaks-from-a-string
           const textContent = child.characters.replace(/[^\x20-\x7E]/gim, '').trim()
           const isLink = childName.toLowerCase().includes('link')
 
           textNodesInComponent.push(childName)
 
-          if (!npmPackageImports.includes(`import UsewebText from '@useweb/ui/Text'`)) {
-            npmPackageImports += `import UsewebText from '@useweb/ui/Text'\n`
+          if (!npmPackageImports.includes(`import Text from '@useweb/ui/Text'`)) {
+            npmPackageImports += `import Text from '@useweb/ui/Text'\n`
           }
 
           if (isLink) {
@@ -188,14 +184,10 @@ export default async function getChildrenComponents(props: GetChildrenComponents
             match: childName,
           })
 
-          localComps += `
-  const ${textName} = () => {
-    return ${wrapperComponent.openTag}<UsewebText text={${'`'}${textContent}${'`'}} sx={${
+          comp += `
+  ${wrapperComponent.openTag}<Text text={${'`'}${textContent}${'`'}} sx={${
             childStyles.string
-          }} />${wrapperComponent.closeTag}
-  }
-  `
-          comp += `<${textName} />`
+          }} />${wrapperComponent.closeTag}\n`
         }
 
         // Shapes
@@ -210,36 +202,30 @@ export default async function getChildrenComponents(props: GetChildrenComponents
 
           // image
           if (imageUrl) {
-            const imageImportStatement = `import UsewebImage from '@useweb/ui/Image'`
+            const imageImportStatement = `import Image from '@useweb/ui/Image'`
             if (!npmPackageImports.includes(`${imageImportStatement}`)) {
               npmPackageImports += `${imageImportStatement}\n`
             }
 
-            localComps += `     
+            comp += `     
   
-    const ${uniqueName} = () => {
-      return <Box data-id='${uniqueName}' sx={{
+  <Box data-id='${uniqueName}' sx={{
         '& img': ${childStyles.string}
       }}> 
-      <UsewebImage src='${imageUrl}'  width={${childStyles?.raw?.width?.replace(
+      <Image src='${imageUrl}'  width={${childStyles?.raw?.width?.replace(
               /(px|%)/,
               '',
             )}} height={${childStyles?.raw?.height?.replace(
               /(px|%)/,
               '',
             )}} alt='${uniqueName}' unoptimized />
-    </Box>
-  }
+    </Box>\n
+  
     `
-            comp += `<${uniqueName} />\n`
           } else {
-            localComps += `        
-            const ${uniqueName} = () => {
-              return <Box data-id='${uniqueName}' sx={${
-              childStyles.string || '{}'
-            }}></Box>
-            }`
-            comp += `<${uniqueName} />\n`
+            comp += `        
+            <Box data-id='${uniqueName}' sx={${childStyles.string || '{}'}}></Box>\n
+            `
           }
         }
       }

@@ -82,7 +82,7 @@ export default async function getUsewebComponent(props: GetUsewebComponentProps)
 
   // Button
   if (isButton) {
-    const importStatement = `import UsewebButton from '@useweb/ui/Button'`
+    const importStatement = `import Button from '@useweb/ui/Button'`
     if (!props.npmPackageImports.includes(`${importStatement}`)) {
       npmPackageImports += `${importStatement}\n`
     }
@@ -90,18 +90,18 @@ export default async function getUsewebComponent(props: GetUsewebComponentProps)
     const buttonChildren =
       props.figmaNode?.children?.filter((c) => c.type === 'TEXT')?.[0]?.characters ||
       props.name
-    comp += `<UsewebButton name='${props.name}'>${buttonChildren}</UsewebButton>\n`
+    comp += `<Button name='${props.name}'>${buttonChildren}</Button>\n`
   }
 
   // TextField - Textarea
   else if (isTextField || isTextarea) {
-    const importStatement = `import UsewebTextField from '@useweb/ui/TextField'`
+    const importStatement = `import TextField from '@useweb/ui/TextField'`
 
     if (!props.npmPackageImports.includes(`${importStatement}`)) {
       npmPackageImports += `${importStatement}\n`
     }
     const textfieldValue = `${props.name.replace('TextField', '')}`
-    comp += `<UsewebTextField name='${textfieldValue}' placeholder='${textfieldValue}' ${
+    comp += `<TextField name='${textfieldValue}' placeholder='${textfieldValue}' ${
       isTextarea ? 'multine' : ''
     } />\n`
   }

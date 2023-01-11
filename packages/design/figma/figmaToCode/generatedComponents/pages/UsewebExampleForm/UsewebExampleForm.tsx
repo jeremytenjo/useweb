@@ -1,6 +1,6 @@
 import React from 'react'
-import UsewebForm from '@useweb/ui/Form'
-import UsewebTextField from '@useweb/ui/TextField'
+import Form from '@useweb/ui/Form'
+import TextField from '@useweb/ui/TextField'
 import UsewebSelect from '@useweb/ui/Select'
 
 export type UsewebExampleFormProps = any
@@ -8,23 +8,20 @@ export type UsewebExampleFormProps = any
 export default function UsewebExampleForm() {
   return (
     <Wrapper>
-      <UsewebTextField
-        name='CreatorSearchTextfield'
-        placeholder='CreatorSearchTextfield'
-      />
+      <TextField name='CreatorSearchTextfield' placeholder='CreatorSearchTextfield' />
       <UsewebSelect
         name='Vehicles '
         label='Vehicles '
         options={[{ value: 'option', label: 'Option 1' }]}
       />
-      <UsewebTextField name='Textarea' placeholder='Textarea' multine />
+      <TextField name='Textarea' placeholder='Textarea' multine />
     </Wrapper>
   )
 }
 
 const Wrapper = ({ children }) => {
   return (
-    <UsewebForm
+    <Form
       data-id='UsewebExampleForm'
       sx={{
         display: 'grid',
@@ -38,6 +35,6 @@ const Wrapper = ({ children }) => {
       onSubmit={(formProps) => console.log(formProps)}
     >
       {children}
-    </UsewebForm>
+    </Form>
   )
 }

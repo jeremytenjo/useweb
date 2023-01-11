@@ -1,13 +1,13 @@
 import React from 'react'
 import Box from '@useweb/ui/Box'
-import UsewebTextField from '@useweb/ui/TextField'
+import TextField from '@useweb/ui/TextField'
 
 export type TextareaProps = any
 
 export default function Textarea() {
   return (
     <Wrapper>
-      <UsewebTextField name='Textarea0' placeholder='Textarea0' multine />
+      <TextField name='Textarea0' placeholder='Textarea0' multine />
     </Wrapper>
   )
 }

@@ -1,6 +1,6 @@
 import React from 'react'
 import Box from '@useweb/ui/Box'
-import UsewebText from '@useweb/ui/Text'
+import Text from '@useweb/ui/Text'
 
 import NameCompany from './containers/NameCompany/NameCompany'
 
@@ -10,7 +10,18 @@ export default function FeedbackCard() {
   return (
     <Wrapper>
       <NameCompany />
-      <OmnisTotamMolestiaeDText />
+
+      <Text
+        text={`Omnis totam molestiae delectus nemo alias nesciunt harum et. Nobis dolorum excepturi quod vel. Sunt est qui ab non dolores repellat rem impedit dolores. Ut ea rerum cum eum.`}
+        sx={{
+          width: '100%',
+          color: 'rgba(32, 32, 32, 1)',
+          fontWeight: 400,
+          fontSize: 16,
+          lineHeight: '26px',
+          textAlign: 'left',
+        }}
+      />
     </Wrapper>
   )
 }
@@ -36,21 +47,5 @@ const Wrapper = ({ children }) => {
     >
       {children}
     </Box>
-  )
-}
-
-const OmnisTotamMolestiaeDText = () => {
-  return (
-    <UsewebText
-      text={`Omnis totam molestiae delectus nemo alias nesciunt harum et. Nobis dolorum excepturi quod vel. Sunt est qui ab non dolores repellat rem impedit dolores. Ut ea rerum cum eum.`}
-      sx={{
-        width: '100%',
-        color: 'rgba(32, 32, 32, 1)',
-        fontWeight: 400,
-        fontSize: 16,
-        lineHeight: '26px',
-        textAlign: 'left',
-      }}
-    />
   )
 }

@@ -1,13 +1,13 @@
 import React from 'react'
 import Box from '@useweb/ui/Box'
-import UsewebDivider from '@useweb/ui/Divider'
+import Divider from '@useweb/ui/Divider'
 
 export type DividerProps = any
 
 export default function Divider() {
   return (
     <Wrapper>
-      <UsewebDivider />
+      <Divider />
     </Wrapper>
   )
 }

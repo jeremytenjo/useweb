@@ -1,6 +1,6 @@
 import React from 'react'
 import Box from '@useweb/ui/Box'
-import UsewebText from '@useweb/ui/Text'
+import Text from '@useweb/ui/Text'
 
 import CloseButtonIcon from '../../../../icons/CloseButton/CloseButton'
 
@@ -9,7 +9,16 @@ export type HeaderProps = any
 export default function Header() {
   return (
     <Wrapper>
-      <TitleText />
+      <Text
+        text={`Title`}
+        sx={{
+          color: 'rgba(4, 15, 5, 1)',
+          fontWeight: 600,
+          fontSize: 16,
+          lineHeight: '19.363636016845703px',
+          textAlign: 'left',
+        }}
+      />
       <CloseButtonIcon sx={{ width: '12px', height: '12px' }} viewBox='0 0 12 12' />
     </Wrapper>
   )
@@ -33,20 +42,5 @@ const Wrapper = ({ children }) => {
     >
       {children}
     </Box>
-  )
-}
-
-const TitleText = () => {
-  return (
-    <UsewebText
-      text={`Title`}
-      sx={{
-        color: 'rgba(4, 15, 5, 1)',
-        fontWeight: 600,
-        fontSize: 16,
-        lineHeight: '19.363636016845703px',
-        textAlign: 'left',
-      }}
-    />
   )
 }

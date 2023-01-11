@@ -1,20 +1,29 @@
 import React from 'react'
-import UsewebButton from '@useweb/ui/Button'
-import UsewebText from '@useweb/ui/Text'
+import Button from '@useweb/ui/Button'
+import Text from '@useweb/ui/Text'
 
 export type ButtonsProps = any
 
 export default function Buttons() {
   return (
     <Wrapper>
-      <ContinueText />
+      <Text
+        text={`Continue`}
+        sx={{
+          color: 'rgba(255, 255, 255, 1)',
+          fontWeight: 100,
+          fontSize: 16,
+          lineHeight: '16px',
+          textAlign: 'left',
+        }}
+      />
     </Wrapper>
   )
 }
 
 const Wrapper = ({ children }) => {
   return (
-    <UsewebButton
+    <Button
       data-id='Buttons'
       sx={{
         display: 'grid',
@@ -35,21 +44,6 @@ const Wrapper = ({ children }) => {
       name='buttons'
     >
       {children}
-    </UsewebButton>
-  )
-}
-
-const ContinueText = () => {
-  return (
-    <UsewebText
-      text={`Continue`}
-      sx={{
-        color: 'rgba(255, 255, 255, 1)',
-        fontWeight: 100,
-        fontSize: 16,
-        lineHeight: '16px',
-        textAlign: 'left',
-      }}
-    />
+    </Button>
   )
 }

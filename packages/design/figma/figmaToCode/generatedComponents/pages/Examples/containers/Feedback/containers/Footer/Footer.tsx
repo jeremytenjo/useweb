@@ -1,13 +1,22 @@
 import React from 'react'
 import Box from '@useweb/ui/Box'
-import UsewebText from '@useweb/ui/Text'
+import Text from '@useweb/ui/Text'
 
 export type FooterProps = any
 
 export default function Footer() {
   return (
     <Wrapper>
-      <WidgetByFirstClassFeText />
+      <Text
+        text={`Widget by First Class Feedback`}
+        sx={{
+          color: 'rgba(0, 0, 0, 1)',
+          fontWeight: 400,
+          fontSize: 10,
+          lineHeight: '16.25px',
+          textAlign: 'center',
+        }}
+      />
     </Wrapper>
   )
 }
@@ -34,20 +43,5 @@ const Wrapper = ({ children }) => {
     >
       {children}
     </Box>
-  )
-}
-
-const WidgetByFirstClassFeText = () => {
-  return (
-    <UsewebText
-      text={`Widget by First Class Feedback`}
-      sx={{
-        color: 'rgba(0, 0, 0, 1)',
-        fontWeight: 400,
-        fontSize: 10,
-        lineHeight: '16.25px',
-        textAlign: 'center',
-      }}
-    />
   )
 }

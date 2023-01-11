@@ -1,14 +1,33 @@
 import React from 'react'
 import Box from '@useweb/ui/Box'
-import UsewebText from '@useweb/ui/Text'
+import Text from '@useweb/ui/Text'
 
 export type LabelFfffffProps = any
 
 export default function LabelFfffff() {
   return (
     <Wrapper>
-      <Text />
-      <FfffffText />
+      <Text
+        text={`0`}
+        sx={{
+          color: 'rgba(0, 0, 0, 1)',
+          fontWeight: 400,
+          fontSize: 12,
+          lineHeight: '14.522727012634277px',
+          textAlign: 'left',
+        }}
+      />
+
+      <Text
+        text={`#FFFFFF`}
+        sx={{
+          color: 'rgba(0, 0, 0, 1)',
+          fontWeight: 400,
+          fontSize: 12,
+          lineHeight: '14.522727012634277px',
+          textAlign: 'left',
+        }}
+      />
     </Wrapper>
   )
 }
@@ -34,35 +53,5 @@ const Wrapper = ({ children }) => {
     >
       {children}
     </Box>
-  )
-}
-
-const Text = () => {
-  return (
-    <UsewebText
-      text={`0`}
-      sx={{
-        color: 'rgba(0, 0, 0, 1)',
-        fontWeight: 400,
-        fontSize: 12,
-        lineHeight: '14.522727012634277px',
-        textAlign: 'left',
-      }}
-    />
-  )
-}
-
-const FfffffText = () => {
-  return (
-    <UsewebText
-      text={`#FFFFFF`}
-      sx={{
-        color: 'rgba(0, 0, 0, 1)',
-        fontWeight: 400,
-        fontSize: 12,
-        lineHeight: '14.522727012634277px',
-        textAlign: 'left',
-      }}
-    />
   )
 }

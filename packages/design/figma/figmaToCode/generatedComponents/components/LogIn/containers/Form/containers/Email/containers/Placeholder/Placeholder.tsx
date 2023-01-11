@@ -1,6 +1,6 @@
 import React from 'react'
 import Box from '@useweb/ui/Box'
-import UsewebText from '@useweb/ui/Text'
+import Text from '@useweb/ui/Text'
 
 import CheckIcon from '../../../../../../../../icons/Check/Check'
 
@@ -9,7 +9,16 @@ export type PlaceholderProps = any
 export default function Placeholder() {
   return (
     <Wrapper>
-      <HolaSoytianTechText />
+      <Text
+        text={`hola@soytian.tech`}
+        sx={{
+          color: 'rgba(144, 144, 144, 1)',
+          fontWeight: 100,
+          fontSize: 14,
+          lineHeight: '14px',
+          textAlign: 'left',
+        }}
+      />
       <CheckIcon
         sx={{ width: '13.33px', height: '13.33px' }}
         viewBox='0 0 13.33331298828125 13.333251953125'
@@ -43,20 +52,5 @@ const Wrapper = ({ children }) => {
     >
       {children}
     </Box>
-  )
-}
-
-const HolaSoytianTechText = () => {
-  return (
-    <UsewebText
-      text={`hola@soytian.tech`}
-      sx={{
-        color: 'rgba(144, 144, 144, 1)',
-        fontWeight: 100,
-        fontSize: 14,
-        lineHeight: '14px',
-        textAlign: 'left',
-      }}
-    />
   )
 }

@@ -1,6 +1,6 @@
 import React from 'react'
 import Box from '@useweb/ui/Box'
-import UsewebText from '@useweb/ui/Text'
+import Text from '@useweb/ui/Text'
 
 import IconSearchIcon from '../../../../../../icons/IconSearch/IconSearch'
 
@@ -13,7 +13,17 @@ export default function CreatorQuery() {
         sx={{ width: '15px', height: '15px' }}
         viewBox='0 0 15.0003662109375 15'
       />
-      <SearchForCreatorText />
+
+      <Text
+        text={`Search for creator`}
+        sx={{
+          color: 'rgba(94, 94, 94, 1)',
+          fontWeight: 400,
+          fontSize: 13,
+          lineHeight: '15.732954025268555px',
+          textAlign: 'left',
+        }}
+      />
     </Wrapper>
   )
 }
@@ -43,20 +53,5 @@ const Wrapper = ({ children }) => {
     >
       {children}
     </Box>
-  )
-}
-
-const SearchForCreatorText = () => {
-  return (
-    <UsewebText
-      text={`Search for creator`}
-      sx={{
-        color: 'rgba(94, 94, 94, 1)',
-        fontWeight: 400,
-        fontSize: 13,
-        lineHeight: '15.732954025268555px',
-        textAlign: 'left',
-      }}
-    />
   )
 }

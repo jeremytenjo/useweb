@@ -1,17 +1,66 @@
 import React from 'react'
 import Box from '@useweb/ui/Box'
-import UsewebText from '@useweb/ui/Text'
+import Text from '@useweb/ui/Text'
 
 export type NavigationProps = any
 
 export default function Navigation() {
   return (
     <Wrapper>
-      <HomeText />
-      <PagesText />
-      <Home2Text2 />
-      <LandingsText />
-      <DocsText />
+      <Text
+        text={`Home`}
+        sx={{
+          color: 'rgba(255, 255, 255, 1)',
+          fontWeight: 500,
+          fontSize: 16,
+          lineHeight: '24px',
+          textAlign: 'center',
+        }}
+      />
+
+      <Text
+        text={`About`}
+        sx={{
+          color: 'rgba(255, 255, 255, 1)',
+          fontWeight: 500,
+          fontSize: 16,
+          lineHeight: '24px',
+          textAlign: 'center',
+        }}
+      />
+
+      <Text
+        text={`Student Games`}
+        sx={{
+          color: 'rgba(255, 255, 255, 1)',
+          fontWeight: 500,
+          fontSize: 16,
+          lineHeight: '24px',
+          textAlign: 'center',
+        }}
+      />
+
+      <Text
+        text={`Pricing`}
+        sx={{
+          color: 'rgba(255, 255, 255, 1)',
+          fontWeight: 500,
+          fontSize: 16,
+          lineHeight: '24px',
+          textAlign: 'center',
+        }}
+      />
+
+      <Text
+        text={`Support`}
+        sx={{
+          color: 'rgba(255, 255, 255, 1)',
+          fontWeight: 500,
+          fontSize: 16,
+          lineHeight: '24px',
+          textAlign: 'center',
+        }}
+      />
     </Wrapper>
   )
 }
@@ -33,80 +82,5 @@ const Wrapper = ({ children }) => {
     >
       {children}
     </Box>
-  )
-}
-
-const HomeText = () => {
-  return (
-    <UsewebText
-      text={`Home`}
-      sx={{
-        color: 'rgba(255, 255, 255, 1)',
-        fontWeight: 500,
-        fontSize: 16,
-        lineHeight: '24px',
-        textAlign: 'center',
-      }}
-    />
-  )
-}
-
-const PagesText = () => {
-  return (
-    <UsewebText
-      text={`About`}
-      sx={{
-        color: 'rgba(255, 255, 255, 1)',
-        fontWeight: 500,
-        fontSize: 16,
-        lineHeight: '24px',
-        textAlign: 'center',
-      }}
-    />
-  )
-}
-
-const Home2Text2 = () => {
-  return (
-    <UsewebText
-      text={`Student Games`}
-      sx={{
-        color: 'rgba(255, 255, 255, 1)',
-        fontWeight: 500,
-        fontSize: 16,
-        lineHeight: '24px',
-        textAlign: 'center',
-      }}
-    />
-  )
-}
-
-const LandingsText = () => {
-  return (
-    <UsewebText
-      text={`Pricing`}
-      sx={{
-        color: 'rgba(255, 255, 255, 1)',
-        fontWeight: 500,
-        fontSize: 16,
-        lineHeight: '24px',
-        textAlign: 'center',
-      }}
-    />
-  )
-}
-
-const DocsText = () => {
-  return (
-    <UsewebText
-      text={`Support`}
-      sx={{
-        color: 'rgba(255, 255, 255, 1)',
-        fontWeight: 500,
-        fontSize: 16,
-        lineHeight: '24px',
-        textAlign: 'center',
-      }}
-    />
   )
 }

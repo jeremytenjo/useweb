@@ -1,14 +1,33 @@
 import React from 'react'
 import Box from '@useweb/ui/Box'
-import UsewebText from '@useweb/ui/Text'
+import Text from '@useweb/ui/Text'
 
 export type LabelC2e5ffProps = any
 
 export default function LabelC2e5ff() {
   return (
     <Wrapper>
-      <Text />
-      <C2E5FfText />
+      <Text
+        text={`1.5`}
+        sx={{
+          color: 'rgba(0, 0, 0, 1)',
+          fontWeight: 400,
+          fontSize: 12,
+          lineHeight: '14.522727012634277px',
+          textAlign: 'left',
+        }}
+      />
+
+      <Text
+        text={`#C2E5FF`}
+        sx={{
+          color: 'rgba(0, 0, 0, 1)',
+          fontWeight: 400,
+          fontSize: 12,
+          lineHeight: '14.522727012634277px',
+          textAlign: 'left',
+        }}
+      />
     </Wrapper>
   )
 }
@@ -34,35 +53,5 @@ const Wrapper = ({ children }) => {
     >
       {children}
     </Box>
-  )
-}
-
-const Text = () => {
-  return (
-    <UsewebText
-      text={`1.5`}
-      sx={{
-        color: 'rgba(0, 0, 0, 1)',
-        fontWeight: 400,
-        fontSize: 12,
-        lineHeight: '14.522727012634277px',
-        textAlign: 'left',
-      }}
-    />
-  )
-}
-
-const C2E5FfText = () => {
-  return (
-    <UsewebText
-      text={`#C2E5FF`}
-      sx={{
-        color: 'rgba(0, 0, 0, 1)',
-        fontWeight: 400,
-        fontSize: 12,
-        lineHeight: '14.522727012634277px',
-        textAlign: 'left',
-      }}
-    />
   )
 }

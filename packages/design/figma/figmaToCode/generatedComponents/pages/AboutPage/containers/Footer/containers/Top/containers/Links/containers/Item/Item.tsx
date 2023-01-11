@@ -1,16 +1,55 @@
 import React from 'react'
 import Box from '@useweb/ui/Box'
-import UsewebText from '@useweb/ui/Text'
+import Text from '@useweb/ui/Text'
 
 export type ItemProps = any
 
 export default function Item() {
   return (
     <Wrapper>
-      <CompanyText />
-      <PrivacyPolicyText />
-      <TermsText />
-      <AboutText />
+      <Text
+        text={`Company`}
+        sx={{
+          color: 'rgba(255, 255, 255, 1)',
+          fontWeight: 700,
+          fontSize: 18,
+          lineHeight: '27px',
+          textAlign: 'left',
+        }}
+      />
+
+      <Text
+        text={`Privacy Policy`}
+        sx={{
+          color: 'rgba(255, 255, 255, 1)',
+          fontWeight: 400,
+          fontSize: 16,
+          lineHeight: '24px',
+          textAlign: 'left',
+        }}
+      />
+
+      <Text
+        text={`Terms`}
+        sx={{
+          color: 'rgba(255, 255, 255, 1)',
+          fontWeight: 400,
+          fontSize: 16,
+          lineHeight: '24px',
+          textAlign: 'left',
+        }}
+      />
+
+      <Text
+        text={`About`}
+        sx={{
+          color: 'rgba(255, 255, 255, 1)',
+          fontWeight: 400,
+          fontSize: 16,
+          lineHeight: '24px',
+          textAlign: 'left',
+        }}
+      />
     </Wrapper>
   )
 }
@@ -28,65 +67,5 @@ const Wrapper = ({ children }) => {
     >
       {children}
     </Box>
-  )
-}
-
-const CompanyText = () => {
-  return (
-    <UsewebText
-      text={`Company`}
-      sx={{
-        color: 'rgba(255, 255, 255, 1)',
-        fontWeight: 700,
-        fontSize: 18,
-        lineHeight: '27px',
-        textAlign: 'left',
-      }}
-    />
-  )
-}
-
-const PrivacyPolicyText = () => {
-  return (
-    <UsewebText
-      text={`Privacy Policy`}
-      sx={{
-        color: 'rgba(255, 255, 255, 1)',
-        fontWeight: 400,
-        fontSize: 16,
-        lineHeight: '24px',
-        textAlign: 'left',
-      }}
-    />
-  )
-}
-
-const TermsText = () => {
-  return (
-    <UsewebText
-      text={`Terms`}
-      sx={{
-        color: 'rgba(255, 255, 255, 1)',
-        fontWeight: 400,
-        fontSize: 16,
-        lineHeight: '24px',
-        textAlign: 'left',
-      }}
-    />
-  )
-}
-
-const AboutText = () => {
-  return (
-    <UsewebText
-      text={`About`}
-      sx={{
-        color: 'rgba(255, 255, 255, 1)',
-        fontWeight: 400,
-        fontSize: 16,
-        lineHeight: '24px',
-        textAlign: 'left',
-      }}
-    />
   )
 }

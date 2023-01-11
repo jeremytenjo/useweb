@@ -1,6 +1,6 @@
 import React from 'react'
 import Box from '@useweb/ui/Box'
-import UsewebText from '@useweb/ui/Text'
+import Text from '@useweb/ui/Text'
 
 import Frame_2061 from './containers/Frame_2061/Frame_2061'
 
@@ -9,7 +9,16 @@ export type WhyLearrnExplainerCardsProps = any
 export default function WhyLearrnExplainerCards() {
   return (
     <Wrapper>
-      <WhatTheySayAboutText />
+      <Text
+        text={`Why learn with our courses?`}
+        sx={{
+          color: 'rgba(0, 31, 69, 1)',
+          fontWeight: 700,
+          fontSize: 38,
+          lineHeight: '64px',
+          textAlign: 'center',
+        }}
+      />
       <Frame_2061 />
     </Wrapper>
   )
@@ -36,20 +45,5 @@ const Wrapper = ({ children }) => {
     >
       {children}
     </Box>
-  )
-}
-
-const WhatTheySayAboutText = () => {
-  return (
-    <UsewebText
-      text={`Why learn with our courses?`}
-      sx={{
-        color: 'rgba(0, 31, 69, 1)',
-        fontWeight: 700,
-        fontSize: 38,
-        lineHeight: '64px',
-        textAlign: 'center',
-      }}
-    />
   )
 }

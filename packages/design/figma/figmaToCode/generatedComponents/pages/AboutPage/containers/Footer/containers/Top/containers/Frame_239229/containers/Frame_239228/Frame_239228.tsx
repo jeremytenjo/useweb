@@ -1,6 +1,6 @@
 import React from 'react'
 import Box from '@useweb/ui/Box'
-import UsewebText from '@useweb/ui/Text'
+import Text from '@useweb/ui/Text'
 
 import Logo from './containers/Logo/Logo'
 
@@ -10,7 +10,17 @@ export default function Frame_239228() {
   return (
     <Wrapper>
       <Logo />
-      <BuildAModernAndCText />
+
+      <Text
+        text={`Dont be a player, be a creator`}
+        sx={{
+          color: 'rgba(255, 255, 255, 1)',
+          fontWeight: 400,
+          fontSize: 14,
+          lineHeight: '28px',
+          textAlign: 'left',
+        }}
+      />
     </Wrapper>
   )
 }
@@ -31,20 +41,5 @@ const Wrapper = ({ children }) => {
     >
       {children}
     </Box>
-  )
-}
-
-const BuildAModernAndCText = () => {
-  return (
-    <UsewebText
-      text={`Dont be a player, be a creator`}
-      sx={{
-        color: 'rgba(255, 255, 255, 1)',
-        fontWeight: 400,
-        fontSize: 14,
-        lineHeight: '28px',
-        textAlign: 'left',
-      }}
-    />
   )
 }

@@ -1,16 +1,25 @@
 import React from 'react'
 import Box from '@useweb/ui/Box'
-import UsewebText from '@useweb/ui/Text'
+import Text from '@useweb/ui/Text'
 
-import Form from './containers/Form/Form'
+import LoginForm from './containers/LoginForm/LoginForm'
 
 export type LogInProps = any
 
 export default function LogIn() {
   return (
     <Wrapper>
-      <LogIn0Text />
-      <Form />
+      <Text
+        text={`LogIn`}
+        sx={{
+          color: 'rgba(41, 41, 41, 1)',
+          fontWeight: 700,
+          fontSize: 22,
+          lineHeight: '22px',
+          textAlign: 'left',
+        }}
+      />
+      <LoginForm />
     </Wrapper>
   )
 }
@@ -36,20 +45,5 @@ const Wrapper = ({ children }) => {
     >
       {children}
     </Box>
-  )
-}
-
-const LogIn0Text = () => {
-  return (
-    <UsewebText
-      text={`LogIn`}
-      sx={{
-        color: 'rgba(41, 41, 41, 1)',
-        fontWeight: 700,
-        fontSize: 22,
-        lineHeight: '22px',
-        textAlign: 'left',
-      }}
-    />
   )
 }

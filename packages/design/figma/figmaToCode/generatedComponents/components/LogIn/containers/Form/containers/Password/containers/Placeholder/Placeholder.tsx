@@ -1,6 +1,6 @@
 import React from 'react'
 import Box from '@useweb/ui/Box'
-import UsewebText from '@useweb/ui/Text'
+import Text from '@useweb/ui/Text'
 
 import EyeIcon from '../../../../../../../../icons/Eye/Eye'
 
@@ -9,7 +9,16 @@ export type PlaceholderProps = any
 export default function Placeholder() {
   return (
     <Wrapper>
-      <Placeholder0Text />
+      <Text
+        text={`Placeholder`}
+        sx={{
+          color: 'rgba(159, 159, 159, 1)',
+          fontWeight: 100,
+          fontSize: 14,
+          lineHeight: '14px',
+          textAlign: 'left',
+        }}
+      />
       <EyeIcon
         sx={{ width: '13.05px', height: '11.03px' }}
         viewBox='0 0 13.04669189453125 11.033447265625'
@@ -43,20 +52,5 @@ const Wrapper = ({ children }) => {
     >
       {children}
     </Box>
-  )
-}
-
-const Placeholder0Text = () => {
-  return (
-    <UsewebText
-      text={`Placeholder`}
-      sx={{
-        color: 'rgba(159, 159, 159, 1)',
-        fontWeight: 100,
-        fontSize: 14,
-        lineHeight: '14px',
-        textAlign: 'left',
-      }}
-    />
   )
 }

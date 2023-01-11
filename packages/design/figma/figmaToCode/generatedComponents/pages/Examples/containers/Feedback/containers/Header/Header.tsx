@@ -1,6 +1,6 @@
 import React from 'react'
 import Box from '@useweb/ui/Box'
-import UsewebText from '@useweb/ui/Text'
+import Text from '@useweb/ui/Text'
 
 import CloseButtonIcon from '../../../../../../icons/CloseButton/CloseButton'
 
@@ -9,7 +9,16 @@ export type HeaderProps = any
 export default function Header() {
   return (
     <Wrapper>
-      <WhatSOnYourMindText />
+      <Text
+        text={`What's on your mind?`}
+        sx={{
+          color: 'rgba(26, 32, 44, 1)',
+          fontWeight: 700,
+          fontSize: 20,
+          lineHeight: '20px',
+          textAlign: 'center',
+        }}
+      />
       <CloseButtonIcon
         sx={{
           width: '11px',
@@ -48,20 +57,5 @@ const Wrapper = ({ children }) => {
     >
       {children}
     </Box>
-  )
-}
-
-const WhatSOnYourMindText = () => {
-  return (
-    <UsewebText
-      text={`What's on your mind?`}
-      sx={{
-        color: 'rgba(26, 32, 44, 1)',
-        fontWeight: 700,
-        fontSize: 20,
-        lineHeight: '20px',
-        textAlign: 'center',
-      }}
-    />
   )
 }

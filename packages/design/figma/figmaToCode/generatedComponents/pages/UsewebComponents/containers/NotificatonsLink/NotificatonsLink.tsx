@@ -1,5 +1,5 @@
 import React from 'react'
-import UsewebLink from '@useweb/ui/Link'
+import Link from '@useweb/ui/Link'
 
 import NotificationsIcon from '../../../../icons/Notifications/Notifications'
 
@@ -15,7 +15,7 @@ export default function NotificatonsLink() {
 
 const Wrapper = ({ children }) => {
   return (
-    <UsewebLink
+    <Link
       data-id='NotificatonsLink'
       sx={{
         display: 'grid',
@@ -32,6 +32,6 @@ const Wrapper = ({ children }) => {
       href='/notificatons '
     >
       {children}
-    </UsewebLink>
+    </Link>
   )
 }

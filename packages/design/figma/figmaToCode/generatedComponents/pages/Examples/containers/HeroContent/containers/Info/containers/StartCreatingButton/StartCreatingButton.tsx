@@ -1,20 +1,20 @@
 import React from 'react'
-import UsewebButton from '@useweb/ui/Button'
-import UsewebButton from '@useweb/ui/Button'
+import Button from '@useweb/ui/Button'
+import Button from '@useweb/ui/Button'
 
 export type StartCreatingButtonProps = any
 
 export default function StartCreatingButton() {
   return (
     <Wrapper>
-      <UsewebButton name='Button'>Button</UsewebButton>
+      <Button name='Button'>Button</Button>
     </Wrapper>
   )
 }
 
 const Wrapper = ({ children }) => {
   return (
-    <UsewebButton
+    <Button
       data-id='StartCreatingButton'
       sx={{
         display: 'grid',
@@ -34,6 +34,6 @@ const Wrapper = ({ children }) => {
       name='start creating button'
     >
       {children}
-    </UsewebButton>
+    </Button>
   )
 }

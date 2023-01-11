@@ -1,20 +1,29 @@
 import React from 'react'
-import UsewebLink from '@useweb/ui/Link'
-import UsewebText from '@useweb/ui/Text'
+import Link from '@useweb/ui/Link'
+import Text from '@useweb/ui/Text'
 
 export type ContainerLinkProps = any
 
 export default function ContainerLink() {
   return (
     <Wrapper>
-      <OpenContactPageText />
+      <Text
+        text={`Open contact page`}
+        sx={{
+          color: 'rgba(0, 136, 55, 1)',
+          fontWeight: 700,
+          fontSize: 13,
+          lineHeight: '15.732954025268555px',
+          textAlign: 'center',
+        }}
+      />
     </Wrapper>
   )
 }
 
 const Wrapper = ({ children }) => {
   return (
-    <UsewebLink
+    <Link
       data-id='ContainerLink'
       sx={{
         display: 'grid',
@@ -35,21 +44,6 @@ const Wrapper = ({ children }) => {
       href='/container '
     >
       {children}
-    </UsewebLink>
-  )
-}
-
-const OpenContactPageText = () => {
-  return (
-    <UsewebText
-      text={`Open contact page`}
-      sx={{
-        color: 'rgba(0, 136, 55, 1)',
-        fontWeight: 700,
-        fontSize: 13,
-        lineHeight: '15.732954025268555px',
-        textAlign: 'center',
-      }}
-    />
+    </Link>
   )
 }

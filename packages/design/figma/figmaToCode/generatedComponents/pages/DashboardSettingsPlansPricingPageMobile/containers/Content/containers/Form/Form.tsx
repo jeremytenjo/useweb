@@ -1,5 +1,5 @@
 import React from 'react'
-import UsewebForm from '@useweb/ui/Form'
+import Form from '@useweb/ui/Form'
 
 import TabContent from './containers/TabContent/TabContent'
 
@@ -15,7 +15,7 @@ export default function Form() {
 
 const Wrapper = ({ children }) => {
   return (
-    <UsewebForm
+    <Form
       data-id='Form'
       sx={{
         display: 'grid',
@@ -29,6 +29,6 @@ const Wrapper = ({ children }) => {
       onSubmit={(formProps) => console.log(formProps)}
     >
       {children}
-    </UsewebForm>
+    </Form>
   )
 }

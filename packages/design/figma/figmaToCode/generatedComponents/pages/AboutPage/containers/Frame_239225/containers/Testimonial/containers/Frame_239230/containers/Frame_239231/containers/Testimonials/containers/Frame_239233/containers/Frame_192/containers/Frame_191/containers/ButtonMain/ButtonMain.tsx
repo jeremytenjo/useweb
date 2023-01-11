@@ -1,6 +1,6 @@
 import React from 'react'
-import UsewebButton from '@useweb/ui/Button'
-import UsewebText from '@useweb/ui/Text'
+import Button from '@useweb/ui/Button'
+import Text from '@useweb/ui/Text'
 
 import KeyboardArrowRight from './containers/KeyboardArrowRight/KeyboardArrowRight'
 
@@ -9,7 +9,16 @@ export type ButtonMainProps = any
 export default function ButtonMain() {
   return (
     <Wrapper>
-      <NextText />
+      <Text
+        text={`Next`}
+        sx={{
+          color: 'rgba(19, 50, 64, 1)',
+          fontWeight: 600,
+          fontSize: 16.537500381469727,
+          lineHeight: '22.590227127075195px',
+          textAlign: 'left',
+        }}
+      />
       <KeyboardArrowRight />
     </Wrapper>
   )
@@ -17,7 +26,7 @@ export default function ButtonMain() {
 
 const Wrapper = ({ children }) => {
   return (
-    <UsewebButton
+    <Button
       data-id='ButtonMain'
       sx={{
         display: 'grid',
@@ -37,21 +46,6 @@ const Wrapper = ({ children }) => {
       name='button main'
     >
       {children}
-    </UsewebButton>
-  )
-}
-
-const NextText = () => {
-  return (
-    <UsewebText
-      text={`Next`}
-      sx={{
-        color: 'rgba(19, 50, 64, 1)',
-        fontWeight: 600,
-        fontSize: 16.537500381469727,
-        lineHeight: '22.590227127075195px',
-        textAlign: 'left',
-      }}
-    />
+    </Button>
   )
 }

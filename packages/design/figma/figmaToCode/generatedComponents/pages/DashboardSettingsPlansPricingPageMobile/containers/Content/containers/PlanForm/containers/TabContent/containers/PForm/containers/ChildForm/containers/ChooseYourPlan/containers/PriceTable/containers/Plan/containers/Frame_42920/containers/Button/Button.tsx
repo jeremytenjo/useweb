@@ -1,0 +1,40 @@
+import React from 'react'
+import Button from '@useweb/ui/Button'
+import Button from '@useweb/ui/Button'
+
+export type ButtonProps = any
+
+export default function Button() {
+  return (
+    <Wrapper>
+      <Button name='Button0'>Button0</Button>
+    </Wrapper>
+  )
+}
+
+const Wrapper = ({ children }) => {
+  return (
+    <Button
+      data-id='Button'
+      sx={{
+        display: 'grid',
+        width: '236.61px',
+        height: '41.79px',
+        backgroundColor: 'rgba(154, 252, 205, 1)',
+        borderRadius: '5.197182655334473px',
+        gridAutoFlow: 'column',
+        gridGap: '6.929576873779297px',
+        alignItems: 'center',
+        alignContent: 'center',
+        justifyContent: 'center',
+        paddingLeft: '20.78873062133789px',
+        paddingTop: '0px',
+        paddingBottom: '0px',
+        paddingRight: '20.78873062133789px',
+      }}
+      name='button'
+    >
+      {children}
+    </Button>
+  )
+}

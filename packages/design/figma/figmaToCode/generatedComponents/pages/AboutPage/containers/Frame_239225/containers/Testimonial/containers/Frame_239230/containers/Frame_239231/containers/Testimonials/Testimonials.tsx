@@ -1,6 +1,6 @@
 import React from 'react'
 import Box from '@useweb/ui/Box'
-import UsewebButton from '@useweb/ui/Button'
+import Button from '@useweb/ui/Button'
 
 import Frame_239233 from './containers/Frame_239233/Frame_239233'
 import Frame_239232 from './containers/Frame_239232/Frame_239232'
@@ -12,7 +12,7 @@ export default function Testimonials() {
     <Wrapper>
       <Frame_239233 />
       <Frame_239232 />
-      <UsewebButton name='Button'>Start your Journey</UsewebButton>
+      <Button name='Button'>Start your Journey</Button>
     </Wrapper>
   )
 }
