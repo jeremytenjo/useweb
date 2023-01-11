@@ -223,7 +223,7 @@ const createComponentFile = async (props: GeneratePageProps) => {
       name: componentNameUpper,
       figmaNode: props.figmaNode,
     })
-    const componentDeclaration = `Useweb${UsewebComponentWrapper.wrapperComponentImport}`
+    const componentDeclaration = `${UsewebComponentWrapper.wrapperComponentImport}`
 
     outputComponent = `import React${
       UsewebComponentWrapper.componentStates.reactImports

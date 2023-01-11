@@ -61,12 +61,12 @@ export default async function getUsewebComponent(props: GetUsewebComponentProps)
 
   // Divider
   if (isDivider) {
-    const importStatement = `import UsewebDivider from '@useweb/ui/Divider'`
+    const importStatement = `import Divider from '@useweb/ui/Divider'`
     if (!props.npmPackageImports.includes(`${importStatement}`)) {
       npmPackageImports += `${importStatement}\n`
     }
 
-    comp += `<UsewebDivider />\n`
+    comp += `<Divider />\n`
   }
 
   // Dropdown

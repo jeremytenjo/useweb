@@ -1,5 +1,5 @@
 import React from 'react'
-import UsewebButton from '@useweb/ui/Button'
+import UsewebButton from '@useweb/ui/UsewebButton'
 import UsewebText from '@useweb/ui/Text'
 
 export type ButtonProps = any
