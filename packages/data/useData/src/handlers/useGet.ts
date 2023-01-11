@@ -25,7 +25,7 @@ export type GetReturn<DataSchema, FetcherPayloadProps extends object = any> = {
   dataIsEmpty: boolean
   fetching: boolean
   error: Error
-  exec: (props: { fetcherPayload?: FetcherPayloadProps }) => void
+  exec: (props?: { fetcherPayload?: FetcherPayloadProps }) => void
   update: ({ newData }: { newData: DataSchema[] | undefined }) => any
   fetchingNewData: boolean
 }
