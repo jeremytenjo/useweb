@@ -46,7 +46,7 @@ export default function useCreate<DataSchema>(
     updateData,
     data: allData = [],
     onChange = () => null,
-  }: HandlerPayloadType<DataSchema>,
+  }: HandlerPayloadType<DataSchema, any>,
   {
     creator,
     onCreate = () => null,

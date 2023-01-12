@@ -61,7 +61,6 @@ module.exports = [
   '../../packages/design/figma/figmaToCode/generatedComponents/pages/DashboardSettingsPlansPricingPageMobile/stories/DashboardSettingsPlansPricingPageMobile.stories.tsx',
   '../../packages/design/figma/figmaToCode/generatedComponents/pages/Examples/stories/Examples.stories.tsx',
   '../../packages/design/figma/figmaToCode/generatedComponents/pages/PageWithLibComponent/stories/PageWithLibComponent.stories.tsx',
-  '../../packages/design/figma/figmaToCode/generatedComponents/pages/Table/stories/Table.stories.tsx',
   '../../packages/design/figma/figmaToCode/generatedComponents/pages/Theme/stories/Theme.stories.tsx',
   '../../packages/design/figma/figmaToCode/generatedComponents/pages/UsewebComponents/stories/UsewebComponents.stories.tsx',
   '../../packages/design/figma/figmaToCode/generatedComponents/pages/UsewebExampleForm/stories/UsewebExampleForm.stories.tsx',

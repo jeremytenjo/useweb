@@ -21,7 +21,7 @@ export type GetOptions<DataSchema, FetcherPayloadProps extends object> = {
   formatDataFn?: (props: { data: DataSchema[] }) => DataSchema[]
 }
 
-export type GetReturn<DataSchema, FetcherPayloadProps extends object = any> = {
+export type GetReturn<DataSchema, FetcherPayloadProps extends object> = {
   data: DataSchema[]
   dataIsEmpty: boolean
   fetching: boolean
@@ -31,7 +31,7 @@ export type GetReturn<DataSchema, FetcherPayloadProps extends object = any> = {
   fetchingNewData: boolean
 }
 
-export default function useGet<DataSchema, FetcherPayloadProps extends object = any>(
+export default function useGet<DataSchema, FetcherPayloadProps extends object>(
   {
     id,
     defaultData = [],
@@ -48,7 +48,7 @@ export default function useGet<DataSchema, FetcherPayloadProps extends object = 
     localStorageOptions,
     formatDataFn = ({ data = [] }) => data,
   }: GetOptions<DataSchema, FetcherPayloadProps> = {},
-): GetReturn<DataSchema> {
+): GetReturn<DataSchema, FetcherPayloadProps> {
   // SWR
   const swrKey = (prefix = '') => (getOnMount && id ? formatKey(prefix + id) : null)
 
@@ -97,15 +97,17 @@ export default function useGet<DataSchema, FetcherPayloadProps extends object = 
 
     if (swr.data) {
       data = swr.data
+      console.error('1', data)
     } else if (localStorageData.data && enableLocalStorage && getOnMount) {
       data = localStorageData.data
+      console.error('2', data)
     }
 
     return formatDataFn({ data })
   }
 
-  const exec = (props = { fetcherPayload }) => {
-    globalMutate(swrKey(), props.fetcherPayload)
+  const exec = () => {
+    globalMutate(swrKey())
   }
 
   const getDatsIsEmpty = () => {

@@ -22,7 +22,11 @@ type DataSchema = {
   name: string
 }
 
-const fetcher = async () => {
+type FetcherPayloadProps = {
+  id: string
+}
+
+const fetcher = async (payload: FetcherPayloadProps = { id: '' }) => {
   const data = [
     {
       id: 1,
@@ -54,7 +58,7 @@ const remover = (props: RemoverProps<DataSchema>) => {
 }
 
 const useLatestMovies = () => {
-  const latestMovies = useData<DataSchema>({
+  const latestMovies = useData<DataSchema, FetcherPayloadProps>({
     id: 'latestMovies',
     get: { fetcher },
     create: { creator },

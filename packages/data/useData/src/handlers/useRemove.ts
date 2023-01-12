@@ -30,7 +30,7 @@ export type RemoveReturn = Object.P.Update<
 >
 
 export default function useRemove<DataSchema>(
-  { data = [], updateData, onChange = () => null }: HandlerPayloadType<DataSchema>,
+  { data = [], updateData, onChange = () => null }: HandlerPayloadType<DataSchema, any>,
   {
     remover = () => null,
     onRemove = () => null,
