@@ -18,6 +18,7 @@ export type GetOptions<DataSchema, FetcherPayloadProps extends object> = {
   onGetError?: (props: { error: any }) => void
   getOnMount?: boolean
   localStorageOptions?: LocalStorageOptionsTypes
+  formatDataFn?: (props: { data: DataSchema[] }) => DataSchema[]
 }
 
 export type GetReturn<DataSchema, FetcherPayloadProps extends object = any> = {
@@ -45,6 +46,7 @@ export default function useGet<DataSchema, FetcherPayloadProps extends object = 
     onGetError = () => null,
     getOnMount = true,
     localStorageOptions,
+    formatDataFn = ({ data }) => data,
   }: GetOptions<DataSchema, FetcherPayloadProps> = {},
 ): GetReturn<DataSchema> {
   // SWR
@@ -91,15 +93,15 @@ export default function useGet<DataSchema, FetcherPayloadProps extends object = 
   }
 
   const getReturnData = () => {
+    let data = defaultData
+
     if (swr.data) {
-      return swr.data
+      data = swr.data
+    } else if (localStorageData.data && enableLocalStorage && getOnMount) {
+      data = localStorageData.data
     }
 
-    if (localStorageData.data && enableLocalStorage && getOnMount) {
-      return localStorageData.data
-    }
-
-    return defaultData
+    return formatDataFn({ data })
   }
 
   const exec = ({ fetcherPayload } = { fetcherPayload: undefined }) => {
