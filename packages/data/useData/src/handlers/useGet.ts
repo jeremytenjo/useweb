@@ -26,7 +26,7 @@ export type GetReturn<DataSchema, FetcherPayloadProps extends object = any> = {
   dataIsEmpty: boolean
   fetching: boolean
   error: Error
-  exec: (props?: { fetcherPayload?: FetcherPayloadProps }) => void
+  exec: (props?: { fetcherPayload: FetcherPayloadProps | undefined }) => void
   update: ({ newData }: { newData: DataSchema[] | undefined }) => any
   fetchingNewData: boolean
 }
@@ -62,8 +62,8 @@ export default function useGet<DataSchema, FetcherPayloadProps extends object = 
   const localStorageData = useLocalStorage(localStorageKey(), {
     localStorageOptions,
     onGet: (result) => {
-      onGet({ result })
-      onChange({ latestData: result })
+      onGet({ result: formatDataFn({ data: result }) })
+      onChange({ latestData: formatDataFn({ data: result }) })
     },
   })
 
@@ -71,8 +71,8 @@ export default function useGet<DataSchema, FetcherPayloadProps extends object = 
   const swr = useSWR(swrKey(), async () => await fetcher(fetcherPayload || ({} as any)), {
     onSuccess: (data) => {
       enableLocalStorage && !onlyLocalStorage && localStorageData.update(data)
-      onGet({ result: data })
-      onChange({ latestData: data })
+      onGet({ result: formatDataFn({ data }) })
+      onChange({ latestData: formatDataFn({ data }) })
     },
     onError: (error) => {
       onGetError(error)
@@ -104,8 +104,8 @@ export default function useGet<DataSchema, FetcherPayloadProps extends object = 
     return formatDataFn({ data })
   }
 
-  const exec = ({ fetcherPayload } = { fetcherPayload: undefined }) => {
-    globalMutate(swrKey(), fetcherPayload)
+  const exec = (props = { fetcherPayload }) => {
+    globalMutate(swrKey(), props.fetcherPayload)
   }
 
   const getDatsIsEmpty = () => {
@@ -114,9 +114,11 @@ export default function useGet<DataSchema, FetcherPayloadProps extends object = 
     const swrKeyData = cache.get(swrKey())
 
     if (swrKeyData) {
+      // change to swrKeyData.data in swr v2
+      const formattedData = formatDataFn({ data: swrKeyData })
+
       dataIsEmpty =
-        // change to swrKeyData.data.length in swr v2
-        swrKeyData.length === 0 &&
+        formattedData.length === 0 &&
         (enableLocalStorage ? localStorageData?.data?.length === 0 : true)
     }
 
