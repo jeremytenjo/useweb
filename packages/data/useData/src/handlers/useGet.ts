@@ -26,7 +26,7 @@ export type GetReturn<DataSchema, FetcherPayloadProps extends object = any> = {
   dataIsEmpty: boolean
   fetching: boolean
   error: Error
-  exec: (props?: { fetcherPayload: FetcherPayloadProps | undefined }) => void
+  exec: (props?: { fetcherPayload: FetcherPayloadProps }) => void
   update: ({ newData }: { newData: DataSchema[] | undefined }) => any
   fetchingNewData: boolean
 }
@@ -46,7 +46,7 @@ export default function useGet<DataSchema, FetcherPayloadProps extends object = 
     onGetError = () => null,
     getOnMount = true,
     localStorageOptions,
-    formatDataFn = ({ data }) => data,
+    formatDataFn = ({ data = [] }) => data,
   }: GetOptions<DataSchema, FetcherPayloadProps> = {},
 ): GetReturn<DataSchema> {
   // SWR
