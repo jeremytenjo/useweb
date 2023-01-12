@@ -27,12 +27,18 @@ type FetcherPayloadProps = {
 }
 
 const fetcher = async (payload: FetcherPayloadProps = { id: '' }) => {
-  const data = [
+  console.log('fetcher payload', payload)
+
+  let data = [
     {
       id: 1,
       name: 'jeremy',
     },
   ]
+
+  if (payload.id === 'execId') {
+    data = [{ id: 1, name: 'exec data' }]
+  }
 
   return data
 }
@@ -60,7 +66,12 @@ const remover = (props: RemoverProps<DataSchema>) => {
 const useLatestMovies = () => {
   const latestMovies = useData<DataSchema, FetcherPayloadProps>({
     id: 'latestMovies',
-    get: { fetcher },
+    get: {
+      fetcher,
+      fetcherPayload: {
+        id: 'initailId',
+      },
+    },
     create: { creator },
     update: { updater },
     remove: { remover },
@@ -75,7 +86,15 @@ const Template = () => {
   return (
     <div>
       <div style={{ display: 'grid', gridGap: '10px', gridAutoFlow: 'column' }}>
-        <button onClick={latestMovies.get.exec}>Get</button>
+        <button
+          onClick={() =>
+            latestMovies.get.exec({
+              id: 'execId',
+            })
+          }
+        >
+          Get
+        </button>
         <button
           onClick={() =>
             latestMovies.create.exec({ value: { id: Math.random(), name: 'Tenjo' } })
@@ -99,6 +118,7 @@ const Template = () => {
       {latestMovies.get.data && <p>{JSON.stringify(latestMovies.get.data)}</p>}
 
       <br />
+      <OtherComponent />
       <OtherComponent />
     </div>
   )
