@@ -49,7 +49,7 @@ export type HandlerPayloadType<DataSchema, FetcherPayloadProps extends object> =
   updateData: ({ newData }: { newData: DataSchema[] | undefined }) => void
   onChange?: UseDataProps<DataSchema, FetcherPayloadProps>['onChange']
 }
-
+// shares data with parent or siblings
 export default function useData<
   DataSchema extends object,
   FetcherPayloadProps extends object,
