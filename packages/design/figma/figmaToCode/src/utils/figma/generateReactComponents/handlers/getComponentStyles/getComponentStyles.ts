@@ -69,8 +69,8 @@ export default async function getComponentStyles(
       }
 
       if (props.figmaNode.layoutMode === 'VERTICAL') {
-        componentStyles.justifyContent =
-          styleValue === 'CENTER' ? 'center' : styleValue === 'MAX' ? 'end' : 'start'
+        // componentStyles.justifyContent =
+        // styleValue === 'CENTER' ? 'center' : styleValue === 'MAX' ? 'end' : 'start'
         componentStyles.alignContent =
           props.figmaNode.primaryAxisAlignItems === 'SPACE_BETWEEN'
             ? 'space-between'

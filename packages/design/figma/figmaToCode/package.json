@@ -1,6 +1,6 @@
 {
   "name": "@useweb/figma-to-code",
-  "version": "2.28.0",
+  "version": "2.28.1",
   "description": "Convert Figma designs into code",
   "main": "./build/index.mjs",
   "author": "Jeremy Tenjo",
