@@ -83,6 +83,7 @@ export default function useFirebaseAuth<SignInFetcherReturn, SignInFetcherProps>
 
   return {
     user: authStore?.user as SignInFetcherReturn,
+    isSignedIn: Boolean(authStore?.user?.uid),
     signIn,
     signOut,
     auth,
