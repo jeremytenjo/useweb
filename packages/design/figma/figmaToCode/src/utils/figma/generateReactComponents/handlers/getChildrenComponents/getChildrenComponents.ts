@@ -218,7 +218,7 @@ export default async function getChildrenComponents(props: GetChildrenComponents
             )}} height={${childStyles?.raw?.height?.replace(
               /(px|%)/,
               '',
-            )}} alt='${uniqueName}' unoptimized />
+            )}} alt='${uniqueName}' />
     </Box>\n
   
     `
