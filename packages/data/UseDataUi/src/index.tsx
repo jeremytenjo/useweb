@@ -14,7 +14,7 @@ export type UseDataUiComponentProps<DataSchema> = {
 }
 
 export type UseDataUiProps<DataSchema> = {
-  asyncFunctionVariable: UseDataReturn<DataSchema>
+  asyncFunctionVariable: UseDataReturn<DataSchema, any>
   data: React.ElementType<UseDataUiComponentProps<DataSchema>['data']>
   emptyData: React.ElementType<UseDataUiComponentProps<DataSchema>['emptyData']>
   loading: React.ElementType<UseDataUiComponentProps<DataSchema>['loading']>

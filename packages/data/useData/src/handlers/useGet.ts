@@ -21,12 +21,8 @@ export type GetOptions<DataSchema, FetcherPayloadProps extends object> = {
   formatDataFn?: (props: { data: DataSchema[] }) => DataSchema[]
 }
 
-export type GetReturn<
-  DataSchema,
-  FetcherPayloadProps extends object,
-  OverrideDataReturn = any,
-> = {
-  data: DataSchema[] | OverrideDataReturn
+export type GetReturn<DataSchema, FetcherPayloadProps extends object> = {
+  data: DataSchema[]
   dataIsEmpty: boolean
   fetching: boolean
   error: Error
@@ -35,11 +31,7 @@ export type GetReturn<
   fetchingNewData: boolean
 }
 
-export default function useGet<
-  DataSchema,
-  FetcherPayloadProps extends object,
-  OverrideDataReturn = any,
->(
+export default function useGet<DataSchema, FetcherPayloadProps extends object>(
   {
     id,
     defaultData = [],
@@ -56,7 +48,7 @@ export default function useGet<
     localStorageOptions,
     formatDataFn = ({ data = [] }) => data,
   }: GetOptions<DataSchema, FetcherPayloadProps> = {},
-): GetReturn<DataSchema, FetcherPayloadProps, OverrideDataReturn> {
+): GetReturn<DataSchema, FetcherPayloadProps> {
   // SWR
   const swrKey = (prefix = '') => (getOnMount && id ? formatKey(prefix + id) : null)
 

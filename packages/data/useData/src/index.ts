@@ -33,12 +33,8 @@ export type UseDataProps<DataSchema, FetcherPayloadProps extends object = any> =
   update?: UpdateOptions<DataSchema>
 }
 
-export type UseDataReturn<
-  DataSchema,
-  FetcherPayloadProps extends object,
-  OverrideDataReturn = any,
-> = {
-  get: GetReturn<DataSchema, FetcherPayloadProps, OverrideDataReturn>
+export type UseDataReturn<DataSchema, FetcherPayloadProps extends object> = {
+  get: GetReturn<DataSchema, FetcherPayloadProps>
   create: CreateReturn<DataSchema>
   update: UpdateReturn<DataSchema>
   remove: RemoveReturn
@@ -57,7 +53,6 @@ export type HandlerPayloadType<DataSchema, FetcherPayloadProps extends object> =
 export default function useData<
   DataSchema extends object,
   FetcherPayloadProps extends object,
-  OverrideDataReturn = any,
 >({
   id,
   defaultData,
@@ -70,8 +65,7 @@ export default function useData<
   remove: removeOptions,
 }: UseDataProps<DataSchema, FetcherPayloadProps>): UseDataReturn<
   DataSchema,
-  FetcherPayloadProps,
-  OverrideDataReturn
+  FetcherPayloadProps
 > {
   const handlerPayload: HandlerPayloadType<DataSchema, FetcherPayloadProps> = {
     id,

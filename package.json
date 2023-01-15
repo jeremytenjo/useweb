@@ -80,7 +80,7 @@
     "@typescript-eslint/parser": "5.27.1",
     "@useweb/async-tester": "2.32.0",
     "@useweb/compiler": "2.15.0",
-    "@useweb/starter-website-code-gen-templates": "6.12.5",
+    "@useweb/starter-website-code-gen-templates": "6.18.10",
     "@useweb/use-async": "7.4.0",
     "chalk": "4.1.2",
     "command-line-args": "5.2.0",
