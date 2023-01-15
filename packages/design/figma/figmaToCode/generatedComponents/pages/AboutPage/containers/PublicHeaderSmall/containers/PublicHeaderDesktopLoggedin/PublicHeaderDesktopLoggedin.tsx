@@ -17,12 +17,7 @@ const Wrapper = ({ children }) => {
   return (
     <Box
       data-id='PublicHeaderDesktopLoggedin'
-      sx={{
-        display: 'grid',
-        width: '1918.67px',
-        height: '81.58px',
-        backgroundColor: 'rgba(0, 0, 0, 0)',
-      }}
+      sx={{ display: 'grid', backgroundColor: 'rgba(0, 0, 0, 0)' }}
     >
       {children}
     </Box>

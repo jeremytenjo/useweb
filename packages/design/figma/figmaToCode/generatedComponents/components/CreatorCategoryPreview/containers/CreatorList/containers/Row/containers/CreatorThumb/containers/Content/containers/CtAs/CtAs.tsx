@@ -20,11 +20,9 @@ const Wrapper = ({ children }) => {
         display: 'grid',
         alignContent: 'start',
         width: '100%',
-        height: '34px',
         backgroundColor: 'rgba(0, 0, 0, 0)',
         gridAutoFlow: 'row',
         gridGap: '10px',
-        justifyContent: 'center',
         justifyItems: 'center',
       }}
     >

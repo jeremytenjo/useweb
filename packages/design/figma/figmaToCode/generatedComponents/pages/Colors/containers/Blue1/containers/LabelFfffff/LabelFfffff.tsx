@@ -38,8 +38,6 @@ const Wrapper = ({ children }) => {
       data-id='LabelFfffff'
       sx={{
         display: 'grid',
-        width: '301px',
-        height: '50px',
         backgroundColor: 'rgba(255, 255, 255, 1)',
         gridAutoFlow: 'column',
         alignItems: 'center',

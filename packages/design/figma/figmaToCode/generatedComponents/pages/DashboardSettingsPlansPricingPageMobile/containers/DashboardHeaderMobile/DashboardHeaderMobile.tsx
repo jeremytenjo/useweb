@@ -25,8 +25,6 @@ const Wrapper = ({ children }) => {
       data-id='DashboardHeaderMobile'
       sx={{
         display: 'grid',
-        width: '360px',
-        height: '64.34px',
         backgroundColor: 'rgba(0, 31, 69, 1)',
         gridAutoFlow: 'column',
         alignItems: 'center',

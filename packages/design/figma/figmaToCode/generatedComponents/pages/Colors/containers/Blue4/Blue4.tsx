@@ -15,15 +15,7 @@ export default function Blue4() {
 
 const Wrapper = ({ children }) => {
   return (
-    <Box
-      data-id='Blue4'
-      sx={{
-        display: 'grid',
-        width: '300px',
-        height: '50px',
-        backgroundColor: 'rgba(0, 0, 0, 0)',
-      }}
-    >
+    <Box data-id='Blue4' sx={{ display: 'grid', backgroundColor: 'rgba(0, 0, 0, 0)' }}>
       {children}
     </Box>
   )

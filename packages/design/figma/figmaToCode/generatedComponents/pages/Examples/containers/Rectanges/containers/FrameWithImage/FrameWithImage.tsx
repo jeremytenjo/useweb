@@ -26,12 +26,7 @@ const Wrapper = ({ children }) => {
   return (
     <Box
       data-id='FrameWithImage'
-      sx={{
-        display: 'grid',
-        width: '173px',
-        height: '173px',
-        backgroundColor: 'rgba(0, 0, 0, 0)',
-      }}
+      sx={{ display: 'grid', backgroundColor: 'rgba(0, 0, 0, 0)' }}
     >
       {children}
     </Box>

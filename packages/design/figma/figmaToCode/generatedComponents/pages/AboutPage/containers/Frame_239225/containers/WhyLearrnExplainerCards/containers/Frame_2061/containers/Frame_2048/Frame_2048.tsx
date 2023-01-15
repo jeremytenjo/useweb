@@ -20,11 +20,12 @@ export default function Frame_2048() {
         }}
       >
         <Image
-          src='https://s3-alpha-sig.figma.com/img/66d0/752a/2dafabed8c61acbbbd50ef297b2c483d?Expires=1674432000&Signature=KEyD~B4NqccTeSkvv9HP-GGSpIFiDZ~4EeJMF-WkLuOL62reDkMWSUjLl07rbm2FQ~COEtKjXCmWQbf4-9qpaQmLRUxWZKdqBZY-2L~A3LB9b2YvxLdiVt667zW0W3qQDrsGGlASwBi2E2lrsqzZxy6jsHJi6w0Ih1W-q75tSHGe4cIRlazYNd7LqpjdSmWVMNAyobSTyfTp0X9LyjmIwcoFIzy2oVnBOTl7lFPyROtT5TLiUdLpgXmW~OOXW~znqsQuhIUyapsJvWi9SisCYXqx1wgp5HWMFWqZ-bk0KWEGL9Jlw9gOpABjqRToMdifSqNvla7W~3I3RII84-D75g__&Key-Pair-Id=APKAQ4GOSFWCVNEHN3O4'
+          src={
+            'https://s3-alpha-sig.figma.com/img/66d0/752a/2dafabed8c61acbbbd50ef297b2c483d?Expires=1674432000&Signature=KEyD~B4NqccTeSkvv9HP-GGSpIFiDZ~4EeJMF-WkLuOL62reDkMWSUjLl07rbm2FQ~COEtKjXCmWQbf4-9qpaQmLRUxWZKdqBZY-2L~A3LB9b2YvxLdiVt667zW0W3qQDrsGGlASwBi2E2lrsqzZxy6jsHJi6w0Ih1W-q75tSHGe4cIRlazYNd7LqpjdSmWVMNAyobSTyfTp0X9LyjmIwcoFIzy2oVnBOTl7lFPyROtT5TLiUdLpgXmW~OOXW~znqsQuhIUyapsJvWi9SisCYXqx1wgp5HWMFWqZ-bk0KWEGL9Jlw9gOpABjqRToMdifSqNvla7W~3I3RII84-D75g__&Key-Pair-Id=APKAQ4GOSFWCVNEHN3O4'
+          }
           width={274.93}
           height={231.04}
           alt='Rectangle_703'
-          unoptimized
         />
       </Box>
 
@@ -60,13 +61,10 @@ const Wrapper = ({ children }) => {
       sx={{
         display: 'grid',
         alignContent: 'start',
-        width: '347.93px',
-        height: '429.04px',
         backgroundColor: 'rgba(255, 255, 255, 1)',
         borderRadius: '17.91044807434082px',
         gridAutoFlow: 'row',
         gridGap: '18px',
-        justifyContent: 'center',
         justifyItems: 'center',
         paddingLeft: '36px',
         paddingRight: '36px',

@@ -29,8 +29,6 @@ const Wrapper = ({ children }) => {
       data-id='Ctas'
       sx={{
         display: 'grid',
-        width: '201px',
-        height: '45px',
         backgroundColor: 'rgba(0, 0, 0, 0)',
         gridAutoFlow: 'column',
         gridGap: '20px',

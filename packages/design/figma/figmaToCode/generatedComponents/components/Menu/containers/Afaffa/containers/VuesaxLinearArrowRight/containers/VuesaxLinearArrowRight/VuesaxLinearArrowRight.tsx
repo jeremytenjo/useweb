@@ -17,12 +17,7 @@ const Wrapper = ({ children }) => {
   return (
     <Box
       data-id='VuesaxLinearArrowRight'
-      sx={{
-        display: 'grid',
-        width: '12px',
-        height: '12px',
-        backgroundColor: 'rgba(0, 0, 0, 0)',
-      }}
+      sx={{ display: 'grid', backgroundColor: 'rgba(0, 0, 0, 0)' }}
     >
       {children}
     </Box>

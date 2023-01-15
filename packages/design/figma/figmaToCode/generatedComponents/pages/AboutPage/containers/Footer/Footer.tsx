@@ -36,8 +36,6 @@ const Wrapper = ({ children }) => {
         alignContent: 'start',
         position: 'relative',
         overflow: 'hidden',
-        width: '1454px',
-        height: '379px',
         background:
           'linear-gradient(0deg, rgba(0, 51, 98, 1) 0%, rgba(0, 47, 118, 1) 100%)',
         borderRadius: '42px',

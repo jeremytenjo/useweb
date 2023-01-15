@@ -24,8 +24,6 @@ const Wrapper = ({ children }) => {
       data-id='Dropdown'
       sx={{
         display: 'grid',
-        width: '151px',
-        height: '34px',
         backgroundColor: 'rgba(134, 219, 255, 1)',
         borderWidth: '0.5px',
         borderStyle: 'solid',

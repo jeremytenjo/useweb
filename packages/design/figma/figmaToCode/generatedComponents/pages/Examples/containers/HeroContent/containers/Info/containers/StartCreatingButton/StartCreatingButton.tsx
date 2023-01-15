@@ -18,8 +18,6 @@ const Wrapper = ({ children }) => {
       data-id='StartCreatingButton'
       sx={{
         display: 'grid',
-        width: '273px',
-        height: '44px',
         backgroundColor: 'rgba(154, 252, 205, 1)',
         borderRadius: '6.409999847412109px',
         gridAutoFlow: 'column',

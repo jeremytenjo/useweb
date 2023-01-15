@@ -27,8 +27,6 @@ const Wrapper = ({ children }) => {
       data-id='IconLabel'
       sx={{
         display: 'grid',
-        width: '64px',
-        height: '14px',
         backgroundColor: 'rgba(0, 0, 0, 0)',
         gridAutoFlow: 'column',
         gridGap: '5px',

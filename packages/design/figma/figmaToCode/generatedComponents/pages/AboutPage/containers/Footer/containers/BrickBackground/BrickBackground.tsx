@@ -22,8 +22,6 @@ const Wrapper = ({ children }) => {
       data-id='BrickBackground'
       sx={{
         display: 'grid',
-        width: '1619px',
-        height: '837px',
         position: 'absolute',
         left: '0px',
         top: '0px',

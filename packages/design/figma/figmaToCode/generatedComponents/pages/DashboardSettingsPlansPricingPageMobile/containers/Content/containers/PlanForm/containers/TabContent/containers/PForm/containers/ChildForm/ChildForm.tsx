@@ -23,11 +23,9 @@ const Wrapper = ({ children }) => {
         display: 'grid',
         alignContent: 'start',
         width: '100%',
-        height: '1395.89px',
         backgroundColor: 'rgba(0, 0, 0, 0)',
         gridAutoFlow: 'row',
         gridGap: '21.547704696655273px',
-        justifyContent: 'center',
         justifyItems: 'center',
       }}
       onSubmit={(formProps) => console.log(formProps)}

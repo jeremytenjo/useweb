@@ -35,8 +35,6 @@ const Wrapper = ({ children }) => {
       data-id='Theme'
       sx={{
         display: 'grid',
-        width: '599px',
-        height: '194px',
         backgroundColor: 'rgba(255, 255, 255, 1)',
         gridAutoFlow: 'column',
         gridGap: '26px',

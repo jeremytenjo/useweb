@@ -27,8 +27,6 @@ const Wrapper = ({ children }) => {
       data-id='MakeOfferButton'
       sx={{
         display: 'grid',
-        width: '108px',
-        height: '34px',
         backgroundColor: 'rgba(210, 255, 228, 1)',
         borderRadius: '10px',
         gridAutoFlow: 'column',

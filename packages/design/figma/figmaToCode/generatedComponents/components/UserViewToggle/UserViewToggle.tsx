@@ -20,8 +20,6 @@ const Wrapper = ({ children }) => {
       data-id='UserViewToggle'
       sx={{
         display: 'grid',
-        width: '216px',
-        height: '32px',
         backgroundColor: 'rgba(249, 249, 249, 1)',
         borderWidth: '1px',
         borderStyle: 'solid',

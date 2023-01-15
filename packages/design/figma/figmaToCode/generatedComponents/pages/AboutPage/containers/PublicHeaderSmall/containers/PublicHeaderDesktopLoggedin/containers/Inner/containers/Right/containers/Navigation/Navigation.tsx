@@ -71,8 +71,6 @@ const Wrapper = ({ children }) => {
       data-id='Navigation'
       sx={{
         display: 'grid',
-        width: '424px',
-        height: '24px',
         backgroundColor: 'rgba(0, 0, 0, 0)',
         gridAutoFlow: 'column',
         gridGap: '20px',

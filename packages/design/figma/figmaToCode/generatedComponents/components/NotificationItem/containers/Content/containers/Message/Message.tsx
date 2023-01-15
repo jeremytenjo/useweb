@@ -28,7 +28,6 @@ const Wrapper = ({ children }) => {
       sx={{
         display: 'grid',
         width: '100%',
-        height: '54px',
         borderWidth: '1px',
         borderStyle: 'solid',
         borderColor: 'rgba(231, 231, 231, 1)',

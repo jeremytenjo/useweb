@@ -34,8 +34,6 @@ const Wrapper = ({ children }) => {
       data-id='CreatorQuery'
       sx={{
         display: 'grid',
-        width: '239.2px',
-        height: '36px',
         borderWidth: '2px',
         borderStyle: 'solid',
         borderColor: 'rgba(231, 231, 231, 1)',

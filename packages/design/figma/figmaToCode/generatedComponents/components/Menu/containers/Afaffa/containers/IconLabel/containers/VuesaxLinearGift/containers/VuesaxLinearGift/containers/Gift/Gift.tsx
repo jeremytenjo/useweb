@@ -34,15 +34,7 @@ export default function Gift() {
 
 const Wrapper = ({ children }) => {
   return (
-    <Box
-      data-id='Gift'
-      sx={{
-        display: 'grid',
-        width: '12px',
-        height: '12px',
-        backgroundColor: 'rgba(0, 0, 0, 0)',
-      }}
-    >
+    <Box data-id='Gift' sx={{ display: 'grid', backgroundColor: 'rgba(0, 0, 0, 0)' }}>
       {children}
     </Box>
   )

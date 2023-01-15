@@ -20,12 +20,7 @@ const Wrapper = ({ children }) => {
   return (
     <Box
       data-id='SocialIcon'
-      sx={{
-        display: 'grid',
-        width: '24px',
-        height: '16.86px',
-        backgroundColor: 'rgba(0, 0, 0, 0)',
-      }}
+      sx={{ display: 'grid', backgroundColor: 'rgba(0, 0, 0, 0)' }}
     >
       {children}
     </Box>

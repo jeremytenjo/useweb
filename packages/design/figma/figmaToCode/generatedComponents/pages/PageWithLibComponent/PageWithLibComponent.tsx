@@ -22,8 +22,6 @@ const Wrapper = ({ children }) => {
       data-id='PageWithLibComponent'
       sx={{
         display: 'grid',
-        width: '464px',
-        height: '184px',
         backgroundColor: 'rgba(255, 255, 255, 1)',
         gridAutoFlow: 'column',
         gridGap: '10px',

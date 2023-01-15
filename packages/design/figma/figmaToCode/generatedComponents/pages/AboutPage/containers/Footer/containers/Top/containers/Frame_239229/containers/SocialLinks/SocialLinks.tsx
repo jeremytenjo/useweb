@@ -28,8 +28,6 @@ const Wrapper = ({ children }) => {
       data-id='SocialLinks'
       sx={{
         display: 'grid',
-        width: '141px',
-        height: '30.86px',
         backgroundColor: 'rgba(0, 0, 0, 0)',
         gridAutoFlow: 'column',
         gridGap: '11px',

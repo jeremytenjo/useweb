@@ -19,8 +19,6 @@ const Wrapper = ({ children }) => {
       data-id='NotificatonsLink'
       sx={{
         display: 'grid',
-        width: '34px',
-        height: '35px',
         backgroundColor: 'rgba(0, 0, 0, 0)',
         gridAutoFlow: 'column',
         gridGap: '10px',

@@ -36,8 +36,6 @@ const Wrapper = ({ children }) => {
       sx={{
         display: 'grid',
         alignContent: 'start',
-        width: '304.9px',
-        height: '380.77px',
         background:
           'linear-gradient(0deg, rgba(3, 61, 134, 1) 0%, rgba(61, 129, 232, 1) 100%)',
         borderRadius: '10.394365310668945px',

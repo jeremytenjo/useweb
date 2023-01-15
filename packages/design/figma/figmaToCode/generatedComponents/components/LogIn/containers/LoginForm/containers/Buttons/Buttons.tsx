@@ -27,8 +27,6 @@ const Wrapper = ({ children }) => {
       data-id='Buttons'
       sx={{
         display: 'grid',
-        width: '251px',
-        height: '40px',
         backgroundColor: 'rgba(41, 41, 41, 1)',
         borderRadius: '6px',
         gridAutoFlow: 'column',

@@ -30,8 +30,6 @@ const Wrapper = ({ children }) => {
       data-id='LibraryComponent'
       sx={{
         display: 'grid',
-        width: '244px',
-        height: '134px',
         backgroundColor: 'rgba(255, 255, 255, 1)',
         gridAutoFlow: 'column',
         gridGap: '10px',

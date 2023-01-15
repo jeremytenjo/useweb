@@ -56,15 +56,7 @@ export default function Item() {
 
 const Wrapper = ({ children }) => {
   return (
-    <Box
-      data-id='Item'
-      sx={{
-        display: 'grid',
-        width: '166px',
-        height: '262px',
-        backgroundColor: 'rgba(0, 0, 0, 0)',
-      }}
-    >
+    <Box data-id='Item' sx={{ display: 'grid', backgroundColor: 'rgba(0, 0, 0, 0)' }}>
       {children}
     </Box>
   )

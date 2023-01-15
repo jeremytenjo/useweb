@@ -20,12 +20,7 @@ const Wrapper = ({ children }) => {
   return (
     <Box
       data-id='FillSystemCheckDoubleFill'
-      sx={{
-        display: 'grid',
-        width: '20.79px',
-        height: '20.79px',
-        backgroundColor: 'rgba(0, 0, 0, 0)',
-      }}
+      sx={{ display: 'grid', backgroundColor: 'rgba(0, 0, 0, 0)' }}
     >
       {children}
     </Box>

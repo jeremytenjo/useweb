@@ -42,8 +42,6 @@ const Wrapper = ({ children }) => {
       data-id='CreatorDeliverYoutubeVideoLink'
       sx={{
         display: 'grid',
-        width: '362px',
-        height: '50px',
         backgroundColor: 'rgba(0, 0, 0, 0)',
         gridAutoFlow: 'column',
         gridGap: '10px',

@@ -27,8 +27,6 @@ const Wrapper = ({ children }) => {
       data-id='BottomLabel'
       sx={{
         display: 'grid',
-        width: '251px',
-        height: '12px',
         backgroundColor: 'rgba(0, 0, 0, 0)',
         gridAutoFlow: 'column',
         gridGap: '10px',

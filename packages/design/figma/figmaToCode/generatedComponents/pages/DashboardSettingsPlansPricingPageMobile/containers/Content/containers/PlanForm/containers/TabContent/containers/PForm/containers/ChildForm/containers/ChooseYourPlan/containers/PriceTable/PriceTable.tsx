@@ -23,11 +23,9 @@ const Wrapper = ({ children }) => {
         display: 'grid',
         alignContent: 'start',
         width: '100%',
-        height: '1349.34px',
         backgroundColor: 'rgba(0, 0, 0, 0)',
         gridAutoFlow: 'row',
         gridGap: '25px',
-        justifyContent: 'center',
         justifyItems: 'center',
       }}
     >

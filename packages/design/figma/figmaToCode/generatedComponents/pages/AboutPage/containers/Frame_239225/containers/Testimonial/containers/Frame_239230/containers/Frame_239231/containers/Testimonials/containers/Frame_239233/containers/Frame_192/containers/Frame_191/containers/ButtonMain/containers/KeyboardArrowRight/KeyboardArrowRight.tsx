@@ -20,12 +20,7 @@ const Wrapper = ({ children }) => {
   return (
     <Box
       data-id='KeyboardArrowRight'
-      sx={{
-        display: 'grid',
-        width: '24.81px',
-        height: '24.81px',
-        backgroundColor: 'rgba(0, 0, 0, 0)',
-      }}
+      sx={{ display: 'grid', backgroundColor: 'rgba(0, 0, 0, 0)' }}
     >
       {children}
     </Box>

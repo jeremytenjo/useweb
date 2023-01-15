@@ -19,8 +19,6 @@ const Wrapper = ({ children }) => {
       data-id='PlaceOrderIcon'
       sx={{
         display: 'grid',
-        width: '50px',
-        height: '50px',
         backgroundColor: 'rgba(230, 199, 255, 1)',
         borderRadius: '81px',
         gridAutoFlow: 'column',

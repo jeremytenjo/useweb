@@ -32,12 +32,10 @@ const Wrapper = ({ children }) => {
       sx={{
         display: 'grid',
         alignContent: 'space-between',
-        width: '36px',
-        height: '70px',
         backgroundColor: 'rgba(0, 0, 0, 0)',
         gridAutoFlow: 'row',
-        justifyContent: 'space-between',
         justifyItems: 'center',
+        justifyContent: 'space-between',
         paddingTop: '0px',
         paddingBottom: '0px',
       }}

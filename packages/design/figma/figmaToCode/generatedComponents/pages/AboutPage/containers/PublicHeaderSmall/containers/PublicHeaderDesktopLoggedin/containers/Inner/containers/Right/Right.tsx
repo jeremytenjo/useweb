@@ -21,8 +21,6 @@ const Wrapper = ({ children }) => {
       data-id='Right'
       sx={{
         display: 'grid',
-        width: '707px',
-        height: '50px',
         backgroundColor: 'rgba(0, 0, 0, 0)',
         gridAutoFlow: 'column',
         gridGap: '84px',

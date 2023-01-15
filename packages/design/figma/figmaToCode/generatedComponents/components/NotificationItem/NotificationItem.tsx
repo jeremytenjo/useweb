@@ -25,8 +25,6 @@ const Wrapper = ({ children }) => {
       data-id='NotificationItem'
       sx={{
         display: 'grid',
-        width: '337px',
-        height: '174px',
         backgroundColor: 'rgba(255, 255, 255, 1)',
         borderWidth: '1px',
         borderBottom: '1px solid rgba(231, 231, 231, 1)',

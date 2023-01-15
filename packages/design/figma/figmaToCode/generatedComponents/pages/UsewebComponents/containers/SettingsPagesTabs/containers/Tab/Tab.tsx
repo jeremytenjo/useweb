@@ -27,8 +27,6 @@ const Wrapper = ({ children }) => {
       data-id='Tab'
       sx={{
         display: 'grid',
-        width: '68px',
-        height: '19px',
         backgroundColor: 'rgba(0, 0, 0, 0)',
         gridAutoFlow: 'column',
       }}

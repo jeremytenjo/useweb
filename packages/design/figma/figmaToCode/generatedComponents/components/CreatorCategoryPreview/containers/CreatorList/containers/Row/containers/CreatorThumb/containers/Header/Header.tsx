@@ -22,11 +22,12 @@ export default function Header() {
         }}
       >
         <Image
-          src='https://s3-alpha-sig.figma.com/img/f4ca/d59e/29fc56ac882ecaaf33de82a0ef87cddd?Expires=1674432000&Signature=XdXRfayGMG-nrxq0wYTA8RmtPGfi6lEsRkByR6ALBrUrWKBA0YY4wLUd0CKogiZnmwTxZfOFgV21V~8umTHvEk6JHMM0m13AwqQMcjeIaRg346Pr-i~4o5QiJHuxmm3L8gA8kz~p9I5-ZGxh9cJ8XWgwAUZ-w9l2zRMO9~pK96jCDbSfnktbjQqlyaEF1~1Mi7qI1oc9fOgI~qYCIYQqAVcyyVkriVuO6K05XhsC6q4yuG3F0pPhHSQImVvM3HEaF4J8M9E02ISoBruWkNV5yJPfV7GHOUgDAGhqWhimjDuhu56UdPQLJHF9~MYkL7RNcbg03iKypsn0tH4ozJ4zUA__&Key-Pair-Id=APKAQ4GOSFWCVNEHN3O4'
+          src={
+            'https://s3-alpha-sig.figma.com/img/f4ca/d59e/29fc56ac882ecaaf33de82a0ef87cddd?Expires=1674432000&Signature=XdXRfayGMG-nrxq0wYTA8RmtPGfi6lEsRkByR6ALBrUrWKBA0YY4wLUd0CKogiZnmwTxZfOFgV21V~8umTHvEk6JHMM0m13AwqQMcjeIaRg346Pr-i~4o5QiJHuxmm3L8gA8kz~p9I5-ZGxh9cJ8XWgwAUZ-w9l2zRMO9~pK96jCDbSfnktbjQqlyaEF1~1Mi7qI1oc9fOgI~qYCIYQqAVcyyVkriVuO6K05XhsC6q4yuG3F0pPhHSQImVvM3HEaF4J8M9E02ISoBruWkNV5yJPfV7GHOUgDAGhqWhimjDuhu56UdPQLJHF9~MYkL7RNcbg03iKypsn0tH4ozJ4zUA__&Key-Pair-Id=APKAQ4GOSFWCVNEHN3O4'
+          }
           width={54}
           height={54}
           alt='HeaderImage'
-          unoptimized
         />
       </Box>
 
@@ -51,7 +52,6 @@ const Wrapper = ({ children }) => {
       sx={{
         display: 'grid',
         width: '100%',
-        height: '54px',
         backgroundColor: 'rgba(0, 0, 0, 0)',
         gridAutoFlow: 'column',
         gridGap: '12px',

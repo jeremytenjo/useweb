@@ -193,8 +193,15 @@ export default async function getComponentStyles(
       }
 
       const round = (num) => Math.round(num * 100 + Number.EPSILON) / 100
-      componentStyles.width = `${round(styleValue.width + additionWidth)}px`
-      componentStyles.height = `${round(styleValue.height)}px`
+      if (
+        props?.figmaNode?.children?.length === 0 ||
+        isIcon ||
+        isShape ||
+        props?.figmaNode?.children?.length === 1
+      ) {
+        componentStyles.width = `${round(styleValue.width + additionWidth)}px`
+        componentStyles.height = `${round(styleValue.height)}px`
+      }
     }
 
     if (key.includes('backgroundColor')) {

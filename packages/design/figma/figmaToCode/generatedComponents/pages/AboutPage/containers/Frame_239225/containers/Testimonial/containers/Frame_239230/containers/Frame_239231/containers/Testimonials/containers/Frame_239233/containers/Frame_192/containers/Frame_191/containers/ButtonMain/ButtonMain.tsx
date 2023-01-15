@@ -30,8 +30,6 @@ const Wrapper = ({ children }) => {
       data-id='ButtonMain'
       sx={{
         display: 'grid',
-        width: '88.61px',
-        height: '37.21px',
         borderWidth: '1.033593773841858px',
         borderStyle: 'solid',
         borderColor: 'rgba(19, 50, 64, 1)',

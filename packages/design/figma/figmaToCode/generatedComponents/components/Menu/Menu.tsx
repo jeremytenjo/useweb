@@ -31,15 +31,7 @@ export default function Menu() {
 
 const Wrapper = ({ children }) => {
   return (
-    <Box
-      data-id='Menu'
-      sx={{
-        display: 'grid',
-        width: '260px',
-        height: '306px',
-        backgroundColor: 'rgba(0, 0, 0, 0)',
-      }}
-    >
+    <Box data-id='Menu' sx={{ display: 'grid', backgroundColor: 'rgba(0, 0, 0, 0)' }}>
       {children}
     </Box>
   )

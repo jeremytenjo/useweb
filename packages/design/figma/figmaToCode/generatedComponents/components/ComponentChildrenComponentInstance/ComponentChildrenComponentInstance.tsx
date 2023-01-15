@@ -29,12 +29,7 @@ const Wrapper = ({ children }) => {
   return (
     <Box
       data-id='ComponentChildrenComponentInstance'
-      sx={{
-        display: 'grid',
-        width: '431px',
-        height: '465px',
-        backgroundColor: 'rgba(255, 255, 255, 1)',
-      }}
+      sx={{ display: 'grid', backgroundColor: 'rgba(255, 255, 255, 1)' }}
     >
       {children}
     </Box>
