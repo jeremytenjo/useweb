@@ -7,7 +7,5 @@ type Props = {
 export default async function runStorybookStartCli({ noManagerCache }: Props) {
   const noManagerCacheArg = noManagerCache ? '--no-manager-cache' : ''
 
-  shell(
-    `start-storybook -c ./devtools/storybook -p 7000 --quiet --ci --modern ${noManagerCacheArg}`,
-  )
+  shell(`storybook dev -c ./devtools/storybook -p 7000 --quiet`)
 }
