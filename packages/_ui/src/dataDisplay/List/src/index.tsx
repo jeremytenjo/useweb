@@ -15,6 +15,7 @@ export type ListProps<DataItemType, ListItemPropsTypes = any> = {
   onItemClick?: (data: { data: any }) => any
   AdjacentItem?: ListItemProps<DataItemType, ListItemPropsTypes>
   EmptyDataComponent?: any
+  horizontalFullWidth?: boolean
 }
 
 export default function List<DataItemType, ListItemPropsTypes = any>({
@@ -25,9 +26,10 @@ export default function List<DataItemType, ListItemPropsTypes = any>({
   onItemClick = () => null,
   AdjacentItem,
   EmptyDataComponent = null,
+  horizontalFullWidth,
 }: ListProps<DataItemType, ListItemPropsTypes>) {
   return (
-    <Wrapper sx={sx as any} data-id='List'>
+    <Wrapper sx={sx as any} data-id='List' horizontalFullWidth={horizontalFullWidth}>
       {data?.length ? (
         <Items
           data={data}
@@ -43,11 +45,22 @@ export default function List<DataItemType, ListItemPropsTypes = any>({
   )
 }
 
-function Wrapper<DataItemType>({ children, sx = {} as ListProps<DataItemType>['sx'] }) {
+function Wrapper<DataItemType>({
+  children,
+  sx = {} as ListProps<DataItemType>['sx'],
+  horizontalFullWidth,
+}) {
   return (
     <Box
       component='ul'
-      sx={{ display: 'grid', margin: '0', padding: '0', listStyle: 'none', ...sx }}
+      sx={{
+        display: 'grid',
+        margin: '0',
+        padding: '0',
+        listStyle: 'none',
+        ...((horizontalFullWidth ? horizontalFullWidthStyles : {}) as any),
+        ...sx,
+      }}
     >
       {children}
     </Box>
@@ -112,4 +125,19 @@ const Li = ({ onItemClick, index, item, listItemProps, Child, outputRaw = false 
       <Child index={index} itemData={item} listItemProps={listItemProps} />
     </Box>
   )
+}
+
+const horizontalFullWidthStyles = {
+  gridTemplateColumns: 'fit-content(100%)',
+  gridAutoFlow: 'column',
+  whiteSpace: 'nowrap',
+  overflowX: 'auto',
+  maxWidth: '100vw',
+  justifyContent: 'start',
+
+  '&::-webkit-scrollbar': {
+    display: 'none',
+  },
+
+  '&:after': { content: "''", width: '0.1px' },
 }

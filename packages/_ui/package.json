@@ -11,7 +11,9 @@
   "scripts": {
     "build": "node  --experimental-json-modules --loader ts-node/esm ./scripts/buildUiPackage/run.ts",
     "updateRootUsewebDeps": "cd ../../ && npm run helpers:update-useweb-deps",
-    "deploy": "npm run build && cd build && npm publish --access public",
+    "deploy:major": "npm run build && cd build && npm version major && npm publish --access public",
+    "deploy:minor": "npm run build && cd build && npm version minor && npm publish --access public",
+    "deploy:patch": "npm run build && cd build && npm version patch && npm publish --access public",
     "deploy:with-ui-theme-update": "node --experimental-json-modules --loader ts-node/esm ./scripts/deployUi/run.ts && npm run updateRootUsewebDeps"
   },
   "peerDependencies": {
