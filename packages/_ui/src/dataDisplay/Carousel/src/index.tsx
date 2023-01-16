@@ -1,6 +1,6 @@
 // forked from https://github.com/DevPanther/better-react-carousel
 import React, { useState, useCallback, useEffect, useRef, useMemo } from 'react'
-import styled from 'styled-components'
+import Box from '@mui/material/Box'
 // import smoothscroll from 'smoothscroll-polyfill'
 
 import useResponsiveLayout from './hooks/responsiveLayoutHook'
@@ -8,82 +8,20 @@ import { addResizeHandler, removeResizeHandler } from './utils/resizeListener'
 import ArrowButton from './components/ArrowButton'
 import Dot from './components/Dot'
 
-const Container = styled.div`
-  position: relative;
-`
-
-const RailWrapper = styled.div`
-  overflow: hidden;
-  margin: ${({ showDots }) => (showDots ? '0 20px 15px 20px' : '0 20px')};
-
-  @media screen and (max-width: ${({ mobileBreakpoint }) => mobileBreakpoint}px) {
-    overflow-x: auto;
-    margin: 0;
-    scroll-snap-type: ${({ scrollSnap }) => (scrollSnap ? 'x mandatory' : '')};
-    scrollbar-width: none;
-
-    &::-webkit-scrollbar {
-      display: none;
-    }
-  }
-`
-
-const Rail = styled.div`
-  display: grid;
-  grid-column-gap: ${({ gap }) => `${gap}px`};
-  position: relative;
-  transition: transform 0.5s cubic-bezier(0.2, 1, 0.3, 1) 0s;
-  grid-template-columns: ${({ page }) => `repeat(${page}, 100%)`};
-  transform: ${({ currentPage, gap }) =>
-    `translateX(calc(${-100 * currentPage}% - ${gap * currentPage}px))`};
-
-  @media screen and (max-width: ${({ mobileBreakpoint }) => mobileBreakpoint}px) {
-    padding-left: ${({ gap }) => `${gap}px`};
-    grid-template-columns: ${({ page }) => `repeat(${page}, 90%)`};
-    grid-column-gap: ${({ cols, rows, gap }) =>
-      `calc(${(cols * rows - 1) * 90}% + ${cols * rows * gap}px)`};
-    transform: translateX(0);
-  }
-`
-
 const CAROUSEL_ITEM = 'CAROUSEL_ITEM'
 
-export const Item = styled.div`
-  scroll-snap-align: ${({ scrollSnap }) => (scrollSnap ? 'center' : '')};
-`
-
-const ItemSet = styled.div`
-  display: grid;
-  grid-template-columns: ${({ cols }) => `repeat(${cols}, 1fr)`};
-  grid-template-rows: ${({ rows }) => `repeat(${rows}, 1fr)`};
-  grid-gap: ${({ gap }) => `${gap}px`};
-
-  @media screen and (max-width: ${({ mobileBreakpoint }) => mobileBreakpoint}px) {
-    grid-template-columns: ${({ cols, rows }) => `repeat(${cols * rows}, 100%)`};
-    grid-template-rows: 1fr;
-
-    &:last-of-type > ${/* sc-sel */ Item}:last-of-type {
-      padding-right: ${({ gap }) => `${gap}px`};
-      margin-right: ${({ gap }) => `-${gap}px`};
-    }
-  }
-`
-
-const Dots = styled.div`
-  position: absolute;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  bottom: -12px;
-  height: 10px;
-  width: 100%;
-  line-height: 10px;
-  text-align: center;
-
-  @media screen and (max-width: ${({ mobileBreakpoint }) => mobileBreakpoint}px) {
-    display: none;
-  }
-`
+export function Item({ children, scrollSnap = false }) {
+  return (
+    <Box
+      className='carouselItem'
+      sx={{
+        scrollSnapAlign: scrollSnap ? 'center' : '',
+      }}
+    >
+      {children}
+    </Box>
+  )
+}
 
 export type CarouselProps = {
   cols?: number
@@ -96,12 +34,9 @@ export type CarouselProps = {
   dotColorActive?: string
   dotColorInactive?: string
   responsiveLayout?: any
-  mobileBreakpoint?: number
   arrowLeft?: any
   arrowRight?: any
   dot?: any
-  containerClassName?: string
-  containerStyle?: any
   children?: any
 }
 
@@ -116,12 +51,10 @@ export default function Carousel({
   dotColorActive = '#795548',
   dotColorInactive = '#ccc',
   responsiveLayout,
-  mobileBreakpoint = 767,
+  // mobileBreakpoint = 767,
   arrowLeft,
   arrowRight,
   dot,
-  containerClassName = '',
-  containerStyle = {},
   children,
 }: CarouselProps) {
   const [currentPage, setCurrentPage] = useState(0)
@@ -283,43 +216,94 @@ export default function Carousel({
   }, [])
 
   return (
-    <Container className={containerClassName} style={containerStyle}>
+    <Box
+      data-id='Carousel'
+      sx={{
+        position: 'relative',
+      }}
+    >
       <ArrowButton
         type='prev'
-        mobileBreakpoint={mobileBreakpoint}
         hidden={hideArrow || (!loop && currentPage <= 0)}
         CustomBtn={arrowLeft}
         onClick={handlePrev}
       />
-      <RailWrapper
-        mobileBreakpoint={mobileBreakpoint}
-        scrollSnap={scrollSnap}
-        showDots={showDots}
+      <Box
         ref={railWrapperRef}
+        sx={{
+          overflow: 'hidden',
+          m: showDots ? '0 20px 15px 20px' : '0 20px',
+          '@media screen and (max-width: 767px)': {
+            scrollSnapType: { sm: scrollSnap ? 'x mandatory' : '' },
+            overflowX: 'auto',
+            margin: '0',
+            scrollbarWidth: 'none',
+            '&::-webkit-scrollbar': { display: 'none' },
+          },
+        }}
       >
-        <Rail
-          cols={cols}
-          rows={rows}
-          page={page}
-          gap={gap}
-          currentPage={currentPage}
-          mobileBreakpoint={mobileBreakpoint}
+        <Box
+          sx={{
+            display: 'grid',
+            gridColumnGap: `${gap}px`,
+            position: 'relative',
+            transition: 'transform 0.5s cubic-bezier(0.2, 1, 0.3, 1) 0s',
+            gridTemplateColumns: `repeat(${page}, 100%)`,
+            transform: `translateX(calc(${-100 * currentPage}% - ${
+              gap * currentPage
+            }px))`,
+
+            '@media screen and (max-width: 767px)': {
+              pl: `${gap}px`,
+              gridTemplateColumns: `repeat(${page}, 90%)`,
+              gridColumnGap: `calc(${(cols * rows - 1) * 90}% + ${cols * rows * gap}px)`,
+              transform: 'translateX(0)',
+            },
+          }}
         >
           {itemSetList.map((set, i) => (
-            <ItemSet
+            <Box
               key={i}
-              cols={cols}
-              rows={rows}
-              gap={gap}
-              mobileBreakpoint={mobileBreakpoint}
+              sx={{
+                display: 'grid',
+                gridTemplateColumns: `repeat(${cols}, 1fr)`,
+                gridTemplateRows: `repeat(${rows}, 1fr)`,
+                gridGap: `${gap}px`,
+
+                '@media screen and (max-width: 767px)': {
+                  gridTemplateColumns: `repeat(${cols * rows}, 100%)`,
+                  gridTemplateRows: `1fr`,
+
+                  '&:last-of-type > .carouselItem:last-of-type': {
+                    pr: `${gap}px`,
+                    mr: `-${gap}px`,
+                  },
+                },
+              }}
             >
               {set}
-            </ItemSet>
+            </Box>
           ))}
-        </Rail>
-      </RailWrapper>
+        </Box>
+      </Box>
       {showDots && (
-        <Dots mobileBreakpoint={mobileBreakpoint}>
+        <Box
+          sx={{
+            position: 'absolute',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            bottom: '-12px',
+            height: '10px',
+            width: '100%',
+            lineHeight: '10px',
+            textAlign: 'center',
+
+            '@media screen and (max-width: 767px)': {
+              display: 'none',
+            },
+          }}
+        >
           {[...Array(page)].map((_, i) => (
             <Dot
               key={i}
@@ -331,18 +315,18 @@ export default function Carousel({
               onClick={turnToPage}
             />
           ))}
-        </Dots>
+        </Box>
       )}
       <ArrowButton
         type='next'
-        mobileBreakpoint={mobileBreakpoint}
         hidden={hideArrow || (!loop && currentPage === page - 1)}
         CustomBtn={arrowRight}
         onClick={handleNext.bind(null, false)}
       />
-    </Container>
+    </Box>
   )
 }
 
 Item.displayName = CAROUSEL_ITEM
+
 Carousel.Item = Item

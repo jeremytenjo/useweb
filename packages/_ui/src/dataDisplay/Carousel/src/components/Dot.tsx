@@ -1,54 +1,39 @@
 import React, { useCallback } from 'react'
-import PropTypes from 'prop-types'
-import styled from 'styled-components'
+import Box from '@mui/material/Box'
 
-const DotWrapper = styled.div`
-  display: flex;
-  margin: 0 5px;
-  cursor: pointer;
-`
-
-const DotDefault = styled.div`
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: ${({ color }) => color};
-`
-
-const Dot = ({
+export default function Dot({
   index,
   isActive = false,
   dotColorInactive,
   dotColorActive,
   dot: DotCustom,
-  onClick
-}) => {
+  onClick,
+}) {
   const handleClick = useCallback(() => {
     onClick(index)
   }, [index, onClick])
 
   return (
-    <DotWrapper onClick={handleClick}>
+    <Box
+      onClick={handleClick}
+      sx={{
+        display: 'flex',
+        margin: '0 5px',
+        cursor: 'pointer',
+      }}
+    >
       {DotCustom ? (
         <DotCustom isActive={isActive} />
       ) : (
-        <DotDefault color={isActive ? dotColorActive : dotColorInactive} />
+        <Box
+          sx={{
+            width: '8px',
+            height: '8px',
+            borderRadius: '50%',
+            background: isActive ? dotColorActive : dotColorInactive,
+          }}
+        />
       )}
-    </DotWrapper>
+    </Box>
   )
 }
-
-Dot.propTypes = {
-  index: PropTypes.number.isRequired,
-  isActive: PropTypes.bool,
-  dotColorInactive: PropTypes.string,
-  dotColorActive: PropTypes.string,
-  dot: PropTypes.oneOfType([
-    PropTypes.node,
-    PropTypes.element,
-    PropTypes.elementType
-  ]),
-  onClick: PropTypes.func.isRequired
-}
-
-export default Dot
