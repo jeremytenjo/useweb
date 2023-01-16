@@ -46,7 +46,9 @@ const Rail = styled.div`
   }
 `
 
-const Item = styled.div`
+const CAROUSEL_ITEM = 'CAROUSEL_ITEM'
+
+export const Item = styled.div`
   scroll-snap-align: ${({ scrollSnap }) => (scrollSnap ? 'center' : '')};
 `
 
@@ -82,8 +84,6 @@ const Dots = styled.div`
     display: none;
   }
 `
-
-const CAROUSEL_ITEM = 'CAROUSEL_ITEM'
 
 export type CarouselProps = {
   cols?: number
@@ -291,7 +291,6 @@ export default function Carousel({
         CustomBtn={arrowLeft}
         onClick={handlePrev}
       />
-
       <RailWrapper
         mobileBreakpoint={mobileBreakpoint}
         scrollSnap={scrollSnap}
@@ -319,7 +318,6 @@ export default function Carousel({
           ))}
         </Rail>
       </RailWrapper>
-
       {showDots && (
         <Dots mobileBreakpoint={mobileBreakpoint}>
           {[...Array(page)].map((_, i) => (
@@ -335,7 +333,6 @@ export default function Carousel({
           ))}
         </Dots>
       )}
-
       <ArrowButton
         type='next'
         mobileBreakpoint={mobileBreakpoint}
@@ -347,4 +344,5 @@ export default function Carousel({
   )
 }
 
-Carousel.Item = ({ children }) => children
+Item.displayName = CAROUSEL_ITEM
+Carousel.Item = Item
