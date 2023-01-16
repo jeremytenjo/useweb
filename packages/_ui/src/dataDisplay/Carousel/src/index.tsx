@@ -13,7 +13,7 @@ const CAROUSEL_ITEM = 'CAROUSEL_ITEM'
 export function Item({ children, scrollSnap = false }) {
   return (
     <Box
-      className='carouselItem'
+      className='carousel_item'
       sx={{
         scrollSnapAlign: scrollSnap ? 'center' : '',
       }}
