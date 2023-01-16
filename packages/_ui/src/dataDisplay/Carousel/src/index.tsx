@@ -218,6 +218,7 @@ export default function Carousel({
   return (
     <Box
       data-id='Carousel'
+      className='carousel'
       sx={{
         position: 'relative',
       }}
@@ -229,6 +230,7 @@ export default function Carousel({
         onClick={handlePrev}
       />
       <Box
+        className='carousel_rail_wrapper'
         ref={railWrapperRef}
         sx={{
           overflow: 'hidden',
@@ -243,6 +245,7 @@ export default function Carousel({
         }}
       >
         <Box
+          className='carousel_rail'
           sx={{
             display: 'grid',
             gridColumnGap: `${gap}px`,
@@ -263,6 +266,7 @@ export default function Carousel({
         >
           {itemSetList.map((set, i) => (
             <Box
+              className='carousel_item'
               key={i}
               sx={{
                 display: 'grid',
@@ -288,6 +292,7 @@ export default function Carousel({
       </Box>
       {showDots && (
         <Box
+          className='carousel_dots'
           sx={{
             position: 'absolute',
             display: 'flex',
