@@ -16,7 +16,7 @@ export type ListProps<DataItemType, ListItemPropsTypes = any> = {
   AdjacentItem?: ListItemProps<DataItemType, ListItemPropsTypes>
   EmptyDataComponent?: any
   horizontalFullWidth?: boolean
-  leftSpace?: string
+  leftSpace?: string | string[]
 }
 
 export default function List<DataItemType, ListItemPropsTypes = any>({
