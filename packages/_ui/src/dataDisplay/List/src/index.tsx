@@ -16,6 +16,7 @@ export type ListProps<DataItemType, ListItemPropsTypes = any> = {
   AdjacentItem?: ListItemProps<DataItemType, ListItemPropsTypes>
   EmptyDataComponent?: any
   horizontalFullWidth?: boolean
+  leftSpace?: string
 }
 
 export default function List<DataItemType, ListItemPropsTypes = any>({
@@ -27,9 +28,15 @@ export default function List<DataItemType, ListItemPropsTypes = any>({
   AdjacentItem,
   EmptyDataComponent = null,
   horizontalFullWidth,
+  leftSpace,
 }: ListProps<DataItemType, ListItemPropsTypes>) {
   return (
-    <Wrapper sx={sx as any} data-id='List' horizontalFullWidth={horizontalFullWidth}>
+    <Wrapper
+      sx={sx as any}
+      data-id='List'
+      horizontalFullWidth={horizontalFullWidth}
+      leftSpace={leftSpace}
+    >
       {data?.length ? (
         <Items
           data={data}
@@ -49,6 +56,7 @@ function Wrapper<DataItemType>({
   children,
   sx = {} as ListProps<DataItemType>['sx'],
   horizontalFullWidth,
+  leftSpace,
 }) {
   return (
     <Box
@@ -58,7 +66,7 @@ function Wrapper<DataItemType>({
         margin: '0',
         padding: '0',
         listStyle: 'none',
-        ...((horizontalFullWidth ? horizontalFullWidthStyles : {}) as any),
+        ...((horizontalFullWidth ? horizontalFullWidthStyles({ leftSpace }) : {}) as any),
         ...sx,
       }}
     >
@@ -127,7 +135,7 @@ const Li = ({ onItemClick, index, item, listItemProps, Child, outputRaw = false 
   )
 }
 
-const horizontalFullWidthStyles = {
+const horizontalFullWidthStyles = ({ leftSpace }) => ({
   gridTemplateColumns: 'fit-content(100%)',
   gridAutoFlow: 'column',
   whiteSpace: 'nowrap',
@@ -138,6 +146,6 @@ const horizontalFullWidthStyles = {
   '&::-webkit-scrollbar': {
     display: 'none',
   },
-
+  ...(leftSpace ? { '&:before': { content: "''", width: leftSpace } } : {}),
   '&:after': { content: "''", width: '0.1px' },
-}
+})
