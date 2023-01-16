@@ -7,6 +7,9 @@ import Docs from './Carousel.docs'
 
 const defaultArgs: CarouselProps = {
   loop: true,
+  cols: 2,
+  rows: 1,
+  gap: 10,
 }
 
 export default {
@@ -23,7 +26,17 @@ export default {
 const Template = (args: CarouselProps) => {
   return (
     <>
-      <Carousel {...args} />
+      <Carousel {...args}>
+        <Carousel.Item>
+          <img width='100%' src='https://picsum.photos/800/600?random=1' />
+        </Carousel.Item>
+        <Carousel.Item>
+          <img width='100%' src='https://picsum.photos/800/600?random=2' />
+        </Carousel.Item>
+        <Carousel.Item>
+          <img width='100%' src='https://picsum.photos/800/600?random=3' />
+        </Carousel.Item>
+      </Carousel>
     </>
   )
 }
