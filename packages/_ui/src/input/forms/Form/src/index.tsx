@@ -51,7 +51,7 @@ const Form = forwardRef(
 const FormElement = forwardRef((props: FormProps, ref) => {
   const { handleSubmit, register, reset, watch } = useFormContext()
 
-  const handleSumbit = (props) => {
+  const handleSumbitFn = (props) => {
     props.resetOnSubmission && reset()
     props.onSubmit(props)
   }
@@ -71,7 +71,7 @@ const FormElement = forwardRef((props: FormProps, ref) => {
       component='form'
       data-id={props['data-id'] || 'Form'}
       ref={ref}
-      onSubmit={handleSubmit(handleSumbit)}
+      onSubmit={handleSubmit(handleSumbitFn)}
       sx={props.sx}
     >
       {Array.isArray(props.children)
