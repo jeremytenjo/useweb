@@ -180,7 +180,11 @@ export default function TextField(defaultProps: TextFieldProps) {
       </Box>
       {error && (
         <Text
-          text={JSON.stringify(error.message)}
+          text={
+            error.message instanceof Error
+              ? String(error.message).replace(/"/g, '')
+              : JSON.stringify(error.message).replace(/"/g, '')
+          }
           sx={{
             color: 'error.main',
             mt: 2,
