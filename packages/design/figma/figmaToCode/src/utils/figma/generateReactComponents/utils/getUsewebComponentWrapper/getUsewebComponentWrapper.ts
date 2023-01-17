@@ -31,7 +31,9 @@ export default function getUsewebComponentWrapper(props: GetUsewebComponentWrapp
     : isForm
     ? `onSubmit={((formProps)=> console.log(formProps))}`
     : isLink
-    ? `href='/${componentNameNoCase.toLowerCase().replace('link', '')}'`
+    ? `href='/${changeCase.paramCase(
+        componentNameNoCase.toLowerCase().replace('link', ''),
+      )}'`
     : isModal
     ? 'open={openModal} onClose={() => setOpenModal(false)}'
     : isAccordion
