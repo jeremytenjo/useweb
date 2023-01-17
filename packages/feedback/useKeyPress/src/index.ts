@@ -12,24 +12,24 @@ import { useEffect, useRef } from 'react'
  * @description WARNING - if `onPress` function updates state, ensure to track that state in useRef and useState to keep state up to date. See `Carousel` for example.
  */
 export default function useKeyPress(keys: string, onPress?: () => void) {
-  const keysArray = keys.split(' ').map((key) => key.toLowerCase())
+  const keysArray = keys.split(' ').map((key) => key?.toLowerCase())
   const isSingleKey = keysArray.length === 1
-  const pressedKeys = useRef([])
+  const pressedKeys = useRef<string[]>([])
 
   const keyIsRequested = (key) => {
-    key = key.toLowerCase()
+    key = key?.toLowerCase()
     return keysArray.includes(key)
   }
 
   const addPressedKey = (key) => {
-    key = key.toLowerCase()
-    const update = pressedKeys.current.slice()
+    key = key?.toLowerCase()
+    const update: string[] = pressedKeys.current.slice()
     update.push(key)
     pressedKeys.current = update
   }
 
   const removePressedKey = (key) => {
-    key = key.toLowerCase()
+    key = key?.toLowerCase()
     let update = pressedKeys.current.slice()
     const index = update.findIndex((sKey) => sKey === key)
     update = update.slice(0, index)
@@ -48,12 +48,12 @@ export default function useKeyPress(keys: string, onPress?: () => void) {
     if (isKeyRequested) {
       if (isSingleKey) {
         pressedKeys.current = []
-        onPress()
+        onPress && onPress()
       } else {
         const containsAll = keysArray.every((i) => pressedKeys.current.includes(i))
         removePressedKey(key)
         if (containsAll) {
-          onPress()
+          onPress && onPress()
         }
       }
     }
