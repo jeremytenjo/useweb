@@ -51,9 +51,9 @@ const Form = forwardRef(
 const FormElement = forwardRef((props: FormProps, ref) => {
   const { handleSubmit, register, reset, watch } = useFormContext()
 
-  const handleSumbitFn = (props) => {
+  const handleSumbitFn = (formValues) => {
     props.resetOnSubmission && reset()
-    props.onSubmit(props)
+    props.onSubmit(formValues)
   }
 
   useEffect(() => {
