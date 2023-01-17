@@ -10,6 +10,7 @@ export type FormProps = {
   sx?: object
   resetOnSubmission?: boolean
   onChange?: (props: { values: any; changedValue: string }) => any
+  'data-id'?: string
 }
 
 /**
@@ -47,43 +48,47 @@ const Form = forwardRef(
   },
 )
 
-const FormElement = forwardRef(
-  ({ children, onSubmit, sx, resetOnSubmission, onChange }: FormProps, ref) => {
-    const { handleSubmit, register, reset, watch } = useFormContext()
+const FormElement = forwardRef((props: FormProps, ref) => {
+  const { handleSubmit, register, reset, watch } = useFormContext()
 
-    const handleSumbit = (props) => {
-      resetOnSubmission && reset()
-      onSubmit(props)
+  const handleSumbit = (props) => {
+    props.resetOnSubmission && reset()
+    props.onSubmit(props)
+  }
+
+  useEffect(() => {
+    const subscription = watch((value, { name }) => {
+      props.onChange && props.onChange({ values: value, changedValue: name as string })
+    })
+
+    return () => {
+      subscription.unsubscribe()
     }
+  }, [watch, props.onChange])
 
-    useEffect(() => {
-      const subscription = watch((value, { name }) => {
-        onChange && onChange({ values: value, changedValue: name as string })
-      })
-
-      return () => {
-        subscription.unsubscribe()
-      }
-    }, [watch, onChange])
-
-    return (
-      <Box component='form' ref={ref} onSubmit={handleSubmit(handleSumbit)} sx={sx}>
-        {Array.isArray(children)
-          ? children.map((child) => {
-              return child?.props?.name && child?.props?.type !== 'submit'
-                ? React.createElement(child.type, {
-                    ...{
-                      ...child.props,
-                      register,
-                      key: child.props.name,
-                    },
-                  })
-                : child
-            })
-          : children}
-      </Box>
-    )
-  },
-)
+  return (
+    <Box
+      component='form'
+      data-id={props['data-id'] || 'Form'}
+      ref={ref}
+      onSubmit={handleSubmit(handleSumbit)}
+      sx={props.sx}
+    >
+      {Array.isArray(props.children)
+        ? props.children.map((child) => {
+            return child?.props?.name && child?.props?.type !== 'submit'
+              ? React.createElement(child.type, {
+                  ...{
+                    ...child.props,
+                    register,
+                    key: child.props.name,
+                  },
+                })
+              : child
+          })
+        : props.children}
+    </Box>
+  )
+})
 
 export default Form
