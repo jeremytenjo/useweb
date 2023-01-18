@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { useEffect, useMemo } from 'react'
 import {
   onAuthStateChanged,
   signOut as signOutFromFirebase,
@@ -86,8 +86,12 @@ export default function useFirebaseAuth<SignInFetcherReturn, SignInFetcherProps>
     onSignIn({ result: newUser })
   }
 
+  const user: SignInFetcherReturn = useMemo(() => {
+    return authStore?.user
+  }, [authStore?.user])
+
   return {
-    user: authStore?.user as SignInFetcherReturn,
+    user,
     isSignedIn: Boolean(authStore?.user?.uid),
     signIn,
     signOut,
