@@ -178,7 +178,8 @@ export default function TextField(defaultProps: TextFieldProps) {
           </IconButton>
         )}
       </Box>
-      {error && (
+
+      {error && Boolean(error?.message) && (
         <Text
           text={
             error.message instanceof Error
