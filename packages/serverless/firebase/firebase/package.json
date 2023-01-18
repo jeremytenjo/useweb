@@ -1,6 +1,6 @@
 {
   "name": "@useweb/firebase-builder",
-  "version": "7.5.0",
+  "version": "7.6.1",
   "author": "Jeremy Tenjo",
   "type": "module",
   "private": true,
@@ -8,9 +8,9 @@
   "types": "./useFirebase/index.d.ts",
   "scripts": {
     "build": "node  --experimental-json-modules --loader ts-node/esm ./scripts/buildServices/run.ts",
-    "deploy:major": "npm run build && cd build && npm version major && npm publish --access public",
-    "deploy:minor": "npm run build && cd build && npm version minor && npm publish --access public",
-    "deploy:patch": "npm run build && cd build && npm version patch && npm publish --access public"
+    "deploy:major": "npm version major && npm run build && cd build && npm publish --access public",
+    "deploy:minor": "npm version minor && npm run build && cd build && npm publish --access public",
+    "deploy:patch": "npm version patch && npm run build && cd build && npm publish --access public"
   },
   "peerDependencies": {
     "firebase": "^9.6.0",
