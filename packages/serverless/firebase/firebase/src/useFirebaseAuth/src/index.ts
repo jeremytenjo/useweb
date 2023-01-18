@@ -42,6 +42,7 @@ export default function useFirebaseAuth<SignInFetcherReturn, SignInFetcherProps>
   const signIn = useAsync({
     fn: signInFetcher,
     onResult: (result: SignInFetcherReturn) => {
+      authStore.setUser(result)
       onSignIn({ result })
     },
     onLoading: (loading) => {
@@ -54,6 +55,7 @@ export default function useFirebaseAuth<SignInFetcherReturn, SignInFetcherProps>
 
   const signOut = async () => {
     if (authStore.user) {
+      authStore.setUser(false)
       await signOutFromFirebase(auth)
       onSignOut()
     }
