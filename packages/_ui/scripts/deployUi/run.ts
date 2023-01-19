@@ -1,3 +1,3 @@
-import deployUi from "./deployUi.js";
-console.clear();
-deployUi();
+import deployUi from './deployUi.js'
+console.clear()
+deployUi()

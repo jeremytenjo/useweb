@@ -1,9 +1,9 @@
-import React from "react";
+import React from 'react'
 import MuiMenuItem, {
   type MenuItemProps as MuiMenuItemProps,
-} from "@mui/material/MenuItem";
+} from '@mui/material/MenuItem'
 
-export type MenuItemProps = MuiMenuItemProps;
+export type MenuItemProps = MuiMenuItemProps
 
 /**
  * [API](https://mui.com/material-ui/api/MenuItem/)
@@ -14,5 +14,5 @@ export type MenuItemProps = MuiMenuItemProps;
  * <MenuItem open={open} onClose={closeMenuItem}>Hello</MenuItem>
  */
 export default function MenuItem(props: MenuItemProps) {
-  return <MuiMenuItem {...props} />;
+  return <MuiMenuItem {...props} />
 }

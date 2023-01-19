@@ -1,12 +1,12 @@
 //https://storybook.js.org/docs/react/writing-docs/docs-page
-import React from "react";
-import PixelPerfect from "@useweb/pixel-perfect";
+import React from 'react'
+import PixelPerfect from '@useweb/pixel-perfect'
 
-import LogInComponent from "../LogIn";
+import LogInComponent from '../LogIn'
 
 export default {
-  title: "design/FigmaToCode/lib/components/LogIn",
-};
+  title: 'design/FigmaToCode/lib/components/LogIn',
+}
 
 export const Default = {
   render: () => {
@@ -18,12 +18,12 @@ export const Default = {
             {
               width: 0,
               // Design https://www.figma.com/file/RtKeMMXoXeIytVrKIFhD5z/Figma-To-Code?node-id=399%3A5724
-              url: "https://figma-alpha-api.s3.us-west-2.amazonaws.com/images/cc80d17c-d896-4c10-b4ce-4f4200f64740",
+              url: 'https://figma-alpha-api.s3.us-west-2.amazonaws.com/images/cc80d17c-d896-4c10-b4ce-4f4200f64740',
             },
           ]}
         />
         <LogInComponent />
       </>
-    );
+    )
   },
-};
+}

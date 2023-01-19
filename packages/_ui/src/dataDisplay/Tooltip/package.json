@@ -1,6 +1,5 @@
 {
-        "name": "@useweb/tooltip",
-        
+  "name": "@useweb/tooltip",
   "version": "1.0.0",
   "main": "./build/index.js",
   "author": "Jeremy Tenjo",
@@ -15,18 +14,17 @@
   },
   "peerDependencies": {
     "react": "18.2.0",
-"react-dom": "18.2.0",
-"@mui/material": "5.10.1",
-"@emotion/react": "11.10.5",
-"@emotion/styled": "11.10.5"
+    "react-dom": "18.2.0",
+    "@mui/material": "5.10.1",
+    "@emotion/react": "11.10.5",
+    "@emotion/styled": "11.10.5"
   },
   "devDependencies": {
     "@useweb/compiler": "2.15.0",
     "react": "18.2.0",
-"react-dom": "18.2.0",
-"@mui/material": "5.10.1",
-"@emotion/react": "11.10.5",
-"@emotion/styled": "11.10.5"
+    "react-dom": "18.2.0",
+    "@mui/material": "5.10.1",
+    "@emotion/react": "11.10.5",
+    "@emotion/styled": "11.10.5"
   }
-      }
-      
+}

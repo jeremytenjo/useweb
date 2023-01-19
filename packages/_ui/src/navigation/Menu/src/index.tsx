@@ -1,7 +1,7 @@
-import React from "react";
-import MuiMenu, { type MenuProps as MuiMenuProps } from "@mui/material/Menu";
+import React from 'react'
+import MuiMenu, { type MenuProps as MuiMenuProps } from '@mui/material/Menu'
 
-export type MenuProps = MuiMenuProps;
+export type MenuProps = MuiMenuProps
 
 /**
  * [API](https://mui.com/material-ui/api/Menu/)
@@ -12,5 +12,5 @@ export type MenuProps = MuiMenuProps;
  * <Menu open={open} onClose={closeMenu}>Hello</Menu>
  */
 export default function Menu(props: MenuProps) {
-  return <MuiMenu {...props} />;
+  return <MuiMenu {...props} />
 }

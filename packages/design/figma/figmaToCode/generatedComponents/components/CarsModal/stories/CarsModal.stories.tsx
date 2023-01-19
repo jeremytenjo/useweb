@@ -1,12 +1,12 @@
 //https://storybook.js.org/docs/react/writing-docs/docs-page
-import React from "react";
-import PixelPerfect from "@useweb/pixel-perfect";
+import React from 'react'
+import PixelPerfect from '@useweb/pixel-perfect'
 
-import CarsModalComponent from "../CarsModal";
+import CarsModalComponent from '../CarsModal'
 
 export default {
-  title: "design/FigmaToCode/lib/components/CarsModal",
-};
+  title: 'design/FigmaToCode/lib/components/CarsModal',
+}
 
 export const Default = {
   render: () => {
@@ -18,12 +18,12 @@ export const Default = {
             {
               width: 0,
               // Design https://www.figma.com/file/RtKeMMXoXeIytVrKIFhD5z/Figma-To-Code?node-id=607%3A363
-              url: "https://figma-alpha-api.s3.us-west-2.amazonaws.com/images/cc29c8c5-5998-46d4-837e-bd28d4f036be",
+              url: 'https://figma-alpha-api.s3.us-west-2.amazonaws.com/images/cc29c8c5-5998-46d4-837e-bd28d4f036be',
             },
           ]}
         />
         <CarsModalComponent />
       </>
-    );
+    )
   },
-};
+}

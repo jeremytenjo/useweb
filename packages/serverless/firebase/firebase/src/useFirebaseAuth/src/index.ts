@@ -1,5 +1,9 @@
-import { useMemo } from 'react'
-import { signOut as signOutFromFirebase, type Auth as AuthInterface } from 'firebase/auth'
+import { useEffect, useMemo } from 'react'
+import {
+  onAuthStateChanged,
+  signOut as signOutFromFirebase,
+  type Auth as AuthInterface,
+} from 'firebase/auth'
 import create from 'zustand'
 import useAsync from '@useweb/use-async'
 
@@ -38,6 +42,22 @@ export default function useFirebaseAuth<SignInFetcherReturn, SignInFetcherProps>
   onSignOut = () => null,
 }: UseFirebaseAuthProps<SignInFetcherReturn, SignInFetcherProps>) {
   const authStore = useAuthStore()
+
+  // useEffect(() => {
+  //   if (auth) {
+  //     const cleanOnAuthStateChanged = onAuthStateChanged(auth, (user) => {
+  //       // onAuthChange({ authState: user })
+  //       if (user) authStore.setUser(user)
+  //       else {
+  //         authStore.setUser(false)
+  //       }
+  //     })
+
+  //     return () => {
+  //       cleanOnAuthStateChanged()
+  //     }
+  //   }
+  // }, [])
 
   const signIn = useAsync({
     fn: signInFetcher,

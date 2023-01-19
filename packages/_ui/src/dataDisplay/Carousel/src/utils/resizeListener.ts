@@ -1,8 +1,8 @@
 import debounce from 'lodash.debounce'
 const HANDLER_NAME_SPACE = '__react-grid-carousle-resize-handler'
 
-const handleResize = debounce(e => {
-  Object.values(window[HANDLER_NAME_SPACE]).forEach(handler => {
+const handleResize = debounce((e) => {
+  Object.values(window[HANDLER_NAME_SPACE]).forEach((handler) => {
     if (typeof handler === 'function') {
       handler(e)
     }
@@ -26,7 +26,7 @@ export const addResizeHandler = (key, handler) => {
   window[HANDLER_NAME_SPACE][key] = handler
 }
 
-export const removeResizeHandler = key => {
+export const removeResizeHandler = (key) => {
   delete window[HANDLER_NAME_SPACE][key]
 
   if (!Object.keys(window[HANDLER_NAME_SPACE])) {
