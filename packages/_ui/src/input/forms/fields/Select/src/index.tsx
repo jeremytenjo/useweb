@@ -14,7 +14,7 @@ export type SelectProps = {
   options: OptionProps[]
   defaultValue?: string | number
   sx?: object
-  onChange?: (value: any) => any
+  onChange?: (props: { event: any; value: any }) => any
   muiSelectProps?: MuiSelectProps
 }
 
@@ -42,9 +42,9 @@ export default function Select({
           id={name}
           value={value}
           label={label}
-          onChange={(data) => {
-            onChange(data)
-            hookOnChange && hookOnChange(data)
+          onChange={(event) => {
+            onChange(event)
+            hookOnChange && hookOnChange({ event, value: event.target.value })
           }}
           sx={{ ...defaultSx, ...sx }}
           {...muiSelectProps}
