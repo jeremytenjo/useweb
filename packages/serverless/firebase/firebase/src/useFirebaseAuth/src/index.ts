@@ -11,7 +11,7 @@ import useAsync from '@useweb/use-async'
 type StoreTypes = {
   user: any
   setUser: (newValue: any) => void
-  isSigninIn: boolean
+  isSigningIn: boolean
   setIsSigninIn: (newValue: any) => void
   signingInError: boolean
   setSigningInError: (newValue: any) => void
@@ -20,8 +20,8 @@ type StoreTypes = {
 const useAuthStore = create<StoreTypes>((set) => ({
   user: undefined,
   setUser: (newValue) => set(() => ({ user: newValue })),
-  isSigninIn: false,
-  setIsSigninIn: (newValue) => set(() => ({ isSigninIn: newValue })),
+  isSigningIn: false,
+  setIsSigninIn: (newValue) => set(() => ({ isSigningIn: newValue })),
   signingInError: false,
   setSigningInError: (newValue) => set(() => ({ signingInError: newValue })),
 }))
@@ -118,9 +118,9 @@ export default function useFirebaseAuth<SignInFetcherReturn, SignInFetcherProps>
   return {
     user,
     isSignedIn: Boolean(authStore?.user?.uid),
-    signIn: Boolean(signIn.exec),
-    isSigninIn: Boolean(signIn.loading) || authStore.isSigninIn,
-    signingInError: Boolean(signIn.error) || authStore.signingInError,
+    signIn: signIn.exec,
+    isSigningIn: Boolean(signIn.loading) || Boolean(authStore.isSigningIn),
+    signingInError: signIn.error || authStore.signingInError,
     signOut,
     auth,
     setUser,
