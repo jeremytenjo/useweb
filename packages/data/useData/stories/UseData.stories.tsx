@@ -1,6 +1,7 @@
 import React from 'react'
 
 import useData, { type CreatorProps, type UpdaterProps, type RemoverProps } from '../src'
+import UseDataUi from '../../UseDataUi/src'
 
 import Docs from './UseData.docs'
 
@@ -137,3 +138,61 @@ const OtherComponent = () => {
 }
 
 export const Example = Template.bind({})
+
+const useCreators = () => {
+  const fetcher = async (payload: FetcherPayloadProps = { id: '' }) => {
+    console.log('fetcher payload', payload)
+
+    let data = [
+      {
+        id: 1,
+        name: 'jeremy',
+      },
+    ]
+
+    if (payload.id === 'execId') {
+      data = [{ id: 1, name: 'exec data' }]
+    }
+
+    return data
+  }
+  const creators = useData<DataSchema, FetcherPayloadProps>({
+    id: 'creators',
+    get: {
+      fetcher,
+      fetcherPayload: {
+        id: 'initailId',
+      },
+    },
+  })
+
+  return creators
+}
+
+const DynamicIdExample = () => {
+  const creators = useCreators()
+
+  return (
+    <UseDataUi
+      asyncFunctionVariable={creators}
+      data={(props) => {
+        return <div>data</div>
+      }}
+      emptyData={(props) => {
+        return <div>emptyData</div>
+      }}
+      loading={(props) => {
+        return <div>loading</div>
+      }}
+      error={(props) => {
+        return <div>error</div>
+      }}
+    />
+  )
+}
+
+export const DynamicId = {
+  render: () => {
+    return <DynamicIdExample />
+  },
+}

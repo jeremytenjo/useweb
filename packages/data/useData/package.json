@@ -23,8 +23,8 @@
   "dependencies": {
     "@useweb/array-db": "^1.0.0",
     "@useweb/use-async": "^7.0.1",
-    "swr": "^1.1.2",
-    "ts-toolbelt": "^9.6.0",
-    "@useweb/use-local-storage": "2.3.2"
+    "@useweb/use-local-storage": "2.3.2",
+    "swr": "^1.2.2",
+    "ts-toolbelt": "^9.6.0"
   }
 }
