@@ -1,4 +1,5 @@
 import React from 'react'
+import create from 'zustand'
 
 import useData, { type CreatorProps, type UpdaterProps, type RemoverProps } from '../src'
 import UseDataUi from '../../UseDataUi/src'
@@ -139,29 +140,39 @@ const OtherComponent = () => {
 
 export const Example = Template.bind({})
 
-const useCreators = () => {
-  const fetcher = async (payload: FetcherPayloadProps = { id: '' }) => {
-    console.log('fetcher payload', payload)
+// Dynamic ID example
 
-    let data = [
+type UseNameStoreProps = {
+  category: string
+  setcategory: (props: { value: string }) => any
+}
+
+const useCreatorStore = create<UseNameStoreProps>((set) => ({
+  category: '1',
+  setcategory: ({ value }) => set(() => ({ category: value })),
+}))
+
+type FetcherPayloadPropsDynamiId = {
+  category: string
+}
+
+const useCreators = () => {
+  const fetcher = async (payload: FetcherPayloadPropsDynamiId = { category: '' }) => {
+    return [
       {
-        id: 1,
-        name: 'jeremy',
+        category: payload.category,
       },
     ]
-
-    if (payload.id === 'execId') {
-      data = [{ id: 1, name: 'exec data' }]
-    }
-
-    return data
   }
-  const creators = useData<DataSchema, FetcherPayloadProps>({
-    id: 'creators',
+
+  const creatorStore = useCreatorStore()
+
+  const creators = useData<FetcherPayloadPropsDynamiId, FetcherPayloadPropsDynamiId>({
+    id: `creatorsList/${creatorStore.category}`,
     get: {
       fetcher,
       fetcherPayload: {
-        id: 'initailId',
+        category: creatorStore.category,
       },
     },
   })
@@ -170,24 +181,39 @@ const useCreators = () => {
 }
 
 const DynamicIdExample = () => {
+  const creatorStore = useCreatorStore()
   const creators = useCreators()
 
   return (
-    <UseDataUi
-      asyncFunctionVariable={creators}
-      data={(props) => {
-        return <div>data</div>
-      }}
-      emptyData={(props) => {
-        return <div>emptyData</div>
-      }}
-      loading={(props) => {
-        return <div>loading</div>
-      }}
-      error={(props) => {
-        return <div>error</div>
-      }}
-    />
+    <>
+      <select
+        onChange={(p) => {
+          creatorStore.setcategory({ value: p.target.value })
+        }}
+      >
+        <option value={'1'}>hola 1</option>
+        <option value={'2'}>hola 2</option>
+        <option value={'3'}>hola 3</option>
+        <option value={'4'}>hola 4</option>
+        <option value={'5'}>hola 5</option>
+      </select>
+
+      <UseDataUi
+        asyncFunctionVariable={creators}
+        data={(props) => {
+          return <div>{JSON.stringify(props)}</div>
+        }}
+        emptyData={() => {
+          return <div>emptyData</div>
+        }}
+        loading={() => {
+          return <div>loading</div>
+        }}
+        error={() => {
+          return <div>error</div>
+        }}
+      />
+    </>
   )
 }
 
