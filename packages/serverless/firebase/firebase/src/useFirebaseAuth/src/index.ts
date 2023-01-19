@@ -11,11 +11,19 @@ import useAsync from '@useweb/use-async'
 type StoreTypes = {
   user: any
   setUser: (newValue: any) => void
+  isSigninIn: boolean
+  setIsSigninIn: (newValue: any) => void
+  signingInError: boolean
+  setSigningInError: (newValue: any) => void
 }
 
 const useAuthStore = create<StoreTypes>((set) => ({
   user: undefined,
   setUser: (newValue) => set(() => ({ user: newValue })),
+  isSigninIn: false,
+  setIsSigninIn: (newValue) => set(() => ({ isSigninIn: newValue })),
+  signingInError: false,
+  setSigningInError: (newValue) => set(() => ({ signingInError: newValue })),
 }))
 
 export type UseFirebaseAuthProps<SignInFetcherReturn, SignInFetcherProps> = {
@@ -48,15 +56,24 @@ export default function useFirebaseAuth<SignInFetcherReturn, SignInFetcherProps>
     if (auth) {
       const cleanOnAuthStateChanged = onAuthStateChanged(auth, async (user) => {
         if (authStore.user === undefined && Boolean(user?.uid)) {
-          const db = getFirestore()
-          const docRef = doc(db, 'users', user?.uid as string)
-          const docSnap = await getDoc(docRef)
+          try {
+            authStore.setIsSigninIn(true)
+            const db = getFirestore()
+            const docRef = doc(db, 'users', user?.uid as string)
+            const docSnap = await getDoc(docRef)
 
-          if (docSnap.exists()) {
-            const user: SignInFetcherReturn = docSnap.data() as SignInFetcherReturn
-            authStore.setUser(user)
-          } else {
-            throw new Error(`User was not found in users collection`)
+            if (docSnap.exists()) {
+              const user: SignInFetcherReturn = docSnap.data() as SignInFetcherReturn
+              authStore.setUser(user)
+            } else {
+              authStore.setUser(false)
+              throw new Error(`User was not found in users collection`)
+            }
+          } catch (error) {
+            authStore.setSigningInError(error)
+            throw new Error(error)
+          } finally {
+            authStore.setIsSigninIn(false)
           }
         }
       })
@@ -101,7 +118,9 @@ export default function useFirebaseAuth<SignInFetcherReturn, SignInFetcherProps>
   return {
     user,
     isSignedIn: Boolean(authStore?.user?.uid),
-    signIn,
+    signIn: Boolean(signIn.exec),
+    isSigninIn: Boolean(signIn.loading) || authStore.isSigninIn,
+    signingInError: Boolean(signIn.error) || authStore.signingInError,
     signOut,
     auth,
     setUser,
