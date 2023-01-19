@@ -4,6 +4,7 @@ import {
   signOut as signOutFromFirebase,
   type Auth as AuthInterface,
 } from 'firebase/auth'
+import { doc, getDoc, getFirestore } from 'firebase/firestore'
 import create from 'zustand'
 import useAsync from '@useweb/use-async'
 
@@ -13,7 +14,7 @@ type StoreTypes = {
 }
 
 const useAuthStore = create<StoreTypes>((set) => ({
-  user: null,
+  user: undefined,
   setUser: (newValue) => set(() => ({ user: newValue })),
 }))
 
@@ -43,21 +44,28 @@ export default function useFirebaseAuth<SignInFetcherReturn, SignInFetcherProps>
 }: UseFirebaseAuthProps<SignInFetcherReturn, SignInFetcherProps>) {
   const authStore = useAuthStore()
 
-  // useEffect(() => {
-  //   if (auth) {
-  //     const cleanOnAuthStateChanged = onAuthStateChanged(auth, (user) => {
-  //       // onAuthChange({ authState: user })
-  //       if (user) authStore.setUser(user)
-  //       else {
-  //         authStore.setUser(false)
-  //       }
-  //     })
+  useEffect(() => {
+    if (auth) {
+      const cleanOnAuthStateChanged = onAuthStateChanged(auth, async (user) => {
+        if (authStore.user === undefined && Boolean(user?.uid)) {
+          const db = getFirestore()
+          const docRef = doc(db, 'users', user?.uid as string)
+          const docSnap = await getDoc(docRef)
 
-  //     return () => {
-  //       cleanOnAuthStateChanged()
-  //     }
-  //   }
-  // }, [])
+          if (docSnap.exists()) {
+            const user: SignInFetcherReturn = docSnap.data() as SignInFetcherReturn
+            authStore.setUser(user)
+          } else {
+            throw new Error(`User was not found in users collection`)
+          }
+        }
+      })
+
+      return () => {
+        cleanOnAuthStateChanged()
+      }
+    }
+  }, [])
 
   const signIn = useAsync({
     fn: signInFetcher,
