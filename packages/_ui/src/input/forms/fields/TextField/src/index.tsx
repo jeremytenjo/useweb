@@ -179,7 +179,7 @@ export default function TextField(defaultProps: TextFieldProps) {
           </IconButton>
         )}
 
-        {props.type === 'password' && (
+        {props.type === 'password' && Boolean(value) && (
           <Text
             onClick={() => {
               setShowToggle((s) => !s)
