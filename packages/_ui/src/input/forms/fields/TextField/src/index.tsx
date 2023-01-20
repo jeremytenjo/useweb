@@ -1,4 +1,4 @@
-import React, { type ReactElement, useRef } from 'react'
+import React, { type ReactElement, useRef, useState } from 'react'
 import Box, { type BoxProps } from '@mui/material/Box'
 import IconButton from '@mui/material/IconButton'
 import { useFormContext, type RegisterOptions } from 'react-hook-form'
@@ -33,6 +33,7 @@ export type TextFieldProps = {
  */
 export default function TextField(defaultProps: TextFieldProps) {
   const inputRef = useRef<any>(null)
+  const [showToggle, setShowToggle] = useState(false)
 
   const { props, themeStyleOverrides } = useComponentUiTheme<TextFieldProps>({
     defaultProps,
@@ -129,7 +130,7 @@ export default function TextField(defaultProps: TextFieldProps) {
             ref(e)
             inputRef.current = e
           }}
-          type={props.type}
+          type={props.type !== 'password' ? props.type : showToggle ? 'text' : 'password'}
           sx={{
             outline: 'none',
             border: 'none',
@@ -176,6 +177,22 @@ export default function TextField(defaultProps: TextFieldProps) {
               </svg>
             )}
           </IconButton>
+        )}
+
+        {props.type === 'password' && (
+          <Text
+            onClick={() => {
+              setShowToggle((s) => !s)
+            }}
+            text={showToggle ? 'Hide' : 'Show'}
+            className='textfield_toggle_button'
+            sx={{
+              fontWeight: '500',
+              cursor: 'pointer',
+              userSelect: 'none',
+              width: '41px',
+            }}
+          />
         )}
       </Box>
 

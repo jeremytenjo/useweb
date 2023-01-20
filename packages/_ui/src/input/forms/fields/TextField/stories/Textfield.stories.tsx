@@ -80,6 +80,16 @@ export const Label = {
   args: LabelArgs,
 }
 
+const PasswordArgs: TextFieldProps = {
+  name: 'withpass',
+  type: 'password',
+}
+
+export const Password = {
+  ...Default,
+  args: PasswordArgs,
+}
+
 // export const Variant = {
 //  ...Default,
 //  args: variantArgs
