@@ -233,11 +233,10 @@ export default function Carousel({
         className='carousel_rail_wrapper'
         ref={railWrapperRef}
         sx={{
-          overflow: 'hidden',
+          overflow: 'auto',
           m: showDots ? '0 20px 15px 20px' : '0 20px',
           '@media screen and (max-width: 767px)': {
             scrollSnapType: { sm: scrollSnap ? 'x mandatory' : '' },
-            overflowX: 'auto',
             margin: '0',
             scrollbarWidth: 'none',
             '&::-webkit-scrollbar': { display: 'none' },
