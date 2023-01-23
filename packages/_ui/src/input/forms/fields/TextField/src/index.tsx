@@ -65,6 +65,7 @@ export default function TextField(defaultProps: TextFieldProps) {
   const clearInput = () => {
     setValue(props.name, '', { shouldValidate: true })
     inputRef.current && inputRef.current.focus()
+    props?.onChange && props.onChange({ value: '' })
     props?.onInputClear && props.onInputClear()
   }
 
