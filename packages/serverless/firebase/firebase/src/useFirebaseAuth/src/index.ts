@@ -65,6 +65,7 @@ export default function useFirebaseAuth<SignInFetcherReturn, SignInFetcherProps>
             if (docSnap.exists()) {
               const user: SignInFetcherReturn = docSnap.data() as SignInFetcherReturn
               authStore.setUser(user)
+              onSignIn && onSignIn({ result: user })
             } else {
               authStore.setUser(false)
               throw new Error(`User was not found in users collection`)
