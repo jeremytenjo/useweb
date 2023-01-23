@@ -4,7 +4,7 @@ import { useComponentUiTheme } from '@useweb/ui-theme'
 
 type FileProps = File | File[] | undefined
 
-export type InputFileProps = {
+export type FileInputProps = {
   onFileInput: ({ file }: { file: FileProps }) => any
   label?: string
   sx?: ButtonProps['sx']
@@ -12,10 +12,10 @@ export type InputFileProps = {
   buttonProps?: ButtonProps
 }
 
-export default function InputFile(defaultProps: InputFileProps) {
-  const { props, themeStyleOverrides } = useComponentUiTheme<InputFileProps>({
+export default function FileInput(defaultProps: FileInputProps) {
+  const { props, themeStyleOverrides } = useComponentUiTheme<FileInputProps>({
     defaultProps,
-    componentName: 'InputFile',
+    componentName: 'FileInput',
   })
 
   const onFileInput = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -30,7 +30,7 @@ export default function InputFile(defaultProps: InputFileProps) {
 
   return (
     <Button
-      data-id='InputFile'
+      data-id='FileInput'
       component='label'
       variant='contained'
       sx={{
@@ -39,7 +39,7 @@ export default function InputFile(defaultProps: InputFileProps) {
         ...(props.sx || {}),
       }}
       {...((props.buttonProps as any) || {})}
-      name='InputFile'
+      name='FileInput'
     >
       {props.label || 'Input File'}
       <input

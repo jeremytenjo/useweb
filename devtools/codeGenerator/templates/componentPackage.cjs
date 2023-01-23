@@ -32,6 +32,16 @@ const template = {
     }`
       },
     },
+    {
+      path: () => '.npmrc',
+      template: () => {
+        return `legacy-peer-deps = true
+engine-strict = true
+save-exact = true
+fund=false
+audit=false`
+      },
+    },
     getReadme(),
     getNpmrc(),
   ],
