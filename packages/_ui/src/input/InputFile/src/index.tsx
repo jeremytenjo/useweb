@@ -27,6 +27,7 @@ export default function InputFile(defaultProps: InputFileProps) {
       props.onFileInput({ file })
     }
   }
+
   return (
     <Button
       data-id='InputFile'
