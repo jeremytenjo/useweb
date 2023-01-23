@@ -1,11 +1,11 @@
-import React, { forwardRef, useEffect, ForwardedRef } from 'react'
+import React, { forwardRef, useEffect } from 'react'
 import Box from '@mui/material/Box'
 // http://localhost:6006/?path=/story/api-tiktok-watermark-remover--test
 import { FormProvider, useForm, useFormContext } from 'react-hook-form'
 
-export type FormProps<FormValues = any> = {
+export type FormProps = {
   children: any
-  onSubmit: (data: FormValues) => any
+  onSubmit: (data: any) => any
   defaultValues?: object
   sx?: object
   resetOnSubmission?: boolean
@@ -18,23 +18,35 @@ export type FormProps<FormValues = any> = {
  * @example
  * <Form onSubmit={onSubmit}></Form>
  */
-function Form<FormValues>(props: FormProps<FormValues>, ref: ForwardedRef<HTMLElement>) {
-  const methods = useForm({ defaultValues: props.defaultValues || {} })
+const Form = forwardRef(
+  (
+    {
+      children,
+      onSubmit,
+      defaultValues = {},
+      sx = {},
+      resetOnSubmission,
+      onChange,
+    }: FormProps,
+    ref,
+  ) => {
+    const methods = useForm({ defaultValues })
 
-  return (
-    <FormProvider {...methods}>
-      <FormElement
-        ref={ref}
-        onSubmit={props.onSubmit}
-        sx={props.sx || {}}
-        resetOnSubmission={props.resetOnSubmission}
-        onChange={props.onChange && props.onChange}
-      >
-        {props.children}
-      </FormElement>
-    </FormProvider>
-  )
-}
+    return (
+      <FormProvider {...methods}>
+        <FormElement
+          onSubmit={onSubmit}
+          ref={ref}
+          sx={sx}
+          resetOnSubmission={resetOnSubmission}
+          onChange={onChange}
+        >
+          {children}
+        </FormElement>
+      </FormProvider>
+    )
+  },
+)
 
 const FormElement = forwardRef((props: FormProps, ref) => {
   const { handleSubmit, register, reset, watch } = useFormContext()
@@ -79,4 +91,4 @@ const FormElement = forwardRef((props: FormProps, ref) => {
   )
 })
 
-export default forwardRef(Form)
+export default Form
