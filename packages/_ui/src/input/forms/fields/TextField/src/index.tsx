@@ -25,6 +25,7 @@ export type TextFieldProps = {
   label?: ReactElement
   labelWrapperSx?: BoxProps['sx']
   multine?: boolean
+  forcedErrorMessage?: string
 }
 
 /**
@@ -54,6 +55,12 @@ export default function TextField(defaultProps: TextFieldProps) {
   })
   const value = watch(props.name)
   const error = errors[props.name]
+  const showError = (error && Boolean(error?.message)) || props.forcedErrorMessage
+  const errorMessage = !error?.message
+    ? props.forcedErrorMessage
+    : error?.message instanceof Error
+    ? String(error?.message).replace(/"/g, '')
+    : JSON.stringify(error?.message).replace(/"/g, '')
 
   const clearInput = () => {
     setValue(props.name, '', { shouldValidate: true })
@@ -196,13 +203,9 @@ export default function TextField(defaultProps: TextFieldProps) {
         )}
       </Box>
 
-      {error && Boolean(error?.message) && (
+      {showError && (
         <Text
-          text={
-            error.message instanceof Error
-              ? String(error.message).replace(/"/g, '')
-              : JSON.stringify(error.message).replace(/"/g, '')
-          }
+          text={errorMessage}
           sx={{
             color: 'error.main',
             mt: 2,
