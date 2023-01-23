@@ -18,7 +18,7 @@ type StoreTypes = {
 }
 
 const useAuthStore = create<StoreTypes>((set) => ({
-  user: undefined,
+  user: false,
   setUser: (newValue) => set(() => ({ user: newValue })),
   isSigningIn: false,
   setIsSigninIn: (newValue) => set(() => ({ isSigningIn: newValue })),
@@ -55,7 +55,7 @@ export default function useFirebaseAuth<SignInFetcherReturn, SignInFetcherProps>
   useEffect(() => {
     if (auth) {
       const cleanOnAuthStateChanged = onAuthStateChanged(auth, async (user) => {
-        if (authStore.user === undefined && Boolean(user?.uid)) {
+        if (authStore.user === false && Boolean(user?.uid)) {
           try {
             authStore.setIsSigninIn(true)
             const db = getFirestore()
@@ -87,10 +87,6 @@ export default function useFirebaseAuth<SignInFetcherReturn, SignInFetcherProps>
 
   const signIn = useAsync({
     fn: signInFetcher,
-    onResult: (result: SignInFetcherReturn) => {
-      authStore.setUser(result)
-      onSignIn({ result })
-    },
     onLoading: (loading) => {
       onSignInLoading({ loading })
     },
