@@ -67,6 +67,7 @@ export default function useFirebaseAuth<SignInFetcherReturn, SignInFetcherProps>
               uid: user?.uid,
             })
             authStore.setUser(firestoreUser)
+            onSignIn({ result: firestoreUser })
           } catch (error) {
             authStore.setUser(false)
             authStore.setSigningInError(error)
