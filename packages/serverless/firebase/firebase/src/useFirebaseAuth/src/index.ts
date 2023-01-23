@@ -15,6 +15,8 @@ type StoreTypes = {
   setIsSigninIn: (newValue: any) => void
   signingInError: boolean
   setSigningInError: (newValue: any) => void
+  refetchingFirestoreUser: boolean
+  setFetchingFirestoreUser: (newValue: any) => void
 }
 
 const useAuthStore = create<StoreTypes>((set) => ({
@@ -24,6 +26,9 @@ const useAuthStore = create<StoreTypes>((set) => ({
   setIsSigninIn: (newValue) => set(() => ({ isSigningIn: newValue })),
   signingInError: false,
   setSigningInError: (newValue) => set(() => ({ signingInError: newValue })),
+  refetchingFirestoreUser: false,
+  setFetchingFirestoreUser: (newValue) =>
+    set(() => ({ refetchingFirestoreUser: newValue })),
 }))
 
 export type UseFirebaseAuthProps<SignInFetcherReturn, SignInFetcherProps> = {
@@ -58,19 +63,12 @@ export default function useFirebaseAuth<SignInFetcherReturn, SignInFetcherProps>
         if (authStore.user === false && Boolean(user?.uid)) {
           try {
             authStore.setIsSigninIn(true)
-            const db = getFirestore()
-            const docRef = doc(db, 'users', user?.uid as string)
-            const docSnap = await getDoc(docRef)
-
-            if (docSnap.exists()) {
-              const user: SignInFetcherReturn = docSnap.data() as SignInFetcherReturn
-              authStore.setUser(user)
-              onSignIn && onSignIn({ result: user })
-            } else {
-              authStore.setUser(false)
-              throw new Error(`User was not found in users collection`)
-            }
+            const firestoreUser = await getUserFromFirestore<SignInFetcherReturn>({
+              uid: user?.uid,
+            })
+            authStore.setUser(firestoreUser)
           } catch (error) {
+            authStore.setUser(false)
             authStore.setSigningInError(error)
             throw new Error(error)
           } finally {
@@ -84,6 +82,26 @@ export default function useFirebaseAuth<SignInFetcherReturn, SignInFetcherProps>
       }
     }
   }, [])
+
+  const refetchFirestoreUser = async () => {
+    try {
+      authStore.setFetchingFirestoreUser(true)
+      if (authStore?.user?.uid) {
+        const firestoreUser = await getUserFromFirestore<SignInFetcherReturn>({
+          uid: authStore.user.uid,
+        })
+        authStore.setUser(firestoreUser)
+      } else {
+        throw new Error(
+          'Failed to fetch user from collection becuase client user is not signed in',
+        )
+      }
+    } catch (error) {
+      throw new Error(error)
+    } finally {
+      authStore.setFetchingFirestoreUser(false)
+    }
+  }
 
   const signIn = useAsync({
     fn: signInFetcher,
@@ -121,7 +139,24 @@ export default function useFirebaseAuth<SignInFetcherReturn, SignInFetcherProps>
     signOut,
     auth,
     setUser,
+    refetchFirestoreUser,
+    refetchingFirestoreUser: authStore.refetchingFirestoreUser,
   }
 }
 
 export type UseFirebaseAuthReturn = ReturnType<typeof useFirebaseAuth>
+
+export async function getUserFromFirestore<UserSchema>({ uid }) {
+  if (!uid) throw new Error('Missing uid')
+
+  const db = getFirestore()
+  const docRef = doc(db, 'users', uid as string)
+  const docSnap = await getDoc(docRef)
+
+  if (docSnap.exists()) {
+    const firestoreUser: UserSchema = docSnap.data() as UserSchema
+    return firestoreUser
+  } else {
+    throw new Error(`User was not found in users collection`)
+  }
+}
