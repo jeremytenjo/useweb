@@ -6,6 +6,7 @@ const muiComponents = [
   'Box', 
   'Carousel', 
   'Chip', 
+  'ChipSelector', 
   'Divider', 
   'Image', 
   'List', 
