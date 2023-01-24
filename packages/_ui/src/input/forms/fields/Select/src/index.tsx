@@ -41,6 +41,7 @@ export default function Select({
         <MuiSelect
           ref={ref}
           labelId={`select_${name}`}
+          data-id={`select_${name}`}
           id={name}
           value={value}
           label={label}
