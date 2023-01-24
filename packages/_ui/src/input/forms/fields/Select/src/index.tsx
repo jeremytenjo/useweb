@@ -10,8 +10,8 @@ export type OptionProps = {
 
 export type SelectProps = {
   name: string
-  label: string
-  options: OptionProps[]
+  label?: string
+  options?: OptionProps[]
   defaultValue?: string | number
   sx?: object
   onChange?: (props: { event: any; value: any }) => any
