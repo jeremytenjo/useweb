@@ -162,7 +162,7 @@ export default function TextField(defaultProps: TextFieldProps) {
         ) : (
           <IconButton
             name='TextField reset button'
-            aria-label='reset'
+            aria-label={`${props.name} reset`}
             onClick={clearInput}
             sx={{
               visibility: !!value ? 'visible' : 'hidden',
