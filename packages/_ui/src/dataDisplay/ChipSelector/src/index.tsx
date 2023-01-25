@@ -1,8 +1,8 @@
 import React from 'react'
-import Chip from '@useweb/ui/Chip'
+import Chip, { type ChipProps } from '@useweb/ui/Chip'
 import Box from '@useweb/ui/Box'
 import Select, { type SelectProps } from '@useweb/ui/Select'
-import OutlinedInput from '@mui/material/OutlinedInput'
+import OutlinedInput, { type OutlinedInputProps } from '@mui/material/OutlinedInput'
 import MenuItem from '@useweb/ui/MenuItem'
 import { useComponentUiTheme } from '@useweb/ui-theme'
 
@@ -19,6 +19,8 @@ export type ChipSelectorProps = {
   defaultValues?: OptionsProps
   options?: OptionsProps
   sx?: SelectProps['sx']
+  inputProps?: OutlinedInputProps
+  chipProps?: ChipProps
 }
 
 /**
@@ -60,7 +62,13 @@ export default function ChipSelector(defaultProps: ChipSelectorProps) {
       muiSelectProps={{
         multiple: true,
         value: selectValues,
-        input: <OutlinedInput id='select-multiple-chip' label='Chip' />,
+        input: (
+          <OutlinedInput
+            id='select-multiple-chip'
+            label='Chip'
+            {...(props.inputProps || {})}
+          />
+        ),
         renderValue: (selected: any) => {
           return (
             <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 0.5 }}>
@@ -69,6 +77,7 @@ export default function ChipSelector(defaultProps: ChipSelectorProps) {
                   <Chip
                     key={value}
                     label={options?.find((d) => d.value === value)?.label}
+                    {...(props.chipProps || {})}
                   />
                 )
               })}
