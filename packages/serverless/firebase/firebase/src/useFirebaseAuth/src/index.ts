@@ -17,6 +17,8 @@ type StoreTypes = {
   setSigningInError: (newValue: any) => void
   refetchingFirestoreUser: boolean
   setFetchingFirestoreUser: (newValue: any) => void
+  hasCheckedAuth: boolean
+  setHasCheckedAuth: (newValue: any) => void
 }
 
 const useAuthStore = create<StoreTypes>((set) => ({
@@ -29,6 +31,8 @@ const useAuthStore = create<StoreTypes>((set) => ({
   refetchingFirestoreUser: false,
   setFetchingFirestoreUser: (newValue) =>
     set(() => ({ refetchingFirestoreUser: newValue })),
+  hasCheckedAuth: false,
+  setHasCheckedAuth: (newValue) => set(() => ({ user: newValue })),
 }))
 
 export type UseFirebaseAuthProps<SignInFetcherReturn, SignInFetcherProps> = {
@@ -74,6 +78,7 @@ export default function useFirebaseAuth<SignInFetcherReturn, SignInFetcherProps>
             throw new Error(error)
           } finally {
             authStore.setIsSigninIn(false)
+            authStore.setHasCheckedAuth(true)
           }
         }
       })
@@ -142,6 +147,7 @@ export default function useFirebaseAuth<SignInFetcherReturn, SignInFetcherProps>
     setUser,
     refetchFirestoreUser,
     refetchingFirestoreUser: authStore.refetchingFirestoreUser,
+    hasCheckedAuth: authStore.hasCheckedAuth,
   }
 }
 
