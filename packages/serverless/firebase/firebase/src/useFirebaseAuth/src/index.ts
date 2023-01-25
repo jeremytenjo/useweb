@@ -32,7 +32,7 @@ const useAuthStore = create<StoreTypes>((set) => ({
   setFetchingFirestoreUser: (newValue) =>
     set(() => ({ refetchingFirestoreUser: newValue })),
   hasCheckedAuth: false,
-  setHasCheckedAuth: (newValue) => set(() => ({ user: newValue })),
+  setHasCheckedAuth: (newValue) => set(() => ({ hasCheckedAuth: newValue })),
 }))
 
 export type UseFirebaseAuthProps<SignInFetcherReturn, SignInFetcherProps> = {
@@ -64,6 +64,8 @@ export default function useFirebaseAuth<SignInFetcherReturn, SignInFetcherProps>
   useEffect(() => {
     if (auth) {
       const cleanOnAuthStateChanged = onAuthStateChanged(auth, async (user) => {
+        !authStore.hasCheckedAuth && authStore.setHasCheckedAuth(true)
+
         if (authStore.user === false && Boolean(user?.uid)) {
           try {
             authStore.setIsSigninIn(true)
@@ -78,7 +80,6 @@ export default function useFirebaseAuth<SignInFetcherReturn, SignInFetcherProps>
             throw new Error(error)
           } finally {
             authStore.setIsSigninIn(false)
-            authStore.setHasCheckedAuth(true)
           }
         }
       })
