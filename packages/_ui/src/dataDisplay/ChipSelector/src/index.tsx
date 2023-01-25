@@ -12,6 +12,8 @@ export type OptionsProps = {
 }[]
 
 export type ChipSelectorProps = {
+  name: string
+  placeholder?: string
   onChange?: (props: {
     selectedOptions: OptionsProps
     selectedOptionsValues: string[]
@@ -33,7 +35,11 @@ export default function ChipSelector(defaultProps: ChipSelectorProps) {
     componentName: 'ChipSelector',
   })
 
-  const { options = [] } = props
+  if (!props.name) {
+    throw new Error('ChipSelector missing name prop')
+  }
+
+  const { options = [], placeholder = props.name } = props
   const defaultValues =
     props.defaultValues?.map((d) => {
       return d.value
@@ -56,12 +62,14 @@ export default function ChipSelector(defaultProps: ChipSelectorProps) {
 
   return (
     <Select
-      name='categories'
-      label='categories'
+      name={props.name}
+      label={props.name}
       options={[]}
       muiSelectProps={{
+        displayEmpty: true,
         multiple: true,
         value: selectValues,
+        placeholder: placeholder,
         input: (
           <OutlinedInput
             id='select-multiple-chip'
@@ -70,6 +78,10 @@ export default function ChipSelector(defaultProps: ChipSelectorProps) {
           />
         ),
         renderValue: (selected: any) => {
+          if (selected.length === 0) {
+            return <span className='text-placeholder'>{placeholder}</span>
+          }
+
           return (
             <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 0.5 }}>
               {selected.map((value) => {
@@ -87,6 +99,8 @@ export default function ChipSelector(defaultProps: ChipSelectorProps) {
       }}
       onChange={handleChange}
       sx={{
+        width: ['100%'],
+        maxWidth: '400px',
         ...themeStyleOverrides,
         ...(props.sx || {}),
       }}
