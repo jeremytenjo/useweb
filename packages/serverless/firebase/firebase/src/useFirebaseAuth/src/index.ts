@@ -139,6 +139,9 @@ export default function useFirebaseAuth<SignInFetcherReturn, SignInFetcherProps>
 
   const isSignedIn = Boolean(authStore?.user?.uid)
   const isSigningIn = Boolean(signIn.loading) || Boolean(authStore.isSigningIn)
+  const isSignOutAfterInitialAuthAttempt = Boolean(
+    authStore.hasCheckedAuth && !isSigningIn && !isSignedIn,
+  )
 
   return {
     user,
@@ -151,9 +154,7 @@ export default function useFirebaseAuth<SignInFetcherReturn, SignInFetcherProps>
     setUser,
     refetchFirestoreUser,
     refetchingFirestoreUser: authStore.refetchingFirestoreUser,
-    isSignOutAfterInitialAuthAttempt: Boolean(
-      authStore.hasCheckedAuth && !isSigningIn && !isSignedIn,
-    ),
+    isSignOutAfterInitialAuthAttempt,
   }
 }
 
