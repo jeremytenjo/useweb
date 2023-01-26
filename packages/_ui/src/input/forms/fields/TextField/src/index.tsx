@@ -161,7 +161,7 @@ export default function TextField(defaultProps: TextFieldProps) {
           </Box>
         ) : (
           <IconButton
-            name='TextField reset button'
+            name={`${props.name} reset`}
             aria-label={`${props.name} reset`}
             onClick={clearInput}
             sx={{
