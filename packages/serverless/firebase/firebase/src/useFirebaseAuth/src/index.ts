@@ -73,6 +73,8 @@ export default function useFirebaseAuth<SignInFetcherReturn, SignInFetcherProps>
               uid: user?.uid,
             })
             authStore.setUser(firestoreUser)
+            if (!firestoreUser) throw new Error(`User was not found in users collection`)
+
             onSignIn({ result: firestoreUser })
           } catch (error) {
             authStore.setUser(false)
@@ -160,7 +162,7 @@ export default function useFirebaseAuth<SignInFetcherReturn, SignInFetcherProps>
 
 export type UseFirebaseAuthReturn = ReturnType<typeof useFirebaseAuth>
 
-export async function getUserFromFirestore<UserSchema>({ uid }) {
+export async function getUserFromFirestore<UserSchema>({ uid, supressError = false }) {
   if (!uid) throw new Error('Missing uid')
 
   const db = getFirestore()
@@ -171,6 +173,10 @@ export async function getUserFromFirestore<UserSchema>({ uid }) {
     const firestoreUser: UserSchema = docSnap.data() as UserSchema
     return firestoreUser
   } else {
-    throw new Error(`User was not found in users collection`)
+    if (!supressError) {
+      throw new Error(`User was not found in users collection`)
+    } else {
+      return false
+    }
   }
 }
