@@ -3,8 +3,9 @@ import {
   onAuthStateChanged,
   signOut as signOutFromFirebase,
   type Auth as AuthInterface,
+  type User,
 } from 'firebase/auth'
-import { doc, getDoc, getFirestore } from 'firebase/firestore'
+import { doc, getDoc, getFirestore, setDoc } from 'firebase/firestore'
 import create from 'zustand'
 import useAsync from '@useweb/use-async'
 
@@ -39,13 +40,18 @@ export const vanillaAuthStore = useAuthStore<any>
 
 export type UseFirebaseAuthProps<UserSchema, SignInFetcherProps> = {
   auth: AuthInterface
-  signInFetcher: (
-    props: SignInFetcherProps,
-  ) => void | Promise<void>
+  signInFetcher: (props: SignInFetcherProps) => void | Promise<void>
   onSignIn?: (props: { result: UserSchema }) => any
   onSignInLoading?: (props: { loading: boolean }) => any
   onSignInError?: (props: { error: any }) => any
   onSignOut?: () => any
+  newUserFirestoreDefaultData: (props: { createdAuthUser: User }) =>
+    | {
+        newFirestoreDefaultUserData: UserSchema
+      }
+    | Promise<{
+        newFirestoreDefaultUserData: UserSchema
+      }>
 }
 
 /**
@@ -60,6 +66,7 @@ export default function useFirebaseAuth<UserSchema, SignInFetcherProps>({
   onSignInLoading = () => null,
   onSignInError = () => null,
   onSignOut = () => null,
+  newUserFirestoreDefaultData,
 }: UseFirebaseAuthProps<UserSchema, SignInFetcherProps>) {
   const authStore = useAuthStore()
 
@@ -72,13 +79,35 @@ export default function useFirebaseAuth<UserSchema, SignInFetcherProps>({
         if (authStore.user === false && Boolean(user?.uid)) {
           try {
             authStore.setIsSigninIn(true)
+            let signedInUser: any = false
+
             const firestoreUser = await getUserFromFirestore<UserSchema>({
               uid: user?.uid,
+              supressError: true,
             })
-            authStore.setUser(firestoreUser)
-            if (!firestoreUser) throw new Error(`User was not found in users collection`)
 
-            onSignIn({ result: firestoreUser })
+            if (firestoreUser) {
+              signedInUser = firestoreUser
+            }
+            // is new user, eg google sign in buttono crees new auth users if non extis,usethis to update firesore users withh deafutdta
+            else {
+              const { newFirestoreDefaultUserData } = await newUserFirestoreDefaultData({
+                createdAuthUser: user as any,
+              })
+
+              await addUserToFirestore({
+                userData: newFirestoreDefaultUserData,
+              })
+
+              if (!newFirestoreDefaultUserData)
+                throw new Error(
+                  'Missing newFirestoreDefaultUserData return newUserFirestoreDefaultData',
+                )
+              signedInUser = newFirestoreDefaultUserData
+            }
+
+            authStore.setUser(signedInUser)
+            onSignIn({ result: signedInUser })
           } catch (error) {
             authStore.setUser(false)
             authStore.setSigningInError(error)
@@ -140,8 +169,8 @@ export default function useFirebaseAuth<UserSchema, SignInFetcherProps>({
 
   const getIsSignedIn = () => {
     // this ensures that it always return the latest user
-   const isSignedIn = Boolean(vanillaAuthStore.getState().user)
-   return isSignedIn
+    const isSignedIn = Boolean(vanillaAuthStore.getState().user)
+    return isSignedIn
   }
 
   const user: UserSchema = useMemo(() => {
@@ -187,4 +216,22 @@ export async function getUserFromFirestore<UserSchema>({ uid, supressError = fal
       return false
     }
   }
+}
+
+type AddUserToFirestoreProps<UserSchema> = {
+  userData: UserSchema
+}
+async function addUserToFirestore<UserSchema>(
+  props: AddUserToFirestoreProps<UserSchema>,
+) {
+  const db = getFirestore()
+  const { uid } = props.userData as any
+
+  if (!uid) {
+    throw new Error(
+      'addUserToFirestore missing uid, likely newFirestoreDefaultUserData is missind uid',
+    )
+  }
+
+  await setDoc(doc(db, 'users', uid), props.userData as any)
 }
