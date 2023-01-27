@@ -49,6 +49,14 @@ const Template = () => {
         onChange={(props) => console.log(props)}
       >
         <TextField name='test-textfield' />
+        <TextField name='test-textfield1' />
+        <TextField name='test-textfield2' />
+        <TextField
+          name='test-textfield3'
+          inputProps={{
+            defaultValue: 'hello default',
+          }}
+        />
         <Textarea name='test-Textarea' />
         <Select label='Season' name='selected_season' options={options} />
         <Button type='submit'>Submit</Button>
