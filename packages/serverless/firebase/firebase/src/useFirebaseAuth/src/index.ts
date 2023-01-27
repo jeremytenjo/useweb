@@ -41,7 +41,7 @@ export type UseFirebaseAuthProps<SignInFetcherReturn, SignInFetcherProps> = {
   auth: AuthInterface
   signInFetcher: (
     props: SignInFetcherProps,
-  ) => SignInFetcherReturn | Promise<SignInFetcherReturn>
+  ) => void | Promise<void>
   onSignIn?: (props: { result: SignInFetcherReturn }) => any
   onSignInLoading?: (props: { loading: boolean }) => any
   onSignInError?: (props: { error: any }) => any
@@ -68,6 +68,7 @@ export default function useFirebaseAuth<SignInFetcherReturn, SignInFetcherProps>
       const cleanOnAuthStateChanged = onAuthStateChanged(auth, async (user) => {
         !authStore.hasCheckedAuth && authStore.setHasCheckedAuth(true)
 
+        // if signing in, fetch user from users firestore collection
         if (authStore.user === false && Boolean(user?.uid)) {
           try {
             authStore.setIsSigninIn(true)
