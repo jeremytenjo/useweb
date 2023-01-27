@@ -218,11 +218,11 @@ export async function getUserFromFirestore<UserSchema>({ uid, supressError = fal
   }
 }
 
-type AddUserToFirestoreProps<UserSchema> = {
+export type AddUserToFirestoreProps<UserSchema> = {
   userData: UserSchema
 }
 
-async function addUserToFirestore<UserSchema>(
+export async function addUserToFirestore<UserSchema>(
   props: AddUserToFirestoreProps<UserSchema>,
 ) {
   const db = getFirestore()
