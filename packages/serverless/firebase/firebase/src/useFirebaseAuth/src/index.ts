@@ -137,19 +137,24 @@ export default function useFirebaseAuth<SignInFetcherReturn, SignInFetcherProps>
     onSignIn({ result: newUser })
   }
 
+  const getIsSignedIn = () => {
+    // this ensures that it always return the latest user
+   const isSignedIn = Boolean(vanillaAuthStore.getState().user)
+   return isSignedIn
+  }
+
   const user: SignInFetcherReturn = useMemo(() => {
     return authStore?.user
   }, [authStore?.user])
 
-  const isSignedIn = Boolean(authStore?.user?.uid)
   const isSigningIn = Boolean(signIn.loading) || Boolean(authStore.isSigningIn)
   const isSignOutAfterInitialAuthAttempt = Boolean(
-    authStore.hasCheckedAuth && !isSigningIn && !isSignedIn,
+    authStore.hasCheckedAuth && !isSigningIn && !authStore.user,
   )
 
   return {
     user,
-    isSignedIn,
+    getIsSignedIn,
     signIn: signIn.exec,
     isSigningIn,
     signingInError: signIn.error || authStore.signingInError,
