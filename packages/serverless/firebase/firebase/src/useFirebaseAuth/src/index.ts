@@ -37,12 +37,12 @@ const useAuthStore = create<StoreTypes>((set) => ({
 
 export const vanillaAuthStore = useAuthStore<any>
 
-export type UseFirebaseAuthProps<SignInFetcherReturn, SignInFetcherProps> = {
+export type UseFirebaseAuthProps<UserSchema, SignInFetcherProps> = {
   auth: AuthInterface
   signInFetcher: (
     props: SignInFetcherProps,
   ) => void | Promise<void>
-  onSignIn?: (props: { result: SignInFetcherReturn }) => any
+  onSignIn?: (props: { result: UserSchema }) => any
   onSignInLoading?: (props: { loading: boolean }) => any
   onSignInError?: (props: { error: any }) => any
   onSignOut?: () => any
@@ -53,14 +53,14 @@ export type UseFirebaseAuthProps<SignInFetcherReturn, SignInFetcherProps> = {
  *
  * [Firebase Auth docs](https://firebase.google.com/docs/auth/web/start)
  */
-export default function useFirebaseAuth<SignInFetcherReturn, SignInFetcherProps>({
+export default function useFirebaseAuth<UserSchema, SignInFetcherProps>({
   auth,
   signInFetcher,
   onSignIn = () => null,
   onSignInLoading = () => null,
   onSignInError = () => null,
   onSignOut = () => null,
-}: UseFirebaseAuthProps<SignInFetcherReturn, SignInFetcherProps>) {
+}: UseFirebaseAuthProps<UserSchema, SignInFetcherProps>) {
   const authStore = useAuthStore()
 
   useEffect(() => {
@@ -72,7 +72,7 @@ export default function useFirebaseAuth<SignInFetcherReturn, SignInFetcherProps>
         if (authStore.user === false && Boolean(user?.uid)) {
           try {
             authStore.setIsSigninIn(true)
-            const firestoreUser = await getUserFromFirestore<SignInFetcherReturn>({
+            const firestoreUser = await getUserFromFirestore<UserSchema>({
               uid: user?.uid,
             })
             authStore.setUser(firestoreUser)
@@ -99,7 +99,7 @@ export default function useFirebaseAuth<SignInFetcherReturn, SignInFetcherProps>
     try {
       authStore.setFetchingFirestoreUser(true)
       if (authStore?.user?.uid) {
-        const firestoreUser = await getUserFromFirestore<SignInFetcherReturn>({
+        const firestoreUser = await getUserFromFirestore<UserSchema>({
           uid: authStore.user.uid,
         })
         authStore.setUser(firestoreUser)
@@ -133,7 +133,7 @@ export default function useFirebaseAuth<SignInFetcherReturn, SignInFetcherProps>
     }
   }
 
-  const setUser = (newUser: SignInFetcherReturn) => {
+  const setUser = (newUser: UserSchema) => {
     authStore.setUser(newUser)
     onSignIn({ result: newUser })
   }
@@ -144,7 +144,7 @@ export default function useFirebaseAuth<SignInFetcherReturn, SignInFetcherProps>
    return isSignedIn
   }
 
-  const user: SignInFetcherReturn = useMemo(() => {
+  const user: UserSchema = useMemo(() => {
     return authStore?.user
   }, [authStore?.user])
 
