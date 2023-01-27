@@ -35,6 +35,8 @@ const useAuthStore = create<StoreTypes>((set) => ({
   setHasCheckedAuth: (newValue) => set(() => ({ hasCheckedAuth: newValue })),
 }))
 
+export const vanillaAuthStore = useAuthStore<any>
+
 export type UseFirebaseAuthProps<SignInFetcherReturn, SignInFetcherProps> = {
   auth: AuthInterface
   signInFetcher: (
