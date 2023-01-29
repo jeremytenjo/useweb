@@ -38,13 +38,18 @@ const useAuthStore = create<StoreTypes>((set) => ({
 
 export const vanillaAuthStore = useAuthStore<any>
 
-export type UseFirebaseAuthProps<UserSchema, SignInFetcherProps> = {
+export type UseFirebaseAuthProps<UserSchema, SignInFetcherProps, SignUpFetcherProps> = {
   auth: AuthInterface
+  // sign in
   signInFetcher: (props: SignInFetcherProps) => void | Promise<void>
   onSignIn?: (props: { result: UserSchema }) => any
   onSignInLoading?: (props: { loading: boolean }) => any
   onSignInError?: (props: { error: any }) => any
-  onSignOut?: () => any
+  // sign up
+  signUpFetcher: (props: SignUpFetcherProps) => void | Promise<void>
+  onSignUp?: () => any
+  onSignUpLoading?: (props: { loading: boolean }) => any
+  onSignUpError?: (props: { error: any }) => any
   newUserFirestoreDefaultData: (props: { createdAuthUser: User }) =>
     | {
         newFirestoreDefaultUserData: UserSchema
@@ -52,6 +57,8 @@ export type UseFirebaseAuthProps<UserSchema, SignInFetcherProps> = {
     | Promise<{
         newFirestoreDefaultUserData: UserSchema
       }>
+
+  onSignOut?: () => any
 }
 
 /**
@@ -59,15 +66,26 @@ export type UseFirebaseAuthProps<UserSchema, SignInFetcherProps> = {
  *
  * [Firebase Auth docs](https://firebase.google.com/docs/auth/web/start)
  */
-export default function useFirebaseAuth<UserSchema, SignInFetcherProps>({
+export default function useFirebaseAuth<
+  UserSchema,
+  SignInFetcherProps,
+  SignUpFetcherProps,
+>({
   auth,
+
   signInFetcher,
   onSignIn = () => null,
   onSignInLoading = () => null,
   onSignInError = () => null,
+
+  signUpFetcher,
+  onSignUp = () => null,
+  onSignUpLoading = () => null,
+  onSignUpError = () => null,
+
   onSignOut = () => null,
   newUserFirestoreDefaultData,
-}: UseFirebaseAuthProps<UserSchema, SignInFetcherProps>) {
+}: UseFirebaseAuthProps<UserSchema, SignInFetcherProps, SignUpFetcherProps>) {
   const authStore = useAuthStore()
 
   useEffect(() => {
@@ -154,6 +172,19 @@ export default function useFirebaseAuth<UserSchema, SignInFetcherProps>({
     },
   })
 
+  const signUp = useAsync({
+    fn: signUpFetcher,
+    onResult: () => {
+      onSignUp()
+    },
+    onLoading: (loading) => {
+      onSignUpLoading({ loading })
+    },
+    onError: (error) => {
+      onSignUpError({ error })
+    },
+  })
+
   const signOut = async () => {
     if (authStore.user) {
       authStore.setUser(false)
@@ -194,6 +225,7 @@ export default function useFirebaseAuth<UserSchema, SignInFetcherProps>({
     refetchFirestoreUser,
     refetchingFirestoreUser: authStore.refetchingFirestoreUser,
     isSignOutAfterInitialAuthAttempt,
+    signUp
   }
 }
 
