@@ -3,7 +3,6 @@ import {
   onAuthStateChanged,
   signOut as signOutFromFirebase,
   type Auth as AuthInterface,
-  type User,
 } from 'firebase/auth'
 import { doc, getDoc, getFirestore, setDoc } from 'firebase/firestore'
 import create from 'zustand'
@@ -50,15 +49,6 @@ export type UseFirebaseAuthProps<UserSchema, SignInFetcherProps, SignUpFetcherPr
   onSignUp?: () => any
   onSignUpLoading?: (props: { loading: boolean }) => any
   onSignUpError?: (props: { error: any }) => any
-  newUserFirestoreDefaultData: (props: {
-    createdAuthUser: User & { accessToken: string }
-  }) =>
-    | {
-        newFirestoreDefaultUserData: UserSchema
-      }
-    | Promise<{
-        newFirestoreDefaultUserData: UserSchema
-      }>
 
   onSignOut?: () => any
 }
@@ -86,7 +76,6 @@ export default function useFirebaseAuth<
   onSignUpError = () => null,
 
   onSignOut = () => null,
-  newUserFirestoreDefaultData,
 }: UseFirebaseAuthProps<UserSchema, SignInFetcherProps, SignUpFetcherProps>) {
   const authStore = useAuthStore()
 
@@ -99,35 +88,13 @@ export default function useFirebaseAuth<
         if (authStore.user === false && Boolean(user?.uid)) {
           try {
             authStore.setIsSigninIn(true)
-            let signedInUser: any = false
 
             const firestoreUser = await getUserFromFirestore<UserSchema>({
               uid: user?.uid,
-              supressError: true,
             })
 
-            if (firestoreUser) {
-              signedInUser = firestoreUser
-            }
-            // is new user, eg google sign in buttono crees new auth users if non extis,usethis to update firesore users withh deafutdta
-            else {
-              const { newFirestoreDefaultUserData } = await newUserFirestoreDefaultData({
-                createdAuthUser: user as any,
-              })
-
-              await addUserToFirestore({
-                userData: newFirestoreDefaultUserData,
-              })
-
-              if (!newFirestoreDefaultUserData)
-                throw new Error(
-                  'Missing newFirestoreDefaultUserData return newUserFirestoreDefaultData',
-                )
-              signedInUser = newFirestoreDefaultUserData
-            }
-
-            authStore.setUser(signedInUser)
-            onSignIn({ result: signedInUser })
+            authStore.setUser(firestoreUser)
+            onSignIn({ result: firestoreUser as UserSchema })
           } catch (error) {
             authStore.setUser(false)
             authStore.setSigningInError(error)
