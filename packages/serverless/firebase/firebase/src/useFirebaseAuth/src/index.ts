@@ -50,7 +50,9 @@ export type UseFirebaseAuthProps<UserSchema, SignInFetcherProps, SignUpFetcherPr
   onSignUp?: () => any
   onSignUpLoading?: (props: { loading: boolean }) => any
   onSignUpError?: (props: { error: any }) => any
-  newUserFirestoreDefaultData: (props: { createdAuthUser: User }) =>
+  newUserFirestoreDefaultData: (props: {
+    createdAuthUser: User & { accessToken: string }
+  }) =>
     | {
         newFirestoreDefaultUserData: UserSchema
       }
@@ -225,7 +227,7 @@ export default function useFirebaseAuth<
     refetchFirestoreUser,
     refetchingFirestoreUser: authStore.refetchingFirestoreUser,
     isSignOutAfterInitialAuthAttempt,
-    signUp
+    signUp,
   }
 }
 
