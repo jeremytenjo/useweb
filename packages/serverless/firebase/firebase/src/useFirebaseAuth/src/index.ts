@@ -235,7 +235,5 @@ export async function addUserToFirestore<UserSchema>(
     )
   }
 
-  await setDoc(doc(db, 'users', uid), props.userData as any,{
-    merge: true
-  })
+  await setDoc(doc(db, 'users', uid), props.userData as any)
 }
