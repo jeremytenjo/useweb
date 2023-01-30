@@ -6,11 +6,15 @@ import IconButton from '@useweb/ui/IconButton'
 import Divider from '@useweb/ui/Divider'
 import { createSvgIcon } from '@mui/material'
 
-export type DialogProps = MuiDialogProps & {
-  wrapperSx?: DialogProps['sx']
+export type DialogProps = {
+  open: MuiDialogProps['open']
+  onClose: MuiDialogProps['onClose']
+  children: MuiDialogProps['children']
+  muiModalProps: MuiDialogProps
+  wrapperSx?: MuiDialogProps['sx']
   title?: string
-  headerSx?: DialogProps['sx']
-  ctasSx?: DialogProps['sx']
+  headerSx?: MuiDialogProps['sx']
+  ctasSx?: MuiDialogProps['sx']
   ctas?: any
   addWrapper?: boolean
 }
@@ -25,7 +29,7 @@ export type DialogProps = MuiDialogProps & {
  */
 export default function Dialog(props: DialogProps) {
   return (
-    <MuiDialog {...props}>
+    <MuiDialog {...props.muiModalProps} open={props.open} onClose={props.onClose}>
       <Box
         className='dialog_wrapper'
         sx={{
