@@ -30,8 +30,6 @@ export default function Dialog(props: DialogProps) {
         className='dialog_wrapper'
         sx={{
           p: '20px',
-          display: 'grid',
-          gap: 3,
           borderWidth: '1px',
           borderStyle: 'solid',
           borderColor: 'grey.med',
@@ -50,7 +48,13 @@ export default function Dialog(props: DialogProps) {
 
 const DialogHeader = ({ title = '', onClose, sx = {} as DialogProps['headerSx'] }) => {
   return (
-    <Box sx={sx} className='dialog_header'>
+    <Box
+      sx={{
+        mb: 2,
+        ...sx,
+      }}
+      className='dialog_header'
+    >
       <Box
         sx={{
           display: 'flex',
@@ -87,6 +91,7 @@ const DialogCTAs = ({ children, sx = {} as DialogProps['headerSx'] }) => {
         display: 'flex',
         justifyContent: 'flex-end',
         gap: 2,
+        mt: 2,
         ...sx,
       }}
     >
