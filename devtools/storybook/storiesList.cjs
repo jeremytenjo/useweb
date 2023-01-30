@@ -18,6 +18,7 @@ module.exports = [
   '../../packages/_ui/src/input/Button/stories/Button.stories.tsx',
   '../../packages/_ui/src/input/FileInput/stories/InputFile.stories.tsx',
   '../../packages/_ui/src/input/forms/fields/Select/stories/Select.stories.tsx',
+  '../../packages/_ui/src/input/forms/fields/Switch/stories/Switch.stories.tsx',
   '../../packages/_ui/src/input/forms/fields/Textarea/stories/Textarea.stories.tsx',
   '../../packages/_ui/src/input/forms/fields/TextField/stories/TextField.stories.tsx',
   '../../packages/_ui/src/input/forms/fields/TextFieldPaste/stories/TextFieldPaste.stories.tsx',

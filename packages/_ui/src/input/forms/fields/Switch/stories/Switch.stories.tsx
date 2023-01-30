@@ -1,0 +1,52 @@
+//https://storybook.js.org/docs/react/writing-docs/docs-page
+import React from 'react'
+import Button from '@mui/material/Button'
+
+import Form from '../../../Form/src'
+
+import { Switch, type SwitchProps } from './component'
+
+const defaultArgs: SwitchProps = {
+  name: 'isCreator',
+}
+
+export default {
+  title: 'Input/forms/fields/Switch',
+  args: defaultArgs,
+  // https://storybook.js.org/docs/react/writing-docs/docs-page#remixing-docspage-using-doc-blocks
+}
+
+const Template = (args) => {
+  const onSubmit = (values) => {
+    console.log(values)
+  }
+
+  return (
+    <>
+      <Form onSubmit={onSubmit} sx={{ display: 'grid', gap: 2 }}>
+        <Switch
+          {...args}
+          onChange={(props) => {
+            console.log('change', props)
+          }}
+        />
+        <Button type='submit'>Submit</Button>
+      </Form>
+    </>
+  )
+}
+
+export const Default = {
+  render: (args) => {
+    return <Template {...args} />
+  },
+}
+
+// const variantArgs: SwitchProps = {
+//  name: 'World',
+// }
+
+// export const Variant = {
+//  ...Default,
+//  args: variantArgs
+// }
