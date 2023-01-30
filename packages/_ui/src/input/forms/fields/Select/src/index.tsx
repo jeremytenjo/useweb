@@ -13,7 +13,7 @@ export type SelectProps = {
   label?: string
   options?: OptionProps[]
   defaultValue?: string | number
-  sx?: object
+  sx?: MenuItemProps['sx']
   onChange?: (props: { event: any; value: any }) => any
   muiSelectProps?: MuiSelectProps
   children?: any

@@ -1,5 +1,5 @@
 import React, { forwardRef, useEffect } from 'react'
-import Box from '@mui/material/Box'
+import Box, { type BoxProps } from '@mui/material/Box'
 // http://localhost:6006/?path=/story/api-tiktok-watermark-remover--test
 import { FormProvider, useForm, useFormContext } from 'react-hook-form'
 
@@ -7,7 +7,7 @@ export type FormProps = {
   children: any
   onSubmit: (data: any) => any
   defaultValues?: object
-  sx?: object
+  sx?: BoxProps['sx']
   resetOnSubmission?: boolean
   onChange?: (props: { values: any; changedValue: string }) => any
   'data-id'?: string

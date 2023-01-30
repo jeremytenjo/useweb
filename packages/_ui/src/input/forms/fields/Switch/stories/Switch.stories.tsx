@@ -23,12 +23,14 @@ const Template = (args) => {
 
   return (
     <>
-      <Form onSubmit={onSubmit} sx={{ display: 'grid', gap: 2 }}>
+      <Form onSubmit={onSubmit} sx={{ display: 'grid', gap: 2, justifyContent: 'start' }}>
         <Switch
           {...args}
           onChange={(props) => {
             console.log('change', props)
           }}
+          label='Enable'
+          defaultValue
         />
         <Button type='submit'>Submit</Button>
       </Form>

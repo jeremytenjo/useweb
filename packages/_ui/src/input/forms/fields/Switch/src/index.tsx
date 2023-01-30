@@ -1,11 +1,16 @@
 import React from 'react'
 import MuiSwitch, { type SwitchProps as MuiSwitchProps } from '@mui/material/Switch'
 import { Controller, useFormContext } from 'react-hook-form'
+import FormControlLabel, {
+  type FormControlLabelProps,
+} from '@mui/material/FormControlLabel'
 
 export type SwitchProps = {
   name: string
-  defaultValue?: string | number
-  sx?: object
+  label?: string
+  labelPlacement?: FormControlLabelProps['labelPlacement']
+  defaultValue?: boolean
+  sx?: MuiSwitchProps['sx']
   onChange?: (props: { event: any; value: any }) => any
   muiSwitchProps?: MuiSwitchProps
   children?: any
@@ -17,6 +22,8 @@ export default function Switch({
   sx = {},
   onChange: hookOnChange,
   muiSwitchProps = {},
+  label,
+  labelPlacement = 'end',
 }: SwitchProps) {
   const formContext = useFormContext()
 
@@ -26,17 +33,32 @@ export default function Switch({
       control={formContext?.control}
       defaultValue={Boolean(defaultValue)}
       render={({ field: { onChange, value, ref } }) => (
-        <MuiSwitch
-          ref={ref}
-          data-id={`switch_${name}`}
-          id={name}
-          value={value}
-          onChange={(event, newValue) => {
-            onChange(event)
-            hookOnChange && hookOnChange({ event, value: newValue })
+        <FormControlLabel
+          sx={{
+            position: 'relative',
+            height: 'auto',
+            width: 'auto',
+            clip: 'auto',
+            overflow: 'auto',
+            margin: 'auto',
           }}
-          sx={{ ...sx }}
-          {...muiSwitchProps}
+          control={
+            <MuiSwitch
+              defaultChecked={Boolean(defaultValue)}
+              ref={ref}
+              data-id={`switch_${name}`}
+              id={name}
+              value={value}
+              onChange={(event, newValue) => {
+                onChange(event)
+                hookOnChange && hookOnChange({ event, value: newValue })
+              }}
+              sx={{ ...sx }}
+              {...muiSwitchProps}
+            />
+          }
+          label={label}
+          labelPlacement={labelPlacement}
         />
       )}
     />
