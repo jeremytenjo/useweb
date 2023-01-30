@@ -1,7 +1,19 @@
 import React from 'react'
 import MuiDialog, { type DialogProps as MuiDialogProps } from '@mui/material/Dialog'
+import Box from '@mui/material/Box'
+import Text from '@useweb/ui/Text'
+import IconButton from '@useweb/ui/IconButton'
+import Divider from '@useweb/ui/Divider'
+import { createSvgIcon } from '@mui/material'
 
-export type DialogProps = MuiDialogProps
+export type DialogProps = MuiDialogProps & {
+  wrapperSx?: DialogProps['sx']
+  title?: string
+  headerSx?: DialogProps['sx']
+  ctasSx?: DialogProps['sx']
+  ctas?: any
+  addWrapper?: boolean
+}
 
 /**
  * [API](https://mui.com/material-ui/api/Dialog/)
@@ -12,5 +24,81 @@ export type DialogProps = MuiDialogProps
  * <Dialog open={open} onClose={closeDialog}>Hello</Dialog>
  */
 export default function Dialog(props: DialogProps) {
-  return <MuiDialog {...props} />
+  return (
+    <MuiDialog {...props}>
+      <Box
+        className='dialog_wrapper'
+        sx={{
+          p: '20px',
+          display: 'grid',
+          gap: 3,
+          borderWidth: '1px',
+          borderStyle: 'solid',
+          borderColor: 'grey.med',
+          ...(props.wrapperSx || {}),
+        }}
+      >
+        {props.title && (
+          <DialogHeader title={props.title} onClose={props.onClose} sx={props.headerSx} />
+        )}
+        {props.children}
+        {props.ctas && <DialogCTAs sx={props.ctasSx}>{props.ctas}</DialogCTAs>}
+      </Box>
+    </MuiDialog>
+  )
 }
+
+const DialogHeader = ({ title = '', onClose, sx = {} as DialogProps['headerSx'] }) => {
+  return (
+    <Box sx={sx} className='dialog_header'>
+      <Box
+        sx={{
+          display: 'flex',
+          justifyContent: 'space-between',
+          alignItems: 'center',
+        }}
+      >
+        <Text
+          text={title}
+          sx={{
+            fontWeight: 600,
+            fontSize: '20px',
+          }}
+        />
+
+        <IconButton name='close modal' onClick={onClose}>
+          <IconxSmall />
+        </IconButton>
+      </Box>
+      <Divider
+        sx={{
+          mt: '10px',
+        }}
+      />
+    </Box>
+  )
+}
+
+const DialogCTAs = ({ children, sx = {} as DialogProps['headerSx'] }) => {
+  return (
+    <Box
+      className='dialog_ctas'
+      sx={{
+        display: 'flex',
+        justifyContent: 'flex-end',
+        gap: 2,
+        ...sx,
+      }}
+    >
+      {children}
+    </Box>
+  )
+}
+
+const IconxSmall = createSvgIcon(
+  <svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'>
+    <path d='M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z'></path>
+    <path d='M0 0h24v24H0z' fill='none'></path>
+  </svg>,
+  'Xsmall',
+)
