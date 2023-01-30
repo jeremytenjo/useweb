@@ -2,6 +2,7 @@ import { useEffect, useMemo } from 'react'
 import {
   onAuthStateChanged,
   signOut as signOutFromFirebase,
+  User,
   type Auth as AuthInterface,
 } from 'firebase/auth'
 import { doc, getDoc, getFirestore, setDoc } from 'firebase/firestore'
@@ -50,6 +51,8 @@ export type UseFirebaseAuthProps<UserSchema, SignInFetcherProps, SignUpFetcherPr
   onSignUpLoading?: (props: { loading: boolean }) => any
   onSignUpError?: (props: { error: any }) => any
 
+  defaultUserCreator: (props: { authUser: User }) => UserSchema | Promise<UserSchema>
+
   onSignOut?: () => any
 }
 
@@ -75,6 +78,7 @@ export default function useFirebaseAuth<
   onSignUpLoading = () => null,
   onSignUpError = () => null,
 
+  defaultUserCreator,
   onSignOut = () => null,
 }: UseFirebaseAuthProps<UserSchema, SignInFetcherProps, SignUpFetcherProps>) {
   const authStore = useAuthStore()
@@ -87,14 +91,23 @@ export default function useFirebaseAuth<
         // if signing in, fetch user from users firestore collection
         if (authStore.user === false && Boolean(user?.uid)) {
           try {
+            let userDoc: UserSchema | false = false
             authStore.setIsSigninIn(true)
 
-            const firestoreUser = await getUserFromFirestore<UserSchema>({
+            userDoc = await getUserFromFirestore<UserSchema>({
               uid: user?.uid,
+              supressError: true,
             })
 
-            authStore.setUser(firestoreUser)
-            onSignIn({ result: firestoreUser as UserSchema })
+            if (!userDoc && user) {
+              userDoc = await defaultUserCreator({
+                authUser: user,
+              })
+              await addUserToFirestore({ userData: userDoc })
+            }
+
+            authStore.setUser(userDoc)
+            onSignIn({ result: userDoc as UserSchema })
           } catch (error) {
             authStore.setUser(false)
             authStore.setSigningInError(error)
@@ -231,7 +244,7 @@ export async function addUserToFirestore<UserSchema>(
 
   if (!uid) {
     throw new Error(
-      'addUserToFirestore missing uid, likely newFirestoreDefaultUserData is missind uid',
+      'addUserToFirestore missing uid, likely defaultUserCreator is missind uid',
     )
   }
 
