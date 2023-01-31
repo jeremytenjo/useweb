@@ -9,8 +9,12 @@ export type RequestGoogleAccountAccessProps = {
 export type RequestGoogleAccountAccessReturn = {
   response:
     | {
-        code: string
-        scope: string
+        access_token: string
+        expires_in: string
+        hd: string
+        prompt: string
+        token_type: string
+        scopes: string
         state: string
         error: string
         error_description: string
@@ -18,7 +22,7 @@ export type RequestGoogleAccountAccessReturn = {
       }
     | undefined
   // eslint-disable-next-line no-undef
-  client: ReturnType<typeof google.accounts.oauth2.initCodeClient> | undefined
+  client: ReturnType<typeof google.accounts.oauth2.initTokenClient> | undefined
 }
 
 /**
@@ -50,10 +54,9 @@ export default async function requestGoogleAccountAccess(
 
   return new Promise((resolve, reject) => {
     // eslint-disable-next-line no-undef
-    const client = google.accounts.oauth2.initCodeClient({
+    const client = google.accounts.oauth2.initTokenClient({
       client_id: props.clientId,
       scope: props.scopes.join(' '),
-      ux_mode: 'popup',
       callback: (response) => {
         if (response.error) {
           reject(response.error)
@@ -64,7 +67,7 @@ export default async function requestGoogleAccountAccess(
       },
     })
 
-    client.requestCode()
+    client.requestAccessToken()
   })
 }
 
@@ -77,10 +80,15 @@ export function revokeGoogleAccountAccess(props: RevokeGoogleAccountAccessProps)
   assert({ props })
 
   return new Promise((resolve) => {
-    // eslint-disable-next-line no-undef
-    google.accounts.oauth2.revoke(props.accessToken, () => {
-      resolve(true)
-    })
+    try {
+      // eslint-disable-next-line no-undef
+      google.accounts.oauth2.revoke(props.accessToken, () => {
+        resolve(true)
+      })
+    } catch (error) {
+      console.log({ error })
+      resolve(error)
+    }
   })
 }
 
