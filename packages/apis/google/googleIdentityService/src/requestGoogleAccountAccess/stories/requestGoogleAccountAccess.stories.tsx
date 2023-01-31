@@ -8,6 +8,7 @@ import requestGoogleAccountAccess, {
 } from '../src/index'
 
 const defaultArgs: RequestGoogleAccountAccessProps = {
+  // get from https://console.cloud.google.com/apis/credentials
   clientId: process.env.GOOGLE_CLIENT_ID as string,
   scopes: [
     'https://www.googleapis.com/auth/yt-analytics.readonly',
