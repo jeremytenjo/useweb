@@ -28,7 +28,7 @@ const template = {
         })
 
         return `{
-      "name": "@useweb/${changeCase.lowerCase(name)}",
+      "name": "@useweb/${changeCase.paramCase(name)}",
       ${packageJsonCommon}
     }`
       },
