@@ -30,7 +30,6 @@ module.exports = function getPackageJsonCommon({
   "scripts": {
     "build": "node ./node_modules/@useweb/compiler/build",
     "build:watch": "node ./node_modules/@useweb/compiler/build --watch",
-    "deploy": "npm run build && npm publish --access public"
     "deploy:major": "npm run build && npm version major && npm publish --access public",
     "deploy:minor": "npm run build && npm version minor && npm publish --access public",
     "deploy:patch": "npm run build && npm version patch && npm publish --access public"

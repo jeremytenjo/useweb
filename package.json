@@ -82,6 +82,7 @@
     "@typescript-eslint/eslint-plugin": "5.27.1",
     "@typescript-eslint/parser": "5.27.1",
     "@useweb/async-tester": "2.32.0",
+    "change-case": "4.1.2",
     "@useweb/compiler": "2.15.0",
     "@useweb/starter-website-code-gen-templates": "6.24.5",
     "@useweb/use-async": "7.4.0",

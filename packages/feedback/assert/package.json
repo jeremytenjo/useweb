@@ -1,0 +1,20 @@
+{
+  "name": "@useweb/assert",
+  "version": "1.0.0",
+  "main": "./build/index.js",
+  "author": "Jeremy Tenjo",
+  "types": "./build/types/index.d.ts",
+  "files": [
+    "build"
+  ],
+  "scripts": {
+    "build": "node ./node_modules/@useweb/compiler/build",
+    "build:watch": "node ./node_modules/@useweb/compiler/build --watch",
+    "deploy:major": "npm run build && npm version major && npm publish --access public",
+    "deploy:minor": "npm run build && npm version minor && npm publish --access public",
+    "deploy:patch": "npm run build && npm version patch && npm publish --access public"
+  },
+  "devDependencies": {
+    "@useweb/compiler": "2.15.0"
+  }
+}
