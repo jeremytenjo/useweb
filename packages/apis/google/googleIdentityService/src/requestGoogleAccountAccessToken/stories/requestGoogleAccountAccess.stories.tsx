@@ -2,13 +2,13 @@
 import React from 'react'
 import AsyncTester from '@useweb/async-tester'
 
-import requestGoogleAccountAccess, {
+import requestGoogleAccountAccessToken, {
   revokeGoogleAccountAccess,
-  type RequestGoogleAccountAccessProps,
-  type RequestGoogleAccountAccessReturn,
+  type RequestGoogleAccountAccessTokenProps,
+  type RequestGoogleAccountAccessTokenReturn,
 } from '../src/index'
 
-const defaultArgs: RequestGoogleAccountAccessProps = {
+const defaultArgs: RequestGoogleAccountAccessTokenProps = {
   // get from https://console.cloud.google.com/apis/credentials
   clientId: process.env.GOOGLE_CLIENT_ID as string,
   scopes: [
@@ -24,20 +24,23 @@ export default {
 
 const Template = (args: typeof defaultArgs) => {
   const fn = async (triggerProps = {}) => {
-    return await requestGoogleAccountAccess({ ...args, ...triggerProps })
+    return await requestGoogleAccountAccessToken({ ...args, ...triggerProps })
   }
 
   return (
     <>
-      <AsyncTester<RequestGoogleAccountAccessReturn, RequestGoogleAccountAccessProps>
+      <AsyncTester<
+        RequestGoogleAccountAccessTokenReturn,
+        RequestGoogleAccountAccessTokenProps
+      >
         fn={fn}
       />
     </>
   )
 }
 
-export const RequestGoogleAccountAccess = {
-  render: (args: RequestGoogleAccountAccessProps) => {
+export const RequestGoogleAccountAccessToken = {
+  render: (args: RequestGoogleAccountAccessTokenProps) => {
     return <Template {...args} />
   },
 }
@@ -52,14 +55,17 @@ const Template2 = () => {
 
   return (
     <>
-      <AsyncTester<RequestGoogleAccountAccessReturn, RequestGoogleAccountAccessProps>
+      <AsyncTester<
+        RequestGoogleAccountAccessTokenReturn,
+        RequestGoogleAccountAccessTokenProps
+      >
         fn={fn}
       />
     </>
   )
 }
 
-export const RevokeGoogleAccountAccess = {
+export const RevokeGoogleAccountAccessToken = {
   render: () => {
     return <Template2 />
   },

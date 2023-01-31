@@ -11,7 +11,7 @@ export default async function buildServices() {
   const filePath = path.join(
     process.cwd(),
     'build',
-    'requestGoogleAccountAccess',
+    'requestGoogleAccountAccessToken',
     'index.d.ts',
   )
 

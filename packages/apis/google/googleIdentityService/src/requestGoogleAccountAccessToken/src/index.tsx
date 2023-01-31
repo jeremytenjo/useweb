@@ -1,12 +1,12 @@
 /// <reference types="google.accounts" />
 import assert from '@useweb/assert'
 
-export type RequestGoogleAccountAccessProps = {
+export type RequestGoogleAccountAccessTokenProps = {
   clientId: string
   scopes: string[]
 }
 
-export type RequestGoogleAccountAccessReturn = {
+export type RequestGoogleAccountAccessTokenReturn = {
   response:
     | {
         access_token: string
@@ -26,14 +26,14 @@ export type RequestGoogleAccountAccessReturn = {
 }
 
 /**
- * [API](https://developers.google.com/identity/oauth2/web/reference/js-reference)
+ * [API](https://developers.google.com/identity/oauth2/web/reference/js-reference#google.accounts.oauth2.initTokenClient)
  *
  * [Scopes](https://developers.google.com/identity/protocols/oauth2/scopes)
  *
  * [Demo](https://developers.google.com/identity/oauth2/web/guides/migration-to-gis#gis-only)
  * 
  * @example
- * const res = await requestGoogleAccountAccess({
+ * const res = await requestGoogleAccountAccessToken({
       clientId: prodClientId,
       scopes: [
         'https://www.googleapis.com/auth/yt-analytics.readonly',
@@ -46,9 +46,9 @@ export type RequestGoogleAccountAccessReturn = {
  * 2. add GOOGLE_CLIENT_ID to .env.local
  * 3. import <GoogleIdentityScript /> at page level
  */
-export default async function requestGoogleAccountAccess(
-  props: RequestGoogleAccountAccessProps,
-): Promise<RequestGoogleAccountAccessReturn> {
+export default async function requestGoogleAccountAccessToken(
+  props: RequestGoogleAccountAccessTokenProps,
+): Promise<RequestGoogleAccountAccessTokenReturn> {
   checkIfScriptLoaded()
   assert({ props })
 

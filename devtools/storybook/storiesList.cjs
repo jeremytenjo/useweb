@@ -34,7 +34,7 @@ module.exports = [
   '../../packages/_ui/src/theme/DesignSystem/DesignSystemTypography/stories/Typography.stories.tsx',
   '../../packages/_ui/src/theme/useMediaQuery/stories/useMediaQuery.stories.tsx',
   '../../packages/_uiTheme/stories/uiTheme.stories.tsx',
-  '../../packages/apis/google/GoogleIdentityService/src/requestGoogleAccountAccess/stories/requestGoogleAccountAccess.stories.tsx',
+  '../../packages/apis/google/GoogleIdentityService/src/requestGoogleAccountAccessToken/stories/requestGoogleAccountAccess.stories.tsx',
   '../../packages/data/AsyncTester/stories/AsyncTester.stories.tsx',
   '../../packages/data/CrawlSite/crawl/stories/sb.stories.tsx',
   '../../packages/data/FetchTester/stories/FetchTester.stories.tsx',

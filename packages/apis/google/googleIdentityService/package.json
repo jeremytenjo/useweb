@@ -1,11 +1,11 @@
 {
   "name": "@useweb/google-identity-service-builder",
-  "version": "1.1.4",
+  "version": "2.0.0",
   "author": "Jeremy Tenjo",
   "type": "module",
   "private": true,
-  "main": "./requestGoogleAccountAccess/index.js",
-  "types": "./requestGoogleAccountAccess/index.d.ts",
+  "main": "./requestGoogleAccountAccessToken/index.js",
+  "types": "./requestGoogleAccountAccessToken/index.d.ts",
   "scripts": {
     "build": "node  --experimental-json-modules --loader ts-node/esm ./scripts/buildServices/run.ts",
     "deploy:major": "npm version major && npm run build && cd build && npm publish --access public",
