@@ -4,17 +4,20 @@ import AsyncTester from '@useweb/async-tester'
 
 import requestGoogleAccountAccessToken, {
   revokeGoogleAccountAccess,
+  getHasGrantedAllScopes,
   type RequestGoogleAccountAccessTokenProps,
   type RequestGoogleAccountAccessTokenReturn,
 } from '../src/index'
 
+const scopes = [
+  'https://www.googleapis.com/auth/yt-analytics.readonly',
+  'https://www.googleapis.com/auth/youtube.readonly',
+]
+
 const defaultArgs: RequestGoogleAccountAccessTokenProps = {
   // get from https://console.cloud.google.com/apis/credentials
   clientId: process.env.GOOGLE_CLIENT_ID as string,
-  scopes: [
-    'https://www.googleapis.com/auth/yt-analytics.readonly',
-    'https://www.googleapis.com/auth/youtube.readonly',
-  ],
+  scopes,
 }
 
 export default {
@@ -68,5 +71,28 @@ const Template2 = () => {
 export const RevokeGoogleAccountAccessToken = {
   render: () => {
     return <Template2 />
+  },
+}
+
+const Template4 = () => {
+  const fn = async () => {
+    const { tokenResponse } = await requestGoogleAccountAccessToken(defaultArgs)
+
+    if (tokenResponse) {
+      return await getHasGrantedAllScopes({ tokenResponse, scopes })
+    }
+    return { fail: 'true' }
+  }
+
+  return (
+    <>
+      <AsyncTester fn={fn} />
+    </>
+  )
+}
+
+export const GetHasGrantedAllScopes = {
+  render: () => {
+    return <Template4 />
   },
 }

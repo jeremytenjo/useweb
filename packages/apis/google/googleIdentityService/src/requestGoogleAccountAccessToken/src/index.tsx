@@ -6,21 +6,21 @@ export type RequestGoogleAccountAccessTokenProps = {
   scopes: string[]
 }
 
+type TokenResponseProps = {
+  access_token: string
+  expires_in: string
+  hd: string
+  prompt: string
+  token_type: string
+  scopes: string
+  state: string
+  error: string
+  error_description: string
+  error_uri: string
+}
+
 export type RequestGoogleAccountAccessTokenReturn = {
-  response:
-    | {
-        access_token: string
-        expires_in: string
-        hd: string
-        prompt: string
-        token_type: string
-        scopes: string
-        state: string
-        error: string
-        error_description: string
-        error_uri: string
-      }
-    | undefined
+  tokenResponse: TokenResponseProps | undefined
   // eslint-disable-next-line no-undef
   client: ReturnType<typeof google.accounts.oauth2.initTokenClient> | undefined
 }
@@ -57,10 +57,10 @@ export default async function requestGoogleAccountAccessToken(
     const client = google.accounts.oauth2.initTokenClient({
       client_id: props.clientId,
       scope: props.scopes.join(' '),
-      callback: (response) => {
-        if (response.error) {
-          reject(response.error)
-        } else resolve({ response, client })
+      callback: (tokenResponse) => {
+        if (tokenResponse.error) {
+          reject(tokenResponse.error)
+        } else resolve({ tokenResponse, client })
       },
       error_callback(error) {
         reject(error.message)
@@ -90,6 +90,28 @@ export function revokeGoogleAccountAccess(props: RevokeGoogleAccountAccessProps)
       resolve(error)
     }
   })
+}
+
+type GetHasGrantedAllScopesProps = {
+  tokenResponse: TokenResponseProps
+  scopes: string[]
+}
+
+export const getHasGrantedAllScopes = (props: GetHasGrantedAllScopesProps) => {
+  checkIfScriptLoaded()
+  assert({ props })
+
+  const [firstScope] = props.scopes
+  props.scopes.shift()
+
+  // eslint-disable-next-line no-undef
+  const hasGrantedAllScopes = google.accounts.oauth2.hasGrantedAllScopes(
+    props.tokenResponse,
+    firstScope,
+    ...props.scopes,
+  )
+
+  return { hasGrantedAllScopes }
 }
 
 const checkIfScriptLoaded = () => {
