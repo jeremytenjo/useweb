@@ -10,7 +10,7 @@ export type DialogProps = {
   open: MuiDialogProps['open']
   onClose: MuiDialogProps['onClose']
   children: MuiDialogProps['children']
-  muiModalProps?: Omit<MuiDialogProps, 'open' | 'onClose'>
+  muiDialogProps?: Omit<MuiDialogProps, 'open' | 'onClose'>
   wrapperSx?: MuiDialogProps['sx']
   title?: string
   headerSx?: MuiDialogProps['sx']
@@ -29,7 +29,7 @@ export type DialogProps = {
  */
 export default function Dialog(props: DialogProps) {
   return (
-    <MuiDialog {...props.muiModalProps} open={props.open} onClose={props.onClose}>
+    <MuiDialog {...props.muiDialogProps} open={props.open} onClose={props.onClose}>
       <Box
         className='dialog_wrapper'
         sx={{
