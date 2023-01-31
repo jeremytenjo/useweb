@@ -50,6 +50,7 @@
     "@storybook/nextjs": "7.0.0-beta.27",
     "@storybook/react": "7.0.0-beta.27",
     "@tippyjs/react": "4.2.6",
+    "@types/google.accounts": "0.0.5",
     "@useweb/animate": "1.5.0",
     "@useweb/array-db": "1.3.0",
     "@useweb/assert": "1.0.0",

@@ -1,0 +1,94 @@
+/// <reference types="google.accounts" />
+import assert from '@useweb/assert'
+
+export type RequestGoogleAccountAccessProps = {
+  clientId: string
+  scopes: string[]
+}
+
+export type RequestGoogleAccountAccessReturn = {
+  response:
+    | {
+        code: string
+        scope: string
+        state: string
+        error: string
+        error_description: string
+        error_uri: string
+      }
+    | undefined
+  // eslint-disable-next-line no-undef
+  client: ReturnType<typeof google.accounts.oauth2.initCodeClient> | undefined
+}
+
+/**
+ * [API](https://developers.google.com/identity/oauth2/web/reference/js-reference)
+ *
+ * [Scopes](https://developers.google.com/identity/protocols/oauth2/scopes)
+ *
+ * [Demo](https://developers.google.com/identity/oauth2/web/guides/migration-to-gis#gis-only)
+ * 
+ * @example
+ * const res = await requestGoogleAccountAccess({
+      clientId: prodClientId,
+      scopes: [
+        'https://www.googleapis.com/auth/yt-analytics.readonly',
+        'https://www.googleapis.com/auth/youtube.readonly',
+      ],
+    })
+ *
+ * Dev setup steps
+ * 1. npm i @types/google.accounts
+ * 2. add GOOGLE_CLIENT_ID to .env.local
+ * 3. import <GoogleIdentityScript /> at page level
+ */
+export default async function requestGoogleAccountAccess(
+  props: RequestGoogleAccountAccessProps,
+): Promise<RequestGoogleAccountAccessReturn> {
+  checkIfScriptLoaded()
+  assert({ props })
+
+  return new Promise((resolve, reject) => {
+    // eslint-disable-next-line no-undef
+    const client = google.accounts.oauth2.initCodeClient({
+      client_id: props.clientId,
+      scope: props.scopes.join(' '),
+      ux_mode: 'popup',
+      callback: (response) => {
+        if (response.error) {
+          reject(response.error)
+        } else resolve({ response, client })
+      },
+      error_callback(error) {
+        reject(error.message)
+      },
+    })
+
+    client.requestCode()
+  })
+}
+
+type RevokeGoogleAccountAccessProps = {
+  accessToken: string
+}
+
+export function revokeGoogleAccountAccess(props: RevokeGoogleAccountAccessProps) {
+  checkIfScriptLoaded()
+  assert({ props })
+
+  return new Promise((resolve) => {
+    // eslint-disable-next-line no-undef
+    google.accounts.oauth2.revoke(props.accessToken, () => {
+      resolve(true)
+    })
+  })
+}
+
+const checkIfScriptLoaded = () => {
+  // eslint-disable-next-line no-undef
+  if (!google) {
+    throw new Error(
+      `Missing google identity script tag in <head> 'https://accounts.google.com/gsi/client'`,
+    )
+  }
+}
