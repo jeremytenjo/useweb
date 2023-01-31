@@ -124,26 +124,6 @@ export default function useFirebaseAuth<
     }
   }, [])
 
-  const refetchFirestoreUser = async () => {
-    try {
-      authStore.setFetchingFirestoreUser(true)
-      if (authStore?.user?.uid) {
-        const firestoreUser = await getUserFromFirestore<UserSchema>({
-          uid: authStore.user.uid,
-        })
-        authStore.setUser(firestoreUser)
-      } else {
-        throw new Error(
-          'Failed to fetch user from collection becuase client user is not signed in',
-        )
-      }
-    } catch (error) {
-      throw new Error(error)
-    } finally {
-      authStore.setFetchingFirestoreUser(false)
-    }
-  }
-
   const signIn = useAsync({
     fn: signInFetcher,
     onLoading: (loading) => {
@@ -208,6 +188,26 @@ export default function useFirebaseAuth<
     refetchingFirestoreUser: authStore.refetchingFirestoreUser,
     isSignOutAfterInitialAuthAttempt,
     signUp,
+  }
+}
+
+export async function refetchFirestoreUser<UserSchema>() {
+  try {
+    vanillaAuthStore.setState({ refetchingFirestoreUser: true })
+    if (vanillaAuthStore.getState()?.user?.uid) {
+      const firestoreUser = await getUserFromFirestore<UserSchema>({
+        uid: vanillaAuthStore.getState().user.uid,
+      })
+      vanillaAuthStore.setState({ user: firestoreUser })
+    } else {
+      throw new Error(
+        'Failed to fetch user from collection becuase client user is not signed in',
+      )
+    }
+  } catch (error) {
+    throw new Error(error)
+  } finally {
+    vanillaAuthStore.setState({ refetchingFirestoreUser: false })
   }
 }
 

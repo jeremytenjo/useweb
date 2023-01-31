@@ -1,6 +1,6 @@
 {
   "name": "@useweb/firebase-builder",
-  "version": "8.6.11",
+  "version": "8.7.0",
   "author": "Jeremy Tenjo",
   "type": "module",
   "private": true,
