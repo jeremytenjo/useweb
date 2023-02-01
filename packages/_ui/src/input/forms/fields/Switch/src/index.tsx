@@ -41,6 +41,7 @@ export default function Switch({
             clip: 'auto',
             overflow: 'auto',
             margin: 'auto',
+            ...sx,
           }}
           control={
             <MuiSwitch
@@ -53,7 +54,6 @@ export default function Switch({
                 onChange(event)
                 hookOnChange && hookOnChange({ event, value: newValue })
               }}
-              sx={{ ...sx }}
               {...muiSwitchProps}
             />
           }
