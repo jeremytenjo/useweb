@@ -4,6 +4,10 @@ export default function assert(props: AssertProps) {
   const missingProps: string[] = []
   const { ignoreProps = [] } = props
 
+  if (!props.props && !props.condition) {
+    throw new Error('props are undefined')
+  }
+
   if (props.props) {
     for (const [key, value] of Object.entries(props.props)) {
       if (value === undefined && !ignoreProps.includes(key)) {
