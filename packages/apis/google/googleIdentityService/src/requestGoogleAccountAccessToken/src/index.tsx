@@ -43,7 +43,7 @@ export type RequestGoogleAccountAccessTokenReturn = {
  *
  * Dev setup steps
  * 1. npm i @types/google.accounts
- * 2. add GOOGLE_CLIENT_ID to .env.local
+ * 2. add NEXT_PUBLIC_GOOGLE_CLIENT_ID to .env.local
  * 3. import <GoogleIdentityScript /> at page level
  */
 export default async function requestGoogleAccountAccessToken(
