@@ -5,7 +5,6 @@ import useFirebaseFunction from '../../../../../utils/cloud/functions/firebase/u
 import Button from '../../../../../input/Button/src'
 import useToast from '../../../../../feedback/useToast'
 import useOnTrue from '../../../../../utils/hooks/useOnTrue'
-import ErrorMessage from '../../../../../dataDisplay/ErrorMessage'
 
 export default function SendNotificationStory({ fcmRegistrationToken }) {
   const toast = useToast()
@@ -43,9 +42,7 @@ export default function SendNotificationStory({ fcmRegistrationToken }) {
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
         >
-          {sendPushNotification.error && (
-            <ErrorMessage error={sendPushNotification.error} />
-          )}
+          {sendPushNotification.error && sendPushNotification.error}
         </motion.div>
       </AnimatePresence>
     </div>

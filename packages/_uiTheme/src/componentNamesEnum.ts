@@ -8,6 +8,7 @@ const muiComponents = [
   'Chip', 
   'ChipSelector', 
   'Divider', 
+  'ErrorMessage', 
   'Image', 
   'List', 
   'Rating', 
