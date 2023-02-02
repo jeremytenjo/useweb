@@ -14,6 +14,7 @@ export type SwitchProps = {
   onChange?: (props: { event: any; value: any }) => any
   muiSwitchProps?: MuiSwitchProps
   children?: any
+  formControlLabelProps?: Partial<FormControlLabelProps>
 }
 
 export default function Switch({
@@ -24,6 +25,7 @@ export default function Switch({
   muiSwitchProps = {},
   label,
   labelPlacement = 'end',
+  formControlLabelProps = {} as any,
 }: SwitchProps) {
   const formContext = useFormContext()
 
@@ -43,6 +45,7 @@ export default function Switch({
             margin: 'auto',
             ...sx,
           }}
+          {...formControlLabelProps}
           control={
             <MuiSwitch
               defaultChecked={Boolean(defaultValue)}
