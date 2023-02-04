@@ -154,7 +154,6 @@ export default function TextField(defaultProps: TextFieldProps) {
 
         {!props.hideClearComponent ? (
           <>
-            props.clearComponent ? (
             <Box
               onClick={clearInput}
               sx={{
@@ -191,7 +190,6 @@ export default function TextField(defaultProps: TextFieldProps) {
                 </svg>
               )}
             </IconButton>
-            )
           </>
         ) : null}
 
