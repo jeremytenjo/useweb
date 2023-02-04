@@ -8,6 +8,8 @@ export type PopoverProps = {
   anchorOrigin?: MuiPopoverProps['anchorOrigin']
   transformOrigin?: MuiPopoverProps['transformOrigin']
   muiPopoverProps?: Partial<MuiPopoverProps>
+  onShow?: () => any
+  onHide?: () => any
 }
 
 /**
@@ -26,10 +28,12 @@ export default function Popover(props: PopoverProps) {
 
   const handleClick = (event: React.MouseEvent<HTMLButtonElement>) => {
     setOpenPopover(event.currentTarget)
+    props.onShow && props.onShow()
   }
 
   const handleClose = () => {
     setOpenPopover(null)
+    props.onHide && props.onHide()
   }
 
   return (
