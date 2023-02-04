@@ -162,7 +162,7 @@ export default function TextField(defaultProps: TextFieldProps) {
             >
               {props.clearComponent}
             </Box>
-            ) : (
+
             <IconButton
               name={`${props.name} reset`}
               aria-label={`${props.name} reset`}
