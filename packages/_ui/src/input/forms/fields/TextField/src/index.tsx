@@ -13,7 +13,7 @@ export type TextFieldProps = {
   innerSx?: BoxProps['sx']
   errorSx?: BoxProps['sx']
   id?: string
-  inputProps?: React.HTMLProps<HTMLInputElement>
+  inputProps?: React.HTMLProps<HTMLInputElement> | React.HTMLProps<HTMLTextAreaElement>
   required?: string
   onChange?: (newValue: { value: string | number }) => any
   onInputClear?: () => any
