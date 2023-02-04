@@ -5,6 +5,7 @@ import MuiIconButton, {
 
 export type IconButtonProps = MuiIconButtonProps & {
   name: string
+  component?: string
 }
 
 /**
