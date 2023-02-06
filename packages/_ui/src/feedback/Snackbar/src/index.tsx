@@ -1,4 +1,4 @@
-import React, { useState, createContext, useContext } from 'react'
+import React, { useState, createContext, useContext, useRef } from 'react'
 import Snackbar, { type SnackbarOrigin } from '@mui/material/Snackbar'
 import Alert, { type AlertColor } from '@mui/material/Alert'
 import Slide from '@mui/material/Slide'
@@ -15,6 +15,7 @@ type ShowProps = {
   disableAutoHide?: boolean
   action?: any
   anchorOrigin?: SnackbarOrigin
+  hideOnClick?: boolean
 }
 
 export const SnackbarContext = createContext<Return>({
@@ -27,6 +28,7 @@ export const SnackbarProvider = ({ children }) => {
   const defaultAutoHideDuration = 3000 as any
   const defaultAlertAnchorOrigin = { vertical: 'bottom', horizontal: 'center' } as any
 
+  const hideOnClickRef = useRef(true)
   const [open, setOpen] = useState(false)
   const [message, setMessage] = useState('')
   const [autoHideDuration, setAutoHideDuration] = useState(defaultAutoHideDuration)
@@ -41,7 +43,9 @@ export const SnackbarProvider = ({ children }) => {
     anchorOrigin = defaultAlertAnchorOrigin,
     disableAutoHide,
     action,
+    hideOnClick = true,
   }: ShowProps) => {
+    hideOnClickRef.current = hideOnClick
     setMessage(message)
     setSeverity(severity)
     setAutoHideDuration(autoHideDuration)
@@ -57,6 +61,12 @@ export const SnackbarProvider = ({ children }) => {
     setOpen(false)
   }
 
+  const onClick = () => {
+    if (hideOnClickRef.current) {
+      hide()
+    }
+  }
+
   return (
     <SnackbarContext.Provider
       value={{
@@ -67,6 +77,7 @@ export const SnackbarProvider = ({ children }) => {
       {children}
 
       <Snackbar
+        onClick={onClick}
         open={open}
         autoHideDuration={autoHideDuration}
         onClose={hide}
