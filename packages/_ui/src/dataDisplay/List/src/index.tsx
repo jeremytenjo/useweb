@@ -87,7 +87,7 @@ function Items({
   listItemKeyName,
 }) {
   return data.map((item, index) => {
-    const key = item?.[listItemKeyName]
+    const key = typeof item === 'string' ? item : item?.[listItemKeyName]
 
     if (!key) {
       throw new Error(
