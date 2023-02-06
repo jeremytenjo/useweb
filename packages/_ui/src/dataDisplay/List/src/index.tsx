@@ -10,7 +10,7 @@ type ListItemProps<DataItemType, ListItemPropsTypes = any> = (props: {
 export type ListProps<DataItemType, ListItemPropsTypes = any> = {
   data: any[]
   ListItemComponent: ListItemProps<DataItemType, ListItemPropsTypes>
-  listItemKeyName?: string
+  listItemKeyName?: keyof DataItemType
   listItemProps?: any
   sx?: BoxProps['sx']
   onItemClick?: (data: { data: any }) => any
@@ -30,7 +30,7 @@ export default function List<DataItemType, ListItemPropsTypes = any>({
   EmptyDataComponent = null,
   horizontalFullWidth,
   leftSpace,
-  listItemKeyName = 'id',
+  listItemKeyName,
 }: ListProps<DataItemType, ListItemPropsTypes>) {
   return (
     <Wrapper
@@ -46,7 +46,7 @@ export default function List<DataItemType, ListItemPropsTypes = any>({
           listItemProps={listItemProps}
           onItemClick={onItemClick}
           AdjacentItem={AdjacentItem}
-          listItemKeyName={listItemKeyName}
+          listItemKeyName={listItemKeyName as string}
         />
       ) : (
         EmptyDataComponent
@@ -84,7 +84,7 @@ function Items({
   listItemProps = {},
   onItemClick,
   AdjacentItem,
-  listItemKeyName,
+  listItemKeyName = 'id',
 }) {
   return data.map((item, index) => {
     const key = typeof item === 'string' ? item : item?.[listItemKeyName]
