@@ -10,6 +10,7 @@ type ListItemProps<DataItemType, ListItemPropsTypes = any> = (props: {
 export type ListProps<DataItemType, ListItemPropsTypes = any> = {
   data: any[]
   ListItemComponent: ListItemProps<DataItemType, ListItemPropsTypes>
+  listItemKeyName?: string
   listItemProps?: any
   sx?: BoxProps['sx']
   onItemClick?: (data: { data: any }) => any
@@ -29,6 +30,7 @@ export default function List<DataItemType, ListItemPropsTypes = any>({
   EmptyDataComponent = null,
   horizontalFullWidth,
   leftSpace,
+  listItemKeyName = 'id',
 }: ListProps<DataItemType, ListItemPropsTypes>) {
   return (
     <Wrapper
@@ -44,6 +46,7 @@ export default function List<DataItemType, ListItemPropsTypes = any>({
           listItemProps={listItemProps}
           onItemClick={onItemClick}
           AdjacentItem={AdjacentItem}
+          listItemKeyName={listItemKeyName}
         />
       ) : (
         EmptyDataComponent
@@ -81,9 +84,18 @@ function Items({
   listItemProps = {},
   onItemClick,
   AdjacentItem,
+  listItemKeyName,
 }) {
   return data.map((item, index) => {
-    const key = String(item?.id as any) + Math.random() + index
+    const key = item?.[listItemKeyName]
+
+    if (!key) {
+      throw new Error(
+        `Missing key in list item, listItemKeyName set to ${listItemKeyName} ${JSON.stringify(
+          item,
+        )}`,
+      )
+    }
 
     return (
       <Fragment key={key}>
