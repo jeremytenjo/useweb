@@ -11,7 +11,7 @@ import { useEffect, useRef } from 'react'
  * useKeyPress('a', onPress)
  * @description WARNING - if `onPress` function updates state, ensure to track that state in useRef and useState to keep state up to date. See `Carousel` for example.
  */
-export default function useKeyPress(keys: string, onPress?: () => void) {
+export default function useKeyPress(keys: string, onPress: () => void) {
   const keysArray = keys.split(' ').map((key) => key?.toLowerCase())
   const isSingleKey = keysArray.length === 1
   const pressedKeys = useRef<string[]>([])
