@@ -61,7 +61,6 @@ const muiPeerDeps = [
 ]
 
 const functionPackagePeerDeps = [
-  `"ts-toolbelt": "${packageJson.devDependencies['ts-toolbelt']}"`,
   `"@useweb/use-async": "${packageJson.devDependencies['@useweb/use-async']}"`,
   `"@useweb/async-tester": "${packageJson.devDependencies['@useweb/async-tester']}"`,
 ]
