@@ -3,6 +3,10 @@ import daysjs, { type Dayjs } from 'dayjs'
 export type DateProps = Dayjs
 
 /**
- * [Docs](https://day.js.org/docs/en/display/format)
+ * [Format](https://day.js.org/docs/en/display/format)
+ *
+ * [Plugins](https://day.js.org/docs/en/plugin/is-today)
  */
-export default daysjs
+export default function date(props: DateProps) {
+  return daysjs(props)
+}
