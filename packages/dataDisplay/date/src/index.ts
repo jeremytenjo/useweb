@@ -7,6 +7,8 @@ export type DateProps = Dayjs
  *
  * [Plugins](https://day.js.org/docs/en/plugin/is-today)
  */
-export default function date(props?: DateProps) {
+export default function date(
+  props?: string | number | Date | daysjs.Dayjs | null | undefined,
+) {
   return daysjs(props)
 }
