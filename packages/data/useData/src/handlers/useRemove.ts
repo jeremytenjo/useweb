@@ -16,7 +16,7 @@ export type ExecProps = {
 
 export type RemoveOptions<DataSchema> = {
   remover?: (data: RemoverProps<DataSchema>) => any | Promise<any> | undefined
-  onRemove?: (props: { result: any }) => any
+  onRemove?: (props: { result: RemoverProps<DataSchema> }) => any
   onRemoveError?: (props: { error: any }) => any
   onRemoveLoading?: (props: { loading: boolean }) => any
   removerPayload?: object

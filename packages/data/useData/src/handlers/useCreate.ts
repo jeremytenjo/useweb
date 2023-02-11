@@ -27,7 +27,7 @@ export type CreateOptions<DataSchema> = {
     | Promise<{ newItem: CreatorProps<DataSchema>['newItem'] | undefined } | undefined>
     | undefined
 
-  onCreate?: (props: { result: any }) => any
+  onCreate?: (props: { result: CreatorProps<DataSchema> }) => any
   onCreateError?: (props: { error: any }) => any
   onCreateLoading?: (props: { loading: boolean }) => any
   creatorPayload?: object
