@@ -4,14 +4,14 @@ import arrayDB from '@useweb/array-db'
 
 import type { HandlerPayloadType } from '..'
 
+export type UpdaterProps<DataSchema> = {
+  value: DataSchema
+}
+
 export type UpdaterReturn<DataSchema> = {
   updatedItem: DataSchema
   latestData: DataSchema[]
   payload?: DataSchema
-}
-
-export type UpdaterProps<DataSchema> = {
-  value: DataSchema
 }
 
 export type UpdateOptions<DataSchema> = {
