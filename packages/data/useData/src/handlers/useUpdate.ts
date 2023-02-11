@@ -68,6 +68,10 @@ export default function useUpdate<DataSchema>(
         value: updatedItem,
       })
 
+      if (!updaterRes?.updatedItem) {
+        throw new Error('Missing updatedItem return from updater')
+      }
+
       finalUpdatedItem = updaterRes.updatedItem
     }
 
