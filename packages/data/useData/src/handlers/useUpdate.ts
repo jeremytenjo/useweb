@@ -16,7 +16,7 @@ export type ExecProps<DataSchema> = {
 }
 
 export type UpdateOptions<DataSchema> = {
-  updater?: (data: UpdaterProps<DataSchema>) => any | Promise<any> | undefined
+  updater?: (data: ExecProps<DataSchema>) => DataSchema | Promise<DataSchema> | DataSchema
   onUpdate?: (props: { result: any }) => any
   onUpdateError?: (props: { error: any }) => any
   onUpdateLoading?: (props: { loading: boolean }) => any
@@ -37,11 +37,11 @@ export default function useUpdate<DataSchema>(
     onChange = () => null,
   }: HandlerPayloadType<DataSchema, any>,
   {
-    updater = () => null,
+    updater,
     onUpdate = () => null,
     onUpdateError = () => null,
     onUpdateLoading = () => null,
-    idKey,
+    idKey = 'id',
     updaterPayload = {},
   }: UpdateOptions<DataSchema> = {},
 ): UpdateReturn<DataSchema> {
@@ -49,15 +49,34 @@ export default function useUpdate<DataSchema>(
     id: dataId,
     value: updatedItem,
   }: ExecProps<DataSchema>): Promise<UpdaterProps<DataSchema>> => {
+    let finalUpdatedItem = updatedItem
+
+    if (updater) {
+      finalUpdatedItem = await updater({
+        id: dataId,
+        value: updatedItem,
+      })
+    }
+
+    const id = finalUpdatedItem?.[idKey]
+
+    if (!id) {
+      throw new Error(
+        `Missing id from idKey ${idKey} value ${JSON.stringify(finalUpdatedItem)}`,
+      )
+    }
+
     const latestData = arrayDB.update<DataSchema>(allData, {
-      data: updatedItem as any,
-      id: dataId,
+      data: finalUpdatedItem,
+      id,
       idKey,
     })
 
-    const returnData = { updatedItem, latestData, payload: updaterPayload }
-
-    await updater(returnData)
+    const returnData = {
+      updatedItem: finalUpdatedItem,
+      latestData,
+      payload: updaterPayload,
+    }
 
     return returnData
   }
