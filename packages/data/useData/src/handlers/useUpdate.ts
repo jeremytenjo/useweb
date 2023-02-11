@@ -4,19 +4,21 @@ import arrayDB from '@useweb/array-db'
 
 import type { HandlerPayloadType } from '..'
 
-export type UpdaterProps<DataSchema> = {
+export type UpdaterReturn<DataSchema> = {
   updatedItem: DataSchema
   latestData: DataSchema[]
   payload?: DataSchema
 }
 
-export type ExecProps<DataSchema> = {
+export type UpdaterProps<DataSchema> = {
   id: string | number
   value: DataSchema
 }
 
 export type UpdateOptions<DataSchema> = {
-  updater?: (data: ExecProps<DataSchema>) => DataSchema | Promise<DataSchema> | DataSchema
+  updater?: (
+    data: UpdaterProps<DataSchema>,
+  ) => DataSchema | Promise<DataSchema> | DataSchema
   onUpdate?: (props: { result: any }) => any
   onUpdateError?: (props: { error: any }) => any
   onUpdateLoading?: (props: { loading: boolean }) => any
@@ -27,7 +29,7 @@ export type UpdateOptions<DataSchema> = {
 export type UpdateReturn<DataSchema> = Object.P.Update<
   UseAsyncReturn,
   ['exec'],
-  (props: ExecProps<DataSchema>) => any
+  (props: UpdaterProps<DataSchema>) => any
 >
 
 export default function useUpdate<DataSchema>(
@@ -48,7 +50,7 @@ export default function useUpdate<DataSchema>(
   const fetcher = async ({
     id: dataId,
     value: updatedItem,
-  }: ExecProps<DataSchema>): Promise<UpdaterProps<DataSchema>> => {
+  }: UpdaterProps<DataSchema>): Promise<UpdaterReturn<DataSchema>> => {
     let finalUpdatedItem = updatedItem
 
     if (updater) {
@@ -83,7 +85,7 @@ export default function useUpdate<DataSchema>(
 
   const update = useAsync({
     fn: fetcher,
-    onResult: (props: { result: UpdaterProps<DataSchema> }) => {
+    onResult: (props: { result: UpdaterReturn<DataSchema> }) => {
       updateData({ newData: props.result.latestData })
       onUpdate({ result: props.result })
       onChange({ latestData: props.result.latestData })
