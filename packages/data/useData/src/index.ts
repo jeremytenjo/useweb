@@ -26,6 +26,7 @@ export type UseDataProps<DataSchema, FetcherPayloadProps extends object = any> =
   defaultData?: DataSchema[]
   onlyLocalStorage?: boolean | undefined
   enableLocalStorage?: boolean | undefined
+  idKey?: string
   onChange?: (props: { latestData: DataSchema[] | undefined }) => any
   get?: GetOptions<DataSchema, FetcherPayloadProps>
   create?: CreateOptions<DataSchema>
@@ -48,6 +49,7 @@ export type HandlerPayloadType<DataSchema, FetcherPayloadProps extends object> =
   data: DataSchema[]
   updateData: ({ newData }: { newData: DataSchema[] | undefined }) => void
   onChange?: UseDataProps<DataSchema, FetcherPayloadProps>['onChange']
+  idKey: string
 }
 // shares data with parent or siblings
 export default function useData<
@@ -57,6 +59,7 @@ export default function useData<
   id,
   defaultData,
   onChange = () => null,
+  idKey = 'id',
   onlyLocalStorage,
   enableLocalStorage,
   get: getOptions,
@@ -75,6 +78,7 @@ export default function useData<
     onlyLocalStorage,
     enableLocalStorage,
     data: [],
+    idKey,
   }
 
   const get = useGet<DataSchema, FetcherPayloadProps>(handlerPayload, getOptions)

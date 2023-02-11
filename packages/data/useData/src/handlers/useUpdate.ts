@@ -23,7 +23,6 @@ export type UpdateOptions<DataSchema> = {
   onUpdateError?: (props: { error: any }) => any
   onUpdateLoading?: (props: { loading: boolean }) => any
   updaterPayload?: any
-  idKey?: string
 }
 
 export type UpdateReturn<DataSchema> = Object.P.Update<
@@ -37,13 +36,13 @@ export default function useUpdate<DataSchema>(
     data: allData = [],
     updateData,
     onChange = () => null,
+    idKey,
   }: HandlerPayloadType<DataSchema, any>,
   {
     updater,
     onUpdate = () => null,
     onUpdateError = () => null,
     onUpdateLoading = () => null,
-    idKey = 'id',
     updaterPayload = {},
   }: UpdateOptions<DataSchema> = {},
 ): UpdateReturn<DataSchema> {

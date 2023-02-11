@@ -20,7 +20,6 @@ export type RemoveOptions<DataSchema> = {
   onRemoveError?: (props: { error: any }) => any
   onRemoveLoading?: (props: { loading: boolean }) => any
   removerPayload?: object
-  idKey?: string
 }
 
 export type RemoveReturn = Object.P.Update<
@@ -30,27 +29,31 @@ export type RemoveReturn = Object.P.Update<
 >
 
 export default function useRemove<DataSchema>(
-  { data = [], updateData, onChange = () => null }: HandlerPayloadType<DataSchema, any>,
+  {
+    data = [],
+    updateData,
+    onChange = () => null,
+    idKey,
+  }: HandlerPayloadType<DataSchema, any>,
   {
     remover = () => null,
     onRemove = () => null,
     onRemoveError = () => null,
     onRemoveLoading = () => null,
-    idKey,
     removerPayload = {},
   }: RemoveOptions<DataSchema> = {},
 ): RemoveReturn {
   const fetcher = async ({
     id: removedItemId,
   }: ExecProps): Promise<RemoverProps<DataSchema>> => {
+    await remover({ removedItemId, payload: removerPayload, latestData: data })
+
     const latestData = arrayDB.remove<DataSchema>(data, {
       id: removedItemId,
       idKey,
     })
 
     const returnData = { removedItemId, latestData, payload: removerPayload }
-
-    await remover(returnData)
 
     return returnData
   }
