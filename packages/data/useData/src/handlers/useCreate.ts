@@ -73,7 +73,7 @@ export default function useCreate<DataSchema>(
         latestData: allData,
       })
 
-      // if creator returns new value, add it to cache, if creator return nothing, add nothing to cache
+      // if creator returns new value, add it to cache, if creator return nothing, add raw payload to cache
       if (creatorRes && creatorRes.newItem) {
         const latestData = arrayDB.add(allData, {
           data: creatorRes.newItem,
