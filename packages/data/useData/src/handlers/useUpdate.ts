@@ -25,6 +25,8 @@ export type UpdateOptions<DataSchema> = {
     | UpdaterReturn<DataSchema>
     | Promise<UpdaterReturn<DataSchema>>
     | UpdaterReturn<DataSchema>
+    | undefined
+    | Promise<undefined>
   onUpdate?: (props: { result: any }) => any
   onUpdateError?: (props: { error: any }) => any
   onUpdateLoading?: (props: { loading: boolean }) => any
@@ -68,11 +70,9 @@ export default function useUpdate<DataSchema>(
         value: updatedItem,
       })
 
-      if (!updaterRes?.updatedItem) {
-        throw new Error('Missing updatedItem return from updater')
+      if (updaterRes?.updatedItem) {
+        finalUpdatedItem = updaterRes.updatedItem
       }
-
-      finalUpdatedItem = updaterRes.updatedItem
     }
 
     const id = finalUpdatedItem?.[idKey]
