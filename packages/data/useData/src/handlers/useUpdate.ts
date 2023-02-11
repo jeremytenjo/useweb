@@ -11,7 +11,6 @@ export type UpdaterReturn<DataSchema> = {
 }
 
 export type UpdaterProps<DataSchema> = {
-  id: string | number
   value: DataSchema
 }
 
@@ -47,14 +46,18 @@ export default function useUpdate<DataSchema>(
   }: UpdateOptions<DataSchema> = {},
 ): UpdateReturn<DataSchema> {
   const fetcher = async ({
-    id: dataId,
     value: updatedItem,
   }: UpdaterProps<DataSchema>): Promise<UpdaterReturn<DataSchema>> => {
+    if (!updatedItem[idKey]) {
+      throw new Error(
+        `Missing id from idKey ${idKey} value ${JSON.stringify(updatedItem)}`,
+      )
+    }
+
     let finalUpdatedItem = updatedItem
 
     if (updater) {
       finalUpdatedItem = await updater({
-        id: dataId,
         value: updatedItem,
       })
     }
