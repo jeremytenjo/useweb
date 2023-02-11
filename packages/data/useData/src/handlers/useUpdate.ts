@@ -10,6 +10,10 @@ export type UpdaterProps<DataSchema> = {
 
 export type UpdaterReturn<DataSchema> = {
   updatedItem: DataSchema
+}
+
+type FetcherReturn<DataSchema> = {
+  updatedItem: DataSchema
   latestData: DataSchema[]
   payload?: DataSchema
 }
@@ -17,7 +21,10 @@ export type UpdaterReturn<DataSchema> = {
 export type UpdateOptions<DataSchema> = {
   updater?: (
     data: UpdaterProps<DataSchema>,
-  ) => DataSchema | Promise<DataSchema> | DataSchema
+  ) =>
+    | UpdaterReturn<DataSchema>
+    | Promise<UpdaterReturn<DataSchema>>
+    | UpdaterReturn<DataSchema>
   onUpdate?: (props: { result: any }) => any
   onUpdateError?: (props: { error: any }) => any
   onUpdateLoading?: (props: { loading: boolean }) => any
@@ -47,7 +54,7 @@ export default function useUpdate<DataSchema>(
 ): UpdateReturn<DataSchema> {
   const fetcher = async ({
     value: updatedItem,
-  }: UpdaterProps<DataSchema>): Promise<UpdaterReturn<DataSchema>> => {
+  }: UpdaterProps<DataSchema>): Promise<FetcherReturn<DataSchema>> => {
     if (!updatedItem[idKey]) {
       throw new Error(
         `Missing id from idKey ${idKey} value ${JSON.stringify(updatedItem)}`,
@@ -57,9 +64,11 @@ export default function useUpdate<DataSchema>(
     let finalUpdatedItem = updatedItem
 
     if (updater) {
-      finalUpdatedItem = await updater({
+      const updaterRes = await updater({
         value: updatedItem,
       })
+
+      finalUpdatedItem = updaterRes.updatedItem
     }
 
     const id = finalUpdatedItem?.[idKey]
@@ -87,7 +96,7 @@ export default function useUpdate<DataSchema>(
 
   const update = useAsync({
     fn: fetcher,
-    onResult: (props: { result: UpdaterReturn<DataSchema> }) => {
+    onResult: (props: { result: FetcherReturn<DataSchema> }) => {
       updateData({ newData: props.result.latestData })
       onUpdate({ result: props.result })
       onChange({ latestData: props.result.latestData })
