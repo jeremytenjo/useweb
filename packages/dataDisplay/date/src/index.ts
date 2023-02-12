@@ -12,3 +12,10 @@ export default function date(
 ) {
   return daysjs(props)
 }
+
+/**
+ * Returns current date in ISO, prefect for current date timestamps
+ */
+export const getDateTimestamp = () => {
+  return Date.parse(date(date().toString()).toISOString())
+}
