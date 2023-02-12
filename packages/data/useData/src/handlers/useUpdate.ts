@@ -11,6 +11,7 @@ export type UpdaterProps<DataSchema> = {
 export type UpdaterReturn<DataSchema> =
   | {
       updatedItem: DataSchema
+      replaceIdWith?: string
     }
   | undefined
 
@@ -59,6 +60,7 @@ export default function useUpdate<DataSchema>(
     }
 
     let finalUpdatedItem = updatedItem
+    let replaceIdWith: undefined | string = undefined
 
     if (updater) {
       const updaterRes = await updater({
@@ -67,6 +69,10 @@ export default function useUpdate<DataSchema>(
 
       if (updaterRes?.updatedItem) {
         finalUpdatedItem = updaterRes.updatedItem
+      }
+
+      if (updaterRes?.replaceIdWith) {
+        replaceIdWith = updaterRes.replaceIdWith
       }
     }
 
@@ -82,6 +88,7 @@ export default function useUpdate<DataSchema>(
       data: finalUpdatedItem,
       id,
       idKey,
+      replaceIdWith,
     })
 
     const returnData = {

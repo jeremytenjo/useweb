@@ -13,6 +13,7 @@ export type UpdateTypes<ArrayDataSchema> = {
   data: ArrayDataSchema
   id: string | number
   idKey?: string
+  replaceIdWith?: string
 }
 
 export type RemoveTypes = {
@@ -50,13 +51,18 @@ export default {
 
   update: <ArrayDataSchema>(
     array: ArrayDataSchema[] = [],
-    { data, id, idKey = 'id' }: UpdateTypes<ArrayDataSchema>,
+    { data, id, idKey = 'id', replaceIdWith }: UpdateTypes<ArrayDataSchema>,
   ) => {
     validate(data)
     validate(id, { validate: 'id' })
     const newData = array.slice()
     const itemInDataIndex = array.findIndex((data) => data[idKey] === id)
-    newData[itemInDataIndex] = { id, ...data }
+    newData[itemInDataIndex] = data
+    newData[itemInDataIndex][idKey] = id
+
+    if (replaceIdWith) {
+      newData[itemInDataIndex][idKey] = replaceIdWith
+    }
 
     return newData
   },
