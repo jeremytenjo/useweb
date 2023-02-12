@@ -39,6 +39,7 @@ export type UseDataReturn<DataSchema, FetcherPayloadProps extends object> = {
   create: CreateReturn<DataSchema>
   update: UpdateReturn<DataSchema>
   remove: RemoveReturn
+  mutate: UpdateDateType<DataSchema>
 }
 
 export type HandlerPayloadType<DataSchema, FetcherPayloadProps extends object> = {
@@ -47,10 +48,17 @@ export type HandlerPayloadType<DataSchema, FetcherPayloadProps extends object> =
   onlyLocalStorage: UseDataProps<DataSchema, FetcherPayloadProps>['onlyLocalStorage']
   enableLocalStorage: UseDataProps<DataSchema, FetcherPayloadProps>['enableLocalStorage']
   data: DataSchema[]
-  updateData: ({ newData }: { newData: DataSchema[] | undefined }) => void
+  updateData: UpdateDateType<DataSchema>
   onChange?: UseDataProps<DataSchema, FetcherPayloadProps>['onChange']
   idKey: string
 }
+
+type UpdateDateType<DataSchema> = ({
+  newData,
+}: {
+  newData: DataSchema[] | undefined
+}) => void
+
 // shares data with parent or siblings
 export default function useData<
   DataSchema extends object,
@@ -95,5 +103,6 @@ export default function useData<
     update,
     remove,
     create,
+    mutate: get.update,
   }
 }
