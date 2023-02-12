@@ -21,11 +21,7 @@ type FetcherReturn<DataSchema> = {
 export type UpdateOptions<DataSchema> = {
   updater?: (
     data: UpdaterProps<DataSchema>,
-  ) =>
-    | UpdaterReturn<DataSchema>
-    | Promise<UpdaterReturn<DataSchema> | undefined>
-    | UpdaterReturn<DataSchema>
-    | undefined
+  ) => Promise<UpdaterReturn<DataSchema> | undefined>
   onUpdate?: (props: { result: FetcherReturn<DataSchema> }) => any
   onUpdateError?: (props: { error: any }) => any
   onUpdateLoading?: (props: { loading: boolean }) => any
