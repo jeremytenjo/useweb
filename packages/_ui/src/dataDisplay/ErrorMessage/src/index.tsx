@@ -5,6 +5,7 @@ import Text from '@useweb/ui/Text'
 export type ErrorMessageProps = {
   error: any
   sx?: AlertProps['sx']
+  message?: string
   logError?: boolean
 }
 
@@ -14,7 +15,7 @@ export default function ErrorMessage(props: ErrorMessageProps) {
     props.error instanceof Error ? String(props.error) : JSON.stringify(props.error)
 
   if (process.env.NODE_ENV !== 'production' && error && logError) {
-    console.error(props.error)
+    console.error(error)
   }
 
   return error && error !== 'null' ? (
@@ -26,7 +27,7 @@ export default function ErrorMessage(props: ErrorMessageProps) {
       }}
     >
       <Text
-        text={error.replace(/"/g, '').replace('Error:', '')}
+        text={props.message || error.replace(/"/g, '').replace('Error:', '')}
         sx={{
           color: 'error.main',
           textAlign: ['center', , 'left'],
