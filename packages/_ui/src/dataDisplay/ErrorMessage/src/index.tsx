@@ -2,11 +2,20 @@ import React from 'react'
 import Alert, { type AlertProps } from '@mui/material/Alert'
 import Text from '@useweb/ui/Text'
 
-export type ErrorMessageProps = { error: any; sx?: AlertProps['sx'] }
+export type ErrorMessageProps = {
+  error: any
+  sx?: AlertProps['sx']
+  logError?: boolean
+}
 
 export default function ErrorMessage(props: ErrorMessageProps) {
+  const { logError = true } = props
   const error =
     props.error instanceof Error ? String(props.error) : JSON.stringify(props.error)
+
+  if (process.env.NODE_ENV !== 'production' && error && logError) {
+    console.error(props.error)
+  }
 
   return error && error !== 'null' ? (
     <Alert
