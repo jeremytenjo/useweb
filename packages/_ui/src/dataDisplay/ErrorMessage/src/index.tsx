@@ -3,8 +3,8 @@ import Alert, { type AlertProps } from '@mui/material/Alert'
 import Text from '@useweb/ui/Text'
 
 export type ErrorMessageProps = {
-  error: any
   message: string | Error
+  error: any
   sx?: AlertProps['sx']
   logError?: boolean
 }
