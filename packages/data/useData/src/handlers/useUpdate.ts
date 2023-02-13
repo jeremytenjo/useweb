@@ -27,6 +27,7 @@ export type UpdateOptions<DataSchema> = {
   onUpdateError?: (props: { error: any }) => any
   onUpdateLoading?: (props: { loading: boolean }) => any
   updaterPayload?: any
+  onUpdateStart?: () => any
 }
 
 export type UpdateReturn<DataSchema> = Object.P.Update<
@@ -48,6 +49,7 @@ export default function useUpdate<DataSchema>(
     onUpdateError = () => null,
     onUpdateLoading = () => null,
     updaterPayload = {},
+    onUpdateStart,
   }: UpdateOptions<DataSchema> = {},
 ): UpdateReturn<DataSchema> {
   const fetcher = async ({
@@ -58,6 +60,8 @@ export default function useUpdate<DataSchema>(
         `Missing id from idKey ${idKey} value ${JSON.stringify(updatedItem)}`,
       )
     }
+
+    onUpdateStart && onUpdateStart()
 
     let finalUpdatedItem = updatedItem
     let replaceIdWith: undefined | string = undefined
