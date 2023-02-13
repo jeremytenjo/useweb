@@ -1,8 +1,12 @@
+import { type QueryDocumentSnapshot, type DocumentData } from 'firebase/firestore'
+
 import useFirebase from '../../useFirebase/src'
 import useGet from '../handlers/useGet'
 import useCreate from '../handlers/useCreate'
 import useRemove from '../handlers/useRemove'
 import useUpdate from '../handlers/useUpdate'
+
+export type FirestoreDocumentType = QueryDocumentSnapshot<DocumentData>
 
 export type LocalStorageOptionsTypes = {
   getterFunction?: (options: { key: string }) => any
