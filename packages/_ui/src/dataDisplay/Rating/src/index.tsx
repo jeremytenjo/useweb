@@ -4,12 +4,12 @@ import MuiRating, { type RatingProps as MuiRatingProps } from '@mui/material/Rat
 export type RatingProps = MuiRatingProps
 
 /**
- * [API](https://mui.com/material-ui/api/avatar/)
+ * [API](https://mui.com/material-ui/api/rating/)
  *
- * [Demo](https://mui.com/material-ui/react-avatar/)
+ * [Demo](https://mui.com/material-ui/react-rating/)
  *
  * @example
- * <Rating />
+ * <Rating value={5} />
  */
 export default function Rating(props: RatingProps) {
   return <MuiRating {...props} />
