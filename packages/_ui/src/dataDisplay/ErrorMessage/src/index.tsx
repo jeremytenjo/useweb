@@ -15,7 +15,7 @@ export default function ErrorMessage(props: ErrorMessageProps) {
     props.error instanceof Error ? String(props.error) : JSON.stringify(props.error)
 
   const errorMessage =
-    props.error instanceof Error ? String(props.error) : String(props.message)
+    props.message instanceof Error ? String(props.message) : String(props.message)
 
   if (process.env.NODE_ENV !== 'production' && error && logError) {
     console.error(error)
