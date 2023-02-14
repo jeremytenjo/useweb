@@ -6,22 +6,20 @@ export type ErrorMessageProps = {
   message: string | Error
   error: any
   sx?: AlertProps['sx']
-  logError?: boolean
+  disableLog?: boolean
 }
 
 export default function ErrorMessage(props: ErrorMessageProps) {
-  const { logError = true } = props
-  const error =
-    props.error instanceof Error ? String(props.error) : JSON.stringify(props.error)
-
   const errorMessage =
     props.message instanceof Error ? String(props.message) : String(props.message)
 
-  if (process.env.NODE_ENV !== 'production' && error && logError) {
-    console.error(error)
+  if (props.error && !props.disableLog && process.env.NODE_ENV !== 'production') {
+    console.error(
+      props.error instanceof Error ? String(props.error) : JSON.stringify(props.error),
+    )
   }
 
-  return error && error !== 'null' ? (
+  return props.error ? (
     <Alert
       data-id='ErrorMessage'
       severity='error'
@@ -30,10 +28,7 @@ export default function ErrorMessage(props: ErrorMessageProps) {
       }}
     >
       <Text
-        text={
-          errorMessage.replace(/"/g, '').replace('Error:', '') ||
-          error.replace(/"/g, '').replace('Error:', '')
-        }
+        text={errorMessage.replace(/"/g, '').replace('Error:', '')}
         sx={{
           color: 'error.main',
           textAlign: ['center', , 'left'],
