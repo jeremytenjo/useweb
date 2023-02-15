@@ -15,26 +15,13 @@ function LoadingSkeleton(props: LoadingSkeletonProps) {
         ...(props.sx || {}),
         '& [data-id="Shape"]': {
           background: props.pauseAnimation ? 'black' : `#f6f7f8`,
-          backgroundImage: props.pauseAnimation
-            ? 'none'
-            : `linear-gradient(to right, #f6f7f8 0%, #edeef1 20%, #f6f7f8 40%, #f6f7f8 100%)`,
-          backgroundRepeat: `no-repeat`,
-          backgroundSize: `800px 104px`,
-          display: `inline-block`,
-          position: `relative`,
-          WebkitAnimationDuration: `1s`,
-          WebkitAnimationFillMode: `forwards`,
-          WebkitAnimationIterationCount: `infinite`,
-          WebkitAnimationName: `placeholderShimmer`,
-          WebkitAnimationTimingFunction: `linear`,
+          animation: 'blink 2s infinite both',
         },
 
-        '@-webkit-keyframes placeholderShimmer': props.pauseAnimation
-          ? {}
-          : {
-              '0%': { backgroundPosition: `-468px 0` },
-              '100%': { backgroundPosition: `468px 0` },
-            },
+        '@keyframes blink': {
+          '0%, 50%, 100%': { opacity: 1 },
+          '25%, 75%': { opacity: 0.5 },
+        },
       }}
     >
       {props.children}

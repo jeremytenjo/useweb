@@ -6,7 +6,7 @@ export default {
   title: 'Data Display/LoadingSkeleton',
 }
 
-const Template = (args) => {
+const Template = () => {
   return (
     <>
       <LoadingSkeleton
