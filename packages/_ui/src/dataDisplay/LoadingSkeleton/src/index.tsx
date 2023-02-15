@@ -15,7 +15,7 @@ function LoadingSkeleton(props: LoadingSkeletonProps) {
         ...(props.sx || {}),
         '& [data-id="Shape"]': {
           background: props.pauseAnimation ? 'black' : `#f6f7f8`,
-          animation: 'blink 2s infinite both',
+          animation: props.pauseAnimation ? 'none' : 'blink 2s infinite both',
         },
 
         '@keyframes blink': {
