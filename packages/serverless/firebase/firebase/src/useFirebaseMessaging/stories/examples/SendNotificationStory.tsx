@@ -1,10 +1,10 @@
 import React from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import Button from '@useweb/button'
+import Button from '@useweb/ui/Button'
 
-import useFirebaseFunction from '../../../../functions/useFirebaseFunction/src/index'
-import useToast from '../../../../../../feedback/useToast'
-import ErrorMessage from '../../../../../../dataDisplay/ErrorMessage'
+import useFirebaseFunction from '../../../useFirebaseFunction/src'
+import useToast from '../../../../../../../feedback/useToast'
+import ErrorMessage from '../../../../../../../_ui/src/dataDisplay/ErrorMessage/src'
 
 export default function SendNotificationStory({ fcmRegistrationToken }) {
   const toast = useToast()
@@ -28,11 +28,9 @@ export default function SendNotificationStory({ fcmRegistrationToken }) {
       <p>{fcmRegistrationToken}</p>
       <br />
 
-      <Button
-        text='Send notification'
-        loading={sendPushNotification.loading}
-        onClick={send}
-      />
+      <Button name='Send notification' onClick={send}>
+        {sendPushNotification.loading ? 'Sending...' : 'Send notification'}
+      </Button>
       <br />
 
       <AnimatePresence>
@@ -42,7 +40,10 @@ export default function SendNotificationStory({ fcmRegistrationToken }) {
           exit={{ opacity: 0 }}
         >
           {sendPushNotification.error && (
-            <ErrorMessage error={sendPushNotification.error} />
+            <ErrorMessage
+              error={sendPushNotification.error}
+              message={sendPushNotification.error}
+            />
           )}
         </motion.div>
       </AnimatePresence>

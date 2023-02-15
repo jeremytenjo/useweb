@@ -1,0 +1,33 @@
+import { Meta, Story, Canvas, ArgsTable } from '@storybook/addon-docs'
+
+import B from '../../../sb/variationBlock/index'
+import Icon from '../../Icon/library/IconSearchMaterial/index'
+import Text from '../../Text'
+import LoadingSkeleton from '../index'
+
+<Meta title='Data Display/LoadingSkeleton' />
+
+# LoadingSkeleton
+
+```js
+import LoadingSkeleton from '@useweb/lib/Data Display/LoadingSkeleton'
+```
+
+#### Props
+
+<Props of={LoadingSkeleton} />
+
+#### Example
+
+<Canvas>
+  <Story name='Examples'>
+    <LoadingSkeleton>
+      <LoadingSkeleton.Shape
+        sx={{
+          height: `100px`,
+          width: `325px`,
+        }}
+      />
+    </LoadingSkeleton>
+  </Story>
+</Canvas>
