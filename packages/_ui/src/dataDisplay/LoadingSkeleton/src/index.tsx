@@ -5,6 +5,7 @@ export type LoadingSkeletonProps = {
   children: any
   sx?: BoxProps['sx']
   pauseAnimation?: boolean
+  devMode?: boolean
 }
 
 function LoadingSkeleton(props: LoadingSkeletonProps) {
@@ -14,7 +15,7 @@ function LoadingSkeleton(props: LoadingSkeletonProps) {
       sx={{
         ...(props.sx || {}),
         '& [data-id="Shape"]': {
-          backgroundColor: props.pauseAnimation ? 'black' : `#e4e4e4`,
+          backgroundColor: props.devMode ? '#000000' : `#e4e4e4`,
           animation: props.pauseAnimation ? 'none' : 'blink 2s infinite both',
         },
 
