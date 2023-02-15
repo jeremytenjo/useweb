@@ -3,6 +3,7 @@ import Box, { type BoxProps } from '@mui/material/Box'
 
 export type LoadingSkeletonProps = {
   children: any
+  sx?: BoxProps['sx']
 }
 
 export default function LoadingSkeleton(props: LoadingSkeletonProps) {
@@ -10,6 +11,7 @@ export default function LoadingSkeleton(props: LoadingSkeletonProps) {
     <Box
       data-id='LoadingSkeleton'
       sx={{
+        ...(props.sx || {}),
         '& [data-id="Shape"]': {
           background: `#f6f7f8`,
           backgroundImage: `linear-gradient(to right, #f6f7f8 0%, #edeef1 20%, #f6f7f8 40%, #f6f7f8 100%)`,
