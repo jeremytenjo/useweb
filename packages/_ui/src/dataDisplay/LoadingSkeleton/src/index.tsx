@@ -14,8 +14,10 @@ export default function LoadingSkeleton(props: LoadingSkeletonProps) {
       sx={{
         ...(props.sx || {}),
         '& [data-id="Shape"]': {
-          background: props.pauseAnimation ? 'red' : `#f6f7f8`,
-          backgroundImage: `linear-gradient(to right, #f6f7f8 0%, #edeef1 20%, #f6f7f8 40%, #f6f7f8 100%)`,
+          background: props.pauseAnimation ? 'black' : `#f6f7f8`,
+          backgroundImage: props.pauseAnimation
+            ? 'none'
+            : `linear-gradient(to right, #f6f7f8 0%, #edeef1 20%, #f6f7f8 40%, #f6f7f8 100%)`,
           backgroundRepeat: `no-repeat`,
           backgroundSize: `800px 104px`,
           display: `inline-block`,
