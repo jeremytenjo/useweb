@@ -1,4 +1,4 @@
-import daysjs, { type Dayjs } from 'dayjs'
+import daysjsLib, { type Dayjs } from 'dayjs'
 
 export type DateProps = Dayjs
 
@@ -8,10 +8,12 @@ export type DateProps = Dayjs
  * [Plugins](https://day.js.org/docs/en/plugin/is-today)
  */
 export default function date(
-  props?: string | number | Date | daysjs.Dayjs | null | undefined,
+  props?: string | number | Date | daysjsLib.Dayjs | null | undefined,
 ) {
-  return daysjs(props)
+  return daysjsLib(props)
 }
+
+export const dayjs = daysjsLib
 
 /**
  * Returns current date in ISO, prefect for current date timestamps
