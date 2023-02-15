@@ -7,7 +7,7 @@ export type LoadingSkeletonProps = {
   pauseAnimation?: boolean
 }
 
-export default function LoadingSkeleton(props: LoadingSkeletonProps) {
+function LoadingSkeleton(props: LoadingSkeletonProps) {
   return (
     <Box
       data-id='LoadingSkeleton'
@@ -51,3 +51,5 @@ function Shape(props: ShapeProps) {
 }
 
 LoadingSkeleton.Shape = Shape
+
+export default LoadingSkeleton
