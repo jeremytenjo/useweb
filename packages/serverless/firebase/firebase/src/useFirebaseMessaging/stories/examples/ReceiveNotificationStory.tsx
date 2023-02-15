@@ -4,7 +4,7 @@ import CopyToClipboard from '../../../../../../../input/CopyToClipboard'
 import Code from '../../../../../../../dataDisplay/Code/index'
 import Text from '../../../../../../../_ui/src/dataDisplay/Text/src'
 import showNotification from '../../../../../../../feedback/notification/showNotification'
-import ErrorMessage from '../../../../../../../dataDisplay/ErrorMessage'
+import ErrorMessage from '../../../../../../../_ui/src/dataDisplay/ErrorMessage/src'
 import ShareButton from '../../../../../../../dataDisplay/IconSpecial/ShareButton'
 import Button from '../../../../../../../_ui/src/input/Button/src'
 import useFirebaseMessaging from '../../src'
@@ -37,7 +37,9 @@ export default function ReceiveNotificationStory() {
         />
       )}
 
-      {messaging.error && <ErrorMessage error={messaging.error} />}
+      {messaging.error && (
+        <ErrorMessage error={messaging.error} message={messaging.error} />
+      )}
 
       {messaging.isReadyToUse &&
         !messaging.error &&
