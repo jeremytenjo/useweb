@@ -130,6 +130,10 @@ export default function useGet<DataSchema, FetcherPayloadProps extends object>(
   const getFetching = () => {
     const fetching = false
 
+    if (!swrKey()) {
+      return false
+    }
+
     if (
       !swr.data &&
       !swr.error &&
@@ -147,7 +151,7 @@ export default function useGet<DataSchema, FetcherPayloadProps extends object>(
 
   const fetching = useMemo(
     () => getFetching(),
-    [swr.data, swr.error, localStorageData.data, localStorageData.error],
+    [swr.data, swr.error, localStorageData.data, localStorageData.error, swrKey()],
   )
 
   const data = useMemo(
