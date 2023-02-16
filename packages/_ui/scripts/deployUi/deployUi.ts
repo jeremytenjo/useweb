@@ -7,13 +7,13 @@ import log from '../../../../devtools/utils/log.js'
 import pkgJson from '../../package.json' assert { type: 'json' }
 
 export default async function deployUi() {
-  const { newPackageVerison } = await deployUiTheme({ bumpMinorVersion: true })
+  const { newPackageVersion } = await deployUiTheme({ bumpMinorVersion: true })
   log.success('Deployed Ui Theme')
 
   await modifyJsonFile(`${process.cwd()}/package.json`, {
     peerDependencies: {
       ...pkgJson.peerDependencies,
-      '@useweb/ui-theme': newPackageVerison,
+      '@useweb/ui-theme': newPackageVersion,
     },
   })
 

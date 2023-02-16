@@ -24,6 +24,7 @@ export default function ErrorMessage(props: ErrorMessageProps) {
       data-id='ErrorMessage'
       severity='error'
       sx={{
+        height: 'fit-content',
         ...(props.sx || {}),
       }}
     >

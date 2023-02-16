@@ -21,5 +21,5 @@ export default async function deployUiTheme(props: DeployUiThemeProps) {
     })
   }
 
-  return { newPackageVerison: pkj?.default?.version }
+  return { newPackageVersion: pkj?.default?.version }
 }
