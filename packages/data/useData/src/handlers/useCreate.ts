@@ -107,7 +107,7 @@ export default function useCreate<DataSchema, CreatorPayloadProps extends object
 
   const create = useAsync({
     fn: fetcher,
-    onResult: (props: { result: CreatorProps<DataSchema, CreatorPayloadProps> }) => {
+    onResult: (props: { result: FetcherReturn<DataSchema> }) => {
       updateData({ newData: props.result.latestData })
       onCreate({ result: props.result })
       onChange({ latestData: props.result.latestData })
