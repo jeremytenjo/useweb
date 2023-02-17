@@ -15,7 +15,7 @@ import useRemove, {
   type RemoverProps as Remover,
 } from './handlers/useRemove'
 
-export type CreatorProps<DataSchema, CreatorPayloadProps> = Creator<
+export type CreatorProps<DataSchema, CreatorPayloadProps = any> = Creator<
   DataSchema,
   CreatorPayloadProps
 >
