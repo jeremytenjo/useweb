@@ -43,6 +43,10 @@ export default function useRemove<DataSchema>(
   const fetcher = async ({
     id: removedItemId,
   }: ExecProps): Promise<RemoverProps<DataSchema>> => {
+    if (!removedItemId) {
+      throw new Error('missing id from remove exec')
+    }
+
     await remover({ removedItemId, payload: removerPayload, latestData: data })
 
     const latestData = arrayDB.remove<DataSchema>(data, {
