@@ -21,7 +21,7 @@ type FetcherReturn<DataSchema> = {
   latestData: DataSchema[]
 }
 
-export type ExecProps<DataSchema, CreatorPayloadProps> = {
+type ExecProps<DataSchema, CreatorPayloadProps> = {
   payload: CreatorPayloadProps
   newItem: DataSchema
 }
@@ -45,7 +45,7 @@ export type CreateOptions<DataSchema, CreatorPayloadProps> = {
 export type CreateReturn<DataSchema, CreatorPayloadProps> = Object.P.Update<
   UseAsyncReturn,
   ['exec'],
-  (props: ExecProps<DataSchema, CreatorPayloadProps>) => any
+  (props: CreatorProps<DataSchema, CreatorPayloadProps>) => any
 >
 
 export default function useCreate<DataSchema, CreatorPayloadProps extends object>(
