@@ -10,7 +10,7 @@ export type RemoverProps<DataSchema> = {
   payload?: any
 }
 
-export type ExecProps = {
+type ExecProps = {
   id: string | number
 }
 
