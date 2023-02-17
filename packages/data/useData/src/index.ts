@@ -44,7 +44,7 @@ export type UseDataProps<
 export type UseDataReturn<
   DataSchema,
   FetcherPayloadProps extends object,
-  CreatorPayloadProps extends object,
+  CreatorPayloadProps extends object = any,
 > = {
   get: GetReturn<DataSchema, FetcherPayloadProps>
   create: CreateReturn<DataSchema, CreatorPayloadProps>

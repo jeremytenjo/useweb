@@ -1,4 +1,3 @@
-import { Object } from 'ts-toolbelt'
 import useAsync, { type UseAsyncReturn } from '@useweb/use-async'
 import arrayDB from '@useweb/array-db'
 
@@ -22,11 +21,9 @@ export type RemoveOptions<DataSchema> = {
   removerPayload?: object
 }
 
-export type RemoveReturn = Object.P.Update<
-  UseAsyncReturn,
-  ['exec'],
-  (props: ExecProps) => any
->
+export type RemoveReturn = Omit<UseAsyncReturn, 'exec'> & {
+  exec: (props: ExecProps) => any
+}
 
 export default function useRemove<DataSchema>(
   {

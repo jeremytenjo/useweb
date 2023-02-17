@@ -1,4 +1,3 @@
-import { Object } from 'ts-toolbelt'
 import useAsync, { type UseAsyncReturn } from '@useweb/use-async'
 import arrayDB from '@useweb/array-db'
 
@@ -30,11 +29,9 @@ export type UpdateOptions<DataSchema> = {
   onUpdateStart?: () => any
 }
 
-export type UpdateReturn<DataSchema> = Object.P.Update<
-  UseAsyncReturn,
-  ['exec'],
-  (props: UpdaterProps<DataSchema>) => any
->
+export type UpdateReturn<DataSchema> = Omit<UseAsyncReturn, 'exec'> & {
+  exec: (props: UpdaterProps<DataSchema>) => any
+}
 
 export default function useUpdate<DataSchema>(
   {

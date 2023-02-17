@@ -1,4 +1,3 @@
-import { Object } from 'ts-toolbelt'
 import useAsync, { type UseAsyncReturn } from '@useweb/use-async'
 import arrayDB, { type AddTypes } from '@useweb/array-db'
 
@@ -42,11 +41,12 @@ export type CreateOptions<DataSchema, CreatorPayloadProps> = {
   ifExists?: AddTypes['ifExists']
 }
 
-export type CreateReturn<DataSchema, CreatorPayloadProps> = Object.P.Update<
+export type CreateReturn<DataSchema, CreatorPayloadProps> = Omit<
   UseAsyncReturn,
-  ['exec'],
-  (props: CreatorProps<DataSchema, CreatorPayloadProps>) => any
->
+  'exec'
+> & {
+  exec: (props: CreatorProps<DataSchema, CreatorPayloadProps>) => any
+}
 
 export default function useCreate<DataSchema, CreatorPayloadProps extends object>(
   {
