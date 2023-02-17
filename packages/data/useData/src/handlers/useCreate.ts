@@ -3,35 +3,23 @@ import arrayDB, { type AddTypes } from '@useweb/array-db'
 
 import type { HandlerPayloadType } from '..'
 
-export type CreatorProps<DataSchema, CreatorPayloadProps = any> =
-  | {
-      // use to pass data to creator when creator forms the new newItem
-      payload: CreatorPayloadProps
-      latestData?: DataSchema[]
-    }
-  | {
-      // past to creator function, use when adding a newItem manually
-      newItem: DataSchema
-      latestData?: DataSchema[]
-    }
+export type CreatorProps<DataSchema, CreatorPayloadProps = any> = {
+  // past to creator function, use when adding a newItem manually
+  newItem?: DataSchema
+  // use to pass data to creator when creator forms the new newItem
+  payload?: CreatorPayloadProps
+  latestData?: DataSchema[]
+}
 
 type FetcherReturn<DataSchema> = {
   createdItem: DataSchema
   latestData: DataSchema[]
 }
 
-type ExecProps<DataSchema, CreatorPayloadProps> = {
-  payload: CreatorPayloadProps
-  newItem: DataSchema
-}
-
 export type CreateOptions<DataSchema, CreatorPayloadProps> = {
   creator?: (
     data: CreatorProps<DataSchema, CreatorPayloadProps>,
-  ) =>
-    | { newItem: DataSchema | undefined }
-    | Promise<{ newItem: DataSchema | undefined } | undefined>
-    | undefined
+  ) => { newItem: DataSchema } | Promise<{ newItem: DataSchema }>
 
   onCreate?: (props: { result: CreatorProps<DataSchema, CreatorPayloadProps> }) => any
   onCreateError?: (props: { error: any }) => any
@@ -64,26 +52,29 @@ export default function useCreate<DataSchema, CreatorPayloadProps extends object
     creatorPayload,
   }: CreateOptions<DataSchema, CreatorPayloadProps> = {},
 ): CreateReturn<DataSchema, CreatorPayloadProps> {
-  const fetcher = async ({
-    newItem,
-    payload,
-  }: ExecProps<DataSchema, CreatorPayloadProps>): Promise<FetcherReturn<DataSchema>> => {
-    const createdItem = newItem
+  const fetcher = async (
+    props: CreatorProps<DataSchema, CreatorPayloadProps>,
+  ): Promise<FetcherReturn<DataSchema>> => {
+    const createdItem = props.newItem as DataSchema
     let returnData = { createdItem, latestData: allData }
 
     if (creator) {
       // creator returns new item with id set by database
       const creatorRes = await creator({
         payload: {
-          ...(payload || {}),
-          ...(creatorPayload || {}),
-        } as any,
-        newItem,
+          ...(props.payload || {}),
+          ...(creatorPayload || ({} as CreatorPayloadProps)),
+        },
+        newItem: props.newItem,
         latestData: allData,
       })
 
+      if (!creatorRes?.newItem) {
+        throw new Error('Creator must return a newItem value')
+      }
+
       // if creator returns new newItem, add it to cache, if creator return nothing, add raw payload to cache
-      if (creatorRes && creatorRes.newItem) {
+      if (creatorRes && creatorRes?.newItem) {
         const latestData = arrayDB.add(allData, {
           data: creatorRes.newItem,
           insertMethod,
@@ -93,13 +84,22 @@ export default function useCreate<DataSchema, CreatorPayloadProps extends object
         returnData = { createdItem: creatorRes.newItem, latestData }
       }
     } else {
+      if (!createdItem) {
+        throw new Error('newItem prop missing')
+      }
+
       // if no creator, add raw payload to cache
       const latestData = arrayDB.add(allData, {
         data: createdItem,
         insertMethod,
         ifExists,
       })
+
       returnData = { createdItem, latestData }
+    }
+
+    if (!createdItem) {
+      throw new Error('newItem prop missing')
     }
 
     return returnData
