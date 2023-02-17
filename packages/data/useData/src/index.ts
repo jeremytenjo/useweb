@@ -27,7 +27,7 @@ export { default as prefetch } from './helpers/prefetch/prefetch'
 export type UseDataProps<
   DataSchema,
   FetcherPayloadProps extends object,
-  CreatorPayloadProps,
+  CreatorPayloadProps extends object = any,
 > = {
   id: string | undefined
   defaultData?: DataSchema[]
@@ -44,7 +44,7 @@ export type UseDataProps<
 export type UseDataReturn<
   DataSchema,
   FetcherPayloadProps extends object,
-  CreatorPayloadProps,
+  CreatorPayloadProps extends object,
 > = {
   get: GetReturn<DataSchema, FetcherPayloadProps>
   create: CreateReturn<DataSchema, CreatorPayloadProps>
@@ -56,7 +56,7 @@ export type UseDataReturn<
 export type HandlerPayloadType<
   DataSchema,
   FetcherPayloadProps extends object,
-  CreatorPayloadProps,
+  CreatorPayloadProps extends object,
 > = {
   id: UseDataProps<DataSchema, FetcherPayloadProps, CreatorPayloadProps>['id']
   defaultData: UseDataProps<
@@ -94,7 +94,7 @@ type UpdateDateType<DataSchema> = ({
 export default function useData<
   DataSchema extends object,
   FetcherPayloadProps extends object,
-  CreatorPayloadProps extends object,
+  CreatorPayloadProps extends object = any,
 >({
   id,
   defaultData,

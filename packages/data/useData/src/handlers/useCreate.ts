@@ -4,7 +4,7 @@ import arrayDB, { type AddTypes } from '@useweb/array-db'
 
 import type { HandlerPayloadType } from '..'
 
-export type CreatorProps<DataSchema, CreatorPayloadProps> =
+export type CreatorProps<DataSchema, CreatorPayloadProps = any> =
   | {
       // use to pass data to creator when creator forms the new newItem
       payload: CreatorPayloadProps
@@ -48,7 +48,7 @@ export type CreateReturn<DataSchema, CreatorPayloadProps> = Object.P.Update<
   (props: ExecProps<DataSchema, CreatorPayloadProps>) => any
 >
 
-export default function useCreate<DataSchema, CreatorPayloadProps>(
+export default function useCreate<DataSchema, CreatorPayloadProps extends object>(
   {
     updateData,
     data: allData = [],
