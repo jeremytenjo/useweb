@@ -26,7 +26,7 @@ export { default as prefetch } from './helpers/prefetch/prefetch'
 
 export type UseDataProps<
   DataSchema,
-  FetcherPayloadProps extends object,
+  FetcherPayloadProps extends object = any,
   CreatorPayloadProps extends object = any,
 > = {
   id: string | undefined
@@ -93,7 +93,7 @@ type UpdateDateType<DataSchema> = ({
 // shares data with parent or siblings
 export default function useData<
   DataSchema extends object,
-  FetcherPayloadProps extends object,
+  FetcherPayloadProps extends object = any,
   CreatorPayloadProps extends object = any,
 >({
   id,
