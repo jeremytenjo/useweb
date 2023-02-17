@@ -41,7 +41,7 @@ export default async function updatePackagesWithDep({
         if (hasDepToUpdate) {
           const nextVerPackage = `${depToUpdate.packageName}@${depToUpdate.packageVersion}`
           await shell(
-            `cd ${packageDirPath} && npm i ${nextVerPackage} && npm version minor && npm run deploy`,
+            `cd ${packageDirPath} && npm i ${nextVerPackage} npm run deploy:minor`,
           )
 
           log.success(
