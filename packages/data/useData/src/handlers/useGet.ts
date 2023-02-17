@@ -112,7 +112,7 @@ export default function useGet<DataSchema, FetcherPayloadProps extends object>(
 
   const getDatsIsEmpty = () => {
     // check if fetcher returns empty data
-    let dataIsEmpty = false
+    let dataIsEmpty = true
     const swrKeyData = cache.get(swrKey())
 
     if (swrKeyData) {
