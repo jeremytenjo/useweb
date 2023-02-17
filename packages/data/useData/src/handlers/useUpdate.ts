@@ -42,7 +42,7 @@ export default function useUpdate<DataSchema>(
     updateData,
     onChange = () => null,
     idKey,
-  }: HandlerPayloadType<DataSchema, any>,
+  }: HandlerPayloadType<DataSchema, any, any>,
   {
     updater,
     onUpdate = () => null,

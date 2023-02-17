@@ -34,7 +34,7 @@ export default function useRemove<DataSchema>(
     updateData,
     onChange = () => null,
     idKey,
-  }: HandlerPayloadType<DataSchema, any>,
+  }: HandlerPayloadType<DataSchema, any, any>,
   {
     remover = () => null,
     onRemove = () => null,

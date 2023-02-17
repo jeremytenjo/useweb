@@ -15,13 +15,20 @@ import useRemove, {
   type RemoverProps as Remover,
 } from './handlers/useRemove'
 
+export type CreatorProps<DataSchema, CreatorPayloadProps> = Creator<
+  DataSchema,
+  CreatorPayloadProps
+>
 export type UpdaterProps<DataSchema> = Updater<DataSchema>
-export type CreatorProps<DataSchema> = Creator<DataSchema>
 export type RemoverProps<DataSchema> = Remover<DataSchema>
 
 export { default as prefetch } from './helpers/prefetch/prefetch'
 
-export type UseDataProps<DataSchema, FetcherPayloadProps extends object = any> = {
+export type UseDataProps<
+  DataSchema,
+  FetcherPayloadProps extends object,
+  CreatorPayloadProps,
+> = {
   id: string | undefined
   defaultData?: DataSchema[]
   onlyLocalStorage?: boolean | undefined
@@ -29,27 +36,51 @@ export type UseDataProps<DataSchema, FetcherPayloadProps extends object = any> =
   idKey?: string
   onChange?: (props: { latestData: DataSchema[] | undefined }) => any
   get?: GetOptions<DataSchema, FetcherPayloadProps>
-  create?: CreateOptions<DataSchema>
+  create?: CreateOptions<DataSchema, CreatorPayloadProps>
   remove?: RemoveOptions<DataSchema>
   update?: UpdateOptions<DataSchema>
 }
 
-export type UseDataReturn<DataSchema, FetcherPayloadProps extends object> = {
+export type UseDataReturn<
+  DataSchema,
+  FetcherPayloadProps extends object,
+  CreatorPayloadProps,
+> = {
   get: GetReturn<DataSchema, FetcherPayloadProps>
-  create: CreateReturn<DataSchema>
+  create: CreateReturn<DataSchema, CreatorPayloadProps>
   update: UpdateReturn<DataSchema>
   remove: RemoveReturn
   mutate: UpdateDateType<DataSchema>
 }
 
-export type HandlerPayloadType<DataSchema, FetcherPayloadProps extends object> = {
-  id: UseDataProps<DataSchema, FetcherPayloadProps>['id']
-  defaultData: UseDataProps<DataSchema, FetcherPayloadProps>['defaultData']
-  onlyLocalStorage: UseDataProps<DataSchema, FetcherPayloadProps>['onlyLocalStorage']
-  enableLocalStorage: UseDataProps<DataSchema, FetcherPayloadProps>['enableLocalStorage']
+export type HandlerPayloadType<
+  DataSchema,
+  FetcherPayloadProps extends object,
+  CreatorPayloadProps,
+> = {
+  id: UseDataProps<DataSchema, FetcherPayloadProps, CreatorPayloadProps>['id']
+  defaultData: UseDataProps<
+    DataSchema,
+    FetcherPayloadProps,
+    CreatorPayloadProps
+  >['defaultData']
+  onlyLocalStorage: UseDataProps<
+    DataSchema,
+    FetcherPayloadProps,
+    CreatorPayloadProps
+  >['onlyLocalStorage']
+  enableLocalStorage: UseDataProps<
+    DataSchema,
+    FetcherPayloadProps,
+    CreatorPayloadProps
+  >['enableLocalStorage']
   data: DataSchema[]
   updateData: UpdateDateType<DataSchema>
-  onChange?: UseDataProps<DataSchema, FetcherPayloadProps>['onChange']
+  onChange?: UseDataProps<
+    DataSchema,
+    FetcherPayloadProps,
+    CreatorPayloadProps
+  >['onChange']
   idKey: string
 }
 
@@ -63,6 +94,7 @@ type UpdateDateType<DataSchema> = ({
 export default function useData<
   DataSchema extends object,
   FetcherPayloadProps extends object,
+  CreatorPayloadProps extends object,
 >({
   id,
   defaultData,
@@ -74,11 +106,16 @@ export default function useData<
   create: createOptions,
   update: updateOptions,
   remove: removeOptions,
-}: UseDataProps<DataSchema, FetcherPayloadProps>): UseDataReturn<
+}: UseDataProps<DataSchema, FetcherPayloadProps, CreatorPayloadProps>): UseDataReturn<
   DataSchema,
-  FetcherPayloadProps
+  FetcherPayloadProps,
+  CreatorPayloadProps
 > {
-  const handlerPayload: HandlerPayloadType<DataSchema, FetcherPayloadProps> = {
+  const handlerPayload: HandlerPayloadType<
+    DataSchema,
+    FetcherPayloadProps,
+    CreatorPayloadProps
+  > = {
     id,
     defaultData,
     updateData: () => null,
@@ -94,7 +131,7 @@ export default function useData<
   handlerPayload.updateData = get.update
   handlerPayload.data = get.data
 
-  const create = useCreate<DataSchema>(handlerPayload, createOptions)
+  const create = useCreate<DataSchema, CreatorPayloadProps>(handlerPayload, createOptions)
   const update = useUpdate<DataSchema>(handlerPayload, updateOptions)
   const remove = useRemove<DataSchema>(handlerPayload, removeOptions)
 

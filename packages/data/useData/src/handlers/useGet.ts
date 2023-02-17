@@ -38,7 +38,7 @@ export default function useGet<DataSchema, FetcherPayloadProps extends object>(
     onChange = () => null,
     onlyLocalStorage,
     enableLocalStorage,
-  }: HandlerPayloadType<DataSchema, FetcherPayloadProps>,
+  }: HandlerPayloadType<DataSchema, FetcherPayloadProps, any>,
   {
     fetcher = () => [],
     fetcherPayload,

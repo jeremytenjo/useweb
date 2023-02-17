@@ -4,49 +4,56 @@ import arrayDB, { type AddTypes } from '@useweb/array-db'
 
 import type { HandlerPayloadType } from '..'
 
-export type CreatorProps<DataSchema> = {
-  value: DataSchema
-  latestData?: DataSchema[]
-  newItem?: DataSchema
-}
+export type CreatorProps<DataSchema, CreatorPayloadProps> =
+  | {
+      // use to pass data to creator when creator forms the new newItem
+      payload: CreatorPayloadProps
+      latestData?: DataSchema[]
+    }
+  | {
+      // past to creator function, use when adding a newItem manually
+      newItem: DataSchema
+      latestData?: DataSchema[]
+    }
 
-type CreatorReturn<DataSchema> = {
+type FetcherReturn<DataSchema> = {
   createdItem: DataSchema
   latestData: DataSchema[]
 }
 
-export type ExecProps<DataSchema> = {
-  value: CreatorProps<DataSchema>['value']
+export type ExecProps<DataSchema, CreatorPayloadProps> = {
+  payload: CreatorPayloadProps
+  newItem: DataSchema
 }
 
-export type CreateOptions<DataSchema> = {
+export type CreateOptions<DataSchema, CreatorPayloadProps> = {
   creator?: (
-    data: CreatorProps<DataSchema>,
+    data: CreatorProps<DataSchema, CreatorPayloadProps>,
   ) =>
-    | { newItem: CreatorProps<DataSchema>['newItem'] | undefined }
-    | Promise<{ newItem: CreatorProps<DataSchema>['newItem'] | undefined } | undefined>
+    | { newItem: DataSchema | undefined }
+    | Promise<{ newItem: DataSchema | undefined } | undefined>
     | undefined
 
-  onCreate?: (props: { result: CreatorProps<DataSchema> }) => any
+  onCreate?: (props: { result: CreatorProps<DataSchema, CreatorPayloadProps> }) => any
   onCreateError?: (props: { error: any }) => any
   onCreateLoading?: (props: { loading: boolean }) => any
-  creatorPayload?: object
+  creatorPayload?: CreatorPayloadProps
   insertMethod?: 'push' | 'unshift'
   ifExists?: AddTypes['ifExists']
 }
 
-export type CreateReturn<DataSchema> = Object.P.Update<
+export type CreateReturn<DataSchema, CreatorPayloadProps> = Object.P.Update<
   UseAsyncReturn,
   ['exec'],
-  (props: ExecProps<DataSchema>) => any
+  (props: ExecProps<DataSchema, CreatorPayloadProps>) => any
 >
 
-export default function useCreate<DataSchema>(
+export default function useCreate<DataSchema, CreatorPayloadProps>(
   {
     updateData,
     data: allData = [],
     onChange = () => null,
-  }: HandlerPayloadType<DataSchema, any>,
+  }: HandlerPayloadType<DataSchema, any, CreatorPayloadProps>,
   {
     creator,
     onCreate = () => null,
@@ -54,26 +61,28 @@ export default function useCreate<DataSchema>(
     onCreateLoading = () => null,
     insertMethod,
     ifExists,
-    creatorPayload = {},
-  }: CreateOptions<DataSchema> = {},
-): CreateReturn<DataSchema> {
+    creatorPayload,
+  }: CreateOptions<DataSchema, CreatorPayloadProps> = {},
+): CreateReturn<DataSchema, CreatorPayloadProps> {
   const fetcher = async ({
-    value,
-  }: ExecProps<DataSchema>): Promise<CreatorReturn<DataSchema>> => {
-    const createdItem = value
+    newItem,
+    payload,
+  }: ExecProps<DataSchema, CreatorPayloadProps>): Promise<FetcherReturn<DataSchema>> => {
+    const createdItem = newItem
     let returnData = { createdItem, latestData: allData }
 
     if (creator) {
       // creator returns new item with id set by database
       const creatorRes = await creator({
-        value: {
-          ...(value || {}),
+        payload: {
+          ...(payload || {}),
           ...(creatorPayload || {}),
         } as any,
+        newItem,
         latestData: allData,
       })
 
-      // if creator returns new value, add it to cache, if creator return nothing, add raw payload to cache
+      // if creator returns new newItem, add it to cache, if creator return nothing, add raw payload to cache
       if (creatorRes && creatorRes.newItem) {
         const latestData = arrayDB.add(allData, {
           data: creatorRes.newItem,
@@ -98,7 +107,7 @@ export default function useCreate<DataSchema>(
 
   const create = useAsync({
     fn: fetcher,
-    onResult: (props: { result: CreatorProps<DataSchema> }) => {
+    onResult: (props: { result: CreatorProps<DataSchema, CreatorPayloadProps> }) => {
       updateData({ newData: props.result.latestData })
       onCreate({ result: props.result })
       onChange({ latestData: props.result.latestData })
