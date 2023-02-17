@@ -98,7 +98,7 @@ export default function useCreate<DataSchema, CreatorPayloadProps extends object
       returnData = { createdItem, latestData }
     }
 
-    if (!createdItem) {
+    if (!returnData.createdItem) {
       throw new Error('newItem prop missing')
     }
 
