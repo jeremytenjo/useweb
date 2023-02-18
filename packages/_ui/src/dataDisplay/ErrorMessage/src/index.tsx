@@ -6,6 +6,7 @@ export type ErrorMessageProps = {
   message: string | Error
   error: any
   sx?: AlertProps['sx']
+  textSx?: AlertProps['sx']
   disableLog?: boolean
 }
 
@@ -35,6 +36,7 @@ export default function ErrorMessage(props: ErrorMessageProps) {
           textAlign: ['center', , 'left'],
           fontSize: '14px',
           maxWidth: '400px',
+          ...(props.textSx || {}),
         }}
       />
     </Alert>
