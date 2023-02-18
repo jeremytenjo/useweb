@@ -69,8 +69,8 @@ const DialogHeader = ({ title = '', onClose, sx = {} as DialogProps['headerSx'] 
         <Text
           text={title}
           sx={{
-            fontWeight: 600,
-            fontSize: '20px',
+            fontWeight: 500,
+            fontSize: ['18px', '20px'],
           }}
         />
 
