@@ -3,8 +3,9 @@ import arrayDB from '@useweb/array-db'
 
 import type { HandlerPayloadType } from '..'
 
-export type UpdaterProps<DataSchema> = {
+export type UpdaterProps<DataSchema, UpdaterPayloadProps> = {
   value: DataSchema
+  updaterPayload: UpdaterPayloadProps
 }
 
 export type UpdaterReturn<DataSchema> =
@@ -20,8 +21,10 @@ type FetcherReturn<DataSchema> = {
   payload?: DataSchema
 }
 
-export type UpdateOptions<DataSchema> = {
-  updater?: (data: UpdaterProps<DataSchema>) => Promise<UpdaterReturn<DataSchema>>
+export type UpdateOptions<DataSchema, UpdaterPayloadProps> = {
+  updater?: (
+    data: UpdaterProps<DataSchema, UpdaterPayloadProps>,
+  ) => Promise<UpdaterReturn<DataSchema>>
   onUpdate?: (props: { result: FetcherReturn<DataSchema> }) => any
   onUpdateError?: (props: { error: any }) => any
   onUpdateLoading?: (props: { loading: boolean }) => any
@@ -29,11 +32,14 @@ export type UpdateOptions<DataSchema> = {
   onUpdateStart?: () => any
 }
 
-export type UpdateReturn<DataSchema> = Omit<UseAsyncReturn, 'exec'> & {
-  exec: (props: UpdaterProps<DataSchema>) => any
+export type UpdateReturn<DataSchema, UpdaterPayloadProps> = Omit<
+  UseAsyncReturn,
+  'exec'
+> & {
+  exec: (props: UpdaterProps<DataSchema, UpdaterPayloadProps>) => any
 }
 
-export default function useUpdate<DataSchema>(
+export default function useUpdate<DataSchema, UpdaterPayloadProps>(
   {
     data: allData = [],
     updateData,
@@ -47,11 +53,13 @@ export default function useUpdate<DataSchema>(
     onUpdateLoading = () => null,
     updaterPayload = {},
     onUpdateStart,
-  }: UpdateOptions<DataSchema> = {},
-): UpdateReturn<DataSchema> {
+  }: UpdateOptions<DataSchema, UpdaterPayloadProps> = {},
+): UpdateReturn<DataSchema, UpdaterPayloadProps> {
   const fetcher = async ({
     value: updatedItem,
-  }: UpdaterProps<DataSchema>): Promise<FetcherReturn<DataSchema>> => {
+  }: UpdaterProps<DataSchema, UpdaterPayloadProps>): Promise<
+    FetcherReturn<DataSchema>
+  > => {
     if (!updatedItem[idKey]) {
       throw new Error(
         `Missing id from idKey ${idKey} value ${JSON.stringify(updatedItem)}`,
@@ -66,6 +74,7 @@ export default function useUpdate<DataSchema>(
     if (updater) {
       const updaterRes = await updater({
         value: updatedItem,
+        updaterPayload,
       })
 
       if (updaterRes?.updatedItem) {
