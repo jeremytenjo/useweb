@@ -5,7 +5,7 @@ import type { HandlerPayloadType } from '..'
 
 export type UpdaterProps<DataSchema, UpdaterPayloadProps> = {
   value: DataSchema
-  updaterPayload: UpdaterPayloadProps
+  updaterPayload?: UpdaterPayloadProps
 }
 
 export type UpdaterReturn<DataSchema> =
