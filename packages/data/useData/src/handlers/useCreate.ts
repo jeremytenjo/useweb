@@ -7,7 +7,7 @@ export type CreatorProps<DataSchema, CreatorPayloadProps = any> = {
   // past to creator function, use when adding a newItem manually
   newItem?: DataSchema
   // use to pass data to creator when creator forms the new newItem
-  creatorPayload?: CreatorPayloadProps
+  payload?: CreatorPayloadProps
   latestData?: DataSchema[]
 }
 
@@ -61,8 +61,8 @@ export default function useCreate<DataSchema, CreatorPayloadProps extends object
     if (creator) {
       // creator returns new item with id set by database
       const creatorRes = await creator({
-        creatorPayload: {
-          ...(props.creatorPayload || {}),
+        payload: {
+          ...(props.payload || {}),
           ...(creatorPayload || ({} as CreatorPayloadProps)),
         },
         newItem: props.newItem,
