@@ -5,7 +5,7 @@ import type { HandlerPayloadType } from '..'
 
 export type UpdaterProps<DataSchema, UpdaterPayloadProps> = {
   value: DataSchema
-  updaterPayload?: UpdaterPayloadProps
+  payload?: UpdaterPayloadProps
 }
 
 export type UpdaterReturn<DataSchema> =
@@ -15,20 +15,20 @@ export type UpdaterReturn<DataSchema> =
     }
   | undefined
 
-type FetcherReturn<DataSchema> = {
+type FetcherReturn<DataSchema, UpdaterPayloadProps> = {
   updatedItem: DataSchema
   latestData: DataSchema[]
-  updaterPayload?: DataSchema
+  payload?: UpdaterPayloadProps
 }
 
 export type UpdateOptions<DataSchema, UpdaterPayloadProps> = {
   updater?: (
     data: UpdaterProps<DataSchema, UpdaterPayloadProps>,
   ) => Promise<UpdaterReturn<DataSchema>>
-  onUpdate?: (props: { result: FetcherReturn<DataSchema> }) => any
+  onUpdate?: (props: { result: FetcherReturn<DataSchema, UpdaterPayloadProps> }) => any
   onUpdateError?: (props: { error: any }) => any
   onUpdateLoading?: (props: { loading: boolean }) => any
-  updaterPayload?: any
+  updaterPayload?: UpdaterPayloadProps
   onUpdateStart?: () => any
 }
 
@@ -51,19 +51,25 @@ export default function useUpdate<DataSchema, UpdaterPayloadProps>(
     onUpdate = () => null,
     onUpdateError = () => null,
     onUpdateLoading = () => null,
-    updaterPayload = {},
+    updaterPayload: defaultUpdaterPayload,
     onUpdateStart,
   }: UpdateOptions<DataSchema, UpdaterPayloadProps> = {},
 ): UpdateReturn<DataSchema, UpdaterPayloadProps> {
   const fetcher = async ({
     value: updatedItem,
+    payload: dynamicPayload,
   }: UpdaterProps<DataSchema, UpdaterPayloadProps>): Promise<
-    FetcherReturn<DataSchema>
+    FetcherReturn<DataSchema, UpdaterPayloadProps>
   > => {
     if (!updatedItem[idKey]) {
       throw new Error(
         `Missing id from idKey ${idKey} value ${JSON.stringify(updatedItem)}`,
       )
+    }
+
+    const payload = {
+      ...(defaultUpdaterPayload || ({} as UpdaterPayloadProps)),
+      ...(dynamicPayload || ({} as UpdaterPayloadProps)),
     }
 
     onUpdateStart && onUpdateStart()
@@ -74,7 +80,7 @@ export default function useUpdate<DataSchema, UpdaterPayloadProps>(
     if (updater) {
       const updaterRes = await updater({
         value: updatedItem,
-        updaterPayload,
+        payload,
       })
 
       if (updaterRes?.updatedItem) {
@@ -104,7 +110,7 @@ export default function useUpdate<DataSchema, UpdaterPayloadProps>(
     const returnData = {
       updatedItem: finalUpdatedItem,
       latestData,
-      updaterPayload,
+      payload,
     }
 
     return returnData
@@ -112,7 +118,7 @@ export default function useUpdate<DataSchema, UpdaterPayloadProps>(
 
   const update = useAsync({
     fn: fetcher,
-    onResult: (props: { result: FetcherReturn<DataSchema> }) => {
+    onResult: (props: { result: FetcherReturn<DataSchema, UpdaterPayloadProps> }) => {
       updateData({ newData: props.result.latestData })
       onUpdate({ result: props.result })
       onChange({ latestData: props.result.latestData })

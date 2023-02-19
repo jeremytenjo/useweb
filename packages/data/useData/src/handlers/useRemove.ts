@@ -6,12 +6,12 @@ import type { HandlerPayloadType } from '..'
 export type RemoverProps<DataSchema, RemoverPayloadProps> = {
   removedItemId: ExecProps<RemoverPayloadProps>['id']
   latestData: DataSchema[]
-  removerPayload?: RemoverPayloadProps
+  payload?: RemoverPayloadProps
 }
 
 type ExecProps<RemoverPayloadProps> = {
   id: string | number
-  removerPayload?: RemoverPayloadProps
+  payload?: RemoverPayloadProps
 }
 
 export type RemoveOptions<DataSchema, RemoverPayloadProps> = {
@@ -45,7 +45,7 @@ export default function useRemove<DataSchema, RemoverPayloadProps>(
 ): RemoveReturn<RemoverPayloadProps> {
   const fetcher = async ({
     id: removedItemId,
-    removerPayload = defaultRemoverPayload as RemoverPayloadProps,
+    payload: dynamicPayload,
   }: ExecProps<RemoverPayloadProps>): Promise<
     RemoverProps<DataSchema, RemoverPayloadProps>
   > => {
@@ -53,14 +53,19 @@ export default function useRemove<DataSchema, RemoverPayloadProps>(
       throw new Error('missing id from remove exec')
     }
 
-    await remover({ removedItemId, removerPayload, latestData: data })
+    const payload = {
+      ...(dynamicPayload || ({} as RemoverPayloadProps)),
+      ...(defaultRemoverPayload || ({} as RemoverPayloadProps)),
+    }
+
+    await remover({ removedItemId, payload, latestData: data })
 
     const latestData = arrayDB.remove<DataSchema>(data, {
       id: removedItemId,
       idKey,
     })
 
-    const returnData = { removedItemId, latestData, removerPayload }
+    const returnData = { removedItemId, latestData, payload }
 
     return returnData
   }
