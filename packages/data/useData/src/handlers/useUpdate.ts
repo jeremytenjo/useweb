@@ -5,7 +5,7 @@ import type { HandlerPayloadType } from '..'
 
 export type UpdaterProps<DataSchema, UpdaterPayloadProps> = {
   value: DataSchema
-  updaterPayload: UpdaterPayloadProps
+  payload: UpdaterPayloadProps
 }
 
 export type UpdaterReturn<DataSchema> =
@@ -28,7 +28,7 @@ export type UpdateOptions<DataSchema, UpdaterPayloadProps> = {
   onUpdate?: (props: { result: FetcherReturn<DataSchema> }) => any
   onUpdateError?: (props: { error: any }) => any
   onUpdateLoading?: (props: { loading: boolean }) => any
-  updaterPayload?: any
+  payload?: any
   onUpdateStart?: () => any
 }
 
@@ -51,7 +51,7 @@ export default function useUpdate<DataSchema, UpdaterPayloadProps>(
     onUpdate = () => null,
     onUpdateError = () => null,
     onUpdateLoading = () => null,
-    updaterPayload = {},
+    payload = {},
     onUpdateStart,
   }: UpdateOptions<DataSchema, UpdaterPayloadProps> = {},
 ): UpdateReturn<DataSchema, UpdaterPayloadProps> {
@@ -74,7 +74,7 @@ export default function useUpdate<DataSchema, UpdaterPayloadProps>(
     if (updater) {
       const updaterRes = await updater({
         value: updatedItem,
-        updaterPayload,
+        payload,
       })
 
       if (updaterRes?.updatedItem) {
@@ -104,7 +104,7 @@ export default function useUpdate<DataSchema, UpdaterPayloadProps>(
     const returnData = {
       updatedItem: finalUpdatedItem,
       latestData,
-      payload: updaterPayload,
+      payload,
     }
 
     return returnData

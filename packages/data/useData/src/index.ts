@@ -23,7 +23,10 @@ export type UpdaterProps<DataSchema, UpdaterPayloadProps = any> = Updater<
   DataSchema,
   UpdaterPayloadProps
 >
-export type RemoverProps<DataSchema> = Remover<DataSchema>
+export type RemoverProps<DataSchema, RemoverPayloadProps = any> = Remover<
+  DataSchema,
+  RemoverPayloadProps
+>
 
 export { default as prefetch } from './helpers/prefetch/prefetch'
 
@@ -32,6 +35,7 @@ export type UseDataProps<
   FetcherPayloadProps extends object = any,
   CreatorPayloadProps extends object = any,
   UpdaterPayloadProps extends object = any,
+  RemoverPayloadProps extends object = any,
 > = {
   id: string | undefined
   defaultData?: DataSchema[]
@@ -41,7 +45,7 @@ export type UseDataProps<
   onChange?: (props: { latestData: DataSchema[] | undefined }) => any
   get?: GetOptions<DataSchema, FetcherPayloadProps>
   create?: CreateOptions<DataSchema, CreatorPayloadProps>
-  remove?: RemoveOptions<DataSchema>
+  remove?: RemoveOptions<DataSchema, RemoverPayloadProps>
   update?: UpdateOptions<DataSchema, UpdaterPayloadProps>
 }
 
@@ -50,11 +54,12 @@ export type UseDataReturn<
   FetcherPayloadProps extends object,
   CreatorPayloadProps extends object = any,
   UpdaterPayloadProps extends object = any,
+  RemoverPayloadProps extends object = any,
 > = {
   get: GetReturn<DataSchema, FetcherPayloadProps>
   create: CreateReturn<DataSchema, CreatorPayloadProps>
   update: UpdateReturn<DataSchema, UpdaterPayloadProps>
-  remove: RemoveReturn
+  remove: RemoveReturn<RemoverPayloadProps>
   mutate: UpdateDateType<DataSchema>
 }
 
@@ -101,6 +106,7 @@ export default function useData<
   FetcherPayloadProps extends object = any,
   CreatorPayloadProps extends object = any,
   UpdaterPayloadProps extends object = any,
+  RemoverPayloadProps extends object = any,
 >({
   id,
   defaultData,
@@ -139,7 +145,7 @@ export default function useData<
 
   const create = useCreate<DataSchema, CreatorPayloadProps>(handlerPayload, createOptions)
   const update = useUpdate<DataSchema, UpdaterPayloadProps>(handlerPayload, updateOptions)
-  const remove = useRemove<DataSchema>(handlerPayload, removeOptions)
+  const remove = useRemove<DataSchema, RemoverPayloadProps>(handlerPayload, removeOptions)
 
   return {
     get,
