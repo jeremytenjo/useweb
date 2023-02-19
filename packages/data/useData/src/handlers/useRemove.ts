@@ -6,12 +6,12 @@ import type { HandlerPayloadType } from '..'
 export type RemoverProps<DataSchema, RemoverPayloadProps> = {
   removedItemId: ExecProps<RemoverPayloadProps>['id']
   latestData: DataSchema[]
-  payload?: RemoverPayloadProps
+  removerPayload?: RemoverPayloadProps
 }
 
 type ExecProps<RemoverPayloadProps> = {
   id: string | number
-  payload?: RemoverPayloadProps
+  removerPayload?: RemoverPayloadProps
 }
 
 export type RemoveOptions<DataSchema, RemoverPayloadProps> = {
@@ -21,7 +21,7 @@ export type RemoveOptions<DataSchema, RemoverPayloadProps> = {
   onRemove?: (props: { result: RemoverProps<DataSchema, RemoverPayloadProps> }) => any
   onRemoveError?: (props: { error: any }) => any
   onRemoveLoading?: (props: { loading: boolean }) => any
-  payload?: RemoverPayloadProps
+  removerPayload?: RemoverPayloadProps
 }
 
 export type RemoveReturn<RemoverPayloadProps> = Omit<UseAsyncReturn, 'exec'> & {
@@ -40,12 +40,12 @@ export default function useRemove<DataSchema, RemoverPayloadProps>(
     onRemove = () => null,
     onRemoveError = () => null,
     onRemoveLoading = () => null,
-    payload: defaultRemoverPayload,
+    removerPayload: defaultRemoverPayload,
   }: RemoveOptions<DataSchema, RemoverPayloadProps> = {},
 ): RemoveReturn<RemoverPayloadProps> {
   const fetcher = async ({
     id: removedItemId,
-    payload = defaultRemoverPayload as RemoverPayloadProps,
+    removerPayload = defaultRemoverPayload as RemoverPayloadProps,
   }: ExecProps<RemoverPayloadProps>): Promise<
     RemoverProps<DataSchema, RemoverPayloadProps>
   > => {
@@ -53,14 +53,14 @@ export default function useRemove<DataSchema, RemoverPayloadProps>(
       throw new Error('missing id from remove exec')
     }
 
-    await remover({ removedItemId, payload, latestData: data })
+    await remover({ removedItemId, removerPayload, latestData: data })
 
     const latestData = arrayDB.remove<DataSchema>(data, {
       id: removedItemId,
       idKey,
     })
 
-    const returnData = { removedItemId, latestData, payload }
+    const returnData = { removedItemId, latestData, removerPayload }
 
     return returnData
   }
