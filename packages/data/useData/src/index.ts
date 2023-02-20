@@ -121,7 +121,9 @@ export default function useData<
 }: UseDataProps<DataSchema, FetcherPayloadProps, CreatorPayloadProps>): UseDataReturn<
   DataSchema,
   FetcherPayloadProps,
-  CreatorPayloadProps
+  CreatorPayloadProps,
+  UpdaterPayloadProps,
+  RemoverPayloadProps
 > {
   const handlerPayload: HandlerPayloadType<
     DataSchema,
