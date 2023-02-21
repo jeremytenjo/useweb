@@ -40,7 +40,7 @@ export default function useCreate<DataSchema, CreatorPayloadProps extends object
   {
     updateData,
     onChange = () => null,
-    getLatestData = () => [],
+    getLatestData,
   }: HandlerPayloadType<DataSchema, any, CreatorPayloadProps>,
   {
     creator,
@@ -56,7 +56,7 @@ export default function useCreate<DataSchema, CreatorPayloadProps extends object
     props: CreatorProps<DataSchema, CreatorPayloadProps>,
   ): Promise<FetcherReturn<DataSchema>> => {
     const createdItem = props.newItem as DataSchema
-    const latestData = getLatestData()
+    const { latestData } = getLatestData()
     let returnData = { createdItem, latestData }
 
     if (creator) {
@@ -67,7 +67,7 @@ export default function useCreate<DataSchema, CreatorPayloadProps extends object
           ...(creatorPayload || ({} as CreatorPayloadProps)),
         },
         newItem: props.newItem,
-        latestData: getLatestData(),
+        latestData,
       })
 
       if (!creatorRes?.newItem) {

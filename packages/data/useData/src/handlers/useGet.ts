@@ -29,7 +29,7 @@ export type GetReturn<DataSchema, FetcherPayloadProps extends object> = {
   exec: (fetcherPayload?: FetcherPayloadProps) => void
   update: ({ newData }: { newData: DataSchema[] | undefined }) => any
   fetchingNewData: boolean
-  getLatestData: () => DataSchema[]
+  getLatestData: () => { latestData: DataSchema[]; dataId: string | null }
 }
 
 export default function useGet<DataSchema, FetcherPayloadProps extends object>(
@@ -179,7 +179,7 @@ export default function useGet<DataSchema, FetcherPayloadProps extends object>(
   const getLatestData = () => {
     const latestData = cache.get(swrKey())
 
-    return latestData
+    return { latestData, dataId: swrKey() }
   }
 
   return {

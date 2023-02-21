@@ -52,7 +52,7 @@ export default function useRemove<DataSchema, RemoverPayloadProps>(
     if (!removedItemId) {
       throw new Error('missing id from remove exec')
     }
-    const latestData = getLatestData()
+    const { latestData } = getLatestData()
 
     const payload = {
       ...(dynamicPayload || ({} as RemoverPayloadProps)),

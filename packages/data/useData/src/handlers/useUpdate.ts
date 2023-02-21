@@ -67,7 +67,13 @@ export default function useUpdate<DataSchema, UpdaterPayloadProps>(
       )
     }
 
-    const latestData = getLatestData()
+    const { latestData, dataId } = getLatestData()
+
+    if (!Array.isArray(latestData)) {
+      throw new Error(
+        `latestData is undefined for key ${dataId} . Only update when data is available`,
+      )
+    }
 
     const payload = {
       ...(defaultUpdaterPayload || ({} as UpdaterPayloadProps)),
