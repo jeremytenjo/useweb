@@ -1,4 +1,4 @@
-import { useMemo } from 'react'
+import { useEffect, useMemo } from 'react'
 import useSWR, { useSWRConfig } from 'swr'
 import useLocalStorage from '@useweb/use-local-storage'
 
@@ -49,6 +49,14 @@ export default function useGet<DataSchema, FetcherPayloadProps extends object>(
     formatDataFn = ({ data = [] }) => data,
   }: GetOptions<DataSchema, FetcherPayloadProps> = {},
 ): GetReturn<DataSchema, FetcherPayloadProps> {
+  useEffect(() => {
+    if (typeof id === 'string' && id.includes('undefined')) {
+      throw new Error(
+        `useData id string includes undefined: ${id} - This cause the fetcher to run multiple times`,
+      )
+    }
+  }, [id])
+
   // SWR
   const swrKey = (prefix = '') => (getOnMount && id ? formatKey(prefix + id) : null)
 
