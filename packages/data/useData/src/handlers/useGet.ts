@@ -136,13 +136,6 @@ export default function useGet<DataSchema, FetcherPayloadProps extends object>(
     return dataIsEmpty
   }
 
-  // makes sure that the latest data is returned, eg in dom listeners, firestore snapshot listeners
-  const getLatestData = () => {
-    const latestData = cache.get(swrKey())
-
-    return latestData
-  }
-
   const getFetching = () => {
     const fetching = false
 
@@ -181,6 +174,13 @@ export default function useGet<DataSchema, FetcherPayloadProps extends object>(
 
   // is fetching from fetcher, a way to show a loading state if local storage returns data but fetcher is still loading
   const fetchingNewData = !swr.data && !swr.error
+
+  // makes sure that the latest data is returned, eg in dom listeners, firestore snapshot listeners
+  const getLatestData = () => {
+    const latestData = cache.get(swrKey())
+
+    return latestData
+  }
 
   return {
     exec,
