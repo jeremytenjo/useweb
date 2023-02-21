@@ -12,7 +12,7 @@ export type LocalStorageOptionsTypes = {
 }
 
 export type GetOptions<DataSchema, FetcherPayloadProps extends object> = {
-  fetcher?: (payload?: FetcherPayloadProps) => DataSchema[] | Promise<DataSchema[]>
+  fetcher?: (payload: FetcherPayloadProps) => DataSchema[] | Promise<DataSchema[]>
   fetcherPayload?: FetcherPayloadProps
   onGet?: (props: { result: DataSchema[] }) => void
   onGetError?: (props: { error: any }) => void
