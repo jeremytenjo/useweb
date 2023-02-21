@@ -41,10 +41,10 @@ export type UpdateReturn<DataSchema, UpdaterPayloadProps> = Omit<
 
 export default function useUpdate<DataSchema, UpdaterPayloadProps>(
   {
-    data: allData = [],
     updateData,
     onChange = () => null,
     idKey,
+    getLatestData,
   }: HandlerPayloadType<DataSchema, any, any>,
   {
     updater,
@@ -66,6 +66,8 @@ export default function useUpdate<DataSchema, UpdaterPayloadProps>(
         `Missing id from idKey ${idKey} value ${JSON.stringify(updatedItem)}`,
       )
     }
+
+    const latestData = getLatestData()
 
     const payload = {
       ...(defaultUpdaterPayload || ({} as UpdaterPayloadProps)),
@@ -100,7 +102,7 @@ export default function useUpdate<DataSchema, UpdaterPayloadProps>(
       )
     }
 
-    const latestData = arrayDB.update<DataSchema>(allData, {
+    const updatedData = arrayDB.update<DataSchema>(latestData, {
       data: finalUpdatedItem,
       id,
       idKey,
@@ -109,7 +111,7 @@ export default function useUpdate<DataSchema, UpdaterPayloadProps>(
 
     const returnData = {
       updatedItem: finalUpdatedItem,
-      latestData,
+      latestData: updatedData,
       payload,
     }
 

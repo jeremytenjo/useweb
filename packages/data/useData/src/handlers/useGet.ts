@@ -29,6 +29,7 @@ export type GetReturn<DataSchema, FetcherPayloadProps extends object> = {
   exec: (fetcherPayload?: FetcherPayloadProps) => void
   update: ({ newData }: { newData: DataSchema[] | undefined }) => any
   fetchingNewData: boolean
+  getLatestData: () => DataSchema[]
 }
 
 export default function useGet<DataSchema, FetcherPayloadProps extends object>(
@@ -113,7 +114,7 @@ export default function useGet<DataSchema, FetcherPayloadProps extends object>(
   }
 
   const exec = (payload: FetcherPayloadProps | undefined) => {
-    globalMutate(swrKey(), async () => await fetcher(payload), {
+    globalMutate(swrKey(), async () => await fetcher(payload as FetcherPayloadProps), {
       revalidate: false,
     })
   }
@@ -133,6 +134,13 @@ export default function useGet<DataSchema, FetcherPayloadProps extends object>(
     }
 
     return dataIsEmpty
+  }
+
+  // makes sure that the latest data is returned, eg in dom listeners, firestore snapshot listeners
+  const getLatestData = () => {
+    const latestData = cache.get(swrKey())
+
+    return latestData
   }
 
   const getFetching = () => {
@@ -182,5 +190,6 @@ export default function useGet<DataSchema, FetcherPayloadProps extends object>(
     error,
     update,
     fetchingNewData,
+    getLatestData,
   }
 }

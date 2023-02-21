@@ -84,7 +84,6 @@ export type HandlerPayloadType<
     FetcherPayloadProps,
     CreatorPayloadProps
   >['enableLocalStorage']
-  data: DataSchema[]
   updateData: UpdateDateType<DataSchema>
   onChange?: UseDataProps<
     DataSchema,
@@ -92,6 +91,7 @@ export type HandlerPayloadType<
     CreatorPayloadProps
   >['onChange']
   idKey: string
+  getLatestData: GetReturn<DataSchema, CreatorPayloadProps>['getLatestData']
 }
 
 type UpdateDateType<DataSchema> = ({
@@ -136,14 +136,14 @@ export default function useData<
     onChange,
     onlyLocalStorage,
     enableLocalStorage,
-    data: [],
     idKey,
+    getLatestData: () => [],
   }
 
   const get = useGet<DataSchema, FetcherPayloadProps>(handlerPayload, getOptions)
 
   handlerPayload.updateData = get.update
-  handlerPayload.data = get.data
+  handlerPayload.getLatestData = get.getLatestData
 
   const create = useCreate<DataSchema, CreatorPayloadProps>(handlerPayload, createOptions)
   const update = useUpdate<DataSchema, UpdaterPayloadProps>(handlerPayload, updateOptions)

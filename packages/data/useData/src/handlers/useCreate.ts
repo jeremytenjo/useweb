@@ -39,8 +39,8 @@ export type CreateReturn<DataSchema, CreatorPayloadProps> = Omit<
 export default function useCreate<DataSchema, CreatorPayloadProps extends object>(
   {
     updateData,
-    data: allData = [],
     onChange = () => null,
+    getLatestData = () => [],
   }: HandlerPayloadType<DataSchema, any, CreatorPayloadProps>,
   {
     creator,
@@ -56,7 +56,8 @@ export default function useCreate<DataSchema, CreatorPayloadProps extends object
     props: CreatorProps<DataSchema, CreatorPayloadProps>,
   ): Promise<FetcherReturn<DataSchema>> => {
     const createdItem = props.newItem as DataSchema
-    let returnData = { createdItem, latestData: allData }
+    const latestData = getLatestData()
+    let returnData = { createdItem, latestData }
 
     if (creator) {
       // creator returns new item with id set by database
@@ -66,7 +67,7 @@ export default function useCreate<DataSchema, CreatorPayloadProps extends object
           ...(creatorPayload || ({} as CreatorPayloadProps)),
         },
         newItem: props.newItem,
-        latestData: allData,
+        latestData: getLatestData(),
       })
 
       if (!creatorRes?.newItem) {
@@ -75,13 +76,13 @@ export default function useCreate<DataSchema, CreatorPayloadProps extends object
 
       // if creator returns new newItem, add it to cache, if creator return nothing, add raw creatorPayload to cache
       if (creatorRes && creatorRes?.newItem) {
-        const latestData = arrayDB.add(allData, {
+        const updatedData = arrayDB.add(latestData, {
           data: creatorRes.newItem,
           insertMethod,
           ifExists,
         })
 
-        returnData = { createdItem: creatorRes.newItem, latestData }
+        returnData = { createdItem: creatorRes.newItem, latestData: updatedData }
       }
     } else {
       if (!createdItem) {
@@ -89,13 +90,13 @@ export default function useCreate<DataSchema, CreatorPayloadProps extends object
       }
 
       // if no creator, add raw creatorPayload to cache
-      const latestData = arrayDB.add(allData, {
+      const updatedData = arrayDB.add(latestData, {
         data: createdItem,
         insertMethod,
         ifExists,
       })
 
-      returnData = { createdItem, latestData }
+      returnData = { createdItem, latestData: updatedData }
     }
 
     if (!returnData.createdItem) {
