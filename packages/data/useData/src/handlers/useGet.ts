@@ -52,7 +52,7 @@ export default function useGet<DataSchema, FetcherPayloadProps extends object>(
   useEffect(() => {
     if (typeof id === 'string' && id.includes('undefined')) {
       throw new Error(
-        `useData id string includes undefined: ${id} - This cause the fetcher to run multiple times`,
+        `useData id string includes undefined: ${id} - This cause the fetcher to run multiple times.`,
       )
     }
   }, [id])
