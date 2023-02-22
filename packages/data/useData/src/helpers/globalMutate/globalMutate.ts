@@ -80,7 +80,7 @@ export function useGlobalMutate() {
   const { cache } = useSWRConfig()
 
   function mutate<DataSchema>(props: UseGlobalMutateProps<DataSchema>) {
-    return globalMutate({ ...props, cache })
+    return globalMutate<DataSchema>({ ...props, cache })
   }
 
   return { mutate }
