@@ -83,5 +83,9 @@ export function useGlobalMutate() {
     return globalMutate<DataSchema>({ ...props, cache })
   }
 
-  return { mutate }
+  function getData(props: { id: string }) {
+    return cache.get(formatKey(props.id))
+  }
+
+  return { mutate, getData }
 }
