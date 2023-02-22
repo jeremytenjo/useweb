@@ -1,4 +1,4 @@
-import { mutate, type Cache, type MutatorOptions, useSWRConfig } from 'swr'
+import { mutate as swrMutate, type Cache, type MutatorOptions, useSWRConfig } from 'swr'
 import arrayDB, { type AddTypes, UpdateTypes, RemoveTypes } from '@useweb/array-db'
 import assert from '@useweb/assert'
 
@@ -63,7 +63,7 @@ export default function globalMutate<DataSchema>(props: GlobalMutateProps<DataSc
     })
   }
 
-  mutate(id, updatedData, {
+  swrMutate(id, updatedData, {
     revalidate: false,
     ...(props.swrMutateProps || {}),
   })
@@ -83,9 +83,19 @@ export function useGlobalMutate() {
     return globalMutate<DataSchema>({ ...props, cache })
   }
 
-  function getData(props: { id: string }) {
+  function getData<DataSchema>(props: { id: string }): DataSchema[] | undefined {
+    assert({ props })
     return cache.get(formatKey(props.id))
   }
 
-  return { mutate, getData }
+  function override<DataSchema>(props: { id: string; data: DataSchema[] }): void {
+    assert({ props })
+    const id = formatKey(props.id)
+
+    swrMutate(id, props.data, {
+      revalidate: false,
+    })
+  }
+
+  return { mutate, getData, override }
 }
