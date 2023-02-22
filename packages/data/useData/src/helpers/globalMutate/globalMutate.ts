@@ -34,7 +34,6 @@ export default function globalMutate<DataSchema>(props: GlobalMutateProps<DataSc
   const { dataIdKey = 'id' } = props
   const id = formatKey(props.id)
   const latestData: DataSchema[] = props.cache.get(id) || []
-  console.log({ c: props.cache, id, latestData })
   let updatedData: DataSchema[] = []
 
   // add
