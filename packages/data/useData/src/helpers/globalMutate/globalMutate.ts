@@ -1,4 +1,4 @@
-import { mutate, type Cache, type MutatorOptions } from 'swr'
+import { mutate, type Cache, type MutatorOptions, useSWRConfig } from 'swr'
 import arrayDB, { type AddTypes, UpdateTypes, RemoveTypes } from '@useweb/array-db'
 import assert from '@useweb/assert'
 
@@ -70,4 +70,19 @@ export default function globalMutate<DataSchema>(props: GlobalMutateProps<DataSc
   })
 
   return { updatedData }
+}
+
+export type UseGlobalMutateProps<DataSchema> = Omit<
+  GlobalMutateProps<DataSchema>,
+  'cache'
+>
+
+export function useGlobalMutate<DataSchema>() {
+  const { cache } = useSWRConfig()
+
+  const mutate = (props: UseGlobalMutateProps<DataSchema>) => {
+    return globalMutate({ ...props, cache })
+  }
+
+  return { mutate }
 }
