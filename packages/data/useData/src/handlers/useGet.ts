@@ -170,7 +170,7 @@ export default function useGet<DataSchema, FetcherPayloadProps extends object>(
 
   const error = swr.error || localStorageData.error
 
-  const dataIsEmpty = useMemo(() => getDatsIsEmpty(), [cache.get(swrKey())])
+  const dataIsEmpty = useMemo(() => getDatsIsEmpty(), [cache.get(swrKey()), data])
 
   // is fetching from fetcher, a way to show a loading state if local storage returns data but fetcher is still loading
   const fetchingNewData = !swr.data && !swr.error
