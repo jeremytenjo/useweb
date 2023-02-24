@@ -7,10 +7,13 @@ const files = [
       const pascalCase = helpers.changeCase.pascalCase(name)
 
       return `import useAsync, { type UseAsyncProps } from '@useweb/use-async'
+      import assert from '@useweb/assert'
 
 export type ${pascalCase}Props = { name: string }
 
 export default function ${camelCase}(props: ${pascalCase}Props) {
+  assert({ props })
+
   const data = 'hi'
 
   return { data }
