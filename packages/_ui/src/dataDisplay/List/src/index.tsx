@@ -8,7 +8,7 @@ type ListItemProps<DataItemType, ListItemPropsTypes = any> = (props: {
 }) => any
 
 export type ListProps<DataItemType, ListItemPropsTypes = any> = {
-  data: DataItemType[]
+  data: (DataItemType | undefined)[]
   ListItemComponent: ListItemProps<DataItemType, ListItemPropsTypes>
   listItemKeyName?: keyof DataItemType
   listItemProps?: any
@@ -87,6 +87,8 @@ function Items({
   listItemKeyName = 'id',
 }) {
   return data.map((item, index) => {
+    if (!item) return null
+
     const key = typeof item === 'string' ? item : item?.[listItemKeyName]
 
     if (!key) {
