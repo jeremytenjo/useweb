@@ -10,7 +10,7 @@ export default function formatToUnits(props: FormatToUnitsProps) {
   const order = Math.max(0, Math.min(unrangifiedOrder, abbrev.length - 1))
   const suffix = abbrev[order]
   const formated =
-    (props.number / Math.pow(10, order * 3)).toFixed(props.precision) + suffix
+    (props.number / Math.pow(10, order * 3)).toFixed(props.precision || 1) + suffix
 
   return { number: formated }
 }
