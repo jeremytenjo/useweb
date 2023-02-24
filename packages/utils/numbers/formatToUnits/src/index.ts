@@ -2,6 +2,9 @@ import assert from '@useweb/assert'
 
 export type FormatToUnitsProps = { number: number; precision?: number }
 
+/**
+ * Returns a number with a suffix eg. 1.2K or 1.2M or 1.2B or 1.2T
+ */
 export default function formatToUnits(props: FormatToUnitsProps) {
   assert({ props, ignoreProps: ['precision'] })
 
