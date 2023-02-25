@@ -19,6 +19,7 @@ export type GetOptions<DataSchema, FetcherPayloadProps extends object> = {
   getOnMount?: boolean
   localStorageOptions?: LocalStorageOptionsTypes
   formatDataFn?: (props: { data: DataSchema[] }) => DataSchema[]
+  initFetching?: boolean
 }
 
 export type GetReturn<DataSchema, FetcherPayloadProps extends object> = {
@@ -48,6 +49,7 @@ export default function useGet<DataSchema, FetcherPayloadProps extends object>(
     getOnMount = true,
     localStorageOptions,
     formatDataFn = ({ data = [] }) => data,
+    initFetching,
   }: GetOptions<DataSchema, FetcherPayloadProps> = {},
 ): GetReturn<DataSchema, FetcherPayloadProps> {
   useEffect(() => {
@@ -139,7 +141,7 @@ export default function useGet<DataSchema, FetcherPayloadProps extends object>(
   const getFetching = () => {
     const fetching = false
 
-    if (!swrKey()) {
+    if (!swrKey() && !initFetching) {
       return false
     }
 
