@@ -20,6 +20,6 @@
     "@useweb/compiler": "^2.15.0"
   },
   "dependencies": {
-    "@useweb/fetching-ui": "6.4.3"
+    "@useweb/fetching-ui": "6.7.0"
   }
 }

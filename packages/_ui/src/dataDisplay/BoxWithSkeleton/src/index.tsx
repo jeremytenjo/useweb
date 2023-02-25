@@ -4,7 +4,7 @@ import Box, { type BoxProps } from '@mui/material/Box'
 import { Skeleton, type SkeletonProps } from './components/Skeleton'
 
 export type BoxWithSkeletonProps = {
-  loading: boolean
+  loading: boolean | undefined
   children: any
   skeleton?: SkeletonProps & { sx?: BoxProps['sx'] }
   'data-id'?: string

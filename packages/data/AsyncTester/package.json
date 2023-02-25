@@ -1,6 +1,6 @@
 {
   "name": "@useweb/async-tester",
-  "version": "2.32.0",
+  "version": "2.40.0",
   "main": "./build/index.js",
   "author": "Jeremy Tenjo",
   "types": "./build/types/index.d.ts",
@@ -25,7 +25,7 @@
     "@useweb/compiler": "^2.15.0"
   },
   "dependencies": {
-    "@useweb/fetching-ui": "6.4.3",
+    "@useweb/fetching-ui": "6.7.0",
     "@useweb/use-async": "6.0.0"
   }
 }

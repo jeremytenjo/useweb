@@ -4,6 +4,7 @@ import Button from '@mui/material/Button'
 import LinearProgress from '@mui/material/LinearProgress'
 import Tabs from '@mui/material/Tabs'
 import Tab from '@mui/material/Tab'
+import Alert from '@mui/material/Alert'
 
 import ReactJson from './ReactJson/ReactJson'
 import JSONToTS from './JSONToTS/JSONToTS'
@@ -89,7 +90,16 @@ export default function FetchingUi<ResultProps = any, ExecProps = any>(
         </Box>
       )}
 
-      {props.error && <p>{props.error.toString()}</p>}
+      {props.error && (
+        <Alert
+          severity='error'
+          sx={{
+            width: '100%',
+          }}
+        >
+          {props.error.toString()}
+        </Alert>
+      )}
 
       <Box
         sx={{
