@@ -90,10 +90,13 @@ export default function useFirebaseAuth<
   const authStore = useAuthStore()
 
   useEffect(() => {
-    authStore.setWasUserSignedIn(window.localStorage.getItem(wasUserSignedInKey) === 'true')
-    
+    authStore.setWasUserSignedIn(
+      window.localStorage.getItem(wasUserSignedInKey) === 'true',
+    )
+
     if (auth) {
       const cleanOnAuthStateChanged = onAuthStateChanged(auth, async (user) => {
+        console.log({ user })
         !authStore.hasCheckedAuth && authStore.setHasCheckedAuth(true)
 
         // if signing in, fetch user from users firestore collection
@@ -225,7 +228,11 @@ export async function refetchFirestoreUser<UserSchema>() {
 
 export type UseFirebaseAuthReturn = ReturnType<typeof useFirebaseAuth>
 
-export async function getUserFromFirestore<UserSchema>({ uid, supressError = false, errorMessage = 'User was not found in users collection' }) {
+export async function getUserFromFirestore<UserSchema>({
+  uid,
+  supressError = false,
+  errorMessage = 'User was not found in users collection',
+}) {
   if (!uid) throw new Error('Missing uid')
 
   const db = getFirestore()
