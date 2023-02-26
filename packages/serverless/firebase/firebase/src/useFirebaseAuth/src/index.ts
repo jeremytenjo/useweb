@@ -96,7 +96,6 @@ export default function useFirebaseAuth<
 
     if (auth) {
       const cleanOnAuthStateChanged = onAuthStateChanged(auth, async (user) => {
-        console.log({ user })
         !authStore.hasCheckedAuth && authStore.setHasCheckedAuth(true)
 
         // if signing in, fetch user from users firestore collection
