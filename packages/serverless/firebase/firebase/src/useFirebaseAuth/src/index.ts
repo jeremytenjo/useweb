@@ -20,6 +20,8 @@ type StoreTypes = {
   setFetchingFirestoreUser: (newValue: any) => void
   hasCheckedAuth: boolean
   setHasCheckedAuth: (newValue: any) => void
+  wasUserSignedIn: boolean
+  setWasUserSignedIn: (newValue: any) => void
 }
 
 const useAuthStore = create<StoreTypes>((set) => ({
@@ -34,7 +36,11 @@ const useAuthStore = create<StoreTypes>((set) => ({
     set(() => ({ refetchingFirestoreUser: newValue })),
   hasCheckedAuth: false,
   setHasCheckedAuth: (newValue) => set(() => ({ hasCheckedAuth: newValue })),
+  wasUserSignedIn: false,
+  setWasUserSignedIn: (newValue) => set(() => ({ wasUserSignedIn: newValue })),
 }))
+
+const wasUserSignedInKey = 'wasUserSignedIn'
 
 export const vanillaAuthStore = useAuthStore<any>
 
@@ -84,6 +90,8 @@ export default function useFirebaseAuth<
   const authStore = useAuthStore()
 
   useEffect(() => {
+    authStore.setWasUserSignedIn(window.localStorage.getItem(wasUserSignedInKey) === 'true')
+    
     if (auth) {
       const cleanOnAuthStateChanged = onAuthStateChanged(auth, async (user) => {
         !authStore.hasCheckedAuth && authStore.setHasCheckedAuth(true)
@@ -106,6 +114,7 @@ export default function useFirebaseAuth<
               await addUserToFirestore({ userData: userDoc })
             }
 
+            localStorage.setItem(wasUserSignedInKey, 'true')
             authStore.setUser(userDoc)
             onSignIn({ result: userDoc as UserSchema })
           } catch (error) {
@@ -149,6 +158,8 @@ export default function useFirebaseAuth<
 
   const signOut = async () => {
     if (authStore.user) {
+      authStore.setWasUserSignedIn(false)
+      localStorage.setItem(wasUserSignedInKey, 'false')
       authStore.setUser(false)
       await signOutFromFirebase(auth)
       onSignOut()
@@ -188,6 +199,7 @@ export default function useFirebaseAuth<
     refetchingFirestoreUser: authStore.refetchingFirestoreUser,
     isSignOutAfterInitialAuthAttempt,
     signUp,
+    wasUserSignedIn: authStore.wasUserSignedIn,
   }
 }
 
