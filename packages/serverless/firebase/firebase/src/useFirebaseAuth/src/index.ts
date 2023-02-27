@@ -26,6 +26,9 @@ type StoreTypes = {
 
 const useAuthStore = create<StoreTypes>((set) => ({
   // user can be UserSchema, undefined, or false
+  // undefined means we haven't checked auth yet
+  // false means we checked auth and the user is not signed in
+  // UserSchema means we checked auth and the user is signed in
   user: undefined,
   setUser: (newValue) => set(() => ({ user: newValue })),
   isSigningIn: false,
