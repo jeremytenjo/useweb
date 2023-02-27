@@ -25,7 +25,8 @@ type StoreTypes = {
 }
 
 const useAuthStore = create<StoreTypes>((set) => ({
-  user: false,
+  // user can be UserSchema, undefined, or boolean
+  user: undefined,
   setUser: (newValue) => set(() => ({ user: newValue })),
   isSigningIn: false,
   setIsSigninIn: (newValue) => set(() => ({ isSigningIn: newValue })),
@@ -98,8 +99,7 @@ export default function useFirebaseAuth<
       const cleanOnAuthStateChanged = onAuthStateChanged(auth, async (user) => {
         !authStore.hasCheckedAuth && authStore.setHasCheckedAuth(true)
 
-        // if signing in, fetch user from users firestore collection
-        if (authStore.user === false && Boolean(user?.uid)) {
+        if (authStore.user === undefined && Boolean(user?.uid)) {
           try {
             let userDoc: UserSchema | false = false
             authStore.setIsSigninIn(true)
@@ -179,7 +179,7 @@ export default function useFirebaseAuth<
     return isSignedIn
   }
 
-  const user: UserSchema | undefined = useMemo(() => {
+  const user: UserSchema | undefined | boolean = useMemo(() => {
     return authStore?.user
   }, [authStore?.user])
 
