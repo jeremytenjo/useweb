@@ -197,7 +197,7 @@ export default function useFirebaseAuth<
 
   const userWasSignedInOrIsSignedIn = useMemo(() => {
     return (
-      (authStore.wasUserSignedIn && isUserSignedOutAfterInitialAuthAttempt) ||
+      (authStore.wasUserSignedIn && !isUserSignedOutAfterInitialAuthAttempt) ||
       authStore.user
     )
   }, [authStore.wasUserSignedIn, authStore.user, isUserSignedOutAfterInitialAuthAttempt])
