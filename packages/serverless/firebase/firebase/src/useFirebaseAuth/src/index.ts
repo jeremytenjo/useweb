@@ -208,6 +208,8 @@ export default function useFirebaseAuth<
   }
 }
 
+export type UseFirebaseAuthReturn = ReturnType<typeof useFirebaseAuth>
+
 export async function refetchFirestoreUser<UserSchema>() {
   try {
     vanillaAuthStore.setState({ refetchingFirestoreUser: true })
@@ -227,8 +229,6 @@ export async function refetchFirestoreUser<UserSchema>() {
     vanillaAuthStore.setState({ refetchingFirestoreUser: false })
   }
 }
-
-export type UseFirebaseAuthReturn = ReturnType<typeof useFirebaseAuth>
 
 export async function getUserFromFirestore<UserSchema>({
   uid,
