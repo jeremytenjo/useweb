@@ -179,7 +179,7 @@ export default function useFirebaseAuth<
     return isSignedIn
   }
 
-  const user: UserSchema = useMemo(() => {
+  const user: UserSchema | undefined = useMemo(() => {
     return authStore?.user
   }, [authStore?.user])
 
