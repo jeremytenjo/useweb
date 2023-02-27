@@ -25,7 +25,11 @@ type StoreTypes = {
 }
 
 const useAuthStore = create<StoreTypes>((set) => ({
-  user: false,
+   // user can be UserSchema, undefined, or false
+  // undefined means we haven't checked auth yet
+  // false means we checked auth and the user is not signed in
+  // true (UserSchema) means we checked auth and the user is signed in return
+  user: undefined,
   setUser: (newValue) => set(() => ({ user: newValue })),
   isSigningIn: false,
   setIsSigninIn: (newValue) => set(() => ({ isSigningIn: newValue })),
@@ -97,8 +101,10 @@ export default function useFirebaseAuth<
     if (auth) {
       const cleanOnAuthStateChanged = onAuthStateChanged(auth, async (user) => {
         !authStore.hasCheckedAuth && authStore.setHasCheckedAuth(true)
-
-        if (authStore.user === false && Boolean(user?.uid)) {
+        
+        const userIsSignedIn = Boolean(user?.uid)
+        
+        if (authStore.user === undefined && userIsSignedIn) {
           try {
             let userDoc: UserSchema | false = false
             authStore.setIsSigninIn(true)
@@ -126,6 +132,11 @@ export default function useFirebaseAuth<
             authStore.setIsSigninIn(false)
           }
         }
+        
+        if (!userIsSignedIn) {
+          authStore.user === undefined && authStore.setUser(false) 
+        }
+
       })
 
       return () => {
@@ -183,7 +194,7 @@ export default function useFirebaseAuth<
   }, [authStore?.user])
 
   const isSigningIn = Boolean(signIn.loading) || Boolean(authStore.isSigningIn)
-  const isSignOutAfterInitialAuthAttempt = Boolean(
+  const isSignOutAfterInitialAuthAttempt = authStore.user === undefined ? undefined : Boolean(
     authStore.hasCheckedAuth && !isSigningIn && !authStore.user,
   )
 
