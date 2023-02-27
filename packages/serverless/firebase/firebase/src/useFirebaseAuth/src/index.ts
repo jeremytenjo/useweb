@@ -25,7 +25,7 @@ type StoreTypes = {
 }
 
 const useAuthStore = create<StoreTypes>((set) => ({
-  // user can be UserSchema, undefined, or boolean
+  // user can be UserSchema, undefined, or false
   user: undefined,
   setUser: (newValue) => set(() => ({ user: newValue })),
   isSigningIn: false,
@@ -179,7 +179,7 @@ export default function useFirebaseAuth<
     return isSignedIn
   }
 
-  const user: UserSchema | undefined | boolean = useMemo(() => {
+  const user: UserSchema | undefined | false = useMemo(() => {
     return authStore?.user
   }, [authStore?.user])
 
