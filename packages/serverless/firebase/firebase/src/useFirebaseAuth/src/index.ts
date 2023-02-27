@@ -134,6 +134,7 @@ export default function useFirebaseAuth<
         }
         
         if (!userIsSignedIn) {
+          localStorage.setItem(wasUserSignedInKey, 'false')
           authStore.user === undefined && authStore.setUser(false) 
         }
 
