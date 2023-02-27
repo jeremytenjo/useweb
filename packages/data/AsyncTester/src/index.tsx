@@ -17,6 +17,7 @@ export default function AsyncTester<ResultProps = any, ExecProps = any>(
       loading={func.loading}
       error={func.error}
       result={func.result}
+      func={func}
     />
   )
 }

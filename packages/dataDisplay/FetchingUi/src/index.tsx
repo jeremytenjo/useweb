@@ -18,6 +18,7 @@ export type FetchingUiProps<ResultProps = any, ExecProps = any> = {
   triggerLabel?: string
   component?: (props: { result: ResultProps }) => any
   triggerComponent?: (props: { exec: (props: ExecProps) => any }) => any
+  func?: any
 }
 
 export default function FetchingUi<ResultProps = any, ExecProps = any>(
@@ -97,6 +98,12 @@ export default function FetchingUi<ResultProps = any, ExecProps = any>(
             width: '100%',
           }}
         >
+          {props?.func?.name && (
+            <>
+              {props.func.name}
+              <br />
+            </>
+          )}
           {props.error.toString()}
         </Alert>
       )}
