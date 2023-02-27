@@ -18,8 +18,6 @@ type StoreTypes = {
   setSigningInError: (newValue: any) => void
   refetchingFirestoreUser: boolean
   setFetchingFirestoreUser: (newValue: any) => void
-  hasCheckedAuth: boolean
-  setHasCheckedAuth: (newValue: any) => void
   wasUserSignedIn: boolean
   setWasUserSignedIn: (newValue: any) => void
 }
@@ -38,8 +36,6 @@ const useAuthStore = create<StoreTypes>((set) => ({
   refetchingFirestoreUser: false,
   setFetchingFirestoreUser: (newValue) =>
     set(() => ({ refetchingFirestoreUser: newValue })),
-  hasCheckedAuth: false,
-  setHasCheckedAuth: (newValue) => set(() => ({ hasCheckedAuth: newValue })),
   wasUserSignedIn: false,
   setWasUserSignedIn: (newValue) => set(() => ({ wasUserSignedIn: newValue })),
 }))
@@ -100,8 +96,6 @@ export default function useFirebaseAuth<
 
     if (auth) {
       const cleanOnAuthStateChanged = onAuthStateChanged(auth, async (user) => {
-        !authStore.hasCheckedAuth && authStore.setHasCheckedAuth(true)
-        
         const userIsSignedIn = Boolean(user?.uid)
         
         if (authStore.user === undefined && userIsSignedIn) {
@@ -194,10 +188,13 @@ export default function useFirebaseAuth<
     return authStore?.user
   }, [authStore?.user])
 
-  const isSigningIn = Boolean(signIn.loading) || Boolean(authStore.isSigningIn)
-  const isSignOutAfterInitialAuthAttempt = authStore.user === undefined ? undefined : Boolean(
-    authStore.hasCheckedAuth && !isSigningIn && !authStore.user,
-  )
+  const isSigningIn = useMemo(() =>{
+    return Boolean(signIn.loading) || Boolean(authStore.isSigningIn)
+  }, [signIn.loading, authStore.isSigningIn])
+
+  const isUserSignedOutAfterInitialAuthAttempt = useMemo(() => {
+    return authStore.user === false
+  },[authStore.user])
 
   return {
     user,
@@ -210,7 +207,7 @@ export default function useFirebaseAuth<
     setUser,
     refetchFirestoreUser,
     refetchingFirestoreUser: authStore.refetchingFirestoreUser,
-    isSignOutAfterInitialAuthAttempt,
+    isUserSignedOutAfterInitialAuthAttempt,
     signUp,
     wasUserSignedIn: authStore.wasUserSignedIn,
   }
