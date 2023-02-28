@@ -16,7 +16,7 @@ export default function date(
 export const dayjs = daysjsLib
 
 /**
- * Returns current date in ISO, prefect for current date timestamps
+ * Returns current date in ISO, perfect for current date timestamps
  */
 export const getDateTimestamp = () => {
   return Date.parse(date(date().toString()).toISOString())
