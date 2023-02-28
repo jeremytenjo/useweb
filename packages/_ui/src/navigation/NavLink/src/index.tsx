@@ -14,6 +14,7 @@ export type NavLinkProps = {
   exact?: boolean
   'data-id'?: string
   onClick?: () => void
+  scroll?: boolean
 }
 
 export default function NavLink(defaultProps: NavLinkProps) {
@@ -36,6 +37,7 @@ export default function NavLink(defaultProps: NavLinkProps) {
       data-id={props['data-id'] || 'NavLink'}
       href={props.href}
       onClick={props.onClick}
+      scroll={props.scroll}
       sx={{
         '& path': {
           [props.iconColorProp || 'stroke']: isActive
