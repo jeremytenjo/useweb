@@ -5,10 +5,10 @@
 
 module.exports = [
   '../../packages/_ui/src/dataDisplay/Accordion/stories/Accordion.stories.tsx',
+  '../../packages/_ui/src/dataDisplay/BoxWithSkeleton/stories/BoxWithSkeleton.stories.tsx',
   '../../packages/_ui/src/dataDisplay/Carousel/stories/Carousel.stories.tsx',
   '../../packages/_ui/src/dataDisplay/ChipSelector/stories/ChipSelector.stories.tsx',
   '../../packages/_ui/src/dataDisplay/List/stories/List.stories.tsx',
-  '../../packages/_ui/src/dataDisplay/LoadingSkeleton/stories/LoadingSkeleton.stories.tsx',
   '../../packages/_ui/src/dataDisplay/Tooltip/stories/Tooltip.stories.tsx',
   '../../packages/_ui/src/feedback/Alert/stories/Alert.stories.tsx',
   '../../packages/_ui/src/feedback/Dialog/stories/Dialog.stories.tsx',
@@ -29,6 +29,7 @@ module.exports = [
   '../../packages/_ui/src/navigation/Link/stories/Link.stories.tsx',
   '../../packages/_ui/src/navigation/Menu/stories/Menu.stories.tsx',
   '../../packages/_ui/src/navigation/MenuItem/stories/MenuItem.stories.tsx',
+  '../../packages/_ui/src/navigation/NavLink/stories/NavLink.stories.tsx',
   '../../packages/_ui/src/progress/LinearProgress/stories/LinearProgress.stories.tsx',
   '../../packages/_ui/src/services/google/googleAds/GoogleAdUnit/stories/GoogleAdUnit.stories.tsx',
   '../../packages/_ui/src/theme/DesignSystem/DesignSystemPalette/stories/Palette.stories.tsx',
@@ -86,4 +87,5 @@ module.exports = [
   '../../packages/utils/browser/pullToRefresh/usePullToRefresh/stories/stories.tsx',
   '../../packages/utils/design/PixelPerfect/stories/PixelPerfect.stories.tsx',
   '../../packages/utils/logging/task/stories/task.stories.tsx',
+  '../../packages/utils/numbers/formatToUnits/stories/formatToUnits.stories.tsx',
 ]
