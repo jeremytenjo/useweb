@@ -1,23 +1,21 @@
 //https://storybook.js.org/docs/react/writing-docs/docs-page
 import React from 'react'
 
-import { Link, type LinkProps } from './component'
+import { NavLink, type NavLinkProps } from './component'
 
-const defaultArgs: LinkProps = {
+const defaultArgs: NavLinkProps = {
   href: '#',
-  children: 'link',
-  newTab: true,
 }
 
 export default {
-  title: 'Navigation/Link',
+  title: 'Navigation/NavLink',
   args: defaultArgs,
 }
 
 const Template = (args) => {
   return (
     <>
-      <Link {...args} />
+      <NavLink {...args} />
     </>
   )
 }
@@ -28,7 +26,7 @@ export const Default = {
   },
 }
 
-// const variantArgs: LinkProps = {
+// const variantArgs: NavLinkProps = {
 //  name: 'World',
 // }
 
