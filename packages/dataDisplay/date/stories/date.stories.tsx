@@ -1,6 +1,5 @@
 //https://storybook.js.org/docs/react/writing-docs/docs-page
 import React from 'react'
-import AsyncTester from '@useweb/async-tester'
 
 import date, { type DateProps, getDateTimestamp } from '../src/index'
 
@@ -20,11 +19,7 @@ export default {
 }
 
 const Template = (args: DateProps) => {
-  const fn = async () => date(args)
-
   const currentDate = getDateTimestamp()
-
-  console.log(currentDate)
 
   return (
     <>
