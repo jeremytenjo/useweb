@@ -98,7 +98,7 @@ export default function useFirebaseAuth<
       const cleanOnAuthStateChanged = onAuthStateChanged(auth, async (user) => {
         const userIsSignedIn = Boolean(user?.uid)
 
-        if (authStore.user === undefined && userIsSignedIn) {
+        if (!authStore.user && userIsSignedIn) {
           try {
             let userDoc: UserSchema | false = false
             authStore.setIsSigninIn(true)
