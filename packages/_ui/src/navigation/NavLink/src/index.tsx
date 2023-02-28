@@ -1,0 +1,87 @@
+import React from 'react'
+import { useRouter } from 'next/router'
+import Text from '@useweb/ui/Text'
+import Link, { type LinkProps } from '@useweb/ui/Link'
+import useTheme, { useComponentUiTheme } from '@useweb/ui-theme'
+
+export type NavLinkProps = {
+  href: string
+  label?: string
+  icon?: any
+  sx?: LinkProps['sx']
+  textSx?: LinkProps['sx']
+  iconColorProp?: 'fill' | 'stroke'
+  exact?: boolean
+  'data-id'?: string
+  onClick?: () => void
+}
+
+export default function NavLink(defaultProps: NavLinkProps) {
+  const { props, themeStyleOverrides } = useComponentUiTheme<NavLinkProps>({
+    defaultProps,
+    componentName: 'NavLink',
+  })
+  const theme = useTheme()
+  const router = useRouter()
+  const themeColors = theme.theme.palette as any
+
+  const isActive = getIsUrlActive({
+    href: props.href,
+    pathname: typeof window !== 'undefined' ? window.location.pathname : router.pathname,
+    exact: props.exact,
+  })
+
+  return (
+    <Link
+      data-id={props['data-id'] || 'NavLink'}
+      href={props.href}
+      onClick={props.onClick}
+      sx={{
+        '& path': {
+          [props.iconColorProp || 'stroke']: isActive
+            ? themeColors.primary?.dark || 'red'
+            : themeColors.grey?.dark || 'red',
+        },
+        ...themeStyleOverrides,
+        ...(props.sx || {}),
+      }}
+    >
+      {props.icon || (
+        <Text
+          text={props.label}
+          sx={{
+            color: isActive ? 'primary.dark' : 'grey.dark',
+            fontWeight: 600,
+            fontSize: 16,
+            lineHeight: '16.94318199157715px',
+            textAlign: 'left',
+            ...(props.textSx || {}),
+          }}
+        />
+      )}
+    </Link>
+  )
+}
+
+export type GetIsUrlActiveProps = { href: string; pathname: string; exact?: boolean }
+
+export function getIsUrlActive(props: GetIsUrlActiveProps) {
+  const isHomeHref = props.href === '/'
+  const comparableHref = isHomeHref ? '/home' : props.href
+
+  let isActive = false
+
+  if (!isHomeHref) {
+    if (props.exact) {
+      isActive = props.pathname === comparableHref
+    } else {
+      isActive = props.pathname.includes(comparableHref)
+    }
+  }
+
+  if (props.href === '/' && props.pathname === '/') {
+    isActive = true
+  }
+
+  return isActive
+}
