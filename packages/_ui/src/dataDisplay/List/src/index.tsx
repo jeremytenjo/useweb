@@ -8,7 +8,7 @@ type ListItemProps<DataItemType, ListItemPropsTypes = any> = (props: {
 }) => any
 
 export type ListProps<DataItemType, ListItemPropsTypes = any> = {
-  data: DataItemType[]
+  data: (DataItemType | undefined)[]
   ListItemComponent: ListItemProps<DataItemType, ListItemPropsTypes>
   listItemKeyName?: keyof DataItemType
   listItemProps?: any
