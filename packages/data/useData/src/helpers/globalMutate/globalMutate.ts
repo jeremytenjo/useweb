@@ -76,7 +76,7 @@ export type UseGlobalMutateProps<DataSchema> = Omit<
   'cache'
 >
 
-export function useGlobalMutate() {
+export function useDataCache() {
   const { cache } = useSWRConfig()
 
   function mutate<DataSchema>(props: UseGlobalMutateProps<DataSchema>) {
