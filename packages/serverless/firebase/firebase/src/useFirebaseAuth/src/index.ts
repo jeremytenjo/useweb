@@ -8,6 +8,7 @@ import {
 import { doc, getDoc, getFirestore, setDoc } from 'firebase/firestore'
 import create from 'zustand'
 import useAsync from '@useweb/use-async'
+import objectToArray from '@useweb/object-to-array'
 
 type StoreTypes = {
   user: any
@@ -216,7 +217,7 @@ export default function useFirebaseAuth<
     isUserSignedOutAfterInitialAuthAttempt,
     signUp,
     wasUserSignedIn: authStore.wasUserSignedIn,
-    userWasSignedInOrIsSignedIn
+    userWasSignedInOrIsSignedIn,
   }
 }
 
@@ -282,4 +283,72 @@ export async function addUserToFirestore<UserSchema>(
   }
 
   await setDoc(doc(db, 'users', uid), props.userData as any)
+}
+
+export type UsersProps<UserSchema> = {
+  users: { [id: string]: UserSchema }
+  setUser: (props: any) => any
+}
+
+export const useUsersStoreVanilla = create<UsersProps<any>>((set) => ({
+  users: {},
+  setUser: (user) =>
+    set((state) => {
+      if (!user) {
+        throw new Error('user not passed')
+      }
+      const nState = state.users
+      nState[user.uid] = user
+      const users = nState
+
+      return { users }
+    }),
+}))
+
+export function useUsersStore<UserSchema>() {
+  const usersStore = useUsersStoreVanilla()
+
+  const getUser = async (props: {
+    uid?: string
+    getFn?: (props: { users: UserSchema[] }) => UserSchema | undefined
+  }) => {
+    // get user from store
+    if (props.getFn) {
+      const users: UserSchema[] = objectToArray({
+        object: usersStore.users,
+        noKey: true,
+      })
+
+      const user = props.getFn({ users })
+      return { user }
+    }
+
+    // get user from uid
+    if (!props.uid) throw new Error('props.uid not passed')
+
+    let user: UserSchema | undefined = undefined
+    const userFromStore = usersStore.users[props.uid]
+
+    if (userFromStore) {
+      user = userFromStore
+    } else {
+      const fUser = await getUserFromFirestore<UserSchema>({
+        uid: props.uid,
+        errorMessage: `Couldn't find other user in conversation with id ${props.uid}`,
+      })
+
+      if (fUser) {
+        usersStore.setUser(fUser)
+        user = fUser
+      }
+    }
+
+    if (!user) {
+      throw new Error(`User doesn't exist with id ${props.uid}`)
+    }
+
+    return { user }
+  }
+
+  return { getUser }
 }

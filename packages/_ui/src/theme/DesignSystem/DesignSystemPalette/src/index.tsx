@@ -12,7 +12,7 @@ export type PaletteProps = {
 
 export default function Palette({ colors = {} }: PaletteProps) {
   const flattenObj = flattenObject(colors)
-  const colorsArray = objectToArray(flattenObj) || []
+  const colorsArray = objectToArray({ object: flattenObj }) || []
 
   return (
     <Box sx={styles.wrapper}>
