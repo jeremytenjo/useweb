@@ -347,7 +347,7 @@ export function useUsersStore<UserSchema>() {
       throw new Error(`User doesn't exist with id ${props.uid}`)
     }
 
-    return { user }
+    return { user: user as UserSchema }
   }
 
   return { getUser }
