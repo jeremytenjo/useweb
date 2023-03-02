@@ -289,13 +289,13 @@ export async function addUserToFirestore<UserSchema>(
   await setDoc(doc(db, 'users', uid), props.userData as any)
 }
 
-export type UsersProps<UserSchema> = {
+export type UsersProps<UserSchema = any> = {
   users: { [id: string]: UserSchema }
   setUser: (props: any) => any
 }
 
 // useUsersStore
-export const useUsersStoreVanilla = create<UsersProps<any>>((set) => ({
+export const useUsersStoreVanilla = create<UsersProps>((set) => ({
   users: {},
   setUser: (user) =>
     set((state) => {
