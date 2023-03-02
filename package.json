@@ -59,6 +59,7 @@
     "@useweb/object-to-array": "2.0.0",
     "@useweb/ui": "6.53.3",
     "@useweb/ui-theme": "2.61.0",
+    "@useweb/use-data": "19.3.2",
     "@useweb/use-event-listener": "1.4.0",
     "@useweb/use-local-storage": "2.5.0",
     "airtable": "0.11.4",

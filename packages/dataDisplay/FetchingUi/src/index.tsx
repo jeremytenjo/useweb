@@ -167,7 +167,7 @@ export default function FetchingUi<ResultProps = any, ExecProps = any>(
               },
             }}
           >
-            <props.component result={props.result} />{' '}
+            <props.component result={props.result} />
           </Box>
         )}
       </Box>

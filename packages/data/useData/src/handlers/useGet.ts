@@ -1,4 +1,4 @@
-import { useEffect, useMemo } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import useSWR, { useSWRConfig } from 'swr'
 import useLocalStorage from '@useweb/use-local-storage'
 
@@ -60,6 +60,8 @@ export default function useGet<DataSchema, FetcherPayloadProps extends object>(
     }
   }, [id])
 
+  const [hasFetched, setHasFetched] = useState<boolean>(false)
+
   // SWR
   const swrKey = (prefix = '') => (getOnMount && id ? formatKey(prefix + id) : null)
 
@@ -84,9 +86,11 @@ export default function useGet<DataSchema, FetcherPayloadProps extends object>(
       enableLocalStorage && !onlyLocalStorage && localStorageData.update(data)
       onGet({ result: formatDataFn({ data }) })
       onChange({ latestData: formatDataFn({ data }) })
+      setHasFetched(true)
     },
     onError: (error) => {
       onGetError(error)
+      setHasFetched(true)
     },
     revalidateIfStale: false,
     revalidateOnFocus: false,
@@ -187,7 +191,7 @@ export default function useGet<DataSchema, FetcherPayloadProps extends object>(
   return {
     exec,
     data,
-    dataIsEmpty,
+    dataIsEmpty: hasFetched && !fetching && dataIsEmpty,
     fetching,
     error,
     update,
