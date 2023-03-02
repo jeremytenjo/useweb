@@ -289,13 +289,13 @@ export async function addUserToFirestore<UserSchema>(
   await setDoc(doc(db, 'users', uid), props.userData as any)
 }
 
-export type UsersProps = {
+// useUsersStore
+type UsersProps = {
   users: { [id: string]: any }
   setUser: (props: any) => any
 }
 
-// useUsersStore
-export const useUsersStoreVanilla = create<UsersProps>((set) => ({
+ const useUsersStoreRaw = create<UsersProps>((set) => ({
   users: {},
   setUser: (user) =>
     set((state) => {
@@ -310,8 +310,10 @@ export const useUsersStoreVanilla = create<UsersProps>((set) => ({
     }),
 }))
 
+export const useUsersStoreVanilla = useUsersStoreRaw<any>
+
 export function useUsersStore<UserSchema>() {
-  const usersStore = useUsersStoreVanilla()
+  const usersStore = useUsersStoreRaw()
 
   const getUser = async (props: {
     uid?: string
