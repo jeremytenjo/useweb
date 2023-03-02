@@ -1,9 +1,18 @@
-export default function objectToArray<ReturnSchema = any>(object) {
+export default function objectToArray<ReturnSchema = any>(props: {
+  object: any
+  noKey?: boolean
+}) {
   const array: ReturnSchema[] = []
 
-  for (const [key, value] of Object.entries(object)) {
-    const obj = {}
-    obj[key] = value
+  for (const [key, value] of Object.entries(props.object)) {
+    let obj: any = {}
+
+    if (!props.noKey) {
+      obj[key] = value
+    } else {
+      obj = value
+    }
+
     array.push(obj as any)
   }
 
