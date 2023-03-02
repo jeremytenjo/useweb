@@ -79,15 +79,24 @@ export type UseGlobalMutateProps<DataSchema> = Omit<
 export function useDataCache() {
   const { cache } = useSWRConfig()
 
+  /**
+   * Manually mutate useData data
+   */
   function mutate<DataSchema>(props: UseGlobalMutateProps<DataSchema>) {
     return globalMutate<DataSchema>({ ...props, cache })
   }
 
+  /**
+   * Get data using id
+   */
   function getData<DataSchema>(props: { id: string }): DataSchema[] | undefined {
     assert({ props })
     return cache.get(formatKey(props.id))
   }
 
+  /**
+   * Override data from id
+   */
   function override<DataSchema>(props: { id: string; data: DataSchema[] }): void {
     assert({ props })
     const id = formatKey(props.id)
