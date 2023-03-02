@@ -1,6 +1,6 @@
 {
   "name": "@useweb/use-data",
-  "version": "19.3.2",
+  "version": "20.0.0",
   "main": "./build/index.js",
   "author": "Jeremy Tenjo",
   "types": "./build/types/index.d.ts",
@@ -15,8 +15,9 @@
     "deploy:patch": "npm run build && npm version patch && npm publish --access public"
   },
   "peerDependencies": {
+    "@useweb/assert": "^1.0.1",
     "react": "^18.0.0",
-    "@useweb/assert": "^1.0.1"
+    "swr": "2.0.4"
   },
   "devDependencies": {
     "@useweb/compiler": "^2.15.0"
@@ -24,7 +25,6 @@
   "dependencies": {
     "@useweb/array-db": "^1.4.0",
     "@useweb/use-async": "^7.0.1",
-    "@useweb/use-local-storage": "2.3.2",
-    "swr": "^1.2.2"
+    "@useweb/use-local-storage": "2.3.2"
   }
 }

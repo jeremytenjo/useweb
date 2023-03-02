@@ -33,7 +33,7 @@ export default function globalMutate<DataSchema>(props: GlobalMutateProps<DataSc
 
   const { dataIdKey = 'id' } = props
   const id = formatKey(props.id)
-  const latestData: DataSchema[] = props.cache.get(id) || []
+  const latestData: DataSchema[] = props.cache.get(id)?.data || []
   let updatedData: DataSchema[] = []
 
   // add
@@ -91,7 +91,9 @@ export function useDataCache() {
    */
   function getData<DataSchema>(props: { id: string }): DataSchema[] | undefined {
     assert({ props })
-    return cache.get(formatKey(props.id))
+    const currentData = cache.get(formatKey(props.id))?.data
+
+    return currentData
   }
 
   /**
