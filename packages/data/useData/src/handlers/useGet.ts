@@ -49,6 +49,7 @@ export default function useGet<DataSchema, FetcherPayloadProps extends object>(
     getOnMount = true,
     localStorageOptions,
     formatDataFn = ({ data = [] }) => data,
+    /** show loading on mount */
     initFetching,
   }: GetOptions<DataSchema, FetcherPayloadProps> = {},
 ): GetReturn<DataSchema, FetcherPayloadProps> {
