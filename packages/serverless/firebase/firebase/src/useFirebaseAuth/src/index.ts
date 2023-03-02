@@ -223,6 +223,9 @@ export default function useFirebaseAuth<
 
 export type UseFirebaseAuthReturn = ReturnType<typeof useFirebaseAuth>
 
+// // Utils 
+
+// refetchFirestoreUser
 export async function refetchFirestoreUser<UserSchema>() {
   try {
     vanillaAuthStore.setState({ refetchingFirestoreUser: true })
@@ -266,6 +269,7 @@ export async function getUserFromFirestore<UserSchema>({
   }
 }
 
+// addUserToFirestore
 export type AddUserToFirestoreProps<UserSchema> = {
   userData: UserSchema
 }
@@ -290,6 +294,7 @@ export type UsersProps<UserSchema> = {
   setUser: (props: any) => any
 }
 
+// useUsersStore
 export const useUsersStoreVanilla = create<UsersProps<any>>((set) => ({
   users: {},
   setUser: (user) =>
