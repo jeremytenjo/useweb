@@ -97,5 +97,36 @@ export function useDataCache() {
     })
   }
 
-  return { mutate, getData, override }
+  /**
+   * Get all data from id* user returns user/1, user/2, user/3, etc
+   */
+  function getDataFromIdFamily<DataSchema>(props: { id: string }) {
+    if (props.id === '') {
+      throw new Error("id can't be empty")
+    }
+    assert({ props })
+    const rawData: any[] = []
+
+    Array.from(cache as any, ([key, value]) => {
+      if (!key.includes('$swr$')) {
+        rawData.push({
+          id: key,
+          value,
+        })
+      }
+    })
+
+    const allData: DataSchema[] = []
+
+    rawData.map((item) => {
+      const matches = item.id.includes(props.id)
+      if (matches) {
+        allData.push(...item.value)
+      }
+    })
+
+    return allData
+  }
+
+  return { mutate, getData, override, getDataFromIdFamily }
 }
