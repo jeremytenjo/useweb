@@ -1,6 +1,6 @@
 {
   "name": "@useweb/use-data-ui",
-  "version": "1.5.3",
+  "version": "1.5.4",
   "main": "./build/index.js",
   "author": "Jeremy Tenjo",
   "types": "./build/types/index.d.ts",
@@ -16,7 +16,8 @@
   },
   "peerDependencies": {
     "react": "18.1.0",
-    "react-dom": "18.1.0"
+    "react-dom": "18.1.0",
+    "@useweb/use-data": "latest"
   },
   "devDependencies": {
     "@useweb/compiler": "^2.15.0"
