@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo } from 'react'
 import useSWR, { useSWRConfig } from 'swr'
 import useLocalStorage from '@useweb/use-local-storage'
 
@@ -61,8 +61,6 @@ export default function useGet<DataSchema, FetcherPayloadProps extends object>(
     }
   }, [id])
 
-  const [hasFetched, setHasFetched] = useState<boolean>(false)
-
   // SWR
   const swrKey = (prefix = '') => (getOnMount && id ? formatKey(prefix + id) : null)
 
@@ -82,22 +80,28 @@ export default function useGet<DataSchema, FetcherPayloadProps extends object>(
   })
 
   // https://swr.vercel.app/docs/options
-  const swr = useSWR(swrKey(), async () => await fetcher(fetcherPayload || ({} as any)), {
-    onSuccess: (data) => {
-      enableLocalStorage && !onlyLocalStorage && localStorageData.update(data)
-      onGet({ result: formatDataFn({ data }) })
-      onChange({ latestData: formatDataFn({ data }) })
-      setHasFetched(true)
+  const swr = useSWR(
+    swrKey(),
+    async () => {
+      const fetcherRes = await fetcher(fetcherPayload || ({} as any))
+      return fetcherRes
     },
-    onError: (error) => {
-      onGetError(error)
-      setHasFetched(true)
+    {
+      onSuccess: (data = []) => {
+        const result = formatDataFn({ data })
+        enableLocalStorage && !onlyLocalStorage && localStorageData.update(result)
+        onGet({ result: result })
+        onChange({ latestData: result })
+      },
+      onError: (error) => {
+        onGetError(error)
+      },
+      revalidateIfStale: false,
+      revalidateOnFocus: false,
+      revalidateOnReconnect: false,
+      shouldRetryOnError: false,
     },
-    revalidateIfStale: false,
-    revalidateOnFocus: false,
-    revalidateOnReconnect: false,
-    shouldRetryOnError: false,
-  })
+  )
 
   // Functions
   const update = ({ newData = [] }: { newData: DataSchema[] | undefined }) => {
@@ -124,23 +128,6 @@ export default function useGet<DataSchema, FetcherPayloadProps extends object>(
     globalMutate(swrKey(), async () => await fetcher(payload as FetcherPayloadProps), {
       revalidate: false,
     })
-  }
-
-  const getDatsIsEmpty = () => {
-    // check if fetcher returns empty data
-    let dataIsEmpty = true
-    const swrKeyData = cache.get(swrKey())?.data || []
-
-    if (swrKeyData) {
-      // change to swrKeyData.data in swr v2
-      const formattedData = formatDataFn({ data: swrKeyData })
-
-      dataIsEmpty =
-        formattedData.length === 0 &&
-        (enableLocalStorage ? localStorageData?.data?.length === 0 : true)
-    }
-
-    return dataIsEmpty
   }
 
   const getFetching = () => {
@@ -177,8 +164,6 @@ export default function useGet<DataSchema, FetcherPayloadProps extends object>(
 
   const error = swr.error || localStorageData.error
 
-  const dataIsEmpty = useMemo(() => getDatsIsEmpty(), [cache.get(swrKey())?.data, data])
-
   // is fetching from fetcher, a way to show a loading state if local storage returns data but fetcher is still loading
   const fetchingNewData = !swr.data && !swr.error
 
@@ -189,10 +174,12 @@ export default function useGet<DataSchema, FetcherPayloadProps extends object>(
     return { latestData, dataId: swrKey() }
   }
 
+  const dataIsEmpty = Boolean(id && !fetching && Boolean(!data.length))
+
   return {
     exec,
     data,
-    dataIsEmpty: hasFetched && !fetching && dataIsEmpty,
+    dataIsEmpty,
     fetching,
     error,
     update,
