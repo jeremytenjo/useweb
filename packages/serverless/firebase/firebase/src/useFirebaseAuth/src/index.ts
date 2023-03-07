@@ -5,10 +5,11 @@ import {
   User,
   type Auth as AuthInterface,
 } from 'firebase/auth'
-import { doc, getDoc, getFirestore, setDoc } from 'firebase/firestore'
+import { doc, getDoc, getFirestore, setDoc, updateDoc } from 'firebase/firestore'
 import create from 'zustand'
 import useAsync from '@useweb/use-async'
 import objectToArray from '@useweb/object-to-array'
+import assert from '@useweb/assert'
 
 type StoreTypes = {
   user: any
@@ -358,4 +359,29 @@ export function useUsersStore<UserSchema>() {
   }
 
   return { getUser }
+}
+
+// Update user firestore data
+export type UpdateUserDataProps<UserSchema> = {
+  user: UserSchema
+  newData: Partial<UserSchema>
+  preventRefetchFirestoreUser?: boolean
+}
+
+export  async function updateUserData<UserSchema>(props: UpdateUserDataProps<UserSchema>) {
+  assert({ props, ignoreProps: ['preventRefetchFirestoreUser'] })
+  const user : any = props.user
+
+  if (!user?.uid) {
+    throw new Error("user is missing uid, can't update user data"); 
+  }
+
+  const db = getFirestore()
+  const docRef = doc(db, 'users', user.uid) as any
+
+  await updateDoc(docRef, props.newData as any)
+
+  if (!props.preventRefetchFirestoreUser) {
+    await refetchFirestoreUser<UserSchema>()
+  }
 }
