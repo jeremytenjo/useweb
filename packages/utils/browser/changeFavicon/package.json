@@ -1,6 +1,6 @@
 {
   "name": "@useweb/change-favicon",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "main": "./build/index.js",
   "author": "Jeremy Tenjo",
   "types": "./build/types/index.d.ts",
@@ -13,6 +13,9 @@
     "deploy:major": "npm run build && npm version major && npm publish --access public",
     "deploy:minor": "npm run build && npm version minor && npm publish --access public",
     "deploy:patch": "npm run build && npm version patch && npm publish --access public"
+  },
+  "peerDependencies": {
+    "react": "^18.2.0"
   },
   "devDependencies": {
     "@useweb/compiler": "2.15.0",

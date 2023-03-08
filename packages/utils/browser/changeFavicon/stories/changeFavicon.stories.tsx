@@ -11,7 +11,7 @@ const defaultArgs: ChangeFaviconProps = {
 }
 
 export default {
-  title: 'Users/jeremytenjo/Dev/useweb/packages/utils/browser/changeFavicon',
+  title: 'packages/utils/browser/changeFavicon',
   args: defaultArgs,
   // https://storybook.js.org/docs/react/writing-docs/docs-page#remixing-docspage-using-doc-blocks
   parameters: {
