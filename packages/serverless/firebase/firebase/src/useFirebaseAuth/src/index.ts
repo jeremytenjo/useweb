@@ -105,6 +105,7 @@ export default function useFirebaseAuth<
             let userDoc: UserSchema | false = false
             authStore.setIsSigninIn(true)
 
+            console.log('fetch auth user')
             userDoc = await getUserFromFirestore<UserSchema>({
               uid: user?.uid,
               supressError: true,
@@ -251,8 +252,16 @@ export async function getUserFromFirestore<UserSchema>({
   uid,
   supressError = false,
   errorMessage = 'User was not found in users collection',
+  cachedUsers  = undefined as UserSchema[] | undefined,
 }) {
   if (!uid) throw new Error('Missing uid')
+
+  if (cachedUsers) {
+    const cachedUser = cachedUsers.find((user: any) => user?.uid === uid)
+    if (cachedUser) {
+      return cachedUser
+    }
+  }
 
   const db = getFirestore()
   const docRef = doc(db, 'users', uid as string)

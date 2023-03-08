@@ -119,7 +119,7 @@ export default function useDataCache() {
     const rawData: any[] = []
 
     Array.from(cache as any, ([key, value]) => {
-      if (!key.includes('$swr$') && value) {
+      if (key && value && !key.includes('$swr$')) {
         rawData.push({
           id: key,
           value,
@@ -130,9 +130,11 @@ export default function useDataCache() {
     const allData: DataSchema[] = []
 
     rawData.map((item) => {
-      const matches = item.id.includes(props.id)
-      if (matches) {
-        allData.push(...item.value)
+      if (item?.value && item?.id) {
+        const matches = item.id.includes(props.id)
+        if (matches) {
+          allData.push(item.value)
+        }
       }
     })
 
