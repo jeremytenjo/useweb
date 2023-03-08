@@ -381,11 +381,26 @@ export function useUsers<UserSchema extends object>(props: { uid?: string | unde
     return cachedUser
   }
 
+  const addUser = (props: {
+    user: UserSchema
+  }) => {
+    if (!props.user) {
+      throw new Error("user is missing");
+    }
+
+    dataCache.mutate({
+      id: 'users',
+      method: 'add', 
+      data: props.user
+    })
+  }
+
   return {
     user: users.get?.data?.[0] as UserSchema,
     fetching: users.get?.fetching,
     error: users.get?.error,
     getUser,
-    findUserInCache
+    findUserInCache,
+    addUser
   }
 }
