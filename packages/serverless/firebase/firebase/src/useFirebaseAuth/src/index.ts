@@ -10,7 +10,7 @@ import create from 'zustand'
 import useAsync from '@useweb/use-async'
 import objectToArray from '@useweb/object-to-array'
 import assert from '@useweb/assert'
-import useData from '@useweb/use-data'
+import useData, { useDataCache } from '@useweb/use-data'
 
 type StoreTypes = {
   user: any
@@ -387,7 +387,7 @@ export function useUsersStore<UserSchema>() {
   return { getUser }
 }
 
-export function useUsers<UserSchema extends object>(props: { uid: string | undefined }) {
+export function useUsers<UserSchema extends object>(props: { uid?: string | undefined } = {}) {
   // hook
   const users = useData<UserSchema>({
     id: Boolean(props?.uid) ? `users/${props?.uid}` : undefined,
@@ -402,10 +402,48 @@ export function useUsers<UserSchema extends object>(props: { uid: string | undef
   })
 
   // utils
+  const dataCache = useDataCache()
+
+  const getUser = async (props: {uid: string}) => {
+    const chachedUsers: any[] = dataCache.getData({
+      id: 'users'
+    }) || []
+
+    // no users in cache
+    if (!chachedUsers?.length) {
+      const firestoreUser = await getUserFromFirestore<UserSchema>({
+        uid: props.uid,
+        errorMessage: `Couldn't find other user in conversation with id ${props.uid}`,
+      })
+
+      dataCache.mutate({
+        id: 'users',
+        data: firestoreUser,
+        method: 'add'
+      })
+
+      return firestoreUser
+    }
+
+    // users in cache
+    const cachedUser = chachedUsers.find(u => u.uid === props.uid)
+
+    if (cachedUser) {
+      return cachedUser
+    }
+
+    const firestoreUser = await getUserFromFirestore<UserSchema>({
+      uid: props.uid,
+      errorMessage: `Couldn't find other user in conversation with id ${props.uid}`,
+    }) 
+
+    return firestoreUser
+  }
 
   return {
     user: users.get?.data?.[0] as UserSchema,
     fetching: users.get?.fetching,
     error: users.get?.error,
+    getUser,
   }
 }
