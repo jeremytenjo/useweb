@@ -119,7 +119,7 @@ export default function useDataCache() {
     const rawData: any[] = []
 
     Array.from(cache as any, ([key, value]) => {
-      if (!key.includes('$swr$')) {
+      if (!key.includes('$swr$') && value) {
         rawData.push({
           id: key,
           value,
