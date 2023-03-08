@@ -14,22 +14,26 @@ export default function changeFavicon(props: ChangeFaviconProps) {
   window.document.getElementsByTagName('head')[0].appendChild(link)
 }
 
-export const useFaviconWithAlert = (props: {
-  showAlertIcon: boolean
-  iconUrl?: string
-  alertIconUrl?: string
-}) => {
+export const useFaviconWithAlert = (
+  props: {
+    showAlertIcon?: boolean
+    iconUrl?: string
+    alertIconUrl?: string
+  } = {},
+) => {
   const {
     iconUrl = '/images/logo/logo.svg',
     alertIconUrl = '/images/logo/logo-with-alert.svg',
   } = props
 
   useEffect(() => {
-    const updatedIconUrl = props.showAlertIcon ? alertIconUrl : iconUrl
+    if (props.showAlertIcon !== undefined) {
+      const updatedIconUrl = props.showAlertIcon ? alertIconUrl : iconUrl
 
-    changeFavicon({
-      iconUrl: updatedIconUrl,
-    })
+      changeFavicon({
+        iconUrl: updatedIconUrl,
+      })
+    }
   }, [props.showAlertIcon])
 
   const showAlertIcon = () => {
