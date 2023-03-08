@@ -1,8 +1,9 @@
-import React from 'react'
+import * as React from 'react'
 import create from 'zustand'
 
 import useData, { type CreatorProps, type UpdaterProps, type RemoverProps } from '../src'
 import UseDataUi from '../../UseDataUi/src'
+import { useUsers } from '../../../serverless/firebase/firebase/src/useFirebaseAuth/src'
 
 import Docs from './UseData.docs'
 

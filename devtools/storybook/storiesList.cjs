@@ -82,6 +82,7 @@ module.exports = [
   '../../packages/serverless/firebase/firebase/stories/firebase.stories.tsx',
   '../../packages/serverless/firebase/utils/FirebaseFunctionTester/stories/FirebaseFunctionTester.stories.tsx',
   '../../packages/socialMedia/EmbedSocial/utils/stories/sb.stories.tsx',
+  '../../packages/utils/browser/changeFavicon/stories/changeFavicon.stories.tsx',
   '../../packages/utils/browser/dom/useWindowSize/stories/useWindowSize.stories.tsx',
   '../../packages/utils/browser/InView/stories/InView.stories.tsx',
   '../../packages/utils/browser/pullToRefresh/usePullToRefresh/stories/stories.tsx',

@@ -333,6 +333,26 @@ export function useUsers<UserSchema extends object>(props: { uid?: string | unde
   // utils
   const dataCache = useDataCache()
 
+  const addUser = (props: {
+    user: UserSchema
+  }) => {
+    if (!props.user) {
+      throw new Error("user is missing");
+    }
+   
+    const user: any = props.user
+
+    if (!user.uid) {
+      throw new Error("uid missing from user");
+    }
+
+    dataCache.mutate({
+      id: `users/${user.uid}`,
+      method: 'add', 
+      data: props.user
+    })
+  }
+
   const getUser = async (props: {uid: string}) => {
     const cachedUsers: any[] = dataCache.getData({
       id: 'users'
@@ -345,13 +365,13 @@ export function useUsers<UserSchema extends object>(props: { uid?: string | unde
         errorMessage: `Couldn't find other user in conversation with id ${props.uid}`,
       })
 
-      dataCache.mutate({
-        id: 'users',
-        data: firestoreUser,
-        method: 'add'
-      })
-
-      return firestoreUser
+      if (firestoreUser) {
+        addUser({
+          user: firestoreUser,
+        })
+        
+        return firestoreUser
+      }
     }
 
     // users in cache
@@ -372,27 +392,13 @@ export function useUsers<UserSchema extends object>(props: { uid?: string | unde
   const findUserInCache = (props: {
     getFn: (props: { cachedUsers: UserSchema[] }) => UserSchema | undefined
   }) => {
-    const cachedUsers: any[] = dataCache.getData({
+    const cachedUsers: any[] = dataCache.getDataFromIdFamily({
       id: 'users'
     }) || []
 
     const cachedUser = props.getFn({ cachedUsers })
     
     return cachedUser
-  }
-
-  const addUser = (props: {
-    user: UserSchema
-  }) => {
-    if (!props.user) {
-      throw new Error("user is missing");
-    }
-
-    dataCache.mutate({
-      id: 'users',
-      method: 'add', 
-      data: props.user
-    })
   }
 
   return {
