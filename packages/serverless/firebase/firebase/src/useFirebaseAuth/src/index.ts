@@ -10,6 +10,7 @@ import create from 'zustand'
 import useAsync from '@useweb/use-async'
 import objectToArray from '@useweb/object-to-array'
 import assert from '@useweb/assert'
+import useData from '@useweb/use-data'
 
 type StoreTypes = {
   user: any
@@ -290,6 +291,31 @@ export async function addUserToFirestore<UserSchema>(
   await setDoc(doc(db, 'users', uid), props.userData as any)
 }
 
+// Update auth user firestore data
+export type UpdateUserDataProps<UserSchema> = {
+  user: UserSchema
+  newData: Partial<UserSchema>
+  preventRefetchFirestoreUser?: boolean
+}
+
+export async function updateUserData<UserSchema>(props: UpdateUserDataProps<UserSchema>) {
+  assert({ props, ignoreProps: ['preventRefetchFirestoreUser'] })
+  const user: any = props.user
+
+  if (!user?.uid) {
+    throw new Error("user is missing uid, can't update user data")
+  }
+
+  const db = getFirestore()
+  const docRef = doc(db, 'users', user.uid) as any
+
+  await updateDoc(docRef, props.newData as any)
+
+  if (!props.preventRefetchFirestoreUser) {
+    await refetchFirestoreUser<UserSchema>()
+  }
+}
+
 // useUsersStore
 type UsersProps = {
   users: { [id: string]: any }
@@ -313,11 +339,7 @@ const useUsersStoreRaw = create<UsersProps>((set) => ({
 
 export const useUsersStoreVanilla = useUsersStoreRaw<any>
 
-export function useUsersStore<UserSchema>(
-  props: {
-    uid?: string
-  } = {},
-) {
+export function useUsersStore<UserSchema>() {
   const usersStore = useUsersStoreRaw()
 
   const getUser = async (props: {
@@ -362,38 +384,27 @@ export function useUsersStore<UserSchema>(
     return { user: user as UserSchema }
   }
 
-  const user = useAsync({
-    fn: getUser,
-    defaultPayload: {
-      uid: props.uid,
-    },
-    autoExec: Boolean(props.uid)
+  return {getUser}
+}
+
+export function useUsers<UserSchema extends object> (props: {
+  uid: string | undefined
+}) {
+  // hook
+  const users = useData<UserSchema>({
+    id:  Boolean(props?.uid) ? `users/${props?.uid}`: undefined,
+    get: {
+      fetcher: async () => {
+        const user = await getUserFromFirestore<UserSchema>({
+          uid: props.uid,
+        })
+        return user ? [user] : []
+      }
+    }
   })
 
-  return { getUser, user }
-}
+  // utils
+  
 
-// Update user firestore data
-export type UpdateUserDataProps<UserSchema> = {
-  user: UserSchema
-  newData: Partial<UserSchema>
-  preventRefetchFirestoreUser?: boolean
-}
-
-export async function updateUserData<UserSchema>(props: UpdateUserDataProps<UserSchema>) {
-  assert({ props, ignoreProps: ['preventRefetchFirestoreUser'] })
-  const user: any = props.user
-
-  if (!user?.uid) {
-    throw new Error("user is missing uid, can't update user data")
-  }
-
-  const db = getFirestore()
-  const docRef = doc(db, 'users', user.uid) as any
-
-  await updateDoc(docRef, props.newData as any)
-
-  if (!props.preventRefetchFirestoreUser) {
-    await refetchFirestoreUser<UserSchema>()
-  }
+  return { user: users.get?.data?.[0], fetching: users.get?.fetching, error: users.get?.error }
 }
