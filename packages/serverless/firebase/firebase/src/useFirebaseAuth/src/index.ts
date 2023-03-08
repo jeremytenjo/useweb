@@ -224,7 +224,7 @@ export default function useFirebaseAuth<
 
 export type UseFirebaseAuthReturn = ReturnType<typeof useFirebaseAuth>
 
-// // Utils 
+// // Utils
 
 // refetchFirestoreUser
 export async function refetchFirestoreUser<UserSchema>() {
@@ -296,7 +296,7 @@ type UsersProps = {
   setUser: (props: any) => any
 }
 
- const useUsersStoreRaw = create<UsersProps>((set) => ({
+const useUsersStoreRaw = create<UsersProps>((set) => ({
   users: {},
   setUser: (user) =>
     set((state) => {
@@ -313,7 +313,11 @@ type UsersProps = {
 
 export const useUsersStoreVanilla = useUsersStoreRaw<any>
 
-export function useUsersStore<UserSchema>() {
+export function useUsersStore<UserSchema>(
+  props: {
+    uid?: string
+  } = {},
+) {
   const usersStore = useUsersStoreRaw()
 
   const getUser = async (props: {
@@ -358,7 +362,15 @@ export function useUsersStore<UserSchema>() {
     return { user: user as UserSchema }
   }
 
-  return { getUser }
+  const user = useAsync({
+    fn: getUser,
+    defaultPayload: {
+      uid: props.uid,
+    },
+    autoExec: Boolean(props.uid)
+  })
+
+  return { getUser, user }
 }
 
 // Update user firestore data
@@ -368,12 +380,12 @@ export type UpdateUserDataProps<UserSchema> = {
   preventRefetchFirestoreUser?: boolean
 }
 
-export  async function updateUserData<UserSchema>(props: UpdateUserDataProps<UserSchema>) {
+export async function updateUserData<UserSchema>(props: UpdateUserDataProps<UserSchema>) {
   assert({ props, ignoreProps: ['preventRefetchFirestoreUser'] })
-  const user : any = props.user
+  const user: any = props.user
 
   if (!user?.uid) {
-    throw new Error("user is missing uid, can't update user data"); 
+    throw new Error("user is missing uid, can't update user data")
   }
 
   const db = getFirestore()
