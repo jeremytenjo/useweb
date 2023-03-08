@@ -8,7 +8,6 @@ import {
 import { doc, getDoc, getFirestore, setDoc, updateDoc } from 'firebase/firestore'
 import create from 'zustand'
 import useAsync from '@useweb/use-async'
-import objectToArray from '@useweb/object-to-array'
 import assert from '@useweb/assert'
 import useData, { useDataCache } from '@useweb/use-data'
 
@@ -316,77 +315,7 @@ export async function updateUserData<UserSchema>(props: UpdateUserDataProps<User
   }
 }
 
-// useUsersStore
-type UsersProps = {
-  users: { [id: string]: any }
-  setUser: (props: any) => any
-}
-
-const useUsersStoreRaw = create<UsersProps>((set) => ({
-  users: {},
-  setUser: (user) =>
-    set((state) => {
-      if (!user) {
-        throw new Error('user not passed')
-      }
-      const nState = state.users
-      nState[user.uid] = user
-      const users = nState
-
-      return { users }
-    }),
-}))
-
-export const useUsersStoreVanilla = useUsersStoreRaw<any>
-
-export function useUsersStore<UserSchema>() {
-  const usersStore = useUsersStoreRaw()
-
-  const getUser = async (props: {
-    uid?: string
-    getFn?: (props: { users: UserSchema[] }) => UserSchema | undefined
-  }) => {
-    // get user from store
-    if (props.getFn) {
-      const users: UserSchema[] = objectToArray({
-        object: usersStore.users,
-        noKey: true,
-      })
-
-      const user = props.getFn({ users })
-      return { user }
-    }
-
-    // get user from uid
-    if (!props.uid) throw new Error('props.uid not passed')
-
-    let user: UserSchema | undefined = undefined
-    const userFromStore = usersStore.users[props.uid]
-
-    if (userFromStore) {
-      user = userFromStore
-    } else {
-      const fUser = await getUserFromFirestore<UserSchema>({
-        uid: props.uid,
-        errorMessage: `Couldn't find other user in conversation with id ${props.uid}`,
-      })
-
-      if (fUser) {
-        usersStore.setUser(fUser)
-        user = fUser
-      }
-    }
-
-    if (!user) {
-      throw new Error(`User doesn't exist with id ${props.uid}`)
-    }
-
-    return { user: user as UserSchema }
-  }
-
-  return { getUser }
-}
-
+// cached users
 export function useUsers<UserSchema extends object>(props: { uid?: string | undefined } = {}) {
   // hook
   const users = useData<UserSchema>({
