@@ -19,7 +19,7 @@ export type GlobalMutateProps<DataSchema> = {
 /**
  * Manually mutate useData data
  */
-export function globalMutate<DataSchema>(props: GlobalMutateProps<DataSchema>) {
+function globalMutate<DataSchema>(props: GlobalMutateProps<DataSchema>) {
   assert({
     props,
     ignoreProps: [
