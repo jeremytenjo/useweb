@@ -15,9 +15,9 @@ export default function changeFavicon(props: ChangeFaviconProps) {
 }
 
 export const useFaviconWithAlert = (props: {
-  iconUrl: string
-  alertIconUrl: string
   showAlertIcon: boolean
+  iconUrl?: string
+  alertIconUrl?: string
 }) => {
   const {
     iconUrl = '/images/logo/logo.svg',
