@@ -384,27 +384,28 @@ export function useUsersStore<UserSchema>() {
     return { user: user as UserSchema }
   }
 
-  return {getUser}
+  return { getUser }
 }
 
-export function useUsers<UserSchema extends object> (props: {
-  uid: string | undefined
-}) {
+export function useUsers<UserSchema extends object>(props: { uid: string | undefined }) {
   // hook
   const users = useData<UserSchema>({
-    id:  Boolean(props?.uid) ? `users/${props?.uid}`: undefined,
+    id: Boolean(props?.uid) ? `users/${props?.uid}` : undefined,
     get: {
       fetcher: async () => {
         const user = await getUserFromFirestore<UserSchema>({
           uid: props.uid,
         })
         return user ? [user] : []
-      }
-    }
+      },
+    },
   })
 
   // utils
-  
 
-  return { user: users.get?.data?.[0], fetching: users.get?.fetching, error: users.get?.error }
+  return {
+    user: users.get?.data?.[0] as UserSchema,
+    fetching: users.get?.fetching,
+    error: users.get?.error,
+  }
 }
