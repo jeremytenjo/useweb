@@ -405,12 +405,12 @@ export function useUsers<UserSchema extends object>(props: { uid?: string | unde
   const dataCache = useDataCache()
 
   const getUser = async (props: {uid: string}) => {
-    const chachedUsers: any[] = dataCache.getData({
+    const cachedUsers: any[] = dataCache.getData({
       id: 'users'
     }) || []
 
     // no users in cache
-    if (!chachedUsers?.length) {
+    if (!cachedUsers?.length) {
       const firestoreUser = await getUserFromFirestore<UserSchema>({
         uid: props.uid,
         errorMessage: `Couldn't find other user in conversation with id ${props.uid}`,
@@ -426,7 +426,7 @@ export function useUsers<UserSchema extends object>(props: { uid?: string | unde
     }
 
     // users in cache
-    const cachedUser = chachedUsers.find(u => u.uid === props.uid)
+    const cachedUser = cachedUsers.find(u => u.uid === props.uid)
 
     if (cachedUser) {
       return cachedUser
@@ -440,10 +440,23 @@ export function useUsers<UserSchema extends object>(props: { uid?: string | unde
     return firestoreUser
   }
 
+  const findUserInCache = (props: {
+    getFn: (props: { cachedUsers: UserSchema[] }) => UserSchema | undefined
+  }) => {
+    const cachedUsers: any[] = dataCache.getData({
+      id: 'users'
+    }) || []
+
+    const cachedUser = props.getFn({ cachedUsers })
+    
+    return cachedUser
+  }
+
   return {
     user: users.get?.data?.[0] as UserSchema,
     fetching: users.get?.fetching,
     error: users.get?.error,
     getUser,
+    findUserInCache
   }
 }
