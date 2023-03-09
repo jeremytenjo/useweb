@@ -1,18 +1,21 @@
 import React from 'react'
 import Box, { type BoxProps } from '@mui/material/Box'
 
-import { Skeleton, type SkeletonProps } from './components/Skeleton'
+import {
+  Skeleton as SkeletonRaw,
+  type SkeletonProps as SkeletonRawProps,
+} from './components/Skeleton'
 
-export type BoxWithSkeletonProps = {
+export type SkeletonProps = {
   loading: boolean | undefined
   children: any
-  skeleton?: SkeletonProps & { sx?: BoxProps['sx'] }
+  skeleton?: SkeletonRawProps & { sx?: BoxProps['sx'] }
   'data-id'?: string
   hideWhenLoading?: boolean
   sx?: BoxProps['sx']
 }
 
-export default function BoxWithSkeleton(props: BoxWithSkeletonProps) {
+export default function Skeleton(props: SkeletonProps) {
   if (props.loading && props.hideWhenLoading) {
     return null
   }
@@ -20,7 +23,7 @@ export default function BoxWithSkeleton(props: BoxWithSkeletonProps) {
   if (props.loading) {
     return (
       <Box
-        data-id={props['data-id'] || 'BoxWithSkeleton'}
+        data-id={props['data-id'] || 'Skeleton'}
         sx={{
           ...(!props?.skeleton?.circle ? { width: '100%' } : {}),
           ...(props.sx || {}),
@@ -29,7 +32,7 @@ export default function BoxWithSkeleton(props: BoxWithSkeletonProps) {
           },
         }}
       >
-        <Skeleton {...(props.skeleton || {})} />
+        <SkeletonRaw {...(props.skeleton || {})} />
       </Box>
     )
   }
