@@ -3,7 +3,7 @@ import Typography, { type TypographyProps } from '@mui/material/Typography'
 
 export type TextProps = {
   text: string | ReactNode
-  tag?: any
+  tag?: 'span' | 'p' | 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6'
 } & TypographyProps
 
 /**
