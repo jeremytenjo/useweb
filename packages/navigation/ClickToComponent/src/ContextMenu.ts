@@ -347,7 +347,15 @@ export const ContextMenu = React.forwardRef(
                         ${Object.entries(props).map(
                           ([prop, value]) => html`
                             ${' '}
-                            <var key=${prop} title="${String(value) || undefined}"
+                            <var
+                              key=${prop}
+                              title="${String(
+                                value === 'true'
+                                  ? 'value'
+                                  : value === true
+                                  ? 'value'
+                                  : value,
+                              ) || undefined}"
                               >${prop}</var
                             >
                           `,
