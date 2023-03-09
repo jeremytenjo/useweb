@@ -99,13 +99,12 @@ export default function useFirebaseAuth<
     if (auth) {
       const cleanOnAuthStateChanged = onAuthStateChanged(auth, async (user) => {
         const userIsSignedIn = Boolean(user?.uid)
-
-        if (!authStore.user && userIsSignedIn) {
+      
+        if (!authStore.user && userIsSignedIn && !authStore.isSigningIn) {
           try {
             let userDoc: UserSchema | false = false
             authStore.setIsSigninIn(true)
 
-            console.log('fetch auth user')
             userDoc = await getUserFromFirestore<UserSchema>({
               uid: user?.uid,
               supressError: true,
