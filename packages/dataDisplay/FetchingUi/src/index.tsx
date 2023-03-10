@@ -16,7 +16,7 @@ export type FetchingUiProps<ResultProps = any, ExecProps = any> = {
   result?: ResultProps
   loadingLabel?: string
   triggerLabel?: string
-  component?: (props: { result: ResultProps }) => any
+  resultComponent?: (props: { result: ResultProps }) => any
   triggerComponent?: (props: { exec: (props: ExecProps) => any }) => any
   func?: any
 }
@@ -33,7 +33,7 @@ export default function FetchingUi<ResultProps = any, ExecProps = any>(
     setValue(newValue)
   }
 
-  const showComponent = props.component && props.result
+  const showComponent = props.resultComponent && props.result
 
   return (
     <Box
@@ -167,7 +167,7 @@ export default function FetchingUi<ResultProps = any, ExecProps = any>(
               },
             }}
           >
-            <props.component result={props.result} />
+            <props.resultComponent result={props.result} />
           </Box>
         )}
       </Box>
