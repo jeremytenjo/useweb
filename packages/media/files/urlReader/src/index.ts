@@ -26,9 +26,9 @@ export type UseUrlReaderReturn = TSObject.P.Update<
 >
 
 export const useUrlReader = (props?: UrlReaderProps): UseUrlReaderReturn => {
-  const file = useAsync({
+  const file = useAsync<any, any>({
     fn: urlReader,
-    additionalPayload: props || {},
+    additionalPayload: props,
     autoExec: true,
   })
 
