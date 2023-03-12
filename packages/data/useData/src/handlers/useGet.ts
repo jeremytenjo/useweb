@@ -177,8 +177,8 @@ export default function useGet<DataSchema, FetcherPayloadProps extends object>(
   }
 
   const dataIsEmpty = Boolean(id && !fetching && Boolean(!data.length))
-  const firstItem = data?.[0]
-  const lastItem = data?.[data?.length - 1]
+  const firstItem = useMemo(() => data?.[0], [data])
+  const lastItem = useMemo(() => data?.[data?.length - 1], [data])
 
   return {
     exec,
