@@ -31,6 +31,8 @@ export type GetReturn<DataSchema, FetcherPayloadProps extends object> = {
   update: ({ newData }: { newData: DataSchema[] | undefined }) => any
   fetchingNewData: boolean
   getLatestData: () => { latestData: DataSchema[]; dataId: string | null }
+  firstItem: DataSchema | undefined
+  lastItem: DataSchema | undefined
 }
 
 export default function useGet<DataSchema, FetcherPayloadProps extends object>(
@@ -175,6 +177,8 @@ export default function useGet<DataSchema, FetcherPayloadProps extends object>(
   }
 
   const dataIsEmpty = Boolean(id && !fetching && Boolean(!data.length))
+  const firstItem = data?.[0]
+  const lastItem = data?.[data?.length - 1]
 
   return {
     exec,
@@ -185,5 +189,7 @@ export default function useGet<DataSchema, FetcherPayloadProps extends object>(
     update,
     fetchingNewData,
     getLatestData,
+    firstItem,
+    lastItem,
   }
 }
