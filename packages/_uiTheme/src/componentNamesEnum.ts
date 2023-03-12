@@ -37,6 +37,7 @@ const muiComponents = [
   'Menu', 
   'MenuItem', 
   'NavLink', 
+  'Pagination', 
   'LinearProgress', 
   'GoogleAdUnit', 
   'DesignSystemPalette', 
