@@ -1,3 +1,4 @@
+// https://i.pinimg.com/564x/ac/a1/97/aca197b1c56066f9b1fa303b7f394b74.jpg
 import React from 'react'
 import Box, { type BoxProps } from '@mui/material/Box'
 import Text from '@useweb/ui/Text'
