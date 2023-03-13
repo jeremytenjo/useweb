@@ -7,6 +7,7 @@ export type EmptyMessageProps = {
   title?: string
   subTitle?: string
   icon?: React.ReactNode
+  content?: any
   sx?: BoxProps['sx']
 }
 
@@ -47,6 +48,8 @@ export default function EmptyMessage(props: EmptyMessageProps) {
           }}
         />
       )}
+
+      {props.content || null}
     </Box>
   )
 }
