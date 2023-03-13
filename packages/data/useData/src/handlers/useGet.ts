@@ -96,7 +96,7 @@ export default function useGet<DataSchema, FetcherPayloadProps extends object>(
         onChange({ latestData: result })
       },
       onError: (error) => {
-        onGetError(error)
+        onGetError({ error })
       },
       revalidateIfStale: false,
       revalidateOnFocus: false,
