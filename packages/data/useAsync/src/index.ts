@@ -7,13 +7,13 @@ export type UseAsyncProps<ExecPayload = any, ResultSchema = any> = {
   defaultPayload?: ExecPayload
   additionalPayload?: ExecPayload
   onResult?: (props: { result: ResultSchema }) => any
-  onError?: (props: { error: any }) => any
+  onError?: (props: { error: Error | string }) => any
   onLoading?: (props: { loading: boolean }) => any
 }
 
 export type UseAsyncReturn<ExecPayload = any, ResultSchema = any> = {
   loading: boolean
-  error: any
+  error: Error | string | null
   result: ResultSchema
   exec: (payload?: ExecPayload | undefined) => void
 }

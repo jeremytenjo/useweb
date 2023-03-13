@@ -3,7 +3,7 @@ import Alert, { type AlertProps } from '@mui/material/Alert'
 import Text from '@useweb/ui/Text'
 
 export type ErrorMessageProps = {
-  message: string | Error
+  message: string | Error | null
   error: any
   sx?: AlertProps['sx']
   textSx?: AlertProps['sx']
