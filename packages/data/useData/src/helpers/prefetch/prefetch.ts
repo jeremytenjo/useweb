@@ -1,12 +1,12 @@
-import { mutate } from 'swr'
+import { preload } from 'swr'
 
 import formatKey from '../../utils/formatKey'
 
-type PrefetchProps = { id: string; fn: any; shouldRevalidate?: boolean }
+type PrefetchProps = { id: string; fn: any }
 
 /**
  * [Docs](https://swr.vercel.app/docs/prefetching#programmatically-prefetch)
  */
-export default function prefetch({ id, fn, shouldRevalidate }: PrefetchProps) {
-  mutate(formatKey(id), fn, shouldRevalidate)
+export default function prefetch({ id, fn }: PrefetchProps) {
+  preload(formatKey(id), fn)
 }
