@@ -17,6 +17,7 @@ export type SelectProps = {
   onChange?: (props: { event: any; value: any }) => any
   muiSelectProps?: MuiSelectProps
   children?: any
+  controlledValue?: SelectProps['defaultValue']
 }
 
 export default function Select({
@@ -28,6 +29,7 @@ export default function Select({
   onChange: hookOnChange,
   muiSelectProps = {},
   children,
+  controlledValue,
 }: SelectProps) {
   const formContext = useFormContext()
   const defaultSelectedOption = defaultValue || options?.[0]?.value
@@ -43,7 +45,7 @@ export default function Select({
           labelId={`select_${name}`}
           data-id={`select_${name}`}
           id={name}
-          value={value}
+          value={controlledValue || value}
           label={label}
           onChange={(event) => {
             onChange(event)
