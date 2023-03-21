@@ -78,6 +78,8 @@ export default function FileInput(defaultProps: FileInputProps) {
         <Box
           data-id='ProductImagePreview'
           sx={{
+            position: 'relative',
+            width: 'fit-content',
             '& img': {
               mt: '15px',
               width: '200px',
@@ -91,16 +93,46 @@ export default function FileInput(defaultProps: FileInputProps) {
               height: '200px',
               ...((props.previewImageProps?.sx || {}) as any),
             },
+            '& .inputFileClearButton': {
+              position: 'absolute',
+              top: '5px',
+              right: '5px',
+              cursor: 'pointer',
+              width: '20px',
+              height: '20px',
+            },
           }}
         >
           {imagePreview ? (
-            <Image
-              width={100}
-              height={100}
-              {...(props.previewImageProps?.imageProps || {})}
-              src={imagePreview}
-              alt={`preview image`}
-            />
+            <>
+              <Image
+                width={100}
+                height={100}
+                {...(props.previewImageProps?.imageProps || {})}
+                src={imagePreview}
+                alt={`preview image`}
+              />
+
+              <svg
+                width='20'
+                height='20'
+                viewBox='0 0 20 20'
+                fill='none'
+                xmlns='http://www.w3.org/2000/svg'
+                className='inputFileClearButton'
+                role='button'
+                onClick={() => {
+                  setImagePreview(undefined)
+                  props.onFileInput({ file: undefined })
+                }}
+              >
+                <rect width='20' height='20' rx='10' fill='#111214' />
+                <path
+                  d='M9.99984 9.21441L12.7494 6.46484L13.5348 7.25028L10.7853 9.99984L13.5348 12.7494L12.7494 13.5348L9.99984 10.7853L7.25028 13.5348L6.46484 12.7494L9.21441 9.99984L6.46484 7.25028L7.25028 6.46484L9.99984 9.21441Z'
+                  fill='white'
+                />
+              </svg>
+            </>
           ) : (
             <svg
               width='500'

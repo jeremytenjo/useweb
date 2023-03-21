@@ -74,7 +74,7 @@ export default function TextField(defaultProps: TextFieldProps) {
     <Box
       data-id={`textfield_${props.name}`}
       sx={{
-        display: 'grid',
+        display: 'block',
         width: 'fit-content',
         backgroundColor: 'white.main',
         borderRadius: '9px',
