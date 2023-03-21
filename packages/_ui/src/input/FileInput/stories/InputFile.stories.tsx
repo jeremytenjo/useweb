@@ -1,11 +1,11 @@
 //https://storybook.js.org/docs/react/writing-docs/docs-page
 import React from 'react'
 
-import InputFile, { type InputFileProps } from '../src'
+import InputFile, { type FileInputProps } from '../src'
 
 import Docs from './InputFile.docs'
 
-const defaultArgs: InputFileProps = {
+const defaultArgs: FileInputProps = {
   onFileInput({ file }) {
     console.log(file)
   },
@@ -22,7 +22,7 @@ export default {
   },
 }
 
-const Template = (args: InputFileProps) => {
+const Template = (args: FileInputProps) => {
   return (
     <>
       <InputFile {...args} />
@@ -36,11 +36,14 @@ export const Default = {
   },
 }
 
-// const variantArgs: InputFileProps = {
-//  name: 'World',
-// }
+const variantArgs: FileInputProps = {
+  ...defaultArgs,
+  previewImageProps: {
+    showImagePreview: true,
+  },
+}
 
-// export const Variant = {
-//  ...Default,
-//  args: variantArgs
-// }
+export const ImagePreview = {
+  ...Default,
+  args: variantArgs,
+}
