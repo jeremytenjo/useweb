@@ -3,7 +3,6 @@ import create from 'zustand'
 
 import useData, { type CreatorProps, type UpdaterProps, type RemoverProps } from '../src'
 import UseDataUi from '../../UseDataUi/src'
-import { useUsers } from '../../../serverless/firebase/firebase/src/useFirebaseAuth/src'
 
 import Docs from './UseData.docs'
 
@@ -221,5 +220,34 @@ const DynamicIdExample = () => {
 export const DynamicId = {
   render: () => {
     return <DynamicIdExample />
+  },
+}
+
+// Empty data example
+
+const EmptyDataExample = () => {
+  const fetcher = async () => {
+    return []
+  }
+
+  const emptyData = useData<any, any>({
+    id: `emptyData`,
+    get: {
+      fetcher,
+    },
+  })
+
+  console.log(emptyData.get.dataIsEmpty)
+
+  if (emptyData.get.dataIsEmpty) {
+    return <div>Success empty data</div>
+  }
+
+  return <div>Error</div>
+}
+
+export const EmptyData = {
+  render: () => {
+    return <EmptyDataExample />
   },
 }
