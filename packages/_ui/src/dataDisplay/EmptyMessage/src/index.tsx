@@ -34,7 +34,6 @@ export default function EmptyMessage(props: EmptyMessageProps) {
             color: 'grey.dark',
             fontSize: '16px',
             fontWeight: 600,
-            mb: '5px',
           }}
         />
       )}
