@@ -1,0 +1,87 @@
+import React, { useState } from 'react'
+import Button, { type ButtonProps } from '@mui/material/Button'
+import Dialog, { type DialogProps } from '@useweb/ui/Dialog'
+import useAsync, { type UseAsyncProps } from '@useweb/use-async'
+
+export type ConfirmationButtonProps = {
+  triggerButtonProps: Omit<ButtonProps, 'children'> & {
+    children: string
+  }
+
+  dialogProps: Omit<DialogProps, 'open' | 'onClose'> & {
+    title: string
+  }
+  fn: UseAsyncProps
+  onAccept: (result) => void
+  onCancel: () => void
+  acceptButtonProps: Partial<ButtonProps> & {
+    acceptText: string
+    loadingText: string
+  }
+  cancelButtonProps?: ButtonProps
+}
+
+export default function ConfirmationButton(props: ConfirmationButtonProps) {
+  const [openDialog, setOpenDialog] = useState(false)
+  const fn = useAsync({
+    ...props.fn,
+    onResult(result) {
+      props.onAccept(result)
+      closeDialog()
+    },
+  })
+
+  const openDialogTrigger = () => {
+    setOpenDialog(true)
+  }
+
+  const closeDialog = () => {
+    setOpenDialog(false)
+  }
+  const acceptButtonVariant = 'severity' as any
+  const { acceptText, loadingText, ...acceptButtonProps } = props.acceptButtonProps
+
+  return (
+    <>
+      <Button {...props.triggerButtonProps} onClick={openDialogTrigger} />
+
+      <Dialog
+        {...props.dialogProps}
+        open={openDialog}
+        onClose={closeDialog}
+        ctas={
+          <>
+            <Button
+              sx={{
+                width: 'fit-content',
+              }}
+              name='accept'
+              disabled={fn.loading}
+              variant={acceptButtonVariant}
+              {...acceptButtonProps}
+              onClick={() => {
+                fn.exec()
+              }}
+            >
+              {fn.loading ? loadingText : acceptText}
+            </Button>
+
+            <Button
+              sx={{
+                width: 'fit-content',
+              }}
+              name='cancel'
+              {...props.cancelButtonProps}
+              onClick={() => {
+                closeDialog()
+                props.onCancel()
+              }}
+            >
+              Cancel
+            </Button>
+          </>
+        }
+      />
+    </>
+  )
+}

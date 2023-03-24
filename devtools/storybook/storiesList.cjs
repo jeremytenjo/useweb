@@ -17,6 +17,7 @@ module.exports = [
   '../../packages/_ui/src/feedback/Popover/stories/Popover.stories.tsx',
   '../../packages/_ui/src/feedback/Snackbar/stories/Snackbar.stories.tsx',
   '../../packages/_ui/src/input/Button/stories/Button.stories.tsx',
+  '../../packages/_ui/src/input/ConfirmationButton/stories/ConfirmationButton.stories.tsx',
   '../../packages/_ui/src/input/FileInput/stories/InputFile.stories.tsx',
   '../../packages/_ui/src/input/forms/fields/Select/stories/Select.stories.tsx',
   '../../packages/_ui/src/input/forms/fields/Switch/stories/Switch.stories.tsx',

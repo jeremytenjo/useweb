@@ -39,8 +39,6 @@ ${isFunction ? `import AsyncTester from '@useweb/async-tester'` : ''}
 
 import ${name}, { type ${propsName} } from '../src/index'
 
-import Docs from './${name}.docs'
-
 const defaultArgs: ${propsName} = {
   name: '${name}',
 }
@@ -48,12 +46,6 @@ const defaultArgs: ${propsName} = {
 export default {
   title: '${storyPrefix}/${name}',
   args: defaultArgs,
-  // https://storybook.js.org/docs/react/writing-docs/docs-page#remixing-docspage-using-doc-blocks
-  parameters: {
-    docs: {
-      page: Docs,
-    },
-  },
 }
 
 const Template = (args: ${propsName}) => {
