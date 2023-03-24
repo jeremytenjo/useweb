@@ -13,7 +13,7 @@ const defaultArgs: ConfirmationButtonProps = {
   },
   triggerButtonProps: {
     name: 'Deactivate Account',
-    children: 'Deactivate Account',
+    label: 'Deactivate Account',
   },
   fn: {
     fn: async () => {

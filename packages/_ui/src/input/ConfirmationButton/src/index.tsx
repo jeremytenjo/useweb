@@ -5,7 +5,7 @@ import useAsync, { type UseAsyncProps } from '@useweb/use-async'
 
 export type ConfirmationButtonProps = {
   triggerButtonProps: Omit<ButtonProps, 'children'> & {
-    children: string
+    label: string
   }
 
   dialogProps: Omit<DialogProps, 'open' | 'onClose'> & {
@@ -43,7 +43,9 @@ export default function ConfirmationButton(props: ConfirmationButtonProps) {
 
   return (
     <>
-      <Button {...props.triggerButtonProps} onClick={openDialogTrigger} />
+      <Button {...props.triggerButtonProps} onClick={openDialogTrigger}>
+        {props.triggerButtonProps.label}
+      </Button>
 
       <Dialog
         {...props.dialogProps}
