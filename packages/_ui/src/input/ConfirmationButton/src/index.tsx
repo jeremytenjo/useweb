@@ -1,6 +1,7 @@
 import React, { useState } from 'react'
 import Button, { type ButtonProps } from '@mui/material/Button'
 import Dialog, { type DialogProps } from '@useweb/ui/Dialog'
+import ErrorMessage from '@useweb/ui/ErrorMessage'
 import useAsync, { type UseAsyncProps } from '@useweb/use-async'
 
 export type ConfirmationButtonProps = {
@@ -16,6 +17,7 @@ export type ConfirmationButtonProps = {
     acceptText: string
     loadingText: string
   }
+  errorMessage?: string
   onAccept?: (result) => void
   onCancel?: () => void
   cancelButtonProps?: ButtonProps
@@ -83,7 +85,16 @@ export default function ConfirmationButton(props: ConfirmationButtonProps) {
             </Button>
           </>
         }
-      />
+      >
+        {props.dialogProps.children}
+        <ErrorMessage
+          sx={{
+            mt: 1,
+          }}
+          error={fn.error}
+          message={props.errorMessage || fn.error}
+        />
+      </Dialog>
     </>
   )
 }
