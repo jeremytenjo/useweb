@@ -12,12 +12,12 @@ export type ConfirmationButtonProps = {
     title: string
   }
   fn: UseAsyncProps
-  onAccept: (result) => void
-  onCancel: () => void
   acceptButtonProps: Partial<ButtonProps> & {
     acceptText: string
     loadingText: string
   }
+  onAccept?: (result) => void
+  onCancel?: () => void
   cancelButtonProps?: ButtonProps
 }
 
@@ -26,7 +26,7 @@ export default function ConfirmationButton(props: ConfirmationButtonProps) {
   const fn = useAsync({
     ...props.fn,
     onResult(result) {
-      props.onAccept(result)
+      props.onAccept && props.onAccept(result)
       closeDialog()
     },
   })
@@ -74,7 +74,7 @@ export default function ConfirmationButton(props: ConfirmationButtonProps) {
               {...props.cancelButtonProps}
               onClick={() => {
                 closeDialog()
-                props.onCancel()
+                props.onCancel && props.onCancel()
               }}
             >
               Cancel
