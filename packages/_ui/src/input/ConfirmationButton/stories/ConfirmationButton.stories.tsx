@@ -69,11 +69,16 @@ export const Default = {
   },
 }
 
-// const variantArgs: ConfirmationButtonProps = {
-//  name: 'World',
-// }
+const variantArgs: ConfirmationButtonProps = {
+  ...defaultArgs,
+  fn: {
+    fn: async () => {
+      throw new Error("I'm an error")
+    },
+  },
+}
 
-// export const Variant = {
-//  ...Default,
-//  args: variantArgs
-// }
+export const ErrorMessage = {
+  ...Default,
+  args: variantArgs,
+}
