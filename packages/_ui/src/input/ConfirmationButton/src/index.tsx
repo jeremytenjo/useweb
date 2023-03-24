@@ -40,7 +40,7 @@ export default function ConfirmationButton(props: ConfirmationButtonProps) {
   const closeDialog = () => {
     setOpenDialog(false)
   }
-  const acceptButtonVariant = 'severity' as any
+  const acceptButtonVariant = 'severe' as any
   const { acceptText, loadingText, ...acceptButtonProps } = props.acceptButtonProps
 
   return (
