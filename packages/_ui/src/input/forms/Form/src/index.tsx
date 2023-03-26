@@ -3,6 +3,8 @@ import Box, { type BoxProps } from '@mui/material/Box'
 // http://localhost:6006/?path=/story/api-tiktok-watermark-remover--test
 import { FormProvider, useForm, useFormContext } from 'react-hook-form'
 
+export { useFormContext }
+
 export type FormProps = {
   children: any
   onSubmit: (data: any) => any
