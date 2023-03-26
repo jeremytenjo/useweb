@@ -323,8 +323,12 @@ export async function updateUserData<UserSchema>(props: UpdateUserDataProps<User
   }
 }
 
+export type UseUserProps = {
+  uid?: string | undefined
+}
+
 // cached users
-export function useUsers<UserSchema extends object>(props: { uid?: string | undefined } = {}) {
+export function useUsers<UserSchema extends object>(props: UseUserProps = {}) {
   // hook
   const users = useData<UserSchema>({
     id: Boolean(props?.uid) ? `users/${props?.uid}` : undefined,
