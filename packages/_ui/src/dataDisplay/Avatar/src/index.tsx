@@ -19,6 +19,8 @@ export type AvatarProps = {
  * <Avatar />
  */
 export default function Avatar(props: AvatarProps) {
+  const src = Boolean(props.src) ? props.src : undefined
+
   return (
     <MuiAvatar
       sx={{
@@ -30,13 +32,8 @@ export default function Avatar(props: AvatarProps) {
       }}
       {...(props.avatarProps || {})}
     >
-      {props.src && (
-        <Image
-          src={props.src}
-          alt={`${props.alt} avatar`}
-          fill
-          {...(props.imgProps || {})}
-        />
+      {src && (
+        <Image src={src} alt={`${props.alt} avatar`} fill {...(props.imgProps || {})} />
       )}
     </MuiAvatar>
   )
