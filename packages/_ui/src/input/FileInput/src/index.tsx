@@ -56,6 +56,7 @@ export default function FileInput(defaultProps: FileInputProps) {
         variant='contained'
         sx={{
           width: 'fit-content',
+          whiteSpace: 'nowrap',
           ...themeStyleOverrides,
           ...(props.sx || {}),
         }}
