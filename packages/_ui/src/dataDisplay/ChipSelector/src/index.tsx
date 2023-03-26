@@ -23,6 +23,7 @@ export type ChipSelectorProps = {
   sx?: SelectProps['sx']
   inputProps?: OutlinedInputProps
   chipProps?: ChipProps
+  capitalizeOptionLabel?: boolean
 }
 
 /**
@@ -39,7 +40,7 @@ export default function ChipSelector(defaultProps: ChipSelectorProps) {
     throw new Error('ChipSelector missing name prop')
   }
 
-  const { options = [], placeholder = props.name } = props
+  const { options = [], placeholder = props.name, capitalizeOptionLabel = true } = props
   const defaultValues =
     props.defaultValues?.map((d) => {
       return d.value
@@ -107,9 +108,15 @@ export default function ChipSelector(defaultProps: ChipSelectorProps) {
     >
       {options.map((c) => (
         <MenuItem key={c.value} value={c.value}>
-          {c.label}
+          {capitalizeOptionLabel ? capitalize({ string: c.label }) : c.label}
         </MenuItem>
       ))}
     </Select>
   )
+}
+
+type CapitalizeFirstLetterProps = { string: string }
+
+function capitalize({ string }: CapitalizeFirstLetterProps) {
+  return string.charAt(0).toUpperCase() + string.slice(1)
 }
