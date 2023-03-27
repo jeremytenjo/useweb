@@ -9,7 +9,7 @@ export default function styleEmulatorWarning() {
   firebaseEmulatorEl.style.position = 'fixed'
   firebaseEmulatorEl.style.bottom = '10px'
   firebaseEmulatorEl.style.pointerEvents = 'none'
-  firebaseEmulatorEl.style.left = '10px'
+  firebaseEmulatorEl.style.right = '10px'
   firebaseEmulatorEl.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" width="30" height="40" title='Running in emulator mode.' fill="none" viewBox="0 0 30 40">
       <g clip-path="url(#clip0)">
         <path fill="#8801FF" d="M0 32.248l.242-.339 11.44-21.706.024-.23L6.663.5c-.423-.793-1.612-.592-1.75.296L0 32.248z"/>
