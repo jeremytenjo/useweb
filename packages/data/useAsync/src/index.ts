@@ -15,7 +15,13 @@ export type UseAsyncReturn<ExecPayload = any, ResultSchema = any> = {
   loading: boolean
   error: Error | string | null
   result: ResultSchema
-  exec: (payload?: ExecPayload | undefined) => void
+  exec: (payload?: ExecPayload | undefined) => Promise<
+    | {
+        result: ResultSchema
+      }
+    | null
+    | undefined
+  >
 }
 
 /**
