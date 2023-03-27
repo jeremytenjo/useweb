@@ -23,6 +23,33 @@ export type ConfirmationButtonProps = {
   cancelButtonProps?: ButtonProps
 }
 
+/**
+ *
+ * @example 
+ *  <ConfirmationButton
+      fn={{
+        fn: removeJob,
+      }}
+      acceptButtonProps={{
+        acceptText: 'Discard draft',
+        loadingText: 'Discarding draft...',
+      }}
+      triggerButtonProps={{
+        name: 'discard draft',
+        label: 'Discard draft',
+        variant: 'text',
+        sx: {
+          width: 'fit-content',
+          color: 'error.main',
+          whiteSpace: 'nowrap',
+        },
+      }}
+      dialogProps={{
+        title: 'Discard draft',
+        children: <>Discard draft?</>,
+      }}
+    />
+ */
 export default function ConfirmationButton(props: ConfirmationButtonProps) {
   const [openDialog, setOpenDialog] = useState(false)
   const fn = useAsync({
