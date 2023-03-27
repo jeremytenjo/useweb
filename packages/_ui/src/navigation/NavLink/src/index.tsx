@@ -16,6 +16,7 @@ export type NavLinkProps = {
   onClick?: () => void
   scroll?: boolean
   activeSx?: LinkProps['sx']
+  disabled?: boolean
 }
 
 export default function NavLink(defaultProps: NavLinkProps) {
@@ -48,6 +49,7 @@ export default function NavLink(defaultProps: NavLinkProps) {
         ...themeStyleOverrides,
         ...(props.sx || {}),
         ...((isActive ? props.activeSx || {} : {}) as any),
+        ...(props.disabled ? { pointerEvents: 'none' } : {}),
       }}
     >
       {props.icon || (
