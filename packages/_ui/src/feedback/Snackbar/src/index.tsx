@@ -52,7 +52,7 @@ export const SnackbarProvider = ({ children }) => {
     setSeverity(severity)
     setAutoHideDuration(autoHideDuration)
     // show snackbar top right on desktop, bottom center on mobile
-    if (window.innerWidth < 900) {
+    if (window.innerWidth > 900) {
       setAlertAnchorOrigin({
         vertical: 'top',
         horizontal: 'right',
