@@ -55,7 +55,7 @@ export const SnackbarProvider = ({ children }) => {
     if (window.innerWidth > 900) {
       setAlertAnchorOrigin({
         vertical: 'top',
-        horizontal: 'right',
+        horizontal: 'center',
       })
     } else setAlertAnchorOrigin(anchorOrigin)
 
