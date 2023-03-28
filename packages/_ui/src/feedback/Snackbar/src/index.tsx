@@ -34,7 +34,9 @@ export const SnackbarProvider = ({ children }) => {
   const [autoHideDuration, setAutoHideDuration] = useState(defaultAutoHideDuration)
   const [severity, setSeverity] = useState(defaultSeverity)
   const [alertAction, setAlertAction] = useState()
-  const [alertAnchorOrigin, setAlertAnchorOrigin] = useState(defaultAlertAnchorOrigin)
+  const [alertAnchorOrigin, setAlertAnchorOrigin] = useState<SnackbarOrigin>(
+    defaultAlertAnchorOrigin,
+  )
 
   const show = ({
     message,
@@ -49,7 +51,14 @@ export const SnackbarProvider = ({ children }) => {
     setMessage(message)
     setSeverity(severity)
     setAutoHideDuration(autoHideDuration)
-    setAlertAnchorOrigin(anchorOrigin)
+    // show snackbar top right on desktop, bottom center on mobile
+    if (window.innerWidth < 900) {
+      setAlertAnchorOrigin({
+        vertical: 'top',
+        horizontal: 'right',
+      })
+    } else setAlertAnchorOrigin(anchorOrigin)
+
     setAlertAction(action)
 
     disableAutoHide && setAutoHideDuration(null)
