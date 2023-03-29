@@ -19,6 +19,9 @@ export type UseAsyncReturn<ExecPayload = any, ResultSchema = any> = {
     | {
         result: ResultSchema
       }
+    | {
+        error: Error
+      }
     | null
     | undefined
   >
@@ -65,6 +68,7 @@ export default function useAsync<ExecPayload, ResultSchema>({
       } catch (error) {
         setError(error)
         onError && onError({ error })
+        return { error }
       } finally {
         setLoading(false)
         onLoading && onLoading({ loading: false })
