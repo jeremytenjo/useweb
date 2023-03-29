@@ -114,7 +114,7 @@ export default function useCreate<DataSchema, CreatorPayloadProps extends object
       onChange({ latestData: props.result.latestData })
     },
     onError: ({ error }) => {
-      onCreateError(error)
+      onCreateError({ error })
     },
     onLoading: ({ loading }) => {
       onCreateLoading({ loading })
