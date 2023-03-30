@@ -1,5 +1,6 @@
 //https://storybook.js.org/docs/react/writing-docs/docs-page
 import React, { useState } from 'react'
+import Button from '@mui/material/Button'
 
 import { Dialog, type DialogProps } from './component'
 import Docs from './Dialog.docs'
@@ -10,6 +11,28 @@ const defaultArgs: DialogProps = {
     console.log('onClose', { event, reason })
   },
   children: null,
+  title: 'Deactivate Account',
+  ctas: (
+    <>
+      <Button
+        sx={{
+          width: 'fit-content',
+        }}
+        name='cancel'
+      >
+        Cancel
+      </Button>
+
+      <Button
+        sx={{
+          width: 'fit-content',
+        }}
+        name='accept'
+      >
+        Accept
+      </Button>
+    </>
+  ),
 }
 
 export default {
