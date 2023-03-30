@@ -3,7 +3,6 @@ import MuiDialog, { type DialogProps as MuiDialogProps } from '@mui/material/Dia
 import Box from '@mui/material/Box'
 import Text from '@useweb/ui/Text'
 import IconButton from '@useweb/ui/IconButton'
-import Divider from '@useweb/ui/Divider'
 import { createSvgIcon } from '@mui/material'
 
 export type DialogProps = {
@@ -33,10 +32,11 @@ export default function Dialog(props: DialogProps) {
       <Box
         className='dialog_wrapper'
         sx={{
-          p: '20px',
+          p: '15px',
           borderWidth: '1px',
           borderStyle: 'solid',
           borderColor: 'grey.med',
+          borderRadius: '8px',
           ...(props.wrapperSx || {}),
         }}
       >
@@ -69,20 +69,23 @@ const DialogHeader = ({ title = '', onClose, sx = {} as DialogProps['headerSx'] 
         <Text
           text={title}
           sx={{
-            fontWeight: 500,
-            fontSize: ['18px', '20px'],
+            fontSize: '16px',
+            fontWeight: '600',
           }}
         />
 
-        <IconButton name='close modal' onClick={onClose}>
+        <IconButton
+          name='close modal'
+          onClick={onClose}
+          sx={{
+            padding: '0',
+            width: '25px',
+            height: '25px',
+          }}
+        >
           <IconxSmall />
         </IconButton>
       </Box>
-      <Divider
-        sx={{
-          mt: '10px',
-        }}
-      />
     </Box>
   )
 }
@@ -95,7 +98,7 @@ const DialogCTAs = ({ children, sx = {} as DialogProps['headerSx'] }) => {
         display: 'flex',
         justifyContent: 'flex-end',
         gap: 2,
-        mt: 2,
+        mt: '20px',
         ...sx,
       }}
     >

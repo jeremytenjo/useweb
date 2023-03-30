@@ -30,7 +30,7 @@ const Wrapper = ({ children }) => {
         width: '111px',
         height: '35px',
         backgroundColor: 'rgba(249, 249, 249, 1)',
-        borderRadius: '10px',
+        borderRadius: '6px',
         gridAutoFlow: 'column',
         gridGap: '10px',
         alignItems: 'center',

@@ -28,7 +28,7 @@ const Wrapper = ({ children }) => {
       sx={{
         display: 'grid',
         backgroundColor: 'rgba(249, 249, 249, 1)',
-        borderRadius: '10px',
+        borderRadius: '6px',
         gridAutoFlow: 'column',
         gridGap: '10px',
         alignItems: 'center',

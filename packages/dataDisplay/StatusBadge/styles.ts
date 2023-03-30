@@ -1,6 +1,6 @@
 export const wrapper = {
   padding: 'xs',
-  borderRadius: '10px',
+  borderRadius: '6px',
   fontFamily: 'Roboto',
   transition: '0.3s',
   gridAutoFlow: 'column',

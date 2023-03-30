@@ -1,7 +1,7 @@
 export const wrapper = {
   position: 'relative',
   backgroundColor: '--#F8F8FF',
-  borderRadius: '10px',
+  borderRadius: '6px',
   raw: `pre {
     border: none;
     margin: 0;

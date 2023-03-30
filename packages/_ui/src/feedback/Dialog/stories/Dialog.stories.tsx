@@ -5,7 +5,11 @@ import { Dialog, type DialogProps } from './component'
 import Docs from './Dialog.docs'
 
 const defaultArgs: DialogProps = {
-  open: false,
+  open: true,
+  onClose(event, reason) {
+    console.log('onClose', { event, reason })
+  },
+  children: null,
 }
 
 export default {

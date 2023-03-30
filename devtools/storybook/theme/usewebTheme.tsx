@@ -11,7 +11,7 @@ const ButtonDefaults = {
   },
   styleOverrides: {
     root: {
-      borderRadius: '10px',
+      borderRadius: '6px',
       fontWeight: 'bold',
       width: '100%',
       textTransform: 'none' as const,
@@ -33,7 +33,7 @@ const TextFieldDefaults = {
   },
   styleOverrides: {
     root: {
-      borderRadius: '10px',
+      borderRadius: '6px',
       fontWeight: 'bold',
       width: '100%',
       textTransform: 'none' as const,

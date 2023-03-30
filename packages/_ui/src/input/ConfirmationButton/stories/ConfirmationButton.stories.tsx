@@ -7,6 +7,8 @@ import sleep from '../../../../../utils/misc/sleep/sleep'
 import { ConfirmationButton, type ConfirmationButtonProps } from './component'
 
 const defaultArgs: ConfirmationButtonProps = {
+  message:
+    'Are you sure you want to deactivate your account? All of your data will be permanently removed. This action cannot be undone.',
   acceptButtonProps: {
     acceptText: 'Deactivate',
     loadingText: 'Deactivating...',
@@ -29,23 +31,6 @@ const defaultArgs: ConfirmationButtonProps = {
   },
   dialogProps: {
     title: 'Deactivate Account',
-    children: (
-      <>
-        <Text
-          text={`Are you sure you want to deactivate your account?`}
-          sx={{
-            fontSize: '16px',
-          }}
-        />
-        <Text
-          text={`All your data will be deleted.`}
-          sx={{
-            fontSize: '16px',
-            mt: 2,
-          }}
-        />
-      </>
-    ),
   },
 }
 
