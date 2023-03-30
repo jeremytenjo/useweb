@@ -4,7 +4,7 @@ import Text from '@useweb/ui/Text'
 import date, { DateReturn } from '@useweb/date'
 import { AdapterDayjs } from '@mui/x-date-pickers/AdapterDayjs'
 import { LocalizationProvider as MuiLocalizationProvider } from '@mui/x-date-pickers/LocalizationProvider'
-import { DatePicker as MuiDatePicker } from '@mui/x-date-pickers/DatePicker/DatePicker'
+import { DatePicker as MuiDatePicker } from '@mui/x-date-pickers/DatePicker'
 import { useComponentUiTheme } from '@useweb/ui-theme'
 import { useFormContext, type RegisterOptions } from 'react-hook-form'
 
