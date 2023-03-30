@@ -2,6 +2,8 @@ import daysjsLib, { type Dayjs } from 'dayjs'
 
 export type DateProps = Dayjs
 
+export type DateReturn = ReturnType<typeof date>
+
 /**
  * [Format](https://day.js.org/docs/en/display/format)
  *

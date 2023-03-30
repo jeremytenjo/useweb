@@ -18,11 +18,14 @@ export default {
 const Template = (args: DatePickerProps) => {
   return (
     <Form
+      defaultValues={{
+        date: '2023-03-31T17:47:04.000Z',
+      }}
       onSubmit={(formValues) => {
         console.log(formValues)
       }}
     >
-      <DatePicker {...args} />
+      <DatePicker {...args} onChange={(n) => console.log(n)} />
 
       <Button
         name='submit'

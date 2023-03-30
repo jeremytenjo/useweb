@@ -1,19 +1,21 @@
 import React from 'react'
 import Box, { BoxProps } from '@useweb/ui/Box'
 import Text from '@useweb/ui/Text'
-import date, { DateProps } from '@useweb/date'
+import date, { DateReturn } from '@useweb/date'
 import { AdapterDayjs } from '@mui/x-date-pickers/AdapterDayjs'
 import { LocalizationProvider as MuiLocalizationProvider } from '@mui/x-date-pickers/LocalizationProvider'
 import { DatePicker as MuiDatePicker } from '@mui/x-date-pickers/DatePicker/DatePicker'
 import { useComponentUiTheme } from '@useweb/ui-theme'
 import { useFormContext, type RegisterOptions } from 'react-hook-form'
 
+type DatePickerValue = string
+
 export type DatePickerProps = React.ComponentProps<typeof MuiDatePicker> & {
   name: string
   label?: string
   dataId?: string
-  onChange?: (newValue: { value: DateProps }) => any
-  defaultValue?: DateProps
+  onChange?: (selectedDate: { value: DatePickerValue }) => any
+  defaultValue?: DatePickerValue
   labelWrapperSx?: BoxProps['sx']
   errorSx?: BoxProps['sx']
   required?: string
@@ -44,7 +46,7 @@ export default function DatePicker(defaultProps: DatePickerProps) {
     errorSx,
     registerProps,
     forcedErrorMessage,
-    defaultValue = date(new Date()),
+    defaultValue = new Date(),
     ...muiDatePickerProps
   } = props
 
@@ -70,6 +72,13 @@ export default function DatePicker(defaultProps: DatePickerProps) {
     ? String(error?.message).replace(/"/g, '')
     : JSON.stringify(error?.message).replace(/"/g, '')
 
+  // methods
+  const handleOnChange = (newValue: DateReturn) => {
+    const valueISO = newValue.toISOString()
+    setValue(name, valueISO)
+    onChange && onChange({ value: valueISO })
+  }
+
   return (
     <Box
       data-id={dataId || 'DatePicker'}
@@ -91,8 +100,8 @@ export default function DatePicker(defaultProps: DatePickerProps) {
       {/* Date Picker */}
       <MuiDatePicker
         {...muiDatePickerProps}
-        value={value || defaultValue}
-        onChange={(newValue) => setValue(name, newValue)}
+        value={value ? date(value) : date(defaultValue)}
+        onChange={handleOnChange}
       />
 
       {/* Error Message */}
