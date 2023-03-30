@@ -86,6 +86,20 @@ export default function ConfirmationButton(props: ConfirmationButtonProps) {
               sx={{
                 width: 'fit-content',
               }}
+              name='cancel'
+              {...props.cancelButtonProps}
+              onClick={() => {
+                closeDialog()
+                props.onCancel && props.onCancel()
+              }}
+            >
+              Cancel
+            </Button>
+
+            <Button
+              sx={{
+                width: 'fit-content',
+              }}
               name='accept'
               disabled={fn.loading}
               variant={acceptButtonVariant}
@@ -95,20 +109,6 @@ export default function ConfirmationButton(props: ConfirmationButtonProps) {
               }}
             >
               {fn.loading ? loadingText : acceptText}
-            </Button>
-
-            <Button
-              sx={{
-                width: 'fit-content',
-              }}
-              name='cancel'
-              {...props.cancelButtonProps}
-              onClick={() => {
-                closeDialog()
-                props.onCancel && props.onCancel()
-              }}
-            >
-              Cancel
             </Button>
           </>
         }
