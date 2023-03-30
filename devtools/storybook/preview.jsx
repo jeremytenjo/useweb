@@ -1,6 +1,7 @@
 import React from 'react'
 
 import ClickToComponent from '../../packages/navigation/ClickToComponent/src/ClickToComponent'
+import { UiLocalizationProvider } from '../../packages/_ui/src/input/forms/fields/DatePicker/src'
 
 import UsewebTheme from './theme/usewebTheme'
 
@@ -27,10 +28,11 @@ export const decorators = [
     return (
       <>
         <ClickToComponent />
-
-        <UsewebTheme>
-          <Story />
-        </UsewebTheme>
+        <UiLocalizationProvider>
+          <UsewebTheme>
+            <Story />
+          </UsewebTheme>
+        </UiLocalizationProvider>
       </>
     )
   },

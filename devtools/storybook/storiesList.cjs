@@ -19,6 +19,7 @@ module.exports = [
   '../../packages/_ui/src/input/Button/stories/Button.stories.tsx',
   '../../packages/_ui/src/input/ConfirmationButton/stories/ConfirmationButton.stories.tsx',
   '../../packages/_ui/src/input/FileInput/stories/InputFile.stories.tsx',
+  '../../packages/_ui/src/input/forms/fields/DatePicker/stories/DatePicker.stories.tsx',
   '../../packages/_ui/src/input/forms/fields/Select/stories/Select.stories.tsx',
   '../../packages/_ui/src/input/forms/fields/Switch/stories/Switch.stories.tsx',
   '../../packages/_ui/src/input/forms/fields/Textarea/stories/Textarea.stories.tsx',

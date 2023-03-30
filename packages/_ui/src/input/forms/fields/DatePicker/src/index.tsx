@@ -1,18 +1,120 @@
-import React from "react";
-import MuiDatePicker, {
-  type DatePickerProps as MuiDatePickerProps,
-} from "@mui/material/DatePicker";
+import React from 'react'
+import Box, { BoxProps } from '@useweb/ui/Box'
+import Text from '@useweb/ui/Text'
+import date, { DateProps } from '@useweb/date'
+import { AdapterDayjs } from '@mui/x-date-pickers/AdapterDayjs'
+import { LocalizationProvider as MuiLocalizationProvider } from '@mui/x-date-pickers/LocalizationProvider'
+import { DatePicker as MuiDatePicker } from '@mui/x-date-pickers/DatePicker/DatePicker'
+import { useComponentUiTheme } from '@useweb/ui-theme'
+import { useFormContext, type RegisterOptions } from 'react-hook-form'
 
-export type DatePickerProps = MuiDatePickerProps;
+export type DatePickerProps = React.ComponentProps<typeof MuiDatePicker> & {
+  name: string
+  label?: string
+  dataId?: string
+  onChange?: (newValue: { value: DateProps }) => any
+  defaultValue?: DateProps
+  labelWrapperSx?: BoxProps['sx']
+  errorSx?: BoxProps['sx']
+  required?: string
+  registerProps?: RegisterOptions
+  forcedErrorMessage?: string
+}
 
 /**
- * [API](https://mui.com/material-ui/api/DatePicker/)
- *
- * [Demo](https://mui.com/material-ui/react-DatePicker/)
+ * [API](https://mui.com/x/react-date-pickers/base-concepts/)
  *
  * @example
  * <DatePicker open={open} onClose={closeDatePicker}>Hello</DatePicker>
  */
-export default function DatePicker(props: DatePickerProps) {
-  return <MuiDatePicker {...props} />;
+export default function DatePicker(defaultProps: DatePickerProps) {
+  // useweb ui theme
+  const { props, themeStyleOverrides } = useComponentUiTheme<DatePickerProps>({
+    defaultProps,
+    componentName: 'DatePicker',
+  })
+  // props
+  const {
+    name,
+    label,
+    dataId,
+    labelWrapperSx,
+    required,
+    onChange,
+    errorSx,
+    registerProps,
+    forcedErrorMessage,
+    defaultValue = date(new Date()),
+    ...muiDatePickerProps
+  } = props
+
+  // form data
+  const {
+    register,
+    watch,
+    setValue,
+    formState: { errors = {} },
+    getValues,
+  } = useFormContext()
+  register(name, {
+    required: required,
+    onChange: () => onChange && onChange({ value: getValues(name) }),
+    ...(registerProps || {}),
+  })
+  const value = watch(name)
+  const error = errors[name]
+  const showError = (error && Boolean(error?.message)) || forcedErrorMessage
+  const errorMessage = !error?.message
+    ? forcedErrorMessage
+    : error?.message instanceof Error
+    ? String(error?.message).replace(/"/g, '')
+    : JSON.stringify(error?.message).replace(/"/g, '')
+
+  return (
+    <Box
+      data-id={dataId || 'DatePicker'}
+      sx={{
+        ...themeStyleOverrides,
+      }}
+    >
+      {/* Label */}
+      {label && (
+        <Box
+          data-id='useweb_TextField_label'
+          className='useweb_TextField_label'
+          sx={{ mb: '10px', ...(labelWrapperSx || {}) }}
+        >
+          {label}
+        </Box>
+      )}
+
+      {/* Date Picker */}
+      <MuiDatePicker
+        {...muiDatePickerProps}
+        value={value || defaultValue}
+        onChange={(newValue) => setValue(name, newValue)}
+      />
+
+      {/* Error Message */}
+      {showError && (
+        <Text
+          text={errorMessage}
+          sx={{
+            color: 'error.main',
+            mt: 2,
+            fontSize: '14px',
+            ...(errorSx || {}),
+          }}
+        />
+      )}
+    </Box>
+  )
+}
+
+export const UiLocalizationProvider = (props: { children: any }) => {
+  return (
+    <MuiLocalizationProvider dateAdapter={AdapterDayjs}>
+      {props.children}
+    </MuiLocalizationProvider>
+  )
 }

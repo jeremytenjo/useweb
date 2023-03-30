@@ -29,7 +29,7 @@ const ButtonDefaults = {
 
 const TextFieldDefaults = {
   defaultProps: {
-    testdefaultProps: true,
+    testdefaultprops: 'true',
   },
   styleOverrides: {
     root: {
