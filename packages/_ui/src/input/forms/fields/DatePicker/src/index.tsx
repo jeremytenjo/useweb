@@ -81,7 +81,7 @@ export default function DatePicker(defaultProps: DatePickerProps) {
 
   return (
     <Box
-      data-id={dataId || 'DatePicker'}
+      data-id={dataId || name || 'DatePicker'}
       sx={{
         ...themeStyleOverrides,
       }}
@@ -89,8 +89,8 @@ export default function DatePicker(defaultProps: DatePickerProps) {
       {/* Label */}
       {label && (
         <Box
-          data-id='useweb_TextField_label'
-          className='useweb_TextField_label'
+          data-id='useweb_DatePicker_label'
+          className='useweb_DatePicker_label'
           sx={{ mb: '10px', ...(labelWrapperSx || {}) }}
         >
           {label}
