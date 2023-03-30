@@ -2,16 +2,19 @@ import React, { useState } from 'react'
 import Button, { type ButtonProps } from '@mui/material/Button'
 import Dialog, { type DialogProps } from '@useweb/ui/Dialog'
 import ErrorMessage from '@useweb/ui/ErrorMessage'
+import Text from '@useweb/ui/Text'
 import useAsync, { type UseAsyncProps } from '@useweb/use-async'
 
 export type ConfirmationButtonProps = {
   triggerButtonProps: Omit<ButtonProps, 'children'> & {
     label: string
   }
-
-  dialogProps: Omit<DialogProps, 'open' | 'onClose'> & {
+  dialogProps: Omit<DialogProps, 'open' | 'onClose' | 'children'> & {
     title: string
+    children?: any
   }
+  message?: string
+  messageSx?: ButtonProps['sx']
   fn: UseAsyncProps
   acceptButtonProps: Partial<ButtonProps> & {
     acceptText: string
@@ -46,7 +49,6 @@ export type ConfirmationButtonProps = {
       }}
       dialogProps={{
         title: 'Discard draft',
-        children: <>Discard draft?</>,
       }}
     />
  */
@@ -113,7 +115,20 @@ export default function ConfirmationButton(props: ConfirmationButtonProps) {
           </>
         }
       >
-        {props.dialogProps.children}
+        {props.message ? (
+          <Text
+            text={props.message}
+            tag='p'
+            sx={{
+              ...(props.messageSx || {
+                fontSize: '14px',
+                color: 'grey.dark',
+              }),
+            }}
+          />
+        ) : (
+          props.dialogProps.children || 'Missing message or dialogProps.children'
+        )}
         <ErrorMessage
           sx={{
             mt: 1,
