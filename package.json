@@ -65,6 +65,7 @@
     "@useweb/use-local-storage": "2.5.0",
     "airtable": "0.11.4",
     "clipboardy": "3.0.0",
+    "dayjs": "1.11.7",
     "eslint-config-next": "13.1.1",
     "firebase": "9.15.0",
     "firebase-admin": "11.4.1",
