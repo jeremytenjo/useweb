@@ -188,7 +188,7 @@ export const Toast = (props: ToastProps) => {
             sx={{
               color: 'grey.dark',
               fontSize: '14px',
-              fontWeight: '300',
+              fontWeight: '400',
             }}
           />
         )}
