@@ -12,10 +12,8 @@ type Return = {
   hide: () => any
 }
 
-type ShowProps = {
-  message: any
+type ShowProps = ToastProps & {
   autoHideDuration?: number
-  severity?: AlertColor
   disableAutoHide?: boolean
   action?: any
   anchorOrigin?: SnackbarOrigin
@@ -34,15 +32,17 @@ export const SnackbarProvider = ({ children }) => {
 
   const hideOnClickRef = useRef(true)
   const [open, setOpen] = useState(false)
-  const [message, setMessage] = useState('')
+  const [title, setTitle] = useState<ToastProps['title']>('')
+  const [message, setMessage] = useState<ToastProps['message']>('')
   const [autoHideDuration, setAutoHideDuration] = useState(defaultAutoHideDuration)
-  const [severity, setSeverity] = useState(defaultSeverity)
+  const [severity, setSeverity] = useState<ToastProps['severity']>(defaultSeverity)
   const [alertAction, setAlertAction] = useState()
   const [alertAnchorOrigin, setAlertAnchorOrigin] = useState<SnackbarOrigin>(
     defaultAlertAnchorOrigin,
   )
 
   const show = ({
+    title,
     message,
     autoHideDuration = defaultAutoHideDuration,
     severity = defaultSeverity,
@@ -52,7 +52,8 @@ export const SnackbarProvider = ({ children }) => {
     hideOnClick = true,
   }: ShowProps) => {
     hideOnClickRef.current = hideOnClick
-    setMessage(message)
+    title && setTitle(message)
+    message && setMessage(title)
     setSeverity(severity)
     setAutoHideDuration(autoHideDuration)
     // show snackbar top right on desktop, bottom center on mobile
@@ -97,9 +98,7 @@ export const SnackbarProvider = ({ children }) => {
         TransitionComponent={Slide}
         anchorOrigin={alertAnchorOrigin}
       >
-        <Alert severity={severity} action={alertAction}>
-          {message}
-        </Alert>
+        <Toast severity={severity} title={title} message={message} />
       </Snackbar>
     </SnackbarContext.Provider>
   )
@@ -110,9 +109,9 @@ const useSnackbar = () => useContext<Return>(SnackbarContext)
 export default useSnackbar
 
 // Components
-type SnackbarContentProps = {
-  title: string
-  message: string
+type ToastProps = {
+  title?: string
+  message?: string
   hideCloseButton?: boolean
   ctas?: {
     component: any
@@ -120,22 +119,23 @@ type SnackbarContentProps = {
   severity?: AlertColor
 }
 
-export const SnackbarContent = (props: SnackbarContentProps) => {
+export const Toast = (props: ToastProps) => {
   return (
     <Box
-      data-id='SnackbarContent'
+      data-id='Toast'
       sx={{
         display: 'flex',
         width: '100%',
         p: '15px',
         gap: '15px',
         borderRadius: '6px',
+        backgroundColor: 'white.main',
       }}
     >
       {/* Icon */}
       {props.severity && (
         <Box
-          data-id='SnackbarContent_icon'
+          data-id='Toast_icon'
           sx={{
             transform: 'translateY(4.5px)',
             // fixes icon width
@@ -146,11 +146,11 @@ export const SnackbarContent = (props: SnackbarContentProps) => {
         </Box>
       )}
       {/* Content */}
-      <Box data-id='SnackbarContent_content' sx={{}}>
+      <Box data-id='Toast_content' sx={{}}>
         {/* Title */}
         <Text
           text={props.title}
-          className='SnackbarContent_title'
+          className='Toast_title'
           tag='p'
           sx={{
             color: 'black.main',
@@ -162,7 +162,7 @@ export const SnackbarContent = (props: SnackbarContentProps) => {
         {/* Message */}
         <Text
           text={props.message}
-          className='SnackbarContent_message'
+          className='Toast_message'
           tag='p'
           sx={{
             color: 'grey.dark',
@@ -173,11 +173,12 @@ export const SnackbarContent = (props: SnackbarContentProps) => {
         {/* CTAs */}
         {props.ctas && props.ctas.length > 0 && (
           <Box
-            data-id='SnackbarContent_ctas'
+            data-id='Toast_ctas'
             component={'ul'}
             sx={{
               display: 'flex',
               mt: 2,
+              mb: 0,
               listStyle: 'none',
               p: 0,
               gap: '12px',
@@ -185,7 +186,7 @@ export const SnackbarContent = (props: SnackbarContentProps) => {
           >
             {props.ctas.map((cta, index) => {
               return (
-                <Box data-id='SnackbarContent_cta' component={'li'} key={index} sx={{}}>
+                <Box data-id='Toast_cta' component={'li'} key={index} sx={{}}>
                   {cta.component}
                 </Box>
               )
@@ -197,8 +198,8 @@ export const SnackbarContent = (props: SnackbarContentProps) => {
       {/* Close Button */}
       {!props.hideCloseButton && (
         <IconButton
-          name='SnackbarContent_closeButton'
-          data-id='SnackbarContent_closeButton'
+          name='Toast_closeButton'
+          data-id='Toast_closeButton'
           sx={{
             ml: 'auto',
             color: '#B2B7C1',

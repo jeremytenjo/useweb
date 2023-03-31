@@ -1,11 +1,14 @@
 import React from 'react'
 import Button from '@useweb/ui/Button'
 
-import useSnackbar, { SnackbarProvider, SnackbarContent } from '../src'
+import useSnackbar, { SnackbarProvider, Toast } from '../src'
 
 export default {
   title: 'Feedback/Snackbar',
   args: {},
+  parameters: {
+    theme: 'dark',
+  },
 }
 
 const Provider = ({ children }) => {
@@ -38,12 +41,13 @@ export const Example = {
   },
 }
 
-export const SnackbarContentComponent = {
+export const ToastComponent = {
   render: () => {
     return (
-      <SnackbarContent
+      <Toast
         title='Successfully saved!'
-        message='Anyone with a link can now view this file.'
+        message='Anyone with a link can now view this file. 
+        klajsdfk ak dfjkajs df;kj a;ksj df;k ajdf;kja sdf ahsdf;ajskdfka sjdfl adfj;lka jdfk akdjf lkaj sdfklaskldfj akls;dfk asdfk akldf'
         severity='success'
         ctas={[
           {
