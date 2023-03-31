@@ -145,7 +145,7 @@ export default function TextField(defaultProps: TextFieldProps) {
           sx={{
             outline: 'none',
             border: 'none',
-            fontSize: '16px',
+            fontSize: '14px',
             minWidth: 'fill-available',
             backgroundColor: 'transparent',
           }}

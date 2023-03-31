@@ -32,8 +32,8 @@ function TransitionLeft(props) {
   return <Slide {...props} direction='left' />
 }
 
-function Transitionbottom(props) {
-  return <Slide {...props} direction='bottom' />
+function Transitiondown(props) {
+  return <Slide {...props} direction='down' />
 }
 
 type SnackbarProviderProps = {
@@ -53,30 +53,30 @@ export const SnackbarProvider = (props: SnackbarProviderProps) => {
   const [hideSeverity, sethideSeverity] = useState<ToastProps['hideSeverity']>(false)
   const [autoHideDuration, setAutoHideDuration] = useState(defaultAutoHideDuration)
   const [severity, setSeverity] = useState<ToastProps['severity']>(defaultSeverity)
-  const [slideInDirection, setslideInDirection] = useState('bottom')
+  const [slideInDirection, setslideInDirection] = useState('down')
   const [alertAnchorOrigin, setAlertAnchorOrigin] = useState<SnackbarOrigin>(
     defaultAlertAnchorOrigin,
   )
 
   const show = ({
-    title,
-    message,
+    title = '',
+    message = '',
+    hideOnClick = true,
+    ctas = [],
     autoHideDuration = defaultAutoHideDuration,
     severity = defaultSeverity,
     anchorOrigin = defaultAlertAnchorOrigin,
     disableAutoHide,
-    hideOnClick = true,
-    ctas,
     hideSeverity,
   }: ShowProps) => {
     hideOnClickRef.current = hideOnClick
-    title && setTitle(title)
-    message && setMessage(message)
-    ctas && setctas(ctas)
+    setTitle(title)
+    setMessage(message)
+    setctas(ctas)
     hideSeverity && sethideSeverity(hideSeverity)
     setSeverity(severity)
     setAutoHideDuration(autoHideDuration)
-    // show snackbar top right on desktop, bottom center on mobile
+    // show snackbar top right on desktop, down center on mobile
     if (window.innerWidth > 900) {
       setAlertAnchorOrigin({
         vertical: 'top',
@@ -85,7 +85,7 @@ export const SnackbarProvider = (props: SnackbarProviderProps) => {
       setslideInDirection('left')
     } else {
       setAlertAnchorOrigin(anchorOrigin)
-      setslideInDirection('bottom')
+      setslideInDirection('down')
     }
 
     disableAutoHide && setAutoHideDuration(null)
@@ -118,7 +118,7 @@ export const SnackbarProvider = (props: SnackbarProviderProps) => {
         autoHideDuration={autoHideDuration}
         onClose={hide}
         TransitionComponent={
-          slideInDirection === 'left' ? TransitionLeft : Transitionbottom
+          slideInDirection === 'left' ? TransitionLeft : Transitiondown
         }
         anchorOrigin={alertAnchorOrigin}
         sx={{
@@ -220,7 +220,7 @@ export const Toast = (props: ToastProps) => {
       {/* Content */}
       <Box data-id='Toast_content' sx={{}}>
         {/* Title */}
-        {props.title && (
+        {Boolean(props.title) && (
           <Text
             text={props.title}
             className='Toast_title'
@@ -234,7 +234,7 @@ export const Toast = (props: ToastProps) => {
           />
         )}
         {/* Message */}
-        {props.message && (
+        {Boolean(props.message) && (
           <Text
             text={props.message}
             className='Toast_message'
