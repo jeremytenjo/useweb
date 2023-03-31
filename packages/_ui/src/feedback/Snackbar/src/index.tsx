@@ -1,6 +1,7 @@
 import React, { useState, createContext, useContext, useRef } from 'react'
 import Snackbar, { type SnackbarOrigin } from '@mui/material/Snackbar'
-import Alert, { type AlertColor } from '@mui/material/Alert'
+import SnackbarContent from '@mui/material/SnackbarContent'
+import { type AlertColor } from '@mui/material/Alert'
 import { createSvgIcon } from '@mui/material'
 import Slide from '@mui/material/Slide'
 import Text from '@useweb/ui/Text'
@@ -36,7 +37,6 @@ export const SnackbarProvider = ({ children }) => {
   const [message, setMessage] = useState<ToastProps['message']>('')
   const [autoHideDuration, setAutoHideDuration] = useState(defaultAutoHideDuration)
   const [severity, setSeverity] = useState<ToastProps['severity']>(defaultSeverity)
-  const [alertAction, setAlertAction] = useState()
   const [alertAnchorOrigin, setAlertAnchorOrigin] = useState<SnackbarOrigin>(
     defaultAlertAnchorOrigin,
   )
@@ -48,12 +48,11 @@ export const SnackbarProvider = ({ children }) => {
     severity = defaultSeverity,
     anchorOrigin = defaultAlertAnchorOrigin,
     disableAutoHide,
-    action,
     hideOnClick = true,
   }: ShowProps) => {
     hideOnClickRef.current = hideOnClick
-    title && setTitle(message)
-    message && setMessage(title)
+    title && setTitle(title)
+    message && setMessage(message)
     setSeverity(severity)
     setAutoHideDuration(autoHideDuration)
     // show snackbar top right on desktop, bottom center on mobile
@@ -63,8 +62,6 @@ export const SnackbarProvider = ({ children }) => {
         horizontal: 'center',
       })
     } else setAlertAnchorOrigin(anchorOrigin)
-
-    setAlertAction(action)
 
     disableAutoHide && setAutoHideDuration(null)
 
@@ -97,8 +94,27 @@ export const SnackbarProvider = ({ children }) => {
         onClose={hide}
         TransitionComponent={Slide}
         anchorOrigin={alertAnchorOrigin}
+        sx={{
+          width: '100%',
+          maxWidth: '312px',
+        }}
       >
-        <Toast severity={severity} title={title} message={message} />
+        <SnackbarContent
+          message={<Toast title={title} message={message} severity={severity} />}
+          sx={{
+            p: 0,
+            m: 0,
+            boxShadow: 'none',
+            width: '100%',
+            background: 'transparent',
+
+            '& .MuiSnackbarContent-message': {
+              width: '100%',
+              padding: '0',
+              background: 'transparent',
+            },
+          }}
+        />
       </Snackbar>
     </SnackbarContext.Provider>
   )
@@ -126,10 +142,12 @@ export const Toast = (props: ToastProps) => {
       sx={{
         display: 'flex',
         width: '100%',
-        p: '15px',
+        p: '10px',
         gap: '15px',
         borderRadius: '6px',
         backgroundColor: 'white.main',
+        border: '1px solid #E5E5E5',
+        boxShadow: 'rgba(0, 0, 0, 0.1) 0px 4px 12px',
       }}
     >
       {/* Icon */}
@@ -148,28 +166,32 @@ export const Toast = (props: ToastProps) => {
       {/* Content */}
       <Box data-id='Toast_content' sx={{}}>
         {/* Title */}
-        <Text
-          text={props.title}
-          className='Toast_title'
-          tag='p'
-          sx={{
-            color: 'black.main',
-            fontSize: '14px',
-            fontWeight: '500',
-            mb: '3px',
-          }}
-        />
+        {props.title && (
+          <Text
+            text={props.title}
+            className='Toast_title'
+            tag='p'
+            sx={{
+              color: 'black.main',
+              fontSize: '14px',
+              fontWeight: '500',
+              mb: '3px',
+            }}
+          />
+        )}
         {/* Message */}
-        <Text
-          text={props.message}
-          className='Toast_message'
-          tag='p'
-          sx={{
-            color: 'grey.dark',
-            fontSize: '14px',
-            fontWeight: '300',
-          }}
-        />
+        {props.message && (
+          <Text
+            text={props.message}
+            className='Toast_message'
+            tag='p'
+            sx={{
+              color: 'grey.dark',
+              fontSize: '14px',
+              fontWeight: '300',
+            }}
+          />
+        )}
         {/* CTAs */}
         {props.ctas && props.ctas.length > 0 && (
           <Box
