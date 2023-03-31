@@ -82,14 +82,6 @@ export const ToastComponent = {
           title='Error saved!'
           message='Anyone with a link can now view this file. 
         klajsdfk ak dfjkajs df;kj a;ksj df;k ajdf;kja sdf ahsdf;ajskdfka sjdfl adfj;lka jdfk akdjf lkaj sdfklaskldfj akls;dfk asdfk akldf'
-          ctas={[
-            {
-              component: <Button name='undo'>Accept</Button>,
-            },
-            {
-              component: <Button name='undo'>Decline</Button>,
-            },
-          ]}
         />
         <Toast
           severity='info'
