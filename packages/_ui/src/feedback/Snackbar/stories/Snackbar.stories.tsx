@@ -21,7 +21,7 @@ const Child = () => {
 
   const trigger = () => {
     snackbar.show({
-      message: `This is a snackbar`,
+      title: `This is a snackbar`,
     })
   }
 

@@ -96,7 +96,8 @@ export const SnackbarProvider = ({ children }) => {
 
       <Snackbar
         onClick={onClick}
-        open={open}
+        // open={open}
+        open
         autoHideDuration={autoHideDuration}
         onClose={hide}
         TransitionComponent={Slide}
@@ -163,7 +164,7 @@ export const Toast = (props: ToastProps) => {
         gridAutoFlow: 'column',
         width: '100%',
         p: '13px 15px',
-        gap: '15px',
+        gap: '10px',
         borderRadius: '6px',
         backgroundColor: 'white.main',
         border: '1px solid #E5E5E5',
