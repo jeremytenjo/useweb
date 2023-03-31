@@ -174,7 +174,11 @@ type ToastProps = {
 
 export const Toast = (props: ToastProps) => {
   const { severity = defaultSeverity } = props
-  const isSimple = props.title && !props.message && !props.ctas && !props.hideSeverity
+  const isSimple =
+    Boolean(props.title) &&
+    !Boolean(props.message) &&
+    !props.ctas?.length &&
+    !props.hideSeverity
 
   return (
     <Box
