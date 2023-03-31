@@ -46,6 +46,8 @@ export type RequestGoogleAccountAccessTokenReturn = {
  * 1. npm i @types/google.accounts
  * 2. add NEXT_PUBLIC_GOOGLE_CLIENT_ID to .env.local
  * 3. import <GoogleIdentityScript /> at page level
+ * 
+ * in order to prevent googl is not defined *
  */
 export default async function requestGoogleAccountAccessToken(
   props: RequestGoogleAccountAccessTokenProps,
