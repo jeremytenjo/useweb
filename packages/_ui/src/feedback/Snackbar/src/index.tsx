@@ -35,6 +35,7 @@ export const SnackbarProvider = ({ children }) => {
   const [open, setOpen] = useState(false)
   const [title, setTitle] = useState<ToastProps['title']>('')
   const [message, setMessage] = useState<ToastProps['message']>('')
+  const [ctas, setctas] = useState<ToastProps['ctas']>([])
   const [autoHideDuration, setAutoHideDuration] = useState(defaultAutoHideDuration)
   const [severity, setSeverity] = useState<ToastProps['severity']>(defaultSeverity)
   const [alertAnchorOrigin, setAlertAnchorOrigin] = useState<SnackbarOrigin>(
@@ -49,10 +50,12 @@ export const SnackbarProvider = ({ children }) => {
     anchorOrigin = defaultAlertAnchorOrigin,
     disableAutoHide,
     hideOnClick = true,
+    ctas,
   }: ShowProps) => {
     hideOnClickRef.current = hideOnClick
     title && setTitle(title)
     message && setMessage(message)
+    ctas && setctas(ctas)
     setSeverity(severity)
     setAutoHideDuration(autoHideDuration)
     // show snackbar top right on desktop, bottom center on mobile
@@ -100,7 +103,9 @@ export const SnackbarProvider = ({ children }) => {
         }}
       >
         <SnackbarContent
-          message={<Toast title={title} message={message} severity={severity} />}
+          message={
+            <Toast title={title} message={message} severity={severity} ctas={ctas} />
+          }
           sx={{
             p: 0,
             m: 0,
