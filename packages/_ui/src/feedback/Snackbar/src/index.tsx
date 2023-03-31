@@ -177,6 +177,7 @@ export const Toast = (props: ToastProps) => {
   return (
     <Box
       data-id='Toast'
+      className='Toast'
       sx={{
         display: 'grid',
         gridAutoFlow: 'column',
