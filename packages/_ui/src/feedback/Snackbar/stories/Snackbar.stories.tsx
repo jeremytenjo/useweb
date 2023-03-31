@@ -46,6 +46,8 @@ export const ToastComponent = {
   render: () => {
     return (
       <Box sx={{ display: 'grid', gap: 2 }}>
+        <Toast title='Successfully saved!' />
+
         <Toast
           title='Successfully saved!'
           message='Anyone with a link can now view this file. 
@@ -60,6 +62,21 @@ export const ToastComponent = {
           ]}
         />
 
+        <Toast
+          severity='error'
+          hideSeverity
+          title='Error saved!'
+          message='Anyone with a link can now view this file. 
+        klajsdfk ak dfjkajs df;kj a;ksj df;k ajdf;kja sdf ahsdf;ajskdfka sjdfl adfj;lka jdfk akdjf lkaj sdfklaskldfj akls;dfk asdfk akldf'
+          ctas={[
+            {
+              component: <Button name='undo'>Accept</Button>,
+            },
+            {
+              component: <Button name='undo'>Decline</Button>,
+            },
+          ]}
+        />
         <Toast
           severity='error'
           title='Error saved!'

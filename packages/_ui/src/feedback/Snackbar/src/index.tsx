@@ -153,19 +153,27 @@ type ToastProps = {
 
 export const Toast = (props: ToastProps) => {
   const { severity = defaultSeverity } = props
+  const isSimple = props.title && !props.message && !props.ctas && !props.hideSeverity
 
   return (
     <Box
       data-id='Toast'
       sx={{
-        display: 'flex',
+        display: 'grid',
+        gridAutoFlow: 'column',
         width: '100%',
-        p: '10px',
+        p: '13px 15px',
         gap: '15px',
         borderRadius: '6px',
         backgroundColor: 'white.main',
         border: '1px solid #E5E5E5',
         boxShadow: 'rgba(0, 0, 0, 0.1) 0px 4px 12px',
+        gridTemplateColumns: !props.hideSeverity ? 'auto 1fr auto' : '1fr auto',
+
+        ...(isSimple && {
+          alignItems: 'center',
+          gridTemplateColumns: 'auto 1fr auto',
+        }),
       }}
     >
       {/* Icon */}
@@ -173,9 +181,12 @@ export const Toast = (props: ToastProps) => {
         <Box
           data-id='Toast_icon'
           sx={{
-            transform: 'translateY(4.5px)',
-            // fixes icon width
-            mr: '-8px',
+            width: '16px',
+            height: '16px',
+            overflow: 'hidden',
+            ...(!isSimple && {
+              transform: 'translateY(3px)',
+            }),
           }}
         >
           {severity === 'success' && <SuccessIcon />}
@@ -196,7 +207,7 @@ export const Toast = (props: ToastProps) => {
               color: 'black.main',
               fontSize: '14px',
               fontWeight: '500',
-              mb: '3px',
+              mb: !isSimple ? '3px' : '0',
             }}
           />
         )}
@@ -248,7 +259,6 @@ export const Toast = (props: ToastProps) => {
             color: '#B2B7C1',
             width: '24px',
             height: '24px',
-            transform: 'translateY(-2px)',
           }}
         >
           <IconxSmall
