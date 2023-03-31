@@ -1,4 +1,5 @@
 import React from 'react'
+import Button from '@useweb/ui/Button'
 
 import useSnackbar, { SnackbarProvider, SnackbarContent } from '../src'
 
@@ -39,7 +40,20 @@ export const Example = {
 
 export const SnackbarContentComponent = {
   render: () => {
-    return <SnackbarContent />
+    return (
+      <SnackbarContent
+        title='Successfully saved!'
+        message='Anyone with a link can now view this file.'
+        ctas={[
+          {
+            component: <Button name='undo'>Accept</Button>,
+          },
+          {
+            component: <Button name='undo'>Decline</Button>,
+          },
+        ]}
+      />
+    )
   },
 }
 // const variantArgs: SnackbarProps = {
