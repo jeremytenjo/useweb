@@ -59,7 +59,7 @@
     "@useweb/flatten-object": "1.4.0",
     "@useweb/icon": "0.5.0",
     "@useweb/object-to-array": "2.0.0",
-    "@useweb/ui": "6.69.7",
+    "@useweb/ui": "6.69.9",
     "@useweb/ui-theme": "2.64.0",
     "@useweb/use-data": "20.4.1",
     "@useweb/use-event-listener": "1.4.0",

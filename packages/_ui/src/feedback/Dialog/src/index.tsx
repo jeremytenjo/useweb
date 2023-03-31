@@ -55,7 +55,7 @@ const DialogHeader = ({ title = '', onClose, sx = {} as DialogProps['headerSx'] 
   return (
     <Box
       sx={{
-        mb: 1,
+        mb: '10px',
         ...sx,
       }}
       className='dialog_header'

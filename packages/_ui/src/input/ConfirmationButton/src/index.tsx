@@ -71,6 +71,7 @@ export default function ConfirmationButton(props: ConfirmationButtonProps) {
   }
   const acceptButtonVariant = 'severe' as any
   const triggerButtonVariant = 'severe' as any
+  const cancelButtonVariant = 'white' as any
   const { acceptText, loadingText, ...acceptButtonProps } = props.acceptButtonProps
 
   return (
@@ -94,6 +95,7 @@ export default function ConfirmationButton(props: ConfirmationButtonProps) {
                 width: 'fit-content',
               }}
               name='cancel'
+              variant={cancelButtonVariant}
               {...props.cancelButtonProps}
               onClick={() => {
                 closeDialog()
