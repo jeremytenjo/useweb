@@ -70,11 +70,16 @@ export default function ConfirmationButton(props: ConfirmationButtonProps) {
     setOpenDialog(false)
   }
   const acceptButtonVariant = 'severe' as any
+  const triggerButtonVariant = 'severe' as any
   const { acceptText, loadingText, ...acceptButtonProps } = props.acceptButtonProps
 
   return (
     <>
-      <Button {...props.triggerButtonProps} onClick={openDialogTrigger}>
+      <Button
+        variant={triggerButtonVariant}
+        {...props.triggerButtonProps}
+        onClick={openDialogTrigger}
+      >
         {props.triggerButtonProps.label}
       </Button>
 

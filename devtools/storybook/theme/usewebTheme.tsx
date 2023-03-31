@@ -56,6 +56,14 @@ const theme = createTheme({
   },
 })
 
+declare module '@mui/material/Button' {
+  interface ButtonPropsVariantOverrides {
+    light: true
+    severe: true
+    black: true
+  }
+}
+
 export default function UsewebTheme({ children }) {
   return <ThemeProvider theme={theme}>{children}</ThemeProvider>
 }
