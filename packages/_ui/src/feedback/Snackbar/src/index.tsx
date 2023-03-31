@@ -28,6 +28,14 @@ export const SnackbarContext = createContext<Return>({
 
 const defaultSeverity = 'success'
 
+function TransitionLeft(props) {
+  return <Slide {...props} direction='left' />
+}
+
+function TransitionUp(props) {
+  return <Slide {...props} direction='up' />
+}
+
 export const SnackbarProvider = ({ children }) => {
   const defaultAutoHideDuration = 3000 as any
   const defaultAlertAnchorOrigin = { vertical: 'bottom', horizontal: 'center' } as any
@@ -40,6 +48,7 @@ export const SnackbarProvider = ({ children }) => {
   const [hideSeverity, sethideSeverity] = useState<ToastProps['hideSeverity']>(false)
   const [autoHideDuration, setAutoHideDuration] = useState(defaultAutoHideDuration)
   const [severity, setSeverity] = useState<ToastProps['severity']>(defaultSeverity)
+  const [slideInDirection, setslideInDirection] = useState('up')
   const [alertAnchorOrigin, setAlertAnchorOrigin] = useState<SnackbarOrigin>(
     defaultAlertAnchorOrigin,
   )
@@ -66,9 +75,13 @@ export const SnackbarProvider = ({ children }) => {
     if (window.innerWidth > 900) {
       setAlertAnchorOrigin({
         vertical: 'top',
-        horizontal: 'center',
+        horizontal: 'right',
       })
-    } else setAlertAnchorOrigin(anchorOrigin)
+      setslideInDirection('left')
+    } else {
+      setAlertAnchorOrigin(anchorOrigin)
+      setslideInDirection('up')
+    }
 
     disableAutoHide && setAutoHideDuration(null)
 
@@ -96,11 +109,10 @@ export const SnackbarProvider = ({ children }) => {
 
       <Snackbar
         onClick={onClick}
-        // open={open}
-        open
+        open={open}
         autoHideDuration={autoHideDuration}
         onClose={hide}
-        TransitionComponent={Slide}
+        TransitionComponent={slideInDirection === 'left' ? TransitionLeft : TransitionUp}
         anchorOrigin={alertAnchorOrigin}
       >
         <SnackbarContent
