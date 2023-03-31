@@ -85,6 +85,7 @@ export default function ConfirmationButton(props: ConfirmationButtonProps) {
       </Button>
 
       <Dialog
+        hideXIcon
         {...props.dialogProps}
         open={openDialog}
         onClose={closeDialog}

@@ -33,6 +33,7 @@ const defaultArgs: DialogProps = {
       </Button>
     </>
   ),
+  hideXIcon: false,
 }
 
 export default {

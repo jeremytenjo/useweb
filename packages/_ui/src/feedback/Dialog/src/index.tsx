@@ -16,6 +16,7 @@ export type DialogProps = {
   ctasSx?: MuiDialogProps['sx']
   ctas?: any
   addWrapper?: boolean
+  hideXIcon?: boolean
 }
 
 /**
@@ -42,7 +43,12 @@ export default function Dialog(props: DialogProps) {
         }}
       >
         {props.title && (
-          <DialogHeader title={props.title} onClose={props.onClose} sx={props.headerSx} />
+          <DialogHeader
+            title={props.title}
+            onClose={props.onClose}
+            sx={props.headerSx}
+            hideXIcon={props.hideXIcon}
+          />
         )}
         {props.children}
         {props.ctas && <DialogCTAs sx={props.ctasSx}>{props.ctas}</DialogCTAs>}
@@ -51,7 +57,12 @@ export default function Dialog(props: DialogProps) {
   )
 }
 
-const DialogHeader = ({ title = '', onClose, sx = {} as DialogProps['headerSx'] }) => {
+const DialogHeader = ({
+  title = '',
+  onClose,
+  sx = {} as DialogProps['headerSx'],
+  hideXIcon,
+}) => {
   return (
     <Box
       sx={{
@@ -75,17 +86,19 @@ const DialogHeader = ({ title = '', onClose, sx = {} as DialogProps['headerSx'] 
           }}
         />
 
-        <IconButton
-          name='close modal'
-          onClick={onClose}
-          sx={{
-            padding: '0',
-            width: '25px',
-            height: '25px',
-          }}
-        >
-          <IconxSmall />
-        </IconButton>
+        {!hideXIcon && (
+          <IconButton
+            name='close modal'
+            onClick={onClose}
+            sx={{
+              padding: '0',
+              width: '25px',
+              height: '25px',
+            }}
+          >
+            <IconxSmall />
+          </IconButton>
+        )}
       </Box>
     </Box>
   )
