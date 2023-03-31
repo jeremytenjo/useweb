@@ -27,6 +27,9 @@ const Child = () => {
 
   return (
     <div>
+      <br />
+      <br />
+      <br />
       <button onClick={trigger}>Show</button>
     </div>
   )

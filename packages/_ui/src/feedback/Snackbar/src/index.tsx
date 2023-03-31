@@ -5,7 +5,7 @@ import { type AlertColor } from '@mui/material/Alert'
 import { createSvgIcon } from '@mui/material'
 import Slide from '@mui/material/Slide'
 import Text from '@useweb/ui/Text'
-import Box from '@useweb/ui/Box'
+import Box, { BoxProps } from '@useweb/ui/Box'
 import IconButton from '@useweb/ui/IconButton'
 
 type Return = {
@@ -32,13 +32,18 @@ function TransitionLeft(props) {
   return <Slide {...props} direction='left' />
 }
 
-function TransitionUp(props) {
-  return <Slide {...props} direction='up' />
+function Transitionbottom(props) {
+  return <Slide {...props} direction='bottom' />
 }
 
-export const SnackbarProvider = ({ children }) => {
+type SnackbarProviderProps = {
+  children: any
+  sx?: BoxProps['sx']
+}
+
+export const SnackbarProvider = (props: SnackbarProviderProps) => {
   const defaultAutoHideDuration = 3000 as any
-  const defaultAlertAnchorOrigin = { vertical: 'bottom', horizontal: 'center' } as any
+  const defaultAlertAnchorOrigin = { vertical: 'top', horizontal: 'center' } as any
 
   const hideOnClickRef = useRef(true)
   const [open, setOpen] = useState(false)
@@ -48,7 +53,7 @@ export const SnackbarProvider = ({ children }) => {
   const [hideSeverity, sethideSeverity] = useState<ToastProps['hideSeverity']>(false)
   const [autoHideDuration, setAutoHideDuration] = useState(defaultAutoHideDuration)
   const [severity, setSeverity] = useState<ToastProps['severity']>(defaultSeverity)
-  const [slideInDirection, setslideInDirection] = useState('up')
+  const [slideInDirection, setslideInDirection] = useState('bottom')
   const [alertAnchorOrigin, setAlertAnchorOrigin] = useState<SnackbarOrigin>(
     defaultAlertAnchorOrigin,
   )
@@ -80,7 +85,7 @@ export const SnackbarProvider = ({ children }) => {
       setslideInDirection('left')
     } else {
       setAlertAnchorOrigin(anchorOrigin)
-      setslideInDirection('up')
+      setslideInDirection('bottom')
     }
 
     disableAutoHide && setAutoHideDuration(null)
@@ -105,15 +110,20 @@ export const SnackbarProvider = ({ children }) => {
         hide,
       }}
     >
-      {children}
+      {props.children}
 
       <Snackbar
         onClick={onClick}
         open={open}
         autoHideDuration={autoHideDuration}
         onClose={hide}
-        TransitionComponent={slideInDirection === 'left' ? TransitionLeft : TransitionUp}
+        TransitionComponent={
+          slideInDirection === 'left' ? TransitionLeft : Transitionbottom
+        }
         anchorOrigin={alertAnchorOrigin}
+        sx={{
+          ...(props.sx || {}),
+        }}
       >
         <SnackbarContent
           message={
