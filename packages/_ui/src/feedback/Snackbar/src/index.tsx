@@ -181,7 +181,7 @@ export const Toast = (props: ToastProps) => {
         <Box
           data-id='Toast_icon'
           sx={{
-            width: '16px',
+            width: '18px',
             height: '16px',
             overflow: 'hidden',
             ...(!isSimple && {
