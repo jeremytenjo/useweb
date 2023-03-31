@@ -44,6 +44,7 @@ export const SnackbarContentComponent = {
       <SnackbarContent
         title='Successfully saved!'
         message='Anyone with a link can now view this file.'
+        severity='success'
         ctas={[
           {
             component: <Button name='undo'>Accept</Button>,
