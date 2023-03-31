@@ -98,8 +98,8 @@ export const SnackbarProvider = ({ children }) => {
         TransitionComponent={Slide}
         anchorOrigin={alertAnchorOrigin}
         sx={{
-          width: '100%',
-          maxWidth: '312px',
+          width: ['100%', , '312px'],
+          px: '15px',
         }}
       >
         <SnackbarContent
