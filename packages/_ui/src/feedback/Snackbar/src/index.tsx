@@ -102,10 +102,6 @@ export const SnackbarProvider = ({ children }) => {
         onClose={hide}
         TransitionComponent={Slide}
         anchorOrigin={alertAnchorOrigin}
-        sx={{
-          width: ['100%', , '312px'],
-          px: '15px',
-        }}
       >
         <SnackbarContent
           message={
