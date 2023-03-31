@@ -1,6 +1,6 @@
 import React from 'react'
 
-import useSnackbar, { SnackbarProvider } from '../src'
+import useSnackbar, { SnackbarProvider, SnackbarContent } from '../src'
 
 export default {
   title: 'Feedback/Snackbar',
@@ -34,6 +34,12 @@ export const Example = {
         <Child />
       </Provider>
     )
+  },
+}
+
+export const SnackbarContentComponent = {
+  render: () => {
+    return <SnackbarContent />
   },
 }
 // const variantArgs: SnackbarProps = {

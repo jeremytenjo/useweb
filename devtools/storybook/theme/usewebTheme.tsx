@@ -1,5 +1,9 @@
 import React from 'react'
 import { ThemeProvider, createTheme } from '@useweb/ui-theme'
+// https://nextjs.org/docs/basic-features/font-optimization
+import { Inter } from '@next/font/google'
+
+export const interFont = Inter({ subsets: ['latin'] })
 
 import colors from './tokens/colors'
 import { variants as typography } from './tokens/typography/typography'
@@ -15,7 +19,6 @@ const ButtonDefaults = {
       fontWeight: 'bold',
       width: '100%',
       textTransform: 'none' as const,
-      fontFamily: 'PoppinsRegular',
       color: '#008837',
       backgroundColor: '#D2FFE4',
       boxShadow: 'none',
@@ -37,7 +40,6 @@ const TextFieldDefaults = {
       fontWeight: 'bold',
       width: '100%',
       textTransform: 'none' as const,
-      fontFamily: 'PoppinsRegular',
       color: 'black.main',
       backgroundColor: 'white',
       '&:hover': {
@@ -53,6 +55,12 @@ const theme = createTheme({
   components: {
     Button: ButtonDefaults,
     TextField: TextFieldDefaults,
+    CssBaseline: {
+      styleOverrides: `
+      html {
+        font-family: ${interFont.style.fontFamily};
+      `,
+    },
   },
 })
 

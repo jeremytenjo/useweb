@@ -2,6 +2,8 @@ import React, { useState, createContext, useContext, useRef } from 'react'
 import Snackbar, { type SnackbarOrigin } from '@mui/material/Snackbar'
 import Alert, { type AlertColor } from '@mui/material/Alert'
 import Slide from '@mui/material/Slide'
+import Text from '@useweb/ui/Text'
+import Box from '@useweb/ui/Box'
 
 type Return = {
   show: (props: ShowProps) => any
@@ -98,6 +100,37 @@ export const SnackbarProvider = ({ children }) => {
         </Alert>
       </Snackbar>
     </SnackbarContext.Provider>
+  )
+}
+
+export const SnackbarContent = () => {
+  return (
+    <Box
+      sx={{
+        display: 'flex',
+      }}
+    >
+      <Box data-id='SnackbarContent_content' sx={{}}>
+        <Text
+          text={`Title`}
+          tag='p'
+          sx={{
+            color: 'black.main',
+            fontSize: '14px',
+            fontWeight: '500',
+          }}
+        />
+        <Text
+          text={`message`}
+          tag='p'
+          sx={{
+            color: 'grey.dark',
+            fontSize: '14px',
+            fontWeight: '400',
+          }}
+        />
+      </Box>
+    </Box>
   )
 }
 
