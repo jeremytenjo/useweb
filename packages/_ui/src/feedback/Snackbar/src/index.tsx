@@ -122,6 +122,8 @@ export const SnackbarProvider = (props: SnackbarProviderProps) => {
         }
         anchorOrigin={alertAnchorOrigin}
         sx={{
+          left: '20px',
+          right: '20px',
           ...(props.sx || {}),
         }}
       >

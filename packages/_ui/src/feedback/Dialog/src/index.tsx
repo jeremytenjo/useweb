@@ -38,7 +38,6 @@ export default function Dialog(props: DialogProps) {
           borderStyle: 'solid',
           borderColor: 'grey.med',
           borderRadius: '8px',
-          minWidth: '300px',
           ...(props.wrapperSx || {}),
         }}
       >
