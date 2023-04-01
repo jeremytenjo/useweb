@@ -23,7 +23,9 @@ export type ConfirmationButtonProps = {
   errorMessage?: string
   onAccept?: (result) => void
   onCancel?: () => void
-  cancelButtonProps?: ButtonProps
+  cancelButtonProps?: Partial<ButtonProps> & {
+    cancelText?: string
+  }
 }
 
 /**
@@ -72,7 +74,8 @@ export default function ConfirmationButton(props: ConfirmationButtonProps) {
   const acceptButtonVariant = 'severe' as any
   const triggerButtonVariant = 'severe' as any
   const cancelButtonVariant = 'white' as any
-  const { acceptText, loadingText, ...acceptButtonProps } = props.acceptButtonProps
+  const { acceptText, loadingText, ...acceptButtonProps } = props.acceptButtonProps || {}
+  const { cancelText, ...cancelButtonProps } = props.cancelButtonProps || {}
 
   return (
     <>
@@ -97,13 +100,13 @@ export default function ConfirmationButton(props: ConfirmationButtonProps) {
               }}
               name='cancel'
               variant={cancelButtonVariant}
-              {...props.cancelButtonProps}
+              {...cancelButtonProps}
               onClick={() => {
                 closeDialog()
                 props.onCancel && props.onCancel()
               }}
             >
-              Cancel
+              {cancelText || 'Cancel'}
             </Button>
 
             <Button
