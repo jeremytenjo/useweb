@@ -57,7 +57,7 @@ export default function NavLink(defaultProps: NavLinkProps) {
           text={props.label}
           sx={{
             color: isActive ? 'primary.dark' : 'grey.dark',
-            fontWeight: 600,
+            fontWeight: 500,
             fontSize: '14px',
             lineHeight: '16.94318199157715px',
             textAlign: 'left',
