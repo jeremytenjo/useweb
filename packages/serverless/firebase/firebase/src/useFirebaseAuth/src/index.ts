@@ -393,10 +393,17 @@ export function useUsers<UserSchema extends object>(props: UseUserProps = {}) {
       return cachedUser
     }
 
+    // user not in cache 
     const firestoreUser = await getUserFromFirestore<UserSchema>({
       uid: props.uid,
       errorMessage: `Couldn't find other user in conversation with id ${props.uid}`,
     }) 
+
+    if (firestoreUser) {
+      addUser({
+        user: firestoreUser,
+      })
+    }
 
     return firestoreUser
   }
