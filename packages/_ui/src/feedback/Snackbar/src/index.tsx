@@ -42,7 +42,7 @@ type SnackbarProviderProps = {
 }
 
 export const SnackbarProvider = (props: SnackbarProviderProps) => {
-  const defaultAutoHideDuration = 3000 as any
+  const defaultAutoHideDuration = 4000 as any
   const defaultAlertAnchorOrigin = { vertical: 'top', horizontal: 'center' } as any
 
   const hideOnClickRef = useRef(true)
