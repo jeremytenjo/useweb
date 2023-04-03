@@ -10,15 +10,8 @@ const Template = () => {
   return (
     <>
       <div>
-        Skeleton
-        <Skeleton loading circle>
-          <p
-            style={{
-              width: '200px',
-            }}
-          >
-            hello
-          </p>
+        <Skeleton loading>
+          <p>hello</p>
         </Skeleton>
       </div>
     </>
