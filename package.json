@@ -43,7 +43,7 @@
     "@mui/material": "5.10.1",
     "@mui/system": "5.10.1",
     "@mui/x-date-pickers": "6.0.4",
-    "@next/font": "13.2.4",
+    "@next/font": "13.1.1",
     "@storybook/addon-actions": "7.0.0-beta.27",
     "@storybook/addon-essentials": "7.0.0-beta.27",
     "@storybook/addon-interactions": "7.0.0-beta.27",

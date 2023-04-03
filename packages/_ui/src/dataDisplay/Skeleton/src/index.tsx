@@ -9,11 +9,11 @@ import {
 export type SkeletonProps = {
   loading: boolean | undefined
   children: any
-  skeleton?: SkeletonRawProps & { sx?: BoxProps['sx'] }
   'data-id'?: string
   hideWhenLoading?: boolean
+  wrapperSx?: BoxProps['sx']
   sx?: BoxProps['sx']
-}
+} & SkeletonRawProps
 
 export default function Skeleton(props: SkeletonProps) {
   if (props.loading && props.hideWhenLoading) {
@@ -25,14 +25,14 @@ export default function Skeleton(props: SkeletonProps) {
       <Box
         data-id={props['data-id'] || 'Skeleton'}
         sx={{
-          ...(!props?.skeleton?.circle ? { width: '100%' } : {}),
-          ...(props.sx || {}),
+          ...(!props?.circle ? { width: '100%' } : {}),
+          ...(props.wrapperSx || {}),
           '& span': {
-            ...(props?.skeleton?.sx || ({} as any)),
+            ...(props?.sx || ({} as any)),
           },
         }}
       >
-        <SkeletonRaw {...(props.skeleton || {})} />
+        <SkeletonRaw {...(props || {})} />
       </Box>
     )
   }

@@ -1,15 +1,15 @@
 import React from 'react'
 
-import BoxWithSkeleton from '../src/index'
+import Skeleton from '../src/index'
 
 export default {
-  title: 'Data Display/BoxWithSkeleton',
+  title: 'Data Display/Skeleton',
 }
 
 const Template = () => {
   return (
     <>
-      <BoxWithSkeleton loading>asdfasdf</BoxWithSkeleton>
+      <Skeleton loading>asdfasdf</Skeleton>
     </>
   )
 }
