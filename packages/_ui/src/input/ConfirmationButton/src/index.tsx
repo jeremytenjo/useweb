@@ -110,13 +110,14 @@ export default function ConfirmationButton(props: ConfirmationButtonProps) {
             </Button>
 
             <Button
-              sx={{
-                width: 'fit-content',
-              }}
               name='accept'
-              disabled={fn.loading}
               variant={acceptButtonVariant}
               {...acceptButtonProps}
+              sx={{
+                width: 'fit-content',
+                ...(props.acceptButtonProps?.sx || {}),
+                pointerEvents: fn.loading ? 'none' : 'auto',
+              }}
               onClick={() => {
                 fn.exec()
               }}
