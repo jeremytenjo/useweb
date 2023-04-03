@@ -9,7 +9,18 @@ export default {
 const Template = () => {
   return (
     <>
-      <Skeleton loading>asdfasdf</Skeleton>
+      <div>
+        Skeleton
+        <Skeleton loading circle>
+          <p
+            style={{
+              width: '200px',
+            }}
+          >
+            hello
+          </p>
+        </Skeleton>
+      </div>
     </>
   )
 }
