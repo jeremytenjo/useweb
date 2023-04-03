@@ -120,6 +120,7 @@ declare module '@mui/material/Button' {
     light: true
     severe: true
     black: true
+    white: true
   }
 }
 

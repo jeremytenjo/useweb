@@ -1,10 +1,14 @@
 import React from 'react'
 import Box, { BoxProps } from '@useweb/ui/Box'
 import Text from '@useweb/ui/Text'
+import Button from '@useweb/ui/Button'
 import date, { DateReturn } from '@useweb/date'
 import { AdapterDayjs } from '@mui/x-date-pickers/AdapterDayjs'
 import { LocalizationProvider as MuiLocalizationProvider } from '@mui/x-date-pickers/LocalizationProvider'
-import { MobileDatePicker as MuiDatePicker } from '@mui/x-date-pickers/MobileDatePicker'
+import {
+  MobileDatePicker as MuiDatePicker,
+  MobileDatePickerProps as MuiMobileDatePickerProps,
+} from '@mui/x-date-pickers/MobileDatePicker'
 import { useComponentUiTheme } from '@useweb/ui-theme'
 import { useFormContext, type RegisterOptions } from 'react-hook-form'
 
@@ -100,6 +104,10 @@ export default function DatePicker(defaultProps: DatePickerProps) {
       {/* Date Picker */}
       <MuiDatePicker
         {...muiDatePickerProps}
+        slots={{
+          actionBar: ActionBar,
+          ...muiDatePickerProps.slots,
+        }}
         value={value ? date(value) : defaultValue}
         onChange={handleOnChange}
       />
@@ -125,5 +133,44 @@ export const UiLocalizationProvider = (props: { children: any }) => {
     <MuiLocalizationProvider dateAdapter={AdapterDayjs}>
       {props.children}
     </MuiLocalizationProvider>
+  )
+}
+
+const acceptButtonVariant = 'black' as any
+const cancelButtonVariant = 'white' as any
+
+const ActionBar = (
+  props: MuiMobileDatePickerProps<any>['slots']['actionBar']['defaultProps'],
+) => {
+  return (
+    <Box
+      sx={{
+        width: '100%',
+        gridColumn: '1/4',
+        gridRow: '3',
+        display: 'grid',
+        gridTemplateColumns: '1fr 1fr',
+        gap: '8px',
+        p: '8px',
+      }}
+    >
+      <Button
+        variant={acceptButtonVariant}
+        name='DatePickerOkButton'
+        onClick={props.onAccept}
+        sx={{}}
+      >
+        OK
+      </Button>
+
+      <Button
+        variant={cancelButtonVariant}
+        name='DatePickerCancelButton'
+        onClick={props.onCancel}
+        sx={{}}
+      >
+        Cancel
+      </Button>
+    </Box>
   )
 }
