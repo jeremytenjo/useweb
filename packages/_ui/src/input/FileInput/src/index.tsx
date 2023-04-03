@@ -53,7 +53,7 @@ export default function FileInput(defaultProps: FileInputProps) {
       <Button
         data-id='FileInput'
         component='label'
-        variant='contained'
+        variant='white'
         sx={{
           width: 'fit-content',
           whiteSpace: 'nowrap',
