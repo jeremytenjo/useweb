@@ -168,7 +168,7 @@ export default function useFirebaseAuth<
     if (authStore.user) {
       authStore.setWasUserSignedIn(false)
       localStorage.setItem(wasUserSignedInKey, 'false')
-      authStore.setUser(false)
+      authStore.setUser(undefined)
       await signOutFromFirebase(auth)
       onSignOut()
     }
