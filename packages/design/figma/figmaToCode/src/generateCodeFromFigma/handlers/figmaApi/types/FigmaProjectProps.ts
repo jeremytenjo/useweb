@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-unused-vars */
 import type FigmaNodeProps from '../../../data/FigmaNodeProps.js'
 
 export default interface FigmaProjectProps {
