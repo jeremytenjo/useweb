@@ -50,7 +50,7 @@ export default function DatePicker(defaultProps: DatePickerProps) {
     errorSx,
     registerProps,
     forcedErrorMessage,
-    defaultValue = '',
+    defaultValue = new Date(),
     ...muiDatePickerProps
   } = props
 
@@ -67,7 +67,7 @@ export default function DatePicker(defaultProps: DatePickerProps) {
     onChange: () => onChange && onChange({ value: getValues(name) }),
     ...(registerProps || {}),
   })
-  const value = watch(name)
+  const value = watch(name) || defaultValue
   const error = errors[name]
   const showError = (error && Boolean(error?.message)) || forcedErrorMessage
   const errorMessage = !error?.message
@@ -108,7 +108,7 @@ export default function DatePicker(defaultProps: DatePickerProps) {
           actionBar: ActionBar,
           ...muiDatePickerProps.slots,
         }}
-        value={value ? date(value) : defaultValue}
+        value={date(value)}
         onChange={handleOnChange}
       />
 
