@@ -7,7 +7,7 @@ import { defaultProps, propTypes } from './props'
 import { Wrapper } from './styles'
 
 const DatePicker = ({ arrowColor, onSelect, color, type, yearRange, arrowName }) => {
-  const selectRef = useRef(null)
+  const selectRef = useRef<any>(null)
 
   const currentYear = new Date().getFullYear()
   const currentMonth = new Date().getMonth()
@@ -41,7 +41,7 @@ const DatePicker = ({ arrowColor, onSelect, color, type, yearRange, arrowName })
   }
 
   const handlePrev = () => {
-    const selectedItem = selectRef.current.value
+    const selectedItem = selectRef?.current?.value
     const selectedItemIndex = data.findIndex((item) => item === selectedItem) - 1
     const prevItem = data[selectedItemIndex]
     const returnItem = prevItem || data[data.length - 1]

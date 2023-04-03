@@ -46,7 +46,7 @@ export default function DatePicker(defaultProps: DatePickerProps) {
     errorSx,
     registerProps,
     forcedErrorMessage,
-    defaultValue = new Date(),
+    defaultValue,
     ...muiDatePickerProps
   } = props
 
@@ -100,7 +100,7 @@ export default function DatePicker(defaultProps: DatePickerProps) {
       {/* Date Picker */}
       <MuiDatePicker
         {...muiDatePickerProps}
-        value={value ? date(value) : date(defaultValue)}
+        value={value ? date(value) : undefined}
         onChange={handleOnChange}
       />
 

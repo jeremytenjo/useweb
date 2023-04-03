@@ -13,6 +13,7 @@ const ButtonDefaults = {
   defaultProps: {
     variant: 'contained',
     name: 'default name',
+    size: 'small',
   },
   styleOverrides: {
     root: {
