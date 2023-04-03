@@ -50,7 +50,16 @@ export const Default = {
 //  name: 'World',
 // }
 
-// export const Variant = {
-//  ...Default,
-//  args: variantArgs
-// }
+export const Empty = {
+  render: () => {
+    return (
+      <Form
+        onSubmit={(formValues) => {
+          console.log(formValues)
+        }}
+      >
+        <DatePicker name='datep' />
+      </Form>
+    )
+  },
+}
