@@ -155,21 +155,21 @@ const ActionBar = (
       }}
     >
       <Button
-        variant={acceptButtonVariant}
-        name='DatePickerOkButton'
-        onClick={props.onAccept}
-        sx={{}}
-      >
-        OK
-      </Button>
-
-      <Button
         variant={cancelButtonVariant}
         name='DatePickerCancelButton'
         onClick={props.onCancel}
         sx={{}}
       >
         Cancel
+      </Button>
+
+      <Button
+        variant={acceptButtonVariant}
+        name='DatePickerOkButton'
+        onClick={props.onAccept}
+        sx={{}}
+      >
+        OK
       </Button>
     </Box>
   )
