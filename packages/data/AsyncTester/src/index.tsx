@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useEffect } from 'react'
 import useAsync, { type UseAsyncProps } from '@useweb/use-async'
 import FetchingUi, { type FetchingUiProps } from '@useweb/fetching-ui'
 
@@ -9,6 +9,12 @@ export default function AsyncTester<ResultProps = any, ExecProps = any>(
   props: AsyncTesterProps<ResultProps, ExecProps>,
 ) {
   const func = useAsync(props)
+
+  useEffect(() => {
+    if (func.result) {
+      console.log('result', func.result)
+    }
+  }, [func.result])
 
   return (
     <FetchingUi<ResultProps, ExecProps>
