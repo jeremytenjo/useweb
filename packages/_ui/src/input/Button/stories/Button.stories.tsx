@@ -34,6 +34,20 @@ export const Default = {
   },
 }
 
+export const Loading = {
+  render: (args) => {
+    return (
+      <Template
+        {...args}
+        loading
+        sx={{
+          width: 'fit-content',
+        }}
+      />
+    )
+  },
+}
+
 // const variantArgs: ButtonProps = {
 //  name: 'World',
 // }

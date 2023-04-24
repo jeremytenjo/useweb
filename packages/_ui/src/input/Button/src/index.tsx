@@ -1,9 +1,11 @@
 import React from 'react'
 import MuiButton, { type ButtonProps as MuiButtonProps } from '@mui/material/Button'
+import Box from '@mui/material/Box'
 
 export type ButtonProps = MuiButtonProps & {
   name: string
   component?: any
+  loading?: boolean
 }
 
 /**
@@ -15,5 +17,53 @@ export type ButtonProps = MuiButtonProps & {
  * <Button>Hello</Button>
  */
 export default function Button(props: ButtonProps) {
-  return <MuiButton {...props} />
+  const { loading, sx, ...rest } = props
+
+  return (
+    <MuiButton
+      {...rest}
+      sx={{
+        ...sx,
+        ...(loading && {
+          pointerEvents: 'none',
+        }),
+      }}
+      startIcon={rest.startIcon || loading ? <Spinner /> : undefined}
+    />
+  )
+}
+
+// https://stephanwagner.me/only-css-loading-spinner
+const Spinner = () => {
+  return (
+    <Box
+      data-id='ButtonSpinner'
+      sx={{
+        position: 'relative',
+        mr: 2,
+      }}
+    >
+      <Box
+        sx={{
+          '@keyframes spinner': {
+            to: { transform: 'rotate(360deg)' },
+          },
+          '&:before': {
+            content: "''",
+            boxSizing: 'border-box',
+            position: 'absolute',
+            top: 0,
+            bottom: 0,
+            width: '15px',
+            height: '15px',
+            m: 'auto',
+            borderRadius: '50%',
+            borderTop: '2.5px solid #fff',
+            borderRight: '2.5px solid transparent',
+            animation: 'spinner .6s linear infinite',
+          },
+        }}
+      />
+    </Box>
+  )
 }
