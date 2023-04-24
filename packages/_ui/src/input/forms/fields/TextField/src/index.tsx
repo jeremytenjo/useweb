@@ -22,7 +22,7 @@ export type TextFieldProps = {
   clearComponent?: any
   type?: string
   registerProps?: RegisterOptions
-  label?: ReactElement
+  label?: ReactElement | string
   labelWrapperSx?: BoxProps['sx']
   multine?: boolean
   forcedErrorMessage?: string
