@@ -4,7 +4,13 @@ import React from 'react'
 import Tabs, { type TabsProps } from '../src/index'
 
 const defaultArgs: TabsProps = {
-  name: 'Tabs',
+  tabs: [
+    { id: 'world', label: 'World' },
+    { id: 'ny', label: 'N.Y.' },
+    { id: 'business', label: 'Business' },
+    { id: 'arts', label: 'Arts' },
+    { id: 'science', label: 'Science' },
+  ],
 }
 
 export default {

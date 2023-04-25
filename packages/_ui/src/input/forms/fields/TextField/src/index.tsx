@@ -76,7 +76,6 @@ export default function TextField(defaultProps: TextFieldProps) {
       sx={{
         display: 'grid',
         width: 'fit-content',
-        backgroundColor: 'white.main',
         borderRadius: '9px',
 
         ...themeStyleOverrides,
