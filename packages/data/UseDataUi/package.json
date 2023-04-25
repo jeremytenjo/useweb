@@ -1,6 +1,6 @@
 {
   "name": "@useweb/use-data-ui",
-  "version": "1.5.4",
+  "version": "1.6.0",
   "main": "./build/index.js",
   "author": "Jeremy Tenjo",
   "types": "./build/types/index.d.ts",

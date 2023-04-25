@@ -1,16 +1,17 @@
 import React from 'react'
 import { type UseDataReturn } from '@useweb/use-data'
 
-type CommonProps = {
+type CommonProps<DataSchema> = {
+  asyncFunctionVariable: UseDataUiProps<DataSchema>['asyncFunctionVariable']
   exec: any
   commonProps?: object
 }
 
 export type UseDataUiComponentProps<DataSchema> = {
-  data: CommonProps & { data: DataSchema[] }
-  emptyData: CommonProps
-  loading: CommonProps
-  error: CommonProps & { error: any }
+  data: CommonProps<DataSchema> & { data: DataSchema[] }
+  emptyData: CommonProps<DataSchema>
+  loading: CommonProps<DataSchema>
+  error: CommonProps<DataSchema> & { error: any }
 }
 
 export type UseDataUiProps<DataSchema> = {
@@ -23,7 +24,8 @@ export type UseDataUiProps<DataSchema> = {
 }
 
 export default function UseDataUi<DataSchema>(props: UseDataUiProps<DataSchema>) {
-  const commonPayload: CommonProps = {
+  const commonPayload: CommonProps<DataSchema> = {
+    asyncFunctionVariable: props.asyncFunctionVariable,
     exec: props.asyncFunctionVariable?.get?.exec,
     commonProps: props.commonProps || {},
   }
