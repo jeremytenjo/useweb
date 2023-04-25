@@ -1,17 +1,19 @@
 import React from 'react'
 import { type UseDataReturn } from '@useweb/use-data'
 
-type CommonProps<DataSchema> = {
-  asyncFunctionVariable: UseDataUiProps<DataSchema>['asyncFunctionVariable']
+type CommonProps = {
   exec: any
   commonProps?: object
 }
 
 export type UseDataUiComponentProps<DataSchema> = {
-  data: CommonProps<DataSchema> & { data: DataSchema[] }
-  emptyData: CommonProps<DataSchema>
-  loading: CommonProps<DataSchema>
-  error: CommonProps<DataSchema> & { error: any }
+  data: CommonProps & {
+    data: DataSchema[]
+    asyncFunctionVariable?: UseDataUiProps<DataSchema>['asyncFunctionVariable']
+  }
+  emptyData: CommonProps
+  loading: CommonProps
+  error: CommonProps & { error: any }
 }
 
 export type UseDataUiProps<DataSchema> = {
@@ -24,8 +26,7 @@ export type UseDataUiProps<DataSchema> = {
 }
 
 export default function UseDataUi<DataSchema>(props: UseDataUiProps<DataSchema>) {
-  const commonPayload: CommonProps<DataSchema> = {
-    asyncFunctionVariable: props.asyncFunctionVariable,
+  const commonPayload: CommonProps = {
     exec: props.asyncFunctionVariable?.get?.exec,
     commonProps: props.commonProps || {},
   }
@@ -49,7 +50,13 @@ export default function UseDataUi<DataSchema>(props: UseDataUiProps<DataSchema>)
 
   // data
   if (props.asyncFunctionVariable?.get?.data) {
-    return <props.data {...commonPayload} data={props.asyncFunctionVariable?.get?.data} />
+    return (
+      <props.data
+        {...commonPayload}
+        data={props.asyncFunctionVariable?.get?.data}
+        asyncFunctionVariable={props.asyncFunctionVariable}
+      />
+    )
   }
 
   return null
