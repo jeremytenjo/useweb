@@ -19,7 +19,8 @@ export type UseDataUiComponentProps<DataSchema> = {
 export type UseDataUiProps<DataSchema> = {
   asyncFunctionVariable: UseDataReturn<DataSchema, any, any>
   data: React.ElementType<UseDataUiComponentProps<DataSchema>['data']>
-  emptyData: React.ElementType<UseDataUiComponentProps<DataSchema>['emptyData']>
+  // show data component if emptyData is not provided
+  emptyData?: React.ElementType<UseDataUiComponentProps<DataSchema>['emptyData']>
   loading: React.ElementType<UseDataUiComponentProps<DataSchema>['loading']>
   error: React.ElementType<UseDataUiComponentProps<DataSchema>['error']>
   commonProps?: object
@@ -44,12 +45,12 @@ export default function UseDataUi<DataSchema>(props: UseDataUiProps<DataSchema>)
   }
 
   // emptyData
-  if (props.asyncFunctionVariable?.get?.dataIsEmpty) {
+  if (props.asyncFunctionVariable?.get?.dataIsEmpty && props.emptyData) {
     return <props.emptyData {...commonPayload} />
   }
 
   // data
-  if (props.asyncFunctionVariable?.get?.data) {
+  if (props.asyncFunctionVariable?.get?.data || !props.emptyData) {
     return (
       <props.data
         {...commonPayload}
