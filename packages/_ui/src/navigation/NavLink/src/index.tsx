@@ -1,41 +1,38 @@
-import React from 'react';
-import { useRouter } from 'next/router';
-import Text from '@useweb/ui/Text';
-import Link, { type LinkProps } from '@useweb/ui/Link';
-import useTheme, { useComponentUiTheme } from '@useweb/ui-theme';
+import React from 'react'
+import { useRouter } from 'next/router'
+import Text from '@useweb/ui/Text'
+import Link, { type LinkProps } from '@useweb/ui/Link'
+import useTheme, { useComponentUiTheme } from '@useweb/ui-theme'
 
 export type NavLinkProps = {
-  href: string;
-  label?: string;
-  icon?: any;
-  sx?: LinkProps['sx'];
-  textSx?: LinkProps['sx'];
-  iconColorProp?: 'fill' | 'stroke';
-  exact?: boolean;
-  'data-id'?: string;
-  onClick?: () => void;
-  scroll?: boolean;
-  activeSx?: LinkProps['sx'];
-  disabled?: boolean;
-};
+  href: string
+  label?: string
+  icon?: any
+  sx?: LinkProps['sx']
+  textSx?: LinkProps['sx']
+  iconColorProp?: 'fill' | 'stroke'
+  exact?: boolean
+  'data-id'?: string
+  onClick?: () => void
+  scroll?: boolean
+  activeSx?: LinkProps['sx']
+  disabled?: boolean
+}
 
 export default function NavLink(defaultProps: NavLinkProps) {
   const { props, themeStyleOverrides } = useComponentUiTheme<NavLinkProps>({
     defaultProps,
     componentName: 'NavLink',
-  });
-  const theme = useTheme();
-  const router = useRouter();
-  const themeColors = theme.theme.palette as any;
+  })
+  const theme = useTheme()
+  const router = useRouter()
+  const themeColors = theme.theme.palette as any
 
   const isActive = getIsUrlActive({
     href: props.href,
-    pathname:
-      typeof window !== 'undefined'
-        ? window.location.pathname
-        : router.pathname,
+    pathname: typeof window !== 'undefined' ? window.location.pathname : router.pathname,
     exact: props.exact,
-  });
+  })
 
   return (
     <Link
@@ -69,32 +66,32 @@ export default function NavLink(defaultProps: NavLinkProps) {
         />
       )}
     </Link>
-  );
+  )
 }
 
 export type GetIsUrlActiveProps = {
-  href: string;
-  pathname: string;
-  exact?: boolean;
-};
+  href: string
+  pathname: string
+  exact?: boolean
+}
 
 export function getIsUrlActive(props: GetIsUrlActiveProps) {
-  const isHomeHref = props.href === '/';
-  const comparableHref = isHomeHref ? '/home' : props.href;
+  const isHomeHref = props.href === '/'
+  const comparableHref = isHomeHref ? '/home' : props.href
 
-  let isActive = false;
+  let isActive = false
 
   if (!isHomeHref) {
     if (props.exact) {
-      isActive = props.pathname === comparableHref;
+      isActive = props.pathname === comparableHref
     } else {
-      isActive = props.pathname.includes(comparableHref);
+      isActive = props.pathname.includes(comparableHref)
     }
   }
 
   if (props.href === '/' && props.pathname === '/') {
-    isActive = true;
+    isActive = true
   }
 
-  return isActive;
+  return isActive
 }

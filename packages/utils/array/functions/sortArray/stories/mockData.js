@@ -118,4 +118,4 @@ export default [
       "When Cecilia's abusive ex takes his own life and leaves her his fortune, she suspects his death was a hoax. As a series of coincidences turn lethal, Cecilia works to prove that she is being hunted by someone nobody can see.",
     release_date: '2020-02-26',
   },
-];
+]

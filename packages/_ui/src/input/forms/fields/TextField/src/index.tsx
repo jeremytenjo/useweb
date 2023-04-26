@@ -1,48 +1,46 @@
-import React, { type ReactElement, useRef, useState } from 'react';
-import Box, { type BoxProps } from '@mui/material/Box';
-import IconButton from '@mui/material/IconButton';
-import { useFormContext, type RegisterOptions } from 'react-hook-form';
-import { useComponentUiTheme } from '@useweb/ui-theme';
+import React, { type ReactElement, useRef, useState } from 'react'
+import Box, { type BoxProps } from '@mui/material/Box'
+import IconButton from '@mui/material/IconButton'
+import { useFormContext, type RegisterOptions } from 'react-hook-form'
+import { useComponentUiTheme } from '@useweb/ui-theme'
 
-import Text from '../../../../../dataDisplay/Text/src';
+import Text from '../../../../../dataDisplay/Text/src'
 
 export type TextFieldProps = {
-  name: string;
-  placeholder?: string;
-  sx?: BoxProps['sx'];
-  innerSx?: BoxProps['sx'];
-  errorSx?: BoxProps['sx'];
-  id?: string;
-  inputProps?:
-    | React.HTMLProps<HTMLInputElement>
-    | React.HTMLProps<HTMLTextAreaElement>;
-  required?: string;
-  onChange?: (newValue: { value: string | number }) => any;
-  onInputClear?: () => any;
-  LeftIcon?: any;
-  resetIcon?: any;
-  clearComponent?: any;
-  type?: string;
-  registerProps?: RegisterOptions;
-  label?: ReactElement | string;
-  labelWrapperSx?: BoxProps['sx'];
-  multine?: boolean;
-  forcedErrorMessage?: string;
-  hideClearComponent?: boolean;
-};
+  name: string
+  placeholder?: string
+  sx?: BoxProps['sx']
+  innerSx?: BoxProps['sx']
+  errorSx?: BoxProps['sx']
+  id?: string
+  inputProps?: React.HTMLProps<HTMLInputElement> | React.HTMLProps<HTMLTextAreaElement>
+  required?: string
+  onChange?: (newValue: { value: string | number }) => any
+  onInputClear?: () => any
+  LeftIcon?: any
+  resetIcon?: any
+  clearComponent?: any
+  type?: string
+  registerProps?: RegisterOptions
+  label?: ReactElement | string
+  labelWrapperSx?: BoxProps['sx']
+  multine?: boolean
+  forcedErrorMessage?: string
+  hideClearComponent?: boolean
+}
 
 /**
  * @example
  * <TextField name='recipeQuery' placeholder='Search recipe' />
  */
 export default function TextField(defaultProps: TextFieldProps) {
-  const inputRef = useRef<any>(null);
-  const [showToggle, setShowToggle] = useState(false);
+  const inputRef = useRef<any>(null)
+  const [showToggle, setShowToggle] = useState(false)
 
   const { props, themeStyleOverrides } = useComponentUiTheme<TextFieldProps>({
     defaultProps,
     componentName: 'TextField',
-  });
+  })
 
   const {
     register,
@@ -50,29 +48,27 @@ export default function TextField(defaultProps: TextFieldProps) {
     setValue,
     formState: { errors = {} },
     getValues,
-  } = useFormContext();
+  } = useFormContext()
   const { ref, ...restRegister } = register(props.name, {
     required: props.required,
-    onChange: () =>
-      props.onChange && props.onChange({ value: getValues(props.name) }),
+    onChange: () => props.onChange && props.onChange({ value: getValues(props.name) }),
     ...(props.registerProps || {}),
-  });
-  const value = watch(props.name);
-  const error = errors[props.name];
-  const showError =
-    (error && Boolean(error?.message)) || props.forcedErrorMessage;
+  })
+  const value = watch(props.name)
+  const error = errors[props.name]
+  const showError = (error && Boolean(error?.message)) || props.forcedErrorMessage
   const errorMessage = !error?.message
     ? props.forcedErrorMessage
     : error?.message instanceof Error
     ? String(error?.message).replace(/"/g, '')
-    : JSON.stringify(error?.message).replace(/"/g, '');
+    : JSON.stringify(error?.message).replace(/"/g, '')
 
   const clearInput = () => {
-    setValue(props.name, '', { shouldValidate: true });
-    inputRef.current && inputRef.current.focus();
-    props?.onChange && props.onChange({ value: '' });
-    props?.onInputClear && props.onInputClear();
-  };
+    setValue(props.name, '', { shouldValidate: true })
+    inputRef.current && inputRef.current.focus()
+    props?.onChange && props.onChange({ value: '' })
+    props?.onInputClear && props.onInputClear()
+  }
 
   return (
     <Box
@@ -88,8 +84,8 @@ export default function TextField(defaultProps: TextFieldProps) {
     >
       {props.label && (
         <Box
-          data-id="useweb_TextField_label"
-          className="useweb_TextField_label"
+          data-id='useweb_TextField_label'
+          className='useweb_TextField_label'
           sx={{ mb: '10px', ...(props.labelWrapperSx || {}) }}
         >
           {props.label}
@@ -141,16 +137,10 @@ export default function TextField(defaultProps: TextFieldProps) {
           placeholder={props.placeholder || props.name}
           {...restRegister}
           ref={(e) => {
-            ref(e);
-            inputRef.current = e;
+            ref(e)
+            inputRef.current = e
           }}
-          type={
-            props.type !== 'password'
-              ? props.type
-              : showToggle
-              ? 'text'
-              : 'password'
-          }
+          type={props.type !== 'password' ? props.type : showToggle ? 'text' : 'password'}
           sx={{
             outline: 'none',
             border: 'none',
@@ -189,13 +179,13 @@ export default function TextField(defaultProps: TextFieldProps) {
             >
               {props.resetIcon || (
                 <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  width="18"
-                  height="18"
-                  viewBox="0 0 24 24"
+                  xmlns='http://www.w3.org/2000/svg'
+                  width='18'
+                  height='18'
+                  viewBox='0 0 24 24'
                 >
-                  <path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"></path>
-                  <path d="M0 0h24v24H0z" fill="none"></path>
+                  <path d='M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z'></path>
+                  <path d='M0 0h24v24H0z' fill='none'></path>
                 </svg>
               )}
             </IconButton>
@@ -205,10 +195,10 @@ export default function TextField(defaultProps: TextFieldProps) {
         {props.type === 'password' && Boolean(value) && (
           <Text
             onClick={() => {
-              setShowToggle((s) => !s);
+              setShowToggle((s) => !s)
             }}
             text={showToggle ? 'Hide' : 'Show'}
-            className="textfield_toggle_button"
+            className='textfield_toggle_button'
             sx={{
               fontWeight: '500',
               cursor: 'pointer',
@@ -231,5 +221,5 @@ export default function TextField(defaultProps: TextFieldProps) {
         />
       )}
     </Box>
-  );
+  )
 }

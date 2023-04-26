@@ -1,25 +1,23 @@
-import React from 'react';
-import MuiDialog, {
-  type DialogProps as MuiDialogProps,
-} from '@mui/material/Dialog';
-import Box from '@mui/material/Box';
-import Text from '@useweb/ui/Text';
-import IconButton from '@useweb/ui/IconButton';
-import { createSvgIcon } from '@mui/material';
+import React from 'react'
+import MuiDialog, { type DialogProps as MuiDialogProps } from '@mui/material/Dialog'
+import Box from '@mui/material/Box'
+import Text from '@useweb/ui/Text'
+import IconButton from '@useweb/ui/IconButton'
+import { createSvgIcon } from '@mui/material'
 
 export type DialogProps = {
-  open: MuiDialogProps['open'];
-  onClose: MuiDialogProps['onClose'];
-  children: MuiDialogProps['children'];
-  muiDialogProps?: Omit<MuiDialogProps, 'open' | 'onClose'>;
-  wrapperSx?: MuiDialogProps['sx'];
-  title?: string;
-  headerSx?: MuiDialogProps['sx'];
-  ctasSx?: MuiDialogProps['sx'];
-  ctas?: any;
-  addWrapper?: boolean;
-  hideXIcon?: boolean;
-};
+  open: MuiDialogProps['open']
+  onClose: MuiDialogProps['onClose']
+  children: MuiDialogProps['children']
+  muiDialogProps?: Omit<MuiDialogProps, 'open' | 'onClose'>
+  wrapperSx?: MuiDialogProps['sx']
+  title?: string
+  headerSx?: MuiDialogProps['sx']
+  ctasSx?: MuiDialogProps['sx']
+  ctas?: any
+  addWrapper?: boolean
+  hideXIcon?: boolean
+}
 
 /**
  * [API](https://mui.com/material-ui/api/Dialog/)
@@ -31,13 +29,9 @@ export type DialogProps = {
  */
 export default function Dialog(props: DialogProps) {
   return (
-    <MuiDialog
-      {...props.muiDialogProps}
-      open={props.open}
-      onClose={props.onClose}
-    >
+    <MuiDialog {...props.muiDialogProps} open={props.open} onClose={props.onClose}>
       <Box
-        className="dialog_wrapper"
+        className='dialog_wrapper'
         sx={{
           p: '15px',
           borderWidth: '1px',
@@ -59,7 +53,7 @@ export default function Dialog(props: DialogProps) {
         {props.ctas && <DialogCTAs sx={props.ctasSx}>{props.ctas}</DialogCTAs>}
       </Box>
     </MuiDialog>
-  );
+  )
 }
 
 const DialogHeader = ({
@@ -74,7 +68,7 @@ const DialogHeader = ({
         mb: '10px',
         ...sx,
       }}
-      className="dialog_header"
+      className='dialog_header'
     >
       <Box
         sx={{
@@ -93,7 +87,7 @@ const DialogHeader = ({
 
         {!hideXIcon && (
           <IconButton
-            name="close modal"
+            name='close modal'
             onClick={onClose}
             sx={{
               padding: '0',
@@ -106,13 +100,13 @@ const DialogHeader = ({
         )}
       </Box>
     </Box>
-  );
-};
+  )
+}
 
 const DialogCTAs = ({ children, sx = {} as DialogProps['headerSx'] }) => {
   return (
     <Box
-      className="dialog_ctas"
+      className='dialog_ctas'
       sx={{
         display: 'flex',
         justifyContent: 'flex-end',
@@ -128,18 +122,13 @@ const DialogCTAs = ({ children, sx = {} as DialogProps['headerSx'] }) => {
     >
       {children}
     </Box>
-  );
-};
+  )
+}
 
 const IconxSmall = createSvgIcon(
-  <svg
-    xmlns="http://www.w3.org/2000/svg"
-    width="24"
-    height="24"
-    viewBox="0 0 24 24"
-  >
-    <path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"></path>
-    <path d="M0 0h24v24H0z" fill="none"></path>
+  <svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'>
+    <path d='M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z'></path>
+    <path d='M0 0h24v24H0z' fill='none'></path>
   </svg>,
-  'Xsmall'
-);
+  'Xsmall',
+)

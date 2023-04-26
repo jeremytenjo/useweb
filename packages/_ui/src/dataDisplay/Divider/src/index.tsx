@@ -1,9 +1,7 @@
-import React from 'react';
-import MuiDivider, {
-  type DividerProps as MuiDividerProps,
-} from '@mui/material/Divider';
+import React from 'react'
+import MuiDivider, { type DividerProps as MuiDividerProps } from '@mui/material/Divider'
 
-export type DividerProps = MuiDividerProps;
+export type DividerProps = MuiDividerProps
 
 /**
  * [API](https://mui.com/material-ui/api/divider/)
@@ -22,5 +20,5 @@ export default function Divider(props: DividerProps) {
         ...(props.sx || {}),
       }}
     />
-  );
+  )
 }

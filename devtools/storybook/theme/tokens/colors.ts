@@ -16,9 +16,9 @@ const colors: any = {
   error: {
     main: '#d93025',
   },
-};
+}
 
-colors.themeColor = colors.black.main;
-colors.backgroundColor = colors.white.main;
+colors.themeColor = colors.black.main
+colors.backgroundColor = colors.white.main
 
-export default colors;
+export default colors
