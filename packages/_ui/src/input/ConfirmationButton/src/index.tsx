@@ -1,32 +1,32 @@
-import React, { useState } from 'react'
-import Button, { type ButtonProps } from '@mui/material/Button'
-import Dialog, { type DialogProps } from '@useweb/ui/Dialog'
-import ErrorMessage from '@useweb/ui/ErrorMessage'
-import Text from '@useweb/ui/Text'
-import useAsync, { type UseAsyncProps } from '@useweb/use-async'
+import React, { useState } from 'react';
+import Button, { type ButtonProps } from '@mui/material/Button';
+import Dialog, { type DialogProps } from '@useweb/ui/Dialog';
+import ErrorMessage from '@useweb/ui/ErrorMessage';
+import Text from '@useweb/ui/Text';
+import useAsync, { type UseAsyncProps } from '@useweb/use-async';
 
 export type ConfirmationButtonProps = {
   triggerButtonProps: Omit<ButtonProps, 'children'> & {
-    label: string
-  }
+    label: string;
+  };
   dialogProps: Omit<DialogProps, 'open' | 'onClose' | 'children'> & {
-    title: string
-    children?: any
-  }
-  message?: string
-  messageSx?: ButtonProps['sx']
-  fn: UseAsyncProps
+    title: string;
+    children?: any;
+  };
+  message?: string;
+  messageSx?: ButtonProps['sx'];
+  fn: UseAsyncProps;
   acceptButtonProps: Partial<ButtonProps> & {
-    acceptText: string
-    loadingText: string
-  }
-  errorMessage?: string
-  onAccept?: (result) => void
-  onCancel?: () => void
+    acceptText: string;
+    loadingText: string;
+  };
+  errorMessage?: string;
+  onAccept?: (result) => void;
+  onCancel?: () => void;
   cancelButtonProps?: Partial<ButtonProps> & {
-    cancelText?: string
-  }
-}
+    cancelText?: string;
+  };
+};
 
 /**
  *
@@ -55,27 +55,28 @@ export type ConfirmationButtonProps = {
     />
  */
 export default function ConfirmationButton(props: ConfirmationButtonProps) {
-  const [openDialog, setOpenDialog] = useState(false)
+  const [openDialog, setOpenDialog] = useState(false);
   const fn = useAsync({
     ...props.fn,
     onResult(result) {
-      props.onAccept && props.onAccept(result)
-      closeDialog()
+      props.onAccept && props.onAccept(result);
+      closeDialog();
     },
-  })
+  });
 
   const openDialogTrigger = () => {
-    setOpenDialog(true)
-  }
+    setOpenDialog(true);
+  };
 
   const closeDialog = () => {
-    setOpenDialog(false)
-  }
-  const acceptButtonVariant = 'severe' as any
-  const triggerButtonVariant = 'severe' as any
-  const cancelButtonVariant = 'white' as any
-  const { acceptText, loadingText, ...acceptButtonProps } = props.acceptButtonProps || {}
-  const { cancelText, ...cancelButtonProps } = props.cancelButtonProps || {}
+    setOpenDialog(false);
+  };
+  const acceptButtonVariant = 'severe' as any;
+  const triggerButtonVariant = 'severe' as any;
+  const cancelButtonVariant = 'white' as any;
+  const { acceptText, loadingText, ...acceptButtonProps } =
+    props.acceptButtonProps || {};
+  const { cancelText, ...cancelButtonProps } = props.cancelButtonProps || {};
 
   return (
     <>
@@ -98,19 +99,19 @@ export default function ConfirmationButton(props: ConfirmationButtonProps) {
               sx={{
                 width: 'fit-content',
               }}
-              name='cancel'
+              name="cancel"
               variant={cancelButtonVariant}
               {...cancelButtonProps}
               onClick={() => {
-                closeDialog()
-                props.onCancel && props.onCancel()
+                closeDialog();
+                props.onCancel && props.onCancel();
               }}
             >
               {cancelText || 'Cancel'}
             </Button>
 
             <Button
-              name='accept'
+              name="accept"
               variant={acceptButtonVariant}
               {...acceptButtonProps}
               sx={{
@@ -119,7 +120,7 @@ export default function ConfirmationButton(props: ConfirmationButtonProps) {
                 pointerEvents: fn.loading ? 'none' : 'auto',
               }}
               onClick={() => {
-                fn.exec()
+                fn.exec();
               }}
             >
               {fn.loading ? loadingText : acceptText}
@@ -130,16 +131,17 @@ export default function ConfirmationButton(props: ConfirmationButtonProps) {
         {props.message ? (
           <Text
             text={props.message}
-            tag='p'
+            tag="p"
             sx={{
               ...(props.messageSx || {
                 fontSize: '14px',
-                color: 'grey.dark',
+                color: 'gray.dark',
               }),
             }}
           />
         ) : (
-          props.dialogProps.children || 'Missing message or dialogProps.children'
+          props.dialogProps.children ||
+          'Missing message or dialogProps.children'
         )}
         <ErrorMessage
           sx={{
@@ -150,5 +152,5 @@ export default function ConfirmationButton(props: ConfirmationButtonProps) {
         />
       </Dialog>
     </>
-  )
+  );
 }

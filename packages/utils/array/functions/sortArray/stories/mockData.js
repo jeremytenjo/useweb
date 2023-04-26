@@ -67,16 +67,16 @@ export default [
     release_date: '2020-02-19',
   },
   {
-    title: 'Greyhound',
+    title: 'grayhound',
     time: '11pm Jul. 11th',
     seeds: 5347,
     peers: 2031,
     size: '1.7 GB',
-    desc: 'http://www.1337x.to/torrent/4540488/Greyhound-2020-1080p-WEBRip-5-1-YTS-YIFY/',
+    desc: 'http://www.1337x.to/torrent/4540488/grayhound-2020-1080p-WEBRip-5-1-YTS-YIFY/',
     provider: '1337x',
     backdrop_path: '/xXBnM6uSTk6qqCf0SRZKXcga9Ba.jpg',
     original_language: 'en',
-    original_title: 'Greyhound',
+    original_title: 'grayhound',
     genre_ids: [28, 18, 10752],
     vote_average: 7.3,
     overview:
@@ -118,4 +118,4 @@ export default [
       "When Cecilia's abusive ex takes his own life and leaves her his fortune, she suspects his death was a hoax. As a series of coincidences turn lethal, Cecilia works to prove that she is being hunted by someone nobody can see.",
     release_date: '2020-02-26',
   },
-]
+];

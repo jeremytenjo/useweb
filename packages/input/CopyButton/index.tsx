@@ -1,12 +1,12 @@
-import React from 'react'
+import React from 'react';
 
-import CopyToClipboard from '../CopyToClipboard'
+import CopyToClipboard from '../CopyToClipboard';
 
 export const defaultProps = {
   onCopy: () => null,
   text: '',
   tooltipOptions: {},
-}
+};
 
 /**
  * @param {{
@@ -21,14 +21,14 @@ export const defaultProps = {
  */
 export default function CopyButton(props) {
   const onCopy = () => {
-    props.onCopy()
-  }
+    props.onCopy();
+  };
 
   return (
     <CopyToClipboard text={props.text} onCopy={onCopy}>
-      {props.children || <props.Icon color='darkgrey' plain />}
+      {props.children || <props.Icon color="darkgray" plain />}
     </CopyToClipboard>
-  )
+  );
 }
 
-CopyButton.defaultProps = defaultProps
+CopyButton.defaultProps = defaultProps;
