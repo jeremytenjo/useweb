@@ -26,10 +26,26 @@ export default function Button(props: ButtonProps) {
         ...sx,
         ...(loading && {
           pointerEvents: 'none',
+          '& .MuiButton-startIcon': {
+            m: 0,
+          },
         }),
       }}
       startIcon={rest.startIcon || loading ? <Spinner /> : undefined}
-    />
+    >
+      {loading ? (
+        <Box
+          data-id='Loading'
+          sx={{
+            visibility: 'hidden',
+          }}
+        >
+          {rest.children}
+        </Box>
+      ) : (
+        rest.children
+      )}
+    </MuiButton>
   )
 }
 
@@ -39,8 +55,8 @@ const Spinner = () => {
     <Box
       data-id='ButtonSpinner'
       sx={{
-        position: 'relative',
-        mr: 2,
+        position: 'abolute',
+        margin: '0 auto',
       }}
     >
       <Box
@@ -53,6 +69,8 @@ const Spinner = () => {
             boxSizing: 'border-box',
             position: 'absolute',
             top: 0,
+            left: 0,
+            right: 0,
             bottom: 0,
             width: '15px',
             height: '15px',

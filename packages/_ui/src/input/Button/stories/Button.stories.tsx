@@ -1,5 +1,6 @@
 //https://storybook.js.org/docs/react/writing-docs/docs-page
 import React from 'react'
+import Box from '@mui/material/Box'
 
 import { Button, type ButtonProps } from './component'
 import Docs from './Button.docs'
@@ -37,13 +38,26 @@ export const Default = {
 export const Loading = {
   render: (args) => {
     return (
-      <Template
-        {...args}
-        loading
+      <Box
         sx={{
-          width: 'fit-content',
+          display: 'grid',
+          gap: '20px',
         }}
-      />
+      >
+        <Template
+          {...args}
+          loading
+          sx={{
+            width: 'fit-content',
+          }}
+        />
+        <Template
+          {...args}
+          sx={{
+            width: 'fit-content',
+          }}
+        />
+      </Box>
     )
   },
 }
