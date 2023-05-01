@@ -113,7 +113,8 @@ export default function TextField(defaultProps: TextFieldProps) {
           py: 1,
           borderWidth: '2px',
           borderStyle: 'solid',
-          borderColor: 'gray.light',
+          borderColor: 'gray.300',
+          boxShadow: '0px 1px 2px rgba(16, 24, 40, 0.05)',
           gridAutoFlow: 'column',
           justifyContent: 'space-between',
           alignItems: 'center',
@@ -190,13 +191,16 @@ export default function TextField(defaultProps: TextFieldProps) {
             >
               {props.resetIcon || (
                 <svg
+                  width='11'
+                  height='11'
+                  viewBox='0 0 11 11'
+                  fill='none'
                   xmlns='http://www.w3.org/2000/svg'
-                  width='18'
-                  height='18'
-                  viewBox='0 0 24 24'
                 >
-                  <path d='M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z'></path>
-                  <path d='M0 0h24v24H0z' fill='none'></path>
+                  <path
+                    d='M10.5 1.0575L9.4425 0L5.25 4.1925L1.0575 0L0 1.0575L4.1925 5.25L0 9.4425L1.0575 10.5L5.25 6.3075L9.4425 10.5L10.5 9.4425L6.3075 5.25L10.5 1.0575Z'
+                    fill='#667085'
+                  />
                 </svg>
               )}
             </IconButton>

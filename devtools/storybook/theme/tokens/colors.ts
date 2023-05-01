@@ -6,7 +6,16 @@ const colors: any = {
   gradient: {
     primary: 'linear-gradient(83.6deg, #5D59FF 8.71%, #9076FF 98.37%)',
   },
-  gray: { main: '#454545', light: '#F9F9F9', dark: '#5E5E5E', med: '#E7E7E7' },
+  gray: {
+    main: '#454545',
+    light: '#F9F9F9',
+    dark: '#5E5E5E',
+    med: '#E7E7E7',
+    '300': '#D1D5DB',
+    '400': '#f1f1f1',
+    '500': '#667085',
+    '700': '#344054',
+  },
   black: {
     main: '#1C1929',
   },
