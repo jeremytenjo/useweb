@@ -6,7 +6,7 @@ import useTheme, { useComponentUiTheme } from '@useweb/ui-theme'
 
 export type NavLinkProps = {
   href: string
-  label?: string
+  label?: any
   icon?: any
   sx?: LinkProps['sx']
   textSx?: LinkProps['sx']
