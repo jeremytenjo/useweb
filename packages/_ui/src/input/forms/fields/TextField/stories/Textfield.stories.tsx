@@ -90,6 +90,16 @@ export const Password = {
   args: PasswordArgs,
 }
 
+const IsNumberArgs: TextFieldProps = {
+  name: 'number',
+  type: 'number',
+}
+
+export const IsNumber = {
+  ...Default,
+  args: IsNumberArgs,
+}
+
 // export const Variant = {
 //  ...Default,
 //  args: variantArgs

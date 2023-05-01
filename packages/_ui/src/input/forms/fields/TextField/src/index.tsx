@@ -53,6 +53,17 @@ export default function TextField(defaultProps: TextFieldProps) {
     required: props.required,
     onChange: () => props.onChange && props.onChange({ value: getValues(props.name) }),
     ...(props.registerProps || {}),
+    ...(props.registerProps?.pattern
+      ? {
+          ...props.registerProps?.pattern,
+          ...(props.type === 'number'
+            ? {
+                value: /^\d*[.]?\d*$/,
+                message: 'Must be a number.',
+              }
+            : {}),
+        }
+      : {}),
   })
   const value = watch(props.name)
   const error = errors[props.name]
