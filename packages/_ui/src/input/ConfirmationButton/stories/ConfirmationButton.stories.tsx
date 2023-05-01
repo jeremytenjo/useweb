@@ -10,7 +10,6 @@ const defaultArgs: ConfirmationButtonProps = {
     'Are you sure you want to deactivate your account? All of your data will be permanently removed. This action cannot be undone.',
   acceptButtonProps: {
     acceptText: 'Deactivate',
-    loadingText: 'Deactivating...',
   },
   triggerButtonProps: {
     name: 'Deactivate Account',

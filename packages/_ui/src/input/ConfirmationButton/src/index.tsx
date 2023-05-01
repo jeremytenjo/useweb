@@ -1,5 +1,5 @@
 import React, { useState } from 'react'
-import Button, { type ButtonProps } from '@mui/material/Button'
+import Button, { type ButtonProps } from '@useweb/ui/Button'
 import Dialog, { type DialogProps } from '@useweb/ui/Dialog'
 import ErrorMessage from '@useweb/ui/ErrorMessage'
 import Text from '@useweb/ui/Text'
@@ -18,7 +18,6 @@ export type ConfirmationButtonProps = {
   fn: UseAsyncProps
   acceptButtonProps: Partial<ButtonProps> & {
     acceptText: string
-    loadingText: string
   }
   errorMessage?: string
   onAccept?: (result) => void
@@ -37,7 +36,6 @@ export type ConfirmationButtonProps = {
       }}
       acceptButtonProps={{
         acceptText: 'Discard draft',
-        loadingText: 'Discarding draft...',
       }}
       triggerButtonProps={{
         name: 'discard draft',
@@ -74,7 +72,7 @@ export default function ConfirmationButton(props: ConfirmationButtonProps) {
   const acceptButtonVariant = 'severe' as any
   const triggerButtonVariant = 'severe' as any
   const cancelButtonVariant = 'white' as any
-  const { acceptText, loadingText, ...acceptButtonProps } = props.acceptButtonProps || {}
+  const { acceptText, ...acceptButtonProps } = props.acceptButtonProps || {}
   const { cancelText, ...cancelButtonProps } = props.cancelButtonProps || {}
 
   return (
@@ -116,13 +114,13 @@ export default function ConfirmationButton(props: ConfirmationButtonProps) {
               sx={{
                 width: 'fit-content',
                 ...(props.acceptButtonProps?.sx || {}),
-                pointerEvents: fn.loading ? 'none' : 'auto',
               }}
+              loading={fn.loading}
               onClick={() => {
                 fn.exec()
               }}
             >
-              {fn.loading ? loadingText : acceptText}
+              {acceptText}
             </Button>
           </>
         }
