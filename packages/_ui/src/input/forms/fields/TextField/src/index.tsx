@@ -193,14 +193,14 @@ export default function TextField(defaultProps: TextFieldProps) {
             >
               {props.resetIcon || (
                 <svg
-                  width='11'
-                  height='11'
-                  viewBox='0 0 11 11'
+                  width='10'
+                  height='10'
+                  viewBox='0 0 10 10'
                   fill='none'
                   xmlns='http://www.w3.org/2000/svg'
                 >
                   <path
-                    d='M10.5 1.0575L9.4425 0L5.25 4.1925L1.0575 0L0 1.0575L4.1925 5.25L0 9.4425L1.0575 10.5L5.25 6.3075L9.4425 10.5L10.5 9.4425L6.3075 5.25L10.5 1.0575Z'
+                    d='M9.5 0.956786L8.54321 0L4.75 3.79321L0.956786 0L0 0.956786L3.79321 4.75L0 8.54321L0.956786 9.5L4.75 5.70679L8.54321 9.5L9.5 8.54321L5.70679 4.75L9.5 0.956786Z'
                     fill='#667085'
                   />
                 </svg>

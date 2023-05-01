@@ -6,6 +6,7 @@ export type ButtonProps = MuiButtonProps & {
   name: string
   component?: any
   loading?: boolean
+  spinnerColor?: string
 }
 
 /**
@@ -17,7 +18,7 @@ export type ButtonProps = MuiButtonProps & {
  * <Button>Hello</Button>
  */
 export default function Button(props: ButtonProps) {
-  const { loading, sx, ...rest } = props
+  const { loading, sx, spinnerColor = 'white', ...rest } = props
 
   return (
     <MuiButton
@@ -31,7 +32,7 @@ export default function Button(props: ButtonProps) {
           },
         }),
       }}
-      startIcon={rest.startIcon || loading ? <Spinner /> : undefined}
+      startIcon={rest.startIcon || loading ? <Spinner color={spinnerColor} /> : undefined}
     >
       {loading ? (
         <Box
@@ -50,7 +51,7 @@ export default function Button(props: ButtonProps) {
 }
 
 // https://stephanwagner.me/only-css-loading-spinner
-const Spinner = () => {
+const Spinner = (props: { color: string }) => {
   return (
     <Box
       data-id='ButtonSpinner'
@@ -76,7 +77,7 @@ const Spinner = () => {
             height: '15px',
             m: 'auto',
             borderRadius: '50%',
-            borderTop: '2.5px solid #fff',
+            borderTop: `2.5px solid ${props.color}`,
             borderRight: '2.5px solid transparent',
             animation: 'spinner .6s linear infinite',
           },
