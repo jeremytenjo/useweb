@@ -80,6 +80,7 @@ const Spinner = (props: { color: string }) => {
             borderTop: `2.5px solid ${props.color}`,
             borderRight: '2.5px solid transparent',
             animation: 'spinner .6s linear infinite',
+            mixBlendMode: 'difference',
           },
         }}
       />
