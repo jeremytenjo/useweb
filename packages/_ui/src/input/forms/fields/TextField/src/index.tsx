@@ -111,6 +111,7 @@ export default function TextField(defaultProps: TextFieldProps) {
           borderRadius: '6px',
           transition: '0.2s',
           py: 1,
+          pl: props.LeftIcon ? 0 : 1,
           borderWidth: '1px',
           borderStyle: 'solid',
           borderColor: 'gray.300',
