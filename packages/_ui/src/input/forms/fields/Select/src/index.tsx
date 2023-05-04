@@ -67,10 +67,16 @@ export default function Select({
 }
 
 const defaultSx = {
+  '& .MuiSelect-select': {
+    boxShadow: '0px 1px 2px rgba(16, 24, 40, 0.05)',
+  },
+
   '& legend': {
     display: 'none',
   },
+
   '& fieldset': {
     top: 0,
+    borderColor: 'gray.300',
   },
 }

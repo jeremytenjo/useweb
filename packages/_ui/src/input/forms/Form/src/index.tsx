@@ -13,6 +13,7 @@ export type FormProps = {
   resetOnSubmission?: boolean
   onChange?: (props: { values: any; changedValue: string }) => any
   'data-id'?: string
+  className?: string
 }
 
 /**
@@ -75,6 +76,7 @@ const FormElement = forwardRef((props: FormProps, ref) => {
       ref={ref}
       onSubmit={handleSubmit(handleSumbitFn)}
       sx={props.sx}
+      className={props.className}
     >
       {Array.isArray(props.children)
         ? props.children.map((child) => {
