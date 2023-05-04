@@ -23,7 +23,7 @@ export type UseDataUiProps<DataSchema> = {
   emptyData?: React.ElementType<UseDataUiComponentProps<DataSchema>['emptyData']>
   loading: React.ElementType<UseDataUiComponentProps<DataSchema>['loading']>
   error: React.ElementType<UseDataUiComponentProps<DataSchema>['error']>
-  commonProps?: object
+  commonProps?: any
 }
 
 export default function UseDataUi<DataSchema>(props: UseDataUiProps<DataSchema>) {
