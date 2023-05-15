@@ -1,11 +1,16 @@
 //https://storybook.js.org/docs/react/writing-docs/docs-page
 import React from 'react'
 
+import Firebase from '../../../../../../firebase/firebase'
+
 import { FirebaseFunctionTester, type FirebaseFunctionTesterProps } from './component'
 import Docs from './FirebaseFunctionTester.docs'
 
 const defaultArgs: FirebaseFunctionTesterProps = {
   functionName: 'helloWorld',
+  payload: {
+    name: 'Jeremy',
+  },
 }
 
 export default {
@@ -21,9 +26,9 @@ export default {
 
 const Template = (args) => {
   return (
-    <>
+    <Firebase>
       <FirebaseFunctionTester {...args} />
-    </>
+    </Firebase>
   )
 }
 

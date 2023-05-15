@@ -45,7 +45,7 @@ const Examp = () => {
       <button
         onClick={() =>
           helloWorld.exec({
-            data: {
+            payload: {
               name: 'jeremy',
             },
           })
@@ -60,7 +60,9 @@ const Examp = () => {
 
       {helloWorld.loading && 'Loading...'}
       {helloWorld.result && <div>{helloWorld?.result?.hello}</div>}
-      {helloWorld.error && <ErrorMessage error={helloWorld.error} />}
+      {helloWorld.error && (
+        <ErrorMessage error={helloWorld.error} message={helloWorld.error.toString()} />
+      )}
     </div>
   )
 }

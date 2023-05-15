@@ -53,7 +53,6 @@ export default function useFirebaseFunction({
 
 export type GoogleCloudFunctionProps = {
   name: string
-  options?: FetchProps
   firebase: {
     firebaseConfig: {
       projectId: string
@@ -64,6 +63,7 @@ export type GoogleCloudFunctionProps = {
       region?: string
     }
   }
+  options?: FetchProps
   // eslint-disable-next-line no-undef
   fetchOptions?: RequestInit
   defaultProdUrl?: string
