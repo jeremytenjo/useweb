@@ -1,6 +1,6 @@
 {
   "name": "@useweb/firebase-function-tester",
-  "version": "4.28.0",
+  "version": "4.29.0",
   "main": "./build/index.js",
   "author": "Jeremy Tenjo",
   "types": "./build/types/index.d.ts",
@@ -10,16 +10,18 @@
   "scripts": {
     "build": "node ./node_modules/@useweb/compiler/build",
     "build:watch": "node ./node_modules/@useweb/compiler/build --watch",
-    "deploy": "npm run build && npm publish --access public"
+    "deploy:major": "npm run build && npm version major && npm publish --access public",
+    "deploy:minor": "npm run build && npm version minor && npm publish --access public",
+    "deploy:patch": "npm run build && npm version patch && npm publish --access public"
   },
   "peerDependencies": {
     "@useweb/firebase": "^3.0.0"
   },
   "devDependencies": {
-    "@useweb/firebase": "^3.0.0",
-    "@useweb/compiler": "^2.15.0"
+    "@useweb/compiler": "^2.15.0",
+    "@useweb/firebase": "^8.23.28"
   },
   "dependencies": {
-    "@useweb/fetching-ui": "6.7.0"
+    "@useweb/fetching-ui": "^7.0.0"
   }
 }

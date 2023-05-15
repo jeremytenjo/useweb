@@ -18,11 +18,12 @@ export default function FirebaseFunctionTester<ResultProps = any, ExecProps = an
     <FetchingUi<ResultProps, ExecProps>
       {...props}
       onClick={(execProps = {}) =>
-        func.exec(
-          props?.payload || execProps
-            ? { data: { ...(props?.payload || {}), ...execProps } }
-            : undefined,
-        )
+        func.exec({
+          payload:
+            props?.payload || execProps
+              ? { data: { ...(props?.payload || {}), ...execProps } }
+              : undefined,
+        })
       }
       loading={func.loading}
       error={func.error}
