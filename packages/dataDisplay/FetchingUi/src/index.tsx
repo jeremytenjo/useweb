@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useState } from 'react'
 import Box from '@mui/material/Box'
 import Button from '@mui/material/Button'
 import LinearProgress from '@mui/material/LinearProgress'
@@ -24,7 +24,7 @@ export type FetchingUiProps<ResultProps = any, ExecProps = any> = {
 export default function FetchingUi<ResultProps = any, ExecProps = any>(
   props: FetchingUiProps<ResultProps, ExecProps>,
 ) {
-  const [value, setValue] = React.useState(0)
+  const [value, setValue] = useState(0)
 
   const isResultObject = typeof props.result === 'object'
   const showTSTypesTab = props.result && isResultObject && !Array.isArray(props.result)
