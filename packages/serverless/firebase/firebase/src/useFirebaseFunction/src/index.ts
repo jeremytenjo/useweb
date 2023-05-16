@@ -10,7 +10,6 @@ export type UseFirebaseFunctionProps = {
   onLoading?: UseAsyncProps['onLoading']
   onError?: UseAsyncProps['onError']
   prodUrl?: string
-  UseAsyncProps?: Omit<UseAsyncProps, 'fn'>
 }
 
 type FetchProps = {
@@ -35,12 +34,10 @@ export default function useFirebaseFunction({
   onError = () => null,
   onLoading = () => null,
   prodUrl: defaultProdUrl,
-  UseAsyncProps,
 }: UseFirebaseFunctionProps) {
   const firebase = useFirebase()
 
   const cloudFunction = useAsync({
-    ...(UseAsyncProps || {}),
     fn: googleCloudFunction,
     onResult,
     onError,

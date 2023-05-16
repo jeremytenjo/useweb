@@ -1,6 +1,6 @@
 {
   "name": "@useweb/firebase-function-tester",
-  "version": "5.1.3",
+  "version": "5.1.7",
   "main": "./build/index.js",
   "author": "Jeremy Tenjo",
   "types": "./build/types/index.d.ts",
@@ -26,6 +26,6 @@
   },
   "devDependencies": {
     "@useweb/compiler": "^2.15.0",
-    "@useweb/firebase": "^8.24.1"
+    "@useweb/firebase": "^8.24.4"
   }
 }
