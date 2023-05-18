@@ -16,14 +16,7 @@ export default function FirebaseFunctionTester<ResultProps = any, ExecProps = an
   })
 
   useEffect(() => {
-    if (props.autoExec !== undefined) {
-      // if autoExec is defined, use it
-      if (props.autoExec)
-        func.exec({
-          payload: props.payload ? { data: { ...(props?.payload || {}) } } : undefined,
-        })
-    } else {
-      // default to autoExec
+    if (props.autoExec) {
       func.exec({
         payload: props.payload ? { data: { ...(props?.payload || {}) } } : undefined,
       })
