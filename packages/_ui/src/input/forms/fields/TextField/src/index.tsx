@@ -136,6 +136,7 @@ export default function TextField(defaultProps: TextFieldProps) {
               display: 'grid',
               alignItems: 'center',
               mr: '-7px',
+              transform: 'translateY(-0.6px)',
 
               '& svg': {
                 width: '20px',

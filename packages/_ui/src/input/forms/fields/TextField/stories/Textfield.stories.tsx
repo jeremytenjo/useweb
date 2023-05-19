@@ -100,6 +100,15 @@ export const IsNumber = {
   args: IsNumberArgs,
 }
 
+export const LeftIcon = {
+  ...Default,
+  args: {
+    name: 'World',
+    required: 'required field',
+    LeftIcon: '$',
+  },
+}
+
 // export const Variant = {
 //  ...Default,
 //  args: variantArgs
