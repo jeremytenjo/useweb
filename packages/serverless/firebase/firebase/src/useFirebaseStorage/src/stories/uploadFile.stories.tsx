@@ -33,7 +33,7 @@ const Template = (args: typeof defaultArgs) => {
             />
           )
         }}
-        component={({ result }) => {
+        resultComponent={({ result }) => {
           return (
             <img
               src={result.downloadUrl}
