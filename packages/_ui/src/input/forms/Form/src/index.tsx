@@ -96,3 +96,24 @@ const FormElement = forwardRef((props: FormProps, ref) => {
 })
 
 export default Form
+
+/**
+ * Use to reset values from within a form.
+ * eg set default values after a fetch completes
+ */
+export const ResetForm = (props: {
+  resetIfTrue: boolean
+  values: {
+    [x: string]: any
+  }
+}) => {
+  const formContext = useFormContext()
+
+  useEffect(() => {
+    if (props.resetIfTrue) {
+      formContext.reset(props.values)
+    }
+  }, [props.resetIfTrue])
+
+  return null
+}
