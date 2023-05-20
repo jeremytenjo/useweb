@@ -1,7 +1,7 @@
 import React, { forwardRef, useEffect } from 'react'
 import Box, { type BoxProps } from '@mui/material/Box'
 // http://localhost:6006/?path=/story/api-tiktok-watermark-remover--test
-import { FormProvider, useForm, useFormContext } from 'react-hook-form'
+import { FormProvider, useForm, useFormContext, type FieldValues } from 'react-hook-form'
 
 export { useFormContext }
 
@@ -101,13 +101,11 @@ export default Form
  * Use to reset values from within a form.
  * eg set default values after a fetch completes
  */
-export const ResetForm = (props: {
+export function ResetForm<FormProps extends FieldValues = FieldValues>(props: {
   resetIfTrue: boolean
-  values: {
-    [x: string]: any
-  }
-}) => {
-  const formContext = useFormContext()
+  values: FormProps
+}) {
+  const formContext = useFormContext<FormProps>()
 
   useEffect(() => {
     if (props.resetIfTrue) {
