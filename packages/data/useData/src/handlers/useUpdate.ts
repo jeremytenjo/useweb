@@ -4,7 +4,7 @@ import arrayDB from '@useweb/array-db'
 import type { HandlerPayloadType } from '..'
 
 export type UpdaterProps<DataSchema, UpdaterPayloadProps> = {
-  value: Partial<DataSchema>
+  value: DataSchema
   payload?: UpdaterPayloadProps
 }
 
@@ -59,7 +59,7 @@ export default function useUpdate<DataSchema, UpdaterPayloadProps>(
     value: updatedItem,
     payload: dynamicPayload,
   }: UpdaterProps<DataSchema, UpdaterPayloadProps>): Promise<
-    FetcherReturn<Partial<DataSchema>, UpdaterPayloadProps>
+    FetcherReturn<DataSchema, UpdaterPayloadProps>
   > => {
     if (!updatedItem[idKey]) {
       throw new Error(
@@ -108,7 +108,7 @@ export default function useUpdate<DataSchema, UpdaterPayloadProps>(
       )
     }
 
-    const updatedData = arrayDB.update<Partial<DataSchema>>(latestData, {
+    const updatedData = arrayDB.update<DataSchema>(latestData, {
       data: finalUpdatedItem,
       id,
       idKey,
