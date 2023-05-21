@@ -4,6 +4,7 @@ import arrayDB from '@useweb/array-db'
 import type { HandlerPayloadType } from '..'
 
 export type UpdaterProps<DataSchema, UpdaterPayloadProps> = {
+  // alaways return full item in value, eg {...item, name: 'hello'}
   value: DataSchema
   payload?: UpdaterPayloadProps
 }
