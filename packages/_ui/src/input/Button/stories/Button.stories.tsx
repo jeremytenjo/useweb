@@ -46,6 +46,12 @@ export const Loading = {
       >
         <Template
           {...args}
+          sx={{
+            width: 'fit-content',
+          }}
+        />
+        <Template
+          {...args}
           loading
           sx={{
             width: 'fit-content',
@@ -53,6 +59,16 @@ export const Loading = {
         />
         <Template
           {...args}
+          loading
+          variant='severe'
+          sx={{
+            width: 'fit-content',
+          }}
+        />
+        <Template
+          {...args}
+          loading
+          variant='white'
           sx={{
             width: 'fit-content',
           }}

@@ -32,7 +32,11 @@ export default function Button(props: ButtonProps) {
           },
         }),
       }}
-      startIcon={rest.startIcon || loading ? <Spinner color={spinnerColor} /> : undefined}
+      startIcon={
+        rest.startIcon || loading ? (
+          <Spinner color={spinnerColor} variant={props.variant} />
+        ) : undefined
+      }
     >
       {loading ? (
         <Box
@@ -51,12 +55,11 @@ export default function Button(props: ButtonProps) {
 }
 
 // https://stephanwagner.me/only-css-loading-spinner
-const Spinner = (props: { color: string }) => {
+const Spinner = (props: { color: string; variant: any }) => {
   return (
     <Box
       data-id='ButtonSpinner'
       sx={{
-        position: 'abolute',
         margin: '0 auto',
       }}
     >
@@ -77,10 +80,11 @@ const Spinner = (props: { color: string }) => {
             height: '15px',
             m: 'auto',
             borderRadius: '50%',
-            borderTop: `2.5px solid ${props.color}`,
+            borderTop: `2.5px solid ${
+              props?.variant?.includes('white') ? 'black' : props.color
+            }`,
             borderRight: '2.5px solid transparent',
             animation: 'spinner .6s linear infinite',
-            mixBlendMode: 'difference',
           },
         }}
       />
