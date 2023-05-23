@@ -24,6 +24,7 @@ export type UseDataUiProps<DataSchema> = {
   loading: React.ElementType<UseDataUiComponentProps<DataSchema>['loading']>
   error: React.ElementType<UseDataUiComponentProps<DataSchema>['error']>
   commonProps?: any
+  forceLoading?: boolean
 }
 
 export default function UseDataUi<DataSchema>(props: UseDataUiProps<DataSchema>) {
@@ -40,7 +41,7 @@ export default function UseDataUi<DataSchema>(props: UseDataUiProps<DataSchema>)
   }
 
   // loading
-  if (props.asyncFunctionVariable?.get?.fetching) {
+  if (props.forceLoading || props.asyncFunctionVariable?.get?.fetching) {
     return <props.loading {...commonPayload} />
   }
 
