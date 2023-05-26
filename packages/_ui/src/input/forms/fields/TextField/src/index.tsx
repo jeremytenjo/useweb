@@ -1,4 +1,4 @@
-import React, { type ReactElement, useRef, useState } from 'react'
+import React, { type ReactElement, useRef, useState, useMemo } from 'react'
 import Box, { type BoxProps } from '@mui/material/Box'
 import IconButton from '@mui/material/IconButton'
 import { useFormContext, type RegisterOptions } from 'react-hook-form'
@@ -6,8 +6,8 @@ import { useComponentUiTheme } from '@useweb/ui-theme'
 
 import Text from '../../../../../dataDisplay/Text/src'
 
-export type TextFieldProps = {
-  name: string
+export type TextFieldProps<FormSchema> = {
+  name: keyof FormSchema
   placeholder?: string
   sx?: BoxProps['sx']
   innerSx?: BoxProps['sx']
@@ -33,14 +33,15 @@ export type TextFieldProps = {
  * @example
  * <TextField name='recipeQuery' placeholder='Search recipe' />
  */
-export default function TextField(defaultProps: TextFieldProps) {
+export default function TextField<FormSchema>(defaultProps: TextFieldProps<FormSchema>) {
   const inputRef = useRef<any>(null)
   const [showToggle, setShowToggle] = useState(false)
 
-  const { props, themeStyleOverrides } = useComponentUiTheme<TextFieldProps>({
+  const { props, themeStyleOverrides } = useComponentUiTheme<TextFieldProps<FormSchema>>({
     defaultProps,
     componentName: 'TextField',
   })
+  const name = useMemo(() => props.name as string, [props.name])
 
   const {
     register,
@@ -49,9 +50,9 @@ export default function TextField(defaultProps: TextFieldProps) {
     formState: { errors = {} },
     getValues,
   } = useFormContext()
-  const { ref, ...restRegister } = register(props.name, {
+  const { ref, ...restRegister } = register(name, {
     required: props.required,
-    onChange: () => props.onChange && props.onChange({ value: getValues(props.name) }),
+    onChange: () => props.onChange && props.onChange({ value: getValues(name) }),
     ...(props.registerProps || {}),
     ...(props.registerProps?.pattern
       ? {
@@ -65,8 +66,8 @@ export default function TextField(defaultProps: TextFieldProps) {
         }
       : {}),
   })
-  const value = watch(props.name)
-  const error = errors[props.name]
+  const value = watch(name)
+  const error = errors[name]
   const showError = (error && Boolean(error?.message)) || props.forcedErrorMessage
   const errorMessage = !error?.message
     ? props.forcedErrorMessage
@@ -75,7 +76,7 @@ export default function TextField(defaultProps: TextFieldProps) {
     : JSON.stringify(error?.message).replace(/"/g, '')
 
   const clearInput = () => {
-    setValue(props.name, '', { shouldValidate: true })
+    setValue(name, '', { shouldValidate: true })
     inputRef.current && inputRef.current.focus()
     props?.onChange && props.onChange({ value: '' })
     props?.onInputClear && props.onInputClear()
@@ -83,7 +84,7 @@ export default function TextField(defaultProps: TextFieldProps) {
 
   return (
     <Box
-      data-id={`textfield_${props.name}`}
+      data-id={`textfield_${name}`}
       sx={{
         display: 'grid',
         width: 'fit-content',
@@ -179,8 +180,8 @@ export default function TextField(defaultProps: TextFieldProps) {
             </Box>
 
             <IconButton
-              name={`${props.name} reset`}
-              aria-label={`${props.name} reset`}
+              name={`${name} reset`}
+              aria-label={`${name} reset`}
               onClick={clearInput}
               sx={{
                 visibility: !!value ? 'visible' : 'hidden',

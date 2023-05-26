@@ -29,7 +29,7 @@ const Template = (args) => {
 
   return (
     <Form onSubmit={onSubmit}>
-      <TextField {...args} />
+      <TextField<{ title: string; lastName: string }> {...args} name='title' />
     </Form>
   )
 }
