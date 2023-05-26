@@ -52,7 +52,7 @@ const Form = forwardRef(
 )
 
 const FormElement = forwardRef((props: FormProps, ref) => {
-  const { handleSubmit, register, reset, watch } = useFormContext()
+  const { handleSubmit, register, reset, watch, formState } = useFormContext()
 
   const handleSumbitFn = (formValues) => {
     props.resetOnSubmission && reset()
@@ -80,6 +80,16 @@ const FormElement = forwardRef((props: FormProps, ref) => {
     >
       {Array.isArray(props.children)
         ? props.children.map((child) => {
+            if (child.props?.type === 'submit') {
+              return React.createElement(child.type, {
+                ...{
+                  ...(child.props || {}),
+                  key: 'submit-button',
+                  disabled: !formState?.isDirty,
+                },
+              })
+            }
+
             return child?.props?.name && child?.props?.type !== 'submit'
               ? React.createElement(child.type, {
                   ...{
