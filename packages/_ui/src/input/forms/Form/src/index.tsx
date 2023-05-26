@@ -85,7 +85,7 @@ const FormElement = forwardRef((props: FormProps, ref) => {
                 ...{
                   ...(child.props || {}),
                   key: 'submit-button',
-                  disabled: !formState?.isDirty,
+                  disabled: child?.props?.disabled || !formState?.isDirty,
                 },
               })
             }
