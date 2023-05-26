@@ -103,7 +103,7 @@ export default Form
  */
 export function ResetForm<FormProps extends FieldValues = FieldValues>(props: {
   resetIfTrue: boolean
-  values: FormProps
+  values: FormProps | undefined
 }) {
   const formContext = useFormContext<FormProps>()
 
