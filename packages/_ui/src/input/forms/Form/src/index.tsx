@@ -80,10 +80,10 @@ const FormElement = forwardRef((props: FormProps, ref) => {
     >
       {Array.isArray(props.children)
         ? props.children.map((child) => {
-            if (child.props?.type === 'submit') {
+            if (child?.props?.type === 'submit') {
               return React.createElement(child.type, {
                 ...{
-                  ...(child.props || {}),
+                  ...(child?.props || {}),
                   key: 'submit-button',
                   disabled: child?.props?.disabled || !formState?.isDirty,
                 },
