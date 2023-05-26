@@ -152,6 +152,7 @@ export default function TextField<FormSchema>(defaultProps: TextFieldProps<FormS
         <Box
           component={props.multine ? 'textarea' : 'input'}
           placeholder={props.placeholder || props.name}
+          autoComplete='off'
           {...restRegister}
           ref={(e) => {
             ref(e)
