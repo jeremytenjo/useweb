@@ -248,7 +248,7 @@ export const Toast = (props: ToastProps) => {
             className='Toast_message'
             tag='p'
             sx={{
-              color: 'gray.dark',
+              color: 'gray.700',
               fontSize: '14px',
               fontWeight: '400',
             }}

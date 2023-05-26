@@ -31,7 +31,7 @@ export default function EmptyMessage(props: EmptyMessageProps) {
           data-id='EmptyMessageTitle'
           text={props.title}
           sx={{
-            color: 'gray.dark',
+            color: 'gray.700',
             fontSize: '16px',
             fontWeight: 600,
           }}
@@ -43,7 +43,7 @@ export default function EmptyMessage(props: EmptyMessageProps) {
           data-id='EmptyMessageSubTitle'
           text={props.subTitle}
           sx={{
-            color: 'gray.dark',
+            color: 'gray.700',
             fontSize: '14px',
           }}
         />

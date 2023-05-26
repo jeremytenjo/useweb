@@ -132,7 +132,7 @@ export default function ConfirmationButton(props: ConfirmationButtonProps) {
             sx={{
               ...(props.messageSx || {
                 fontSize: '14px',
-                color: 'gray.dark',
+                color: 'gray.700',
               }),
             }}
           />
