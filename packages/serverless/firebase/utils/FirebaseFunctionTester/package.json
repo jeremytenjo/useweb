@@ -1,6 +1,6 @@
 {
   "name": "@useweb/firebase-function-tester",
-  "version": "5.1.9",
+  "version": "5.1.10",
   "main": "./build/index.js",
   "author": "Jeremy Tenjo",
   "types": "./build/types/index.d.ts",
@@ -19,7 +19,7 @@
     "@emotion/styled": "^11.0.0",
     "@mui/material": "5.10.1",
     "@mui/system": "^5.0.0",
-    "@useweb/fetching-ui": "^7.0.1",
+    "@useweb/fetching-ui": "^7.0.2",
     "@useweb/firebase": "^8.0.0",
     "react": "^18.0.0",
     "react-dom": "^18.0.0"

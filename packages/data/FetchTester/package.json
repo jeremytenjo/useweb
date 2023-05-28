@@ -1,6 +1,6 @@
 {
   "name": "@useweb/fetch-tester",
-  "version": "1.30.0",
+  "version": "1.30.1",
   "main": "./build/index.js",
   "author": "Jeremy Tenjo",
   "types": "./build/types/index.d.ts",
@@ -17,11 +17,11 @@
     "@emotion/styled": "^11.0.0",
     "@mui/material": "5.10.1",
     "react": "^18.0.0",
+    "@useweb/fetching-ui": "7.0.2",
     "react-dom": "^18.0.0",
     "react-json-view": "^1.21.3"
   },
   "dependencies": {
-    "@useweb/fetching-ui": "6.7.0",
     "@useweb/use-fetch": "^1.2.1"
   },
   "devDependencies": {
