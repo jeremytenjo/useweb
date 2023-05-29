@@ -14,6 +14,7 @@ export type SelectProps = {
   options?: OptionProps[]
   defaultValue?: string | number
   sx?: MenuItemProps['sx']
+  optionSx?: MenuItemProps['sx']
   onChange?: (props: { event: any; value: any }) => any
   muiSelectProps?: MuiSelectProps
   children?: any
@@ -30,6 +31,7 @@ export default function Select({
   muiSelectProps = {},
   children,
   controlledValue,
+  optionSx = {},
 }: SelectProps) {
   const formContext = useFormContext()
   const defaultSelectedOption = defaultValue || options?.[0]?.value
@@ -56,7 +58,14 @@ export default function Select({
         >
           {children ||
             options.map((o) => (
-              <MenuItem {...o} key={o.value}>
+              <MenuItem
+                {...o}
+                key={o.value}
+                sx={{
+                  textTransform: 'capitalize',
+                  ...(optionSx || {}),
+                }}
+              >
                 {o.label}
               </MenuItem>
             ))}
