@@ -1,5 +1,6 @@
 //https://storybook.js.org/docs/react/writing-docs/docs-page
 import React from 'react'
+import Button from '@useweb/ui/Button'
 
 import Text from '../../../../../dataDisplay/Text/src'
 import Form from '../../../Form/src'
@@ -100,12 +101,57 @@ export const IsNumber = {
   args: IsNumberArgs,
 }
 
+export const ClearComponent = {
+  ...Default,
+  args: {
+    name: 'World',
+    required: 'required field',
+    clearComponent: (
+      <>
+        <Button name='Clear' sx={{}}>
+          Clear
+        </Button>
+      </>
+    ),
+  },
+}
+
 export const LeftIcon = {
   ...Default,
   args: {
     name: 'World',
     required: 'required field',
     LeftIcon: '$',
+  },
+}
+
+export const RightIcon = {
+  ...Default,
+  args: {
+    name: 'World',
+    required: 'required field',
+    RightIcon: (
+      <>
+        <Button name='name' sx={{}}>
+          Button
+        </Button>
+      </>
+    ),
+  },
+}
+export const LeftAndRightIcons = {
+  ...Default,
+  args: {
+    name: 'World',
+    required: 'required field',
+    LeftIcon: '$',
+    RightIcon: (
+      <>
+        <Button name='name' sx={{}}>
+          Button
+        </Button>
+      </>
+    ),
   },
 }
 

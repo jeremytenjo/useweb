@@ -18,6 +18,7 @@ export type TextFieldProps<FormSchema> = {
   onChange?: (newValue: { value: string | number }) => any
   onInputClear?: () => any
   LeftIcon?: any
+  RightIcon?: any
   resetIcon?: any
   clearComponent?: any
   type?: string
@@ -103,8 +104,10 @@ export default function TextField<FormSchema>(defaultProps: TextFieldProps<FormS
           {props.label}
         </Box>
       )}
+
       <Box
         id={props.id}
+        data-id={`textfield_${name}_inner`}
         sx={{
           display: 'grid',
           backgroundColor: 'white.main',
@@ -113,6 +116,7 @@ export default function TextField<FormSchema>(defaultProps: TextFieldProps<FormS
           transition: '0.2s',
           py: 1,
           pl: props.LeftIcon ? 0 : 1,
+          pr: props.RightIcon ? 0 : 1,
           borderWidth: '1px',
           borderStyle: 'solid',
           borderColor: 'gray.300',
@@ -122,6 +126,8 @@ export default function TextField<FormSchema>(defaultProps: TextFieldProps<FormS
           alignItems: 'center',
           gridTemplateColumns: props.LeftIcon
             ? 'fit-content(100%) 1fr fit-content(100%)'
+            : props.RightIcon
+            ? '1fr fit-content(100%) fit-content(100%)'
             : '1fr fit-content(100%)',
           gap: 1,
           '&:focus': {
@@ -130,8 +136,10 @@ export default function TextField<FormSchema>(defaultProps: TextFieldProps<FormS
           ...(props.innerSx || {}),
         }}
       >
+        {/* Left Icon */}
         {props.LeftIcon && (
           <Box
+            data-id={`textfield_leftIcon`}
             sx={{
               pl: '9px',
               display: 'grid',
@@ -149,7 +157,9 @@ export default function TextField<FormSchema>(defaultProps: TextFieldProps<FormS
           </Box>
         )}
 
+        {/* Input */}
         <Box
+          data-id={`textfield_Input`}
           component={props.multine ? 'textarea' : 'input'}
           placeholder={props.placeholder || props.name}
           autoComplete='off'
@@ -170,47 +180,57 @@ export default function TextField<FormSchema>(defaultProps: TextFieldProps<FormS
         />
 
         {!props.hideClearComponent ? (
-          <>
-            <Box
-              onClick={clearInput}
-              sx={{
-                visibility: !!value ? 'visible' : 'hidden',
-              }}
-            >
-              {props.clearComponent}
-            </Box>
-
-            <IconButton
-              name={`${name} reset`}
-              aria-label={`${name} reset`}
-              onClick={clearInput}
-              sx={{
-                visibility: !!value ? 'visible' : 'hidden',
-                width: '24px',
-                height: '24px',
-                border: 'none',
-                display: 'grid',
-                alignItems: 'center',
-                p: '0px',
-                alignSelf: 'start',
-              }}
-            >
-              {props.resetIcon || (
-                <svg
-                  width='10'
-                  height='10'
-                  viewBox='0 0 10 10'
-                  fill='none'
-                  xmlns='http://www.w3.org/2000/svg'
-                >
-                  <path
-                    d='M9.5 0.956786L8.54321 0L4.75 3.79321L0.956786 0L0 0.956786L3.79321 4.75L0 8.54321L0.956786 9.5L4.75 5.70679L8.54321 9.5L9.5 8.54321L5.70679 4.75L9.5 0.956786Z'
-                    fill='#667085'
-                  />
-                </svg>
-              )}
-            </IconButton>
-          </>
+          <Box
+            data-id={`textfield_ResetComponent`}
+            sx={{
+              display: 'grid',
+              gridAutoFlow: 'column',
+              gap: 1,
+              alignItems: 'center',
+            }}
+          >
+            {props.clearComponent ? (
+              <Box
+                onClick={clearInput}
+                sx={{
+                  visibility: !!value ? 'visible' : 'hidden',
+                }}
+              >
+                {props.clearComponent}
+              </Box>
+            ) : (
+              <IconButton
+                name={`${name} reset`}
+                aria-label={`${name} reset`}
+                onClick={clearInput}
+                sx={{
+                  visibility: !!value ? 'visible' : 'hidden',
+                  width: '24px',
+                  height: '24px',
+                  border: 'none',
+                  display: 'grid',
+                  alignItems: 'center',
+                  p: '0px',
+                  alignSelf: 'start',
+                }}
+              >
+                {props.resetIcon || (
+                  <svg
+                    width='10'
+                    height='10'
+                    viewBox='0 0 10 10'
+                    fill='none'
+                    xmlns='http://www.w3.org/2000/svg'
+                  >
+                    <path
+                      d='M9.5 0.956786L8.54321 0L4.75 3.79321L0.956786 0L0 0.956786L3.79321 4.75L0 8.54321L0.956786 9.5L4.75 5.70679L8.54321 9.5L9.5 8.54321L5.70679 4.75L9.5 0.956786Z'
+                      fill='#667085'
+                    />
+                  </svg>
+                )}
+              </IconButton>
+            )}
+          </Box>
         ) : null}
 
         {props.type === 'password' && Boolean(value) && (
@@ -218,6 +238,7 @@ export default function TextField<FormSchema>(defaultProps: TextFieldProps<FormS
             onClick={() => {
               setShowToggle((s) => !s)
             }}
+            data-id={`textfield_showPasswordToggle`}
             text={showToggle ? 'Hide' : 'Show'}
             className='textfield_toggle_button'
             sx={{
@@ -228,11 +249,32 @@ export default function TextField<FormSchema>(defaultProps: TextFieldProps<FormS
             }}
           />
         )}
+
+        {/* Right Icon */}
+        {props.RightIcon && (
+          <Box
+            data-id={`textfield_RightIcon`}
+            sx={{
+              pr: '9px',
+              display: 'grid',
+              alignItems: 'center',
+
+              '& svg': {
+                width: '20px',
+                height: '20px',
+              },
+            }}
+          >
+            {props.RightIcon}
+          </Box>
+        )}
       </Box>
 
+      {/* Error Message */}
       {showError && (
         <Text
           text={errorMessage}
+          data-id={`textfield_ErrorMessage`}
           sx={{
             color: 'error.main',
             mt: 2,
