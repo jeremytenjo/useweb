@@ -47,3 +47,8 @@ export const ImagePreview = {
   ...Default,
   args: variantArgs,
 }
+
+export const Error = {
+  ...Default,
+  args: { ...variantArgs, error: 'Error message' },
+}

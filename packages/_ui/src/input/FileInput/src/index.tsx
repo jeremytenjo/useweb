@@ -3,6 +3,7 @@ import Button, { type ButtonProps } from '@mui/material/Button'
 import { useComponentUiTheme } from '@useweb/ui-theme'
 import Box from '@useweb/ui/Box'
 import Image, { type ImageProps } from '@useweb/ui/Image'
+import Text from '@useweb/ui/Text'
 
 type FileProps = File | File[] | undefined
 
@@ -12,6 +13,8 @@ export type FileInputProps = {
   sx?: ButtonProps['sx']
   inputProps?: React.HTMLProps<HTMLInputElement>
   buttonProps?: ButtonProps
+  error?: string | Error
+  errorSx?: ButtonProps['sx']
   previewImageProps?: {
     showImagePreview?: boolean
     wrapperSx?: ButtonProps['sx']
@@ -30,6 +33,12 @@ export default function FileInput(defaultProps: FileInputProps) {
   const [imagePreview, setImagePreview] = React.useState<string | undefined>(
     props?.previewImageProps?.defaultImagePreview,
   )
+
+  const errorMessage = !props.error
+    ? undefined
+    : props.error instanceof Error
+    ? String(props.error).replace(/"/g, '')
+    : JSON.stringify(props.error).replace(/"/g, '')
 
   const onFileInput = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file: FileProps = props?.inputProps?.multiple
@@ -152,6 +161,20 @@ export default function FileInput(defaultProps: FileInputProps) {
             </svg>
           )}
         </Box>
+      )}
+
+      {/* Error Message */}
+      {errorMessage && (
+        <Text
+          text={errorMessage}
+          data-id={`textfield_ErrorMessage`}
+          sx={{
+            color: 'error.main',
+            mt: 1,
+            fontSize: '14px',
+            ...(props.errorSx || {}),
+          }}
+        />
       )}
     </Box>
   )
