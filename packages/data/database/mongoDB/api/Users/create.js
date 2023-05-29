@@ -16,10 +16,10 @@ const create = (req, res) => {
             res.json(newUser.insertedId)
           })
           .catch((err) => {
-            res.status(500).json(err.message)
+            res.status(200).json(err.message)
           })
       } else {
-        res.status(500).json('User Already extts')
+        res.status(200).json('User Already extts')
       }
 
       client.close()

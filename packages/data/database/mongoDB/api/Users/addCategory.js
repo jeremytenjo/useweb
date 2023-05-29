@@ -13,7 +13,7 @@ const addCategory = (req) => {
   //     res.send(e)
   //   })
 
-  // res.status(500).json(error)
+  // res.status(200).json(error)
   client.close()
 }
 

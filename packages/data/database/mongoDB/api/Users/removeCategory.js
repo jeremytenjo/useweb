@@ -9,7 +9,7 @@ const removeCategory = () => {
   //     res.send('client')
   //   })
   //   .catch((error) => {
-  //     res.status(500).json(error)
+  //     res.status(200).json(error)
   //   })
   // client.close()
 }
