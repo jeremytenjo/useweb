@@ -131,9 +131,11 @@ export default function ChipSelector(defaultProps: ChipSelectorProps) {
           maxWidth: '400px',
           boxShadow: '0px 1px 2px rgba(16, 24, 40, 0.05)',
           borderRadius: '6px',
+
           '& .MuiSelect-select': {
             py: '8px',
           },
+
           ...themeStyleOverrides,
           ...(props.sx || {}),
         }}
