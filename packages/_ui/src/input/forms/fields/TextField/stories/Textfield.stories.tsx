@@ -158,6 +158,7 @@ export const LeftAndRightIcons = {
 export const Hint = {
   ...Default,
   args: {
+    label: 'World',
     hint: '30 characters max',
     name: 'World',
     required: 'required field',

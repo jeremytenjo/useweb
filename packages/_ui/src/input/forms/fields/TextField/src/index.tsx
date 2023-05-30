@@ -100,7 +100,12 @@ export default function TextField<FormSchema>(defaultProps: TextFieldProps<FormS
         <Box
           data-id='useweb_TextField_label'
           className='useweb_TextField_label'
-          sx={{ mb: '10px', ...(props.labelWrapperSx || {}) }}
+          sx={{
+            mb: props.hint ? '3px' : '10px',
+            fontWeight: 500,
+            color: 'gray.700',
+            ...(props.labelWrapperSx || {}),
+          }}
         >
           {props.label}
         </Box>
@@ -113,7 +118,8 @@ export default function TextField<FormSchema>(defaultProps: TextFieldProps<FormS
           sx={{
             color: 'gray.600',
             fontSize: '13px',
-            mb: '5px',
+            mb: '10px',
+
             ...(props.hintSx || {}),
           }}
         />

@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { type ReactElement } from 'react'
 import Button, { type ButtonProps } from '@mui/material/Button'
 import { useComponentUiTheme } from '@useweb/ui-theme'
 import Box from '@useweb/ui/Box'
@@ -15,6 +15,10 @@ export type FileInputProps = {
   buttonProps?: ButtonProps
   error?: string | Error
   errorSx?: ButtonProps['sx']
+  title?: ReactElement | string
+  titleSx?: ButtonProps['sx']
+  hint?: ReactElement | string
+  hintSx?: ButtonProps['sx']
   previewImageProps?: {
     showImagePreview?: boolean
     wrapperSx?: ButtonProps['sx']
@@ -59,6 +63,34 @@ export default function FileInput(defaultProps: FileInputProps) {
         ...(props.previewImageProps?.wrapperSx || {}),
       }}
     >
+      {props.title && (
+        <Box
+          data-id='fileInput_title'
+          className='fileInput_title'
+          sx={{
+            mb: props.hint ? '3px' : '10px',
+            fontWeight: 500,
+            color: 'gray.700',
+            ...(props.titleSx || {}),
+          }}
+        >
+          {props.title}
+        </Box>
+      )}
+
+      {props.hint && (
+        <Text
+          text={props.hint}
+          tag='p'
+          sx={{
+            color: 'gray.600',
+            fontSize: '13px',
+            mb: '10px',
+            ...(props.hintSx || {}),
+          }}
+        />
+      )}
+
       <Button
         data-id='FileInput'
         component='label'

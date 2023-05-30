@@ -188,6 +188,10 @@ const theme = createTheme({
     TextField: TextFieldDefaults,
     CssBaseline: {
       styleOverrides: `
+      body {
+        line-height: normal;
+      }
+      
       html {
         font-family: ${interFont.style.fontFamily};
       }

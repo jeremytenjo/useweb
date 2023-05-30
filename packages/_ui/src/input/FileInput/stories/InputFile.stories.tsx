@@ -52,3 +52,13 @@ export const Error = {
   ...Default,
   args: { ...variantArgs, error: 'Error message' },
 }
+
+export const Title = {
+  ...Default,
+  args: { ...variantArgs, title: 'Name' },
+}
+
+export const Hint = {
+  ...Default,
+  args: { ...variantArgs, title: 'Name', hint: 'It has to be an image' },
+}
