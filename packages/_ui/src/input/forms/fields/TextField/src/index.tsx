@@ -175,6 +175,9 @@ export default function TextField<FormSchema>(defaultProps: TextFieldProps<FormS
             fontSize: '14px',
             minWidth: 'fill-available',
             backgroundColor: 'transparent',
+            '&::placeholder': {
+              textTransform: 'capitalize',
+            },
           }}
           {...(((props.inputProps as any) || {}) as any)}
         />

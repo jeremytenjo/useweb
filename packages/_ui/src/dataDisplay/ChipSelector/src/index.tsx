@@ -64,7 +64,7 @@ export default function ChipSelector(defaultProps: ChipSelectorProps) {
   }
 
   return (
-    <>
+    <Box data-id='ChipSelector'>
       {props.label && (
         <Box
           data-id='useweb_ChipSelector_label'
@@ -125,7 +125,7 @@ export default function ChipSelector(defaultProps: ChipSelectorProps) {
           </MenuItem>
         ))}
       </Select>
-    </>
+    </Box>
   )
 }
 
