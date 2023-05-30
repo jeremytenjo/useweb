@@ -1,4 +1,4 @@
-import React, { type ReactElement } from 'react'
+import React, { useState, type ReactElement } from 'react'
 import Chip, { type ChipProps } from '@useweb/ui/Chip'
 import Box, { type BoxProps } from '@useweb/ui/Box'
 import Select, { type SelectProps } from '@mui/material/Select'
@@ -6,6 +6,7 @@ import OutlinedInput, { type OutlinedInputProps } from '@mui/material/OutlinedIn
 import MenuItem from '@useweb/ui/MenuItem'
 import { useComponentUiTheme } from '@useweb/ui-theme'
 import Text from '@useweb/ui/Text'
+import Button from '@useweb/ui/Button'
 
 export type OptionsProps = {
   label: string
@@ -36,6 +37,8 @@ export type ChipSelectorProps = {
  * <ChipSelector />
  */
 export default function ChipSelector(defaultProps: ChipSelectorProps) {
+  const [openSelection, setopenSelection] = useState(false)
+
   const { props, themeStyleOverrides } = useComponentUiTheme<ChipSelectorProps>({
     defaultProps,
     componentName: 'ChipSelector',
@@ -101,8 +104,14 @@ export default function ChipSelector(defaultProps: ChipSelectorProps) {
           }}
         />
       )}
-
       <Select
+        open={openSelection}
+        onClose={() => {
+          setopenSelection(false)
+        }}
+        onOpen={() => {
+          setopenSelection(true)
+        }}
         name={props.name}
         placeholder={props.placeholder || props.name}
         displayEmpty
@@ -176,6 +185,9 @@ export default function ChipSelector(defaultProps: ChipSelectorProps) {
             borderColor: 'gray.300',
           },
 
+          '& ul': {
+            pb: '40px',
+          },
           ...themeStyleOverrides,
           ...(props.sx || {}),
         }}
@@ -185,6 +197,20 @@ export default function ChipSelector(defaultProps: ChipSelectorProps) {
             {capitalizeOptionLabel ? capitalize({ string: c.label }) : c.label}
           </MenuItem>
         ))}
+
+        <Button
+          name='close chip selector'
+          key={'close-chip-selector'}
+          onClick={() => {
+            setopenSelection(false)
+          }}
+          sx={{
+            position: 'absolute',
+            bottom: '0px',
+          }}
+        >
+          Save
+        </Button>
       </Select>
     </Box>
   )
