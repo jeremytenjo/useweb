@@ -117,6 +117,13 @@ export default function ChipSelector(defaultProps: ChipSelectorProps) {
         displayEmpty
         multiple
         value={selectValues}
+        MenuProps={{
+          sx: {
+            '& ul': {
+              pb: '40px',
+            },
+          },
+        }}
         input={
           <OutlinedInput
             id='select-multiple-chip'
@@ -185,9 +192,6 @@ export default function ChipSelector(defaultProps: ChipSelectorProps) {
             borderColor: 'gray.300',
           },
 
-          '& ul': {
-            pb: '40px',
-          },
           ...themeStyleOverrides,
           ...(props.sx || {}),
         }}
@@ -209,7 +213,7 @@ export default function ChipSelector(defaultProps: ChipSelectorProps) {
             bottom: '0px',
           }}
         >
-          Save
+          Save Selection
         </Button>
       </Select>
     </Box>
