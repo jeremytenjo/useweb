@@ -29,6 +29,8 @@ export type TextFieldProps<FormSchema> = {
   multine?: boolean
   forcedErrorMessage?: string
   hideClearComponent?: boolean
+  // TODO https://codesandbox.io/s/autosize-textarea-owwtu?from-embed=&file=/src/App.tsx
+  autoHeight?: boolean
 }
 
 /**

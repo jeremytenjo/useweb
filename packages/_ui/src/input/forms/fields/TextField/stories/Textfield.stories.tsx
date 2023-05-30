@@ -173,6 +173,17 @@ export const Hint = {
   },
 }
 
+export const AutoHeightSizeMultiline = {
+  ...Default,
+  args: {
+    label: 'World',
+    hint: '30 characters max',
+    name: 'World',
+    required: 'required field',
+    multine: true,
+  },
+}
+
 // export const Variant = {
 //  ...Default,
 //  args: variantArgs
