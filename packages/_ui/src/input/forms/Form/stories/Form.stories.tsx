@@ -5,6 +5,7 @@ import Button from '@mui/material/Button'
 import TextField from '../../fields/TextField/src'
 import Textarea from '../../fields/Textarea/src'
 import Select, { OptionProps } from '../../fields/Select/src'
+import ChipSelector from '../../../../dataDisplay/ChipSelector/src'
 
 import { Form } from './component'
 import Docs from './Form.docs'
@@ -59,6 +60,7 @@ const Template = () => {
         />
         <Textarea name='test-Textarea' />
         <Select label='Season' name='selected_season' options={options} />
+        <ChipSelector name='seasons' options={options} />
         <Button type='submit'>Submit</Button>
       </Form>
     </>

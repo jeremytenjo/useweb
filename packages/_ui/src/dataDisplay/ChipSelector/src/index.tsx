@@ -7,8 +7,8 @@ import MenuItem from '@useweb/ui/MenuItem'
 import { useComponentUiTheme } from '@useweb/ui-theme'
 
 export type OptionsProps = {
-  value: string
   label: string
+  value: string | number
 }[]
 
 export type ChipSelectorProps = {
@@ -48,7 +48,8 @@ export default function ChipSelector(defaultProps: ChipSelectorProps) {
       return d.value
     }) || []
 
-  const [selectValues, setSelectValues] = React.useState<string[]>(defaultValues)
+  const [selectValues, setSelectValues] =
+    React.useState<(string | number)[]>(defaultValues)
 
   const handleChange = ({ value: currentSelectValue }) => {
     const selectedOptionsValues = currentSelectValue.map((c) => {
@@ -93,7 +94,16 @@ export default function ChipSelector(defaultProps: ChipSelectorProps) {
           ),
           renderValue: (selected: any) => {
             if (selected.length === 0) {
-              return <span className='text-placeholder'>{placeholder}</span>
+              return (
+                <span
+                  className='text-placeholder'
+                  style={{
+                    textTransform: 'capitalize',
+                  }}
+                >
+                  {placeholder}
+                </span>
+              )
             }
 
             return (
@@ -103,6 +113,9 @@ export default function ChipSelector(defaultProps: ChipSelectorProps) {
                     <Chip
                       key={value}
                       label={options?.find((d) => d.value === value)?.label}
+                      sx={{
+                        textTransform: 'capitalize',
+                      }}
                       {...(props.chipProps || {})}
                     />
                   )
@@ -115,6 +128,8 @@ export default function ChipSelector(defaultProps: ChipSelectorProps) {
         sx={{
           width: ['100%'],
           maxWidth: '400px',
+          boxShadow: '0px 1px 2px rgba(16, 24, 40, 0.05)',
+          borderRadius: '6px',
           ...themeStyleOverrides,
           ...(props.sx || {}),
         }}

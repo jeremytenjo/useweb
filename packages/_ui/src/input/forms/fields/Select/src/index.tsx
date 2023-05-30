@@ -2,6 +2,7 @@ import React from 'react'
 import MenuItem, { type MenuItemProps } from '@mui/material/MenuItem'
 import MuiSelect, { type SelectProps as MuiSelectProps } from '@mui/material/Select'
 import { Controller, useFormContext } from 'react-hook-form'
+import { BoxProps } from '@useweb/ui/Box'
 
 export type OptionProps = {
   label: string
@@ -53,7 +54,7 @@ export default function Select({
             onChange(event)
             hookOnChange && hookOnChange({ event, value: event.target.value })
           }}
-          sx={{ ...defaultSx, ...sx }}
+          sx={{ ...(defaultSx as any), ...sx }}
           {...muiSelectProps}
         >
           {children ||
@@ -75,10 +76,14 @@ export default function Select({
   )
 }
 
-const defaultSx = {
+const defaultSx: BoxProps['sx'] = {
+  boxShadow: '0px 1px 2px rgba(16, 24, 40, 0.05)',
+
   '& .MuiSelect-select': {
     boxShadow: '0px 1px 2px rgba(16, 24, 40, 0.05)',
     textTransform: 'capitalize',
+    borderRadius: '6px',
+    py: '8px',
   },
 
   '& legend': {
