@@ -3,8 +3,7 @@ import Box, { type BoxProps } from '@mui/material/Box'
 import IconButton from '@mui/material/IconButton'
 import { useFormContext, type RegisterOptions } from 'react-hook-form'
 import { useComponentUiTheme } from '@useweb/ui-theme'
-
-import Text from '../../../../../dataDisplay/Text/src'
+import Text from '@useweb/ui/Text'
 
 export type TextFieldProps<FormSchema> = {
   name: keyof FormSchema
@@ -25,6 +24,8 @@ export type TextFieldProps<FormSchema> = {
   registerProps?: RegisterOptions
   label?: ReactElement | string
   labelWrapperSx?: BoxProps['sx']
+  hint?: ReactElement | string
+  hintSx?: BoxProps['sx']
   multine?: boolean
   forcedErrorMessage?: string
   hideClearComponent?: boolean
@@ -105,6 +106,19 @@ export default function TextField<FormSchema>(defaultProps: TextFieldProps<FormS
         </Box>
       )}
 
+      {props.hint && (
+        <Text
+          text={props.hint}
+          tag='p'
+          sx={{
+            color: 'gray.600',
+            fontSize: '13px',
+            mb: '5px',
+            ...(props.hintSx || {}),
+          }}
+        />
+      )}
+
       <Box
         id={props.id}
         data-id={`textfield_${name}_inner`}
@@ -144,7 +158,7 @@ export default function TextField<FormSchema>(defaultProps: TextFieldProps<FormS
               pl: '9px',
               display: 'grid',
               alignItems: 'center',
-              mr: '-7px',
+              mr: '-5px',
               transform: 'translateY(-0.6px)',
 
               '& svg': {

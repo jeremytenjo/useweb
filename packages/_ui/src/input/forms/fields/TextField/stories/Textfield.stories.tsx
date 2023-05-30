@@ -155,6 +155,23 @@ export const LeftAndRightIcons = {
   },
 }
 
+export const Hint = {
+  ...Default,
+  args: {
+    hint: '30 characters max',
+    name: 'World',
+    required: 'required field',
+    LeftIcon: '$',
+    RightIcon: (
+      <>
+        <Button name='name' sx={{}}>
+          Button
+        </Button>
+      </>
+    ),
+  },
+}
+
 // export const Variant = {
 //  ...Default,
 //  args: variantArgs

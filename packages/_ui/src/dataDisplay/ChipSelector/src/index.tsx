@@ -5,6 +5,7 @@ import Select, { type SelectProps } from '@useweb/ui/Select'
 import OutlinedInput, { type OutlinedInputProps } from '@mui/material/OutlinedInput'
 import MenuItem from '@useweb/ui/MenuItem'
 import { useComponentUiTheme } from '@useweb/ui-theme'
+import Text from '@useweb/ui/Text'
 
 export type OptionsProps = {
   label: string
@@ -26,6 +27,8 @@ export type ChipSelectorProps = {
   capitalizeOptionLabel?: boolean
   label?: ReactElement | string
   labelWrapperSx?: BoxProps['sx']
+  hint?: ReactElement | string
+  hintSx?: BoxProps['sx']
 }
 
 /**
@@ -65,7 +68,12 @@ export default function ChipSelector(defaultProps: ChipSelectorProps) {
   }
 
   return (
-    <Box data-id='ChipSelector'>
+    <Box
+      data-id='ChipSelector'
+      sx={{
+        width: '100%',
+      }}
+    >
       {props.label && (
         <Box
           data-id='useweb_ChipSelector_label'
@@ -74,6 +82,19 @@ export default function ChipSelector(defaultProps: ChipSelectorProps) {
         >
           {props.label}
         </Box>
+      )}
+
+      {props.hint && (
+        <Text
+          text={props.hint}
+          tag='p'
+          sx={{
+            color: 'gray.600',
+            fontSize: '13px',
+            mb: '5px',
+            ...(props.hintSx || {}),
+          }}
+        />
       )}
 
       <Select
@@ -127,8 +148,7 @@ export default function ChipSelector(defaultProps: ChipSelectorProps) {
         }}
         onChange={handleChange}
         sx={{
-          width: ['100%'],
-          maxWidth: '400px',
+          width: '100%',
           boxShadow: '0px 1px 2px rgba(16, 24, 40, 0.05)',
           borderRadius: '6px',
 

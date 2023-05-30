@@ -45,7 +45,7 @@ const Template = () => {
     <>
       <Form
         onSubmit={onSubmit}
-        sx={{ display: 'grid', gap: 2, width: '400px' }}
+        sx={{ display: 'grid', gap: 2, width: '100%' }}
         onChange={(props) => console.log(props)}
       >
         <TextField name='test-textfield' />
@@ -58,7 +58,7 @@ const Template = () => {
           }}
         />
         <TextField name='test-Textarea' multine />
-        <Select label='Season' name='selected_season' options={options} />
+        <Select placeholder='Season' name='selected_season' options={options} />
         <ChipSelector name='seasons' options={options} />
         <Button type='submit'>Submit</Button>
       </Form>

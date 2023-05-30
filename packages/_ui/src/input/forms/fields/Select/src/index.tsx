@@ -1,8 +1,9 @@
-import React from 'react'
+import React, { type ReactElement } from 'react'
 import MenuItem, { type MenuItemProps } from '@mui/material/MenuItem'
 import MuiSelect, { type SelectProps as MuiSelectProps } from '@mui/material/Select'
 import { Controller, useFormContext } from 'react-hook-form'
-import { BoxProps } from '@useweb/ui/Box'
+import Box, { type BoxProps } from '@useweb/ui/Box'
+import Text from '@useweb/ui/Text'
 
 export type OptionProps = {
   label: string
@@ -11,7 +12,7 @@ export type OptionProps = {
 
 export type SelectProps = {
   name: string
-  label?: string
+  placeholder?: string
   options?: OptionProps[]
   defaultValue?: string | number
   sx?: MenuItemProps['sx']
@@ -20,11 +21,14 @@ export type SelectProps = {
   muiSelectProps?: MuiSelectProps
   children?: any
   controlledValue?: SelectProps['defaultValue']
+  label?: ReactElement | string
+  labelWrapperSx?: BoxProps['sx']
+  hint?: ReactElement | string
+  hintSx?: BoxProps['sx']
 }
 
 export default function Select({
   name,
-  label,
   options = [],
   defaultValue,
   sx = {},
@@ -33,50 +37,83 @@ export default function Select({
   children,
   controlledValue,
   optionSx = {},
+  ...props
 }: SelectProps) {
   const formContext = useFormContext()
   const defaultSelectedOption = defaultValue || options?.[0]?.value
 
   return (
-    <Controller
-      name={name}
-      control={formContext?.control}
-      defaultValue={defaultSelectedOption}
-      render={({ field: { onChange, value, ref } }) => (
-        <MuiSelect
-          ref={ref}
-          labelId={`select_${name}`}
-          data-id={`select_${name}`}
-          id={name}
-          value={controlledValue || value}
-          label={label}
-          onChange={(event) => {
-            onChange(event)
-            hookOnChange && hookOnChange({ event, value: event.target.value })
-          }}
-          sx={{ ...(defaultSx as any), ...sx }}
-          {...muiSelectProps}
+    <Box
+      data-id='Select'
+      sx={{
+        width: '100%',
+      }}
+    >
+      {props.label && (
+        <Box
+          data-id='select_label'
+          className='select_label'
+          sx={{ mb: '10px', ...(props.labelWrapperSx || {}) }}
         >
-          {children ||
-            options.map((o) => (
-              <MenuItem
-                {...o}
-                key={o.value}
-                sx={{
-                  textTransform: 'capitalize',
-                  ...(optionSx || {}),
-                }}
-              >
-                {o.label}
-              </MenuItem>
-            ))}
-        </MuiSelect>
+          {props.label}
+        </Box>
       )}
-    />
+
+      {props.hint && (
+        <Text
+          text={props.hint}
+          tag='p'
+          sx={{
+            color: 'gray.600',
+            fontSize: '13px',
+            mb: '5px',
+            ...(props.hintSx || {}),
+          }}
+        />
+      )}
+
+      <Controller
+        name={name}
+        control={formContext?.control}
+        defaultValue={defaultSelectedOption}
+        render={({ field: { onChange, value, ref } }) => (
+          <MuiSelect
+            ref={ref}
+            labelId={`select_${name}`}
+            data-id={`select_${name}`}
+            id={name}
+            value={controlledValue || value}
+            label={props.placeholder}
+            onChange={(event) => {
+              onChange(event)
+              hookOnChange && hookOnChange({ event, value: event.target.value })
+            }}
+            sx={{ ...(defaultSx as any), ...sx }}
+            {...muiSelectProps}
+          >
+            {children ||
+              options.map((o) => (
+                <MenuItem
+                  {...o}
+                  key={o.value}
+                  sx={{
+                    textTransform: 'capitalize',
+                    ...(optionSx || {}),
+                  }}
+                >
+                  {o.label}
+                </MenuItem>
+              ))}
+          </MuiSelect>
+        )}
+      />
+    </Box>
   )
 }
 
 const defaultSx: BoxProps['sx'] = {
+  width: '100%',
+
   '& .MuiSelect-select': {
     boxShadow: '0px 1px 2px rgba(16, 24, 40, 0.05)',
     textTransform: 'capitalize',

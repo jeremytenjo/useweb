@@ -21,7 +21,7 @@ const defaultArgs: SelectProps = {
     },
     {
       label: 'season 3',
-      value: 2,
+      value: 3,
     },
   ],
 }
