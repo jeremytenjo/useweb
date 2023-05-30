@@ -4,6 +4,7 @@ import MuiSelect, { type SelectProps as MuiSelectProps } from '@mui/material/Sel
 import { Controller, useFormContext } from 'react-hook-form'
 import Box, { type BoxProps } from '@useweb/ui/Box'
 import Text from '@useweb/ui/Text'
+import NativeSelect from '@mui/material/NativeSelect'
 
 export type OptionProps = {
   label: string
@@ -82,9 +83,8 @@ export default function Select({
         control={formContext?.control}
         defaultValue={defaultSelectedOption}
         render={({ field: { onChange, value, ref } }) => (
-          <MuiSelect
+          <NativeSelect
             ref={ref}
-            labelId={`select_${name}`}
             data-id={`select_${name}`}
             id={name}
             value={controlledValue || value}
@@ -98,18 +98,19 @@ export default function Select({
           >
             {children ||
               options.map((o) => (
-                <MenuItem
-                  {...o}
+                <Box
+                  component={'option'}
                   key={o.value}
+                  {...(o as any)}
                   sx={{
                     textTransform: 'capitalize',
                     ...(optionSx || {}),
                   }}
                 >
                   {o.label}
-                </MenuItem>
+                </Box>
               ))}
-          </MuiSelect>
+          </NativeSelect>
         )}
       />
     </Box>
@@ -126,7 +127,7 @@ const defaultSx: BoxProps['sx'] = {
     },
   },
 
-  '& .MuiSelect-select': {
+  '& .MuiNativeSelect-select': {
     boxShadow: '0px 1px 2px rgba(16, 24, 40, 0.05)',
     textTransform: 'capitalize',
     borderRadius: '6px',
