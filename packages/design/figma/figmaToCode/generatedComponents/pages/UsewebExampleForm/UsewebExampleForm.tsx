@@ -14,7 +14,7 @@ export default function UsewebExampleForm() {
         label='Vehicles '
         options={[{ value: 'option', label: 'Option 1' }]}
       />
-      <TextField name='Textarea' placeholder='Textarea' multine />
+      <TextField name='Textarea' placeholder='Textarea' multiline />
     </Wrapper>
   )
 }

@@ -26,7 +26,7 @@ export type TextFieldProps<FormSchema> = {
   labelWrapperSx?: BoxProps['sx']
   hint?: ReactElement | string
   hintSx?: BoxProps['sx']
-  multine?: boolean
+  multiline?: boolean
   forcedErrorMessage?: string
   hideClearComponent?: boolean
   // TODO https://codesandbox.io/s/autosize-textarea-owwtu?from-embed=&file=/src/App.tsx
@@ -180,7 +180,7 @@ export default function TextField<FormSchema>(defaultProps: TextFieldProps<FormS
         {/* Input */}
         <Box
           data-id={`textfield_Input`}
-          component={props.multine ? 'textarea' : 'input'}
+          component={props.multiline ? 'textarea' : 'input'}
           placeholder={props.placeholder || props.name}
           autoComplete='off'
           {...restRegister}

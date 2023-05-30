@@ -7,7 +7,7 @@ export type TextareaProps = any
 export default function Textarea() {
   return (
     <Wrapper>
-      <TextField name='Textarea0' placeholder='Textarea0' multine />
+      <TextField name='Textarea0' placeholder='Textarea0' multiline />
     </Wrapper>
   )
 }

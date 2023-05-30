@@ -102,7 +102,7 @@ export default async function getUsewebComponent(props: GetUsewebComponentProps)
     }
     const textfieldValue = `${props.name.replace('TextField', '')}`
     comp += `<TextField name='${textfieldValue}' placeholder='${textfieldValue}' ${
-      isTextarea ? 'multine' : ''
+      isTextarea ? 'multiline' : ''
     } />\n`
   }
 
