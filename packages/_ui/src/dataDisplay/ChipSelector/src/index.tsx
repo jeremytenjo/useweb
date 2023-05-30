@@ -204,6 +204,7 @@ export default function ChipSelector(defaultProps: ChipSelectorProps) {
           sx={{
             position: 'sticky',
             bottom: '0px',
+            mb: '-8px',
           }}
         >
           Save Selection
