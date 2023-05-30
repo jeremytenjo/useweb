@@ -11,8 +11,16 @@ const defaultArgs: ChipSelectorProps = {
   placeholder: 'categories',
   options: [
     {
-      label: 'asdf',
-      value: '0',
+      label: '1111',
+      value: '1',
+    },
+    {
+      label: '2222',
+      value: '2',
+    },
+    {
+      label: '33333',
+      value: '3',
     },
   ],
 }

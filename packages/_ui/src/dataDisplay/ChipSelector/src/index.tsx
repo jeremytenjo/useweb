@@ -1,10 +1,11 @@
 import React, { type ReactElement } from 'react'
 import Chip, { type ChipProps } from '@useweb/ui/Chip'
 import Box, { type BoxProps } from '@useweb/ui/Box'
-import Select, { type SelectProps } from '@useweb/ui/Select'
+import Select, { type SelectProps } from '@mui/material/Select'
 import OutlinedInput, { type OutlinedInputProps } from '@mui/material/OutlinedInput'
 import MenuItem from '@useweb/ui/MenuItem'
 import { useComponentUiTheme } from '@useweb/ui-theme'
+import Text from '@useweb/ui/Text'
 
 export type OptionsProps = {
   label: string
@@ -73,58 +74,82 @@ export default function ChipSelector(defaultProps: ChipSelectorProps) {
         width: '100%',
       }}
     >
+      {props.label && (
+        <Box
+          data-id='select_label'
+          className='select_label'
+          sx={{
+            mb: props.hint ? '3px' : '10px',
+            fontWeight: 500,
+            color: 'gray.700',
+            ...(props.labelWrapperSx || {}),
+          }}
+        >
+          {props.label}
+        </Box>
+      )}
+
+      {props.hint && (
+        <Text
+          text={props.hint}
+          tag='p'
+          sx={{
+            color: 'gray.600',
+            fontSize: '13px',
+            mb: '10px',
+            ...(props.hintSx || {}),
+          }}
+        />
+      )}
+
       <Select
         name={props.name}
-        label={props.label}
-        labelWrapperSx={props.labelWrapperSx}
-        placeholder={props.name}
-        options={[]}
-        muiSelectProps={{
-          displayEmpty: true,
-          multiple: true,
-          value: selectValues,
-          placeholder: placeholder,
-          input: (
-            <OutlinedInput
-              id='select-multiple-chip'
-              label='Chip'
-              {...(props.inputProps || {})}
-            />
-          ),
-          renderValue: (selected: any) => {
-            if (selected.length === 0) {
-              return (
-                <span
-                  className='text-placeholder'
-                  style={{
-                    textTransform: 'capitalize',
-                  }}
-                >
-                  {placeholder}
-                </span>
-              )
-            }
-
+        placeholder={props.placeholder || props.name}
+        displayEmpty
+        multiple
+        value={selectValues}
+        input={
+          <OutlinedInput
+            id='select-multiple-chip'
+            label='Chip'
+            {...(props.inputProps || {})}
+          />
+        }
+        renderValue={(selected: any) => {
+          if (selected.length === 0) {
             return (
-              <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 0.5 }}>
-                {selected.map((value) => {
-                  return (
-                    <Chip
-                      key={value}
-                      label={options?.find((d) => d.value === value)?.label}
-                      sx={{
-                        textTransform: 'capitalize',
-                        height: '23px',
-                      }}
-                      {...(props.chipProps || {})}
-                    />
-                  )
-                })}
-              </Box>
+              <span
+                className='text-placeholder'
+                style={{
+                  textTransform: 'capitalize',
+                }}
+              >
+                {placeholder}
+              </span>
             )
-          },
+          }
+
+          return (
+            <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 0.5 }}>
+              {selected.map((value) => {
+                return (
+                  <Chip
+                    key={value}
+                    label={options?.find((d) => d.value === value)?.label}
+                    sx={{
+                      textTransform: 'capitalize',
+                      height: '23px',
+                    }}
+                    {...(props.chipProps || {})}
+                  />
+                )
+              })}
+            </Box>
+          )
         }}
-        onChange={handleChange}
+        onChange={(event) => {
+          handleChange({ value: event.target.value })
+        }}
         sx={{
           width: '100%',
           boxShadow: '0px 1px 2px rgba(16, 24, 40, 0.05)',
@@ -137,8 +162,18 @@ export default function ChipSelector(defaultProps: ChipSelectorProps) {
             },
           },
 
+          '& legend': {
+            display: 'none',
+          },
+
           '& .MuiSelect-select': {
-            py: '8px',
+            py: '9.5px',
+          },
+
+          '& fieldset.MuiOutlinedInput-notchedOutline[aria-hidden="true"]': {
+            top: 0,
+            borderWidth: '1px !important',
+            borderColor: 'gray.300',
           },
 
           ...themeStyleOverrides,
