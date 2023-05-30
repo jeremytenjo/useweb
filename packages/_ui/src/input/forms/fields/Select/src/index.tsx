@@ -113,6 +113,7 @@ export default function Select({
 
 const defaultSx: BoxProps['sx'] = {
   width: '100%',
+  backgroundColor: 'white.main',
 
   '& .MuiSelect-select': {
     boxShadow: '0px 1px 2px rgba(16, 24, 40, 0.05)',

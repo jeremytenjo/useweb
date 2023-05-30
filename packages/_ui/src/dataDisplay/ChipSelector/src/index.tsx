@@ -151,6 +151,7 @@ export default function ChipSelector(defaultProps: ChipSelectorProps) {
           width: '100%',
           boxShadow: '0px 1px 2px rgba(16, 24, 40, 0.05)',
           borderRadius: '6px',
+          backgroundColor: 'white.main',
 
           '& .MuiSelect-select': {
             py: '8px',
