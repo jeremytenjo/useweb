@@ -53,7 +53,7 @@ export default function Select({
           data-id='select_label'
           className='select_label'
           sx={{
-            mb: props.hint ? '3px' : '10px',
+            mb: props.hint ? '4px' : '10px',
             fontWeight: 500,
             color: 'gray.700',
             ...(props.labelWrapperSx || {}),

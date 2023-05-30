@@ -68,7 +68,7 @@ export default function FileInput(defaultProps: FileInputProps) {
           data-id='fileInput_title'
           className='fileInput_title'
           sx={{
-            mb: props.hint ? '3px' : '10px',
+            mb: props.hint ? '4px' : '10px',
             fontWeight: 500,
             color: 'gray.700',
             ...(props.titleSx || {}),
