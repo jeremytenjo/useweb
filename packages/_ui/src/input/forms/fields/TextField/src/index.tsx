@@ -90,7 +90,7 @@ export default function TextField<FormSchema>(defaultProps: TextFieldProps<FormS
       sx={{
         display: 'grid',
         width: 'fit-content',
-        borderRadius: '9px',
+        borderRadius: '6px',
 
         ...themeStyleOverrides,
         ...(props.sx || {}),
@@ -144,9 +144,7 @@ export default function TextField<FormSchema>(defaultProps: TextFieldProps<FormS
             ? '1fr fit-content(100%) fit-content(100%)'
             : '1fr fit-content(100%)',
           gap: 1,
-          '&:focus': {
-            borderColor: 'primary.main',
-          },
+
           ...(props.innerSx || {}),
         }}
       >

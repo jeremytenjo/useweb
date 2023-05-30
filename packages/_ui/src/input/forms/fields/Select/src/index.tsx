@@ -115,6 +115,12 @@ const defaultSx: BoxProps['sx'] = {
   width: '100%',
   backgroundColor: 'white.main',
 
+  '&:hover': {
+    '&& fieldset': {
+      borderColor: 'gray.300',
+    },
+  },
+
   '& .MuiSelect-select': {
     boxShadow: '0px 1px 2px rgba(16, 24, 40, 0.05)',
     textTransform: 'capitalize',
@@ -126,8 +132,9 @@ const defaultSx: BoxProps['sx'] = {
     display: 'none',
   },
 
-  '& fieldset': {
+  '& fieldset.MuiOutlinedInput-notchedOutline[aria-hidden="true"]': {
     top: 0,
+    borderWidth: '1px !important',
     borderColor: 'gray.300',
   },
 }

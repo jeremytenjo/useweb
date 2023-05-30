@@ -5,7 +5,6 @@ import Select, { type SelectProps } from '@useweb/ui/Select'
 import OutlinedInput, { type OutlinedInputProps } from '@mui/material/OutlinedInput'
 import MenuItem from '@useweb/ui/MenuItem'
 import { useComponentUiTheme } from '@useweb/ui-theme'
-import Text from '@useweb/ui/Text'
 
 export type OptionsProps = {
   label: string
@@ -74,32 +73,11 @@ export default function ChipSelector(defaultProps: ChipSelectorProps) {
         width: '100%',
       }}
     >
-      {props.label && (
-        <Box
-          data-id='useweb_ChipSelector_label'
-          className='useweb_ChipSelector_label'
-          sx={{ mb: '10px', ...(props.labelWrapperSx || {}) }}
-        >
-          {props.label}
-        </Box>
-      )}
-
-      {props.hint && (
-        <Text
-          text={props.hint}
-          tag='p'
-          sx={{
-            color: 'gray.600',
-            fontSize: '13px',
-            mb: '5px',
-            ...(props.hintSx || {}),
-          }}
-        />
-      )}
-
       <Select
         name={props.name}
-        label={props.name}
+        label={props.label}
+        labelWrapperSx={props.labelWrapperSx}
+        placeholder={props.name}
         options={[]}
         muiSelectProps={{
           displayEmpty: true,
@@ -152,6 +130,12 @@ export default function ChipSelector(defaultProps: ChipSelectorProps) {
           boxShadow: '0px 1px 2px rgba(16, 24, 40, 0.05)',
           borderRadius: '6px',
           backgroundColor: 'white.main',
+
+          '&:hover': {
+            '&& fieldset': {
+              borderColor: 'gray.300',
+            },
+          },
 
           '& .MuiSelect-select': {
             py: '8px',
