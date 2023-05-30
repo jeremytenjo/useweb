@@ -3,7 +3,6 @@ import React from 'react'
 import Button from '@mui/material/Button'
 
 import TextField from '../../fields/TextField/src'
-import Textarea from '../../fields/Textarea/src'
 import Select, { OptionProps } from '../../fields/Select/src'
 import ChipSelector from '../../../../dataDisplay/ChipSelector/src'
 
@@ -58,7 +57,7 @@ const Template = () => {
             defaultValue: 'hello default',
           }}
         />
-        <Textarea name='test-Textarea' />
+        <TextField name='test-Textarea' multine />
         <Select label='Season' name='selected_season' options={options} />
         <ChipSelector name='seasons' options={options} />
         <Button type='submit'>Submit</Button>

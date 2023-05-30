@@ -22,7 +22,6 @@ module.exports = [
   '../../packages/_ui/src/input/forms/fields/DatePicker/stories/DatePicker.stories.tsx',
   '../../packages/_ui/src/input/forms/fields/Select/stories/Select.stories.tsx',
   '../../packages/_ui/src/input/forms/fields/Switch/stories/Switch.stories.tsx',
-  '../../packages/_ui/src/input/forms/fields/Textarea/stories/Textarea.stories.tsx',
   '../../packages/_ui/src/input/forms/fields/TextField/stories/Textfield.stories.tsx',
   '../../packages/_ui/src/input/forms/fields/TextFieldPaste/stories/TextFieldPaste.stories.tsx',
   '../../packages/_ui/src/input/forms/Form/stories/Form.stories.tsx',
