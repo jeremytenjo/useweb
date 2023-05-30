@@ -22,6 +22,102 @@ const defaultArgs: ChipSelectorProps = {
       label: '33333',
       value: '3',
     },
+    {
+      label: Math.random().toString(),
+      value: Math.random().toString(),
+    },
+    {
+      label: Math.random().toString(),
+      value: Math.random().toString(),
+    },
+    {
+      label: Math.random().toString(),
+      value: Math.random().toString(),
+    },
+    {
+      label: Math.random().toString(),
+      value: Math.random().toString(),
+    },
+    {
+      label: Math.random().toString(),
+      value: Math.random().toString(),
+    },
+    {
+      label: Math.random().toString(),
+      value: Math.random().toString(),
+    },
+    {
+      label: Math.random().toString(),
+      value: Math.random().toString(),
+    },
+    {
+      label: Math.random().toString(),
+      value: Math.random().toString(),
+    },
+    {
+      label: Math.random().toString(),
+      value: Math.random().toString(),
+    },
+    {
+      label: Math.random().toString(),
+      value: Math.random().toString(),
+    },
+    {
+      label: Math.random().toString(),
+      value: Math.random().toString(),
+    },
+    {
+      label: Math.random().toString(),
+      value: Math.random().toString(),
+    },
+    {
+      label: Math.random().toString(),
+      value: Math.random().toString(),
+    },
+    {
+      label: Math.random().toString(),
+      value: Math.random().toString(),
+    },
+    {
+      label: Math.random().toString(),
+      value: Math.random().toString(),
+    },
+    {
+      label: Math.random().toString(),
+      value: Math.random().toString(),
+    },
+    {
+      label: Math.random().toString(),
+      value: Math.random().toString(),
+    },
+    {
+      label: Math.random().toString(),
+      value: Math.random().toString(),
+    },
+    {
+      label: Math.random().toString(),
+      value: Math.random().toString(),
+    },
+    {
+      label: Math.random().toString(),
+      value: Math.random().toString(),
+    },
+    {
+      label: Math.random().toString(),
+      value: Math.random().toString(),
+    },
+    {
+      label: Math.random().toString(),
+      value: Math.random().toString(),
+    },
+    {
+      label: Math.random().toString(),
+      value: Math.random().toString(),
+    },
+    {
+      label: Math.random().toString(),
+      value: Math.random().toString(),
+    },
   ],
 }
 

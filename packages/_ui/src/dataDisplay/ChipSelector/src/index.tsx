@@ -117,13 +117,6 @@ export default function ChipSelector(defaultProps: ChipSelectorProps) {
         displayEmpty
         multiple
         value={selectValues}
-        MenuProps={{
-          sx: {
-            '& ul': {
-              pb: '40px',
-            },
-          },
-        }}
         input={
           <OutlinedInput
             id='select-multiple-chip'
@@ -209,7 +202,7 @@ export default function ChipSelector(defaultProps: ChipSelectorProps) {
             setopenSelection(false)
           }}
           sx={{
-            position: 'absolute',
+            position: 'sticky',
             bottom: '0px',
           }}
         >
