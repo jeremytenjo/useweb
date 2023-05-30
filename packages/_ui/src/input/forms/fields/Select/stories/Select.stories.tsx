@@ -12,11 +12,11 @@ const defaultArgs: SelectProps = {
   label: 'Season',
   options: [
     {
-      label: 'Season 1',
+      label: 'season 1',
       value: 1,
     },
     {
-      label: 'Season 2',
+      label: 'season 2',
       value: 2,
     },
     {
@@ -44,7 +44,13 @@ const Template = (args) => {
 
   return (
     <>
-      <Form onSubmit={onSubmit} sx={{ display: 'grid', gap: 2 }}>
+      <Form
+        onSubmit={onSubmit}
+        defaultValues={{
+          season: 2,
+        }}
+        sx={{ display: 'grid', gap: 2 }}
+      >
         <Select {...args} />
         <Button type='submit'>Submit</Button>
       </Form>

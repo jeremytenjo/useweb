@@ -1,25 +1,23 @@
 import React, { type ReactElement } from 'react'
-import MenuItem, { type MenuItemProps } from '@mui/material/MenuItem'
-import MuiSelect, { type SelectProps as MuiSelectProps } from '@mui/material/Select'
 import { Controller, useFormContext } from 'react-hook-form'
 import Box, { type BoxProps } from '@useweb/ui/Box'
 import Text from '@useweb/ui/Text'
-import NativeSelect from '@mui/material/NativeSelect'
+import NativeSelect, { type NativeSelectProps } from '@mui/material/NativeSelect'
 
 export type OptionProps = {
   label: string
   value: string | number
-} & MenuItemProps
+}
 
 export type SelectProps = {
   name: string
   placeholder?: string
   options?: OptionProps[]
   defaultValue?: string | number
-  sx?: MenuItemProps['sx']
-  optionSx?: MenuItemProps['sx']
+  sx?: NativeSelectProps['sx']
+  optionSx?: NativeSelectProps['sx']
   onChange?: (props: { event: any; value: any }) => any
-  muiSelectProps?: MuiSelectProps
+  muiSelectProps?: NativeSelectProps
   children?: any
   controlledValue?: SelectProps['defaultValue']
   label?: ReactElement | string
@@ -82,36 +80,40 @@ export default function Select({
         name={name}
         control={formContext?.control}
         defaultValue={defaultSelectedOption}
-        render={({ field: { onChange, value, ref } }) => (
-          <NativeSelect
-            ref={ref}
-            data-id={`select_${name}`}
-            id={name}
-            value={controlledValue || value}
-            label={props.placeholder}
-            onChange={(event) => {
-              onChange(event)
-              hookOnChange && hookOnChange({ event, value: event.target.value })
-            }}
-            sx={{ ...(defaultSx as any), ...sx }}
-            {...muiSelectProps}
-          >
-            {children ||
-              options.map((o) => (
-                <Box
-                  component={'option'}
-                  key={o.value}
-                  {...(o as any)}
-                  sx={{
-                    textTransform: 'capitalize',
-                    ...(optionSx || {}),
-                  }}
-                >
-                  {o.label}
-                </Box>
-              ))}
-          </NativeSelect>
-        )}
+        render={({ field: { onChange, value, ref } }) => {
+          const handleOnChange: any = (event: React.ChangeEvent<HTMLSelectElement>) => {
+            onChange(event)
+            hookOnChange && hookOnChange({ event, value: event.target.value })
+          }
+
+          return (
+            <NativeSelect
+              ref={ref}
+              data-id={`select_${name}`}
+              id={name}
+              value={controlledValue || value}
+              // label={props.placeholder}
+              onChange={handleOnChange}
+              sx={{ ...(defaultSx as any), ...sx }}
+              {...muiSelectProps}
+            >
+              {children ||
+                options.map((o) => (
+                  <Box
+                    component={'option'}
+                    key={o.value}
+                    {...(o as any)}
+                    sx={{
+                      textTransform: 'capitalize',
+                      ...(optionSx || {}),
+                    }}
+                  >
+                    {o.label}
+                  </Box>
+                ))}
+            </NativeSelect>
+          )
+        }}
       />
     </Box>
   )
@@ -119,28 +121,23 @@ export default function Select({
 
 const defaultSx: BoxProps['sx'] = {
   width: '100%',
-  backgroundColor: 'white.main',
+  backgroundColor: 'white',
+  boxShadow: '0px 1px 2px rgba(16, 24, 40, 0.05)',
+  borderWidth: '1px !important',
+  borderColor: 'gray.300',
+  borderStyle: 'solid',
+  borderRadius: '6px',
+  p: '4px 8px',
 
-  '&:hover': {
-    '&& fieldset': {
-      borderColor: 'gray.300',
-    },
+  '&::after, &::before': {
+    borderBottom: 'none !important',
   },
 
-  '& .MuiNativeSelect-select': {
-    boxShadow: '0px 1px 2px rgba(16, 24, 40, 0.05)',
+  '& select': {
     textTransform: 'capitalize',
-    borderRadius: '6px',
-    py: '8px',
-  },
 
-  '& legend': {
-    display: 'none',
-  },
-
-  '& fieldset.MuiOutlinedInput-notchedOutline[aria-hidden="true"]': {
-    top: 0,
-    borderWidth: '1px !important',
-    borderColor: 'gray.300',
+    '&:focus': {
+      backgroundColor: 'initial',
+    },
   },
 }
