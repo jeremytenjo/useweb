@@ -42,11 +42,9 @@ export const Default = {
   },
 }
 
-// const variantArgs: ChipSelectorProps = {
-//  name: 'World',
-// }
-
-// export const Variant = {
-//  ...Default,
-//  args: variantArgs
-// }
+export const Label = {
+  ...Default,
+  args: {
+    label: 'label',
+  },
+}
