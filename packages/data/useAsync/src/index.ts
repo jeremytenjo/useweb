@@ -15,16 +15,9 @@ export type UseAsyncReturn<ExecPayload = any, ResultSchema = any> = {
   loading: boolean
   error: Error | string | null
   result: ResultSchema
-  exec: (payload?: ExecPayload | undefined) => Promise<
-    | {
-        result: ResultSchema
-      }
-    | {
-        error: Error
-      }
-    | null
-    | undefined
-  >
+  exec: (
+    payload?: ExecPayload | undefined,
+  ) => Promise<{ result: ResultSchema | undefined; error: Error | undefined }>
 }
 
 /**
@@ -64,11 +57,11 @@ export default function useAsync<ExecPayload, ResultSchema>({
         const res: ResultSchema = await fn(payloadFull)
         setResult(res)
         onResult && onResult({ result: res })
-        return { result: res }
+        return { result: res, error: undefined }
       } catch (error) {
         setError(error)
         onError && onError({ error })
-        return { error }
+        return { error, result: undefined }
       } finally {
         setLoading(false)
         onLoading && onLoading({ loading: false })
