@@ -40,7 +40,7 @@ export function useUploadFile(props: {
         storageFolder,
       })
 
-      return result
+      return { result }
     },
     onResult(result) {
       props.onUpload && props.onUpload(result)
