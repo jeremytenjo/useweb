@@ -144,7 +144,7 @@ export default function useFirebaseAuth<
   const signIn = useAsync({
     fn: signInFetcher,
     onLoading: (loading) => {
-      onSignInLoading({ loading })
+      onSignInLoading(loading)
     },
     onError: (error) => {
       onSignInError({ error })
@@ -157,7 +157,7 @@ export default function useFirebaseAuth<
       onSignUp()
     },
     onLoading: (loading) => {
-      onSignUpLoading({ loading })
+      onSignUpLoading(loading)
     },
     onError: (error) => {
       onSignUpError({ error })
