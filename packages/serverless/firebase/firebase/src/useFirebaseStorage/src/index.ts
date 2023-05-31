@@ -19,7 +19,11 @@ export async function uploadFile(props: UploadFileProps) {
 
 export type UploadFileReturn = ReturnType<typeof uploadFile>
 
-export function useUploadFile(props: { file: UploadFileProps['file'] }) {
+export function useUploadFile(props: {
+  file: UploadFileProps['file']
+  onUpload?: (props: Awaited<UploadFileReturn>) => any
+  onError?: (props: { error: Error }) => any
+}) {
   const upload = useAsync<
     {
       storageFolder: UploadFileProps['storageFolder']
@@ -37,6 +41,12 @@ export function useUploadFile(props: { file: UploadFileProps['file'] }) {
       })
 
       return res
+    },
+    onResult(result) {
+      props.onUpload && props.onUpload(result)
+    },
+    onError(error) {
+      props.onError && props.onError({ error })
     },
   })
 
