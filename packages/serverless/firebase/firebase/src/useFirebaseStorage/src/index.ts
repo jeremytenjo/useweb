@@ -28,9 +28,7 @@ export function useUploadFile(props: {
     {
       storageFolder: UploadFileProps['storageFolder']
     },
-    {
-      result: Awaited<UploadFileReturn>
-    }
+    Awaited<UploadFileReturn>
   >({
     fn: async ({ storageFolder }) => {
       if (!props.file || !storageFolder) {
@@ -42,9 +40,9 @@ export function useUploadFile(props: {
         storageFolder,
       })
 
-      return { result }
+      return result
     },
-    onResult({ result }) {
+    onResult(result) {
       props.onUpload && props.onUpload(result)
     },
     onError(error) {
