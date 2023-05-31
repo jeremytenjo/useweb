@@ -28,21 +28,23 @@ export function useUploadFile(props: {
     {
       storageFolder: UploadFileProps['storageFolder']
     },
-    Awaited<UploadFileReturn>
+    {
+      result: Awaited<UploadFileReturn>
+    }
   >({
     fn: async ({ storageFolder }) => {
       if (!props.file || !storageFolder) {
         throw new Error("Can't upload file without file or storageFolder")
       }
 
-      const res = await uploadFile({
+      const result = await uploadFile({
         file: props.file,
         storageFolder,
       })
 
-      return res
+      return { result }
     },
-    onResult(result) {
+    onResult({ result }) {
       props.onUpload && props.onUpload(result)
     },
     onError(error) {
