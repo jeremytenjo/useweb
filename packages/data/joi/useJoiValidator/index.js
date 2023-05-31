@@ -1,4 +1,4 @@
-import useAsync from '../../useAsync'
+import useAsync from '../../useAsync/src'
 
 /**
  * {@link https://joi.dev/api/|Docs}

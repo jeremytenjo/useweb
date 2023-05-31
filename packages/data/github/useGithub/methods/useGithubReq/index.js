@@ -1,6 +1,6 @@
 import { request } from '@octokit/request'
 
-import useAsync from '../../../../useAsync'
+import useAsync from '../../../../useAsync/src'
 
 const useGithubReq = ({ githubAccessToken, requestUrl }) => {
   const fetcher = async (req = requestUrl, options = {}) => {
