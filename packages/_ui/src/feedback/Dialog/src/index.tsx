@@ -117,6 +117,7 @@ const DialogCTAs = ({ children, sx = {} as DialogProps['headerSx'] }) => {
         mx: '-15px',
         mb: '-15px',
         backgroundColor: '#F9FAFB',
+        alignItems: 'center',
         ...sx,
       }}
     >
