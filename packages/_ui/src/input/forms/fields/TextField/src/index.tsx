@@ -29,8 +29,6 @@ export type TextFieldProps<FormSchema> = {
   multiline?: boolean
   forcedErrorMessage?: string
   hideClearComponent?: boolean
-  // TODO https://codesandbox.io/s/autosize-textarea-owwtu?from-embed=&file=/src/App.tsx
-  autoHeight?: boolean
 }
 
 /**
@@ -210,6 +208,7 @@ export default function TextField<FormSchema>(defaultProps: TextFieldProps<FormS
               gridAutoFlow: 'column',
               gap: 1,
               alignItems: 'center',
+              alignSelf: props.multiline ? 'start' : 'normal',
             }}
           >
             {props.clearComponent ? (
