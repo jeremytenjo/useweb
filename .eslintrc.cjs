@@ -29,6 +29,7 @@ module.exports = {
     propWrapperFunctions: ['forbidExtraProps'],
   },
   rules: {
+    '@typescript-eslint/consistent-type-imports': 2,
     '@typescript-eslint/no-explicit-any': 0,
     'import/order': [
       'error',
