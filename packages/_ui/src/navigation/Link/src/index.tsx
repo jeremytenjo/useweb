@@ -14,17 +14,28 @@ interface NextLinkComposedProps
   extends Omit<NextLinkProps, 'href' | 'as' | 'onClick' | 'onMouseEnter'> {
   to: NextLinkProps['href']
   linkAs?: NextLinkProps['as']
+  dynamicHref?: DynamicHrefProps
 }
 
 export const NextLinkComposed = React.forwardRef<
   HTMLAnchorElement,
   NextLinkComposedProps
 >(function NextLinkComposed(props, ref) {
-  const { to, linkAs, replace, scroll, shallow, prefetch, locale, ...other } = props
+  const {
+    to,
+    linkAs,
+    replace,
+    scroll,
+    shallow,
+    prefetch,
+    locale,
+    dynamicHref,
+    ...other
+  } = props
 
   return (
     <NextLink
-      href={to}
+      href={dynamicHref || to}
       prefetch={prefetch}
       as={linkAs}
       replace={replace}
@@ -39,12 +50,26 @@ export const NextLinkComposed = React.forwardRef<
   )
 })
 
+type DynamicHrefProps = {
+  pathname: string
+  query: {
+    [key: string]: string | undefined | string[]
+  }
+}
+
 export type LinkProps = {
   as?: NextLinkProps['as']
   href: NextLinkProps['href']
   linkAs?: NextLinkProps['as'] // Useful when the as prop is shallow by styled().
   sx?: MuiLinkProps['sx']
   newTab?: boolean
+
+  //  dynamicHref example
+  // dynamicHref: {
+  //   pathname: '/my-games/[gameId]/sponsorships',
+  //   query: { gameId: router.query.gameId },
+  // },
+  dynamicHref?: DynamicHrefProps
 } & Omit<NextLinkComposedProps, 'to' | 'linkAs' | 'href'> &
   Omit<MuiLinkProps, 'href' | 'nonce' | 'onResize' | 'onResizeCapture'>
 
