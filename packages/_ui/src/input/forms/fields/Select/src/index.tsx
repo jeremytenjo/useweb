@@ -98,19 +98,20 @@ export default function Select({
               {...muiSelectProps}
             >
               {children ||
-                options.map((o) => (
-                  <Box
-                    component={'option'}
-                    key={o.value}
-                    {...(o as any)}
-                    sx={{
-                      textTransform: 'capitalize',
-                      ...(optionSx || {}),
-                    }}
-                  >
-                    {o.label}
-                  </Box>
-                ))}
+                options.map((o) => {
+                  return (
+                    <Box
+                      component={'option'}
+                      key={o.value}
+                      sx={{
+                        textTransform: 'capitalize',
+                        ...(optionSx || {}),
+                      }}
+                    >
+                      {o.label}
+                    </Box>
+                  )
+                })}
             </NativeSelect>
           )
         }}

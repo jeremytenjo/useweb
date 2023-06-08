@@ -121,3 +121,26 @@ const Link = React.forwardRef<HTMLAnchorElement, LinkProps>(function Link(props,
 })
 
 export default Link
+
+// converts /my-games/[gameId]/sponsorships to /my-games/123/sponsorships bases on the query object
+export const replaceSlugsWithQueries = (props: {
+  dynamicHref: LinkProps['dynamicHref']
+}) => {
+  const newStringArray: string[] = []
+  const split = props?.dynamicHref?.pathname.split('/') || []
+
+  split?.forEach((s) => {
+    if (s.startsWith('[') && s.endsWith(']')) {
+      const slug = s.replace('[', '').replace(']', '')
+      const query = props?.dynamicHref?.query?.[slug]
+      if (query) {
+        newStringArray.push(query as string)
+      }
+    } else {
+      newStringArray.push(s)
+    }
+  })
+  const newString = newStringArray.join('/')
+
+  return newString
+}
