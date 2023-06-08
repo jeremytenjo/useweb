@@ -2,7 +2,7 @@ import path from 'path'
 
 import glob from '../../../../../../packages/node/glob/glob.js'
 import createFile from '../../../../../../packages/node/createFile/createFile.js'
-import { PayloadTypes } from '../../startStorybook'
+import type { PayloadTypes } from '../../startStorybook'
 
 export default async function generateStoriesList(payload: PayloadTypes) {
   const storiesWithFullPaths = await glob(

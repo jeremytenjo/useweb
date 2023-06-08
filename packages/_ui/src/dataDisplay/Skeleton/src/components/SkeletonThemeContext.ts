@@ -1,6 +1,6 @@
 import React from 'react'
 
-import { SkeletonStyleProps } from './SkeletonStyleProps'
+import type { SkeletonStyleProps } from './SkeletonStyleProps'
 
 /**
  * @internal

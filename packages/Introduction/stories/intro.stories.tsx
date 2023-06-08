@@ -1,5 +1,5 @@
 import React from 'react'
-import { Meta } from '@storybook/react'
+import type { Meta } from '@storybook/react'
 
 import Text from '../../_ui/src/dataDisplay/Text/src'
 import Link from '../../_ui/src/navigation/Link/src'

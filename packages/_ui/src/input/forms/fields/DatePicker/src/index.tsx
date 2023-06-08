@@ -1,13 +1,16 @@
 import React from 'react'
-import Box, { BoxProps } from '@useweb/ui/Box'
+import type { BoxProps } from '@useweb/ui/Box';
+import Box from '@useweb/ui/Box'
 import Text from '@useweb/ui/Text'
 import Button from '@useweb/ui/Button'
-import date, { DateReturn } from '@useweb/date'
+import type { DateReturn } from '@useweb/date';
+import date from '@useweb/date'
 import { AdapterDayjs } from '@mui/x-date-pickers/AdapterDayjs'
 import { LocalizationProvider as MuiLocalizationProvider } from '@mui/x-date-pickers/LocalizationProvider'
+import type {
+  MobileDatePickerProps as MuiMobileDatePickerProps} from '@mui/x-date-pickers/MobileDatePicker';
 import {
-  MobileDatePicker as MuiDatePicker,
-  MobileDatePickerProps as MuiMobileDatePickerProps,
+  MobileDatePicker as MuiDatePicker
 } from '@mui/x-date-pickers/MobileDatePicker'
 import { useComponentUiTheme } from '@useweb/ui-theme'
 import { useFormContext, type RegisterOptions } from 'react-hook-form'

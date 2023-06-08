@@ -1,8 +1,9 @@
 import { useEffect, useMemo } from 'react'
+import type {
+  User} from 'firebase/auth';
 import {
   onAuthStateChanged,
   signOut as signOutFromFirebase,
-  User,
   type Auth as AuthInterface,
 } from 'firebase/auth'
 import { doc, getDoc, getFirestore, setDoc, updateDoc } from 'firebase/firestore'

@@ -1,5 +1,6 @@
 import { mutate as swrMutate, type Cache, type MutatorOptions, useSWRConfig } from 'swr'
-import arrayDB, { type AddTypes, UpdateTypes, RemoveTypes } from '@useweb/array-db'
+import type { UpdateTypes, RemoveTypes } from '@useweb/array-db';
+import arrayDB, { type AddTypes } from '@useweb/array-db'
 import assert from '@useweb/assert'
 
 import formatKey from '../../utils/formatKey'

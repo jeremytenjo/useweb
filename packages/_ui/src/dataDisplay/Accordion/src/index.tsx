@@ -2,8 +2,10 @@ import React from 'react'
 import MuiAccordion, {
   type AccordionProps as MuiAccordionProps,
 } from '@mui/material/Accordion'
-import AccordionSummary, { AccordionSummaryProps } from '@mui/material/AccordionSummary'
-import AccordionDetails, { AccordionDetailsProps } from '@mui/material/AccordionDetails'
+import type { AccordionSummaryProps } from '@mui/material/AccordionSummary';
+import AccordionSummary from '@mui/material/AccordionSummary'
+import type { AccordionDetailsProps } from '@mui/material/AccordionDetails';
+import AccordionDetails from '@mui/material/AccordionDetails'
 
 export type AccordionProps = {
   wrapperProps?: Omit<MuiAccordionProps, 'children'>

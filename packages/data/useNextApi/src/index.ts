@@ -1,4 +1,5 @@
-import useAsync, { type UseAsyncProps, UseAsyncReturn } from '@useweb/use-async'
+import type { UseAsyncReturn } from '@useweb/use-async';
+import useAsync, { type UseAsyncProps } from '@useweb/use-async'
 
 export type UseNextApiProps = Omit<UseAsyncProps, 'fn'> & {
   name: string

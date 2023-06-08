@@ -1,7 +1,8 @@
 import React, { createContext, useContext, useMemo } from 'react'
+import type {
+  ThemeOptions as MuiThemeOptions} from '@mui/material/styles';
 import {
-  ThemeProvider as MuiThemeProvider,
-  ThemeOptions as MuiThemeOptions,
+  ThemeProvider as MuiThemeProvider
 } from '@mui/material/styles'
 
 import createThemeFunction, {

@@ -1,7 +1,8 @@
 import React from 'react'
+import type {
+  AlertColor as MuiAlertColor} from '@mui/material/Alert';
 import MuiAlert, {
-  type AlertProps as MuiAlertProps,
-  AlertColor as MuiAlertColor,
+  type AlertProps as MuiAlertProps
 } from '@mui/material/Alert'
 
 export type AlertProps = MuiAlertProps

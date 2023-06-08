@@ -1,7 +1,7 @@
 import React from 'react'
 import { initializeApp } from 'firebase/app'
 import { getFunctions } from 'firebase/functions'
-import { Meta } from '@storybook/react'
+import type { Meta } from '@storybook/react'
 
 import { FirebaseProvider } from '../../../../firebase/src/useFirebase/src'
 import useFirebaseFunction from '../../useFirebaseFunction/src'

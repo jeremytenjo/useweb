@@ -3,7 +3,8 @@ import React from 'react'
 import Button from '@mui/material/Button'
 
 import TextField from '../../fields/TextField/src'
-import Select, { OptionProps } from '../../fields/Select/src'
+import type { OptionProps } from '../../fields/Select/src';
+import Select from '../../fields/Select/src'
 import ChipSelector from '../../../../dataDisplay/ChipSelector/src'
 
 import { Form } from './component'

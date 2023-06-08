@@ -1,7 +1,7 @@
 import React from 'react'
 import { initializeApp } from 'firebase/app'
 import { getMessaging } from 'firebase/messaging'
-import { Meta } from '@storybook/react'
+import type { Meta } from '@storybook/react'
 
 import { FirebaseProvider } from '../../useFirebase/src'
 import firebaseConfig from '../../../../../../../firebase/firebase.config'
