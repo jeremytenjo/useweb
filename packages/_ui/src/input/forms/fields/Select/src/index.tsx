@@ -39,7 +39,8 @@ export default function Select({
   ...props
 }: SelectProps) {
   const formContext = useFormContext()
-  const defaultSelectedOption = defaultValue || options?.[0]?.value
+  const defaultSelectedOption =
+    formContext?.control?._defaultValues?.[name] || defaultValue || options?.[0]?.value
 
   return (
     <Box
@@ -92,17 +93,21 @@ export default function Select({
               data-id={`select_${name}`}
               id={name}
               value={controlledValue || value}
-              // label={props.placeholder}
               onChange={handleOnChange}
               sx={{ ...(defaultSx as any), ...sx }}
               {...muiSelectProps}
             >
               {children ||
                 options.map((o) => {
+                  // needed in order to allow value to be passed to the option, prevent ts error
+                  const optionProps: any = {
+                    value: o.value,
+                  }
                   return (
                     <Box
                       component={'option'}
                       key={o.value}
+                      {...optionProps}
                       sx={{
                         textTransform: 'capitalize',
                         ...(optionSx || {}),
