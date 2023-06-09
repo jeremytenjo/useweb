@@ -115,6 +115,22 @@ export const InFormError = {
   },
 }
 
+export const InFormDocumentInput = {
+  render: () => {
+    return (
+      <Form
+        onSubmit={(formValues) => {
+          console.log(formValues)
+        }}
+      >
+        <InputFile name='profilePhoto' required='Missing file' isDoc />
+
+        <SubmitButton />
+      </Form>
+    )
+  },
+}
+
 const SubmitButton = () => {
   return (
     <Button
