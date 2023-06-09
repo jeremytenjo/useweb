@@ -1,4 +1,5 @@
-import React, { type ReactElement } from 'react'
+import React, { useMemo, type ReactElement } from 'react'
+import { Controller, useFormContext } from 'react-hook-form'
 import Button, { type ButtonProps } from '@mui/material/Button'
 import { useComponentUiTheme } from '@useweb/ui-theme'
 import Box from '@useweb/ui/Box'
@@ -8,9 +9,10 @@ import Text from '@useweb/ui/Text'
 type FileProps = File | File[] | undefined
 
 export type FileInputProps = {
-  onFileInput: ({ file }: { file: FileProps }) => any
+  onFileInput?: ({ file }: { file: FileProps }) => any
   label?: string
   sx?: ButtonProps['sx']
+  name?: string
   inputProps?: React.HTMLProps<HTMLInputElement>
   buttonProps?: ButtonProps
   error?: string | Error
@@ -29,14 +31,21 @@ export type FileInputProps = {
 }
 
 export default function FileInput(defaultProps: FileInputProps) {
+  const formContext = useFormContext()
   const { props, themeStyleOverrides } = useComponentUiTheme<FileInputProps>({
     defaultProps,
     componentName: 'FileInput',
   })
+  const defaultFile = props?.name
+    ? formContext?.control?._defaultValues?.[props?.name] ||
+      props?.previewImageProps?.defaultImagePreview
+    : undefined
 
-  const [imagePreview, setImagePreview] = React.useState<string | undefined>(
-    props?.previewImageProps?.defaultImagePreview,
-  )
+  const [imagePreview, setImagePreview] = React.useState<string | undefined>(defaultFile)
+
+  const showFilePreview = useMemo(() => {
+    return defaultFile || props.name || props?.previewImageProps?.showImagePreview
+  }, [props?.previewImageProps?.showImagePreview, defaultFile, props.name])
 
   const errorMessage = !props.error
     ? undefined
@@ -50,8 +59,9 @@ export default function FileInput(defaultProps: FileInputProps) {
       : e?.target?.files?.[0]
 
     if (file) {
-      props.onFileInput({ file })
-      if (props?.previewImageProps?.showImagePreview) {
+      props.onFileInput && props.onFileInput({ file })
+
+      if (showFilePreview) {
         setImagePreview(URL.createObjectURL(file as any))
       }
     }
@@ -116,7 +126,7 @@ export default function FileInput(defaultProps: FileInputProps) {
         />
       </Button>
 
-      {props.previewImageProps?.showImagePreview && (
+      {showFilePreview && (
         <Box
           data-id='ProductImagePreview'
           sx={{
@@ -165,7 +175,7 @@ export default function FileInput(defaultProps: FileInputProps) {
                 role='button'
                 onClick={() => {
                   setImagePreview(undefined)
-                  props.onFileInput({ file: undefined })
+                  props.onFileInput && props.onFileInput({ file: undefined })
                 }}
               >
                 <rect width='20' height='20' rx='10' fill='#111214' />
