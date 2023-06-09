@@ -5,7 +5,7 @@ import Form from '../../../Form/src'
 import TextFieldPaste, { type TextFieldPasteProps } from '../src'
 
 export default {
-  title: 'input/forms/TextFieldPaste',
+  title: 'input/forms/fields/TextFieldPaste',
   args: {},
 }
 

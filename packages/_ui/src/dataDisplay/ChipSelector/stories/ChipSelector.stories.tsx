@@ -122,7 +122,7 @@ const defaultArgs: ChipSelectorProps = {
 }
 
 export default {
-  title: 'Input/ChipSelector',
+  title: 'Input/Forms/fields/ChipSelector',
   args: defaultArgs,
   // https://storybook.js.org/docs/react/writing-docs/docs-page#remixing-docspage-using-doc-blocks
   parameters: {
