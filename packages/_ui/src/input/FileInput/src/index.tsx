@@ -1,5 +1,5 @@
 import React, { useMemo, type ReactElement } from 'react'
-import { Controller, useFormContext } from 'react-hook-form'
+import { Controller, useFormContext, type ControllerProps } from 'react-hook-form'
 import Button, { type ButtonProps } from '@mui/material/Button'
 import { useComponentUiTheme } from '@useweb/ui-theme'
 import Box from '@useweb/ui/Box'
@@ -9,9 +9,16 @@ import Text from '@useweb/ui/Text'
 type FileProps = File | File[] | undefined
 
 export type FileInputProps = {
-  onFileInput?: ({ file }: { file: FileProps }) => any
+  onFileInput?: ({
+    file,
+  }: {
+    file: FileProps
+    event?: React.ChangeEvent<HTMLInputElement>
+  }) => any
   label?: string
   sx?: ButtonProps['sx']
+  required?: string
+  rules?: ControllerProps['rules']
   name?: string
   inputProps?: React.HTMLProps<HTMLInputElement>
   buttonProps?: ButtonProps
@@ -21,6 +28,7 @@ export type FileInputProps = {
   titleSx?: ButtonProps['sx']
   hint?: ReactElement | string
   hintSx?: ButtonProps['sx']
+  formDefaultFile?: any
   previewImageProps?: {
     showImagePreview?: boolean
     wrapperSx?: ButtonProps['sx']
@@ -30,15 +38,70 @@ export type FileInputProps = {
   }
 }
 
-export default function FileInput(defaultProps: FileInputProps) {
+/** Must be wrapped in a `@useweb/ui/Form` component  */
+export default function FileInput(props: FileInputProps) {
+  if (!props.name) {
+    console.error("FileInput: 'name' prop is missing.")
+  }
+
   const formContext = useFormContext()
+
+  const defaultFile = props?.name
+    ? formContext?.control?._defaultValues?.[props?.name] ||
+      props?.previewImageProps?.defaultImagePreview
+    : undefined
+
+  const formDefaultFile = formContext?.control?._defaultValues?.[props.name as string]
+
+  return (
+    <Controller
+      name={props.name as string}
+      control={formContext?.control}
+      defaultValue={defaultFile}
+      rules={{
+        required: props.required,
+        ...(props.rules || {}),
+      }}
+      render={({
+        field: { onChange },
+        formState: {
+          errors: { [props.name as string]: error },
+        },
+      }) => {
+        const errorMessage = error
+          ? (error.message as string)
+          : !props.error
+          ? undefined
+          : props.error instanceof Error
+          ? String(props.error).replace(/"/g, '')
+          : JSON.stringify(props.error).replace(/"/g, '')
+
+        return (
+          <FileInputRaw
+            {...props}
+            onFileInput={(input) => {
+              onChange(input.event)
+              props.onFileInput && props.onFileInput(input)
+            }}
+            error={errorMessage}
+            formDefaultFile={formDefaultFile}
+          />
+        )
+      }}
+    />
+  )
+}
+
+/**
+ *  Does not require to be wrapped in a form
+ */
+export function FileInputRaw(defaultProps: FileInputProps) {
   const { props, themeStyleOverrides } = useComponentUiTheme<FileInputProps>({
     defaultProps,
     componentName: 'FileInput',
   })
   const defaultFile = props?.name
-    ? formContext?.control?._defaultValues?.[props?.name] ||
-      props?.previewImageProps?.defaultImagePreview
+    ? props?.formDefaultFile || props?.previewImageProps?.defaultImagePreview
     : undefined
 
   const [imagePreview, setImagePreview] = React.useState<string | undefined>(defaultFile)
@@ -47,25 +110,25 @@ export default function FileInput(defaultProps: FileInputProps) {
     return defaultFile || props.name || props?.previewImageProps?.showImagePreview
   }, [props?.previewImageProps?.showImagePreview, defaultFile, props.name])
 
-  const errorMessage = !props.error
-    ? undefined
-    : props.error instanceof Error
-    ? String(props.error).replace(/"/g, '')
-    : JSON.stringify(props.error).replace(/"/g, '')
-
   const onFileInput = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file: FileProps = props?.inputProps?.multiple
       ? e?.target?.files || ([] as any)
       : e?.target?.files?.[0]
 
     if (file) {
-      props.onFileInput && props.onFileInput({ file })
+      props.onFileInput && props.onFileInput({ file, event: e })
 
       if (showFilePreview) {
         setImagePreview(URL.createObjectURL(file as any))
       }
     }
   }
+
+  const errorMessage = !props.error
+    ? undefined
+    : props.error instanceof Error
+    ? String(props.error).replace(/"/g, '')
+    : JSON.stringify(props.error).replace(/"/g, '')
 
   return (
     <Box

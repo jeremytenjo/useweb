@@ -1,8 +1,9 @@
 //https://storybook.js.org/docs/react/writing-docs/docs-page
 import React from 'react'
 import Form from '@useweb/ui/Form'
+import Button from '@useweb/ui/Button'
 
-import InputFile, { type FileInputProps } from '../src'
+import InputFile, { FileInputRaw, type FileInputProps } from '../src'
 
 import Docs from './InputFile.docs'
 
@@ -13,7 +14,7 @@ const defaultArgs: FileInputProps = {
 }
 
 export default {
-  title: 'input/Forms/fields/InputFile',
+  title: 'input/Forms/fields/FileInput',
   args: defaultArgs,
   // https://storybook.js.org/docs/react/writing-docs/docs-page#remixing-docspage-using-doc-blocks
   parameters: {
@@ -26,7 +27,7 @@ export default {
 const Template = (args: FileInputProps) => {
   return (
     <>
-      <InputFile {...args} />
+      <FileInputRaw {...args} />
     </>
   )
 }
@@ -73,6 +74,7 @@ export const InForm = {
         }}
       >
         <InputFile name='profilePhoto' />
+        <SubmitButton />
       </Form>
     )
   },
@@ -91,7 +93,39 @@ export const InFormDefaultFile = {
         }}
       >
         <InputFile name='profilePhoto' />
+        <SubmitButton />
       </Form>
     )
   },
+}
+
+export const InFormError = {
+  render: () => {
+    return (
+      <Form
+        onSubmit={(formValues) => {
+          console.log(formValues)
+        }}
+      >
+        <InputFile name='profilePhoto' required='Missing file' />
+
+        <SubmitButton />
+      </Form>
+    )
+  },
+}
+
+const SubmitButton = () => {
+  return (
+    <Button
+      name='submit'
+      type='submit'
+      sx={{
+        width: 'fit-content',
+        mt: 2,
+      }}
+    >
+      Submit
+    </Button>
+  )
 }
