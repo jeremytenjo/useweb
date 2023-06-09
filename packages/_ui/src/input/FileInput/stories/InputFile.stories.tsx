@@ -12,7 +12,7 @@ const defaultArgs: FileInputProps = {
 }
 
 export default {
-  title: 'input/InputFile',
+  title: 'input/Forms/fields/InputFile',
   args: defaultArgs,
   // https://storybook.js.org/docs/react/writing-docs/docs-page#remixing-docspage-using-doc-blocks
   parameters: {
