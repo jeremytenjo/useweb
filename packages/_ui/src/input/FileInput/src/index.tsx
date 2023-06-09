@@ -80,7 +80,7 @@ export default function FileInput(props: FileInputProps) {
           <FileInputRaw
             {...props}
             onFileInput={(input) => {
-              onChange(input.event)
+              onChange(input.file)
               props.onFileInput && props.onFileInput(input)
             }}
             error={errorMessage}
