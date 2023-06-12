@@ -39,7 +39,20 @@ export type FileInputProps = {
   }
 }
 
-/** Must be wrapped in a `@useweb/ui/Form` component  */
+/** Must be wrapped in a `@useweb/ui/Form` component
+ * 
+ * `defaultValues` in form example:
+ * @example 
+ <Form
+ defaultValues={{
+    productImage: [
+      {
+        src: 'url',
+        type: 'image',
+      },
+    ],
+  }}
+  */
 export default function FileInput(defaultProps: FileInputProps) {
   const { props, themeStyleOverrides } = useComponentUiTheme<FileInputProps>({
     defaultProps,
