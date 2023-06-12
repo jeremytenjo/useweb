@@ -1,64 +1,97 @@
-import React, { useMemo, type ReactElement } from 'react'
+import React, { type ReactElement, useState, useMemo, useRef } from 'react'
 import { Controller, useFormContext, type ControllerProps } from 'react-hook-form'
 import Button, { type ButtonProps } from '@mui/material/Button'
 import { useComponentUiTheme } from '@useweb/ui-theme'
-import Box from '@useweb/ui/Box'
+import Box, { type BoxProps } from '@useweb/ui/Box'
 import Image, { type ImageProps } from '@useweb/ui/Image'
 import Text from '@useweb/ui/Text'
+import { createSvgIcon } from '@mui/material'
 
-type FileProps = File | File[] | undefined
+type FileProps = File[] | undefined
 
 export type FileInputProps = {
+  name: string
   onFileInput?: ({
-    file,
+    files,
   }: {
-    file: FileProps
+    files: FileProps
     event?: React.ChangeEvent<HTMLInputElement>
   }) => any
   label?: string
   sx?: ButtonProps['sx']
   required?: string
   rules?: ControllerProps['rules']
-  name?: string
   inputProps?: React.HTMLProps<HTMLInputElement>
   buttonProps?: ButtonProps
-  isDoc?: boolean
   error?: string | Error
   errorSx?: ButtonProps['sx']
   title?: ReactElement | string
   titleSx?: ButtonProps['sx']
   hint?: ReactElement | string
   hintSx?: ButtonProps['sx']
-  formDefaultFile?: any
-  previewImageProps?: {
-    showImagePreview?: boolean
-    wrapperSx?: ButtonProps['sx']
-    defaultImagePreview?: string | undefined
+  hidePreviews?: boolean
+  imageFilePreviewProps?: {
     imageProps?: ImageProps
+    sx?: ButtonProps['sx']
+  }
+  docFilePreviewProps?: {
     sx?: ButtonProps['sx']
   }
 }
 
 /** Must be wrapped in a `@useweb/ui/Form` component  */
-export default function FileInput(props: FileInputProps) {
+export default function FileInput(defaultProps: FileInputProps) {
+  const { props, themeStyleOverrides } = useComponentUiTheme<FileInputProps>({
+    defaultProps,
+    componentName: 'FileInput',
+  })
+  const inputRef = useRef<HTMLInputElement>(null)
+
   if (!props.name) {
     console.error("FileInput: 'name' prop is missing.")
   }
 
   const formContext = useFormContext()
 
-  const defaultFile = props?.name
-    ? formContext?.control?._defaultValues?.[props?.name] ||
-      props?.previewImageProps?.defaultImagePreview
-    : undefined
+  const defaultFiles = useMemo(() => {
+    const raw = formContext?.control?._defaultValues?.[defaultProps.name as string] || []
 
-  const formDefaultFile = formContext?.control?._defaultValues?.[props.name as string]
+    const dFiles = raw.map((file) => {
+      if (!file.type) {
+        throw new Error(
+          `Form 'defaultValues' ${defaultProps.name} property is missing a 'type' key (image | doc | video) 
+          example:
+
+          defaultValues: {
+            fileInput: [
+          {
+            src: 'path/to/file',
+            type: 'image',
+          },
+        ],
+      }, `,
+        )
+      }
+      const newFile: AddedFilesProps = {
+        id: String(file),
+        file,
+        type: file?.type,
+        src: file?.src,
+      }
+
+      return newFile
+    })
+
+    return dFiles || []
+  }, [formContext?.control?._defaultValues?.[defaultProps.name as string]])
+
+  const [addedFiles, setAddedFiles] = useState<AddedFilesProps[]>(defaultFiles || [])
 
   return (
     <Controller
       name={props.name as string}
       control={formContext?.control}
-      defaultValue={defaultFile}
+      defaultValue={defaultFiles}
       rules={{
         required: props.required,
         ...(props.rules || {}),
@@ -77,187 +110,185 @@ export default function FileInput(props: FileInputProps) {
           ? String(props.error).replace(/"/g, '')
           : JSON.stringify(props.error).replace(/"/g, '')
 
+        const onFileInput = (onFileInputProps: {
+          event?: React.ChangeEvent<HTMLInputElement>
+          updatedAddedFiles?: AddedFilesProps[]
+        }) => {
+          const rawFiles = inputRef?.current?.files || []
+          const files: FileProps =
+            (onFileInputProps?.updatedAddedFiles
+              ? onFileInputProps?.updatedAddedFiles.map((uf) => uf.file)
+              : Array.from(rawFiles)) || []
+
+          const updatedAddedFiles = files.map((file, index) => {
+            return {
+              id: String(index),
+              file,
+            }
+          })
+          setAddedFiles(onFileInputProps?.updatedAddedFiles || updatedAddedFiles)
+          onChange(files)
+          props.onFileInput && props.onFileInput({ files, event: onFileInputProps.event })
+        }
+
         return (
-          <FileInputRaw
-            {...props}
-            onFileInput={(input) => {
-              onChange(input.file)
-              props.onFileInput && props.onFileInput(input)
-            }}
-            error={errorMessage}
-            formDefaultFile={formDefaultFile}
-          />
+          <Box>
+            {/* Title */}
+            {props.title && (
+              <Box
+                data-id='fileInput_title'
+                className='fileInput_title'
+                sx={{
+                  mb: props.hint ? '4px' : '10px',
+                  fontWeight: 500,
+                  color: 'gray.700',
+                  ...(props.titleSx || {}),
+                }}
+              >
+                {props.title}
+              </Box>
+            )}
+
+            {/* Hint */}
+            {props.hint && (
+              <Text
+                text={props.hint}
+                tag='p'
+                sx={{
+                  color: 'gray.600',
+                  fontSize: '13px',
+                  mb: '10px',
+                  ...(props.hintSx || {}),
+                }}
+              />
+            )}
+
+            {/* Input */}
+            <Button
+              data-id='FileInput'
+              component='label'
+              variant='white'
+              sx={{
+                width: 'fit-content',
+                whiteSpace: 'nowrap',
+                ...themeStyleOverrides,
+                ...(props.sx || {}),
+              }}
+              {...((props.buttonProps as any) || {})}
+              name='FileInput'
+            >
+              {props.label || 'Upload File'}
+              <input
+                ref={inputRef}
+                hidden
+                type='file'
+                onChange={(event) => onFileInput({ event })}
+                onClick={(e: any) => {
+                  e.target.value = null
+                }}
+                {...(props.inputProps || {})}
+              />
+            </Button>
+
+            {/* Added Files */}
+            {Boolean(addedFiles.length) && !props.hidePreviews && (
+              <Box
+                sx={{
+                  mt: 2,
+                  display: 'grid',
+                  gridAutoFlow: 'column',
+                  gap: 1,
+                  justifyContent: 'start',
+                  overflowY: 'hidden',
+                  overflowX: 'auto',
+                }}
+              >
+                {addedFiles.map((file) => {
+                  const isImage = file?.file?.type?.includes('image/')
+
+                  if (isImage || file.type === 'image') {
+                    return (
+                      <FileWrapper
+                        id={file.id}
+                        addedFiles={addedFiles}
+                        onRemove={({ updatedAddedFiles }) => {
+                          setAddedFiles(updatedAddedFiles)
+                          onFileInput({ updatedAddedFiles })
+                        }}
+                      >
+                        <ImageFile
+                          src={
+                            file.type === 'image'
+                              ? file.src
+                              : URL.createObjectURL(file.file)
+                          }
+                          {...props.imageFilePreviewProps}
+                        />
+                      </FileWrapper>
+                    )
+                  } else {
+                    return (
+                      <FileWrapper
+                        id={file.id}
+                        addedFiles={addedFiles}
+                        onRemove={({ updatedAddedFiles }) => {
+                          setAddedFiles(updatedAddedFiles)
+                          onFileInput({ updatedAddedFiles })
+                        }}
+                      >
+                        <DocFile
+                          fileName={file?.file?.name || ''}
+                          fileType={file?.file?.type || ''}
+                          sx={{
+                            ...(props.docFilePreviewProps?.sx || {}),
+                          }}
+                        />
+                      </FileWrapper>
+                    )
+                  }
+                })}
+              </Box>
+            )}
+
+            {/* Error Message */}
+            {errorMessage && (
+              <Text
+                text={errorMessage}
+                data-id={`textfield_ErrorMessage`}
+                sx={{
+                  color: 'error.main',
+                  mt: 1,
+                  fontSize: '14px',
+                  ...(props.errorSx || {}),
+                }}
+              />
+            )}
+          </Box>
         )
       }}
     />
   )
 }
 
-/**
- *  Does not require to be wrapped in a form
- */
-export function FileInputRaw(defaultProps: FileInputProps) {
-  const { props, themeStyleOverrides } = useComponentUiTheme<FileInputProps>({
-    defaultProps,
-    componentName: 'FileInput',
-  })
-  const defaultFile = props?.name
-    ? props?.formDefaultFile || props?.previewImageProps?.defaultImagePreview
-    : undefined
+// Image Preview
+export type ImageFileProps = {
+  src: string | undefined
+} & FileInputProps['imageFilePreviewProps']
 
-  const [imagePreview, setImagePreview] = React.useState<string | undefined>(defaultFile)
-
-  const showFilePreview = useMemo(() => {
-    return defaultFile || props.name || props?.previewImageProps?.showImagePreview
-  }, [props?.previewImageProps?.showImagePreview, defaultFile, props.name])
-
-  const onFileInput = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file: FileProps = props?.inputProps?.multiple
-      ? e?.target?.files || ([] as any)
-      : e?.target?.files?.[0]
-
-    if (file) {
-      props.onFileInput && props.onFileInput({ file, event: e })
-
-      if (showFilePreview) {
-        setImagePreview(URL.createObjectURL(file as any))
-      }
-    }
-  }
-
-  const errorMessage = !props.error
-    ? undefined
-    : props.error instanceof Error
-    ? String(props.error).replace(/"/g, '')
-    : JSON.stringify(props.error).replace(/"/g, '')
-
-  return (
+export function ImageFile(props: ImageFileProps) {
+  return props.src ? (
     <Box
+      data-id='ProductImageFile'
       sx={{
-        ...(props.previewImageProps?.wrapperSx || {}),
+        position: 'relative',
+        width: 'fit-content',
+        '& img': {
+          width: '200px',
+          height: '200px',
+          objectFit: 'cover',
+        },
       }}
     >
-      {props.title && (
-        <Box
-          data-id='fileInput_title'
-          className='fileInput_title'
-          sx={{
-            mb: props.hint ? '4px' : '10px',
-            fontWeight: 500,
-            color: 'gray.700',
-            ...(props.titleSx || {}),
-          }}
-        >
-          {props.title}
-        </Box>
-      )}
-
-      {props.hint && (
-        <Text
-          text={props.hint}
-          tag='p'
-          sx={{
-            color: 'gray.600',
-            fontSize: '13px',
-            mb: '10px',
-            ...(props.hintSx || {}),
-          }}
-        />
-      )}
-
-      <Button
-        data-id='FileInput'
-        component='label'
-        variant='white'
-        sx={{
-          width: 'fit-content',
-          whiteSpace: 'nowrap',
-          ...themeStyleOverrides,
-          ...(props.sx || {}),
-        }}
-        {...((props.buttonProps as any) || {})}
-        name='FileInput'
-      >
-        {props.label || 'Input File'}
-        <input
-          hidden
-          type='file'
-          onChange={onFileInput}
-          onClick={(e: any) => {
-            e.target.value = null
-          }}
-          {...(props.inputProps || {})}
-        />
-      </Button>
-
-      {showFilePreview && (
-        <Box
-          data-id='ProductImagePreview'
-          sx={{
-            position: 'relative',
-            width: 'fit-content',
-            '& img': {
-              mt: '15px',
-              width: '200px',
-              height: '200px',
-              objectFit: 'cover',
-              ...((props.previewImageProps?.sx || {}) as any),
-            },
-            '& svg': {
-              mt: '15px',
-              width: '200px',
-              height: '200px',
-              ...((props.previewImageProps?.sx || {}) as any),
-            },
-            '& .inputFileClearButton': {
-              position: 'absolute',
-              top: '5px',
-              right: '5px',
-              cursor: 'pointer',
-              width: '20px',
-              height: '20px',
-            },
-          }}
-        >
-          {!props.isDoc && (
-            <ImagePreview
-              src={imagePreview}
-              imageProps={props.previewImageProps?.imageProps}
-              onReset={() => {
-                setImagePreview(undefined)
-                props.onFileInput && props.onFileInput({ file: undefined })
-              }}
-            />
-          )}
-        </Box>
-      )}
-
-      {/* Error Message */}
-      {errorMessage && (
-        <Text
-          text={errorMessage}
-          data-id={`textfield_ErrorMessage`}
-          sx={{
-            color: 'error.main',
-            mt: 1,
-            fontSize: '14px',
-            ...(props.errorSx || {}),
-          }}
-        />
-      )}
-    </Box>
-  )
-}
-
-type ImagePreviewProps = {
-  src: string | undefined
-  imageProps?: ImageProps
-  onReset?: () => any
-}
-
-function ImagePreview(props: ImagePreviewProps) {
-  return props.src ? (
-    <>
       <Image
         width={100}
         height={100}
@@ -265,40 +296,172 @@ function ImagePreview(props: ImagePreviewProps) {
         src={props.src}
         alt={`preview image`}
       />
-
-      {/* Reset Icon */}
-      <svg
-        width='20'
-        height='20'
-        viewBox='0 0 20 20'
-        fill='none'
-        xmlns='http://www.w3.org/2000/svg'
-        className='inputFileClearButton'
-        role='button'
-        onClick={props.onReset}
-      >
-        <rect width='20' height='20' rx='10' fill='#111214' />
-        <path
-          d='M9.99984 9.21441L12.7494 6.46484L13.5348 7.25028L10.7853 9.99984L13.5348 12.7494L12.7494 13.5348L9.99984 10.7853L7.25028 13.5348L6.46484 12.7494L9.21441 9.99984L6.46484 7.25028L7.25028 6.46484L9.99984 9.21441Z'
-          fill='white'
-        />
-      </svg>
-    </>
+    </Box>
   ) : (
-    <svg
-      width='500'
-      height='500'
-      viewBox='0 0 500 500'
-      fill='none'
-      xmlns='http://www.w3.org/2000/svg'
-    >
-      <rect width='500' height='500' fill='#F4F4F4' />
-      <path
-        fillRule='evenodd'
-        clipRule='evenodd'
-        d='M173.54 186.679C171.171 187.582 168.579 190.186 167.682 192.567C167 194.374 167 194.374 167 249.994C167 305.613 167 305.613 167.682 307.42C168.603 309.863 171.17 312.41 173.633 313.324C175.454 314 175.454 314 250 314C324.546 314 324.546 314 326.421 313.304C328.893 312.386 331.384 309.899 332.323 307.409C333 305.613 333 305.613 333 249.994C333 194.374 333 194.374 332.323 192.578C331.384 190.089 328.893 187.601 326.421 186.683C324.546 185.987 324.546 185.987 249.907 186.004C175.502 186.021 175.262 186.023 173.54 186.679ZM322.301 234.402V272.202L311.63 262.568C305.761 257.27 300.493 252.695 299.922 252.402C298.285 251.562 295.749 251.434 293.733 252.088C292.118 252.612 291.151 253.478 280.878 263.616C269.77 274.577 269.77 274.577 269.01 273.784C268.592 273.348 259.346 262.425 248.464 249.511C237.582 236.597 228.26 225.613 227.749 225.101C226.326 223.678 224.514 222.991 222.161 222.983C218.907 222.972 217.784 223.762 212.654 229.674C210.248 232.447 201.399 242.648 192.989 252.344L177.699 269.972V233.287V196.602H250H322.301V234.402ZM287.563 210.212C279.12 213.067 275.251 222.345 279.192 230.287C281.924 235.792 288.352 239.115 294.337 238.115C302.893 236.687 308.387 228.428 306.235 220.229C305.616 217.87 304.482 215.909 302.557 213.867C298.81 209.892 292.823 208.433 287.563 210.212Z'
-        fill='#B8B8B8'
-      />
-    </svg>
+    <PreviewIcon
+      sx={{
+        mt: '15px',
+        width: '200px',
+        height: '200px',
+      }}
+    />
   )
 }
+
+// File Attachment
+export type DocFileProps = {
+  fileType: File['type']
+  fileName: string
+  sx?: BoxProps['sx']
+}
+
+export function DocFile(props: DocFileProps) {
+  const ext = props.fileType.split('/').pop()
+
+  return (
+    <Box
+      data-id='DocFile'
+      sx={{
+        width: 100,
+        height: 100,
+        position: 'relative',
+        borderRadius: '6px',
+        userSelect: 'none',
+        backgroundColor: 'primary.light',
+        display: 'grid',
+        alignItems: 'center',
+        justifyContent: 'center',
+        justifyItems: 'center',
+        ...(props.sx || {}),
+      }}
+    >
+      <Box
+        sx={{
+          width: 50,
+          height: 50,
+          backgroundColor: 'primary.light',
+          color: 'primary.dark',
+          borderWidth: '2px',
+          borderStyle: 'solid',
+          fontSize: '12px',
+          borderColor: 'primary.dark',
+          borderRadius: '100px',
+          textAlign: 'center',
+          display: 'flex',
+          alignItems: 'center',
+          justifyItems: 'center',
+          justifyContent: 'center',
+          fontWeight: 600,
+        }}
+      >
+        {ext}
+      </Box>
+
+      <Box
+        sx={{
+          overflow: 'hidden',
+          width: '100%',
+        }}
+      >
+        <Text
+          text={props.fileName}
+          sx={{
+            overflow: 'hidden',
+            whiteSpace: 'nowrap',
+            textOverflow: 'ellipsis',
+            px: 1,
+            color: 'black.main',
+            fontSize: '13px',
+            textAlign: 'center',
+          }}
+        />
+      </Box>
+    </Box>
+  )
+}
+
+// Common
+type AddedFilesProps = {
+  id: string
+  file: File
+  type?: 'image' | 'doc' | 'video'
+  src?: string
+  name?: string
+}
+
+const FileWrapper = (props: {
+  id: string
+  children: any
+  onRemove: (props: { updatedAddedFiles: AddedFilesProps[] }) => any
+  addedFiles: AddedFilesProps[]
+}) => {
+  const handleRemove = () => {
+    const updatedAddedFiles: AddedFilesProps[] = props.addedFiles.filter(
+      (file) => file.id !== props.id,
+    )
+
+    props.onRemove({
+      updatedAddedFiles,
+    })
+  }
+  return (
+    <Box
+      sx={{
+        position: 'relative',
+        width: 'fit-content',
+      }}
+    >
+      {props.children}
+
+      <RemoveIcon
+        onClick={handleRemove}
+        sx={{
+          position: 'absolute',
+          top: '5px',
+          right: '5px',
+          cursor: 'pointer',
+          width: '20px',
+          height: '20px',
+        }}
+      />
+    </Box>
+  )
+}
+
+const RemoveIcon = createSvgIcon(
+  <svg
+    width='20'
+    height='20'
+    viewBox='0 0 20 20'
+    fill='none'
+    xmlns='http://www.w3.org/2000/svg'
+    className='inputFileClearButton'
+    role='button'
+  >
+    <rect width='20' height='20' rx='10' fill='#111214' />
+    <path
+      d='M9.99984 9.21441L12.7494 6.46484L13.5348 7.25028L10.7853 9.99984L13.5348 12.7494L12.7494 13.5348L9.99984 10.7853L7.25028 13.5348L6.46484 12.7494L9.21441 9.99984L6.46484 7.25028L7.25028 6.46484L9.99984 9.21441Z'
+      fill='white'
+    />
+  </svg>,
+  'RemoveIcon',
+)
+
+const PreviewIcon = createSvgIcon(
+  <svg
+    width='500'
+    height='500'
+    viewBox='0 0 500 500'
+    fill='none'
+    xmlns='http://www.w3.org/2000/svg'
+  >
+    <rect width='500' height='500' fill='#F4F4F4' />
+    <path
+      fillRule='evenodd'
+      clipRule='evenodd'
+      d='M173.54 186.679C171.171 187.582 168.579 190.186 167.682 192.567C167 194.374 167 194.374 167 249.994C167 305.613 167 305.613 167.682 307.42C168.603 309.863 171.17 312.41 173.633 313.324C175.454 314 175.454 314 250 314C324.546 314 324.546 314 326.421 313.304C328.893 312.386 331.384 309.899 332.323 307.409C333 305.613 333 305.613 333 249.994C333 194.374 333 194.374 332.323 192.578C331.384 190.089 328.893 187.601 326.421 186.683C324.546 185.987 324.546 185.987 249.907 186.004C175.502 186.021 175.262 186.023 173.54 186.679ZM322.301 234.402V272.202L311.63 262.568C305.761 257.27 300.493 252.695 299.922 252.402C298.285 251.562 295.749 251.434 293.733 252.088C292.118 252.612 291.151 253.478 280.878 263.616C269.77 274.577 269.77 274.577 269.01 273.784C268.592 273.348 259.346 262.425 248.464 249.511C237.582 236.597 228.26 225.613 227.749 225.101C226.326 223.678 224.514 222.991 222.161 222.983C218.907 222.972 217.784 223.762 212.654 229.674C210.248 232.447 201.399 242.648 192.989 252.344L177.699 269.972V233.287V196.602H250H322.301V234.402ZM287.563 210.212C279.12 213.067 275.251 222.345 279.192 230.287C281.924 235.792 288.352 239.115 294.337 238.115C302.893 236.687 308.387 228.428 306.235 220.229C305.616 217.87 304.482 215.909 302.557 213.867C298.81 209.892 292.823 208.433 287.563 210.212Z'
+      fill='#B8B8B8'
+    />
+  </svg>,
+  'PreviewIcon',
+)

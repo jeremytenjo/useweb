@@ -3,32 +3,42 @@ import React from 'react'
 import Form from '@useweb/ui/Form'
 import Button from '@useweb/ui/Button'
 
-import InputFile, { FileInputRaw, type FileInputProps } from '../src'
-
-import Docs from './InputFile.docs'
+import FileInput, { type FileInputProps } from '../src'
 
 const defaultArgs: FileInputProps = {
-  onFileInput({ file }) {
-    console.log(file)
+  name: 'fileInput',
+  onFileInput({ files }) {
+    console.log(files)
   },
 }
 
 export default {
   title: 'input/Forms/fields/FileInput',
   args: defaultArgs,
-  // https://storybook.js.org/docs/react/writing-docs/docs-page#remixing-docspage-using-doc-blocks
-  parameters: {
-    docs: {
-      page: Docs,
-    },
-  },
 }
 
 const Template = (args: FileInputProps) => {
+  const { formArgs } = args as any
+
   return (
-    <>
-      <FileInputRaw {...args} />
-    </>
+    <Form
+      onSubmit={(formValues) => {
+        console.log('formValues', formValues)
+      }}
+      {...formArgs}
+    >
+      <FileInput {...args} />
+      <Button
+        name='submit'
+        type='submit'
+        sx={{
+          width: 'fit-content',
+          mt: 2,
+        }}
+      >
+        Submit
+      </Button>
+    </Form>
   )
 }
 
@@ -40,14 +50,33 @@ export const Default = {
 
 const variantArgs: FileInputProps = {
   ...defaultArgs,
-  previewImageProps: {
-    showImagePreview: true,
+}
+
+export const WithAddedFiles = {
+  ...Default,
+  args: {
+    ...variantArgs,
+    formArgs: {
+      defaultValues: {
+        fileInput: [
+          {
+            src: 'https://images.unsplash.com/photo-1685287210858-7f23c1da3375?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=714&q=80',
+            type: 'image',
+          },
+          {
+            src: 'https://images.unsplash.com/photo-1685287210858-7f23c1da3375?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=714&q=80',
+            type: 'doc',
+            name: 'My document',
+          },
+        ],
+      },
+    },
   },
 }
 
-export const ImagePreview = {
+export const Multiple = {
   ...Default,
-  args: variantArgs,
+  args: { ...variantArgs, inputProps: { multiple: true } },
 }
 
 export const Error = {
@@ -65,83 +94,33 @@ export const Hint = {
   args: { ...variantArgs, title: 'Name', hint: 'It has to be an image' },
 }
 
-export const InForm = {
-  render: () => {
-    return (
-      <Form
-        onSubmit={(formValues) => {
-          console.log(formValues)
-        }}
-      >
-        <InputFile name='profilePhoto' />
-        <SubmitButton />
-      </Form>
-    )
-  },
-}
-
 export const InFormDefaultFile = {
-  render: () => {
-    return (
-      <Form
-        onSubmit={(formValues) => {
-          console.log(formValues)
-        }}
-        defaultValues={{
-          profilePhoto:
-            'https://images.unsplash.com/photo-1685287210858-7f23c1da3375?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=714&q=80',
-        }}
-      >
-        <InputFile name='profilePhoto' />
-        <SubmitButton />
-      </Form>
-    )
+  ...Default,
+  args: {
+    ...variantArgs,
+    defaultProps: {
+      profilePhoto: [
+        'https://images.unsplash.com/photo-1685287210858-7f23c1da3375?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=714&q=80',
+      ],
+    },
   },
 }
 
 export const InFormError = {
-  render: () => {
-    return (
-      <Form
-        onSubmit={(formValues) => {
-          console.log(formValues)
-        }}
-      >
-        <InputFile name='profilePhoto' required='Missing file' />
-
-        <SubmitButton />
-      </Form>
-    )
+  ...Default,
+  args: {
+    ...variantArgs,
+    required: 'Missing file',
   },
 }
 
 export const InFormDocumentInput = {
-  render: () => {
-    return (
-      <Form
-        onSubmit={(formValues) => {
-          console.log(formValues)
-        }}
-      >
-        <InputFile name='profilePhoto' required='Missing file' isDoc />
-
-        <SubmitButton />
-      </Form>
-    )
+  ...Default,
+  args: {
+    ...variantArgs,
+    required: 'Missing file',
+    inputProps: {
+      multiple: true,
+    },
   },
-}
-
-const SubmitButton = () => {
-  return (
-    <Button
-      name='submit'
-      type='submit'
-      sx={{
-        width: 'fit-content',
-        mt: 2,
-      }}
-    >
-      Submit
-    </Button>
-  )
 }
