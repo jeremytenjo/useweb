@@ -86,7 +86,7 @@ export default function FileInput(defaultProps: FileInputProps) {
         )
       }
       const newFile: AddedFilesProps = {
-        id: String(file),
+        id: String(file?.src),
         file,
         type: file?.type,
         src: file?.src,
@@ -195,7 +195,9 @@ export default function FileInput(defaultProps: FileInputProps) {
                 ref={inputRef}
                 hidden
                 type='file'
-                onChange={(event) => onFileInput({ event })}
+                onChange={(event) => {
+                  onFileInput({ event })
+                }}
                 onClick={(e: any) => {
                   e.target.value = null
                 }}
