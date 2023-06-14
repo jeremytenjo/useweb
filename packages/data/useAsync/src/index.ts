@@ -17,7 +17,7 @@ export type UseAsyncReturn<ExecPayload = any, ResultSchema = any> = {
   result: ResultSchema
   exec: (
     payload?: ExecPayload | undefined,
-  ) => Promise<{ result: ResultSchema; error: Error }>
+  ) => Promise<{ result: ResultSchema | undefined; error: Error | undefined } | null>
 }
 
 /**
