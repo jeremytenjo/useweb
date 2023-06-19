@@ -5,6 +5,11 @@ export type AssertProps<PropsSchema = object> = {
   requiredProps?: (keyof PropsSchema)[]
 }
 
+/**
+ * Asserts that the given props are defined.
+ *
+ * NOTE: This function does validate required types in the schema.
+ */
 export default function assert<PropsSchema = object>(props: AssertProps<PropsSchema>) {
   const missingProps: string[] = []
   const { ignoreProps = [] } = props
