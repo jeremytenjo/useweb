@@ -14,7 +14,7 @@ export default function assert<PropsSchema = object>(props: AssertProps<PropsSch
   }
 
   if (props.props) {
-    if (props.requiredProps) {
+    if (props.requiredProps && props.requiredProps?.length) {
       props.requiredProps.forEach((requiredProp) => {
         const reqProp = String(requiredProp)
 
