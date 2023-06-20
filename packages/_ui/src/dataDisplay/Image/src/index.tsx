@@ -6,13 +6,20 @@ import Skeleton, { type SkeletonProps } from '@useweb/ui/Skeleton'
 
 export type ImageProps = Omit<NextImageProps, 'src'> & {
   src: string | undefined
+  'data-id'?: string
   sx?: BoxProps['sx']
   wrapperSx?: BoxProps['sx']
   skeletonProps?: Partial<SkeletonProps>
 }
 
 export default function Image(props: ImageProps) {
-  const { sx = {}, wrapperSx = {}, skeletonProps = {}, ...nextImageProps } = props
+  const {
+    sx = {},
+    wrapperSx = {},
+    skeletonProps = {},
+    'data-id': dataId = 'Image',
+    ...nextImageProps
+  } = props
 
   return (
     <Skeleton
@@ -22,6 +29,7 @@ export default function Image(props: ImageProps) {
       {...skeletonProps}
     >
       <Box
+        data-id={dataId}
         sx={{
           ...wrapperSx,
           '& img': {
