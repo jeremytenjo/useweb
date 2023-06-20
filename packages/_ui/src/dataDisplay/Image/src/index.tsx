@@ -12,7 +12,7 @@ export type ImageProps = Omit<NextImageProps, 'src'> & {
 }
 
 export default function Image(props: ImageProps) {
-  const { sx = {}, wrapperSx = {}, skeletonProps, ...nextImageProps } = props
+  const { sx = {}, wrapperSx = {}, skeletonProps = {}, ...nextImageProps } = props
 
   return (
     <Skeleton
