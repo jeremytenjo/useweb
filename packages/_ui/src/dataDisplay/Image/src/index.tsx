@@ -8,14 +8,19 @@ export type ImageProps = Omit<NextImageProps, 'src'> & {
   src: string | undefined
   sx?: BoxProps['sx']
   wrapperSx?: BoxProps['sx']
-  skeletonProps?: Omit<SkeletonProps, 'loading' | 'children'>
+  skeletonProps?: Partial<SkeletonProps>
 }
 
 export default function Image(props: ImageProps) {
   const { sx = {}, wrapperSx = {}, skeletonProps, ...nextImageProps } = props
 
   return (
-    <Skeleton loading={!nextImageProps.src} {...skeletonProps}>
+    <Skeleton
+      loading={!nextImageProps.src}
+      width={nextImageProps.width}
+      height={nextImageProps.height}
+      {...skeletonProps}
+    >
       <Box
         sx={{
           ...wrapperSx,
