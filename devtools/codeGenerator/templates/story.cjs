@@ -46,6 +46,7 @@ const defaultArgs: ${propsName} = {
 export default {
   title: '${storyPrefix}/${name}',
   args: defaultArgs,
+  ${isFunction ? `component: ${name}` : ''}
 }
 
 const Template = (args: ${propsName}) => {
