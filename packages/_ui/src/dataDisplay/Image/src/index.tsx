@@ -23,7 +23,7 @@ export default function Image(props: ImageProps) {
 
   return (
     <Skeleton
-      loading={!nextImageProps.src}
+      loading={nextImageProps.src === undefined || nextImageProps.src === ''}
       width={nextImageProps.width}
       height={nextImageProps.height}
       {...skeletonProps}
@@ -37,7 +37,7 @@ export default function Image(props: ImageProps) {
           } as any,
         }}
       >
-        <NextImage {...(nextImageProps as any)} />
+        {props.src !== undefined && <NextImage {...(nextImageProps as any)} />}
       </Box>
     </Skeleton>
   )
