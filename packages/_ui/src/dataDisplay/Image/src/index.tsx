@@ -31,6 +31,7 @@ export default function Image(props: ImageProps) {
       <Box
         data-id={dataId}
         sx={{
+          display: 'contents',
           ...wrapperSx,
           '& img': {
             ...sx,
