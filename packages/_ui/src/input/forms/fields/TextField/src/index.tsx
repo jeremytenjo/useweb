@@ -22,6 +22,8 @@ export type TextFieldProps<FormSchema> = {
   clearComponent?: any
   type?: string
   registerProps?: RegisterOptions
+  // https://react-hook-form.com/docs/useform/register#options
+  validate?: RegisterOptions['validate']
   label?: ReactElement | string
   labelWrapperSx?: BoxProps['sx']
   hint?: ReactElement | string
@@ -56,6 +58,7 @@ export default function TextField<FormSchema>(defaultProps: TextFieldProps<FormS
     required: props.required,
     onChange: () => props.onChange && props.onChange({ value: getValues(name) }),
     ...(props.registerProps || {}),
+    validate: props.validate,
     ...(props.registerProps?.pattern
       ? {
           ...props.registerProps?.pattern,
