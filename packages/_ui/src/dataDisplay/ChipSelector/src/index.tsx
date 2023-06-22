@@ -1,4 +1,4 @@
-import React, { useState, type ReactElement } from 'react'
+import React, { useState, type ReactElement, useEffect } from 'react'
 import Chip, { type ChipProps } from '@useweb/ui/Chip'
 import Box, { type BoxProps } from '@useweb/ui/Box'
 import Select, { type SelectProps } from '@mui/material/Select'
@@ -56,8 +56,17 @@ export default function ChipSelector(defaultProps: ChipSelectorProps) {
   const { options = [], placeholder = props.name, capitalizeOptionLabel = true } = props
 
   const [selectValues, setSelectValues] = React.useState<(string | number)[]>(
-    props.defaultValues || form.formState.defaultValues?.[props.name] || [],
+    props.defaultValues || form.control?._defaultValues?.[props.name] || [],
   )
+
+  useEffect(() => {
+    const defaultValues =
+      props.defaultValues || form.control?._defaultValues?.[props.name]
+
+    if (defaultValues) {
+      setSelectValues(defaultValues)
+    }
+  }, [props.defaultValues, form.control?._defaultValues?.[props.name]])
 
   const handleChange = ({ value: currentSelectValue }) => {
     const selectedOptionsValues = currentSelectValue.map((c) => {
@@ -134,7 +143,7 @@ export default function ChipSelector(defaultProps: ChipSelectorProps) {
           />
         }
         renderValue={(selected: any) => {
-          if (selected.length === 0) {
+          if (selected?.length === 0) {
             return (
               <span
                 className='text-placeholder'
@@ -150,7 +159,7 @@ export default function ChipSelector(defaultProps: ChipSelectorProps) {
           return (
             <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 0.5 }}>
               {selected.map((value) => {
-                const item = options?.find((d) => d.value === value?.value || value)
+                const item = options?.find((d) => d.value === value)
 
                 return (
                   <Chip
