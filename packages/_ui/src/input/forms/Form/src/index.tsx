@@ -1,6 +1,7 @@
 import React, { forwardRef, useEffect } from 'react'
 import Box, { type BoxProps } from '@mui/material/Box'
 // http://localhost:6006/?path=/story/api-tiktok-watermark-remover--test
+import type { UseFormReturn } from 'react-hook-form'
 import { FormProvider, useForm, useFormContext, type FieldValues } from 'react-hook-form'
 
 export { useFormContext }
@@ -124,4 +125,15 @@ export function ResetForm<FormProps extends FieldValues = FieldValues>(props: {
   }, [props.resetIfTrue])
 
   return null
+}
+
+/**
+ * Use to use form context in a child field
+ */
+export function FormContext<FormProps extends FieldValues = FieldValues>(props: {
+  field: (props: { formContext: UseFormReturn<FormProps, any> }) => any
+}) {
+  const formContext = useFormContext<FormProps>()
+
+  return props.field({ formContext })
 }
