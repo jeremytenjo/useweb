@@ -7,7 +7,7 @@ import useAsync, { type UseAsyncProps } from '@useweb/use-async'
 
 export type ConfirmationButtonProps = {
   triggerButtonProps: Omit<ButtonProps, 'children'> & {
-    label: string
+    label: string | React.ReactNode
   }
   dialogProps: Omit<DialogProps, 'open' | 'onClose' | 'children'> & {
     title: string
