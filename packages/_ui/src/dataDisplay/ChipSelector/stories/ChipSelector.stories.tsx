@@ -123,6 +123,7 @@ const defaultArgs: ChipSelectorProps = {
 export default {
   title: 'Input/Forms/fields/ChipSelector',
   args: defaultArgs,
+  component: ChipSelector,
   // https://storybook.js.org/docs/react/writing-docs/docs-page#remixing-docspage-using-doc-blocks
   parameters: {
     docs: {
@@ -133,8 +134,10 @@ export default {
 
 const Template = (args) => {
   return (
-    <Form onSubmit={() => null}>
+    <Form onSubmit={(vals) => console.log('vals', vals)}>
       <ChipSelector {...args} />
+      <br />
+      <button type='submit'>submit</button>
     </Form>
   )
 }
@@ -149,5 +152,22 @@ export const Label = {
   ...Default,
   args: {
     label: 'label',
+  },
+}
+
+export const WithDefaultValues = {
+  render: (args) => {
+    return (
+      <Form
+        onSubmit={(vals) => console.log('vals', vals)}
+        defaultValues={{
+          [args.name]: ['1', '2'],
+        }}
+      >
+        <ChipSelector {...args} />
+        <br />
+        <button type='submit'>submit</button>
+      </Form>
+    )
   },
 }

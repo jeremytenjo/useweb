@@ -7,6 +7,7 @@ import MenuItem from '@useweb/ui/MenuItem'
 import { useComponentUiTheme } from '@useweb/ui-theme'
 import Text from '@useweb/ui/Text'
 import Button from '@useweb/ui/Button'
+import { useFormContext } from 'react-hook-form'
 
 export type OptionsProps = {
   label: string
@@ -20,7 +21,6 @@ export type ChipSelectorProps = {
     selectedOptions: OptionsProps
     selectedOptionsValues: string[]
   }) => any
-  defaultValues?: OptionsProps
   options?: OptionsProps
   sx?: SelectProps['sx']
   inputProps?: OutlinedInputProps
@@ -44,18 +44,17 @@ export default function ChipSelector(defaultProps: ChipSelectorProps) {
     componentName: 'ChipSelector',
   })
 
+  const form = useFormContext()
+
   if (!props.name) {
     throw new Error('ChipSelector missing name prop')
   }
 
   const { options = [], placeholder = props.name, capitalizeOptionLabel = true } = props
-  const defaultValues =
-    props.defaultValues?.map((d) => {
-      return d.value
-    }) || []
 
-  const [selectValues, setSelectValues] =
-    React.useState<(string | number)[]>(defaultValues)
+  const [selectValues, setSelectValues] = React.useState<(string | number)[]>(
+    form.formState.defaultValues?.[props.name] || [],
+  )
 
   const handleChange = ({ value: currentSelectValue }) => {
     const selectedOptionsValues = currentSelectValue.map((c) => {
@@ -67,6 +66,13 @@ export default function ChipSelector(defaultProps: ChipSelectorProps) {
     })
 
     setSelectValues(selectedOptionsValues)
+
+    form.setValue(props.name, selectedOptionsValues, {
+      shouldDirty: true,
+      shouldTouch: true,
+      shouldValidate: true,
+    })
+
     props.onChange && props.onChange({ selectedOptions, selectedOptionsValues })
   }
 

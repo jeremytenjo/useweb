@@ -67,7 +67,7 @@ export default function FileInput(defaultProps: FileInputProps) {
   const formContext = useFormContext()
 
   const defaultFiles = useMemo(() => {
-    const raw = formContext?.control?._defaultValues?.[defaultProps.name as string] || []
+    const raw = formContext?.formState?.defaultValues?.[defaultProps.name as string] || []
 
     const dFiles = raw.map((file) => {
       if (!file.type) {
@@ -96,7 +96,7 @@ export default function FileInput(defaultProps: FileInputProps) {
     })
 
     return dFiles || []
-  }, [formContext?.control?._defaultValues?.[defaultProps.name as string]])
+  }, [formContext?.formState?.defaultValues?.[defaultProps.name as string]])
 
   const [addedFiles, setAddedFiles] = useState<AddedFilesProps[]>(defaultFiles || [])
 
