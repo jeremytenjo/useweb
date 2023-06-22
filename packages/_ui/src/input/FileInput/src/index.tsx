@@ -1,4 +1,4 @@
-import React, { type ReactElement, useState, useMemo, useRef } from 'react'
+import React, { type ReactElement, useState, useEffect, useRef } from 'react'
 import { Controller, useFormContext, type ControllerProps } from 'react-hook-form'
 import Button, { type ButtonProps } from '@mui/material/Button'
 import { useComponentUiTheme } from '@useweb/ui-theme'
@@ -66,45 +66,45 @@ export default function FileInput(defaultProps: FileInputProps) {
 
   const form = useFormContext()
 
-  const defaultFiles = useMemo(() => {
-    const raw = form.control?._defaultValues?.[defaultProps.name as string] || []
+  const [addedFiles, setAddedFiles] = useState<AddedFilesProps[]>([])
+  const formDefaultValues = form.control?._defaultValues?.[props.name]
 
-    const dFiles = raw.map((file) => {
-      if (!file.type) {
-        throw new Error(
-          `Form 'defaultValues' ${defaultProps.name} property is missing a 'type' key (image | doc | video) 
-          example:
+  useEffect(() => {
+    if (formDefaultValues) {
+      const dFiles = formDefaultValues.map((file) => {
+        if (!file.type) {
+          throw new Error(
+            `Form 'defaultValues' ${props.name} property is missing a 'type' key (image | doc | video) 
+            example:
+            
+            defaultValues: {
+              fileInput: [
+                {
+                  src: 'path/to/file',
+                  type: 'image',
+                },
+              ],
+            }, `,
+          )
+        }
+        const newFile: AddedFilesProps = {
+          id: String(file?.src),
+          file,
+          type: file?.type,
+          src: file?.src,
+        }
 
-          defaultValues: {
-            fileInput: [
-          {
-            src: 'path/to/file',
-            type: 'image',
-          },
-        ],
-      }, `,
-        )
-      }
-      const newFile: AddedFilesProps = {
-        id: String(file?.src),
-        file,
-        type: file?.type,
-        src: file?.src,
-      }
+        return newFile
+      })
 
-      return newFile
-    })
-
-    return dFiles || []
-  }, [form.control?._defaultValues?.[defaultProps.name as string]])
-
-  const [addedFiles, setAddedFiles] = useState<AddedFilesProps[]>(defaultFiles || [])
+      setAddedFiles(dFiles)
+    }
+  }, [formDefaultValues])
 
   return (
     <Controller
       name={props.name as string}
       control={form?.control}
-      defaultValue={defaultFiles}
       rules={{
         required: props.required,
         ...(props.rules || {}),
