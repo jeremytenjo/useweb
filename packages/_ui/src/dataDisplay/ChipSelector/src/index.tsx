@@ -14,12 +14,14 @@ export type OptionsProps = {
   value: string | number
 }[]
 
+type SelectedOptionsValues = string[]
+
 export type ChipSelectorProps = {
   name: string
   placeholder?: string
   onChange?: (props: {
     selectedOptions: OptionsProps
-    selectedOptionsValues: string[]
+    selectedOptionsValues: SelectedOptionsValues
   }) => any
   options?: OptionsProps
   sx?: SelectProps['sx']
@@ -30,6 +32,7 @@ export type ChipSelectorProps = {
   labelWrapperSx?: BoxProps['sx']
   hint?: ReactElement | string
   hintSx?: BoxProps['sx']
+  defaultValues?: SelectedOptionsValues
 }
 
 /**
@@ -53,7 +56,7 @@ export default function ChipSelector(defaultProps: ChipSelectorProps) {
   const { options = [], placeholder = props.name, capitalizeOptionLabel = true } = props
 
   const [selectValues, setSelectValues] = React.useState<(string | number)[]>(
-    form.formState.defaultValues?.[props.name] || [],
+    props.defaultValues || form.formState.defaultValues?.[props.name] || [],
   )
 
   const handleChange = ({ value: currentSelectValue }) => {
@@ -147,10 +150,12 @@ export default function ChipSelector(defaultProps: ChipSelectorProps) {
           return (
             <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 0.5 }}>
               {selected.map((value) => {
+                const item = options?.find((d) => d.value === value?.value || value)
+
                 return (
                   <Chip
-                    key={value}
-                    label={options?.find((d) => d.value === value)?.label}
+                    key={item?.value}
+                    label={item?.label}
                     sx={{
                       textTransform: 'capitalize',
                       height: '23px',
