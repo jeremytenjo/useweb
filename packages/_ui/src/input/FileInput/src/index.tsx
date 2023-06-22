@@ -103,7 +103,7 @@ export default function FileInput(defaultProps: FileInputProps) {
 
   return (
     <Controller
-      name={props.name as string}
+      name={props.name}
       control={form?.control}
       rules={{
         required: props.required,
@@ -224,6 +224,7 @@ export default function FileInput(defaultProps: FileInputProps) {
                   if (isImage || file.type === 'image') {
                     return (
                       <FileWrapper
+                        key={file.id}
                         id={file.id}
                         addedFiles={addedFiles}
                         onRemove={({ updatedAddedFiles }) => {
@@ -244,6 +245,7 @@ export default function FileInput(defaultProps: FileInputProps) {
                   } else {
                     return (
                       <FileWrapper
+                        key={file.id}
                         id={file.id}
                         addedFiles={addedFiles}
                         onRemove={({ updatedAddedFiles }) => {
