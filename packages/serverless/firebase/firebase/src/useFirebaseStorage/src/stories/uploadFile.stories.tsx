@@ -27,8 +27,9 @@ const Template = (args: typeof defaultArgs) => {
         triggerComponent={({ exec }) => {
           return (
             <FileInput
-              onFileInput={({ file }) => {
-                exec({ file } as any)
+              name='file'
+              onFileInput={({ files }) => {
+                exec({ files } as any)
               }}
             />
           )
