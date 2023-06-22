@@ -38,6 +38,7 @@ export type ChipSelectorProps = {
  */
 export default function ChipSelector(defaultProps: ChipSelectorProps) {
   const [openSelection, setopenSelection] = useState(false)
+  const [selectedRef, setSelectedRef] = useState<any>([])
 
   const { props, themeStyleOverrides } = useComponentUiTheme<ChipSelectorProps>({
     defaultProps,
@@ -157,6 +158,7 @@ export default function ChipSelector(defaultProps: ChipSelectorProps) {
           )
         }}
         onChange={(event) => {
+          setSelectedRef(event.target.value)
           handleChange({ value: event.target.value })
         }}
         sx={{
@@ -207,7 +209,7 @@ export default function ChipSelector(defaultProps: ChipSelectorProps) {
             mb: '-8px',
           }}
         >
-          Save Selection
+          Save Selection ({selectedRef.length})
         </Button>
       </Select>
     </Box>
