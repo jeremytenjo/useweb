@@ -229,6 +229,7 @@ export default function FileInput(defaultProps: FileInputProps) {
                         key={file.id}
                         id={file.id}
                         addedFiles={addedFiles}
+                        disabled={props.disabled}
                         onRemove={({ updatedAddedFiles }) => {
                           setAddedFiles(updatedAddedFiles)
                           onFileInput({ updatedAddedFiles })
@@ -248,6 +249,7 @@ export default function FileInput(defaultProps: FileInputProps) {
                     return (
                       <FileWrapper
                         key={file.id}
+                        disabled={props.disabled}
                         id={file.id}
                         addedFiles={addedFiles}
                         onRemove={({ updatedAddedFiles }) => {
@@ -413,6 +415,7 @@ const FileWrapper = (props: {
   children: any
   onRemove: (props: { updatedAddedFiles: AddedFilesProps[] }) => any
   addedFiles: AddedFilesProps[]
+  disabled?: boolean
 }) => {
   const handleRemove = () => {
     const updatedAddedFiles: AddedFilesProps[] = props.addedFiles.filter(
@@ -423,6 +426,7 @@ const FileWrapper = (props: {
       updatedAddedFiles,
     })
   }
+
   return (
     <Box
       sx={{
@@ -432,17 +436,19 @@ const FileWrapper = (props: {
     >
       {props.children}
 
-      <RemoveIcon
-        onClick={handleRemove}
-        sx={{
-          position: 'absolute',
-          top: '5px',
-          right: '5px',
-          cursor: 'pointer',
-          width: '20px',
-          height: '20px',
-        }}
-      />
+      {!props.disabled && (
+        <RemoveIcon
+          onClick={handleRemove}
+          sx={{
+            position: 'absolute',
+            top: '5px',
+            right: '5px',
+            cursor: 'pointer',
+            width: '20px',
+            height: '20px',
+          }}
+        />
+      )}
     </Box>
   )
 }
