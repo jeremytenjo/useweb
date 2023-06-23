@@ -33,6 +33,7 @@ export type ChipSelectorProps = {
   hint?: ReactElement | string
   hintSx?: BoxProps['sx']
   defaultValues?: SelectedOptionsValues
+  disabled?: boolean
 }
 
 /**
@@ -124,6 +125,7 @@ export default function ChipSelector(defaultProps: ChipSelectorProps) {
       )}
       <Select
         open={openSelection}
+        disabled={props.disabled}
         onClose={() => {
           setopenSelection(false)
         }}

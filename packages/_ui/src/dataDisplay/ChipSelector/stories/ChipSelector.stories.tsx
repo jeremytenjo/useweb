@@ -154,6 +154,12 @@ export const Label = {
     label: 'label',
   },
 }
+export const Disabled = {
+  ...Default,
+  args: {
+    disabled: true,
+  },
+}
 
 export const WithDefaultValues = {
   render: (args) => {

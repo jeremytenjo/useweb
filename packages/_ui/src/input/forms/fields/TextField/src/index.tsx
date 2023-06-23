@@ -12,6 +12,7 @@ export type TextFieldProps<FormSchema> = {
   innerSx?: BoxProps['sx']
   errorSx?: BoxProps['sx']
   id?: string
+  disabled?: boolean
   inputProps?: React.HTMLProps<HTMLInputElement> | React.HTMLProps<HTMLTextAreaElement>
   required?: string
   onChange?: (newValue: { value: string | number }) => any
@@ -200,10 +201,11 @@ export default function TextField<FormSchema>(defaultProps: TextFieldProps<FormS
               textTransform: 'capitalize',
             },
           }}
+          disabled={props.disabled}
           {...(((props.inputProps as any) || {}) as any)}
         />
 
-        {!props.hideClearComponent ? (
+        {!props.hideClearComponent && !props.disabled ? (
           <Box
             data-id={`textfield_ResetComponent`}
             sx={{

@@ -72,3 +72,10 @@ export const Default = {
 //  ...Default,
 //  args: variantArgs
 // }
+
+export const Disabled = {
+  ...Default,
+  args: {
+    disabled: true,
+  },
+}

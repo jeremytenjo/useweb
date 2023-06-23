@@ -183,6 +183,12 @@ export const AutoHeightSizeMultiline = {
     multine: true,
   },
 }
+export const Disabled = {
+  ...Default,
+  args: {
+    disabled: true,
+  },
+}
 
 // export const Variant = {
 //  ...Default,

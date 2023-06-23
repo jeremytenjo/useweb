@@ -63,3 +63,10 @@ export const Empty = {
     )
   },
 }
+
+export const Disabled = {
+  ...Default,
+  args: {
+    disabled: true,
+  },
+}

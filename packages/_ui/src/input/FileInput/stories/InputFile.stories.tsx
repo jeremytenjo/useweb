@@ -117,6 +117,14 @@ export const InFormError = {
   },
 }
 
+export const Disabled = {
+  ...Default,
+  args: {
+    ...variantArgs,
+    disabled: true,
+  },
+}
+
 export const InFormDocumentInput = {
   ...Default,
   args: {

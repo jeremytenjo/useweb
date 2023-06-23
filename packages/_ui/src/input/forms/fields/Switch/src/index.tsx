@@ -15,6 +15,7 @@ export type SwitchProps = {
   muiSwitchProps?: MuiSwitchProps
   children?: any
   formControlLabelProps?: Partial<FormControlLabelProps>
+  disabled?: boolean
 }
 
 export default function Switch({
@@ -26,6 +27,7 @@ export default function Switch({
   label,
   labelPlacement = 'end',
   formControlLabelProps = {} as any,
+  disabled,
 }: SwitchProps) {
   const formContext = useFormContext()
 
@@ -57,6 +59,7 @@ export default function Switch({
                 onChange(event)
                 hookOnChange && hookOnChange({ event, value: newValue })
               }}
+              disabled={disabled}
               {...muiSwitchProps}
             />
           }

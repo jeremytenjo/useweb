@@ -24,6 +24,7 @@ export type SelectProps = {
   labelWrapperSx?: BoxProps['sx']
   hint?: ReactElement | string
   hintSx?: BoxProps['sx']
+  disabled?: boolean
 }
 
 export default function Select({
@@ -36,6 +37,7 @@ export default function Select({
   children,
   controlledValue,
   optionSx = {},
+  disabled,
   ...props
 }: SelectProps) {
   const formContext = useFormContext()
@@ -94,6 +96,7 @@ export default function Select({
               id={name}
               value={controlledValue || value}
               onChange={handleOnChange}
+              disabled={disabled}
               sx={{ ...(defaultSx as any), ...sx }}
               {...muiSelectProps}
             >

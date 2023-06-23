@@ -19,6 +19,7 @@ export type FileInputProps = {
   }) => any
   label?: string
   sx?: ButtonProps['sx']
+  disabled?: boolean
   required?: string
   rules?: ControllerProps['rules']
   inputProps?: React.HTMLProps<HTMLInputElement>
@@ -181,6 +182,7 @@ export default function FileInput(defaultProps: FileInputProps) {
               data-id='FileInput'
               component='label'
               variant='white'
+              disabled={props.disabled}
               sx={{
                 width: 'fit-content',
                 whiteSpace: 'nowrap',

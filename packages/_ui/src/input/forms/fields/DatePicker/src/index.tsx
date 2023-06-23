@@ -1,17 +1,14 @@
 import React from 'react'
-import type { BoxProps } from '@useweb/ui/Box';
+import type { BoxProps } from '@useweb/ui/Box'
 import Box from '@useweb/ui/Box'
 import Text from '@useweb/ui/Text'
 import Button from '@useweb/ui/Button'
-import type { DateReturn } from '@useweb/date';
+import type { DateReturn } from '@useweb/date'
 import date from '@useweb/date'
 import { AdapterDayjs } from '@mui/x-date-pickers/AdapterDayjs'
 import { LocalizationProvider as MuiLocalizationProvider } from '@mui/x-date-pickers/LocalizationProvider'
-import type {
-  MobileDatePickerProps as MuiMobileDatePickerProps} from '@mui/x-date-pickers/MobileDatePicker';
-import {
-  MobileDatePicker as MuiDatePicker
-} from '@mui/x-date-pickers/MobileDatePicker'
+import type { MobileDatePickerProps as MuiMobileDatePickerProps } from '@mui/x-date-pickers/MobileDatePicker'
+import { MobileDatePicker as MuiDatePicker } from '@mui/x-date-pickers/MobileDatePicker'
 import { useComponentUiTheme } from '@useweb/ui-theme'
 import { useFormContext, type RegisterOptions } from 'react-hook-form'
 
@@ -28,6 +25,7 @@ export type DatePickerProps = React.ComponentProps<typeof MuiDatePicker> & {
   required?: string
   registerProps?: RegisterOptions
   forcedErrorMessage?: string
+  disabled?: boolean
 }
 
 /**
@@ -54,6 +52,7 @@ export default function DatePicker(defaultProps: DatePickerProps) {
     registerProps,
     forcedErrorMessage,
     defaultValue = new Date(),
+    disabled,
     ...muiDatePickerProps
   } = props
 
@@ -113,6 +112,7 @@ export default function DatePicker(defaultProps: DatePickerProps) {
         }}
         value={date(value)}
         onChange={handleOnChange}
+        disabled={disabled}
       />
 
       {/* Error Message */}

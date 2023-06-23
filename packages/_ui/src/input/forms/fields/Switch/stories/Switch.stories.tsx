@@ -48,7 +48,9 @@ export const Default = {
 //  name: 'World',
 // }
 
-// export const Variant = {
-//  ...Default,
-//  args: variantArgs
-// }
+export const DisabledField = {
+  ...Default,
+  args: {
+    disabled: true,
+  },
+}
