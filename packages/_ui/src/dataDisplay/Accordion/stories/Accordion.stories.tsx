@@ -3,8 +3,6 @@ import React from 'react'
 
 import Accordion, { type AccordionProps } from '../src/index'
 
-import Docs from './Accordion.docs'
-
 const defaultArgs: AccordionProps = {
   wrapperProps: {
     sx: { color: 'green' },
@@ -18,12 +16,6 @@ const defaultArgs: AccordionProps = {
 export default {
   title: 'Data Display/Accordion',
   args: defaultArgs,
-  // https://storybook.js.org/docs/react/writing-docs/docs-page#remixing-docspage-using-doc-blocks
-  parameters: {
-    docs: {
-      page: Docs,
-    },
-  },
 }
 
 const Template = (args: typeof defaultArgs) => {

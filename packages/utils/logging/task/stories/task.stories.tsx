@@ -4,21 +4,21 @@ import AsyncTester from '@useweb/async-tester'
 
 import task, { type TaskProps } from '../src/index'
 
-import Docs from './task.docs'
-
 const defaultArgs: TaskProps = {
-  name: 'task',
+  title: 'Task',
+  fn(props) {
+    console.log('props', props)
+    return new Promise((resolve) => {
+      setTimeout(() => {
+        resolve('done')
+      }, 1000)
+    })
+  },
 }
 
 export default {
   title: 'Utils/logging/task',
   args: defaultArgs,
-  // https://storybook.js.org/docs/react/writing-docs/docs-page#remixing-docspage-using-doc-blocks
-  parameters: {
-    docs: {
-      page: Docs,
-    },
-  },
 }
 
 const Template = (args: TaskProps) => {

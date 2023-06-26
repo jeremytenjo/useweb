@@ -2,7 +2,6 @@
 import React from 'react'
 
 import { NextApiTester, type NextApiTesterProps } from './component'
-import Docs from './NextApiTester.docs'
 
 const defaultArgs: NextApiTesterProps = {
   name: 'NextApiTester',
@@ -11,12 +10,7 @@ const defaultArgs: NextApiTesterProps = {
 export default {
   title: 'Data/NextApiTester',
   args: defaultArgs,
-  // https://storybook.js.org/docs/react/writing-docs/docs-page#remixing-docspage-using-doc-blocks
-  parameters: {
-    docs: {
-      page: Docs,
-    },
-  },
+  component: NextApiTester,
 }
 
 const Template = (args) => {

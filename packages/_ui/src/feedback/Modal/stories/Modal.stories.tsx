@@ -2,7 +2,6 @@
 import React, { useState } from 'react'
 
 import { Modal, type ModalProps } from './component'
-import Docs from './Modal.docs'
 
 const defaultArgs: ModalProps = {
   open: true,
@@ -13,12 +12,6 @@ const defaultArgs: ModalProps = {
 export default {
   title: 'Feedback/Modal',
   args: defaultArgs,
-  // https://storybook.js.org/docs/react/writing-docs/docs-page#remixing-docspage-using-doc-blocks
-  parameters: {
-    docs: {
-      page: Docs,
-    },
-  },
 }
 
 const Template = (props) => {

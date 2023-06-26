@@ -4,8 +4,6 @@ import AsyncTester from '@useweb/async-tester'
 
 import figmaApi, { type FigmaApiProps } from '../figmaApi'
 
-import Docs from './figmaApi.docs'
-
 const defaultArgs: FigmaApiProps = {
   personalAccessToken: process.env.FIGMA_API_PERSONAL_ACCESS_TOKEN as string,
   fetch: window.fetch.bind(window),
@@ -17,12 +15,6 @@ const defaultArgs: FigmaApiProps = {
 export default {
   title: 'design/FigmaToCode/Figma API',
   args: defaultArgs,
-  // https://storybook.js.org/docs/react/writing-docs/docs-page#remixing-docspage-using-doc-blocks
-  parameters: {
-    docs: {
-      page: Docs,
-    },
-  },
 }
 
 const Template = (args: FigmaApiProps) => {

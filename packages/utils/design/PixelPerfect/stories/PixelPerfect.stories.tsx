@@ -2,7 +2,6 @@
 import React from 'react'
 
 import { PixelPerfect, type PixelPerfectProps } from './component'
-import Docs from './PixelPerfect.docs'
 import designImage from './Home-Page-Mobile.png'
 import designImageDesktop from './Home-Page-Desktop.png'
 
@@ -22,12 +21,6 @@ const defaultArgs: PixelPerfectProps = {
 export default {
   title: 'design/PixelPerfect',
   args: defaultArgs,
-  // https://storybook.js.org/docs/react/writing-docs/docs-page#remixing-docspage-using-doc-blocks
-  parameters: {
-    docs: {
-      page: Docs,
-    },
-  },
 }
 
 const Template = (args) => {

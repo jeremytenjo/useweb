@@ -3,8 +3,6 @@ import React from 'react'
 
 import Tooltip, { type TooltipProps } from '../src/index'
 
-import Docs from './Tooltip.docs'
-
 const defaultArgs: TooltipProps = {
   name: 'Tooltip',
 }
@@ -12,12 +10,6 @@ const defaultArgs: TooltipProps = {
 export default {
   title: 'dataDisplay/Tooltip',
   args: defaultArgs,
-  // https://storybook.js.org/docs/react/writing-docs/docs-page#remixing-docspage-using-doc-blocks
-  parameters: {
-    docs: {
-      page: Docs,
-    },
-  },
 }
 
 const Template = (args: TooltipProps) => {

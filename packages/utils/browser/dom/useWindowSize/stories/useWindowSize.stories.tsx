@@ -2,7 +2,6 @@
 import React from 'react'
 
 import { useWindowSize } from './component'
-import Docs from './useWindowSize.docs'
 
 const defaultArgs = {
   name: 'useWindowSize',
@@ -11,12 +10,6 @@ const defaultArgs = {
 export default {
   title: 'utils/browser/dom/useWindowSize',
   args: defaultArgs,
-  // https://storybook.js.org/docs/react/writing-docs/docs-page#remixing-docspage-using-doc-blocks
-  parameters: {
-    docs: {
-      page: Docs,
-    },
-  },
 }
 
 const Template = () => {

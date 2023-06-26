@@ -4,8 +4,6 @@ import AsyncTester from '@useweb/async-tester'
 
 import changeFavicon, { type ChangeFaviconProps } from '../src/index'
 
-import Docs from './changeFavicon.docs'
-
 const defaultArgs: ChangeFaviconProps = {
   iconUrl: 'https://www.flaticon.com/svg/static/icons/svg/3199/3199830.svg',
 }
@@ -13,12 +11,6 @@ const defaultArgs: ChangeFaviconProps = {
 export default {
   title: 'packages/utils/browser/changeFavicon',
   args: defaultArgs,
-  // https://storybook.js.org/docs/react/writing-docs/docs-page#remixing-docspage-using-doc-blocks
-  parameters: {
-    docs: {
-      page: Docs,
-    },
-  },
 }
 
 const Template = (args: ChangeFaviconProps) => {

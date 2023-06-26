@@ -2,7 +2,6 @@
 import React from 'react'
 
 import { Alert, type AlertProps } from './component'
-import Docs from './Alert.docs'
 
 const defaultArgs: AlertProps = {
   children: <>Alert</>,
@@ -11,12 +10,6 @@ const defaultArgs: AlertProps = {
 export default {
   title: 'Input/Alert',
   args: defaultArgs,
-  // https://storybook.js.org/docs/react/writing-docs/docs-page#remixing-docspage-using-doc-blocks
-  parameters: {
-    docs: {
-      page: Docs,
-    },
-  },
 }
 
 const Template = (args) => {

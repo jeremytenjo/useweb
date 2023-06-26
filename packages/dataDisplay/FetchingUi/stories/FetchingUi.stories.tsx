@@ -2,7 +2,6 @@
 import React from 'react'
 
 import { FetchingUi, type FetchingUiProps } from './component'
-import Docs from './FetchingUi.docs'
 
 const defaultArgs: FetchingUiProps = {
   result: {
@@ -35,12 +34,6 @@ const defaultArgs: FetchingUiProps = {
 export default {
   title: 'Data Display/FetchingUi',
   args: defaultArgs,
-  // https://storybook.js.org/docs/react/writing-docs/docs-page#remixing-docspage-using-doc-blocks
-  parameters: {
-    docs: {
-      page: Docs,
-    },
-  },
 }
 
 const Template = (args) => {

@@ -2,7 +2,6 @@
 import React from 'react'
 
 import { Palette, type PaletteProps } from './component'
-import Docs from './Palette.docs'
 
 const defaultArgs: PaletteProps = {
   colors: {
@@ -23,12 +22,7 @@ const defaultArgs: PaletteProps = {
 export default {
   title: 'Theme/Design System/Palette',
   args: defaultArgs,
-  // https://storybook.js.org/docs/react/writing-docs/docs-page#remixing-docspage-using-doc-blocks
-  parameters: {
-    docs: {
-      page: Docs,
-    },
-  },
+  component: Palette,
 }
 
 const Template = (args) => {

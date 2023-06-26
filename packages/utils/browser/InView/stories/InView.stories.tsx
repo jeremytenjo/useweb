@@ -2,7 +2,6 @@
 import React from 'react'
 
 import { InView, type InViewProps } from './component'
-import Docs from './InView.docs'
 
 const defaultArgs: InViewProps = {
   name: 'InView',
@@ -11,12 +10,6 @@ const defaultArgs: InViewProps = {
 export default {
   title: 'Data Display/InView',
   args: defaultArgs,
-  // https://storybook.js.org/docs/react/writing-docs/docs-page#remixing-docspage-using-doc-blocks
-  parameters: {
-    docs: {
-      page: Docs,
-    },
-  },
 }
 
 // eslint-disable-next-line @typescript-eslint/no-unused-vars

@@ -4,7 +4,6 @@ import React from 'react'
 import IconEx from '../../../../../dataDisplay/Icon/library/IconGithub1'
 
 import { IconButton, type IconButtonProps } from './component'
-import Docs from './IconButton.docs'
 
 const defaultArgs: IconButtonProps = {
   name: 'IconButton',
@@ -14,12 +13,6 @@ const defaultArgs: IconButtonProps = {
 export default {
   title: 'Input/IconButton',
   args: defaultArgs,
-  // https://storybook.js.org/docs/react/writing-docs/docs-page#remixing-docspage-using-doc-blocks
-  parameters: {
-    docs: {
-      page: Docs,
-    },
-  },
 }
 
 const Template = (args) => {

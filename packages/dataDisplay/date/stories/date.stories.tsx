@@ -3,19 +3,12 @@ import React from 'react'
 
 import date, { type DateProps, getDateTimestamp } from '../src/index'
 
-import Docs from './date.docs'
-
 const defaultArgs: DateProps = {} as any
 
 export default {
   title: 'Users/jeremytenjo/Dev/useweb/packages/dataDisplay/date',
   args: defaultArgs,
-  // https://storybook.js.org/docs/react/writing-docs/docs-page#remixing-docspage-using-doc-blocks
-  parameters: {
-    docs: {
-      page: Docs,
-    },
-  },
+  component: date,
 }
 
 // eslint-disable-next-line @typescript-eslint/no-unused-vars

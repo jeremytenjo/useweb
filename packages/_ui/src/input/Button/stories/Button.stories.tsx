@@ -3,7 +3,6 @@ import React from 'react'
 import Box from '@mui/material/Box'
 
 import { Button, type ButtonProps } from './component'
-import Docs from './Button.docs'
 
 const defaultArgs: ButtonProps = {
   name: 'Button',
@@ -13,12 +12,6 @@ const defaultArgs: ButtonProps = {
 export default {
   title: 'Input/Button',
   args: defaultArgs,
-  // https://storybook.js.org/docs/react/writing-docs/docs-page#remixing-docspage-using-doc-blocks
-  parameters: {
-    docs: {
-      page: Docs,
-    },
-  },
 }
 
 const Template = (args) => {

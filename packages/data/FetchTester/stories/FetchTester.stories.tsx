@@ -2,17 +2,11 @@
 import React from 'react'
 
 import { FetchTester, type FetchTesterProps } from './component'
-import Docs from './FetchTester.docs'
 
 export default {
   title: 'Data/FetchTester',
   args: {},
-  // https://storybook.js.org/docs/react/writing-docs/docs-page#remixing-docspage-using-doc-blocks
-  parameters: {
-    docs: {
-      page: Docs,
-    },
-  },
+  component: FetchTester,
 }
 
 const Template = (args) => {

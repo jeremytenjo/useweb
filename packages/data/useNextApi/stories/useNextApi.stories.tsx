@@ -2,7 +2,6 @@
 import React from 'react'
 
 // import { useNextApi, type UseNextApiProps } from "./component";
-import Docs from './useNextApi.docs'
 
 const defaultArgs = {
   name: 'useNextApi',
@@ -11,12 +10,6 @@ const defaultArgs = {
 export default {
   title: 'data/useNextApi',
   args: defaultArgs,
-  // https://storybook.js.org/docs/react/writing-docs/docs-page#remixing-docspage-using-doc-blocks
-  parameters: {
-    docs: {
-      page: Docs,
-    },
-  },
 }
 
 // eslint-disable-next-line @typescript-eslint/no-unused-vars

@@ -3,21 +3,14 @@ import React from 'react'
 
 import Menu, { type MenuProps } from '../src/index'
 
-import Docs from './Menu.docs'
-
 const defaultArgs: MenuProps = {
-  name: 'Menu',
+  open: true,
 }
 
 export default {
   title: 'navigation/Menu',
   args: defaultArgs,
-  // https://storybook.js.org/docs/react/writing-docs/docs-page#remixing-docspage-using-doc-blocks
-  parameters: {
-    docs: {
-      page: Docs,
-    },
-  },
+  component: Menu,
 }
 
 const Template = (args: MenuProps) => {

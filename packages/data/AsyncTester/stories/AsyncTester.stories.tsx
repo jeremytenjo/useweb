@@ -2,7 +2,6 @@
 import React from 'react'
 
 import { AsyncTester, type AsyncTesterProps } from './component'
-import Docs from './AsyncTester.docs'
 
 const defaultArgs: AsyncTesterProps = {
   fn: () => ({ hello: 'you' }),
@@ -12,12 +11,7 @@ const defaultArgs: AsyncTesterProps = {
 export default {
   title: 'Data/AsyncTester',
   args: defaultArgs,
-  // https://storybook.js.org/docs/react/writing-docs/docs-page#remixing-docspage-using-doc-blocks
-  parameters: {
-    docs: {
-      page: Docs,
-    },
-  },
+  component: AsyncTester,
 }
 
 const Template = (args) => {

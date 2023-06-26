@@ -6,7 +6,6 @@ import Text from '../../../../../dataDisplay/Text/src'
 import Form from '../../../Form/src'
 
 import { TextField, type TextFieldProps } from './component'
-import Docs from './TextField.docs'
 
 const defaultArgs: TextFieldProps = {
   name: 'TextField',
@@ -15,12 +14,6 @@ const defaultArgs: TextFieldProps = {
 export default {
   title: 'Input/Forms/fields/TextField',
   args: defaultArgs,
-  // https://storybook.js.org/docs/react/writing-docs/docs-page#remixing-docspage-using-doc-blocks
-  parameters: {
-    docs: {
-      page: Docs,
-    },
-  },
 }
 
 const Template = (args) => {

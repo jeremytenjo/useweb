@@ -4,19 +4,12 @@ import create from 'zustand'
 import useData, { type CreatorProps, type UpdaterProps, type RemoverProps } from '../src'
 import UseDataUi from '../../UseDataUi/src'
 
-import Docs from './UseData.docs'
-
 export default {
   title: 'Data/useData',
   args: {
     show: null,
   },
-  // https://storybook.js.org/docs/react/writing-docs/docs-page#remixing-docspage-using-doc-blocks
-  parameters: {
-    docs: {
-      page: () => <Docs />,
-    },
-  },
+  component: useData,
 }
 
 type DataSchema = {

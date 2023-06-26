@@ -3,8 +3,6 @@ import React from 'react'
 
 import Drawer, { type DrawerProps } from '../src/index'
 
-import Docs from './Drawer.docs'
-
 const defaultArgs: DrawerProps = {
   name: 'Drawer',
 }
@@ -12,12 +10,6 @@ const defaultArgs: DrawerProps = {
 export default {
   title: 'feedback/Drawer',
   args: defaultArgs,
-  // https://storybook.js.org/docs/react/writing-docs/docs-page#remixing-docspage-using-doc-blocks
-  parameters: {
-    docs: {
-      page: Docs,
-    },
-  },
 }
 
 const Template = (args: DrawerProps) => {

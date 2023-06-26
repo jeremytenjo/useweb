@@ -2,7 +2,6 @@
 import React from 'react'
 
 import { Link, type LinkProps } from './component'
-import Docs from './Link.docs'
 
 const defaultArgs: LinkProps = {
   href: '#',
@@ -13,12 +12,6 @@ const defaultArgs: LinkProps = {
 export default {
   title: 'Navigation/Link',
   args: defaultArgs,
-  // https://storybook.js.org/docs/react/writing-docs/docs-page#remixing-docspage-using-doc-blocks
-  parameters: {
-    docs: {
-      page: Docs,
-    },
-  },
 }
 
 const Template = (args) => {

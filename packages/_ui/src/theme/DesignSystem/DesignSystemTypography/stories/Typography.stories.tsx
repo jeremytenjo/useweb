@@ -2,7 +2,6 @@
 import React from 'react'
 
 import { Typography, type TypographyProps } from './component'
-import Docs from './Typography.docs'
 import * as Typo from './typography'
 
 const defaultArgs: TypographyProps = {
@@ -12,12 +11,7 @@ const defaultArgs: TypographyProps = {
 export default {
   title: 'Theme/Design System/Typography',
   args: defaultArgs,
-  // https://storybook.js.org/docs/react/writing-docs/docs-page#remixing-docspage-using-doc-blocks
-  parameters: {
-    docs: {
-      page: Docs,
-    },
-  },
+  component: Typography,
 }
 
 const Template = (args) => {

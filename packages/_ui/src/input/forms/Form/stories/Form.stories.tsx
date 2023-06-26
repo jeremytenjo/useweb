@@ -3,22 +3,15 @@ import React from 'react'
 import Button from '@mui/material/Button'
 
 import TextField from '../../fields/TextField/src'
-import type { OptionProps } from '../../fields/Select/src';
+import type { OptionProps } from '../../fields/Select/src'
 import Select from '../../fields/Select/src'
 import ChipSelector from '../../../../dataDisplay/ChipSelector/src'
 
 import { Form } from './component'
-import Docs from './Form.docs'
 
 export default {
   title: 'Input/Forms/Form',
   args: {},
-  // https://storybook.js.org/docs/react/writing-docs/docs-page#remixing-docspage-using-doc-blocks
-  parameters: {
-    docs: {
-      page: Docs,
-    },
-  },
 }
 
 const Template = () => {

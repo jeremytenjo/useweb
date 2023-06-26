@@ -3,7 +3,6 @@ import React from 'react'
 import Form from '@useweb/ui/Form'
 
 import { ChipSelector, type ChipSelectorProps } from './component'
-import Docs from './ChipSelector.docs'
 
 const defaultArgs: ChipSelectorProps = {
   name: 'cate',
@@ -124,12 +123,6 @@ export default {
   title: 'Input/Forms/fields/ChipSelector',
   args: defaultArgs,
   component: ChipSelector,
-  // https://storybook.js.org/docs/react/writing-docs/docs-page#remixing-docspage-using-doc-blocks
-  parameters: {
-    docs: {
-      page: Docs,
-    },
-  },
 }
 
 const Template = (args) => {

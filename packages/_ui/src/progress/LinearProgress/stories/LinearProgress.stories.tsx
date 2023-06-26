@@ -2,7 +2,6 @@
 import React from 'react'
 
 import { LinearProgress, type LinearProgressProps } from './component'
-import Docs from './LinearProgress.docs'
 
 const defaultArgs: LinearProgressProps = {
   sx: { width: '100%', mb: 2 },
@@ -11,12 +10,7 @@ const defaultArgs: LinearProgressProps = {
 export default {
   title: 'Feedback/Progress/LinearProgress',
   args: defaultArgs,
-  // https://storybook.js.org/docs/react/writing-docs/docs-page#remixing-docspage-using-doc-blocks
-  parameters: {
-    docs: {
-      page: Docs,
-    },
-  },
+  component: LinearProgress,
 }
 
 const Template = (args) => {

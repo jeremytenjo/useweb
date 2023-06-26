@@ -5,7 +5,6 @@ import Button from '@mui/material/Button'
 import Form from '../../../Form/src'
 
 import { Select, type SelectProps } from './component'
-import Docs from './Select.docs'
 
 const defaultArgs: SelectProps = {
   name: 'season',
@@ -29,12 +28,6 @@ const defaultArgs: SelectProps = {
 export default {
   title: 'Input/forms/fields/Select',
   args: defaultArgs,
-  // https://storybook.js.org/docs/react/writing-docs/docs-page#remixing-docspage-using-doc-blocks
-  parameters: {
-    docs: {
-      page: Docs,
-    },
-  },
 }
 
 const Template = (args) => {

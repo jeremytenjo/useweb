@@ -3,21 +3,12 @@ import React from 'react'
 
 import UseDataUi, { type UseDataUiProps } from '../src/index'
 
-import Docs from './UseDataUi.docs'
-
-const defaultArgs: UseDataUiProps<any> = {
-  name: 'UseDataUi',
-}
+const defaultArgs: UseDataUiProps<any> = {}
 
 export default {
   title: 'Data/UseDataUi',
   args: defaultArgs,
-  // https://storybook.js.org/docs/react/writing-docs/docs-page#remixing-docspage-using-doc-blocks
-  parameters: {
-    docs: {
-      page: Docs,
-    },
-  },
+  component: UseDataUi,
 }
 
 const Template = (args: UseDataUiProps<any>) => {

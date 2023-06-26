@@ -2,7 +2,6 @@
 import React from 'react'
 
 import { type UiThemeProps } from './component'
-import Docs from './uiTheme.docs'
 
 const defaultArgs: UiThemeProps = {
   children: undefined,
@@ -12,12 +11,6 @@ const defaultArgs: UiThemeProps = {
 export default {
   title: 'theme/uiTheme',
   args: defaultArgs,
-  // https://storybook.js.org/docs/react/writing-docs/docs-page#remixing-docspage-using-doc-blocks
-  parameters: {
-    docs: {
-      page: Docs,
-    },
-  },
 }
 
 // eslint-disable-next-line @typescript-eslint/no-unused-vars
