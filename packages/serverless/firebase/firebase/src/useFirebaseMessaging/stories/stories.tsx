@@ -15,6 +15,12 @@ const messaging = getMessaging()
 export default {
   title: 'Serverless/Firebase/useFirebase/useFirebaseMessaging',
   args: {},
+  // https://storybook.js.org/docs/react/writing-docs/docs-page#remixing-docspage-using-doc-blocks
+  parameters: {
+    docs: {
+      page: Docs,
+    },
+  },
 } as Meta
 
 const Template = (args) => {

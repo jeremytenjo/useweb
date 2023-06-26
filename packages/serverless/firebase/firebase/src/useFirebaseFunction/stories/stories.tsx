@@ -8,7 +8,6 @@ import useFirebaseFunction from '../../useFirebaseFunction/src'
 import ErrorMessage from '../../../../../../_ui/src/dataDisplay/ErrorMessage/src'
 import firebaseConfig from '../../../../../../../firebase/firebase.config'
 
-import Docs from './docs.mdx'
 
 const firebaseApp = initializeApp(firebaseConfig)
 const functions = getFunctions()

@@ -2,8 +2,6 @@ import React from 'react'
 
 import { useUsers } from '../src'
 
-import Docs from './docs.mdx'
-
 export default {
   title: 'Serverless/Firebase/useFirebase/useFirebaseAuth',
 }
