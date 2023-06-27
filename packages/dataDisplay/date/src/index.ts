@@ -23,3 +23,11 @@ export const dayjs = daysjsLib
 export const getDateTimestamp = () => {
   return Date.now()
 }
+
+export const getYesterday = () => {
+  const today = new Date()
+  const yesterday = new Date(today)
+  yesterday.setDate(today.getDate() - 1)
+
+  return yesterday
+}
