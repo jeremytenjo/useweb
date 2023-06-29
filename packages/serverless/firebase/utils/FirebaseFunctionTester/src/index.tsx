@@ -11,6 +11,7 @@ export type FirebaseFunctionTesterProps<ResultProps = any, ExecProps = any> = {
 export default function FirebaseFunctionTester<ResultProps = any, ExecProps = any>(
   props: FirebaseFunctionTesterProps<ResultProps, ExecProps>,
 ) {
+  const payload = props?.payload || {}
   const func = useFirebaseFunction({
     name: props.functionName,
   })
@@ -18,7 +19,7 @@ export default function FirebaseFunctionTester<ResultProps = any, ExecProps = an
   useEffect(() => {
     if (props.autoExec) {
       func.exec({
-        payload: props.payload ? { data: { ...(props?.payload || {}) } } : undefined,
+        payload,
       })
     }
   }, [props.autoExec])
@@ -26,12 +27,9 @@ export default function FirebaseFunctionTester<ResultProps = any, ExecProps = an
   return (
     <FetchingUi<ResultProps, ExecProps>
       {...props}
-      onClick={(execProps = {}) =>
+      onClick={(execProps) =>
         func.exec({
-          payload:
-            props?.payload || execProps
-              ? { data: { ...(props?.payload || {}), ...execProps } }
-              : undefined,
+          payload: execProps || payload,
         })
       }
       loading={func.loading}
