@@ -12,8 +12,8 @@ export type UseFirebaseFunctionProps = {
   prodUrl?: string
 }
 
-type FetchProps = {
-  payload?: object | object[]
+type FetchProps<PayloadSchema = object | object[]> = {
+  payload?: PayloadSchema
 }
 
 /**
@@ -38,7 +38,7 @@ export default function useFirebaseFunction({
   const firebase = useFirebase()
 
   const cloudFunction = useAsync({
-    fn: googleCloudFunction,
+    fn: googleCloudFunction<any>,
     onResult,
     onError,
     onLoading,
@@ -51,7 +51,7 @@ export default function useFirebaseFunction({
   return { ...cloudFunction, fetcher: googleCloudFunction, exec }
 }
 
-export type GoogleCloudFunctionProps = {
+export type GoogleCloudFunctionProps<PayloadSchema = any> = {
   name: string
   firebase: {
     firebaseConfig: {
@@ -63,19 +63,19 @@ export type GoogleCloudFunctionProps = {
       region?: string
     }
   }
-  options?: FetchProps
+  options?: FetchProps<PayloadSchema>
   // eslint-disable-next-line no-undef
   fetchOptions?: RequestInit
   defaultProdUrl?: string
 }
 
-export const googleCloudFunction = async ({
+export async function googleCloudFunction<PayloadSchema = any>({
   options,
   firebase,
   fetchOptions,
   name,
   defaultProdUrl,
-}: GoogleCloudFunctionProps) => {
+}: GoogleCloudFunctionProps<PayloadSchema>) {
   const port = firebase?.functionsOptions?.port || 5002
   const region = firebase?.functionsOptions?.region || 'us-central1'
   const devUrl = `http://localhost:${port}/${firebase.firebaseConfig.projectId}/${region}/${name}`
