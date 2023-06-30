@@ -1,7 +1,6 @@
 export type AssertProps<PropsSchema = object> = {
   condition?: any
   props?: PropsSchema
-  ignoreProps?: string[]
   requiredProps?: (keyof PropsSchema)[]
 }
 
@@ -12,7 +11,6 @@ export type AssertProps<PropsSchema = object> = {
  */
 export default function assert<PropsSchema = object>(props: AssertProps<PropsSchema>) {
   const missingProps: string[] = []
-  const { ignoreProps = [] } = props
 
   if (!props.props && !props.condition) {
     throw new Error('props are undefined')
@@ -27,12 +25,6 @@ export default function assert<PropsSchema = object>(props: AssertProps<PropsSch
           throw new Error(`Missing required prop: ${reqProp}`)
         }
       })
-    }
-
-    for (const [key, value] of Object.entries(props.props)) {
-      if (value === undefined && !ignoreProps.includes(key)) {
-        missingProps.push(key)
-      }
     }
 
     if (missingProps.length) {
