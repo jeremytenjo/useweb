@@ -1,5 +1,4 @@
 import assert from '@useweb/assert'
-import type { Firestore, QueryConstraint } from 'firebase/firestore'
 import {
   collection,
   getCountFromServer,
@@ -7,13 +6,17 @@ import {
   limit,
   query,
   startAfter,
+  type Firestore,
+  type QueryConstraint,
 } from 'firebase/firestore'
 import type { FirestoreDocumentType } from '@useweb/firebase/useFirestore'
+
+type ConstraintsProps = QueryConstraint[]
 
 export type GetPaginatedFirestoreDataProps = {
   db: Firestore
   collectionName: string
-  constraints: QueryConstraint[]
+  constraints: ConstraintsProps
   previousLastVisible: FirestoreDocumentType | undefined
   limit: number
 }
@@ -31,7 +34,7 @@ export default async function getPaginatedFirestoreData<DataSchema>(
     props,
     requiredProps: ['constraints', 'db', 'collectionName', 'limit'],
   })
-  const constraints: QueryConstraint[] = props.constraints || []
+  const constraints: ConstraintsProps = props.constraints || []
   const data: DataSchema[] = []
   let totalDataCount = 0
 
@@ -50,7 +53,7 @@ export default async function getPaginatedFirestoreData<DataSchema>(
 
   // get total number of jobs on first call
   if (!props.previousLastVisible) {
-    const countQueryConstraints: QueryConstraint[] = constraints.slice()
+    const countQueryConstraints: ConstraintsProps = constraints.slice()
     // remove the limit constraint
     countQueryConstraints.pop()
     const countQuery = query(
