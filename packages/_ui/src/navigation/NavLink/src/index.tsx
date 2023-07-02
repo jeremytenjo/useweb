@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useMemo } from 'react'
 import { useRouter, type NextRouter } from 'next/router'
 import Text from '@useweb/ui/Text'
 import Link, { type LinkProps } from '@useweb/ui/Link'
@@ -31,14 +31,16 @@ export default function NavLink(defaultProps: NavLinkProps) {
   const router = useRouter()
   const themeColors = theme.theme.palette as any
 
-  const isActive = props.isActiveFn
-    ? props.isActiveFn({ router }).isActive
-    : getIsUrlActive({
-        href: props.href,
-        pathname:
-          typeof window !== 'undefined' ? window.location.pathname : router.pathname,
-        exact: props.exact,
-      })
+  const isActive = useMemo(() => {
+    return props.isActiveFn
+      ? props.isActiveFn({ router }).isActive
+      : getIsUrlActive({
+          href: props.href,
+          pathname:
+            typeof window !== 'undefined' ? window.location.pathname : router.pathname,
+          exact: props.exact,
+        })
+  }, [props.isActiveFn, props.href, props.exact, router.pathname])
 
   return (
     <Link
