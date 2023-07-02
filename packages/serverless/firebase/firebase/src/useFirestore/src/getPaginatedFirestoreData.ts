@@ -44,14 +44,14 @@ export default async function getPaginatedFirestoreData<DataSchema>(
 
   constraints.push(limit(props.limit))
 
-  // get jobs from firestore
+  // get data from firestore
   const q = query(collection(props.db, props.collectionName), ...constraints)
   const documentSnapshots = await getDocs(q)
   documentSnapshots.forEach((doc) => {
     data.push(doc.data() as DataSchema)
   })
 
-  // get total number of jobs on first call
+  // get total number of data on first call
   if (!props.previousLastVisible) {
     const countQueryConstraints: ConstraintsProps = constraints.slice()
     // remove the limit constraint
