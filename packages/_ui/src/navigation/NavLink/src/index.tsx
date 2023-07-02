@@ -17,7 +17,9 @@ export type NavLinkProps = {
   scroll?: boolean
   activeSx?: LinkProps['sx']
   disabled?: boolean
-  isActiveFn?: (props: { router: NextRouter }) => boolean
+  isActiveFn?: (props: { router: NextRouter }) => {
+    isActive: boolean
+  }
 }
 
 export default function NavLink(defaultProps: NavLinkProps) {
@@ -29,11 +31,14 @@ export default function NavLink(defaultProps: NavLinkProps) {
   const router = useRouter()
   const themeColors = theme.theme.palette as any
 
-  const isActive = getIsUrlActive({
-    href: props.href,
-    pathname: typeof window !== 'undefined' ? window.location.pathname : router.pathname,
-    exact: props.exact,
-  })
+  const isActive = props.isActiveFn
+    ? props.isActiveFn({ router }).isActive
+    : getIsUrlActive({
+        href: props.href,
+        pathname:
+          typeof window !== 'undefined' ? window.location.pathname : router.pathname,
+        exact: props.exact,
+      })
 
   return (
     <Link
