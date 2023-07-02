@@ -33,6 +33,7 @@ export type GetReturn<DataSchema, FetcherPayloadProps extends object> = {
   getLatestData: () => { latestData: DataSchema[]; dataId: string | null }
   firstItem: DataSchema | undefined
   lastItem: DataSchema | undefined
+  id: string | null
 }
 
 export default function useGet<DataSchema, FetcherPayloadProps extends object>(
@@ -65,6 +66,7 @@ export default function useGet<DataSchema, FetcherPayloadProps extends object>(
 
   // SWR
   const swrKey = (prefix = '') => (getOnMount && id ? formatKey(prefix + id) : null)
+  const swrId = useMemo(() => swrKey(), [id])
 
   const localStorageKey =
     enableLocalStorage && id ? () => formatKey('localStorage_' + id) : () => undefined
@@ -191,5 +193,6 @@ export default function useGet<DataSchema, FetcherPayloadProps extends object>(
     getLatestData,
     firstItem,
     lastItem,
+    id: swrId,
   }
 }
