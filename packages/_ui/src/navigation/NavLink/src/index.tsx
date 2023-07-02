@@ -1,5 +1,5 @@
 import React from 'react'
-import { useRouter } from 'next/router'
+import { useRouter, type NextRouter } from 'next/router'
 import Text from '@useweb/ui/Text'
 import Link, { type LinkProps } from '@useweb/ui/Link'
 import useTheme, { useComponentUiTheme } from '@useweb/ui-theme'
@@ -17,6 +17,7 @@ export type NavLinkProps = {
   scroll?: boolean
   activeSx?: LinkProps['sx']
   disabled?: boolean
+  isActiveFn?: (props: { router: NextRouter }) => boolean
 }
 
 export default function NavLink(defaultProps: NavLinkProps) {
