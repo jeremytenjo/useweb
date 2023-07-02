@@ -18,9 +18,15 @@ export type GetPaginatedFirestoreDataProps = {
   limit: number
 }
 
+type Return<DataSchema> = {
+  data: DataSchema[]
+  totalDataCount: number
+  lastVisible: FirestoreDocumentType | undefined
+}
+
 export default async function getPaginatedFirestoreData<DataSchema>(
   props: GetPaginatedFirestoreDataProps,
-) {
+): Promise<Return<DataSchema>> {
   assert<GetPaginatedFirestoreDataProps>({
     props,
     requiredProps: ['constraints', 'db', 'collectionName', 'limit'],
@@ -61,4 +67,4 @@ export default async function getPaginatedFirestoreData<DataSchema>(
   return { data, totalDataCount, lastVisible }
 }
 
-export type GetPaginatedFirestoreDataReturn = ReturnType<typeof getPaginatedFirestoreData>
+export type GetPaginatedFirestoreDataReturn<DataSchema> = Promise<Return<DataSchema>>
