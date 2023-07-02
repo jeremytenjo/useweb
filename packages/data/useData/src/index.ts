@@ -64,6 +64,7 @@ export type UseDataReturn<
   update: UpdateReturn<DataSchema, UpdaterPayloadProps>
   remove: RemoveReturn<RemoverPayloadProps>
   mutate: UpdateDateType<DataSchema>
+  id: GetReturn<DataSchema, FetcherPayloadProps>['id']
 }
 
 export type HandlerPayloadType<
@@ -156,6 +157,7 @@ export default function useData<
   const remove = useRemove<DataSchema, RemoverPayloadProps>(handlerPayload, removeOptions)
 
   return {
+    id: get.id,
     get,
     update,
     remove,
