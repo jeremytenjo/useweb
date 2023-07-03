@@ -1,6 +1,5 @@
 import { useEffect, useMemo } from 'react'
-import type {
-  User} from 'firebase/auth';
+import type { User } from 'firebase/auth'
 import {
   onAuthStateChanged,
   signOut as signOutFromFirebase,
@@ -10,7 +9,7 @@ import { doc, getDoc, getFirestore, setDoc, updateDoc } from 'firebase/firestore
 import create from 'zustand'
 import useAsync from '@useweb/use-async'
 import assert from '@useweb/assert'
-import useData, { useDataCache } from '@useweb/use-data'
+import useData, { useDataCache, type UseDataProps } from '@useweb/use-data'
 
 type StoreTypes = {
   user: any
@@ -100,7 +99,7 @@ export default function useFirebaseAuth<
     if (auth) {
       const cleanOnAuthStateChanged = onAuthStateChanged(auth, async (user) => {
         const userIsSignedIn = Boolean(user?.uid)
-      
+
         if (!authStore.user && userIsSignedIn && !authStore.isSigningIn) {
           try {
             let userDoc: UserSchema | false = false
@@ -252,7 +251,7 @@ export async function getUserFromFirestore<UserSchema>({
   uid,
   supressError = false,
   errorMessage = 'User was not found in users collection',
-  cachedUsers  = undefined as UserSchema[] | undefined,
+  cachedUsers = undefined as UserSchema[] | undefined,
 }) {
   if (!uid) throw new Error('Missing uid')
 
@@ -324,12 +323,15 @@ export async function updateUserData<UserSchema>(props: UpdateUserDataProps<User
   }
 }
 
-export type UseUserProps = {
+export type UseUserProps<UserSchema = any> = {
   uid?: string | undefined
+  getOptions?: Omit<UseDataProps<UserSchema>['get'], 'fetcher'>
 }
 
 // cached users
-export function useUsers<UserSchema extends object>(props: UseUserProps = {}) {
+export function useUsers<UserSchema extends object>(
+  props: UseUserProps<UserSchema> = {},
+) {
   // hook
   const users = useData<UserSchema>({
     id: Boolean(props?.uid) ? `users/${props?.uid}` : undefined,
@@ -340,36 +342,36 @@ export function useUsers<UserSchema extends object>(props: UseUserProps = {}) {
         })
         return user ? [user] : []
       },
+      ...(props.getOptions || {}),
     },
   })
 
   // utils
   const dataCache = useDataCache()
 
-  const addUser = (props: {
-    user: UserSchema
-  }) => {
+  const addUser = (props: { user: UserSchema }) => {
     if (!props.user) {
-      throw new Error("user is missing");
+      throw new Error('user is missing')
     }
-   
+
     const user: any = props.user
 
     if (!user.uid) {
-      throw new Error("uid missing from user");
+      throw new Error('uid missing from user')
     }
 
     dataCache.mutate({
       id: `users/${user.uid}`,
-      method: 'add', 
-      data: props.user
+      method: 'add',
+      data: props.user,
     })
   }
 
-  const getUser = async (props: {uid: string}) => {
-    const cachedUsers: any[] = dataCache.getData({
-      id: 'users'
-    }) || []
+  const getUser = async (props: { uid: string }) => {
+    const cachedUsers: any[] =
+      dataCache.getData({
+        id: 'users',
+      }) || []
 
     // no users in cache
     if (!cachedUsers?.length) {
@@ -382,23 +384,23 @@ export function useUsers<UserSchema extends object>(props: UseUserProps = {}) {
         addUser({
           user: firestoreUser,
         })
-        
+
         return firestoreUser
       }
     }
 
     // users in cache
-    const cachedUser = cachedUsers.find(u => u.uid === props.uid)
+    const cachedUser = cachedUsers.find((u) => u.uid === props.uid)
 
     if (cachedUser) {
       return cachedUser
     }
 
-    // user not in cache 
+    // user not in cache
     const firestoreUser = await getUserFromFirestore<UserSchema>({
       uid: props.uid,
       errorMessage: `Couldn't find other user in conversation with id ${props.uid}`,
-    }) 
+    })
 
     if (firestoreUser) {
       addUser({
@@ -412,12 +414,13 @@ export function useUsers<UserSchema extends object>(props: UseUserProps = {}) {
   const findUserInCache = (props: {
     getFn: (props: { cachedUsers: UserSchema[] }) => UserSchema | undefined
   }) => {
-    const cachedUsers: any[] = dataCache.getDataFromIdFamily({
-      id: 'users'
-    }) || []
+    const cachedUsers: any[] =
+      dataCache.getDataFromIdFamily({
+        id: 'users',
+      }) || []
 
     const cachedUser = props.getFn({ cachedUsers })
-    
+
     return cachedUser
   }
 
@@ -427,6 +430,6 @@ export function useUsers<UserSchema extends object>(props: UseUserProps = {}) {
     error: users.get?.error,
     getUser,
     findUserInCache,
-    addUser
+    addUser,
   }
 }
