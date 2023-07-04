@@ -7,7 +7,7 @@ const websiteCodeGenTemaplates = require('@useweb/starter-website-code-gen-templ
 // changeCase API https://github.com/blakeembrey/change-case#core
 
 const packageJsonCommon = `
-  "version": "1.0.0",
+  "version": "0.0.0",
   "main": "./build/index.js",
   "author": "Jeremy Tenjo",
   "types": "./build/types/index.d.ts",
