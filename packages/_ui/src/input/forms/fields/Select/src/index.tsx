@@ -144,6 +144,7 @@ const defaultSx: BoxProps['sx'] = {
 
   '& select': {
     textTransform: 'capitalize',
+    fontSize: '14px',
 
     '&:focus': {
       backgroundColor: 'initial',

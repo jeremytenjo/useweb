@@ -6,12 +6,13 @@ import TextField from '../../fields/TextField/src'
 import type { OptionProps } from '../../fields/Select/src'
 import Select from '../../fields/Select/src'
 import ChipSelector from '../../../../dataDisplay/ChipSelector/src'
+import DatePicker from '../../fields/DatePicker/src'
 
 import { Form } from './component'
 
 export default {
   title: 'Input/Forms/Form',
-  args: {},
+  component: Form,
 }
 
 const Template = () => {
@@ -27,7 +28,6 @@ const Template = () => {
     {
       label: 'Season 2',
       value: 2,
-      disabled: true,
     },
     {
       label: 'Season 3',
@@ -43,15 +43,14 @@ const Template = () => {
         onChange={(props) => console.log(props)}
       >
         <TextField name='test-textfield' />
-        <TextField name='test-textfield1' />
-        <TextField name='test-textfield2' />
         <TextField
           name='test-textfield3'
           inputProps={{
             defaultValue: 'hello default',
           }}
         />
-        <TextField name='test-Textarea' multine />
+        <TextField name='test-Textarea' multiline />
+        <DatePicker name='test-date-picker' />
         <Select placeholder='Season' name='selected_season' options={options} />
         <ChipSelector name='seasons' options={options} />
         <Button type='submit'>Submit</Button>

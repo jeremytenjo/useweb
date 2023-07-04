@@ -2,6 +2,7 @@ import React from 'react'
 import type { BoxProps } from '@useweb/ui/Box'
 import Box from '@useweb/ui/Box'
 import Skeleton from '@useweb/ui/Skeleton'
+import { useComponentUiTheme } from '@useweb/ui-theme'
 
 export type TableRowProps = {
   gridTemplateColumns: string
@@ -14,7 +15,12 @@ export type TableRowProps = {
   sx?: BoxProps['sx']
 }
 
-export default function TableRow(props: TableRowProps) {
+export default function TableRow(defaultProps: TableRowProps) {
+  // useweb ui theme
+  const { props, themeStyleOverrides } = useComponentUiTheme<TableRowProps>({
+    defaultProps,
+    componentName: 'TableRow',
+  })
   return (
     <Box
       data-id='TableRow'
@@ -32,7 +38,7 @@ export default function TableRow(props: TableRowProps) {
         '&:hover': {
           backgroundColor: 'gray.25',
         },
-
+        ...(themeStyleOverrides ?? {}),
         ...(props.sx ?? {}),
       }}
     >

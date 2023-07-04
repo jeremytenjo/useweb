@@ -199,6 +199,7 @@ export default function ChipSelector(defaultProps: ChipSelectorProps) {
 
           '& .MuiSelect-select': {
             py: '9.5px',
+            fontSize: '14px',
           },
 
           '& fieldset.MuiOutlinedInput-notchedOutline[aria-hidden="true"]': {
