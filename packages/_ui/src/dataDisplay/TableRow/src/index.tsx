@@ -1,0 +1,98 @@
+import React from 'react'
+import type { BoxProps } from '@useweb/ui/Box'
+import Box from '@useweb/ui/Box'
+import Skeleton from '@useweb/ui/Skeleton'
+
+export type TableRowProps = {
+  gridTemplateColumns: string
+  columns: {
+    content: any
+  }[]
+  loading?: boolean
+  isHeader?: boolean
+  isLast?: boolean
+  sx?: BoxProps['sx']
+}
+
+export default function TableRow(props: TableRowProps) {
+  return (
+    <Box
+      data-id='TableRow'
+      sx={{
+        display: 'grid',
+        gridTemplateColumns: props.gridTemplateColumns,
+        borderBottom: '1px solid #E7E7E7',
+        borderRadius: props.isLast ? '0 0 6px 6px' : props.isHeader ? '6px 6px 0 0' : '0',
+        backgroundColor: props.isHeader ? 'gray.50' : 'white.main',
+        p: '11px 16px',
+        alignItems: 'start',
+        gap: '10px',
+        justifyItems: 'start',
+        transition: '0.3s',
+        '&:hover': {
+          backgroundColor: 'gray.25',
+        },
+
+        ...(props.sx ?? {}),
+      }}
+    >
+      {props?.columns?.map((column, index) => {
+        if (column.content === undefined) {
+          return null
+        }
+
+        return (
+          <Skeleton key={Math.random()} loading={props.loading}>
+            <Box
+              key={index}
+              data-id='Column'
+              sx={{
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'start',
+                width: '100%',
+              }}
+            >
+              {column.content}
+            </Box>
+          </Skeleton>
+        )
+      })}
+    </Box>
+  )
+}
+
+type TableRowSkeletonsProps = {
+  gridTemplateColumns: string
+  columnsLength: number
+  isLast?: boolean
+  rowsLength?: number
+}
+
+export function TableRowSkeletons(props: TableRowSkeletonsProps) {
+  const rows = Array.from({ length: props.rowsLength || 5 }).map(() => ({
+    id: Math.random(),
+  }))
+
+  const columns: TableRowProps['columns'] = Array.from({
+    length: props.columnsLength || 5,
+  }).map(() => ({
+    content: <Skeleton loading>column</Skeleton>,
+  }))
+
+  return (
+    <>
+      {rows.map((row, index) => {
+        return (
+          <TableRow
+            key={row.id}
+            loading
+            isLast={index === rows.length - 1}
+            gridTemplateColumns={props.gridTemplateColumns}
+            columns={columns}
+          />
+        )
+      })}
+    </>
+  )
+}
