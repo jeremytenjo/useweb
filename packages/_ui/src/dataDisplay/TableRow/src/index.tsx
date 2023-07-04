@@ -5,7 +5,15 @@ import Skeleton from '@useweb/ui/Skeleton'
 import { useComponentUiTheme } from '@useweb/ui-theme'
 
 export type TableRowProps = {
-  gridTemplateColumns: string
+  gridTemplateColumns:
+    | string
+    | string[]
+    | {
+        xs?: string
+        sm?: string
+        md?: string
+        lg?: string
+      }
   columns: {
     content: any
   }[]
