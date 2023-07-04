@@ -24,7 +24,7 @@
     "@mui/x-date-pickers": "6.0.4",
     "@useweb/date": "1.2.1",
     "@useweb/ui": "*",
-    "@useweb/ui-theme": "2.69.0",
+    "@useweb/ui-theme": "2.71.0",
     "@useweb/use-event-listener": "^1.0.0",
     "next": "^13.0.0",
     "react": "^18.0.0",

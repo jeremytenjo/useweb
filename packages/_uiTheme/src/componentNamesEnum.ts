@@ -14,6 +14,7 @@ const muiComponents = [
   'List', 
   'Rating', 
   'Skeleton', 
+  'Table', 
   'TableRow', 
   'Text', 
   'Tooltip', 
