@@ -16,6 +16,7 @@ export type TableRowProps = {
       }
   columns: {
     content: any
+    sx?: BoxProps['sx']
   }[]
   loading?: boolean
   isHeader?: boolean
@@ -65,6 +66,7 @@ export default function TableRow(defaultProps: TableRowProps) {
                 alignItems: 'center',
                 justifyContent: 'start',
                 width: '100%',
+                ...(column.sx ?? {}),
               }}
             >
               {column.content}
