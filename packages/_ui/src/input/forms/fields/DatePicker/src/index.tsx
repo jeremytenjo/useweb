@@ -26,6 +26,8 @@ export type DatePickerProps = React.ComponentProps<typeof MuiDatePicker> & {
   registerProps?: RegisterOptions
   forcedErrorMessage?: string
   disabled?: boolean
+  hint?: string
+  hintSx?: BoxProps['sx']
 }
 
 /**
@@ -97,10 +99,29 @@ export default function DatePicker(defaultProps: DatePickerProps) {
         <Box
           data-id='useweb_DatePicker_label'
           className='useweb_DatePicker_label'
-          sx={{ mb: '10px', ...(labelWrapperSx || {}) }}
+          sx={{
+            mb: props.hint ? '4px' : '10px',
+            fontWeight: 500,
+            color: 'gray.700',
+            ...(labelWrapperSx || {}),
+          }}
         >
           {label}
         </Box>
+      )}
+
+      {props.hint && (
+        <Text
+          text={props.hint}
+          tag='p'
+          sx={{
+            color: 'gray.600',
+            fontSize: '13px',
+            mb: '10px',
+
+            ...(props.hintSx || {}),
+          }}
+        />
       )}
 
       {/* Date Picker */}
