@@ -1,6 +1,6 @@
 {
   "name": "@useweb/ui-theme",
-  "version": "2.72.0",
+  "version": "2.73.0",
   "description": "Customize @useweb/ui",
   "main": "./build/index.js",
   "author": "Jeremy Tenjo",
@@ -15,7 +15,8 @@
     "deploy": "node --experimental-json-modules --loader ts-node/esm ./scripts/deployUiTheme/run.ts",
     "deploy:major": "npm run build && npm version major && npm publish --access public",
     "deploy:minor": "npm run build && npm version minor && npm publish --access public",
-    "deploy:patch": "npm run build && npm version patch && npm publish --access public"
+    "deploy:patch": "npm run build && npm version patch && npm publish --access public",
+    "updateRootUsewebDeps": "cd ../../ && npm run helpers:update-useweb-deps"
   },
   "peerDependencies": {
     "@emotion/react": "^11.0.0",

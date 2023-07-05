@@ -47,6 +47,7 @@ export default function TextField<FormSchema>(defaultProps: TextFieldProps<FormS
     defaultProps,
     componentName: 'TextField',
   })
+
   const name = useMemo(() => props.name as string, [props.name])
 
   const {

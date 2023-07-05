@@ -21,6 +21,7 @@ const muiComponents = [
   'Alert', 
   'AlertTitle', 
   'Dialog', 
+  'Disclaimer', 
   'Drawer', 
   'Modal', 
   'Popover', 
