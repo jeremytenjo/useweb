@@ -44,9 +44,19 @@ export default function TableRow(defaultProps: TableRowProps) {
         gap: '10px',
         justifyItems: 'start',
         transition: '0.3s',
+
         '&:hover': {
           backgroundColor: 'gray.25',
         },
+
+        ...(props.isHeader
+          ? {
+              color: 'gray.700',
+              fontWeight: 600,
+              fontSize: '12px',
+            }
+          : {}),
+
         ...(themeStyleOverrides ?? {}),
         ...(props.sx ?? {}),
       }}

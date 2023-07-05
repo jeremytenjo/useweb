@@ -60,6 +60,14 @@ export const Skeletons = {
   },
 }
 
+export const Header = {
+  ...Default,
+  args: {
+    ...defaultArgs,
+    isHeader: true,
+  } as TableRowProps,
+}
+
 // export const Variant = {
 //  ...Default,
 //  args: {
