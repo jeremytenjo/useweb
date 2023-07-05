@@ -73,6 +73,8 @@ export default function Counter<FormSchema>(defaultProps: CounterProps<FormSchem
   const reachedMin = props.min && value === props.min
   const reachedMax = props.max && value === props.max
 
+  // TODO = fix form not getting dirty after change
+
   useEffect(() => {
     console.log(value)
     if (props.min) {
