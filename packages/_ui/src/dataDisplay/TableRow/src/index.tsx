@@ -39,7 +39,7 @@ export default function TableRow(defaultProps: TableRowProps) {
         borderBottom: '1px solid #E7E7E7',
         borderRadius: props.isLast ? '0 0 6px 6px' : props.isHeader ? '6px 6px 0 0' : '0',
         backgroundColor: props.isHeader ? 'gray.50' : 'white.main',
-        p: '11px 16px',
+        p: '11px 10px',
         alignItems: 'start',
         gap: '10px',
         justifyItems: 'start',
