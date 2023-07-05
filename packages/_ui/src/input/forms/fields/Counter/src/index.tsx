@@ -70,8 +70,8 @@ export default function Counter<FormSchema>(defaultProps: CounterProps<FormSchem
     ? String(error?.message).replace(/"/g, '')
     : JSON.stringify(error?.message).replace(/"/g, '')
 
-  const reachedMin = Boolean(props.min) && value === props.min
-  const reachedMax = Boolean(props.max) && value === props.max
+  const reachedMin = value === props.min
+  const reachedMax = value === props.max
 
   useEffect(() => {
     if (props.min) {
