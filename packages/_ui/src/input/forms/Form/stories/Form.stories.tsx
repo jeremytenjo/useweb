@@ -44,7 +44,7 @@ const Template = () => {
         onChange={(props) => console.log(props)}
       >
         <TextField name='test-textfield' />
-        <Counter name='test-counter' />
+        <Counter name='test-counter' max={10} min={1} />
         <TextField
           name='test-textfield3'
           inputProps={{

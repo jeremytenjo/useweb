@@ -1,4 +1,4 @@
-import React, { type ReactElement, useMemo } from 'react'
+import React, { type ReactElement, useMemo, useEffect } from 'react'
 import Box, { type BoxProps } from '@mui/material/Box'
 import { useFormContext, type RegisterOptions } from 'react-hook-form'
 import { useComponentUiTheme } from '@useweb/ui-theme'
@@ -25,6 +25,8 @@ export type CounterProps<FormSchema> = {
   hint?: ReactElement | string
   hintSx?: BoxProps['sx']
   forcedErrorMessage?: string
+  max?: number
+  min?: number
 }
 
 /**
@@ -67,6 +69,18 @@ export default function Counter<FormSchema>(defaultProps: CounterProps<FormSchem
     : error?.message instanceof Error
     ? String(error?.message).replace(/"/g, '')
     : JSON.stringify(error?.message).replace(/"/g, '')
+
+  const reachedMin = props.min && value === props.min
+  const reachedMax = props.max && value === props.max
+
+  useEffect(() => {
+    console.log(value)
+    if (props.min) {
+      if (value < props.min) {
+        setValue(name, props.min, { shouldValidate: true })
+      }
+    }
+  }, [])
 
   return (
     <Box
@@ -130,38 +144,44 @@ export default function Counter<FormSchema>(defaultProps: CounterProps<FormSchem
         }}
       >
         <Column>
-          <IconButton
-            name='Minus'
-            data-id='Minus'
-            onClick={() => {
-              const newValue = value - 1
+          {!reachedMin && (
+            <IconButton
+              name='Minus'
+              data-id='Minus'
+              onClick={() => {
+                const newValue = value - 1
 
-              if (newValue > -1) {
-                setValue(name, newValue, { shouldValidate: true })
-              }
-            }}
-          >
-            <svg
-              xmlns='http://www.w3.org/2000/svg'
-              width='11'
-              height='2'
-              fill='none'
-              viewBox='0 0 11 2'
+                if (props.min && newValue < props.min) {
+                  return null
+                }
+
+                if (newValue > -1) {
+                  setValue(name, newValue, { shouldValidate: true })
+                }
+              }}
             >
-              <path
-                strokeLinecap='round'
-                strokeLinejoin='round'
-                strokeWidth='1.255'
-                d='M1.504 1.231h8.782'
-              />
-            </svg>
-          </IconButton>
+              <svg
+                xmlns='http://www.w3.org/2000/svg'
+                width='11'
+                height='2'
+                fill='none'
+                viewBox='0 0 11 2'
+              >
+                <path
+                  strokeLinecap='round'
+                  strokeLinejoin='round'
+                  strokeWidth='1.255'
+                  d='M1.504 1.231h8.782'
+                />
+              </svg>
+            </IconButton>
+          )}
         </Column>
 
         <Column
           sx={{
             fontSize: '14px',
-            color: 'gray.500',
+            color: 'black.main',
             borderRight: '1px solid',
             borderLeft: '1px solid',
             borderRightColor: 'gray.300',
@@ -172,29 +192,35 @@ export default function Counter<FormSchema>(defaultProps: CounterProps<FormSchem
         </Column>
 
         <Column>
-          <IconButton
-            name='Plus'
-            data-id='Plus'
-            onClick={() => {
-              const newValue = value + 1
-              setValue(name, newValue, { shouldValidate: true })
-            }}
-          >
-            <svg
-              xmlns='http://www.w3.org/2000/svg'
-              width='11'
-              height='11'
-              fill='none'
-              viewBox='0 0 11 11'
+          {!reachedMax && (
+            <IconButton
+              name='Plus'
+              data-id='Plus'
+              onClick={() => {
+                const newValue = value + 1
+                if (props.max && newValue > props.max) {
+                  return null
+                }
+
+                setValue(name, newValue, { shouldValidate: true })
+              }}
             >
-              <path
-                strokeLinecap='round'
-                strokeLinejoin='round'
-                strokeWidth='1.255'
-                d='M5.106.895v8.783M.715 5.286h8.782'
-              />
-            </svg>
-          </IconButton>
+              <svg
+                xmlns='http://www.w3.org/2000/svg'
+                width='11'
+                height='11'
+                fill='none'
+                viewBox='0 0 11 11'
+              >
+                <path
+                  strokeLinecap='round'
+                  strokeLinejoin='round'
+                  strokeWidth='1.255'
+                  d='M5.106.895v8.783M.715 5.286h8.782'
+                />
+              </svg>
+            </IconButton>
+          )}
         </Column>
       </Box>
 
