@@ -5,7 +5,8 @@ import Disclaimer, { type DisclaimerProps } from '../src/index'
 
 const defaultArgs: DisclaimerProps = {
   id: 'disclaimer',
-  disclaimer: 'disclaimer',
+  disclaimer:
+    'disclaimer ajdfklj adfj klaj dflkjak;l dfkja sdkfja;skj dfkajsd fkl;ja;skldjf k;lajs dfkljas dfkljas l;dkfjsdkfjksd fsk dkfjskdjfksjdfk j',
   trigger: <button>trigger</button>,
   popperOptions: {
     placement: 'bottom-start',

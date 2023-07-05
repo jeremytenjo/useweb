@@ -46,6 +46,7 @@ export default function Disclaimer(defaultProps: DisclaimerProps) {
         open={open}
         anchorEl={anchorRef?.current}
         sx={{
+          p: 2,
           ...popperProps.sx,
         }}
       >
