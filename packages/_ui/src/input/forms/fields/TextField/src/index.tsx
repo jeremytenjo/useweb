@@ -102,8 +102,8 @@ export default function TextField<FormSchema>(defaultProps: TextFieldProps<FormS
     >
       {props.label && (
         <Box
-          data-id='useweb_TextField_label'
-          className='useweb_TextField_label'
+          data-id='TextField_label'
+          className='TextField_label'
           sx={{
             mb: props.hint ? '4px' : '10px',
             fontWeight: 500,

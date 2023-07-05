@@ -83,7 +83,7 @@ export default function Counter<FormSchema>(defaultProps: CounterProps<FormSchem
 
   return (
     <Box
-      data-id={`counter_${name}`}
+      data-id={`Counter_${name}`}
       sx={{
         display: 'grid',
         width: 'fit-content',
@@ -95,8 +95,8 @@ export default function Counter<FormSchema>(defaultProps: CounterProps<FormSchem
     >
       {props.label && (
         <Box
-          data-id='useweb_Counter_label'
-          className='useweb_Counter_label'
+          data-id='Counter_label'
+          className='Counter_label'
           sx={{
             mb: props.hint ? '4px' : '10px',
             fontWeight: 500,
@@ -111,6 +111,7 @@ export default function Counter<FormSchema>(defaultProps: CounterProps<FormSchem
       {props.hint && (
         <Text
           text={props.hint}
+          className='Counter_hint'
           tag='p'
           sx={{
             color: 'gray.600',
@@ -125,7 +126,8 @@ export default function Counter<FormSchema>(defaultProps: CounterProps<FormSchem
       {/* Counter */}
       <Box
         id={props.id}
-        data-id={`counter_${name}_inner`}
+        data-id={`Counter_${name}_inner`}
+        className='Counter_inner'
         sx={{
           display: 'grid',
           backgroundColor: 'white.main',
@@ -147,6 +149,7 @@ export default function Counter<FormSchema>(defaultProps: CounterProps<FormSchem
             <IconButton
               name='Minus'
               data-id='Minus'
+              className='Counter_minusButton'
               onClick={() => {
                 const newValue = value - 1
 
@@ -178,6 +181,7 @@ export default function Counter<FormSchema>(defaultProps: CounterProps<FormSchem
         </Column>
 
         <Column
+          className='Counter_value'
           sx={{
             fontSize: '14px',
             color: 'black.main',
@@ -194,6 +198,7 @@ export default function Counter<FormSchema>(defaultProps: CounterProps<FormSchem
           {!reachedMax && (
             <IconButton
               name='Plus'
+              className='Counter_plusButton'
               data-id='Plus'
               onClick={() => {
                 const newValue = value + 1
@@ -227,7 +232,8 @@ export default function Counter<FormSchema>(defaultProps: CounterProps<FormSchem
       {showError && (
         <Text
           text={errorMessage}
-          data-id={`counter_ErrorMessage`}
+          className='Counter_ErrorMessage'
+          data-id={`Counter_ErrorMessage`}
           sx={{
             color: 'error.main',
             mt: 2,
@@ -240,10 +246,11 @@ export default function Counter<FormSchema>(defaultProps: CounterProps<FormSchem
   )
 }
 
-const Column = (props: { children: any; sx?: BoxProps['sx'] }) => {
+const Column = (props: { children: any; sx?: BoxProps['sx']; className?: string }) => {
   return (
     <Box
       data-id='Column'
+      className={props.className}
       sx={{
         width: '40px',
         height: '40px',

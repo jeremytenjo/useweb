@@ -98,8 +98,8 @@ export default function DatePicker(defaultProps: DatePickerProps) {
       {/* Label */}
       {label && (
         <Box
-          data-id='useweb_DatePicker_label'
-          className='useweb_DatePicker_label'
+          data-id='DatePicker_label'
+          className='DatePicker_label'
           sx={{
             mb: props.hint ? '4px' : '10px',
             fontWeight: 500,
