@@ -76,7 +76,6 @@ export default function Counter<FormSchema>(defaultProps: CounterProps<FormSchem
   // TODO = fix form not getting dirty after change
 
   useEffect(() => {
-    console.log(value)
     if (props.min) {
       if (value < props.min) {
         setValue(name, props.min, { shouldValidate: true })
@@ -158,7 +157,7 @@ export default function Counter<FormSchema>(defaultProps: CounterProps<FormSchem
                 }
 
                 if (newValue > -1) {
-                  setValue(name, newValue, { shouldValidate: true })
+                  setValue(name, newValue, { shouldValidate: true, shouldDirty: true })
                 }
               }}
             >
@@ -204,7 +203,7 @@ export default function Counter<FormSchema>(defaultProps: CounterProps<FormSchem
                   return null
                 }
 
-                setValue(name, newValue, { shouldValidate: true })
+                setValue(name, newValue, { shouldValidate: true, shouldDirty: true })
               }}
             >
               <svg
