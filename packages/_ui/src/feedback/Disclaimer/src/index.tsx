@@ -1,7 +1,7 @@
-import React, { cloneElement } from 'react'
+import React, { forwardRef, useState, useRef, cloneElement } from 'react'
 import Box from '@useweb/ui/Box'
 import Popper, { type PopperProps } from '@mui/material/Popper'
-import ClickAwayListener from '@mui/material/ClickAwayListener'
+import ClickAwayListener from '@mui/base/ClickAwayListener'
 import { useComponentUiTheme } from '@useweb/ui-theme'
 
 export type DisclaimerProps = {
@@ -16,22 +16,18 @@ export default function Disclaimer(defaultProps: DisclaimerProps) {
     defaultProps,
     componentName: 'Disclaimer',
   })
+  const { disclaimer, trigger, disclaimerWrapperSx = {}, ...popperProps } = props
 
-  const [anchorEl, setAnchorEl] = React.useState<null | HTMLElement>(null)
-  const {
-    id: customId,
-    disclaimer,
-    trigger,
-    disclaimerWrapperSx = {},
-    ...popperProps
-  } = props
+  const [open, setOpen] = useState(false)
+  const anchorRef = useRef<HTMLButtonElement>(null)
 
-  const handleClick = (event: React.MouseEvent<HTMLElement>) => {
-    setAnchorEl(anchorEl ? null : event.currentTarget)
+  const handleClose = (event: Event | React.SyntheticEvent) => {
+    if (anchorRef.current && anchorRef.current.contains(event.target as HTMLElement)) {
+      return
+    }
+
+    setOpen(false)
   }
-
-  const open = Boolean(anchorEl)
-  const id = open ? customId : undefined
 
   return (
     <Box
@@ -41,39 +37,47 @@ export default function Disclaimer(defaultProps: DisclaimerProps) {
       }}
     >
       {cloneElement(trigger, {
-        onClick: handleClick,
-        'aria-describedby': id,
+        ref: anchorRef,
+        onClick: () => setOpen((prevOpen) => !prevOpen),
       })}
 
       <Popper
-        id={id}
         {...popperProps}
         open={open}
-        anchorEl={anchorEl}
+        anchorEl={anchorRef?.current}
         sx={{
           ...popperProps.sx,
         }}
       >
-        <ClickAwayListener
-          onClickAway={() => {
-            console.log('HERE!')
-            setAnchorEl(null)
-          }}
-        >
-          <Box
-            sx={{
-              border: 1,
-              p: 1,
-              bgcolor: 'white.main',
-              borderColor: 'gray.500',
-              borderRadius: '6px',
-              ...disclaimerWrapperSx,
-            }}
-          >
+        <ClickAwayListener onClickAway={handleClose}>
+          <DisclaimerContent disclaimerWrapperSx={disclaimerWrapperSx}>
             {disclaimer}
-          </Box>
+          </DisclaimerContent>
         </ClickAwayListener>
       </Popper>
     </Box>
   )
 }
+
+const DisclaimerContent = forwardRef(function DisclaimerContent(
+  props: { children: any; disclaimerWrapperSx: PopperProps['sx'] },
+  ref,
+) {
+  return (
+    <div ref={ref as any}>
+      <Box
+        data-id='DisclaimerContent'
+        sx={{
+          border: 1,
+          p: 1,
+          bgcolor: 'white.main',
+          borderColor: 'gray.500',
+          borderRadius: '6px',
+          ...props.disclaimerWrapperSx,
+        }}
+      >
+        {props.children}
+      </Box>
+    </div>
+  )
+})
