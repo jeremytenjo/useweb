@@ -32,6 +32,7 @@ export type TextFieldProps<FormSchema> = {
   multiline?: boolean
   forcedErrorMessage?: string
   hideClearComponent?: boolean
+  labelRightIcon?: React.ReactNode
 }
 
 /**
@@ -108,10 +109,13 @@ export default function TextField<FormSchema>(defaultProps: TextFieldProps<FormS
             mb: props.hint ? '4px' : '10px',
             fontWeight: 500,
             color: 'gray.700',
+            display: 'flex',
+            gap: '5px',
             ...(props.labelWrapperSx || {}),
           }}
         >
           {props.label}
+          {props.labelRightIcon || null}
         </Box>
       )}
 

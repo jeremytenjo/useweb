@@ -183,6 +183,13 @@ export const Disabled = {
   },
 }
 
+export const LabelRightIcon = {
+  ...Default,
+  args: {
+    label: 'here is a label',
+    labelRightIcon: <p>asdf</p>,
+  },
+}
 // export const Variant = {
 //  ...Default,
 //  args: variantArgs
