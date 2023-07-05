@@ -8,6 +8,7 @@ import Select from '../../fields/Select/src'
 import ChipSelector from '../../../../dataDisplay/ChipSelector/src'
 import DatePicker from '../../fields/DatePicker/src'
 import Counter from '../../fields/Counter/src'
+import Checkbox from '../../fields/Checkbox/src'
 
 import { Form } from './component'
 
@@ -43,18 +44,25 @@ const Template = () => {
         sx={{ display: 'grid', gap: 2, width: '100%' }}
         onChange={(props) => console.log(props)}
       >
-        <TextField name='test-textfield' />
-        <Counter name='test-counter' max={10} min={0} />
+        <TextField name='test-textfield' label={'Textfield'} />
+        <Checkbox name='test-checkbox' label='Checkbox' />
+        <Counter name='test-counter' label='Counter' max={10} min={0} />
         <TextField
+          label='Textfield with default value'
           name='test-textfield3'
           inputProps={{
             defaultValue: 'hello default',
           }}
         />
-        <TextField name='test-Textarea' multiline />
-        <DatePicker name='test-date-picker' />
-        <Select placeholder='Season' name='selected_season' options={options} />
-        <ChipSelector name='seasons' options={options} />
+        <TextField name='test-Textarea' multiline label={'Textfield with multine'} />
+        <DatePicker name='test-date-picker' label='Date Picker' />
+        <Select
+          placeholder='Season'
+          name='selected_season'
+          label='Select'
+          options={options}
+        />
+        <ChipSelector label='Chip Selector' name='seasons' options={options} />
         <Button type='submit'>Submit</Button>
       </Form>
     </>

@@ -29,6 +29,7 @@ const muiComponents = [
   'Button', 
   'ConfirmationButton', 
   'FileInput', 
+  'Checkbox', 
   'Counter', 
   'DatePicker', 
   'Select', 

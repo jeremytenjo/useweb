@@ -1,0 +1,38 @@
+//https://storybook.js.org/docs/react/writing-docs/docs-page
+import React from 'react'
+
+import Form from '../../../Form/src'
+import Checkbox, { type CheckboxProps } from '../src/index'
+
+const defaultArgs: CheckboxProps<any> = {
+  name: 'Checkbox',
+}
+
+export default {
+  title: 'Input/Forms/fields/Checkbox',
+  component: Checkbox,
+  args: defaultArgs,
+}
+
+const Template = (args) => {
+  const onSubmit = (values) => {
+    console.log(values)
+  }
+
+  return (
+    <Form onSubmit={onSubmit}>
+      <Checkbox<{ title: string; lastName: string }> {...args} name='title' />
+    </Form>
+  )
+}
+
+export const Default = {
+  render: (args) => {
+    return <Template {...args} />
+  },
+}
+
+// export const Variant = {
+//  ...Default,
+//  args: variantArgs
+// }

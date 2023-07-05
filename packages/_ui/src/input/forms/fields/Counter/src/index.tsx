@@ -16,7 +16,6 @@ export type CounterProps<FormSchema> = {
   required?: string
   onChange?: (newValue: { value: string | number }) => any
   onInputClear?: () => any
-  resetIcon?: any
   registerProps?: RegisterOptions
   // https://react-hook-form.com/docs/useform/register#options
   validate?: RegisterOptions['validate']

@@ -20,7 +20,7 @@ export default async function createComponentNamesEnum() {
     return componentName
   })
 
-  console.log(names)
+  console.log(names.sort())
 
   const fileContent = `// List of component that export @mui/material/* internally
 const muiComponents = [
