@@ -7,6 +7,7 @@ import type { OptionProps } from '../../fields/Select/src'
 import Select from '../../fields/Select/src'
 import ChipSelector from '../../../../dataDisplay/ChipSelector/src'
 import DatePicker from '../../fields/DatePicker/src'
+import Counter from '../../fields/Counter/src'
 
 import { Form } from './component'
 
@@ -43,6 +44,7 @@ const Template = () => {
         onChange={(props) => console.log(props)}
       >
         <TextField name='test-textfield' />
+        <Counter name='test-counter' />
         <TextField
           name='test-textfield3'
           inputProps={{
