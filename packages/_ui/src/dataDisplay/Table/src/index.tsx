@@ -18,7 +18,6 @@ export default function Table(defaultProps: TableProps) {
     <Box
       data-id='Table'
       sx={{
-        overflow: 'auto',
         border: '1px solid',
         borderColor: 'gray.300',
         borderRadius: '6px',
