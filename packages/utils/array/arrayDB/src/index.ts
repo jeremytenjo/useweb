@@ -25,7 +25,7 @@ export default {
   add: <ArrayDataSchema>(
     array: ArrayDataSchema[] = [],
     { data, idKey = 'id', insertMethod = 'push', ifExists = 'replace' }: AddTypes,
-  ) => {
+  ): ArrayDataSchema[] => {
     validate(data)
     let newData = array.slice() as any
     const exists = newData.some((cItem) => cItem[idKey] === data[idKey])
@@ -52,7 +52,7 @@ export default {
   update: <ArrayDataSchema>(
     array: ArrayDataSchema[] = [],
     { data, id, idKey = 'id', replaceIdWith }: UpdateTypes<ArrayDataSchema>,
-  ) => {
+  ): ArrayDataSchema[] => {
     validate(data)
     validate(id, { validate: 'id' })
     const newData = array.slice()
@@ -70,7 +70,7 @@ export default {
   remove: <ArrayDataSchema>(
     array: ArrayDataSchema[] = [],
     { id, idKey = 'id' }: RemoveTypes,
-  ) => {
+  ): ArrayDataSchema[] => {
     validate(id, { validate: 'id' })
     let newData = array.slice()
     newData = newData.filter((item) => item[idKey] !== id)
@@ -78,7 +78,7 @@ export default {
     return newData
   },
 
-  reset: () => {
+  reset: <ArrayDataSchema>(): ArrayDataSchema[] => {
     return []
   },
 }
