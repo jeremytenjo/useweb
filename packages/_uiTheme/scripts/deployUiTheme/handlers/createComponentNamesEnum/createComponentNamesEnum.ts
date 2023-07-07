@@ -20,8 +20,6 @@ export default async function createComponentNamesEnum() {
     return componentName
   })
 
-  console.log(names.sort())
-
   const fileContent = `// List of component that export @mui/material/* internally
 const muiComponents = [
   'CssBaseline',
@@ -35,7 +33,7 @@ export type ComponentNamesEnum = typeof muiComponents[number]`
 
   await createFile({ filePath, fileContent, nojs: true, overwrite: true })
   log.success(`Created Compoent names`)
-  console.log(`${names}`)
+  console.log(names.sort())
 }
 
 export type CreateComponentNamesEnumReturn = ReturnType<typeof createComponentNamesEnum>
