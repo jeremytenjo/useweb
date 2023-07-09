@@ -1,4 +1,4 @@
-import React, { type ReactElement } from 'react'
+import React, { useMemo, type ReactElement } from 'react'
 import { Controller, useFormContext } from 'react-hook-form'
 import Box, { type BoxProps } from '@useweb/ui/Box'
 import Text from '@useweb/ui/Text'
@@ -28,7 +28,7 @@ export type SelectProps = {
 }
 
 export default function Select({
-  name,
+  name: rawName,
   options = [],
   defaultValue,
   sx = {},
@@ -40,6 +40,7 @@ export default function Select({
   disabled,
   ...props
 }: SelectProps) {
+  const name = useMemo(() => rawName as string, [rawName])
   const formContext = useFormContext()
   const defaultSelectedOption =
     formContext?.control?._defaultValues?.[name] || defaultValue || options?.[0]?.value

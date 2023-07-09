@@ -1,12 +1,12 @@
-import React from 'react'
+import React, { useMemo } from 'react'
 import MuiSwitch, { type SwitchProps as MuiSwitchProps } from '@mui/material/Switch'
 import { Controller, useFormContext } from 'react-hook-form'
 import FormControlLabel, {
   type FormControlLabelProps,
 } from '@mui/material/FormControlLabel'
 
-export type SwitchProps = {
-  name: string
+export type SwitchProps<FormSchema> = {
+  name: keyof FormSchema
   label?: string
   labelPlacement?: FormControlLabelProps['labelPlacement']
   defaultValue?: boolean
@@ -18,8 +18,8 @@ export type SwitchProps = {
   disabled?: boolean
 }
 
-export default function Switch({
-  name,
+export default function Switch<FormSchema>({
+  name: rawName,
   defaultValue,
   sx = {},
   onChange: hookOnChange,
@@ -28,8 +28,9 @@ export default function Switch({
   labelPlacement = 'end',
   formControlLabelProps = {} as any,
   disabled,
-}: SwitchProps) {
+}: SwitchProps<FormSchema>) {
   const formContext = useFormContext()
+  const name = useMemo(() => rawName as string, [rawName])
 
   return (
     <Controller

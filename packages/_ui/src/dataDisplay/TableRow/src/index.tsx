@@ -46,7 +46,7 @@ export default function TableRow(defaultProps: TableRowProps) {
         transition: '0.3s',
 
         '&:hover': {
-          backgroundColor: 'gray.25',
+          backgroundColor: props.isHeader ? 'grey.50' : 'gray.25',
         },
 
         ...(props.isHeader

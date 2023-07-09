@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useMemo } from 'react'
 import type { BoxProps } from '@useweb/ui/Box'
 import Box from '@useweb/ui/Box'
 import Text from '@useweb/ui/Text'
@@ -14,8 +14,8 @@ import { useFormContext, type RegisterOptions } from 'react-hook-form'
 
 type DatePickerValue = string
 
-export type DatePickerProps = React.ComponentProps<typeof MuiDatePicker> & {
-  name: string
+export type DatePickerProps<FormSchema> = React.ComponentProps<typeof MuiDatePicker> & {
+  name: keyof FormSchema
   label?: string
   dataId?: string
   onChange?: (selectedDate: { value: DatePickerValue }) => any
@@ -36,16 +36,19 @@ export type DatePickerProps = React.ComponentProps<typeof MuiDatePicker> & {
  * @example
  * <DatePicker open={open} onClose={closeDatePicker}>Hello</DatePicker>
  */
-export default function DatePicker(defaultProps: DatePickerProps) {
+export default function DatePicker<FormSchema>(
+  defaultProps: DatePickerProps<FormSchema>,
+) {
   // useweb ui theme
-  const { props, themeStyleOverrides } = useComponentUiTheme<DatePickerProps>({
-    defaultProps,
-    componentName: 'DatePicker',
-  })
+  const { props, themeStyleOverrides } = useComponentUiTheme<DatePickerProps<FormSchema>>(
+    {
+      defaultProps,
+      componentName: 'DatePicker',
+    },
+  )
 
   // props
   const {
-    name,
     label,
     dataId,
     labelWrapperSx,
@@ -58,6 +61,8 @@ export default function DatePicker(defaultProps: DatePickerProps) {
     disabled,
     ...muiDatePickerProps
   } = props
+
+  const name = useMemo(() => props.name as string, [props.name])
 
   // form data
   const {
