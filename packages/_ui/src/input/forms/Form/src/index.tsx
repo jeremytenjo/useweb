@@ -27,7 +27,7 @@ export default function Form<FormSchema>(props: FormProps<FormSchema>) {
 
   return (
     <FormProvider {...methods}>
-      <FormElement
+      <FormElement<FormSchema>
         onSubmit={props.onSubmit}
         sx={props.sx || {}}
         resetOnSubmission={props?.resetOnSubmission}
