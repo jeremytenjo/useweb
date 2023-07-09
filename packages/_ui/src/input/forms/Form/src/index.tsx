@@ -44,7 +44,7 @@ function FormElement<FormSchema>(props: FormProps<FormSchema>) {
 
   const handleSumbitFn = (formValues) => {
     props.resetOnSubmission && reset()
-    props.onSubmit(formValues)
+    props.onSubmit({ values: formValues })
   }
 
   useEffect(() => {

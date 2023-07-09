@@ -9,8 +9,7 @@ import ChipSelector from '../../../../dataDisplay/ChipSelector/src'
 import DatePicker from '../../fields/DatePicker/src'
 import Counter from '../../fields/Counter/src'
 import Checkbox from '../../fields/Checkbox/src'
-
-import { Form } from './component'
+import Form from '../src/index'
 
 export default {
   title: 'Input/Forms/Form',
@@ -18,7 +17,7 @@ export default {
 }
 
 const Template = () => {
-  const onSubmit = (values) => {
+  const onSubmit = ({ values }) => {
     console.log(values)
   }
 
