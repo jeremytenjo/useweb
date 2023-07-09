@@ -14,7 +14,10 @@ import { useFormContext, type RegisterOptions } from 'react-hook-form'
 
 type DatePickerValue = string
 
-export type DatePickerProps<FormSchema> = React.ComponentProps<typeof MuiDatePicker> & {
+export type DatePickerProps<FormSchema> = Omit<
+  React.ComponentProps<typeof MuiDatePicker>,
+  'onChange'
+> & {
   name: keyof FormSchema
   label?: string
   dataId?: string
