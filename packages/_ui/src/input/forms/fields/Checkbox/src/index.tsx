@@ -16,7 +16,7 @@ export type CheckboxProps<FormSchema> = {
   id?: string
   disabled?: boolean
   required?: string
-  onChange?: (newValue: { value: string | number }) => any
+  onChange?: (newValue: { value: boolean }) => any
   onInputClear?: () => any
   registerProps?: RegisterOptions
   // https://react-hook-form.com/docs/useform/register#options
