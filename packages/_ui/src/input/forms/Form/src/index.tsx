@@ -1,4 +1,4 @@
-import React, { forwardRef, useEffect } from 'react'
+import React, { useEffect } from 'react'
 import Box, { type BoxProps } from '@mui/material/Box'
 // http://localhost:6006/?path=/story/api-tiktok-watermark-remover--test
 import type { UseFormReturn } from 'react-hook-form'
@@ -22,37 +22,24 @@ export type FormProps<FormSchema> = {
  * @example
  * <Form onSubmit={onSubmit}></Form>
  */
-const Form = forwardRef(
-  (
-    {
-      children,
-      onSubmit,
-      defaultValues = {},
-      sx = {},
-      resetOnSubmission,
-      onChange,
-    }: FormProps<FormSchema>,
-    ref,
-  ) => {
-    const methods = useForm({ defaultValues })
+export default function Form<FormSchema>(props: FormProps<FormSchema>) {
+  const methods = useForm({ defaultValues: props.defaultValues || {} })
 
-    return (
-      <FormProvider {...methods}>
-        <FormElement
-          onSubmit={onSubmit}
-          ref={ref}
-          sx={sx}
-          resetOnSubmission={resetOnSubmission}
-          onChange={onChange}
-        >
-          {children}
-        </FormElement>
-      </FormProvider>
-    )
-  },
-)
+  return (
+    <FormProvider {...methods}>
+      <FormElement
+        onSubmit={props.onSubmit}
+        sx={props.sx || {}}
+        resetOnSubmission={props?.resetOnSubmission}
+        onChange={props?.onChange}
+      >
+        {props.children}
+      </FormElement>
+    </FormProvider>
+  )
+}
 
-const FormElement = forwardRef((props: FormProps<FormSchema>, ref) => {
+function FormElement<FormSchema>(props: FormProps<FormSchema>) {
   const { handleSubmit, register, reset, watch, formState } = useFormContext()
 
   const handleSumbitFn = (formValues) => {
@@ -62,7 +49,8 @@ const FormElement = forwardRef((props: FormProps<FormSchema>, ref) => {
 
   useEffect(() => {
     const subscription = watch((value, { name }) => {
-      props.onChange && props.onChange({ values: value, changedValue: name as string })
+      props.onChange &&
+        props.onChange({ values: value as any, changedValue: name as any })
     })
 
     return () => {
@@ -74,7 +62,6 @@ const FormElement = forwardRef((props: FormProps<FormSchema>, ref) => {
     <Box
       component='form'
       data-id={props['data-id'] || 'Form'}
-      ref={ref}
       onSubmit={handleSubmit(handleSumbitFn)}
       sx={props.sx}
       className={props.className}
@@ -104,9 +91,7 @@ const FormElement = forwardRef((props: FormProps<FormSchema>, ref) => {
         : props.children}
     </Box>
   )
-})
-
-export default Form
+}
 
 /**
  * Use to reset values from within a form.
