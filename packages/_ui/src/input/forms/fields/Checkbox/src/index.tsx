@@ -45,12 +45,10 @@ export default function Checkbox<FormSchema>(defaultProps: CheckboxProps<FormSch
     watch,
     setValue,
     formState: { errors = {} },
-    getValues,
   } = useFormContext()
 
   register(name, {
     required: props.required,
-    onChange: () => props.onChange && props.onChange({ value: getValues(name) }),
     ...(props.registerProps || {}),
     validate: props.validate,
     ...(props.registerProps?.pattern
@@ -71,7 +69,11 @@ export default function Checkbox<FormSchema>(defaultProps: CheckboxProps<FormSch
     : JSON.stringify(error?.message).replace(/"/g, '')
 
   const handleChange = (event: React.ChangeEvent<HTMLInputElement>) => {
-    setValue(name, event.target.checked, {
+    const newValue = event.target.checked
+
+    props.onChange && props.onChange({ value: newValue })
+
+    setValue(name, newValue, {
       shouldValidate: true,
       shouldDirty: true,
       shouldTouch: true,

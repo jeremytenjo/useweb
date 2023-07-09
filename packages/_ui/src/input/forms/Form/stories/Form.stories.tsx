@@ -42,10 +42,16 @@ const Template = () => {
       <Form
         onSubmit={onSubmit}
         sx={{ display: 'grid', gap: 2, width: '100%' }}
-        onChange={(props) => console.log(props)}
+        // onChange={(props) => console.log(props)}
       >
         <TextField name='test-textfield' label={'Textfield'} />
-        <Checkbox name='test-checkbox' label='Checkbox' />
+        <Checkbox
+          name='test-checkbox'
+          label='Checkbox'
+          onChange={({ value }) => {
+            console.log('checkbox', value)
+          }}
+        />
         <Counter name='test-counter' label='Counter' max={10} min={0} />
         <TextField
           label='Textfield with default value'
