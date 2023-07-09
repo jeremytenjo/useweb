@@ -6,13 +6,13 @@ import { FormProvider, useForm, useFormContext, type FieldValues } from 'react-h
 
 export { useFormContext }
 
-export type FormProps = {
+export type FormProps<FormSchema> = {
   children: any
-  onSubmit: (data: any) => any
-  defaultValues?: object
+  onSubmit: (props: { values: FormSchema }) => any
+  defaultValues?: FormSchema
   sx?: BoxProps['sx']
   resetOnSubmission?: boolean
-  onChange?: (props: { values: any; changedValue: string }) => any
+  onChange?: (props: { values: FormSchema; changedValue: keyof FormSchema }) => any
   'data-id'?: string
   className?: string
 }
@@ -31,7 +31,7 @@ const Form = forwardRef(
       sx = {},
       resetOnSubmission,
       onChange,
-    }: FormProps,
+    }: FormProps<FormSchema>,
     ref,
   ) => {
     const methods = useForm({ defaultValues })
@@ -52,7 +52,7 @@ const Form = forwardRef(
   },
 )
 
-const FormElement = forwardRef((props: FormProps, ref) => {
+const FormElement = forwardRef((props: FormProps<FormSchema>, ref) => {
   const { handleSubmit, register, reset, watch, formState } = useFormContext()
 
   const handleSumbitFn = (formValues) => {
