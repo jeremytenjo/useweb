@@ -125,15 +125,15 @@ export default function Checkbox<FormSchema>(defaultProps: CheckboxProps<FormSch
       {/* Checkbox */}
       <div>
         <MuiCheckbox
+          {...(props.muiCheckboxProps || {})}
           id={props.id}
           data-id={`Checkbox_${name}_inner`}
           className='Checkbox_inner'
           name={name}
-          value={Boolean(value)}
+          checked={Boolean(value)}
           onChange={handleChange}
           inputProps={{ 'aria-label': 'controlled' }}
           disabled={props.disabled}
-          {...(props.muiCheckboxProps || {})}
         />
       </div>
 
