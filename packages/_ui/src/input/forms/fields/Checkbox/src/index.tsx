@@ -57,7 +57,7 @@ export default function Checkbox<FormSchema>(defaultProps: CheckboxProps<FormSch
         }
       : {}),
   })
-  const value = watch(name) || 0
+  const value: boolean = watch(name)
   const error = errors[name]
   const showError =
     (error && !props.hideErrorMessage && Boolean(error?.message)) ||
@@ -129,7 +129,7 @@ export default function Checkbox<FormSchema>(defaultProps: CheckboxProps<FormSch
           data-id={`Checkbox_${name}_inner`}
           className='Checkbox_inner'
           name={name}
-          value={value}
+          value={Boolean(value)}
           onChange={handleChange}
           inputProps={{ 'aria-label': 'controlled' }}
           disabled={props.disabled}
