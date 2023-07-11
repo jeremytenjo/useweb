@@ -6,6 +6,7 @@ import { useComponentUiTheme } from '@useweb/ui-theme'
 export type TableProps = {
   children: any
   sx?: BoxProps['sx']
+  'data-id'?: string
 }
 
 export default function Table(defaultProps: TableProps) {
@@ -16,7 +17,7 @@ export default function Table(defaultProps: TableProps) {
   })
   return (
     <Box
-      data-id='Table'
+      data-id={props['data-id'] || 'Table'}
       sx={{
         border: '1px solid',
         borderColor: 'gray.300',
