@@ -37,7 +37,10 @@ export default function TextFieldPaste({
     }
   }
   const updateTextFieldValue = (value) => {
-    form.setValue(name, value)
+    form.setValue(name, value, {
+      shouldValidate: true,
+      shouldDirty: true,
+    })
   }
 
   return (
