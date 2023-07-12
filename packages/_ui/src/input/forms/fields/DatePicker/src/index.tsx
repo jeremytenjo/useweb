@@ -122,7 +122,6 @@ export default function DatePicker<FormSchema>(
           {label}
         </Box>
       )}
-
       {props.hint && (
         <Text
           text={props.hint}
@@ -164,7 +163,6 @@ export default function DatePicker<FormSchema>(
         onChange={handleOnChange}
         disabled={disabled}
       />
-
       {/* Error Message */}
       {showError && (
         <Text
