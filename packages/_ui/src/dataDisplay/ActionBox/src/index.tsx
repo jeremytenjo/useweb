@@ -9,6 +9,7 @@ export type ActionBoxProps = {
   children: any
   headerProps?: SectionHeaderProps
   ctas?: any
+  ctasSx?: BoxProps['sx']
   ['data-id']?: string
   sx?: BoxProps['sx']
   sectionSx?: BoxProps['sx']
@@ -105,6 +106,7 @@ export default function ActionBox(defaultProps: ActionBoxProps) {
                   gridAutoFlow: 'column',
                   alignItems: 'center',
                   justifyContent: ['center', 'end'],
+                  ...(props.ctasSx || {}),
                 }}
               >
                 {props.ctas}
