@@ -1,5 +1,5 @@
 import { mutate as swrMutate, type Cache, type MutatorOptions, useSWRConfig } from 'swr'
-import type { UpdateTypes, RemoveTypes } from '@useweb/array-db';
+import type { UpdateTypes, RemoveTypes } from '@useweb/array-db'
 import arrayDB, { type AddTypes } from '@useweb/array-db'
 import assert from '@useweb/assert'
 
@@ -23,13 +23,7 @@ export type GlobalMutateProps<DataSchema> = {
 function globalMutate<DataSchema>(props: GlobalMutateProps<DataSchema>) {
   assert({
     props,
-    ignoreProps: [
-      'swrMutateProps',
-      'dataIdKey',
-      'addProps',
-      'updateProps',
-      'removeProps',
-    ],
+    requiredProps: ['cache', 'id', 'method', 'data'],
   })
 
   const { dataIdKey = 'id' } = props
