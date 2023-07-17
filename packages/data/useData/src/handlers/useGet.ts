@@ -1,5 +1,5 @@
 import { useEffect, useMemo } from 'react'
-import useSWR, { useSWRConfig } from 'swr'
+import useSWR, { useSWRConfig, type MutatorOptions } from 'swr'
 import useLocalStorage from '@useweb/use-local-storage'
 
 import type { HandlerPayloadType } from '..'
@@ -14,6 +14,7 @@ export type LocalStorageOptionsTypes = {
 export type GetOptions<DataSchema, FetcherPayloadProps extends object> = {
   fetcher?: (payload: FetcherPayloadProps) => DataSchema[] | Promise<DataSchema[]>
   fetcherPayload?: FetcherPayloadProps
+  swrProps?: MutatorOptions
   onGet?: (props: { result: DataSchema[] }) => void
   onGetError?: (props: { error: any }) => void
   getOnMount?: boolean
@@ -47,6 +48,7 @@ export default function useGet<DataSchema, FetcherPayloadProps extends object>(
   {
     fetcher = () => [],
     fetcherPayload,
+    swrProps = {},
     onGet = () => null,
     onGetError = () => null,
     getOnMount = true,
@@ -131,6 +133,7 @@ export default function useGet<DataSchema, FetcherPayloadProps extends object>(
   const exec = (payload: FetcherPayloadProps | undefined) => {
     globalMutate(swrKey(), async () => await fetcher(payload as FetcherPayloadProps), {
       revalidate: false,
+      ...(swrProps || {}),
     })
   }
 
