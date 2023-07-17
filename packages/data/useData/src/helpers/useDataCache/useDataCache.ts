@@ -10,6 +10,7 @@ export type GlobalMutateProps<DataSchema> = {
   id: string
   method: 'add' | 'update' | 'remove'
   data: DataSchema
+  revalidateIfEmpty?: boolean
   swrMutateProps?: MutatorOptions
   dataIdKey?: string
   addProps?: Partial<AddTypes>
@@ -30,6 +31,10 @@ function globalMutate<DataSchema>(props: GlobalMutateProps<DataSchema>) {
   const id = formatKey(props.id)
   const latestData: DataSchema[] = props.cache.get(id)?.data || []
   let updatedData: DataSchema[] = []
+
+  if (props.revalidateIfEmpty && !latestData.length) {
+    return swrMutate(id)
+  }
 
   // add
   if (props.method === 'add') {
