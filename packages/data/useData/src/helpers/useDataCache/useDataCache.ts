@@ -16,6 +16,7 @@ export type GlobalMutateProps<DataSchema> = {
   addProps?: Partial<AddTypes>
   updateProps?: Partial<UpdateTypes<DataSchema>>
   removeProps?: Partial<RemoveTypes>
+  debug?: boolean
 }
 
 /**
@@ -32,7 +33,17 @@ function globalMutate<DataSchema>(props: GlobalMutateProps<DataSchema>) {
   const latestData: DataSchema[] = props.cache.get(id)?.data || []
   let updatedData: DataSchema[] = []
 
+  if (props.debug) {
+    console.log('id', id)
+    console.log('latestData', latestData)
+    console.log('data', props.data)
+  }
+
   if (props.revalidateIfEmpty && !latestData.length) {
+    if (props.debug) {
+      console.log('revalidating empty data...')
+    }
+
     return swrMutate(id)
   }
 
@@ -61,6 +72,10 @@ function globalMutate<DataSchema>(props: GlobalMutateProps<DataSchema>) {
       idKey: dataIdKey,
       ...(props.removeProps || {}),
     })
+  }
+
+  if (props.debug) {
+    console.log('updatedData', updatedData)
   }
 
   swrMutate(id, updatedData, {
