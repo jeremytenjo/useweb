@@ -136,5 +136,5 @@ export default function useDataCache() {
     return allData
   }
 
-  return { mutate, getData, override, getDataFromIdFamily }
+  return { mutate, getData, override, getDataFromIdFamily, cache }
 }
