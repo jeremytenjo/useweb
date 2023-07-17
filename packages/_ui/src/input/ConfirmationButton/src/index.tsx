@@ -5,7 +5,7 @@ import ErrorMessage from '@useweb/ui/ErrorMessage'
 import Text from '@useweb/ui/Text'
 import useAsync, { type UseAsyncProps } from '@useweb/use-async'
 
-export type ConfirmationButtonProps = {
+export type ConfirmationButtonProps<FetcherReturn = any> = {
   triggerButtonProps: Omit<ButtonProps, 'children'> & {
     label: string | React.ReactNode
   }
@@ -20,7 +20,7 @@ export type ConfirmationButtonProps = {
     acceptText: string
   }
   errorMessage?: string
-  onAccept?: (result) => void
+  onAccept?: (props: { result: FetcherReturn }) => void
   onCancel?: () => void
   cancelButtonProps?: Partial<ButtonProps> & {
     cancelText?: string
@@ -52,9 +52,11 @@ export type ConfirmationButtonProps = {
       }}
     />
  */
-export default function ConfirmationButton(props: ConfirmationButtonProps) {
+export default function ConfirmationButton<FetcherReturn = any>(
+  props: ConfirmationButtonProps<FetcherReturn>,
+) {
   const [openDialog, setOpenDialog] = useState(false)
-  const fn = useAsync({
+  const fn = useAsync<any, FetcherReturn>({
     ...props.fn,
     onResult(result) {
       props.onAccept && props.onAccept(result)
