@@ -306,7 +306,7 @@ export type UpdateUserDataProps<UserSchema> = {
 }
 
 export async function updateUserData<UserSchema>(props: UpdateUserDataProps<UserSchema>) {
-  assert({ props, ignoreProps: ['preventRefetchFirestoreUser'] })
+  assert({ props, requiredProps: ['user', 'newData'] })
   const user: any = props.user
 
   if (!user?.uid) {
