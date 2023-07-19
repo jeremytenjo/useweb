@@ -94,7 +94,7 @@ export default function useInfiniteList<
         ?.data || {
         data: [],
         nextCursor: null,
-        totalSize: 0,
+        totalSize: undefined,
       }
 
       const moreData = await props.fetcher({
