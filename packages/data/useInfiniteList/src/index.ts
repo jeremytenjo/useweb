@@ -39,6 +39,7 @@ export default function useInfiniteList<
 >(props: UseInfiniteListProps<DataSchema, FetcherPayloadProps>) {
   const [loadingMore, setMoreLoading] = useState(false)
   const [hasMoreData, setHasMoreData] = useState(false)
+  const [error, setError] = useState(false)
 
   const swrKey = (prefix = '') => (props.id ? formatKey(prefix + props.id) : null)
 
@@ -63,9 +64,11 @@ export default function useInfiniteList<
           totalSize: result.totalSize,
         })
 
+        setError(false)
         setHasMoreData(hasMoreData)
       },
-      onError: (error) => {
+      onError: (error: any) => {
+        setError(error)
         props.onGetError && props.onGetError({ error })
       },
       revalidateIfStale: false,
@@ -97,40 +100,46 @@ export default function useInfiniteList<
 
   const getMoreData = async () => {
     setMoreLoading(true)
-    const latestData: FetcherReturnSchema<DataSchema, CursorProps> = cache.get(swrKey())
-      ?.data || {
-      data: [],
-      nextCursor: null,
-      totalSize: 0,
+    setError(false)
+
+    try {
+      const latestData: FetcherReturnSchema<DataSchema, CursorProps> = cache.get(swrKey())
+        ?.data || {
+        data: [],
+        nextCursor: null,
+        totalSize: 0,
+      }
+
+      const moreData = await props.fetcher({
+        fetcherPayload: props.fetcherPayload,
+        latestCursor: latestData.nextCursor,
+      })
+
+      const updatedList = [...latestData.data, ...moreData.data]
+
+      const { hasMoreData } = getHasMoreData({
+        dataLength: updatedList.length,
+        totalSize: moreData.totalSize,
+      })
+
+      const updatedData: FetcherReturnSchema<DataSchema, CursorProps> = {
+        data: updatedList,
+        nextCursor: moreData.nextCursor,
+        totalSize: moreData.totalSize,
+        hasMoreData,
+      }
+
+      globalMutate(swrKey(), updatedData, {
+        revalidate: false,
+        ...(props.swrProps || {}),
+      })
+    } catch (error: any) {
+      setError(error)
+    } finally {
+      setHasMoreData(hasMoreData)
+      setMoreLoading(false)
     }
-
-    const moreData = await props.fetcher({
-      fetcherPayload: props.fetcherPayload,
-      latestCursor: latestData.nextCursor,
-    })
-
-    const updatedList = [...latestData.data, ...moreData.data]
-
-    const { hasMoreData } = getHasMoreData({
-      dataLength: updatedList.length,
-      totalSize: moreData.totalSize,
-    })
-
-    const updatedData: FetcherReturnSchema<DataSchema, CursorProps> = {
-      data: updatedList,
-      nextCursor: moreData.nextCursor,
-      totalSize: moreData.totalSize,
-      hasMoreData,
-    }
-
-    globalMutate(swrKey(), updatedData, {
-      revalidate: false,
-      ...(props.swrProps || {}),
-    })
-
-    setHasMoreData(hasMoreData)
-    setMoreLoading(false)
   }
 
-  return { loading, data, getMoreData, loadingMore, hasMoreData }
+  return { loading, data, getMoreData, loadingMore, hasMoreData, error }
 }
