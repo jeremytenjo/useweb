@@ -13,6 +13,7 @@ type FetcherReturnSchema<DataSchema, CursorProps> = {
 type FetcherProps<FetcherPayloadProps, CursorProps> = {
   fetcherPayload: FetcherPayloadProps | undefined
   latestCursor: CursorProps
+  totalSize: number
 }
 
 export type UseInfiniteListProps<
@@ -113,6 +114,7 @@ export default function useInfiniteList<
       const moreData = await props.fetcher({
         fetcherPayload: props.fetcherPayload,
         latestCursor: latestData.nextCursor,
+        totalSize: latestData.totalSize,
       })
 
       const updatedList = [...latestData.data, ...moreData.data]
