@@ -1,0 +1,136 @@
+import { useMemo, useState } from 'react'
+import useSWR, { useSWRConfig, type MutatorOptions } from 'swr'
+
+import formatKey from '../utils/formatKey'
+
+type FetcherReturnSchema<DataSchema, CursorProps> = {
+  data: DataSchema[]
+  nextCursor: CursorProps
+  totalSize: number
+  hasMoreData?: boolean
+}
+
+type FetcherProps<FetcherPayloadProps, CursorProps> = {
+  fetcherPayload: FetcherPayloadProps | undefined
+  latestCursor: CursorProps
+}
+
+export type UseInfiniteListProps<
+  DataSchema,
+  FetcherPayloadProps = any,
+  CursorProps = any,
+> = {
+  id: string
+  fetcher: (
+    props: FetcherProps<FetcherPayloadProps, CursorProps>,
+  ) =>
+    | Promise<FetcherReturnSchema<DataSchema, CursorProps>>
+    | FetcherReturnSchema<DataSchema, CursorProps>
+  fetcherPayload?: FetcherPayloadProps | undefined
+  onGetError?: (props: { error: any }) => void
+  swrProps?: MutatorOptions
+  initFetching?: boolean
+}
+
+export default function useInfiniteList<
+  DataSchema,
+  FetcherPayloadProps = any,
+  CursorProps = any,
+>(props: UseInfiniteListProps<DataSchema, FetcherPayloadProps>) {
+  const [loadingMore, setMoreLoading] = useState(false)
+  const [hasMoreData, setHasMoreData] = useState(false)
+
+  const swrKey = (prefix = '') => (props.id ? formatKey(prefix + props.id) : null)
+
+  const getHasMoreData = (p: { dataLength: number; totalSize: number }) => {
+    return {
+      hasMoreData: p.dataLength < p.totalSize,
+    }
+  }
+
+  // https://swr.vercel.app/docs/options
+  const { mutate: globalMutate, cache } = useSWRConfig()
+  const swr = useSWR(
+    swrKey(),
+    async () => {
+      const fetcherRes = await props.fetcher(props.fetcherPayload || ({} as any))
+      return fetcherRes
+    },
+    {
+      onSuccess: (result: FetcherReturnSchema<DataSchema, CursorProps>) => {
+        const { hasMoreData } = getHasMoreData({
+          dataLength: result.data?.length,
+          totalSize: result.totalSize,
+        })
+
+        setHasMoreData(hasMoreData)
+      },
+      onError: (error) => {
+        props.onGetError && props.onGetError({ error })
+      },
+      revalidateIfStale: false,
+      revalidateOnFocus: false,
+      revalidateOnReconnect: false,
+      shouldRetryOnError: false,
+    },
+  )
+
+  // loading
+  const getLoading = () => {
+    const loading = false
+
+    if (!swrKey() && !props.initFetching) {
+      return false
+    }
+
+    if (!swr.data && !swr.error) {
+      return true
+    }
+
+    return loading
+  }
+
+  const loading = useMemo(() => getLoading(), [swr.data, swr.error, swrKey()])
+
+  // data
+  const data = swr.data?.data || []
+
+  const getMoreData = async () => {
+    setMoreLoading(true)
+    const latestData: FetcherReturnSchema<DataSchema, CursorProps> = cache.get(swrKey())
+      ?.data || {
+      data: [],
+      nextCursor: null,
+      totalSize: 0,
+    }
+
+    const moreData = await props.fetcher({
+      fetcherPayload: props.fetcherPayload,
+      latestCursor: latestData.nextCursor,
+    })
+
+    const updatedList = [...latestData.data, ...moreData.data]
+
+    const { hasMoreData } = getHasMoreData({
+      dataLength: updatedList.length,
+      totalSize: moreData.totalSize,
+    })
+
+    const updatedData: FetcherReturnSchema<DataSchema, CursorProps> = {
+      data: updatedList,
+      nextCursor: moreData.nextCursor,
+      totalSize: moreData.totalSize,
+      hasMoreData,
+    }
+
+    globalMutate(swrKey(), updatedData, {
+      revalidate: false,
+      ...(props.swrProps || {}),
+    })
+
+    setHasMoreData(hasMoreData)
+    setMoreLoading(false)
+  }
+
+  return { loading, data, getMoreData, loadingMore, hasMoreData }
+}

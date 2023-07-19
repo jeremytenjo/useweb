@@ -51,6 +51,7 @@ module.exports = [
   '../../packages/data/UseAsyncUi/stories/UseAsyncUi.stories.tsx',
   '../../packages/data/useData/stories/UseData.stories.tsx',
   '../../packages/data/UseDataUi/stories/UseDataUi.stories.tsx',
+  '../../packages/data/useInfiniteList/stories/useInfiniteList.stories.tsx',
   '../../packages/data/useNextApi/stories/useNextApi.stories.tsx',
   '../../packages/dataDisplay/date/stories/date.stories.tsx',
   '../../packages/dataDisplay/FetchingUi/stories/FetchingUi.stories.tsx',
