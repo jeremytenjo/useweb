@@ -124,6 +124,9 @@ export default function useInfiniteList<
         totalSize: moreData.totalSize,
       })
 
+      // must be here, it will not work in finally {}
+      setHasMoreData(hasMoreData)
+
       const updatedData: FetcherReturnSchema<DataSchema, CursorProps> = {
         data: updatedList,
         nextCursor: moreData.nextCursor,
@@ -138,7 +141,6 @@ export default function useInfiniteList<
     } catch (error: any) {
       setError(error)
     } finally {
-      setHasMoreData(hasMoreData)
       setMoreLoading(false)
     }
   }
