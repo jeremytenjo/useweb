@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useState } from 'react'
 import useSWR, { useSWRConfig, type MutatorOptions } from 'swr'
 
 import formatKey from '../utils/formatKey'
@@ -80,21 +80,7 @@ export default function useInfiniteList<
   )
 
   // loading
-  const getLoading = () => {
-    const loading = false
-
-    if (!swrKey() && !props.initFetching) {
-      return false
-    }
-
-    if (!swr.data && !swr.error) {
-      return true
-    }
-
-    return loading
-  }
-
-  const loading = useMemo(() => getLoading(), [swr.data, swr.error, swrKey()])
+  const loading = !swr.data && !swr.error
 
   // data
   const data = swr.data?.data || []
