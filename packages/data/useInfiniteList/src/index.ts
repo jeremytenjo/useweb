@@ -21,7 +21,7 @@ export type UseInfiniteListProps<
   FetcherPayloadProps = any,
   CursorProps = any,
 > = {
-  id: string
+  id: string | undefined
   fetcher: (
     props: FetcherProps<FetcherPayloadProps, CursorProps>,
   ) =>
