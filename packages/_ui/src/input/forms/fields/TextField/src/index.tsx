@@ -244,6 +244,7 @@ export default function TextField<FormSchema>(defaultProps: TextFieldProps<FormS
                   alignItems: 'center',
                   p: '0px',
                   alignSelf: 'start',
+                  transform: props.RightIcon ? 'translateY(3px)' : 'none',
                 }}
               >
                 {props.resetIcon || (
