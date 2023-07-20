@@ -1,4 +1,4 @@
-import React, { useState, type ReactElement, useEffect } from 'react'
+import React, { useState, type ReactElement, useEffect, useMemo } from 'react'
 import Chip, { type ChipProps } from '@useweb/ui/Chip'
 import Box, { type BoxProps } from '@useweb/ui/Box'
 import Select, { type SelectProps } from '@mui/material/Select'
@@ -16,8 +16,8 @@ export type OptionsProps = {
 
 type SelectedOptionsValues = string[]
 
-export type ChipSelectorProps = {
-  name: string
+export type ChipSelectorProps<FormSchema> = {
+  name: keyof FormSchema
   placeholder?: string
   onChange?: (props: {
     selectedOptions: OptionsProps
@@ -40,15 +40,20 @@ export type ChipSelectorProps = {
  * @example
  * <ChipSelector />
  */
-export default function ChipSelector(defaultProps: ChipSelectorProps) {
+export default function ChipSelector<FormSchema>(
+  defaultProps: ChipSelectorProps<FormSchema>,
+) {
   const [openSelection, setopenSelection] = useState(false)
 
-  const { props, themeStyleOverrides } = useComponentUiTheme<ChipSelectorProps>({
+  const { props, themeStyleOverrides } = useComponentUiTheme<
+    ChipSelectorProps<FormSchema>
+  >({
     defaultProps,
     componentName: 'ChipSelector',
   })
 
   const form = useFormContext()
+  const name = useMemo(() => props.name as string, [props.name])
 
   if (!props.name) {
     throw new Error('ChipSelector missing name prop')
@@ -57,17 +62,16 @@ export default function ChipSelector(defaultProps: ChipSelectorProps) {
   const { options = [], placeholder = props.name, capitalizeOptionLabel = true } = props
 
   const [selectValues, setSelectValues] = React.useState<(string | number)[]>(
-    props.defaultValues || form.control?._defaultValues?.[props.name] || [],
+    props.defaultValues || form.control?._defaultValues?.[name] || [],
   )
 
   useEffect(() => {
-    const defaultValues =
-      props.defaultValues || form.control?._defaultValues?.[props.name]
+    const defaultValues = props.defaultValues || form.control?._defaultValues?.[name]
 
     if (defaultValues) {
       setSelectValues(defaultValues)
     }
-  }, [props.defaultValues, form.control?._defaultValues?.[props.name]])
+  }, [props.defaultValues, form.control?._defaultValues?.[name]])
 
   const handleChange = ({ value: currentSelectValue }) => {
     const selectedOptionsValues = currentSelectValue.map((c) => {
@@ -80,7 +84,7 @@ export default function ChipSelector(defaultProps: ChipSelectorProps) {
 
     setSelectValues(selectedOptionsValues)
 
-    form.setValue(props.name, selectedOptionsValues, {
+    form.setValue(name, selectedOptionsValues, {
       shouldDirty: true,
       shouldTouch: true,
       shouldValidate: true,
@@ -132,8 +136,8 @@ export default function ChipSelector(defaultProps: ChipSelectorProps) {
         onOpen={() => {
           setopenSelection(true)
         }}
-        name={props.name}
-        placeholder={props.placeholder || props.name}
+        name={name}
+        placeholder={props.placeholder || name}
         displayEmpty
         multiple
         value={selectValues}
@@ -153,7 +157,7 @@ export default function ChipSelector(defaultProps: ChipSelectorProps) {
                   textTransform: 'capitalize',
                 }}
               >
-                {placeholder}
+                {placeholder as any}
               </span>
             )
           }
