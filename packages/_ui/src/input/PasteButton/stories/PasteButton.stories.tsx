@@ -5,6 +5,7 @@ import PasteButton, { type PasteButtonProps } from '../src/index'
 
 export default {
   title: 'Input/PasteButton',
+  component: PasteButton,
   args: {},
 }
 

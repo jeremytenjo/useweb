@@ -39,10 +39,7 @@ export default function PasteButton({
     <Button
       name='Paste Button'
       onClick={getLinkFromClipboard}
-      variant='contained'
       sx={{
-        color: 'black.main',
-        backgroundColor: 'white.main',
         mb: 2,
         justifySelf: 'center',
         width: '100%',
