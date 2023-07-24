@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react'
+import React from 'react'
 import Box, { type BoxProps } from '@useweb/ui/Box'
 
 export type CopyButtonProps = {
@@ -9,17 +9,6 @@ export type CopyButtonProps = {
 }
 
 export default function CopyButton(props: CopyButtonProps) {
-  const [isClipboardAPIAvailable, setIsClipboardAPIAvailable] = useState(false)
-
-  useEffect(() => {
-    if (isClipboardApiAvailableInThisDevice()) {
-      setIsClipboardAPIAvailable(true)
-    } else {
-      setIsClipboardAPIAvailable(false)
-      console.warn('clipboard API is not available in this device')
-    }
-  }, [])
-
   const getLinkFromClipboard = async () => {
     await navigator.clipboard.writeText(props.text)
     if (props.onCopy) {
@@ -27,7 +16,7 @@ export default function CopyButton(props: CopyButtonProps) {
     }
   }
 
-  return isClipboardAPIAvailable ? (
+  return (
     <Box
       data-id='CopyButton'
       onClick={getLinkFromClipboard}
@@ -37,7 +26,7 @@ export default function CopyButton(props: CopyButtonProps) {
     >
       {props.children}
     </Box>
-  ) : null
+  )
 }
 
 export function isClipboardApiAvailableInThisDevice() {
