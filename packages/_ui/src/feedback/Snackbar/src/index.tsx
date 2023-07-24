@@ -5,7 +5,7 @@ import { type AlertColor } from '@mui/material/Alert'
 import { createSvgIcon } from '@mui/material'
 import Slide from '@mui/material/Slide'
 import Text from '@useweb/ui/Text'
-import type { BoxProps } from '@useweb/ui/Box';
+import type { BoxProps } from '@useweb/ui/Box'
 import Box from '@useweb/ui/Box'
 import IconButton from '@useweb/ui/IconButton'
 
