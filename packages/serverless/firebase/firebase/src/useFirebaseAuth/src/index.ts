@@ -106,7 +106,7 @@ export default function useFirebaseAuth<
             authStore.setIsSigninIn(true)
 
             userDoc = await getUserFromFirestore<UserSchema>({
-              uid: user?.uid,
+              id: user?.uid,
               supressError: true,
             })
 
@@ -230,9 +230,9 @@ export type UseFirebaseAuthReturn = ReturnType<typeof useFirebaseAuth>
 export async function refetchFirestoreUser<UserSchema>() {
   try {
     vanillaAuthStore.setState({ refetchingFirestoreUser: true })
-    if (vanillaAuthStore.getState()?.user?.uid) {
+    if (vanillaAuthStore.getState()?.user?.id) {
       const firestoreUser = await getUserFromFirestore<UserSchema>({
-        uid: vanillaAuthStore.getState().user.uid,
+        id: vanillaAuthStore.getState().user.id,
       })
       vanillaAuthStore.setState({ user: firestoreUser })
     } else {
@@ -248,22 +248,22 @@ export async function refetchFirestoreUser<UserSchema>() {
 }
 
 export async function getUserFromFirestore<UserSchema>({
-  uid,
+  id,
   supressError = false,
   errorMessage = 'User was not found in users collection',
   cachedUsers = undefined as UserSchema[] | undefined,
 }) {
-  if (!uid) throw new Error('Missing uid')
+  if (!id) throw new Error('Missing id')
 
   if (cachedUsers) {
-    const cachedUser = cachedUsers.find((user: any) => user?.uid === uid)
+    const cachedUser = cachedUsers.find((user: any) => user?.id === id)
     if (cachedUser) {
       return cachedUser
     }
   }
 
   const db = getFirestore()
-  const docRef = doc(db, 'users', uid as string)
+  const docRef = doc(db, 'users', id as string)
   const docSnap = await getDoc(docRef)
 
   if (docSnap.exists()) {
@@ -287,15 +287,15 @@ export async function addUserToFirestore<UserSchema>(
   props: AddUserToFirestoreProps<UserSchema>,
 ) {
   const db = getFirestore()
-  const { uid } = props.userData as any
+  const { id } = props.userData as any
 
-  if (!uid) {
+  if (!id) {
     throw new Error(
-      'addUserToFirestore missing uid, likely defaultUserCreator is missind uid',
+      'addUserToFirestore missing id, likely defaultUserCreator is missind id',
     )
   }
 
-  await setDoc(doc(db, 'users', uid), props.userData as any)
+  await setDoc(doc(db, 'users', id), props.userData as any)
 }
 
 // Update auth user firestore data
@@ -309,12 +309,12 @@ export async function updateUserData<UserSchema>(props: UpdateUserDataProps<User
   assert({ props, requiredProps: ['user', 'newData'] })
   const user: any = props.user
 
-  if (!user?.uid) {
-    throw new Error("user is missing uid, can't update user data")
+  if (!user?.id) {
+    throw new Error("user is missing id, can't update user data")
   }
 
   const db = getFirestore()
-  const docRef = doc(db, 'users', user.uid) as any
+  const docRef = doc(db, 'users', user.id) as any
 
   await updateDoc(docRef, props.newData as any)
 
@@ -324,7 +324,7 @@ export async function updateUserData<UserSchema>(props: UpdateUserDataProps<User
 }
 
 export type UseUserProps<UserSchema = any> = {
-  uid?: string | undefined
+  id?: string | undefined
   getOptions?: Omit<UseDataProps<UserSchema>['get'], 'fetcher'>
 }
 
@@ -334,11 +334,11 @@ export function useUsers<UserSchema extends object>(
 ) {
   // hook
   const users = useData<UserSchema>({
-    id: Boolean(props?.uid) ? `users/${props?.uid}` : undefined,
+    id: Boolean(props?.id) ? `users/${props?.id}` : undefined,
     get: {
       fetcher: async () => {
         const user = await getUserFromFirestore<UserSchema>({
-          uid: props.uid,
+          id: props.id,
         })
         return user ? [user] : []
       },
@@ -356,18 +356,18 @@ export function useUsers<UserSchema extends object>(
 
     const user: any = props.user
 
-    if (!user.uid) {
-      throw new Error('uid missing from user')
+    if (!user.id) {
+      throw new Error('id missing from user')
     }
 
     dataCache.mutate({
-      id: `users/${user.uid}`,
+      id: `users/${user.id}`,
       method: 'add',
       data: props.user,
     })
   }
 
-  const getUser = async (props: { uid: string }) => {
+  const getUser = async (props: { id: string }) => {
     const cachedUsers: any[] =
       dataCache.getData({
         id: 'users',
@@ -376,8 +376,8 @@ export function useUsers<UserSchema extends object>(
     // no users in cache
     if (!cachedUsers?.length) {
       const firestoreUser = await getUserFromFirestore<UserSchema>({
-        uid: props.uid,
-        errorMessage: `Couldn't find other user in conversation with id ${props.uid}`,
+        id: props.id,
+        errorMessage: `Couldn't find other user in conversation with id ${props.id}`,
       })
 
       if (firestoreUser) {
@@ -390,7 +390,7 @@ export function useUsers<UserSchema extends object>(
     }
 
     // users in cache
-    const cachedUser = cachedUsers.find((u) => u.uid === props.uid)
+    const cachedUser = cachedUsers.find((u) => u.id === props.id)
 
     if (cachedUser) {
       return cachedUser
@@ -398,8 +398,8 @@ export function useUsers<UserSchema extends object>(
 
     // user not in cache
     const firestoreUser = await getUserFromFirestore<UserSchema>({
-      uid: props.uid,
-      errorMessage: `Couldn't find other user in conversation with id ${props.uid}`,
+      id: props.id,
+      errorMessage: `Couldn't find other user in conversation with id ${props.id}`,
     })
 
     if (firestoreUser) {
