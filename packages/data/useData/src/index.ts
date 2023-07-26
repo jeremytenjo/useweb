@@ -107,7 +107,7 @@ type UpdateDateType<DataSchema> = ({
 // shares data with parent or siblings
 export default function useData<
   DataSchema extends {
-    id: string
+    id: string | number
   } = any,
   FetcherPayloadProps extends object = any,
   CreatorPayloadProps extends object = any,
