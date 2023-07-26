@@ -8,7 +8,7 @@ import formatKey from '../../utils/formatKey'
 export type GlobalMutateProps<DataSchema> = {
   cache: Cache
   id: string
-  method: 'add' | 'update' | 'remove'
+  method: 'add' | 'update' | 'remove' | 'clear'
   data: DataSchema
   revalidateIfEmpty?: boolean
   swrMutateProps?: MutatorOptions
@@ -72,6 +72,11 @@ function globalMutate<DataSchema>(props: GlobalMutateProps<DataSchema>) {
       idKey: dataIdKey,
       ...(props.removeProps || {}),
     })
+  }
+
+  // clear
+  if (props.method === 'clear') {
+    updatedData = []
   }
 
   if (props.debug) {
