@@ -58,8 +58,7 @@ export default function Select({
           className='select_label'
           sx={{
             mb: props.hint ? '4px' : '10px',
-            fontWeight: 500,
-            color: 'gray.700',
+            ...(labelSx as any),
             ...(props.labelWrapperSx || {}),
           }}
         >
@@ -151,4 +150,9 @@ const defaultSx: BoxProps['sx'] = {
       backgroundColor: 'initial',
     },
   },
+}
+
+export const labelSx: BoxProps['sx'] = {
+  fontWeight: 500,
+  color: 'gray.700',
 }
