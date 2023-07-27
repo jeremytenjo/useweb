@@ -24,6 +24,7 @@ export default function Button(props: ButtonProps) {
     <MuiButton
       {...rest}
       sx={{
+        fontSize: '12px',
         ...sx,
         ...(loading && {
           pointerEvents: 'none',
