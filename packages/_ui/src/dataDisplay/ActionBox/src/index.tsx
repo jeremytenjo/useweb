@@ -17,6 +17,7 @@ export type ActionBoxProps = {
   title?: string | React.ReactNode
   loading?: boolean
   hideCTAs?: boolean
+  singleCTA?: boolean
 }
 
 export default function ActionBox(defaultProps: ActionBoxProps) {
@@ -24,6 +25,9 @@ export default function ActionBox(defaultProps: ActionBoxProps) {
     defaultProps,
     componentName: 'ActionBox',
   })
+
+  // cta cover 100% on mobile
+  const mobileJustifyContent = props.singleCTA ? 'stretch' : 'center'
 
   return (
     <Box
@@ -65,8 +69,8 @@ export default function ActionBox(defaultProps: ActionBoxProps) {
                 display: 'grid',
                 gap: '15px',
                 justifyContent: props.title
-                  ? ['center', 'space-between']
-                  : ['center', 'end'],
+                  ? [mobileJustifyContent, 'space-between']
+                  : [mobileJustifyContent, 'end'],
                 gridAutoFlow: props.title ? ['row', 'column'] : 'column',
                 borderTopStyle: 'solid',
                 borderTopWidth: '1px',
@@ -105,7 +109,7 @@ export default function ActionBox(defaultProps: ActionBoxProps) {
                   gap: '15px',
                   gridAutoFlow: 'column',
                   alignItems: 'center',
-                  justifyContent: ['center', 'end'],
+                  justifyContent: [mobileJustifyContent, 'end'],
                   ...(props.ctasSx || {}),
                 }}
               >
