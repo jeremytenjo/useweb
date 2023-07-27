@@ -21,7 +21,7 @@ export const dayjs = daysjsLib
  * Returns current date in ISO, perfect for current date timestamps
  */
 export const getToday = () => {
-  return Date.now()
+  return Date.now().toString()
 }
 
 export const getYesterday = () => {
