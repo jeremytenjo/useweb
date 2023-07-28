@@ -127,5 +127,7 @@ export default function useInfiniteList<
     }
   }
 
-  return { loading, data, getMoreData, loadingMore, hasMoreData, error }
+  const dataIsEmpty = Boolean(props.id && !loading && Boolean(!data.length))
+
+  return { loading, data, getMoreData, loadingMore, hasMoreData, error, dataIsEmpty }
 }
