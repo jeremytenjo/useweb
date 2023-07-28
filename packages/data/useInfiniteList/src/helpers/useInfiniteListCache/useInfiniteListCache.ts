@@ -33,13 +33,14 @@ function globalMutate<DataSchema>(props: GlobalMutateProps<DataSchema>) {
   const id = formatKey(props.id)
   const latestData: InternalFetcherReturn<DataSchema, any> =
     props.cache.get(id)?.data || []
-  const listData = latestData.data
+  const listData = latestData.data || []
 
   let updatedListData: DataSchema[] = []
 
   if (props.debug) {
     console.log('id', id)
     console.log('latestData', latestData)
+    console.log('listData', listData)
     console.log('data', props.data)
   }
 
