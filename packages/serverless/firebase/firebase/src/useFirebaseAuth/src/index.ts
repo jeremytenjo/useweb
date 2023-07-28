@@ -46,7 +46,7 @@ const wasUserSignedInKey = 'wasUserSignedIn'
 
 export const vanillaAuthStore = useAuthStore<any>
 
-export type UseFirebaseAuthProps<UserSchema, SignInFetcherProps, SignUpFetcherProps> = {
+export type UseFirebaseAuthProps<UserSchema, SignInFetcherProps, SignUpFetcherProps, OnSignUpProps = any> = {
   auth: AuthInterface
   // sign in
   signInFetcher: (props: SignInFetcherProps) => void | Promise<void>
@@ -55,7 +55,7 @@ export type UseFirebaseAuthProps<UserSchema, SignInFetcherProps, SignUpFetcherPr
   onSignInError?: (props: { error: any }) => any
   // sign up
   signUpFetcher: (props: SignUpFetcherProps) => void | Promise<void>
-  onSignUp?: () => any
+  onSignUp?: (props: OnSignUpProps) => any
   onSignUpLoading?: (props: { loading: boolean }) => any
   onSignUpError?: (props: { error: any }) => any
 
@@ -73,6 +73,7 @@ export default function useFirebaseAuth<
   UserSchema,
   SignInFetcherProps,
   SignUpFetcherProps,
+  OnSignUpProps = any
 >({
   auth,
 
@@ -88,7 +89,7 @@ export default function useFirebaseAuth<
 
   defaultUserCreator,
   onSignOut = () => null,
-}: UseFirebaseAuthProps<UserSchema, SignInFetcherProps, SignUpFetcherProps>) {
+}: UseFirebaseAuthProps<UserSchema, SignInFetcherProps, SignUpFetcherProps, OnSignUpProps>) {
   const authStore = useAuthStore()
 
   useEffect(() => {
@@ -154,7 +155,7 @@ export default function useFirebaseAuth<
   const signUp = useAsync({
     fn: signUpFetcher,
     onResult: () => {
-      onSignUp()
+      onSignUp({} as any)
     },
     onLoading: (loading) => {
       onSignUpLoading(loading)
