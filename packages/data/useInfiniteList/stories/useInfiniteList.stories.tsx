@@ -109,8 +109,8 @@ const UpdateProgrammatically = () => {
               method: 'add',
               id: dataId,
               data: {
-                id: 4,
-                name: 'hello 4',
+                id: Math.random(),
+                name: 'hello' + Math.random() + '!!!',
               },
             })
           }}
