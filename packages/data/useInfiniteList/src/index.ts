@@ -24,9 +24,7 @@ export type UseInfiniteListProps<
   id: string | undefined
   fetcher: (
     props: FetcherProps<FetcherPayloadProps, CursorProps>,
-  ) =>
-    | Promise<FetcherReturnSchema<DataSchema, CursorProps>>
-    | FetcherReturnSchema<DataSchema, CursorProps>
+  ) => Promise<FetcherReturnSchema<DataSchema, CursorProps>>
   fetcherPayload?: FetcherPayloadProps | undefined
   onGetError?: (props: { error: any }) => void
   swrProps?: MutatorOptions
