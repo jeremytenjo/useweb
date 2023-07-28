@@ -7,7 +7,6 @@ type FetcherReturnSchema<DataSchema, CursorProps> = {
   data: DataSchema[]
   nextCursor: CursorProps
   totalSize: number
-  hasMoreData?: boolean
 }
 
 type FetcherProps<FetcherPayloadProps, CursorProps> = {
@@ -115,7 +114,6 @@ export default function useInfiniteList<
         data: updatedList,
         nextCursor: moreData.nextCursor,
         totalSize: moreData.totalSize,
-        hasMoreData,
       }
 
       globalMutate(swrKey(), updatedData, {
