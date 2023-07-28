@@ -1,15 +1,17 @@
 import { useState } from 'react'
 import useSWR, { useSWRConfig, type MutatorOptions } from 'swr'
 
-import formatKey from '../utils/formatKey'
+import formatKey from './utils/formatKey'
 
-type FetcherReturnSchema<DataSchema, CursorProps> = {
+export { default as useInfiniteListCache } from './helpers/useInfiniteListCache/useInfiniteListCache'
+
+export type FetcherReturnSchema<DataSchema, CursorProps> = {
   data: DataSchema[]
   nextCursor: CursorProps
   totalSize: number
 }
 
-type InternalFetcherReturn<DataSchema, CursorProps> = FetcherReturnSchema<
+export type InternalFetcherReturn<DataSchema, CursorProps> = FetcherReturnSchema<
   DataSchema,
   CursorProps
 > & {
