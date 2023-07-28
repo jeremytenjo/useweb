@@ -9,6 +9,13 @@ type FetcherReturnSchema<DataSchema, CursorProps> = {
   totalSize: number
 }
 
+type InternalFetcherReturn<DataSchema, CursorProps> = FetcherReturnSchema<
+  DataSchema,
+  CursorProps
+> & {
+  hasMoreData: boolean
+}
+
 type FetcherProps<FetcherPayloadProps, CursorProps> = {
   fetcherPayload: FetcherPayloadProps | undefined
   latestCursor: CursorProps
@@ -36,7 +43,6 @@ export default function useInfiniteList<
   CursorProps = any,
 >(props: UseInfiniteListProps<DataSchema, FetcherPayloadProps>) {
   const [loadingMore, setMoreLoading] = useState(false)
-  const [hasMoreData, setHasMoreData] = useState(false)
   const [error, setError] = useState(false)
 
   const swrKey = (prefix = '') => (props.id ? formatKey(prefix + props.id) : null)
@@ -53,17 +59,17 @@ export default function useInfiniteList<
     swrKey(),
     async () => {
       const fetcherRes = await props.fetcher(props.fetcherPayload || ({} as any))
-      return fetcherRes
+
+      const { hasMoreData } = getHasMoreData({
+        dataLength: fetcherRes.data?.length,
+        totalSize: fetcherRes.totalSize,
+      })
+
+      return { ...fetcherRes, hasMoreData }
     },
     {
-      onSuccess: (result: FetcherReturnSchema<DataSchema, CursorProps>) => {
-        const { hasMoreData } = getHasMoreData({
-          dataLength: result.data?.length,
-          totalSize: result.totalSize,
-        })
-
+      onSuccess: () => {
         setError(false)
-        setHasMoreData(hasMoreData)
       },
       onError: (error: any) => {
         setError(error)
@@ -107,13 +113,11 @@ export default function useInfiniteList<
         totalSize: moreData.totalSize,
       })
 
-      // must be here, it will not work in finally {}
-      setHasMoreData(hasMoreData)
-
-      const updatedData: FetcherReturnSchema<DataSchema, CursorProps> = {
+      const updatedData: InternalFetcherReturn<DataSchema, CursorProps> = {
         data: updatedList,
         nextCursor: moreData.nextCursor,
         totalSize: moreData.totalSize,
+        hasMoreData,
       }
 
       globalMutate(swrKey(), updatedData, {
@@ -129,5 +133,13 @@ export default function useInfiniteList<
 
   const dataIsEmpty = Boolean(props.id && !loading && Boolean(!data.length))
 
-  return { loading, data, getMoreData, loadingMore, hasMoreData, error, dataIsEmpty }
+  return {
+    loading,
+    data,
+    getMoreData,
+    loadingMore,
+    hasMoreData: swr.data?.hasMoreData,
+    error,
+    dataIsEmpty,
+  }
 }
