@@ -18,7 +18,7 @@ export default function date(
 export const dayjs = daysjsLib
 
 /**
- * Returns current date in ISO, perfect for current date timestamps
+ * Returns current date in UNIX, perfect for current date timestamps
  */
 export const getToday = () => {
   return Date.now()
