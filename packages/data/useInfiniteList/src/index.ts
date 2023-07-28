@@ -91,6 +91,9 @@ export default function useInfiniteList<
   // hasMoreData
   const hasMoreData = swr.data?.hasMoreData
 
+  // dataIsEmpty
+  const dataIsEmpty = Boolean(props.id && !loading && Boolean(!data.length))
+
   const getMoreData = async () => {
     setMoreLoading(true)
     setError(false)
@@ -133,8 +136,6 @@ export default function useInfiniteList<
       setMoreLoading(false)
     }
   }
-
-  const dataIsEmpty = Boolean(props.id && !loading && Boolean(!data.length))
 
   return {
     loading,
