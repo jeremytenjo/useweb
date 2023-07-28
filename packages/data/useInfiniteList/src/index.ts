@@ -88,6 +88,9 @@ export default function useInfiniteList<
   // data
   const data = swr.data?.data || []
 
+  // hasMoreData
+  const hasMoreData = swr.data?.hasMoreData
+
   const getMoreData = async () => {
     setMoreLoading(true)
     setError(false)
@@ -138,7 +141,7 @@ export default function useInfiniteList<
     data,
     getMoreData,
     loadingMore,
-    hasMoreData: swr.data?.hasMoreData,
+    hasMoreData,
     error,
     dataIsEmpty,
   }
