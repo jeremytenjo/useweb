@@ -60,13 +60,11 @@ export default function useInfiniteList<
   const swr = useSWR(
     swrKey(),
     async () => {
-      const fetcherRes = await props.fetcher(
-        {
-          fetcherPayload: props.fetcherPayload,
-          latestCursor: undefined,
-          totalSize: 0,
-        } || ({} as any),
-      )
+      const fetcherRes = await props.fetcher({
+        fetcherPayload: props.fetcherPayload || ({} as any),
+        latestCursor: undefined,
+        totalSize: 0,
+      })
 
       const { hasMoreData } = getHasMoreData({
         dataLength: fetcherRes.data?.length,
