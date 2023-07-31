@@ -11,8 +11,6 @@ const defaultArgs: MenuProps = {
       Open menu
     </Button>
   ),
-  onClose: () => null,
-  open: true,
   items: [
     <div key={Math.random()}>Profile</div>,
     <div key={Math.random()}>My account</div>,

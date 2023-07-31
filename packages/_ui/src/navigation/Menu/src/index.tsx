@@ -2,7 +2,7 @@ import React, { useState } from 'react'
 import MuiMenu, { type MenuProps as MuiMenuProps } from '@mui/material/Menu'
 import Box from '@useweb/ui/Box'
 
-export type MenuProps = MuiMenuProps & {
+export type MenuProps = Omit<MuiMenuProps, 'open' | 'onClose' | 'children'> & {
   id: string
   triggerComponent: React.ReactNode
   items: React.ReactElement<{
