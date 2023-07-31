@@ -56,25 +56,17 @@ export default function Menu(props: MenuProps) {
           'aria-labelledby': props.id,
         }}
       >
-        <Box
-          component={'ul'}
-          sx={{
-            p: 0,
-            m: 0,
-          }}
-        >
-          {items?.map((item) => {
-            return cloneElement(item, {
-              key: item.key || Math.random(),
-              onClick: () => {
-                item.props?.onClick &&
-                  item?.props?.onClick({ clickedItemProps: item.props })
+        {items?.map((item) => {
+          return cloneElement(item, {
+            key: item.key || Math.random(),
+            onClick: () => {
+              item.props?.onClick &&
+                item?.props?.onClick({ clickedItemProps: item.props })
 
-                handleClose()
-              },
-            })
-          })}
-        </Box>
+              handleClose()
+            },
+          })
+        })}
       </MuiMenu>
     </>
   )
