@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React, { cloneElement, useState } from 'react'
 import MuiMenu, { type MenuProps as MuiMenuProps } from '@mui/material/Menu'
 import Box from '@useweb/ui/Box'
 
@@ -7,6 +7,7 @@ export type MenuProps = Omit<MuiMenuProps, 'open' | 'onClose' | 'children'> & {
   triggerComponent: React.ReactNode
   items: React.ReactElement<{
     key: string | number
+    onClick?: (props: { clickedItemProps: any }) => any
   }>[]
 }
 
@@ -19,6 +20,8 @@ export type MenuProps = Omit<MuiMenuProps, 'open' | 'onClose' | 'children'> & {
  * <Menu open={open} onClose={closeMenu}>Hello</Menu>
  */
 export default function Menu(props: MenuProps) {
+  const { triggerComponent, items = [], ...muiMenuProps } = props
+
   const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null)
   const open = Boolean(anchorEl)
 
@@ -35,17 +38,17 @@ export default function Menu(props: MenuProps) {
       {/* Trigger */}
       <Box
         id={props.id}
-        aria-controls={open ? 'basic-menu' : undefined}
+        aria-controls={open ? props.id : undefined}
         aria-haspopup='true'
         aria-expanded={open ? 'true' : undefined}
         onClick={handleClick}
       >
-        {props.triggerComponent}
+        {triggerComponent}
       </Box>
 
       {/* Menu */}
       <MuiMenu
-        {...props}
+        {...muiMenuProps}
         anchorEl={anchorEl}
         open={open}
         onClose={handleClose}
@@ -60,19 +63,16 @@ export default function Menu(props: MenuProps) {
             m: 0,
           }}
         >
-          {props.items?.map((item) => {
-            return (
-              <Box
-                component='li'
-                key={item.key}
-                onClick={handleClose}
-                sx={{
-                  listStyle: 'none',
-                }}
-              >
-                {item}
-              </Box>
-            )
+          {items?.map((item) => {
+            return cloneElement(item, {
+              key: item.key || Math.random(),
+              onClick: () => {
+                item.props?.onClick &&
+                  item?.props?.onClick({ clickedItemProps: item.props })
+
+                handleClose()
+              },
+            })
           })}
         </Box>
       </MuiMenu>
