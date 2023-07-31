@@ -5,7 +5,9 @@ import Box from '@useweb/ui/Box'
 export type MenuProps = MuiMenuProps & {
   id: string
   triggerComponent: React.ReactNode
-  items?: any[]
+  items: React.ReactElement<{
+    key: string | number
+  }>[]
 }
 
 /**
@@ -62,7 +64,7 @@ export default function Menu(props: MenuProps) {
             return (
               <Box
                 component='li'
-                key={item}
+                key={item.key}
                 onClick={handleClose}
                 sx={{
                   listStyle: 'none',
