@@ -1,6 +1,6 @@
 {
   "name": "@useweb/ui-builder",
-  "version": "8.1.0",
+  "version": "8.2.0",
   "description": "UI components to speed up app development",
   "main": "index.js",
   "type": "module",
@@ -24,7 +24,7 @@
     "@mui/x-date-pickers": "6.0.4",
     "@useweb/date": "1.2.1",
     "@useweb/ui": "*",
-    "@useweb/ui-theme": "2.77.1",
+    "@useweb/ui-theme": "2.78.0",
     "@useweb/use-event-listener": "^1.0.0",
     "next": "^13.0.0",
     "react": "^18.0.0",

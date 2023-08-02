@@ -1,0 +1,71 @@
+//https://storybook.js.org/docs/react/writing-docs/docs-page
+import React from 'react'
+import Box from '@useweb/ui/Box'
+
+import Form from '../../../Form/src'
+import RadioGroup, { type RadioGroupProps } from '../src/index'
+
+const defaultArgs: RadioGroupProps<any> = {
+  name: 'car',
+  options: [
+    {
+      value: 'toyota',
+      component: <div>1</div>,
+    },
+    {
+      value: 'honda',
+      component: <div>2</div>,
+    },
+  ],
+}
+
+export default {
+  title: 'Input/Forms/fields/RadioGroup',
+  component: RadioGroup,
+  args: defaultArgs,
+}
+
+const Template = (args) => {
+  const onSubmit = ({ values }) => {
+    console.log(values)
+  }
+
+  return (
+    <>
+      <Form onSubmit={onSubmit}>
+        <RadioGroup<{ title: string; lastName: string }> {...args} />
+
+        <div>
+          <button type='submit'>Submit</button>
+        </div>
+      </Form>
+
+      <Box data-id='BoxName' sx={{ mt: 2 }}>
+        with default value
+      </Box>
+      <Form
+        onSubmit={onSubmit}
+        defaultValues={{
+          car: 'honda',
+        }}
+      >
+        <RadioGroup<{ title: string; lastName: string }> {...args} />
+
+        <div>
+          <button type='submit'>Submit</button>
+        </div>
+      </Form>
+    </>
+  )
+}
+
+export const Default = {
+  render: (args) => {
+    return <Template {...args} />
+  },
+}
+
+// export const Variant = {
+//  ...Default,
+//  args: variantArgs
+// }
