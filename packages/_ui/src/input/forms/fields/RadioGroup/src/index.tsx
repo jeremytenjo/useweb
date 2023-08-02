@@ -49,7 +49,11 @@ export default function RadioGroup<FormSchema>(
 
   const handleChange = ({ value }) => {
     setSelectedOption(value)
-    formContext.setValue(props.name as string, value)
+    formContext.setValue(props.name as string, value, {
+      shouldValidate: true,
+      shouldDirty: true,
+      shouldTouch: true,
+    })
     props.onChange && props.onChange({ value: value })
   }
 
