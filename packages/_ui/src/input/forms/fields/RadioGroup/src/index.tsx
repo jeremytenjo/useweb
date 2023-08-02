@@ -83,7 +83,7 @@ export default function RadioGroup<FormSchema>(
           >
             {option.component}
             <MuiRadio
-              data-id={`RadioGroup_${name}_inner`}
+              data-id={`RadioGroup_${props.name as string}_inner`}
               className='RadioGroup_inner'
               name={props.name as string}
               checked={option.value === selectedOption}
