@@ -10,11 +10,11 @@ const defaultArgs: RadioGroupProps<any> = {
   options: [
     {
       value: 'toyota',
-      component: <div>1</div>,
+      component: <div>toyota</div>,
     },
     {
       value: 'honda',
-      component: <div>2</div>,
+      component: <div>honda</div>,
     },
   ],
 }

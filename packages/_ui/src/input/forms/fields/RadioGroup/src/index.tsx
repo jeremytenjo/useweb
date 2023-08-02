@@ -58,49 +58,44 @@ export default function RadioGroup<FormSchema>(
       data-id={`RadioGroup_${props.name as string}`}
       sx={{
         display: 'grid',
-        width: 'fit-content',
-        borderRadius: '6px',
-
         ...themeStyleOverrides,
         ...(props.sx || {}),
       }}
     >
-      {/* RadioGroup */}
-      <Box data-id='Group'>
-        {props.options.map((option) => {
-          return (
-            <Box
-              data-id='Radio'
-              key={option.value}
-              sx={{
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'space-between',
-                cursor: 'pointer',
-                ...(props.radioWrapperSx || {}),
-              }}
-              onClick={() =>
+      {props.options.map((option) => {
+        return (
+          <Box
+            data-id='Radio'
+            key={option.value}
+            sx={{
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'space-between',
+              width: '100%',
+              cursor: 'pointer',
+              ...(props.radioWrapperSx || {}),
+            }}
+            onClick={() =>
+              handleChange({
+                value: option.value,
+              })
+            }
+          >
+            {option.component}
+            <MuiRadio
+              data-id={`RadioGroup_${name}_inner`}
+              className='RadioGroup_inner'
+              name={props.name as string}
+              checked={option.value === selectedOption}
+              onChange={() =>
                 handleChange({
                   value: option.value,
                 })
               }
-            >
-              {option.component}
-              <MuiRadio
-                data-id={`RadioGroup_${name}_inner`}
-                className='RadioGroup_inner'
-                name={props.name as string}
-                checked={option.value === selectedOption}
-                onChange={() =>
-                  handleChange({
-                    value: option.value,
-                  })
-                }
-              />
-            </Box>
-          )
-        })}
-      </Box>
+            />
+          </Box>
+        )
+      })}
     </Box>
   )
 }
