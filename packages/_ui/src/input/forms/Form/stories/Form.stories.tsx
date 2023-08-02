@@ -2,6 +2,7 @@
 import React from 'react'
 import Button from '@mui/material/Button'
 
+import Form from '../src/index'
 import TextField from '../../fields/TextField/src'
 import type { OptionProps } from '../../fields/Select/src'
 import Select from '../../fields/Select/src'
@@ -9,7 +10,7 @@ import ChipSelector from '../../../../dataDisplay/ChipSelector/src'
 import DatePicker from '../../fields/DatePicker/src'
 import Counter from '../../fields/Counter/src'
 import Checkbox from '../../fields/Checkbox/src'
-import Form from '../src/index'
+import Radio from '../../fields/Radio/src'
 
 export default {
   title: 'Input/Forms/Form',
@@ -44,6 +45,13 @@ const Template = () => {
         // onChange={(props) => console.log(props)}
       >
         <TextField name='test-textfield' label={'Textfield'} />
+        <Radio
+          name='test-radio'
+          label='Radio'
+          onChange={({ value }) => {
+            console.log('radio', value)
+          }}
+        />
         <Checkbox
           name='test-checkbox'
           label='Checkbox'
