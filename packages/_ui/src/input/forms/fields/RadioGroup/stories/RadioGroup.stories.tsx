@@ -62,9 +62,7 @@ const Template = (args) => {
           }}
         />
 
-        <div>
-          <button type='submit'>Submit</button>
-        </div>
+        <button type='submit'>Submit</button>
       </Form>
     </>
   )

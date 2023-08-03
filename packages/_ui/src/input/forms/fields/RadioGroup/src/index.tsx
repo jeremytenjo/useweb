@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react'
+import React, { useEffect } from 'react'
 import Box, { type BoxProps } from '@mui/material/Box'
 import { useFormContext } from 'react-hook-form'
 import { useComponentUiTheme } from '@useweb/ui-theme'
@@ -28,23 +28,23 @@ export default function RadioGroup<FormSchema>(
       componentName: 'RadioGroup',
     },
   )
-  const [selectedOption, setSelectedOption] = useState<string | undefined>(undefined)
   const formContext = useFormContext()
   const defaultValue = formContext?.formState?.defaultValues?.[props.name as string]
+  const selectedOption = formContext?.watch(props.name as string)
 
   useEffect(() => {
     if (defaultValue && !selectedOption) {
-      setSelectedOption(defaultValue)
+      formContext.setValue(props.name as string, defaultValue)
     }
   }, [defaultValue])
 
   const handleChange = ({ value }) => {
-    setSelectedOption(value)
     formContext.setValue(props.name as string, value, {
       shouldValidate: true,
       shouldDirty: true,
       shouldTouch: true,
     })
+
     props.onChange && props.onChange({ value: value })
   }
 
