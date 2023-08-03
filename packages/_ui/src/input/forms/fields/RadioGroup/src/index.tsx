@@ -51,6 +51,7 @@ export default function RadioGroup<FormSchema>(
   return (
     <Box
       data-id={`RadioGroup_${props.name as string}`}
+      data-field-value={selectedOption}
       sx={{
         display: 'grid',
         ...themeStyleOverrides,
