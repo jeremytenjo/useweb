@@ -2,7 +2,7 @@
 import React, { useEffect, useState } from 'react'
 import Box from '@useweb/ui/Box'
 
-import Form from '../../../Form/src'
+import Form, { ResetForm } from '../../../Form/src'
 import RadioGroup, { type RadioGroupProps } from '../src/index'
 
 const defaultArgs: RadioGroupProps<any> = {
@@ -55,6 +55,12 @@ const Template = (args) => {
         }}
       >
         <RadioGroup<{ title: string; lastName: string }> {...args} />
+        <ResetForm
+          resetIfTrue={!!defaultVAlue}
+          values={{
+            car: defaultVAlue,
+          }}
+        />
 
         <div>
           <button type='submit'>Submit</button>

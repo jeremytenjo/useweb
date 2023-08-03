@@ -33,15 +33,6 @@ export default function RadioGroup<FormSchema>(
   const defaultValue = formContext?.formState?.defaultValues?.[props.name as string]
 
   useEffect(() => {
-    if (!selectedOption && !defaultValue) {
-      const firstValue = props.options?.[0]?.value || ''
-
-      setSelectedOption(firstValue)
-      formContext.setValue(props.name as string, firstValue)
-    }
-  }, [])
-
-  useEffect(() => {
     if (defaultValue && !selectedOption) {
       setSelectedOption(defaultValue)
     }
