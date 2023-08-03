@@ -1,5 +1,5 @@
 //https://storybook.js.org/docs/react/writing-docs/docs-page
-import React from 'react'
+import React, { useEffect, useState } from 'react'
 import Box from '@useweb/ui/Box'
 
 import Form from '../../../Form/src'
@@ -26,9 +26,14 @@ export default {
 }
 
 const Template = (args) => {
+  const [defaultVAlue, setDefaultVAlue] = useState<string | undefined>(undefined)
   const onSubmit = ({ values }) => {
     console.log(values)
   }
+
+  useEffect(() => {
+    setDefaultVAlue('honda')
+  }, [])
 
   return (
     <>
@@ -46,7 +51,7 @@ const Template = (args) => {
       <Form
         onSubmit={onSubmit}
         defaultValues={{
-          car: 'honda',
+          car: defaultVAlue,
         }}
       >
         <RadioGroup<{ title: string; lastName: string }> {...args} />

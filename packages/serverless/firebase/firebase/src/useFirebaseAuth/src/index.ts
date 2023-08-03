@@ -330,7 +330,9 @@ export type UseUserProps<UserSchema = any> = {
 }
 
 // cached users
-export function useUsers<UserSchema extends object>(
+export function useUsers<UserSchema extends {
+  id: string
+}>(
   props: UseUserProps<UserSchema> = {},
 ) {
   // hook
