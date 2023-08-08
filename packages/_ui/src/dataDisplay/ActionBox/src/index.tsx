@@ -121,11 +121,17 @@ export default function ActionBox(defaultProps: ActionBoxProps) {
   )
 }
 
-export type SectionHeaderProps = { title: string; subTitle?: string }
+export type SectionHeaderProps = { title: string; subTitle?: string; sx?: BoxProps['sx'] }
 
 function SectionHeader(props: SectionHeaderProps) {
   return (
-    <Wrapper>
+    <Box
+      data-id='SectionHeader'
+      sx={{
+        p: '15px',
+        ...(props.sx || {}),
+      }}
+    >
       <Text
         text={props.title}
         tag='h2'
@@ -146,19 +152,6 @@ function SectionHeader(props: SectionHeaderProps) {
           }}
         />
       )}
-    </Wrapper>
-  )
-}
-
-const Wrapper = ({ children }) => {
-  return (
-    <Box
-      data-id='SectionHeader'
-      sx={{
-        p: '15px',
-      }}
-    >
-      {children}
     </Box>
   )
 }
