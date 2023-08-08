@@ -151,5 +151,6 @@ export default function useInfiniteList<
     hasMoreData,
     error,
     dataIsEmpty,
+    dataId: props.id,
   }
 }
