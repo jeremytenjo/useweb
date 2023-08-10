@@ -58,9 +58,8 @@ export type UseFirebaseAuthProps<UserSchema, SignInFetcherProps, SignUpFetcherPr
   onSignUp?: (props: OnSignUpProps) => any
   onSignUpLoading?: (props: { loading: boolean }) => any
   onSignUpError?: (props: { error: any }) => any
-
-  defaultUserCreator: (props: { authUser: User }) => UserSchema | Promise<UserSchema>
-
+  
+  onUserNotInFirestore: (props: { authUser: User }) => any
   onSignOut?: () => any
 }
 
@@ -87,7 +86,7 @@ export default function useFirebaseAuth<
   onSignUpLoading = () => null,
   onSignUpError = () => null,
 
-  defaultUserCreator,
+  onUserNotInFirestore,
   onSignOut = () => null,
 }: UseFirebaseAuthProps<UserSchema, SignInFetcherProps, SignUpFetcherProps, OnSignUpProps>) {
   const authStore = useAuthStore()
@@ -112,10 +111,8 @@ export default function useFirebaseAuth<
             })
 
             if (!userDoc && user) {
-              userDoc = await defaultUserCreator({
-                authUser: user,
-              })
-              await addUserToFirestore({ userData: userDoc })
+              // when user signin with google when no user exists in firestore
+              return onUserNotInFirestore({ authUser: user })
             }
 
             localStorage.setItem(wasUserSignedInKey, 'true')
@@ -292,7 +289,7 @@ export async function addUserToFirestore<UserSchema>(
 
   if (!id) {
     throw new Error(
-      'addUserToFirestore missing id, likely defaultUserCreator is missind id',
+      'addUserToFirestore missing id',
     )
   }
 
