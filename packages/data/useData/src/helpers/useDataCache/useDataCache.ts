@@ -41,7 +41,7 @@ function globalMutate<DataSchema>(props: GlobalMutateProps<DataSchema>) {
 
   if (props.revalidateIfEmpty && !latestData.length) {
     if (props.debug) {
-      console.log('revalidating empty data...')
+      console.log(`revalidating empty ${id} data...`)
     }
 
     return swrMutate(id)
