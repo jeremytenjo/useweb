@@ -42,6 +42,7 @@ function globalMutate<DataSchema>(props: GlobalMutateProps<DataSchema>) {
     console.log('latestData', latestData)
     console.log('listData', listData)
     console.log('data', props.data)
+    console.log('cache', props.cache)
   }
 
   if (props.revalidateIfEmpty && !listData.length) {
