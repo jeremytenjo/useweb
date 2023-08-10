@@ -37,6 +37,10 @@ export type UseInfiniteListProps<
   onGetError?: (props: { error: any }) => void
   swrProps?: MutatorOptions
   initFetching?: boolean
+  revalidateIfStale?: boolean
+  revalidateOnFocus?: boolean
+  revalidateOnReconnect?: boolean
+  shouldRetryOnError?: boolean
 }
 
 export default function useInfiniteList<
@@ -81,10 +85,10 @@ export default function useInfiniteList<
         setError(error)
         props.onGetError && props.onGetError({ error })
       },
-      revalidateIfStale: false,
-      revalidateOnFocus: false,
-      revalidateOnReconnect: false,
-      shouldRetryOnError: false,
+      revalidateIfStale: props.revalidateIfStale,
+      revalidateOnFocus: props.revalidateOnFocus,
+      revalidateOnReconnect: props.revalidateOnReconnect,
+      shouldRetryOnError: props.shouldRetryOnError,
     },
   )
 
