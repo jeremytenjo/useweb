@@ -1,5 +1,5 @@
-import { useState } from 'react'
-import useSWR, { useSWRConfig, type MutatorOptions } from 'swr'
+import { useEffect, useState } from 'react'
+import useSWR, { mutate as swrMutate, useSWRConfig, type MutatorOptions } from 'swr'
 
 import formatKey from './utils/formatKey'
 
@@ -37,10 +37,6 @@ export type UseInfiniteListProps<
   onGetError?: (props: { error: any }) => void
   swrProps?: MutatorOptions
   initFetching?: boolean
-  revalidateIfStale?: boolean
-  revalidateOnFocus?: boolean
-  revalidateOnReconnect?: boolean
-  shouldRetryOnError?: boolean
 }
 
 export default function useInfiniteList<
@@ -85,10 +81,10 @@ export default function useInfiniteList<
         setError(error)
         props.onGetError && props.onGetError({ error })
       },
-      revalidateIfStale: props.revalidateIfStale,
-      revalidateOnFocus: props.revalidateOnFocus,
-      revalidateOnReconnect: props.revalidateOnReconnect,
-      shouldRetryOnError: props.shouldRetryOnError,
+      revalidateIfStale: false,
+      revalidateOnFocus: false,
+      revalidateOnReconnect: false,
+      shouldRetryOnError: false,
     },
   )
 
@@ -103,6 +99,12 @@ export default function useInfiniteList<
 
   // dataIsEmpty
   const dataIsEmpty = Boolean(props.id && !loading && Boolean(!data.length))
+
+  useEffect(() => {
+    if (dataIsEmpty) {
+      swrMutate(swrKey())
+    }
+  }, [dataIsEmpty])
 
   const getMoreData = async () => {
     setMoreLoading(true)
