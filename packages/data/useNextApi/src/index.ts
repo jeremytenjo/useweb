@@ -1,4 +1,4 @@
-import type { UseAsyncReturn } from '@useweb/use-async';
+import type { UseAsyncReturn } from '@useweb/use-async'
 import useAsync, { type UseAsyncProps } from '@useweb/use-async'
 
 export type UseNextApiProps = Omit<UseAsyncProps, 'fn'> & {
@@ -22,9 +22,11 @@ export default function UseNextApi({
     },
     body: {} as any,
   },
-}: UseNextApiProps): UseAsyncReturn & {
+}: UseNextApiProps): Omit<UseAsyncReturn, 'exec'> & {
   // eslint-disable-next-line no-undef
   fetcher: (fetchOptions: RequestInit) => Promise<any>
+  // eslint-disable-next-line no-undef
+  exec: (options?: RequestInit) => void
 } {
   // eslint-disable-next-line no-undef
   const fetcher = async (fetchOptions = {} as RequestInit) => {
