@@ -138,7 +138,7 @@ function SectionHeader(props: SectionHeaderProps) {
         tag='h2'
         sx={{
           fontWeight: '600',
-          fontSize: '20px',
+          fontSize: ['18px', '21px'],
           color: 'gray.900',
         }}
       />
