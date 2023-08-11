@@ -129,6 +129,7 @@ function SectionHeader(props: SectionHeaderProps) {
       data-id='SectionHeader'
       sx={{
         p: '15px',
+        pb: 1,
         ...(props.sx || {}),
       }}
     >
