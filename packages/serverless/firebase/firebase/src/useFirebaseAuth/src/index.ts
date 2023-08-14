@@ -299,12 +299,12 @@ export async function addUserToFirestore<UserSchema>(
 // Update auth user firestore data
 export type UpdateUserDataProps<UserSchema> = {
   user: UserSchema
-  newData: Partial<UserSchema>
+  updatedData: Partial<UserSchema>
   preventRefetchFirestoreUser?: boolean
 }
 
 export async function updateUserData<UserSchema>(props: UpdateUserDataProps<UserSchema>) {
-  assert({ props, requiredProps: ['user', 'newData'] })
+  assert({ props, requiredProps: ['user', 'updatedData'] })
   const user: any = props.user
 
   if (!user?.id) {
@@ -314,7 +314,7 @@ export async function updateUserData<UserSchema>(props: UpdateUserDataProps<User
   const db = getFirestore()
   const docRef = doc(db, 'users', user.id) as any
 
-  await updateDoc(docRef, props.newData as any)
+  await updateDoc(docRef, props.updatedData as any)
 
   if (!props.preventRefetchFirestoreUser) {
     await refetchFirestoreUser<UserSchema>()
