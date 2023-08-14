@@ -112,6 +112,7 @@ const Link = React.forwardRef<HTMLAnchorElement, LinkProps>(function Link(props,
         '&:active': {
           color: 'currentColor',
         },
+        pointerEvents: Boolean(nextjsProps?.to) ? 'auto' : 'none',
         ...sx,
       }}
       {...newTabProps}
