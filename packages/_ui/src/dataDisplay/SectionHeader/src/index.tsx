@@ -19,7 +19,6 @@ export default function SectionHeader(defaultProps: SectionHeaderProps) {
     <Box
       data-id='SectionHeader'
       sx={{
-        pb: 1,
         ...themeStyleOverrides,
         ...(props.sx || {}),
       }}
