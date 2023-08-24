@@ -14,6 +14,7 @@ const muiComponents = [
   'Image', 
   'List', 
   'Rating', 
+  'SectionHeader', 
   'Skeleton', 
   'Table', 
   'TableRow', 

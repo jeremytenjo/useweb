@@ -16,7 +16,7 @@ const defaultArgs: ActionBoxProps = {
 }
 
 export default {
-  title: 'dataDisplay/ActionBox/Action Box',
+  title: 'data Display/ActionBox/ActionBox',
   component: ActionBox,
   args: defaultArgs,
   parameters: {

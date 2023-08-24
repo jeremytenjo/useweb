@@ -4,11 +4,12 @@ import React from 'react'
 import Tooltip, { type TooltipProps } from '../src/index'
 
 const defaultArgs: TooltipProps = {
-  name: 'Tooltip',
+  title: 'This is my title',
+  children: <>Hello Tooltip</>,
 }
 
 export default {
-  title: 'dataDisplay/Tooltip',
+  title: 'data Display/Tooltip',
   args: defaultArgs,
 }
 

@@ -4,6 +4,7 @@ import type { BoxProps } from '@useweb/ui/Box'
 import Box from '@useweb/ui/Box'
 import Text from '@useweb/ui/Text'
 import Skeleton from '@useweb/ui/Skeleton'
+import SectionHeader from '@useweb/ui/SectionHeader'
 
 export type ActionBoxProps = {
   children: any
@@ -40,7 +41,16 @@ export default function ActionBox(defaultProps: ActionBoxProps) {
         ...(props.sx || {}),
       }}
     >
-      {props.headerProps && <SectionHeader {...props.headerProps} />}
+      {props.headerProps && (
+        <SectionHeader
+          {...props.headerProps}
+          sx={{
+            p: '15px',
+            pb: 1,
+            ...(props.headerProps?.sx || {}),
+          }}
+        />
+      )}
       <Box
         data-id='ActionBoxContent'
         sx={{
@@ -122,37 +132,3 @@ export default function ActionBox(defaultProps: ActionBoxProps) {
 }
 
 export type SectionHeaderProps = { title: string; subTitle?: string; sx?: BoxProps['sx'] }
-
-function SectionHeader(props: SectionHeaderProps) {
-  return (
-    <Box
-      data-id='SectionHeader'
-      sx={{
-        p: '15px',
-        pb: 1,
-        ...(props.sx || {}),
-      }}
-    >
-      <Text
-        text={props.title}
-        tag='h2'
-        sx={{
-          fontWeight: '600',
-          fontSize: ['18px', '21px'],
-          color: 'gray.900',
-        }}
-      />
-
-      {props.subTitle && (
-        <Text
-          text={props.subTitle}
-          tag='p'
-          sx={{
-            fontSize: '14px',
-            color: 'gray.600',
-          }}
-        />
-      )}
-    </Box>
-  )
-}
