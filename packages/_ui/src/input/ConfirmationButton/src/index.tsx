@@ -15,7 +15,7 @@ export type ConfirmationButtonProps<FetcherReturn = any> = {
   }
   message?: string
   messageSx?: ButtonProps['sx']
-  fn: UseAsyncProps
+  fn: Omit<UseAsyncProps, 'onResult'>
   acceptButtonProps: Partial<ButtonProps> & {
     acceptText: string
   }
