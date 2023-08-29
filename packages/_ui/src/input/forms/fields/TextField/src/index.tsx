@@ -13,7 +13,11 @@ export type TextFieldProps<FormSchema> = {
   errorSx?: BoxProps['sx']
   id?: string
   disabled?: boolean
-  inputProps?: React.HTMLProps<HTMLInputElement> | React.HTMLProps<HTMLTextAreaElement>
+  inputProps?:
+    | React.HTMLProps<HTMLInputElement>
+    | (React.HTMLProps<HTMLTextAreaElement> & {
+        'data-id'?: string
+      })
   required?: string
   onChange?: (newValue: { value: string | number }) => any
   onInputClear?: () => any
