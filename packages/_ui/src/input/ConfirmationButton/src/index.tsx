@@ -8,22 +8,26 @@ import useAsync, { type UseAsyncProps } from '@useweb/use-async'
 export type ConfirmationButtonProps<FetcherReturn = any> = {
   triggerButtonProps: Omit<ButtonProps, 'children'> & {
     label: string | React.ReactNode
+    'data-id'?: string
   }
   dialogProps: Omit<DialogProps, 'open' | 'onClose' | 'children'> & {
     title: string
     children?: any
+    'data-id'?: string
   }
   message?: string
   messageSx?: ButtonProps['sx']
   fn: Omit<UseAsyncProps, 'onResult'>
   acceptButtonProps: Partial<ButtonProps> & {
     acceptText: string
+    'data-id'?: string
   }
   errorMessage?: string
   onAccept?: (props: { result: FetcherReturn }) => void
   onCancel?: () => void
   cancelButtonProps?: Partial<ButtonProps> & {
     cancelText?: string
+    'data-id'?: string
   }
 }
 
