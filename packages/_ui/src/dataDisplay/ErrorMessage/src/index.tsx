@@ -33,7 +33,7 @@ export default function ErrorMessage(props: ErrorMessageProps) {
         text={errorMessage.replace(/"/g, '').replace('Error:', '')}
         sx={{
           color: 'error.main',
-          fontSize: '14px',
+          fontSize: 'inherit',
           ...(props.textSx || {}),
         }}
       />

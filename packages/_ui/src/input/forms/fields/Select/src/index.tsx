@@ -155,4 +155,5 @@ const defaultSx: BoxProps['sx'] = {
 export const labelSx: BoxProps['sx'] = {
   fontWeight: 500,
   color: 'gray.700',
+  fontSize: '13px',
 }
