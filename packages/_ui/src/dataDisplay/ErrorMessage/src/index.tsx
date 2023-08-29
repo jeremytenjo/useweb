@@ -1,5 +1,5 @@
 import React from 'react'
-import Alert, { type AlertProps } from '@mui/material/Alert'
+import Alert, { type AlertProps } from '@useweb/ui/Alert'
 import Text from '@useweb/ui/Text'
 
 export type ErrorMessageProps = {
