@@ -236,7 +236,7 @@ export default function Counter<FormSchema>(defaultProps: CounterProps<FormSchem
           sx={{
             color: 'error.main',
             mt: 2,
-            fontSize: '14px',
+            fontSize: '13px',
             ...(props.errorSx || {}),
           }}
         />

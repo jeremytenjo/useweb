@@ -146,7 +146,7 @@ export default function Checkbox<FormSchema>(defaultProps: CheckboxProps<FormSch
           sx={{
             color: 'error.main',
             mt: 2,
-            fontSize: '14px',
+            fontSize: '13px',
             ...(props.errorSx || {}),
           }}
         />
