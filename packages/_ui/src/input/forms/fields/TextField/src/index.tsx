@@ -315,7 +315,7 @@ export default function TextField<FormSchema>(defaultProps: TextFieldProps<FormS
           sx={{
             color: 'error.main',
             mt: 2,
-            fontSize: '14px',
+            fontSize: '13px',
             ...(props.errorSx || {}),
           }}
         />
