@@ -58,20 +58,26 @@ export default function useGet<DataSchema, FetcherPayloadProps extends object>(
     initFetching,
   }: GetOptions<DataSchema, FetcherPayloadProps> = {},
 ): GetReturn<DataSchema, FetcherPayloadProps> {
+  const idIsStringUndefined = typeof id === 'string' && id.includes('undefined')
+
   useEffect(() => {
-    if (typeof id === 'string' && id.includes('undefined')) {
-      throw new Error(
-        `useData id string includes undefined: ${id} - This cause the fetcher to run multiple times.`,
+    if (idIsStringUndefined) {
+      console.warn(
+        `useData id string includes undefined: ${id} - This causes the fetcher to run multiple times.`,
       )
     }
   }, [id])
 
   // SWR
-  const swrKey = (prefix = '') => (getOnMount && id ? formatKey(prefix + id) : null)
+  const swrKey = (prefix = '') =>
+    idIsStringUndefined ? null : getOnMount && id ? formatKey(prefix + id) : null
   const swrId = useMemo(() => swrKey(), [id])
 
-  const localStorageKey =
-    enableLocalStorage && id ? () => formatKey('localStorage_' + id) : () => undefined
+  const localStorageKey = idIsStringUndefined
+    ? () => undefined
+    : enableLocalStorage && id
+    ? () => formatKey('localStorage_' + id)
+    : () => undefined
 
   // https://swr.vercel.app/docs/mutation
   const { mutate: globalMutate, cache } = useSWRConfig()
