@@ -37,6 +37,7 @@ const muiComponents = [
   'DatePicker', 
   'Radio', 
   'RadioGroup', 
+  'RatingInput', 
   'Select', 
   'Switch', 
   'TextField', 

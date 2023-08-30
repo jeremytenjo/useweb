@@ -11,6 +11,7 @@ import DatePicker from '../../fields/DatePicker/src'
 import Counter from '../../fields/Counter/src'
 import Checkbox from '../../fields/Checkbox/src'
 import Radio from '../../fields/Radio/src'
+import RatingInput from '../../fields/RatingInput/src'
 
 export default {
   title: 'Input/Forms/Form',
@@ -45,6 +46,7 @@ const Template = () => {
         // onChange={(props) => console.log(props)}
       >
         <TextField name='test-textfield' label={'Textfield'} />
+        <RatingInput name='test-RatingInput' label={'Rating Input'} />
         <Radio
           name='test-radio'
           label='Radio'
