@@ -21,6 +21,11 @@ export type GetOptions<DataSchema, FetcherPayloadProps extends object> = {
   localStorageOptions?: LocalStorageOptionsTypes
   formatDataFn?: (props: { data: DataSchema[] }) => DataSchema[]
   initFetching?: boolean
+  revalidateIfStale?: boolean
+  revalidateOnFocus?: boolean
+  revalidateOnReconnect?: boolean
+  revalidateOnMount?: boolean
+  shouldRetryOnError?: boolean
 }
 
 export type GetReturn<DataSchema, FetcherPayloadProps extends object> = {
@@ -56,6 +61,11 @@ export default function useGet<DataSchema, FetcherPayloadProps extends object>(
     formatDataFn = ({ data = [] }) => data,
     /** show loading on mount */
     initFetching,
+    revalidateIfStale = false,
+    revalidateOnFocus = false,
+    revalidateOnReconnect = false,
+    revalidateOnMount = false,
+    shouldRetryOnError = false,
   }: GetOptions<DataSchema, FetcherPayloadProps> = {},
 ): GetReturn<DataSchema, FetcherPayloadProps> {
   const idIsStringUndefined = typeof id === 'string' && id.includes('undefined')
@@ -108,10 +118,11 @@ export default function useGet<DataSchema, FetcherPayloadProps extends object>(
       onError: (error) => {
         onGetError({ error })
       },
-      revalidateIfStale: false,
-      revalidateOnFocus: false,
-      revalidateOnReconnect: false,
-      shouldRetryOnError: false,
+      revalidateIfStale,
+      revalidateOnFocus,
+      revalidateOnReconnect,
+      shouldRetryOnError,
+      revalidateOnMount,
     },
   )
 
