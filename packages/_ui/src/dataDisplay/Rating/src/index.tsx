@@ -12,5 +12,5 @@ export type RatingProps = MuiRatingProps
  * <Rating value={5} />
  */
 export default function Rating(props: RatingProps) {
-  return <MuiRating {...props} />
+  return <MuiRating {...props} value={props.value === undefined ? 0 : props.value} />
 }
