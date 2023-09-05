@@ -4,10 +4,10 @@ import { useFormContext } from 'react-hook-form'
 import { useComponentUiTheme } from '@useweb/ui-theme'
 import MuiRadio from '@mui/material/Radio'
 
-export type RadioGroupProps<FormSchema> = {
+export type RadioGroupProps<FormSchema, ValueSchema = string> = {
   name: keyof FormSchema
   options: {
-    value: string
+    value: ValueSchema
     component: any
   }[]
   onChange?: (newValue: { value: boolean }) => any
@@ -19,15 +19,15 @@ export type RadioGroupProps<FormSchema> = {
  * @example
  * <RadioGroup name='recipeQuery' options={[]} />
  */
-export default function RadioGroup<FormSchema>(
-  defaultProps: RadioGroupProps<FormSchema>,
+export default function RadioGroup<FormSchema, ValueSchema = string>(
+  defaultProps: RadioGroupProps<FormSchema, ValueSchema>,
 ) {
-  const { props, themeStyleOverrides } = useComponentUiTheme<RadioGroupProps<FormSchema>>(
-    {
-      defaultProps,
-      componentName: 'RadioGroup',
-    },
-  )
+  const { props, themeStyleOverrides } = useComponentUiTheme<
+    RadioGroupProps<FormSchema, ValueSchema>
+  >({
+    defaultProps,
+    componentName: 'RadioGroup',
+  })
   const formContext = useFormContext()
   const defaultValue = formContext?.formState?.defaultValues?.[props.name as string]
   const selectedOption = formContext?.watch(props.name as string)
@@ -62,7 +62,7 @@ export default function RadioGroup<FormSchema>(
         return (
           <Box
             data-id='Radio'
-            key={option.value}
+            key={option.value as any}
             sx={{
               display: 'flex',
               alignItems: 'center',
