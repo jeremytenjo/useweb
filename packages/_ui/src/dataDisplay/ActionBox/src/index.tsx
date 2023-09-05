@@ -9,16 +9,16 @@ import SectionHeader from '@useweb/ui/SectionHeader'
 export type ActionBoxProps = {
   children: any
   headerProps?: SectionHeaderProps
-  ctas?: any
-  ctasSx?: BoxProps['sx']
   ['data-id']?: string
   sx?: BoxProps['sx']
   sectionSx?: BoxProps['sx']
   childrenSx?: BoxProps['sx']
-  title?: string | React.ReactNode
   loading?: boolean
   hideCTAs?: boolean
-  singleCTA?: boolean
+  ctas?: ActionBoxBottomProps['ctas']
+  ctasSx?: ActionBoxBottomProps['ctasSx']
+  title?: ActionBoxBottomProps['title']
+  singleCTA?: ActionBoxBottomProps['singleCTA']
 }
 
 export default function ActionBox(defaultProps: ActionBoxProps) {
@@ -26,9 +26,6 @@ export default function ActionBox(defaultProps: ActionBoxProps) {
     defaultProps,
     componentName: 'ActionBox',
   })
-
-  // cta cover 100% on mobile
-  const mobileJustifyContent = props.singleCTA ? 'stretch' : 'center'
 
   return (
     <Box
@@ -51,6 +48,7 @@ export default function ActionBox(defaultProps: ActionBoxProps) {
           }}
         />
       )}
+
       <Box
         data-id='ActionBoxContent'
         sx={{
@@ -67,68 +65,92 @@ export default function ActionBox(defaultProps: ActionBoxProps) {
         {props.children}
       </Box>
 
-      {props.hideCTAs
-        ? null
-        : props.ctas && (
-            <Box
-              data-id='SectionCTAs'
-              sx={{
-                backgroundColor: 'gray.25',
-                p: '12px 15px',
-                width: '100%',
-                display: 'grid',
-                gap: '15px',
-                justifyContent: props.title
-                  ? [mobileJustifyContent, 'space-between']
-                  : [mobileJustifyContent, 'end'],
-                gridAutoFlow: props.title ? ['row', 'column'] : 'column',
-                borderTopStyle: 'solid',
-                borderTopWidth: '1px',
-                borderTopColor: 'gray.200',
-                borderBottomLeftRadius: '6px',
-                borderBottomRightRadius: '6px',
-                alignItems: 'center',
-                ...(props.sectionSx || {}),
-              }}
-            >
-              <Skeleton
-                loading={props.loading}
-                sx={{
-                  width: '200px',
-                }}
-              >
-                {props.title && (
-                  <>
-                    {typeof props.title === 'string' ? (
-                      <Text
-                        text={props.title}
-                        sx={{
-                          justifySelf: 'start',
-                          textAlign: ['center', 'left'],
-                        }}
-                      />
-                    ) : (
-                      props.title
-                    )}
-                  </>
-                )}
-              </Skeleton>
-              <Box
-                sx={{
-                  display: 'grid',
-                  gap: '15px',
-                  gridAutoFlow: 'column',
-                  alignItems: 'center',
-                  justifyContent: [mobileJustifyContent, 'end'],
-                  ...(props.ctasSx || {}),
-                }}
-              >
-                {props.ctas}
-              </Box>
-            </Box>
-          )}
+      {props.hideCTAs ? null : props.ctas ? (
+        <ActionBoxBottom
+          title={props.title}
+          singleCTA={props.singleCTA}
+          sx={props.sectionSx}
+          ctasSx={props.ctasSx}
+          loading={props.loading}
+          ctas={props.ctas}
+        />
+      ) : null}
     </Box>
   )
 }
 
 export type SectionHeaderProps = { title: string; subTitle?: string; sx?: BoxProps['sx'] }
+
+export type ActionBoxBottomProps = {
+  title?: string | React.ReactNode
+  singleCTA?: boolean
+  sx?: BoxProps['sx']
+  ctasSx?: BoxProps['sx']
+  loading?: boolean
+  ctas?: React.ReactNode
+}
+
+export const ActionBoxBottom = (props: ActionBoxBottomProps) => {
+  // cta cover 100% on mobile
+  const mobileJustifyContent = props.singleCTA ? 'stretch' : 'center'
+
+  return (
+    <Box
+      data-id='ActionBoxBottom'
+      sx={{
+        backgroundColor: 'gray.25',
+        p: '12px 15px',
+        width: '100%',
+        display: 'grid',
+        gap: '15px',
+        justifyContent: props.title
+          ? [mobileJustifyContent, 'space-between']
+          : [mobileJustifyContent, 'end'],
+        gridAutoFlow: props.title ? ['row', 'column'] : 'column',
+        borderTopStyle: 'solid',
+        borderTopWidth: '1px',
+        borderTopColor: 'gray.200',
+        borderBottomLeftRadius: '6px',
+        borderBottomRightRadius: '6px',
+        alignItems: 'center',
+        ...(props.sx || {}),
+      }}
+    >
+      <Skeleton
+        loading={props.loading}
+        sx={{
+          width: '200px',
+        }}
+      >
+        {props.title && (
+          <>
+            {typeof props.title === 'string' ? (
+              <Text
+                text={props.title}
+                sx={{
+                  justifySelf: 'start',
+                  textAlign: ['center', 'left'],
+                }}
+              />
+            ) : (
+              props.title
+            )}
+          </>
+        )}
+      </Skeleton>
+
+      <Box
+        sx={{
+          display: 'grid',
+          gap: '15px',
+          gridAutoFlow: 'column',
+          alignItems: 'center',
+          justifyContent: [mobileJustifyContent, 'end'],
+          ...(props.ctasSx || {}),
+        }}
+      >
+        {props.ctas}
+      </Box>
+    </Box>
+  )
+}
