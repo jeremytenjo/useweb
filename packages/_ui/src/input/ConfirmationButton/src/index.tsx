@@ -5,7 +5,7 @@ import ErrorMessage from '@useweb/ui/ErrorMessage'
 import Text from '@useweb/ui/Text'
 import useAsync, { type UseAsyncProps } from '@useweb/use-async'
 
-export type ConfirmationButtonProps<FetcherReturn = any> = {
+export type ConfirmationButtonProps<FetcherReturn = any, FnpayloadSchema = any> = {
   triggerButtonProps: Omit<ButtonProps, 'children'> & {
     label: string | React.ReactNode
     'data-id'?: string
@@ -17,7 +17,7 @@ export type ConfirmationButtonProps<FetcherReturn = any> = {
   }
   message?: string
   messageSx?: ButtonProps['sx']
-  fn: Omit<UseAsyncProps, 'onResult'>
+  fn: Omit<UseAsyncProps<FnpayloadSchema, FetcherReturn>, 'onResult'>
   acceptButtonProps: Partial<ButtonProps> & {
     acceptText: string
     'data-id'?: string
@@ -56,8 +56,8 @@ export type ConfirmationButtonProps<FetcherReturn = any> = {
       }}
     />
  */
-export default function ConfirmationButton<FetcherReturn = any>(
-  props: ConfirmationButtonProps<FetcherReturn>,
+export default function ConfirmationButton<FetcherReturn = any, FnpayloadSchema = any>(
+  props: ConfirmationButtonProps<FetcherReturn, FnpayloadSchema>,
 ) {
   const [openDialog, setOpenDialog] = useState(false)
   const fn = useAsync<any, FetcherReturn>({
