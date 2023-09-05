@@ -5,6 +5,8 @@ import Text from '@useweb/ui/Text'
 import { useComponentUiTheme } from '@useweb/ui-theme'
 
 export type FormFieldHeaderProps = {
+  sx?: BoxProps['sx']
+
   label?: any
   labelRightIcon?: React.ReactNode
   labelSx?: BoxProps['sx']
@@ -29,6 +31,7 @@ export default function FormFieldHeader(defaultProps: FormFieldHeaderProps) {
       sx={{
         mb: '10px',
         ...(themeStyleOverrides ?? {}),
+        ...(props.sx || {}),
       }}
     >
       {props.label && (
