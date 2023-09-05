@@ -30,10 +30,10 @@ export type InfiniteTableProps<DataSchema> = {
     columns: TableRowProps['columns']
     sx?: TableRowProps['sx']
   }
-  list: (props: { dataListFn: ReturnType<typeof useInfiniteList<DataSchema>> }) => any
   emptyMessageProps: EmptyMessageProps
   loading: boolean
-  onGetError: (props: { error: any }) => void
+  list: (props: { dataListFn: ReturnType<typeof useInfiniteList<DataSchema>> }) => any
+  onGetError: (props: { error: any }) => any
 }
 
 export default function InfiniteTable<DataSchema>(props: InfiniteTableProps<DataSchema>) {
@@ -52,7 +52,7 @@ export default function InfiniteTable<DataSchema>(props: InfiniteTableProps<Data
   const loading = props.loading || dataList.loading
 
   return (
-      <Box
+    <Box
       data-id='InfiniteTable'
       sx={{
         display: 'grid',
@@ -140,4 +140,3 @@ export default function InfiniteTable<DataSchema>(props: InfiniteTableProps<Data
     </Box>
   )
 }
-
