@@ -1,0 +1,66 @@
+import React from 'react'
+import type { BoxProps } from '@useweb/ui/Box'
+import Box from '@useweb/ui/Box'
+import Text from '@useweb/ui/Text'
+import { useComponentUiTheme } from '@useweb/ui-theme'
+
+export type FormFieldHeaderProps = {
+  label?: any
+  labelRightIcon?: React.ReactNode
+  labelSx?: BoxProps['sx']
+
+  hint?: any
+  hintSx?: any
+}
+
+export default function FormFieldHeader(defaultProps: FormFieldHeaderProps) {
+  const { props, themeStyleOverrides } = useComponentUiTheme<FormFieldHeaderProps>({
+    defaultProps,
+    componentName: 'FormFieldHeader',
+  })
+
+  if (!props.label && !props.hint) {
+    return null
+  }
+
+  return (
+    <Box
+      data-id='FormFieldHeader'
+      sx={{
+        mb: '10px',
+        ...(themeStyleOverrides ?? {}),
+      }}
+    >
+      {props.label && (
+        <Box
+          data-id='FormFieldHeader_label'
+          sx={{
+            mb: props.hint ? '4px' : '0',
+            fontWeight: 500,
+            color: 'gray.700',
+            display: 'flex',
+            gap: '5px',
+            fontSize: '13px',
+            ...(props.labelSx || {}),
+          }}
+        >
+          {props.label}
+          {props.labelRightIcon || null}
+        </Box>
+      )}
+
+      {props.hint && (
+        <Text
+          data-id='FormFieldHeader_hint'
+          text={props.hint}
+          tag='p'
+          sx={{
+            color: 'gray.600',
+            fontSize: '12px',
+            ...(props.hintSx || {}),
+          }}
+        />
+      )}
+    </Box>
+  )
+}

@@ -4,6 +4,7 @@ import IconButton from '@mui/material/IconButton'
 import { useFormContext, type RegisterOptions } from 'react-hook-form'
 import { useComponentUiTheme } from '@useweb/ui-theme'
 import Text from '@useweb/ui/Text'
+import FormFieldHeader from '@useweb/ui/FormFieldHeader'
 
 export type TextFieldProps<FormSchema> = {
   name: keyof FormSchema
@@ -106,37 +107,13 @@ export default function TextField<FormSchema>(defaultProps: TextFieldProps<FormS
         ...(props.sx || {}),
       }}
     >
-      {props.label && (
-        <Box
-          data-id='TextField_label'
-          className='TextField_label'
-          sx={{
-            mb: props.hint ? '4px' : '10px',
-            fontWeight: 500,
-            color: 'gray.700',
-            display: 'flex',
-            gap: '5px',
-            ...(props.labelWrapperSx || {}),
-          }}
-        >
-          {props.label}
-          {props.labelRightIcon || null}
-        </Box>
-      )}
-
-      {props.hint && (
-        <Text
-          text={props.hint}
-          tag='p'
-          sx={{
-            color: 'gray.600',
-            fontSize: '13px',
-            mb: '10px',
-
-            ...(props.hintSx || {}),
-          }}
-        />
-      )}
+      <FormFieldHeader
+        label={props.label}
+        labelRightIcon={props.labelRightIcon}
+        labelSx={props.labelWrapperSx}
+        hint={props.hint}
+        hintSx={props.hintSx}
+      />
 
       <Box
         id={props.id}
