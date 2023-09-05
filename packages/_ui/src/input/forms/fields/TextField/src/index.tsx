@@ -19,6 +19,7 @@ export type TextFieldProps<FormSchema> = {
     | (React.HTMLProps<HTMLTextAreaElement> & {
         'data-id'?: string
       })
+
   required?: string
   onChange?: (newValue: { value: string | number }) => any
   onInputClear?: () => any

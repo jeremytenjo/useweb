@@ -6,6 +6,7 @@ import Text from '@useweb/ui/Text'
 import MuiRatingInput, {
   type RatingProps as MuiRatingInputProps,
 } from '@mui/material/Rating'
+import FormFieldHeader from '@useweb/ui/FormFieldHeader'
 
 export type RatingInputProps<FormSchema> = {
   name: keyof FormSchema
@@ -26,6 +27,7 @@ export type RatingInputProps<FormSchema> = {
   hintSx?: BoxProps['sx']
   forcedErrorMessage?: string
   muiRatingInputProps?: MuiRatingInputProps
+  labelRightIcon?: React.ReactNode
 }
 
 /**
@@ -83,35 +85,13 @@ export default function RatingInput<FormSchema>(
         ...(props.sx || {}),
       }}
     >
-      {props.label && (
-        <Box
-          data-id='RatingInput_label'
-          className='RatingInput_label'
-          sx={{
-            mb: props.hint ? '4px' : '10px',
-            fontWeight: 500,
-            color: 'gray.700',
-            ...(props.labelWrapperSx || {}),
-          }}
-        >
-          {props.label}
-        </Box>
-      )}
-
-      {props.hint && (
-        <Text
-          text={props.hint}
-          className='RatingInput_hint'
-          tag='p'
-          sx={{
-            color: 'gray.600',
-            fontSize: '13px',
-            mb: '10px',
-
-            ...(props.hintSx || {}),
-          }}
-        />
-      )}
+      <FormFieldHeader
+        label={props.label}
+        labelRightIcon={props.labelRightIcon}
+        labelSx={props.labelWrapperSx}
+        hint={props.hint}
+        hintSx={props.hintSx}
+      />
 
       {/* RatingInput */}
       <div>

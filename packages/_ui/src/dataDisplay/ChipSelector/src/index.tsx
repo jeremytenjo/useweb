@@ -8,6 +8,7 @@ import { useComponentUiTheme } from '@useweb/ui-theme'
 import Text from '@useweb/ui/Text'
 import Button from '@useweb/ui/Button'
 import { useFormContext } from 'react-hook-form'
+import FormFieldHeader from '@useweb/ui/FormFieldHeader'
 
 export type OptionsProps = {
   label: string
@@ -34,6 +35,7 @@ export type ChipSelectorProps<FormSchema> = {
   hintSx?: BoxProps['sx']
   defaultValues?: SelectedOptionsValues
   disabled?: boolean
+  labelRightIcon?: React.ReactNode
 }
 
 /**
@@ -100,33 +102,14 @@ export default function ChipSelector<FormSchema>(
         width: '100%',
       }}
     >
-      {props.label && (
-        <Box
-          data-id='select_label'
-          className='select_label'
-          sx={{
-            mb: props.hint ? '4px' : '10px',
-            fontWeight: 500,
-            color: 'gray.700',
-            ...(props.labelWrapperSx || {}),
-          }}
-        >
-          {props.label}
-        </Box>
-      )}
+      <FormFieldHeader
+        label={props.label}
+        labelRightIcon={props.labelRightIcon}
+        labelSx={props.labelWrapperSx}
+        hint={props.hint}
+        hintSx={props.hintSx}
+      />
 
-      {props.hint && (
-        <Text
-          text={props.hint}
-          tag='p'
-          sx={{
-            color: 'gray.600',
-            fontSize: '13px',
-            mb: '10px',
-            ...(props.hintSx || {}),
-          }}
-        />
-      )}
       <Select
         open={openSelection}
         disabled={props.disabled}

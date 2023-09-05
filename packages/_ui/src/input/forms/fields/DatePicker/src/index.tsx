@@ -11,6 +11,7 @@ import type { MobileDatePickerProps as MuiMobileDatePickerProps } from '@mui/x-d
 import { MobileDatePicker as MuiDatePicker } from '@mui/x-date-pickers/MobileDatePicker'
 import { useComponentUiTheme } from '@useweb/ui-theme'
 import { useFormContext, type RegisterOptions } from 'react-hook-form'
+import FormFieldHeader from '@useweb/ui/FormFieldHeader'
 
 type DatePickerValue = string
 
@@ -31,6 +32,7 @@ export type DatePickerProps<FormSchema> = Omit<
   disabled?: boolean
   hint?: string
   hintSx?: BoxProps['sx']
+  labelRightIcon?: React.ReactNode
 }
 
 /**
@@ -107,34 +109,13 @@ export default function DatePicker<FormSchema>(
         ...themeStyleOverrides,
       }}
     >
-      {/* Label */}
-      {label && (
-        <Box
-          data-id='DatePicker_label'
-          className='DatePicker_label'
-          sx={{
-            mb: props.hint ? '4px' : '10px',
-            fontWeight: 500,
-            color: 'gray.700',
-            ...(labelWrapperSx || {}),
-          }}
-        >
-          {label}
-        </Box>
-      )}
-      {props.hint && (
-        <Text
-          text={props.hint}
-          tag='p'
-          sx={{
-            color: 'gray.600',
-            fontSize: '13px',
-            mb: '10px',
-
-            ...(props.hintSx || {}),
-          }}
-        />
-      )}
+      <FormFieldHeader
+        label={props.label}
+        labelRightIcon={props.labelRightIcon}
+        labelSx={props.labelWrapperSx}
+        hint={props.hint}
+        hintSx={props.hintSx}
+      />
 
       {/* Date Picker */}
       <MuiDatePicker

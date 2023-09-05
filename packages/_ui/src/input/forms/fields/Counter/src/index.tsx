@@ -4,6 +4,7 @@ import { useFormContext, type RegisterOptions } from 'react-hook-form'
 import { useComponentUiTheme } from '@useweb/ui-theme'
 import Text from '@useweb/ui/Text'
 import IconButton from '@useweb/ui/IconButton'
+import FormFieldHeader from '@useweb/ui/FormFieldHeader'
 
 export type CounterProps<FormSchema> = {
   name: keyof FormSchema
@@ -26,6 +27,7 @@ export type CounterProps<FormSchema> = {
   forcedErrorMessage?: string
   max?: number
   min?: number
+  labelRightIcon?: React.ReactNode
 }
 
 /**
@@ -92,35 +94,13 @@ export default function Counter<FormSchema>(defaultProps: CounterProps<FormSchem
         ...(props.sx || {}),
       }}
     >
-      {props.label && (
-        <Box
-          data-id='Counter_label'
-          className='Counter_label'
-          sx={{
-            mb: props.hint ? '4px' : '10px',
-            fontWeight: 500,
-            color: 'gray.700',
-            ...(props.labelWrapperSx || {}),
-          }}
-        >
-          {props.label}
-        </Box>
-      )}
-
-      {props.hint && (
-        <Text
-          text={props.hint}
-          className='Counter_hint'
-          tag='p'
-          sx={{
-            color: 'gray.600',
-            fontSize: '13px',
-            mb: '10px',
-
-            ...(props.hintSx || {}),
-          }}
-        />
-      )}
+      <FormFieldHeader
+        label={props.label}
+        labelRightIcon={props.labelRightIcon}
+        labelSx={props.labelWrapperSx}
+        hint={props.hint}
+        hintSx={props.hintSx}
+      />
 
       {/* Counter */}
       <Box

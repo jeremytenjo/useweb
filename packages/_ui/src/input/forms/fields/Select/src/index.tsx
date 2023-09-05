@@ -1,8 +1,8 @@
 import React, { useMemo, type ReactElement } from 'react'
 import { Controller, useFormContext } from 'react-hook-form'
 import Box, { type BoxProps } from '@useweb/ui/Box'
-import Text from '@useweb/ui/Text'
 import NativeSelect, { type NativeSelectProps } from '@mui/material/NativeSelect'
+import FormFieldHeader from '@useweb/ui/FormFieldHeader'
 
 export type OptionProps = {
   label: string
@@ -25,6 +25,7 @@ export type SelectProps = {
   hint?: ReactElement | string
   hintSx?: BoxProps['sx']
   disabled?: boolean
+  labelRightIcon?: React.ReactNode
 }
 
 export default function Select({
@@ -52,32 +53,13 @@ export default function Select({
         width: '100%',
       }}
     >
-      {props.label && (
-        <Box
-          data-id='select_label'
-          className='select_label'
-          sx={{
-            mb: props.hint ? '4px' : '10px',
-            ...(labelSx as any),
-            ...(props.labelWrapperSx || {}),
-          }}
-        >
-          {props.label}
-        </Box>
-      )}
-
-      {props.hint && (
-        <Text
-          text={props.hint}
-          tag='p'
-          sx={{
-            color: 'gray.600',
-            fontSize: '13px',
-            mb: '10px',
-            ...(props.hintSx || {}),
-          }}
-        />
-      )}
+      <FormFieldHeader
+        label={props.label}
+        labelRightIcon={props.labelRightIcon}
+        labelSx={props.labelWrapperSx}
+        hint={props.hint}
+        hintSx={props.hintSx}
+      />
 
       <Controller
         name={name}
