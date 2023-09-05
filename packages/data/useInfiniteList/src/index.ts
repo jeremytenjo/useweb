@@ -18,7 +18,7 @@ export type InternalFetcherReturn<DataSchema, CursorProps> = FetcherReturnSchema
   hasMoreData: boolean
 }
 
-type FetcherProps<FetcherPayloadProps, CursorProps> = {
+export type FetcherProps<FetcherPayloadProps, CursorProps> = {
   fetcherPayload: FetcherPayloadProps | undefined
   latestCursor: CursorProps
   totalSize: number
