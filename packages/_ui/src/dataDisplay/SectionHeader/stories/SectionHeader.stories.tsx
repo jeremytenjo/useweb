@@ -10,7 +10,7 @@ const defaultArgs: SectionHeaderProps = {
 }
 
 export default {
-  title: 'data Display/SectionHeader/SectionHeader',
+  title: 'dataDisplay/SectionHeader/SectionHeader',
   component: SectionHeader,
   args: defaultArgs,
   parameters: {

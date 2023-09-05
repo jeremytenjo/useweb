@@ -11,7 +11,7 @@ const defaultArgs: CarouselProps = {
 }
 
 export default {
-  title: 'data Display/Carousel',
+  title: 'dataDisplay/Carousel',
   args: defaultArgs,
 }
 

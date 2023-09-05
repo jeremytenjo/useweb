@@ -1,0 +1,143 @@
+import React from 'react'
+import Box from '@useweb/ui/Box'
+import type { FetcherProps } from '@useweb/use-infinite-list'
+import useInfiniteList from '@useweb/use-infinite-list'
+import TableRow, { TableRowSkeletons, type TableRowProps } from '@useweb/ui/TableRow'
+import ErrorMessage from '@useweb/ui/ErrorMessage'
+import type { EmptyMessageProps } from '@useweb/ui/EmptyMessage'
+import EmptyMessage from '@useweb/ui/EmptyMessage'
+import Button from '@useweb/ui/Button'
+
+export type InfiniteTableFetcherProps = {
+  totalSize: FetcherProps<any, any>['totalSize']
+  latestCursor: FetcherProps<any, any>['latestCursor']
+}
+
+export type InfiniteTableFetcherReturn<DataSchema> = {
+  data: DataSchema[]
+  nextCursor: FetcherProps<any, any>['latestCursor']
+  totalSize: FetcherProps<any, any>['totalSize']
+}
+
+export type InfiniteTableProps<DataSchema> = {
+  dataId: string | undefined
+  currentUserUid: string | undefined
+  fetcher: (
+    props: InfiniteTableFetcherProps,
+  ) => Promise<InfiniteTableFetcherReturn<DataSchema>>
+  gridTemplateColumns: string
+  headerProps: {
+    columns: TableRowProps['columns']
+    sx?: TableRowProps['sx']
+  }
+  list: (props: { dataListFn: ReturnType<typeof useInfiniteList<DataSchema>> }) => any
+  emptyMessageProps: EmptyMessageProps
+  loading: boolean
+  onGetError: (props: { error: any }) => void
+}
+
+export default function InfiniteTable<DataSchema>(props: InfiniteTableProps<DataSchema>) {
+  const dataList = useInfiniteList<DataSchema>({
+    id: props.dataId,
+    fetcher: props.fetcher,
+    onGetError({ error }) {
+      props.onGetError({
+        error,
+      })
+    },
+  })
+
+  const showError = dataList.error
+  const showEmpty = dataList.dataIsEmpty && !showError
+  const loading = props.loading || dataList.loading
+
+  return (
+      <Box
+      data-id='InfiniteTable'
+      sx={{
+        display: 'grid',
+        gap: 2,
+      }}
+    >
+      {/* Table */}
+      <Box
+        data-id='Table'
+        sx={{
+          display: 'grid',
+          borderRadius: '6px',
+          border: '1px solid #E7E7E7',
+          overflowX: 'auto',
+          maxWidth: ['calc(100vw - 30px)', 'calc(100vw - 60px)'],
+        }}
+      >
+        {/* Header */}
+        <TableRow
+          isHeader
+          gridTemplateColumns={props.gridTemplateColumns}
+          {...props.headerProps}
+          sx={{
+            ...props.headerProps.sx,
+          }}
+        />
+
+        {/* Data */}
+        {!dataList.loading &&
+          !showError &&
+          !dataList.dataIsEmpty &&
+          props.list({
+            dataListFn: dataList,
+          })}
+
+        {/* Loading */}
+        {loading && (
+          <TableRowSkeletons
+            columnsLength={props.headerProps?.columns?.length}
+            gridTemplateColumns={props.gridTemplateColumns}
+          />
+        )}
+      </Box>
+
+      {/* Error */}
+      {showError && (
+        <ErrorMessage
+          error={dataList.error}
+          message={'Error loading. Please refresh the page.'}
+          sx={{
+            borderRadius: '0 0 6px 6px',
+            mt: 2,
+          }}
+        />
+      )}
+
+      {/* Empty */}
+      {showEmpty && (
+        <Box
+          data-id='Empty'
+          sx={{
+            width: '100%',
+            display: 'flex',
+            justifyContent: 'center',
+            alignItems: 'center',
+          }}
+        >
+          <Box data-id='Inner' sx={{}}>
+            <EmptyMessage {...props.emptyMessageProps} />
+          </Box>
+        </Box>
+      )}
+
+      {/* Pagination */}
+      {dataList.hasMoreData && (
+        <Button
+          name='LoadMore'
+          onClick={dataList.getMoreData}
+          loading={dataList.loadingMore}
+          sx={{ mt: 2 }}
+        >
+          Load More
+        </Button>
+      )}
+    </Box>
+  )
+}
+

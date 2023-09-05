@@ -67,6 +67,7 @@
     "@useweb/use-data": "20.12.0",
     "@useweb/use-event-listener": "1.4.0",
     "@useweb/use-fetch": "1.6.0",
+    "@useweb/use-infinite-list": "1.7.0",
     "@useweb/use-local-storage": "2.5.0",
     "airtable": "0.11.4",
     "clipboardy": "3.0.0",

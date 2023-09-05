@@ -9,7 +9,7 @@ const defaultArgs: TooltipProps = {
 }
 
 export default {
-  title: 'data Display/Tooltip',
+  title: 'dataDisplay/Tooltip',
   args: defaultArgs,
 }
 
