@@ -1,6 +1,6 @@
 {
   "name": "@useweb/ui-builder",
-  "version": "8.9.0",
+  "version": "8.9.1",
   "description": "UI components to speed up app development",
   "main": "index.js",
   "type": "module",
@@ -26,6 +26,7 @@
     "@useweb/ui": "*",
     "@useweb/ui-theme": "2.80.0",
     "@useweb/use-event-listener": "^1.0.0",
+    "@useweb/use-infinite-list": "^1.0.0",
     "next": "^13.0.0",
     "react": "^18.0.0",
     "react-dom": "^18.0.0",
