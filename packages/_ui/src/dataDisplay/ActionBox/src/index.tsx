@@ -87,7 +87,6 @@ export const ActionBoxHeader = (props: ActionBoxHeaderProps) => {
       data-id='ActionBoxHeader'
       {...props}
       sx={{
-        p: '15px',
         pb: 1,
         ...(props?.sx || {}),
       }}
