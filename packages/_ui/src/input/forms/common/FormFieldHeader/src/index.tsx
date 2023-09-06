@@ -29,7 +29,7 @@ export default function FormFieldHeader(defaultProps: FormFieldHeaderProps) {
     <Box
       data-id='FormFieldHeader'
       sx={{
-        mb: '10px',
+        mb: '6px',
         ...(themeStyleOverrides ?? {}),
         ...(props.sx || {}),
       }}
