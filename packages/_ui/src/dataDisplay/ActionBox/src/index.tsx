@@ -4,7 +4,7 @@ import type { BoxProps } from '@useweb/ui/Box'
 import Box from '@useweb/ui/Box'
 import Text from '@useweb/ui/Text'
 import Skeleton from '@useweb/ui/Skeleton'
-import SectionHeader from '@useweb/ui/SectionHeader'
+import SectionHeader, { type SectionHeaderProps } from '@useweb/ui/SectionHeader'
 
 export type ActionBoxProps = {
   children: any
@@ -39,7 +39,7 @@ export default function ActionBox(defaultProps: ActionBoxProps) {
       }}
     >
       {props.headerProps && (
-        <SectionHeader
+        <ActionBoxHeader
           {...props.headerProps}
           sx={{
             p: '15px',
@@ -79,7 +79,21 @@ export default function ActionBox(defaultProps: ActionBoxProps) {
   )
 }
 
-export type SectionHeaderProps = { title: string; subTitle?: string; sx?: BoxProps['sx'] }
+export type ActionBoxHeaderProps = SectionHeaderProps
+
+export const ActionBoxHeader = (props: ActionBoxHeaderProps) => {
+  return (
+    <SectionHeader
+      data-id='ActionBoxHeader'
+      {...props}
+      sx={{
+        p: '15px',
+        pb: 1,
+        ...(props?.sx || {}),
+      }}
+    />
+  )
+}
 
 export type ActionBoxBottomProps = {
   title?: string | React.ReactNode
