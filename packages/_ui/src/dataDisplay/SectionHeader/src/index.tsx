@@ -30,6 +30,7 @@ export default function SectionHeader(defaultProps: SectionHeaderProps) {
           fontWeight: '600',
           fontSize: ['16px', '21px'],
           color: 'gray.900',
+          mb: props.subTitle ? '4px' : '0',
         }}
       />
 
