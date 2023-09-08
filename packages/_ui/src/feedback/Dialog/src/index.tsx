@@ -15,6 +15,7 @@ export type DialogProps = {
   headerSx?: MuiDialogProps['sx']
   ctasSx?: MuiDialogProps['sx']
   ctas?: any
+  ctasPrefix?: any
   addWrapper?: boolean
   hideXIcon?: boolean
 }
@@ -50,7 +51,11 @@ export default function Dialog(props: DialogProps) {
           />
         )}
         {props.children}
-        {props.ctas && <DialogCTAs sx={props.ctasSx}>{props.ctas}</DialogCTAs>}
+        {props.ctas && (
+          <DialogCTAs sx={props.ctasSx} ctasPrefix={props.ctasPrefix}>
+            {props.ctas}
+          </DialogCTAs>
+        )}
       </Box>
     </MuiDialog>
   )
@@ -103,14 +108,13 @@ const DialogHeader = ({
   )
 }
 
-const DialogCTAs = ({ children, sx = {} as DialogProps['headerSx'] }) => {
+const DialogCTAs = ({ children, sx = {} as DialogProps['headerSx'], ctasPrefix }) => {
   return (
     <Box
       className='dialog_ctas'
       sx={{
-        display: 'flex',
-        justifyContent: 'flex-end',
-        gap: 2,
+        display: ctasPrefix ? ['grid', 'flex'] : 'flex',
+        justifyContent: ctasPrefix ? ['center', 'space-between'] : 'space-between',
         mt: '20px',
         bgcolor: 'red',
         p: '12px 15px',
@@ -121,7 +125,26 @@ const DialogCTAs = ({ children, sx = {} as DialogProps['headerSx'] }) => {
         ...sx,
       }}
     >
-      {children}
+      <Box
+        data-id='BoxName'
+        sx={{
+          mb: ctasPrefix ? 2 : 0,
+        }}
+      >
+        {ctasPrefix || null}
+      </Box>
+
+      <Box
+        data-id='CTAS'
+        sx={{
+          display: 'flex',
+          justifyContent: 'flex-end',
+          gap: 2,
+          alignItems: 'center',
+        }}
+      >
+        {children}
+      </Box>
     </Box>
   )
 }

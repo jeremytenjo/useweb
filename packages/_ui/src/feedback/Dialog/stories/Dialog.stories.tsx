@@ -60,11 +60,17 @@ export const Default = {
   },
 }
 
-// const variantArgs: DialogProps = {
-//  name: 'World',
-// }
+const CtasPrefiARgs: DialogProps = {
+  ctasPrefix: 'Hello',
+  open: true,
+  children: <>children</>,
+  onClose(event, reason) {
+    console.log('onClose', { event, reason })
+  },
+  ctas: <>ctas</>,
+}
 
-// export const Variant = {
-//  ...Default,
-//  args: variantArgs
-// }
+export const CtasPrefix = {
+  ...Default,
+  args: CtasPrefiARgs,
+}

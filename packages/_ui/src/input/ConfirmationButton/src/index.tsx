@@ -112,7 +112,6 @@ export default function ConfirmationButton<FetcherReturn = any, FnpayloadSchema 
             >
               {cancelText || 'Cancel'}
             </Button>
-
             <Button
               name='accept'
               variant={acceptButtonVariant}
