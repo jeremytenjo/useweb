@@ -128,7 +128,7 @@ const DialogCTAs = ({ children, sx = {} as DialogProps['headerSx'], ctasPrefix }
       <Box
         data-id='BoxName'
         sx={{
-          mb: ctasPrefix ? 2 : 0,
+          mb: ctasPrefix ? [3, 0] : 0,
         }}
       >
         {ctasPrefix || null}
