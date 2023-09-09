@@ -4,6 +4,7 @@ import Dialog, { type DialogProps } from '@useweb/ui/Dialog'
 import ErrorMessage from '@useweb/ui/ErrorMessage'
 import Text from '@useweb/ui/Text'
 import useAsync, { type UseAsyncProps } from '@useweb/use-async'
+import { useComponentUiTheme } from '@useweb/ui-theme'
 
 export type ConfirmationButtonProps<FetcherReturn = any, FnpayloadSchema = any> = {
   triggerButtonProps: Omit<ButtonProps, 'children'> & {
@@ -57,8 +58,13 @@ export type ConfirmationButtonProps<FetcherReturn = any, FnpayloadSchema = any> 
     />
  */
 export default function ConfirmationButton<FetcherReturn = any, FnpayloadSchema = any>(
-  props: ConfirmationButtonProps<FetcherReturn, FnpayloadSchema>,
+  defaultProps: ConfirmationButtonProps<FetcherReturn, FnpayloadSchema>,
 ) {
+  const { props } = useComponentUiTheme<ConfirmationButtonProps>({
+    defaultProps,
+    componentName: 'ConfirmationButton',
+  })
+
   const [openDialog, setOpenDialog] = useState(false)
   const fn = useAsync<any, FetcherReturn>({
     ...props.fn,
