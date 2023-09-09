@@ -20,9 +20,6 @@ const colors: any = {
     '700': '#344054',
     '800': '#1D2939',
   },
-  black: {
-    main: '#1C1929',
-  },
   neutral: {
     '100': '#FFFFFF',
     '200': '#B6C1D1',

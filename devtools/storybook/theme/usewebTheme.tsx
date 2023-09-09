@@ -11,9 +11,9 @@ import { variants as typography } from './tokens/typography/typography'
 
 const blackVariantStyles = {
   color: colors.neutral[100],
-  backgroundColor: colors.black.main,
+  backgroundColor: colors.neutral[600],
   '&:hover, &:focus, &:active': {
-    backgroundColor: colors.black.main,
+    backgroundColor: colors.neutral[600],
   },
 }
 const severeVariantStyles = {
@@ -25,7 +25,7 @@ const severeVariantStyles = {
   },
 }
 const whiteVariantStyles = {
-  color: colors.black.main,
+  color: colors.neutral[600],
   backgroundColor: colors.neutral[100],
   border: '1px solid transparent',
   borderColor: colors.gray[300],
@@ -171,7 +171,7 @@ const TextFieldDefaults = {
       fontWeight: 'bold',
       width: '100%',
       textTransform: 'none' as const,
-      color: 'black.main',
+      color: 'neutral.600',
       backgroundColor: 'white',
       '&:hover': {
         backgroundColor: 'white',

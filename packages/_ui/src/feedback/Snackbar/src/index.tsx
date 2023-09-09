@@ -234,7 +234,7 @@ export const Toast = (props: ToastProps) => {
             className='Toast_title'
             tag='p'
             sx={{
-              color: 'black.main',
+              color: 'neutral.600',
               fontSize: '14px',
               fontWeight: '500',
               mb: !isSimple ? '3px' : '0',

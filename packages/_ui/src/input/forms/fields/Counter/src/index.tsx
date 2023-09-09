@@ -163,7 +163,7 @@ export default function Counter<FormSchema>(defaultProps: CounterProps<FormSchem
           className='Counter_value'
           sx={{
             fontSize: '14px',
-            color: 'black.main',
+            color: 'neutral.600',
             borderRight: '1px solid',
             borderLeft: '1px solid',
             borderRightColor: 'gray.300',

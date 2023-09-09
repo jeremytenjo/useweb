@@ -391,7 +391,7 @@ export function DocFile(props: DocFileProps) {
             whiteSpace: 'nowrap',
             textOverflow: 'ellipsis',
             px: 1,
-            color: 'black.main',
+            color: 'neutral.600',
             fontSize: '13px',
             textAlign: 'center',
           }}

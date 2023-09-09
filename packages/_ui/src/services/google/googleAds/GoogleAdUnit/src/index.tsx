@@ -72,7 +72,7 @@ const Ad = (props: GoogleAdUnitProps) => {
       <Text
         text='Ad Placeholder'
         sx={{
-          color: 'black.main',
+          color: 'neutral.600',
         }}
       />
     </Box>

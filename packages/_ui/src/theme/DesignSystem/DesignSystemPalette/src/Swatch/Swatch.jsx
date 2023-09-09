@@ -51,7 +51,7 @@ const ColorInfo = ({ name, color }) => {
         height: 'fit-content',
         display: 'grid',
         gridGap: 10,
-        color: 'black.main',
+        color: 'neutral.600',
         p: 2,
         borderRadius: '0 0 10px 10px',
       }}
