@@ -112,7 +112,7 @@ export default function Select({
 
 const defaultSx: BoxProps['sx'] = {
   width: '100%',
-  backgroundColor: 'white.main',
+  backgroundColor: 'neutral.100',
   boxShadow: '0px 1px 2px rgba(16, 24, 40, 0.05)',
   borderWidth: '1px !important',
   borderColor: 'gray.300',

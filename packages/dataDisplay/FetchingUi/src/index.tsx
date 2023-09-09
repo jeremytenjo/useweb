@@ -59,13 +59,13 @@ export default function FetchingUi<ResultProps = any, ExecProps = any>(
           sx={{
             mb: 2,
             color: 'black.main',
-            backgroundColor: 'white.main',
+            backgroundColor: 'neutral.100',
             boxShadow:
               '0px 17px 80px rgba(0, 0, 0, 0.07), 0px 2.12866px 10.0172px rgba(0, 0, 0, 0.035)',
             '&:hover': {
               boxShadow:
                 '0px 17px 80px rgba(0, 0, 0, 0.07), 0px 2.12866px 10.0172px rgba(0, 0, 0, 0.035)',
-              backgroundColor: 'white.main',
+              backgroundColor: 'neutral.100',
             },
           }}
           variant='contained'

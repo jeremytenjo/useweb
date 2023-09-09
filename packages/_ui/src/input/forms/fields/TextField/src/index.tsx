@@ -121,7 +121,7 @@ export default function TextField<FormSchema>(defaultProps: TextFieldProps<FormS
         data-id={`textfield_${name}_inner`}
         sx={{
           display: 'grid',
-          backgroundColor: 'white.main',
+          backgroundColor: 'neutral.100',
           padding: '4px',
           borderRadius: '6px',
           transition: '0.2s',

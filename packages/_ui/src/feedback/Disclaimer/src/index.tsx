@@ -71,7 +71,7 @@ const DisclaimerContent = forwardRef(function DisclaimerContent(
         sx={{
           border: 1,
           p: 1,
-          bgcolor: 'white.main',
+          bgcolor: 'neutral.100',
           borderColor: 'gray.500',
           borderRadius: '6px',
           ...props.disclaimerWrapperSx,

@@ -10,14 +10,14 @@ import colors from './tokens/colors'
 import { variants as typography } from './tokens/typography/typography'
 
 const blackVariantStyles = {
-  color: colors.white.main,
+  color: colors.neutral[100],
   backgroundColor: colors.black.main,
   '&:hover, &:focus, &:active': {
     backgroundColor: colors.black.main,
   },
 }
 const severeVariantStyles = {
-  color: colors.white.main,
+  color: colors.neutral[100],
   backgroundColor: colors.error.main,
   '&:hover, &:active, &:focus': {
     boxShadow: 'none',
@@ -26,12 +26,12 @@ const severeVariantStyles = {
 }
 const whiteVariantStyles = {
   color: colors.black.main,
-  backgroundColor: colors.white.main,
+  backgroundColor: colors.neutral[100],
   border: '1px solid transparent',
   borderColor: colors.gray[300],
   '&:hover, &:active, &:focus': {
     boxShadow: 'none',
-    backgroundColor: colors.white.main,
+    backgroundColor: colors.neutral[100],
   },
 }
 

@@ -196,7 +196,7 @@ export const Toast = (props: ToastProps) => {
         p: '13px 15px',
         gap: '10px',
         borderRadius: '6px',
-        backgroundColor: 'white.main',
+        backgroundColor: 'neutral.100',
         border: '1px solid #E5E5E5',
         boxShadow: 'rgba(0, 0, 0, 0.1) 0px 4px 12px',
         gridTemplateColumns: !props.hideSeverity ? 'auto 1fr auto' : '1fr auto',

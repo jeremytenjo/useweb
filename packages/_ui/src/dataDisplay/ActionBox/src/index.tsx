@@ -31,7 +31,7 @@ export default function ActionBox(defaultProps: ActionBoxProps) {
     <Box
       data-id={props['data-id'] || 'ActionBox'}
       sx={{
-        backgroundColor: 'white.main',
+        backgroundColor: 'neutral.100',
         borderRadius: '6px',
         ...(themeStyleOverrides ?? {}),
         ...(props.sx || {}),

@@ -23,8 +23,13 @@ const colors: any = {
   black: {
     main: '#1C1929',
   },
-  white: {
-    main: '#fff',
+  neutral: {
+    '100': '#FFFFFF',
+    '200': '#6F7480',
+    '300': '#1A2632',
+    '400': '#15202B',
+    '500': '#121B24',
+    '600': '#10161E',
   },
   error: {
     main: '#d93025',
@@ -32,6 +37,6 @@ const colors: any = {
 }
 
 colors.themeColor = colors.black.main
-colors.backgroundColor = colors.white.main
+colors.backgroundColor = colors.neutral[100]
 
 export default colors

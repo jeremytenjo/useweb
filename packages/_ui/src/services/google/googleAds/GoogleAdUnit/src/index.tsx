@@ -63,7 +63,7 @@ const Ad = (props: GoogleAdUnitProps) => {
         width: '100%',
         height: '116px',
         border: 'solid 2px black',
-        backgroundColor: 'white.main',
+        backgroundColor: 'neutral.100',
         mb: 1,
         display: 'grid',
         placeItems: 'center',

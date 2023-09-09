@@ -38,7 +38,7 @@ export default function TableRow(defaultProps: TableRowProps) {
         gridTemplateColumns: props.gridTemplateColumns,
         borderBottom: '1px solid #E7E7E7',
         borderRadius: props.isLast ? '0 0 6px 6px' : props.isHeader ? '6px 6px 0 0' : '0',
-        backgroundColor: props.isHeader ? 'gray.50' : 'white.main',
+        backgroundColor: props.isHeader ? 'gray.50' : 'neutral.100',
         p: '11px 16px',
         alignItems: 'start',
         gap: '10px',
