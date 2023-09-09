@@ -30,7 +30,6 @@ export default function ActionBox(defaultProps: ActionBoxProps) {
   return (
     <Box
       data-id={props['data-id'] || 'ActionBox'}
-      className='mainBackground'
       sx={{
         backgroundColor: 'white.main',
         borderRadius: '6px',
