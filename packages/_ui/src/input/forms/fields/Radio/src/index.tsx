@@ -83,6 +83,7 @@ export default function Radio<FormSchema>(defaultProps: RadioProps<FormSchema>) 
   return (
     <Box
       data-id={`Radio_${name}`}
+      data-checked={Boolean(value)}
       sx={{
         display: 'grid',
         width: 'fit-content',
