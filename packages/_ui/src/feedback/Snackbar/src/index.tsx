@@ -62,7 +62,6 @@ export const SnackbarProvider = (props: SnackbarProviderProps) => {
     defaultAlertAnchorOrigin,
   )
 
-  // TODO handle multiple snackbars
   const show = ({
     title = '',
     message = '',
