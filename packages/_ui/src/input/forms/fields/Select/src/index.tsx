@@ -3,6 +3,7 @@ import { Controller, useFormContext } from 'react-hook-form'
 import Box, { type BoxProps } from '@useweb/ui/Box'
 import NativeSelect, { type NativeSelectProps } from '@mui/material/NativeSelect'
 import FormFieldHeader from '@useweb/ui/FormFieldHeader'
+import { useComponentUiTheme } from '@useweb/ui-theme'
 
 export type OptionProps = {
   label: string
@@ -28,19 +29,24 @@ export type SelectProps = {
   labelRightIcon?: React.ReactNode
 }
 
-export default function Select({
-  name: rawName,
-  options = [],
-  defaultValue,
-  sx = {},
-  onChange: hookOnChange,
-  muiSelectProps = {},
-  children,
-  controlledValue,
-  optionSx = {},
-  disabled,
-  ...props
-}: SelectProps) {
+export default function Select(defaultProps: SelectProps) {
+  const { props, themeStyleOverrides } = useComponentUiTheme<SelectProps>({
+    defaultProps,
+    componentName: 'Select',
+  })
+
+  const {
+    name: rawName,
+    options = [],
+    defaultValue,
+    sx = {},
+    onChange: hookOnChange,
+    muiSelectProps = {},
+    children,
+    controlledValue,
+    optionSx = {},
+    disabled,
+  } = props
   const name = useMemo(() => rawName as string, [rawName])
   const formContext = useFormContext()
   const defaultSelectedOption =
@@ -51,6 +57,7 @@ export default function Select({
       data-id='Select'
       sx={{
         width: '100%',
+        ...(themeStyleOverrides ?? {}),
       }}
     >
       <FormFieldHeader
