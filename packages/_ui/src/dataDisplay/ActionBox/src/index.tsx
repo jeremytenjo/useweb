@@ -33,6 +33,9 @@ export default function ActionBox(defaultProps: ActionBoxProps) {
       sx={{
         backgroundColor: 'neutral.100',
         borderRadius: '6px',
+        '& [data-id="ActionBoxBottom"]': {
+          backgroundColor: 'gray.25',
+        },
         ...(themeStyleOverrides ?? {}),
         ...(props.sx || {}),
       }}
@@ -110,7 +113,6 @@ export const ActionBoxBottom = (props: ActionBoxBottomProps) => {
     <Box
       data-id='ActionBoxBottom'
       sx={{
-        backgroundColor: 'gray.25',
         p: '12px 15px',
         width: '100%',
         display: 'grid',
