@@ -3,6 +3,7 @@ const muiComponents = [
   'CssBaseline',
   'Accordion', 
   'ActionBox', 
+  'ActionBoxCtas', 
   'Avatar', 
   'Box', 
   'Carousel', 
