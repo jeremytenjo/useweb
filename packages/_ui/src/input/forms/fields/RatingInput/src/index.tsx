@@ -121,7 +121,7 @@ export default function RatingInput<FormSchema>(
           className='RatingInput_ErrorMessage'
           data-id={`RatingInput_ErrorMessage`}
           sx={{
-            color: 'error.main',
+            color: 'semantic.error.100',
             mt: 2,
             fontSize: '13px',
             ...(props.errorSx || {}),

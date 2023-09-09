@@ -149,7 +149,7 @@ export default function DatePicker<FormSchema>(
         <Text
           text={errorMessage}
           sx={{
-            color: 'error.main',
+            color: 'semantic.error.100',
             mt: 2,
             fontSize: '13px',
             ...(errorSx || {}),

@@ -48,7 +48,7 @@ export type ConfirmationButtonProps<FetcherReturn = any, FnpayloadSchema = any> 
         variant: 'text',
         sx: {
           width: 'fit-content',
-          color: 'error.main',
+          color: 'semantic.error.100',
           whiteSpace: 'nowrap',
         },
       }}

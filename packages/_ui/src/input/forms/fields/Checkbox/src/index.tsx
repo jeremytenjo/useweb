@@ -124,7 +124,7 @@ export default function Checkbox<FormSchema>(defaultProps: CheckboxProps<FormSch
           className='Checkbox_ErrorMessage'
           data-id={`Checkbox_ErrorMessage`}
           sx={{
-            color: 'error.main',
+            color: 'semantic.error.100',
             mt: 2,
             fontSize: '13px',
             ...(props.errorSx || {}),

@@ -123,7 +123,7 @@ export default function Radio<FormSchema>(defaultProps: RadioProps<FormSchema>) 
           className='Radio_ErrorMessage'
           data-id={`Radio_ErrorMessage`}
           sx={{
-            color: 'error.main',
+            color: 'semantic.error.100',
             mt: 2,
             fontSize: '13px',
             ...(props.errorSx || {}),

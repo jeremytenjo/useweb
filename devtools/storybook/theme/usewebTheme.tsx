@@ -18,10 +18,10 @@ const blackVariantStyles = {
 }
 const severeVariantStyles = {
   color: colors.neutral[100],
-  backgroundColor: colors.error.main,
+  backgroundColor: colors.semantic.error[100],
   '&:hover, &:active, &:focus': {
     boxShadow: 'none',
-    backgroundColor: colors.error.main,
+    backgroundColor: colors.semantic.error[100],
   },
 }
 const whiteVariantStyles = {

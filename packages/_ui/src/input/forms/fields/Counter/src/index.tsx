@@ -214,7 +214,7 @@ export default function Counter<FormSchema>(defaultProps: CounterProps<FormSchem
           className='Counter_ErrorMessage'
           data-id={`Counter_ErrorMessage`}
           sx={{
-            color: 'error.main',
+            color: 'semantic.error.100',
             mt: 2,
             fontSize: '13px',
             ...(props.errorSx || {}),

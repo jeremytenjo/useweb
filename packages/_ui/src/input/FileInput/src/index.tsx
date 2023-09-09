@@ -277,7 +277,7 @@ export default function FileInput(defaultProps: FileInputProps) {
                 text={errorMessage}
                 data-id={`textfield_ErrorMessage`}
                 sx={{
-                  color: 'error.main',
+                  color: 'semantic.error.100',
                   mt: 1,
                   fontSize: '14px',
                   ...(props.errorSx || {}),
