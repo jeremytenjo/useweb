@@ -29,6 +29,7 @@ const muiComponents = [
   'Drawer', 
   'Modal', 
   'Popover', 
+  'Popper', 
   'Snackbar', 
   'Button', 
   'ConfirmationButton', 
