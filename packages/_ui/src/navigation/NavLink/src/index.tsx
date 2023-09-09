@@ -20,6 +20,8 @@ export type NavLinkProps = {
   isActiveFn?: (props: { router: NextRouter }) => {
     isActive: boolean
   }
+  isActiveColor?: string
+  isInactiveColor?: string
 }
 
 export default function NavLink(defaultProps: NavLinkProps) {
@@ -41,6 +43,9 @@ export default function NavLink(defaultProps: NavLinkProps) {
           exact: props.exact,
         })
   }, [props.isActiveFn, props.href, props.exact, router.pathname])
+
+  const isActiveColor = props.isActiveColor || 'primary.dark'
+  const isInactiveColor = props.isInactiveColor || 'gray.dark'
 
   return (
     <Link
@@ -64,7 +69,7 @@ export default function NavLink(defaultProps: NavLinkProps) {
         <Text
           text={props.label}
           sx={{
-            color: isActive ? 'primary.dark' : 'gray.dark',
+            color: isActive ? isActiveColor : isInactiveColor,
             fontWeight: 500,
             fontSize: '14px',
             lineHeight: '16.94318199157715px',
