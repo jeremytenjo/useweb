@@ -39,7 +39,7 @@ const colors: any = {
   },
 }
 
-colors.themeColor = colors.black.main
+colors.themeColor = colors.neutral[600]
 colors.backgroundColor = colors.neutral[100]
 
 export default colors
