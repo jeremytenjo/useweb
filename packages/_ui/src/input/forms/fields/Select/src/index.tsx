@@ -63,7 +63,6 @@ export default function Select(defaultProps: SelectProps) {
       <FormFieldHeader
         label={props.label}
         labelRightIcon={props.labelRightIcon}
-        labelSx={props.labelWrapperSx}
         hint={props.hint}
         hintSx={props.hintSx}
       />
@@ -139,10 +138,4 @@ const defaultSx: BoxProps['sx'] = {
       backgroundColor: 'initial',
     },
   },
-}
-
-export const labelSx: BoxProps['sx'] = {
-  fontWeight: 500,
-  color: 'gray.700',
-  fontSize: '13px',
 }
