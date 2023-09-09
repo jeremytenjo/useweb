@@ -2,6 +2,7 @@
 import React from 'react'
 import Box, { type BoxProps } from '@mui/material/Box'
 import Text from '@useweb/ui/Text'
+import { useComponentUiTheme } from '@useweb/ui-theme'
 
 export type EmptyMessageProps = {
   title?: string
@@ -11,12 +12,18 @@ export type EmptyMessageProps = {
   sx?: BoxProps['sx']
 }
 
-export default function EmptyMessage(props: EmptyMessageProps) {
+export default function EmptyMessage(defaultProps: EmptyMessageProps) {
+  const { props, themeStyleOverrides } = useComponentUiTheme<EmptyMessageProps>({
+    defaultProps,
+    componentName: 'EmptyMessage',
+  })
+
   return (
     <Box
       data-id='EmptyMessage'
       sx={{
         textAlign: 'center',
+        ...(themeStyleOverrides ?? {}),
         ...(props.sx || {}),
       }}
     >
