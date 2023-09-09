@@ -30,6 +30,7 @@ export default function TableRow(defaultProps: TableRowProps) {
     defaultProps,
     componentName: 'TableRow',
   })
+
   return (
     <Box
       data-id='TableRow'
