@@ -15,6 +15,7 @@ export default function Table(defaultProps: TableProps) {
     defaultProps,
     componentName: 'Table',
   })
+
   return (
     <Box
       data-id={props['data-id'] || 'Table'}
