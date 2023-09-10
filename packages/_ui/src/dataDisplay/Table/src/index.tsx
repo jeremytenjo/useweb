@@ -10,7 +10,6 @@ export type TableProps = {
 }
 
 export default function Table(defaultProps: TableProps) {
-  // useweb ui theme
   const { props, themeStyleOverrides } = useComponentUiTheme<TableProps>({
     defaultProps,
     componentName: 'Table',

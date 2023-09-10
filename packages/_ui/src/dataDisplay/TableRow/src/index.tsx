@@ -25,7 +25,6 @@ export type TableRowProps = {
 }
 
 export default function TableRow(defaultProps: TableRowProps) {
-  // useweb ui theme
   const { props, themeStyleOverrides } = useComponentUiTheme<TableRowProps>({
     defaultProps,
     componentName: 'TableRow',
