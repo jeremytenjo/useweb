@@ -74,7 +74,6 @@ export default function InfiniteTable<DataSchema>(defaultProps: InfiniteTablePro
           borderRadius: '6px',
           border: '1px solid #E7E7E7',
           overflowX: 'auto',
-          maxWidth: ['calc(100vw - 30px)', 'calc(100vw - 60px)'],
         }}
       >
         {/* Header */}
