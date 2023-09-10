@@ -7,6 +7,7 @@ import ErrorMessage from '@useweb/ui/ErrorMessage'
 import type { EmptyMessageProps } from '@useweb/ui/EmptyMessage'
 import EmptyMessage from '@useweb/ui/EmptyMessage'
 import Button from '@useweb/ui/Button'
+import { useComponentUiTheme } from '@useweb/ui-theme'
 
 export type InfiniteTableFetcherProps = {
   totalSize: FetcherProps<any, any>['totalSize']
@@ -36,7 +37,12 @@ export type InfiniteTableProps<DataSchema> = {
   onGetError: (props: { error: any }) => any
 }
 
-export default function InfiniteTable<DataSchema>(props: InfiniteTableProps<DataSchema>) {
+export default function InfiniteTable<DataSchema>(defaultProps: InfiniteTableProps<DataSchema>) {
+  const { props, themeStyleOverrides } = useComponentUiTheme<InfiniteTableProps<DataSchema>>({
+    defaultProps,
+    componentName: 'InfiniteTable',
+  })
+
   const dataList = useInfiniteList<DataSchema>({
     id: props.dataId,
     fetcher: props.fetcher,
@@ -57,6 +63,7 @@ export default function InfiniteTable<DataSchema>(props: InfiniteTableProps<Data
       sx={{
         display: 'grid',
         gap: 2,
+        ...(themeStyleOverrides ?? {}),
       }}
     >
       {/* Table */}
