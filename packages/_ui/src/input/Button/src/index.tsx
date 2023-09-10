@@ -1,6 +1,7 @@
 import React from 'react'
 import MuiButton, { type ButtonProps as MuiButtonProps } from '@mui/material/Button'
 import Box from '@mui/material/Box'
+import { useComponentUiTheme } from '@useweb/ui-theme'
 
 export type ButtonProps = MuiButtonProps & {
   name: string
@@ -17,7 +18,11 @@ export type ButtonProps = MuiButtonProps & {
  * @example
  * <Button>Hello</Button>
  */
-export default function Button(props: ButtonProps) {
+export default function Button(defaultProps: ButtonProps) {
+  const { props, themeStyleOverrides } = useComponentUiTheme<ButtonProps>({
+    defaultProps,
+    componentName: 'Button',
+  })
   const { loading, sx, spinnerColor = 'white', ...rest } = props
 
   return (
@@ -26,6 +31,7 @@ export default function Button(props: ButtonProps) {
       {...rest}
       sx={{
         fontSize: '12px',
+        ...(themeStyleOverrides || {}),
         ...sx,
         ...(loading && {
           pointerEvents: 'none',
