@@ -2,7 +2,7 @@ import React, { useMemo } from 'react'
 import { useRouter, type NextRouter } from 'next/router'
 import Text from '@useweb/ui/Text'
 import Link, { type LinkProps } from '@useweb/ui/Link'
-import useTheme, { useComponentUiTheme } from '@useweb/ui-theme'
+import { useComponentUiTheme } from '@useweb/ui-theme'
 
 export type NavLinkProps = {
   href: string
@@ -29,9 +29,7 @@ export default function NavLink(defaultProps: NavLinkProps) {
     defaultProps,
     componentName: 'NavLink',
   })
-  const theme = useTheme()
   const router = useRouter()
-  const themeColors = theme.theme.palette as any
 
   const isActive = useMemo(() => {
     return props.isActiveFn
@@ -56,8 +54,8 @@ export default function NavLink(defaultProps: NavLinkProps) {
       sx={{
         '& path': {
           [props.iconColorProp || 'stroke']: isActive
-            ? themeColors.primary?.dark || 'red'
-            : themeColors.gray?.dark || 'red',
+            ? isActiveColor || 'red'
+            : isInactiveColor || 'red',
         },
         ...themeStyleOverrides,
         ...(props.sx || {}),
