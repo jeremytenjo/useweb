@@ -1,7 +1,7 @@
 import React, { useMemo } from 'react'
 import type { BoxProps } from '@useweb/ui/Box'
 import Box from '@useweb/ui/Box'
-import Text from '@useweb/ui/Text'
+import FormFieldError from '@useweb/ui/FormFieldError'
 import Button from '@useweb/ui/Button'
 import type { DateReturn } from '@useweb/date'
 import date from '@useweb/date'
@@ -54,9 +54,7 @@ export default function DatePicker<FormSchema>(
 
   // props
   const {
-    label,
     dataId,
-    labelWrapperSx,
     required,
     onChange,
     errorSx,
@@ -144,14 +142,12 @@ export default function DatePicker<FormSchema>(
         onChange={handleOnChange}
         disabled={disabled}
       />
+
       {/* Error Message */}
       {showError && (
-        <Text
-          text={errorMessage}
+        <FormFieldError
+          errorMessage={errorMessage}
           sx={{
-            color: 'semantic.error.100',
-            mt: 2,
-            fontSize: '13px',
             ...(errorSx || {}),
           }}
         />

@@ -2,11 +2,11 @@ import React, { type ReactElement, useMemo } from 'react'
 import Box, { type BoxProps } from '@mui/material/Box'
 import { useFormContext, type RegisterOptions } from 'react-hook-form'
 import { useComponentUiTheme } from '@useweb/ui-theme'
-import Text from '@useweb/ui/Text'
 import MuiCheckbox, {
   type CheckboxProps as MuiCheckboxProps,
 } from '@mui/material/Checkbox'
 import FormFieldHeader from '@useweb/ui/FormFieldHeader'
+import FormFieldError from '@useweb/ui/FormFieldError'
 
 export type CheckboxProps<FormSchema> = {
   name: keyof FormSchema
@@ -119,14 +119,11 @@ export default function Checkbox<FormSchema>(defaultProps: CheckboxProps<FormSch
 
       {/* Error Message */}
       {showError && (
-        <Text
-          text={errorMessage}
+        <FormFieldError
+          errorMessage={errorMessage}
           className='Checkbox_ErrorMessage'
           data-id={`Checkbox_ErrorMessage`}
           sx={{
-            color: 'semantic.error.100',
-            mt: 2,
-            fontSize: '13px',
             ...(props.errorSx || {}),
           }}
         />

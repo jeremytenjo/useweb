@@ -35,6 +35,7 @@ const muiComponents = [
   'ConfirmationButton', 
   'CopyButton', 
   'FileInput', 
+  'FormFieldError', 
   'FormFieldHeader', 
   'Checkbox', 
   'Counter', 

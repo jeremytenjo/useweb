@@ -2,9 +2,9 @@ import React, { type ReactElement, useMemo } from 'react'
 import Box, { type BoxProps } from '@mui/material/Box'
 import { useFormContext, type RegisterOptions } from 'react-hook-form'
 import { useComponentUiTheme } from '@useweb/ui-theme'
-import Text from '@useweb/ui/Text'
 import MuiRadio, { type RadioProps as MuiRadioProps } from '@mui/material/Radio'
 import FormFieldHeader from '@useweb/ui/FormFieldHeader'
+import FormFieldError from '@useweb/ui/FormFieldError'
 
 export type RadioProps<FormSchema> = {
   name: keyof FormSchema
@@ -118,14 +118,11 @@ export default function Radio<FormSchema>(defaultProps: RadioProps<FormSchema>) 
 
       {/* Error Message */}
       {showError && (
-        <Text
-          text={errorMessage}
+        <FormFieldError
+          errorMessage={errorMessage}
           className='Radio_ErrorMessage'
           data-id={`Radio_ErrorMessage`}
           sx={{
-            color: 'semantic.error.100',
-            mt: 2,
-            fontSize: '13px',
             ...(props.errorSx || {}),
           }}
         />

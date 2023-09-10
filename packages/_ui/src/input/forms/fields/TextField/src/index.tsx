@@ -5,6 +5,7 @@ import { useFormContext, type RegisterOptions } from 'react-hook-form'
 import { useComponentUiTheme } from '@useweb/ui-theme'
 import Text from '@useweb/ui/Text'
 import FormFieldHeader from '@useweb/ui/FormFieldHeader'
+import FormFieldError from '@useweb/ui/FormFieldError'
 
 export type TextFieldProps<FormSchema> = {
   name: keyof FormSchema
@@ -287,13 +288,10 @@ export default function TextField<FormSchema>(defaultProps: TextFieldProps<FormS
 
       {/* Error Message */}
       {showError && (
-        <Text
-          text={errorMessage}
+        <FormFieldError
+          errorMessage={errorMessage}
           data-id={`textfield_ErrorMessage`}
           sx={{
-            color: 'semantic.error.100',
-            mt: 2,
-            fontSize: '13px',
             ...(props.errorSx || {}),
           }}
         />
