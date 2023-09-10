@@ -1,5 +1,6 @@
 import React from 'react'
 import Box, { type BoxProps } from '@mui/material/Box'
+import { useComponentUiTheme } from '@useweb/ui-theme'
 
 import {
   Skeleton as SkeletonRaw,
@@ -15,7 +16,12 @@ export type SkeletonProps = {
   sx?: BoxProps['sx']
 } & SkeletonRawProps
 
-export default function Skeleton(props: SkeletonProps) {
+export default function Skeleton(defaultProps: SkeletonProps) {
+  const { props, themeStyleOverrides } = useComponentUiTheme<SkeletonProps>({
+    defaultProps,
+    componentName: 'Skeleton',
+  })
+
   if (props.loading && props.hideWhenLoading) {
     return null
   }
@@ -30,6 +36,7 @@ export default function Skeleton(props: SkeletonProps) {
           '& span': {
             ...(props?.sx || ({} as any)),
           },
+          ...(themeStyleOverrides ?? {}),
         }}
       >
         <SkeletonRaw {...(props || {})} />
