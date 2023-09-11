@@ -62,9 +62,11 @@ function Wrapper<DataItemType>({
   sx = {} as ListProps<DataItemType>['sx'],
   horizontalFullWidth,
   leftSpace,
+  ...rest
 }) {
   return (
     <Box
+      data-id={rest?.['data-id'] || 'List'}
       component='ul'
       sx={{
         display: 'grid',
