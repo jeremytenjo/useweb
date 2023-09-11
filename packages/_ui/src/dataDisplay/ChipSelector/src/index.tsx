@@ -172,6 +172,9 @@ export default function ChipSelector<FormSchema>(
           boxShadow: '0px 1px 2px rgba(16, 24, 40, 0.05)',
           borderRadius: '6px',
           backgroundColor: 'neutral.100',
+          '& fieldset': {
+            top: 0,
+          },
 
           '&:hover': {
             '&& fieldset': {
