@@ -18,6 +18,7 @@ export type ListProps<DataItemType, ListItemPropsTypes = any> = {
   EmptyDataComponent?: any
   horizontalFullWidth?: boolean
   leftSpace?: string | string[]
+  'data-id'?: string
 }
 
 export default function List<DataItemType, ListItemPropsTypes = any>({
@@ -31,11 +32,12 @@ export default function List<DataItemType, ListItemPropsTypes = any>({
   horizontalFullWidth,
   leftSpace,
   listItemKeyName,
+  ...rest
 }: ListProps<DataItemType, ListItemPropsTypes>) {
   return (
     <Wrapper
       sx={sx as any}
-      data-id='List'
+      data-id={rest?.['data-id'] || 'List'}
       horizontalFullWidth={horizontalFullWidth}
       leftSpace={leftSpace}
     >
