@@ -14,6 +14,7 @@ export type TableRowProps = {
         md?: string
         lg?: string
       }
+
   columns: {
     content: any
     sx?: BoxProps['sx']
@@ -33,6 +34,7 @@ export default function TableRow(defaultProps: TableRowProps) {
   return (
     <Box
       data-id='TableRow'
+      data-is-header={props.isHeader}
       sx={{
         display: 'grid',
         gridTemplateColumns: props.gridTemplateColumns,
