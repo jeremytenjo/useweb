@@ -51,7 +51,7 @@ export default function ActionBox(defaultProps: ActionBoxProps) {
         data-id='ActionBoxContent'
         sx={{
           px: '15px',
-          mb: '15px',
+          mb: !props.hideCTAs ? '15px' : '0',
           ...(props.headerProps
             ? {}
             : {
