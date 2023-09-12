@@ -34,6 +34,7 @@ export default function ErrorMessage(props: ErrorMessageProps) {
         sx={{
           color: 'semantic.error.200',
           fontSize: 'inherit',
+          wordBreak: 'break-word',
           ...(props.textSx || {}),
         }}
       />
