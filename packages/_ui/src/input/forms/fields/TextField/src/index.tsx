@@ -99,7 +99,8 @@ export default function TextField<FormSchema>(defaultProps: TextFieldProps<FormS
 
   return (
     <Box
-      data-id={`textfield_${name}`}
+      data-id={`TextField`}
+      data-field-name={`textfield_${name}`}
       sx={{
         display: 'grid',
         width: 'fit-content',
@@ -119,7 +120,8 @@ export default function TextField<FormSchema>(defaultProps: TextFieldProps<FormS
 
       <Box
         id={props.id}
-        data-id={`textfield_${name}_inner`}
+        data-id={`textfield_inner`}
+        data-field-name={`textfield_${name}_inner`}
         sx={{
           display: 'grid',
           backgroundColor: 'neutral.100',
