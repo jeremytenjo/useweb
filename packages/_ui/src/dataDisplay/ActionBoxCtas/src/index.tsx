@@ -59,6 +59,7 @@ export default function ActionBoxCtas(defaultProps: ActionBoxCtasProps) {
                 sx={{
                   justifySelf: 'start',
                   textAlign: ['center', 'left'],
+                  fontSize: ['12px', '13px'],
                 }}
               />
             ) : (
