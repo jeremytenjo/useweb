@@ -99,6 +99,9 @@ export default function ChipSelector<FormSchema>(
       data-id='ChipSelector'
       sx={{
         width: '100%',
+        '& .MuiSelect-multiple': {
+          px: '8px',
+        },
       }}
     >
       <FormFieldHeader

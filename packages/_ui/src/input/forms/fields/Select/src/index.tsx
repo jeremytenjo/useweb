@@ -124,7 +124,7 @@ const defaultSx: BoxProps['sx'] = {
   borderColor: 'gray.300',
   borderStyle: 'solid',
   borderRadius: '6px',
-  p: '4px 8px',
+  px: '8px',
 
   '&::after, &::before': {
     borderBottom: 'none !important',
@@ -133,6 +133,8 @@ const defaultSx: BoxProps['sx'] = {
   '& select': {
     textTransform: 'capitalize',
     fontSize: '14px',
+    height: '42px',
+    p: 0,
 
     '&:focus': {
       backgroundColor: 'initial',
