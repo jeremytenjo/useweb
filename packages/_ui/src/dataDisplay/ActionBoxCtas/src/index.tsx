@@ -76,18 +76,25 @@ export default function ActionBoxCtas(defaultProps: ActionBoxCtasProps) {
         )}
       </Skeleton>
 
-      <Box
+      <Skeleton
+        loading={props.loading}
         sx={{
-          display: 'grid',
-          gap: '15px',
-          gridAutoFlow: 'column',
-          alignItems: 'center',
-          justifyContent: [mobileJustifyContent, 'end'],
-          ...(props.ctasSx || {}),
+          width: '50px',
         }}
       >
-        {props.ctas}
-      </Box>
+        <Box
+          sx={{
+            display: 'grid',
+            gap: '15px',
+            gridAutoFlow: 'column',
+            alignItems: 'center',
+            justifyContent: [mobileJustifyContent, 'end'],
+            ...(props.ctasSx || {}),
+          }}
+        >
+          {props.ctas}
+        </Box>
+      </Skeleton>
     </Box>
   )
 }

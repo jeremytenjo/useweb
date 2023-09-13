@@ -2,11 +2,13 @@ import React from 'react'
 import Box, { type BoxProps } from '@mui/material/Box'
 import { useComponentUiTheme } from '@useweb/ui-theme'
 import Text from '@useweb/ui/Text'
+import Skeleton from '@useweb/ui/Skeleton'
 
 export type SectionHeaderProps = {
   title: string
   subTitle?: string
   sx?: BoxProps['sx']
+  loading?: boolean
 }
 
 export default function SectionHeader(defaultProps: SectionHeaderProps) {
@@ -23,26 +25,30 @@ export default function SectionHeader(defaultProps: SectionHeaderProps) {
         ...(props.sx || {}),
       }}
     >
-      <Text
-        text={props.title}
-        tag='h2'
-        sx={{
-          fontWeight: '600',
-          fontSize: ['16px', '21px'],
-          color: 'gray.900',
-          mb: props.subTitle ? '4px' : '0',
-        }}
-      />
-
-      {props.subTitle && (
+      <Skeleton loading={props.loading}>
         <Text
-          text={props.subTitle}
-          tag='p'
+          text={props.title}
+          tag='h2'
           sx={{
-            fontSize: ['12px', '14px'],
-            color: 'gray.600',
+            fontWeight: '600',
+            fontSize: ['16px', '21px'],
+            color: 'gray.900',
+            mb: props.subTitle ? '4px' : '0',
           }}
         />
+      </Skeleton>
+
+      {props.subTitle && (
+        <Skeleton loading={props.loading}>
+          <Text
+            text={props.subTitle}
+            tag='p'
+            sx={{
+              fontSize: ['12px', '14px'],
+              color: 'gray.600',
+            }}
+          />
+        </Skeleton>
       )}
     </Box>
   )

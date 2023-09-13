@@ -39,6 +39,7 @@ export default function ActionBox(defaultProps: ActionBoxProps) {
     >
       {props.headerProps && (
         <ActionBoxHeader
+          loading={props.loading}
           {...props.headerProps}
           sx={{
             p: '15px',
