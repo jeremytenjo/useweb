@@ -18,6 +18,7 @@ export type ActionBoxProps = {
   ctasSx?: ActionBoxCtasProps['ctasSx']
   title?: ActionBoxCtasProps['title']
   singleCTA?: ActionBoxCtasProps['singleCTA']
+  forceColumnsOnMobile?: ActionBoxCtasProps['forceColumnsOnMobile']
 }
 
 export default function ActionBox(defaultProps: ActionBoxProps) {
@@ -71,6 +72,7 @@ export default function ActionBox(defaultProps: ActionBoxProps) {
           ctasSx={props.ctasSx}
           loading={props.loading}
           ctas={props.ctas}
+          forceColumnsOnMobile={props.forceColumnsOnMobile}
         />
       ) : null}
     </Box>

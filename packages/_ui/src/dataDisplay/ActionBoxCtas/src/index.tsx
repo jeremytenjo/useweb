@@ -12,6 +12,7 @@ export type ActionBoxCtasProps = {
   ctasSx?: BoxProps['sx']
   loading?: boolean
   ctas?: React.ReactNode
+  forceColumnsOnMobile?: boolean
 }
 
 export default function ActionBoxCtas(defaultProps: ActionBoxCtasProps) {
@@ -25,16 +26,22 @@ export default function ActionBoxCtas(defaultProps: ActionBoxCtasProps) {
 
   return (
     <Box
-      data-id='ActionBoxCtasBottom'
+      data-id='ActionBoxCtas'
       sx={{
         p: '12px 15px',
         width: '100%',
         display: 'grid',
         gap: '15px',
-        justifyContent: props.title
+        justifyContent: props.forceColumnsOnMobile
+          ? 'space-between'
+          : props.title
           ? [mobileJustifyContent, 'space-between']
           : [mobileJustifyContent, 'end'],
-        gridAutoFlow: props.title ? ['row', 'column'] : 'column',
+        gridAutoFlow: props.forceColumnsOnMobile
+          ? 'column'
+          : props.title
+          ? ['row', 'column']
+          : 'column',
         borderTopStyle: 'solid',
         borderTopWidth: '1px',
         borderTopColor: 'gray.200',
