@@ -1,6 +1,6 @@
 import React from 'react'
 import Box from '@useweb/ui/Box'
-import type { FetcherProps } from '@useweb/use-infinite-list'
+import type { InfiniteListFetcherProps } from '@useweb/use-infinite-list'
 import useInfiniteList from '@useweb/use-infinite-list'
 import TableRow, { TableRowSkeletons, type TableRowProps } from '@useweb/ui/TableRow'
 import ErrorMessage from '@useweb/ui/ErrorMessage'
@@ -10,14 +10,14 @@ import Button from '@useweb/ui/Button'
 import { useComponentUiTheme } from '@useweb/ui-theme'
 
 export type InfiniteTableFetcherProps = {
-  totalSize: FetcherProps<any, any>['totalSize']
-  latestCursor: FetcherProps<any, any>['latestCursor']
+  totalSize: InfiniteListFetcherProps<any, any>['totalSize']
+  latestCursor: InfiniteListFetcherProps<any, any>['latestCursor']
 }
 
 export type InfiniteTableFetcherReturn<DataSchema> = {
   data: DataSchema[]
-  nextCursor: FetcherProps<any, any>['latestCursor']
-  totalSize: FetcherProps<any, any>['totalSize']
+  nextCursor: InfiniteListFetcherProps<any, any>['latestCursor']
+  totalSize: InfiniteListFetcherProps<any, any>['totalSize']
 }
 
 export type InfiniteTableProps<DataSchema> = {

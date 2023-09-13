@@ -18,7 +18,7 @@ export type InternalFetcherReturn<DataSchema, CursorProps> = FetcherReturnSchema
   hasMoreData: boolean
 }
 
-export type FetcherProps<FetcherPayloadProps, CursorProps> = {
+export type InfiniteListFetcherProps<FetcherPayloadProps, CursorProps> = {
   fetcherPayload: FetcherPayloadProps | undefined
   latestCursor: CursorProps
   totalSize: number
@@ -31,7 +31,7 @@ export type UseInfiniteListProps<
 > = {
   id: string | undefined
   fetcher: (
-    props: FetcherProps<FetcherPayloadProps, CursorProps>,
+    props: InfiniteListFetcherProps<FetcherPayloadProps, CursorProps>,
   ) => Promise<FetcherReturnSchema<DataSchema, CursorProps>>
   fetcherPayload?: FetcherPayloadProps | undefined
   onGetError?: (props: { error: any }) => void
