@@ -5,7 +5,7 @@ import formatKey from './utils/formatKey'
 
 export { default as useInfiniteListCache } from './helpers/useInfiniteListCache/useInfiniteListCache'
 
-export type FetcherReturnSchema<DataSchema, CursorProps> = {
+type FetcherReturnSchema<DataSchema, CursorProps> = {
   data: DataSchema[]
   nextCursor: CursorProps
   totalSize: number
@@ -24,6 +24,10 @@ export type InfiniteListFetcherProps<FetcherPayloadProps, CursorProps> = {
   totalSize: number
 }
 
+export type InfiniteListFetcherReturn<DataSchema, CursorProps> = Promise<
+  FetcherReturnSchema<DataSchema, CursorProps>
+>
+
 export type UseInfiniteListProps<
   DataSchema,
   FetcherPayloadProps = any,
@@ -32,7 +36,7 @@ export type UseInfiniteListProps<
   id: string | undefined
   fetcher: (
     props: InfiniteListFetcherProps<FetcherPayloadProps, CursorProps>,
-  ) => Promise<FetcherReturnSchema<DataSchema, CursorProps>>
+  ) => InfiniteListFetcherReturn<DataSchema, CursorProps>
   fetcherPayload?: FetcherPayloadProps | undefined
   onGetError?: (props: { error: any }) => void
   swrProps?: MutatorOptions
