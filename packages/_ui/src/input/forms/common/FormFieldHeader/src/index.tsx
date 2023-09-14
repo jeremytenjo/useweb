@@ -43,6 +43,7 @@ export default function FormFieldHeader(defaultProps: FormFieldHeaderProps) {
             fontWeight: 500,
             color: 'gray.700',
             display: 'flex',
+            alignItems: 'center',
             gap: '5px',
             fontSize: '12px',
             ...(props.labelSx || {}),
