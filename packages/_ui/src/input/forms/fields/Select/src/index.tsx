@@ -10,8 +10,8 @@ export type OptionProps = {
   value: string | number
 }
 
-export type SelectProps = {
-  name: string
+export type SelectProps<FormSchema> = {
+  name: keyof FormSchema
   placeholder?: string
   options?: OptionProps[]
   defaultValue?: string | number
@@ -20,7 +20,7 @@ export type SelectProps = {
   onChange?: (props: { event: any; value: any }) => any
   muiSelectProps?: NativeSelectProps
   children?: any
-  controlledValue?: SelectProps['defaultValue']
+  controlledValue?: SelectProps<FormSchema>['defaultValue']
   label?: ReactElement | string
   labelWrapperSx?: BoxProps['sx']
   hint?: ReactElement | string
@@ -29,8 +29,8 @@ export type SelectProps = {
   labelRightIcon?: React.ReactNode
 }
 
-export default function Select(defaultProps: SelectProps) {
-  const { props, themeStyleOverrides } = useComponentUiTheme<SelectProps>({
+export default function Select<FormSchema>(defaultProps: SelectProps<FormSchema>) {
+  const { props, themeStyleOverrides } = useComponentUiTheme<SelectProps<FormSchema>>({
     defaultProps,
     componentName: 'Select',
   })
