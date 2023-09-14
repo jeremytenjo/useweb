@@ -39,7 +39,7 @@ export default function FormFieldHeader(defaultProps: FormFieldHeaderProps) {
         <Box
           data-id='FormFieldHeader_label'
           sx={{
-            mb: props.hint ? '4px' : '0',
+            mb: props.hint ? '4px' : '1px',
             fontWeight: 500,
             color: 'gray.700',
             display: 'flex',
