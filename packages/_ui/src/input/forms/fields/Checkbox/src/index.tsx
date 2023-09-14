@@ -92,7 +92,7 @@ export default function Checkbox<FormSchema>(defaultProps: CheckboxProps<FormSch
         ...(props.sx || {}),
       }}
     >
-      <FormFieldHeader {...(props.formFieldHeaderProps || {})} />
+      <FormFieldHeader {...(props.formFieldHeaderProps || {})} label={props.label} />
 
       {/* Checkbox */}
       <div>
