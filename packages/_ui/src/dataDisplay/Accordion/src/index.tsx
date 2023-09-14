@@ -6,6 +6,7 @@ import type { AccordionSummaryProps } from '@mui/material/AccordionSummary'
 import AccordionSummary from '@mui/material/AccordionSummary'
 import type { AccordionDetailsProps } from '@mui/material/AccordionDetails'
 import AccordionDetails from '@mui/material/AccordionDetails'
+import { useComponentUiTheme } from '@useweb/ui-theme'
 
 export type AccordionProps = {
   wrapperProps?: Omit<MuiAccordionProps, 'children'>
@@ -22,10 +23,20 @@ export type AccordionProps = {
  * @example
  * <Accordion header={{children: 'header'}} content={{children: 'content'}}  />
  */
-export default function Accordion(props: AccordionProps) {
-  // TODO add useComponentUiTheme like TextField/src/index
+export default function Accordion(defaultProps: AccordionProps) {
+  const { props, themeStyleOverrides } = useComponentUiTheme<AccordionProps>({
+    defaultProps,
+    componentName: 'Accordion',
+  })
+
   return (
-    <MuiAccordion {...(props.wrapperProps || {})}>
+    <MuiAccordion
+      {...(props.wrapperProps || {})}
+      sx={{
+        ...themeStyleOverrides,
+        ...(props.wrapperProps?.sx || {}),
+      }}
+    >
       <AccordionSummary {...(props.header || {})} />
       <AccordionDetails {...(props.contentProps || {})}>
         {props.children}

@@ -3,6 +3,7 @@ import MuiStepper, { type StepperProps as MuiStepperProps } from '@mui/material/
 import Step from '@mui/material/Step'
 import StepLabel from '@mui/material/StepLabel'
 import Text from '@useweb/ui/Text'
+import { useComponentUiTheme } from '@useweb/ui-theme'
 
 export type StepperProps = {
   steps: {
@@ -10,6 +11,7 @@ export type StepperProps = {
   }[]
   activeStep: number
   muiStepperProps?: MuiStepperProps
+  sx?: MuiStepperProps['sx']
 }
 
 /**
@@ -20,10 +22,22 @@ export type StepperProps = {
  * @example
  * <Stepper header={{children: 'header'}} content={{children: 'content'}}  />
  */
-export default function Stepper(props: StepperProps) {
-  // TODO add useComponentUiTheme like TextField/src/index
+export default function Stepper(defaultProps: StepperProps) {
+  const { props, themeStyleOverrides } = useComponentUiTheme<StepperProps>({
+    defaultProps,
+    componentName: 'Stepper',
+  })
+
   return (
-    <MuiStepper activeStep={props.activeStep}>
+    <MuiStepper
+      activeStep={props.activeStep}
+      {...(props.muiStepperProps || {})}
+      sx={{
+        ...(themeStyleOverrides as any),
+        ...(props.muiStepperProps?.sx || {}),
+        ...(props.sx || {}),
+      }}
+    >
       {props.steps.map((step) => {
         const stepProps: { completed?: boolean } = {}
         const labelProps: {
