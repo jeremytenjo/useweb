@@ -45,15 +45,9 @@ export default function Stepper(defaultProps: StepperProps) {
         } = {}
 
         return (
-          <Step key={step.label} {...stepProps}>
+          <Step data-id='Stepper' key={step.label} {...stepProps}>
             <StepLabel {...labelProps}>
-              <Text
-                text={step.label}
-                tag='p'
-                sx={{
-                  color: 'neutral.100',
-                }}
-              />
+              <Text text={step.label} tag='p' data-id='StepperLabel' />
             </StepLabel>
           </Step>
         )

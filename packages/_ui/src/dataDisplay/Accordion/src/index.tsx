@@ -31,6 +31,7 @@ export default function Accordion(defaultProps: AccordionProps) {
 
   return (
     <MuiAccordion
+      data-id='Accordion'
       {...(props.wrapperProps || {})}
       sx={{
         ...themeStyleOverrides,
