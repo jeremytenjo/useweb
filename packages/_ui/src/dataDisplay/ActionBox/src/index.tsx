@@ -10,15 +10,14 @@ export type ActionBoxProps = {
   headerProps?: SectionHeaderProps
   ['data-id']?: string
   sx?: BoxProps['sx']
-  sectionSx?: BoxProps['sx']
   childrenSx?: BoxProps['sx']
   loading?: boolean
   hideCTAs?: boolean
+  // Action Box CTAs
   ctas?: ActionBoxCtasProps['ctas']
-  ctasSx?: ActionBoxCtasProps['ctasSx']
   title?: ActionBoxCtasProps['title']
   singleCTA?: ActionBoxCtasProps['singleCTA']
-  forceColumnsOnMobile?: ActionBoxCtasProps['forceColumnsOnMobile']
+  actionBoxCtasProps?: ActionBoxCtasProps
 }
 
 export default function ActionBox(defaultProps: ActionBoxProps) {
@@ -69,11 +68,9 @@ export default function ActionBox(defaultProps: ActionBoxProps) {
         <ActionBoxCtas
           title={props.title}
           singleCTA={props.singleCTA}
-          sx={props.sectionSx}
-          ctasSx={props.ctasSx}
           loading={props.loading}
           ctas={props.ctas}
-          forceColumnsOnMobile={props.forceColumnsOnMobile}
+          {...(props.actionBoxCtasProps || {})}
         />
       ) : null}
     </Box>
