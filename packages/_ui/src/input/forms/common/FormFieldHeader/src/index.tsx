@@ -8,6 +8,7 @@ export type FormFieldHeaderProps = {
   sx?: BoxProps['sx']
 
   label?: any
+  labelLeftIcon?: React.ReactNode
   labelRightIcon?: React.ReactNode
   labelSx?: BoxProps['sx']
 
@@ -47,6 +48,7 @@ export default function FormFieldHeader(defaultProps: FormFieldHeaderProps) {
             ...(props.labelSx || {}),
           }}
         >
+          {props.labelLeftIcon || null}
           {props.label}
           {props.labelRightIcon || null}
         </Box>
