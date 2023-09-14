@@ -5,22 +5,22 @@ import NativeSelect, { type NativeSelectProps } from '@mui/material/NativeSelect
 import FormFieldHeader from '@useweb/ui/FormFieldHeader'
 import { useComponentUiTheme } from '@useweb/ui-theme'
 
-export type OptionProps = {
+export type OptionProps<OptionValueSchema = string | number> = {
   label: string
-  value: string | number
+  value: OptionValueSchema
 }
 
-export type SelectProps<FormSchema> = {
+export type SelectProps<FormSchema, OptionValueSchema> = {
   name: keyof FormSchema
   placeholder?: string
-  options?: OptionProps[]
+  options?: OptionProps<OptionValueSchema>[]
   defaultValue?: string | number
   sx?: NativeSelectProps['sx']
   optionSx?: NativeSelectProps['sx']
   onChange?: (props: { event: any; value: any }) => any
   muiSelectProps?: NativeSelectProps
   children?: any
-  controlledValue?: SelectProps<FormSchema>['defaultValue']
+  controlledValue?: SelectProps<FormSchema, OptionValueSchema>['defaultValue']
   label?: ReactElement | string
   labelWrapperSx?: BoxProps['sx']
   hint?: ReactElement | string
@@ -29,8 +29,12 @@ export type SelectProps<FormSchema> = {
   labelRightIcon?: React.ReactNode
 }
 
-export default function Select<FormSchema>(defaultProps: SelectProps<FormSchema>) {
-  const { props, themeStyleOverrides } = useComponentUiTheme<SelectProps<FormSchema>>({
+export default function Select<FormSchema, OptionValueSchema>(
+  defaultProps: SelectProps<FormSchema, OptionValueSchema>,
+) {
+  const { props, themeStyleOverrides } = useComponentUiTheme<
+    SelectProps<FormSchema, OptionValueSchema>
+  >({
     defaultProps,
     componentName: 'Select',
   })
