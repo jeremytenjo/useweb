@@ -82,7 +82,8 @@ export default function Checkbox<FormSchema>(defaultProps: CheckboxProps<FormSch
 
   return (
     <Box
-      data-id={`Checkbox_${name}`}
+      data-id={`Checkbox`}
+      data-field-name={`Checkbox_${name}`}
       sx={{
         display: 'grid',
         width: 'fit-content',
