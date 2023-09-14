@@ -5,6 +5,7 @@ import { useComponentUiTheme } from '@useweb/ui-theme'
 import MuiCheckbox, {
   type CheckboxProps as MuiCheckboxProps,
 } from '@mui/material/Checkbox'
+import type { FormFieldHeaderProps } from '@useweb/ui/FormFieldHeader'
 import FormFieldHeader from '@useweb/ui/FormFieldHeader'
 import FormFieldError from '@useweb/ui/FormFieldError'
 
@@ -23,12 +24,9 @@ export type CheckboxProps<FormSchema> = {
   // https://react-hook-form.com/docs/useform/register#options
   validate?: RegisterOptions['validate']
   label?: ReactElement | string
-  labelWrapperSx?: BoxProps['sx']
-  hint?: ReactElement | string
-  hintSx?: BoxProps['sx']
   forcedErrorMessage?: string
   muiCheckboxProps?: MuiCheckboxProps
-  labelRightIcon?: React.ReactNode
+  formFieldHeaderProps?: FormFieldHeaderProps
 }
 
 /**
@@ -94,13 +92,7 @@ export default function Checkbox<FormSchema>(defaultProps: CheckboxProps<FormSch
         ...(props.sx || {}),
       }}
     >
-      <FormFieldHeader
-        label={props.label}
-        labelRightIcon={props.labelRightIcon}
-        labelSx={props.labelWrapperSx}
-        hint={props.hint}
-        hintSx={props.hintSx}
-      />
+      <FormFieldHeader {...(props.formFieldHeaderProps || {})} />
 
       {/* Checkbox */}
       <div>
