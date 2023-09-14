@@ -18,6 +18,7 @@ const muiComponents = [
   'Rating', 
   'SectionHeader', 
   'Skeleton', 
+  'Stepper', 
   'Table', 
   'TableRow', 
   'Text', 
