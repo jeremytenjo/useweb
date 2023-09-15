@@ -27,6 +27,7 @@ export type CheckboxProps<FormSchema> = {
   forcedErrorMessage?: string
   muiCheckboxProps?: MuiCheckboxProps
   formFieldHeaderProps?: FormFieldHeaderProps
+  placeLabelRight?: boolean
 }
 
 /**
@@ -93,22 +94,45 @@ export default function Checkbox<FormSchema>(defaultProps: CheckboxProps<FormSch
         ...(props.sx || {}),
       }}
     >
-      <FormFieldHeader {...(props.formFieldHeaderProps || {})} label={props.label} />
+      <Box
+        data-id='CheckboxTop'
+        sx={{
+          display: 'grid',
+          width: 'fit-content',
+          ...(props.placeLabelRight
+            ? {
+                gridAutoFlow: 'column',
+                alignItems: 'center',
+                '& [data-id="FormFieldHeader"]': {
+                  mb: 0,
+                },
+              }
+            : {}),
+        }}
+      >
+        {!props.placeLabelRight && (
+          <FormFieldHeader {...(props.formFieldHeaderProps || {})} label={props.label} />
+        )}
 
-      {/* Checkbox */}
-      <div>
-        <MuiCheckbox
-          {...(props.muiCheckboxProps || {})}
-          id={props.id}
-          data-id={`Checkbox_${name}_inner`}
-          className='Checkbox_inner'
-          name={name}
-          checked={Boolean(value)}
-          onChange={handleChange}
-          inputProps={{ 'aria-label': 'controlled' }}
-          disabled={props.disabled}
-        />
-      </div>
+        {/* Checkbox */}
+        <div>
+          <MuiCheckbox
+            {...(props.muiCheckboxProps || {})}
+            id={props.id}
+            data-id={`Checkbox_${name}_inner`}
+            className='Checkbox_inner'
+            name={name}
+            checked={Boolean(value)}
+            onChange={handleChange}
+            inputProps={{ 'aria-label': 'controlled' }}
+            disabled={props.disabled}
+          />
+        </div>
+
+        {props.placeLabelRight && (
+          <FormFieldHeader {...(props.formFieldHeaderProps || {})} label={props.label} />
+        )}
+      </Box>
 
       {/* Error Message */}
       {showError && (

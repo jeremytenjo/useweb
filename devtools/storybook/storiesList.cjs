@@ -12,6 +12,7 @@ module.exports = [
   '../../packages/_ui/src/dataDisplay/List/stories/List.stories.tsx',
   '../../packages/_ui/src/dataDisplay/SectionHeader/stories/SectionHeader.stories.tsx',
   '../../packages/_ui/src/dataDisplay/Skeleton/stories/Skeleton.stories.tsx',
+  '../../packages/_ui/src/dataDisplay/Stepper/stories/Stepper.stories.tsx',
   '../../packages/_ui/src/dataDisplay/TableRow/stories/TableRow.stories.tsx',
   '../../packages/_ui/src/dataDisplay/Tooltip/stories/Tooltip.stories.tsx',
   '../../packages/_ui/src/feedback/Alert/stories/Alert.stories.tsx',

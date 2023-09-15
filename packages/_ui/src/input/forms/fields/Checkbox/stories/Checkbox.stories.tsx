@@ -32,6 +32,21 @@ export const Default = {
   },
 }
 
+export const WithLabel = {
+  ...Default,
+  args: {
+    label: 'Label',
+  },
+}
+
+export const PlaceLabelRight = {
+  ...Default,
+  args: {
+    label: 'Label',
+    placeLabelRight: true,
+  },
+}
+
 // export const Variant = {
 //  ...Default,
 //  args: variantArgs
