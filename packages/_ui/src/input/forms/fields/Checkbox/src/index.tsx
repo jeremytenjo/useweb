@@ -28,6 +28,7 @@ export type CheckboxProps<FormSchema> = {
   muiCheckboxProps?: MuiCheckboxProps
   formFieldHeaderProps?: FormFieldHeaderProps
   placeLabelRight?: boolean
+  horizontal?: boolean
 }
 
 /**
@@ -99,7 +100,7 @@ export default function Checkbox<FormSchema>(defaultProps: CheckboxProps<FormSch
         sx={{
           display: 'grid',
           width: 'fit-content',
-          ...(props.placeLabelRight
+          ...(props.placeLabelRight || props.horizontal
             ? {
                 gridAutoFlow: 'column',
                 alignItems: 'center',
