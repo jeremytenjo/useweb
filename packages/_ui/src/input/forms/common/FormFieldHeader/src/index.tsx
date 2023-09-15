@@ -14,6 +14,8 @@ export type FormFieldHeaderProps = {
 
   hint?: any
   hintSx?: any
+
+  onClick?: () => any
 }
 
 export default function FormFieldHeader(defaultProps: FormFieldHeaderProps) {
@@ -34,6 +36,7 @@ export default function FormFieldHeader(defaultProps: FormFieldHeaderProps) {
         ...(themeStyleOverrides ?? {}),
         ...(props.sx || {}),
       }}
+      onClick={props.onClick}
     >
       {props.label && (
         <Box

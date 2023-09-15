@@ -82,6 +82,10 @@ export default function Checkbox<FormSchema>(defaultProps: CheckboxProps<FormSch
     })
   }
 
+  const onLabelClick = () => {
+    handleChange({ target: { checked: !value } } as any)
+  }
+
   return (
     <Box
       data-id={`Checkbox`}
@@ -90,6 +94,8 @@ export default function Checkbox<FormSchema>(defaultProps: CheckboxProps<FormSch
         display: 'grid',
         width: 'fit-content',
         borderRadius: '6px',
+        cursor: 'pointer',
+        userSelect: 'none',
 
         ...themeStyleOverrides,
         ...(props.sx || {}),
@@ -112,7 +118,11 @@ export default function Checkbox<FormSchema>(defaultProps: CheckboxProps<FormSch
         }}
       >
         {!props.placeLabelRight && (
-          <FormFieldHeader {...(props.formFieldHeaderProps || {})} label={props.label} />
+          <FormFieldHeader
+            {...(props.formFieldHeaderProps || {})}
+            label={props.label}
+            onClick={onLabelClick}
+          />
         )}
 
         {/* Checkbox */}
@@ -131,7 +141,11 @@ export default function Checkbox<FormSchema>(defaultProps: CheckboxProps<FormSch
         </div>
 
         {props.placeLabelRight && (
-          <FormFieldHeader {...(props.formFieldHeaderProps || {})} label={props.label} />
+          <FormFieldHeader
+            {...(props.formFieldHeaderProps || {})}
+            label={props.label}
+            onClick={onLabelClick}
+          />
         )}
       </Box>
 
