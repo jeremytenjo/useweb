@@ -119,10 +119,7 @@ export default function RangeSlider<FormSchema>(
       data-id={`RangeSlider`}
       sx={{
         display: 'grid',
-        width: 'fit-content',
-        borderRadius: '6px',
-        cursor: 'pointer',
-        userSelect: 'none',
+        width: '100%',
 
         ...themeStyleOverrides,
         ...(props.sx || {}),
