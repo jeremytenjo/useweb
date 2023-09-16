@@ -105,6 +105,7 @@ export default function ConfirmationButton<FetcherReturn = any, FnpayloadSchema 
         ctasSx={{
           '& [data-id="CTAS"]': {
             justifyContent: ['space-between', 'end'],
+            width: ['100%', 'fit-content'],
           },
         }}
         ctas={

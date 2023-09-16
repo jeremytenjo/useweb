@@ -12,6 +12,7 @@ import Counter from '../../fields/Counter/src'
 import Checkbox from '../../fields/Checkbox/src'
 import Radio from '../../fields/Radio/src'
 import RatingInput from '../../fields/RatingInput/src'
+import RangeSlider from '../../fields/RangeSlider/src'
 
 export default {
   title: 'Input/Forms/Form',
@@ -46,7 +47,11 @@ const Template = () => {
         // onChange={(props) => console.log(props)}
       >
         <TextField name='test-textfield' label={'Textfield'} />
-        <RatingInput name='test-RatingInput' label={'Rating Input'} />
+        <RangeSlider
+          minName='test-rangeSlider-min'
+          maxName={'test-rangeSlider-max'}
+          label={'Rating Input'}
+        />
         <Radio
           name='test-radio'
           label='Radio'
@@ -77,6 +82,7 @@ const Template = () => {
           label='Select'
           options={options}
         />
+        <RatingInput name='test-RatingInput' label={'Rating Input'} />
         <ChipSelector label='Chip Selector' name='seasons' options={options} />
         <Button type='submit'>Submit</Button>
       </Form>
