@@ -102,6 +102,11 @@ export default function ConfirmationButton<FetcherReturn = any, FnpayloadSchema 
         {...props.dialogProps}
         open={openDialog}
         onClose={closeDialog}
+        ctasSx={{
+          '& [data-id="CTAS"]': {
+            justifyContent: ['space-between', 'end'],
+          },
+        }}
         ctas={
           <>
             <Button
