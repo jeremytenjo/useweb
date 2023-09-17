@@ -257,7 +257,7 @@ const ValuePreview = (props: ValuePreviewProps) => {
 
       <Dialog open={openDialog} onClose={() => setOpenDialog(false)}>
         <Box
-          data-id='ValuePreview_Input'
+          data-id='ValuePreview'
           component={'input'}
           type='number'
           autoFocus
