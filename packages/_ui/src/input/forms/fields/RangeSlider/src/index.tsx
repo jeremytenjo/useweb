@@ -160,7 +160,9 @@ export default function RangeSlider<FormSchema>(
             handleChange(null, [p.value, maxValue])
           }}
         />
-        <Box component={'span'}>-</Box>
+        <Box component={'span'} data-id='RangeSlider_divider'>
+          -
+        </Box>
         <ValuePreview
           minOrMax='max'
           currentMinValue={minValue}
