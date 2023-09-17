@@ -92,7 +92,7 @@ export default function Checkbox<FormSchema>(defaultProps: CheckboxProps<FormSch
       data-field-name={`Checkbox_${name}`}
       sx={{
         display: 'grid',
-        width: 'fit-content',
+        width: '100%',
         borderRadius: '6px',
         cursor: 'pointer',
         userSelect: 'none',
@@ -105,11 +105,13 @@ export default function Checkbox<FormSchema>(defaultProps: CheckboxProps<FormSch
         data-id='CheckboxTop'
         sx={{
           display: 'grid',
-          width: 'fit-content',
+          width: '100%',
+          justifyContent: 'start',
           ...(props.placeLabelRight || props.horizontal
             ? {
                 gridAutoFlow: 'column',
                 alignItems: 'center',
+                gridTemplateColumns: 'auto 1fr',
                 '& [data-id="FormFieldHeader"]': {
                   mb: 0,
                 },
