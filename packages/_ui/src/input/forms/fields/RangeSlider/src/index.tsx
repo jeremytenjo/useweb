@@ -31,7 +31,7 @@ export type RangeSliderProps<FormSchema> = {
   forcedErrorMessage?: string
   muiRangeSliderProps?: MuiRangeSliderProps
   formFieldHeaderProps?: FormFieldHeaderProps
-  type?: ValuePreviewProps['type']
+  labelPrefix?: ValuePreviewProps['labelPrefix']
 }
 
 /**
@@ -153,7 +153,7 @@ export default function RangeSlider<FormSchema>(
           value={minValue}
           currentMinValue={minValue}
           currentMaxValue={maxValue}
-          type={props.type}
+          labelPrefix={props.labelPrefix}
           minValue={props.min}
           maxValue={props.max}
           onChange={(p) => {
@@ -168,7 +168,7 @@ export default function RangeSlider<FormSchema>(
           currentMinValue={minValue}
           currentMaxValue={maxValue}
           value={maxValue}
-          type={props.type}
+          labelPrefix={props.labelPrefix}
           minValue={props.min}
           maxValue={props.max}
           onChange={(p) => {
@@ -207,7 +207,7 @@ export default function RangeSlider<FormSchema>(
 
 type ValuePreviewProps = {
   value: number
-  type: 'currency' | undefined
+  labelPrefix?: string
   onChange: (props: { value: number }) => any
   minValue: number
   maxValue: number
@@ -217,9 +217,8 @@ type ValuePreviewProps = {
 }
 
 const ValuePreview = (props: ValuePreviewProps) => {
-  const type: ValuePreviewProps['type'] = props.type || 'currency'
-  const value =
-    type === 'currency' ? `$${Number(props.value).toLocaleString()}` : props.value
+  const labelPrefix: ValuePreviewProps['labelPrefix'] = props.labelPrefix || ''
+  const value = `${labelPrefix}${Number(props.value).toLocaleString()}`
   const [openDialog, setOpenDialog] = useState(false)
   const [inputValue, setInputValue] = useState('' as any)
 
