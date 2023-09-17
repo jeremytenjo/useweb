@@ -145,6 +145,7 @@ export default function RangeSlider<FormSchema>(
           justifyContent: 'space-between',
           alignItems: 'center',
           gap: 2,
+          mb: 1,
         }}
       >
         <ValuePreview
@@ -218,9 +219,7 @@ const ValuePreview = (props: ValuePreviewProps) => {
   const value =
     type === 'currency' ? `$${Number(props.value).toLocaleString()}` : props.value
   const [openDialog, setOpenDialog] = useState(false)
-  const [inputValue, setInputValue] = useState(
-    props.minOrMax === 'min' ? props.currentMinValue : props.currentMaxValue,
-  )
+  const [inputValue, setInputValue] = useState('' as any)
 
   let disabled =
     props.minOrMax === 'min'
@@ -232,6 +231,7 @@ const ValuePreview = (props: ValuePreviewProps) => {
   const onEnter = () => {
     if (!disabled) {
       props.onChange({ value: inputValue })
+      setInputValue('')
       setOpenDialog(false)
     }
   }
@@ -257,7 +257,7 @@ const ValuePreview = (props: ValuePreviewProps) => {
 
       <Dialog open={openDialog} onClose={() => setOpenDialog(false)}>
         <Box
-          data-id='Input'
+          data-id='ValuePreview_Input'
           component={'input'}
           type='number'
           autoFocus
