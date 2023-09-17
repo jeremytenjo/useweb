@@ -148,7 +148,10 @@ export default function RangeSlider<FormSchema>(
         }}
       >
         <ValuePreview
+          minOrMax='min'
           value={minValue}
+          currentMinValue={minValue}
+          currentMaxValue={maxValue}
           type={props.type}
           minValue={props.min}
           maxValue={props.max}
@@ -158,6 +161,9 @@ export default function RangeSlider<FormSchema>(
         />
         <Box component={'span'}>-</Box>
         <ValuePreview
+          minOrMax='max'
+          currentMinValue={minValue}
+          currentMaxValue={maxValue}
           value={maxValue}
           type={props.type}
           minValue={props.min}
@@ -202,13 +208,33 @@ type ValuePreviewProps = {
   onChange: (props: { value: number }) => any
   minValue: number
   maxValue: number
+  minOrMax: 'min' | 'max'
+  currentMinValue: number
+  currentMaxValue: number
 }
 
 const ValuePreview = (props: ValuePreviewProps) => {
   const type: ValuePreviewProps['type'] = props.type || 'currency'
-  const value = type === 'currency' ? `$${props.value.toLocaleString()}` : props.value
+  const value =
+    type === 'currency' ? `$${Number(props.value).toLocaleString()}` : props.value
   const [openDialog, setOpenDialog] = useState(false)
-  const [inputValue, setInputValue] = useState('')
+  const [inputValue, setInputValue] = useState(
+    props.minOrMax === 'min' ? props.currentMinValue : props.currentMaxValue,
+  )
+
+  let disabled =
+    props.minOrMax === 'min'
+      ? inputValue > props.currentMaxValue
+      : inputValue < props.currentMinValue
+
+  disabled = inputValue < props.minValue || inputValue > props.maxValue
+
+  const onEnter = () => {
+    if (!disabled) {
+      props.onChange({ value: inputValue })
+      setOpenDialog(false)
+    }
+  }
 
   return (
     <>
@@ -236,13 +262,12 @@ const ValuePreview = (props: ValuePreviewProps) => {
           type='number'
           autoFocus
           value={inputValue}
-          onChange={(e) => {
+          onChange={(e: any) => {
             setInputValue(e.target.value)
           }}
           onKeyDown={(e) => {
             if (e.key === 'Enter') {
-              props.onChange({ value: Number(inputValue) })
-              setOpenDialog(false)
+              onEnter()
             }
           }}
           placeholder={String(value)}
@@ -256,16 +281,7 @@ const ValuePreview = (props: ValuePreviewProps) => {
           }}
         />
 
-        <Button
-          name='Set'
-          sx={{}}
-          onClick={() => {
-            props.onChange({
-              value: Number(inputValue),
-            })
-            setOpenDialog(false)
-          }}
-        >
+        <Button name='Set' sx={{}} onClick={onEnter} disabled={disabled}>
           Set
         </Button>
       </Dialog>
