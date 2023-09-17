@@ -152,8 +152,8 @@ export default function RangeSlider<FormSchema>(
           name={minName}
           value={minValue}
           onChange={(e: any) => {
-            const newValue = e?.target?.value || minValue
-            if (newValue < maxValue && !newValue.includes('-')) {
+            const newValue = Number(e?.target?.value) || minValue
+            if (newValue < maxValue) {
               handleChange(e, [newValue, maxValue])
             }
           }}
@@ -165,8 +165,8 @@ export default function RangeSlider<FormSchema>(
           name={maxName}
           value={maxValue}
           onChange={(e: any) => {
-            const newValue = e?.target?.value || maxValue
-            if (newValue > minValue && !newValue.includes('-')) {
+            const newValue = Number(e?.target?.value) || maxValue
+            if (newValue > minValue) {
               handleChange(e, [minValue, newValue])
             }
           }}
