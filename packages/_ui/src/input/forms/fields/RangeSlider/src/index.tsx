@@ -94,15 +94,15 @@ export default function RangeSlider<FormSchema>(
 
   const handleChange = (_: Event, newValue: MuiRangeSliderProps['value']) => {
     props.onChange && props.onChange({ value: newValue })
-    const [minValue, maxValue] = newValue as [number, number]
+    const [newMinValue, newMaxValue] = newValue as [number, number]
 
-    setValue(minName, minValue, {
+    setValue(minName, newMinValue, {
       shouldValidate: true,
       shouldDirty: true,
       shouldTouch: true,
     })
 
-    setValue(maxName, maxValue, {
+    setValue(maxName, newMaxValue, {
       shouldValidate: true,
       shouldDirty: true,
       shouldTouch: true,
@@ -129,7 +129,50 @@ export default function RangeSlider<FormSchema>(
     >
       <FormFieldHeader {...(props.formFieldHeaderProps || {})} label={props.label} />
 
-      {/* RangeSlider */}
+      {/* Inputs */}
+      <Box
+        data-id='Inputs'
+        sx={{
+          display: 'flex',
+          justifyContent: 'space-between',
+          gap: 2,
+          '& input': {
+            outline: 'none',
+            height: '42px',
+            borderRadius: '6px',
+            border: '1px solid',
+            px: '8px',
+          },
+        }}
+      >
+        <Box
+          component={'input'}
+          type='number'
+          name={minName}
+          value={minValue}
+          onChange={(e: any) => {
+            const newValue = e?.target?.value || minValue
+            if (newValue < maxValue && !newValue.includes('-')) {
+              handleChange(e, [newValue, maxValue])
+            }
+          }}
+        />
+        <Box component={'span'}>-</Box>
+        <Box
+          component={'input'}
+          type='number'
+          name={maxName}
+          value={maxValue}
+          onChange={(e: any) => {
+            const newValue = e?.target?.value || maxValue
+            if (newValue > minValue && !newValue.includes('-')) {
+              handleChange(e, [minValue, newValue])
+            }
+          }}
+        />
+      </Box>
+
+      {/* Slider */}
       <MuiRangeSlider
         {...(props.muiRangeSliderProps || {})}
         value={value}
@@ -137,6 +180,7 @@ export default function RangeSlider<FormSchema>(
         disabled={props.disabled}
         valueLabelDisplay='auto'
         disableSwap
+        size='small'
       />
 
       {/* Error Message */}
