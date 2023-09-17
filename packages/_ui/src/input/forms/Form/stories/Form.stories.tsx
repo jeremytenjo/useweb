@@ -52,7 +52,7 @@ const Template = () => {
           maxName={'test-rangeSlider-max'}
           label={'Rating Input'}
           min={1}
-          max={100}
+          max={10000}
         />
         <Radio
           name='test-radio'

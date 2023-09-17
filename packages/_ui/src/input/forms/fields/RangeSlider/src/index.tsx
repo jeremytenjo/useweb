@@ -1,6 +1,7 @@
 import React, { type ReactElement, useMemo } from 'react'
 import Box, { type BoxProps } from '@mui/material/Box'
 import { useFormContext, type RegisterOptions } from 'react-hook-form'
+import Text from '@useweb/ui/Text'
 import { useComponentUiTheme } from '@useweb/ui-theme'
 import MuiRangeSlider, {
   type SliderProps as MuiRangeSliderProps,
@@ -28,11 +29,12 @@ export type RangeSliderProps<FormSchema> = {
   forcedErrorMessage?: string
   muiRangeSliderProps?: MuiRangeSliderProps
   formFieldHeaderProps?: FormFieldHeaderProps
+  type?: ValuePreviewProps['type']
 }
 
 /**
  * @example
- * <RangeSlider minName='minAge' maxName='maxAge' />
+ * <RangeSlider minName='minAge' maxName='maxAge' min={1} max={100} />
  */
 export default function RangeSlider<FormSchema>(
   defaultProps: RangeSliderProps<FormSchema>,
@@ -137,40 +139,11 @@ export default function RangeSlider<FormSchema>(
           justifyContent: 'space-between',
           alignItems: 'center',
           gap: 2,
-          '& input': {
-            outline: 'none',
-            height: '42px',
-            borderRadius: '6px',
-            border: '1px solid',
-            px: '8px',
-          },
         }}
       >
-        <Box
-          component={'input'}
-          type='number'
-          name={minName}
-          value={minValue}
-          onChange={(e: any) => {
-            const newValue = Number(e?.target?.value) || minValue
-            if (newValue < maxValue) {
-              handleChange(e, [newValue, maxValue])
-            }
-          }}
-        />
+        <ValuePreview value={minValue} type={props.type} />
         <Box component={'span'}>-</Box>
-        <Box
-          component={'input'}
-          type='number'
-          name={maxName}
-          value={maxValue}
-          onChange={(e: any) => {
-            const newValue = Number(e?.target?.value) || maxValue
-            if (newValue > minValue) {
-              handleChange(e, [minValue, newValue])
-            }
-          }}
-        />
+        <ValuePreview value={maxValue} type={props.type} />
       </Box>
 
       {/* Slider */}
@@ -182,6 +155,8 @@ export default function RangeSlider<FormSchema>(
         valueLabelDisplay='auto'
         disableSwap
         size='small'
+        min={props.min}
+        max={props.max}
       />
 
       {/* Error Message */}
@@ -195,6 +170,34 @@ export default function RangeSlider<FormSchema>(
           }}
         />
       )}
+    </Box>
+  )
+}
+
+type ValuePreviewProps = {
+  value: number
+  type: 'currency' | undefined
+}
+
+const ValuePreview = (props: ValuePreviewProps) => {
+  const type: ValuePreviewProps['type'] = props.type || 'currency'
+  const value = type === 'currency' ? `$${props.value.toLocaleString()}` : props.value
+
+  return (
+    <Box
+      data-id='ValuePreview'
+      sx={{
+        height: '42px',
+        borderRadius: '6px',
+        border: '1px solid',
+        px: '8px',
+        display: 'flex',
+        alignItems: 'center',
+        width: '100%',
+        cursor: 'pointer',
+      }}
+    >
+      <Text text={value} tag='p' sx={{}} />
     </Box>
   )
 }
