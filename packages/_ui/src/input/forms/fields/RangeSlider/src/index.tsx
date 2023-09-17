@@ -125,6 +125,10 @@ export default function RangeSlider<FormSchema>(
         display: 'grid',
         width: '100%',
 
+        '& .MuiSlider-thumb:is(:hover, .Mui-active)': {
+          display: 'none',
+        },
+
         ...themeStyleOverrides,
         ...(props.sx || {}),
       }}
