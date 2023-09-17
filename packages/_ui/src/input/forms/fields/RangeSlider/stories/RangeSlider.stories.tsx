@@ -7,6 +7,8 @@ import RangeSlider, { type RangeSliderProps } from '../src/index'
 const defaultArgs: RangeSliderProps<any> = {
   minName: 'min',
   maxName: 'max',
+  min: 1,
+  max: 100,
 }
 
 export default {

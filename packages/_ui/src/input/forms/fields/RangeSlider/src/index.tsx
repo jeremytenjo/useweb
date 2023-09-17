@@ -12,6 +12,8 @@ import FormFieldError from '@useweb/ui/FormFieldError'
 export type RangeSliderProps<FormSchema> = {
   minName: keyof FormSchema
   maxName: keyof FormSchema
+  min: number
+  max: number
   sx?: BoxProps['sx']
   hideErrorMessage?: boolean
   innerSx?: BoxProps['sx']
@@ -61,7 +63,7 @@ export default function RangeSlider<FormSchema>(
         }
       : {}),
   })
-  const minValue: number = watch(minName) || 0
+  const minValue: number = watch(minName) || props.min
   const minError = errors[minName]
   const minErrorMessage = !minError?.message
     ? props.forcedErrorMessage
@@ -81,7 +83,7 @@ export default function RangeSlider<FormSchema>(
         }
       : {}),
   })
-  const maxValue: number = watch(maxName) || 100
+  const maxValue: number = watch(maxName) || props.max
   const maxError = errors[maxName]
 
   const maxErrorMessage = !maxError?.message
@@ -90,7 +92,7 @@ export default function RangeSlider<FormSchema>(
     ? String(maxError?.message).replace(/"/g, '')
     : JSON.stringify(maxError?.message).replace(/"/g, '')
 
-  const handleChange = (event: Event, newValue: MuiRangeSliderProps['value']) => {
+  const handleChange = (_: Event, newValue: MuiRangeSliderProps['value']) => {
     props.onChange && props.onChange({ value: newValue })
     const [minValue, maxValue] = newValue as [number, number]
 
