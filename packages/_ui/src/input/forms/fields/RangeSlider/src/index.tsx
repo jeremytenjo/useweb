@@ -135,6 +135,7 @@ export default function RangeSlider<FormSchema>(
         sx={{
           display: 'flex',
           justifyContent: 'space-between',
+          alignItems: 'center',
           gap: 2,
           '& input': {
             outline: 'none',
