@@ -103,6 +103,7 @@ export default function Checkbox<FormSchema>(defaultProps: CheckboxProps<FormSch
     >
       <Box
         data-id='CheckboxTop'
+        onClick={onLabelClick}
         sx={{
           display: 'grid',
           width: '100%',
@@ -120,11 +121,7 @@ export default function Checkbox<FormSchema>(defaultProps: CheckboxProps<FormSch
         }}
       >
         {!props.placeLabelRight && (
-          <FormFieldHeader
-            {...(props.formFieldHeaderProps || {})}
-            label={props.label}
-            onClick={onLabelClick}
-          />
+          <FormFieldHeader {...(props.formFieldHeaderProps || {})} label={props.label} />
         )}
 
         {/* Checkbox */}
@@ -143,11 +140,7 @@ export default function Checkbox<FormSchema>(defaultProps: CheckboxProps<FormSch
         </div>
 
         {props.placeLabelRight && (
-          <FormFieldHeader
-            {...(props.formFieldHeaderProps || {})}
-            label={props.label}
-            onClick={onLabelClick}
-          />
+          <FormFieldHeader {...(props.formFieldHeaderProps || {})} label={props.label} />
         )}
       </Box>
 
