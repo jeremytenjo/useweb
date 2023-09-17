@@ -1,7 +1,9 @@
-import React, { type ReactElement, useMemo } from 'react'
+import React, { type ReactElement, useMemo, useState } from 'react'
 import Box, { type BoxProps } from '@mui/material/Box'
 import { useFormContext, type RegisterOptions } from 'react-hook-form'
 import Text from '@useweb/ui/Text'
+import Dialog from '@useweb/ui/Dialog'
+import Button from '@useweb/ui/Button'
 import { useComponentUiTheme } from '@useweb/ui-theme'
 import MuiRangeSlider, {
   type SliderProps as MuiRangeSliderProps,
@@ -94,7 +96,7 @@ export default function RangeSlider<FormSchema>(
     ? String(maxError?.message).replace(/"/g, '')
     : JSON.stringify(maxError?.message).replace(/"/g, '')
 
-  const handleChange = (_: Event, newValue: MuiRangeSliderProps['value']) => {
+  const handleChange = (_: any, newValue: MuiRangeSliderProps['value']) => {
     props.onChange && props.onChange({ value: newValue })
     const [newMinValue, newMaxValue] = newValue as [number, number]
 
@@ -145,9 +147,25 @@ export default function RangeSlider<FormSchema>(
           gap: 2,
         }}
       >
-        <ValuePreview value={minValue} type={props.type} />
+        <ValuePreview
+          value={minValue}
+          type={props.type}
+          minValue={props.min}
+          maxValue={props.max}
+          onChange={(p) => {
+            handleChange(null, [p.value, maxValue])
+          }}
+        />
         <Box component={'span'}>-</Box>
-        <ValuePreview value={maxValue} type={props.type} />
+        <ValuePreview
+          value={maxValue}
+          type={props.type}
+          minValue={props.min}
+          maxValue={props.max}
+          onChange={(p) => {
+            handleChange(null, [minValue, p.value])
+          }}
+        />
       </Box>
 
       {/* Slider */}
@@ -181,27 +199,76 @@ export default function RangeSlider<FormSchema>(
 type ValuePreviewProps = {
   value: number
   type: 'currency' | undefined
+  onChange: (props: { value: number }) => any
+  minValue: number
+  maxValue: number
 }
 
 const ValuePreview = (props: ValuePreviewProps) => {
   const type: ValuePreviewProps['type'] = props.type || 'currency'
   const value = type === 'currency' ? `$${props.value.toLocaleString()}` : props.value
+  const [openDialog, setOpenDialog] = useState(false)
+  const [inputValue, setInputValue] = useState('')
 
   return (
-    <Box
-      data-id='ValuePreview'
-      sx={{
-        height: '42px',
-        borderRadius: '6px',
-        border: '1px solid',
-        px: '8px',
-        display: 'flex',
-        alignItems: 'center',
-        width: '100%',
-        cursor: 'pointer',
-      }}
-    >
-      <Text text={value} tag='p' sx={{}} />
-    </Box>
+    <>
+      <Box
+        data-id='ValuePreview'
+        onClick={() => setOpenDialog(true)}
+        sx={{
+          height: '42px',
+          borderRadius: '6px',
+          border: '1px solid',
+          px: '8px',
+          display: 'flex',
+          alignItems: 'center',
+          width: '100%',
+          cursor: 'pointer',
+        }}
+      >
+        <Text text={value} tag='p' sx={{}} />
+      </Box>
+
+      <Dialog open={openDialog} onClose={() => setOpenDialog(false)}>
+        <Box
+          data-id='Input'
+          component={'input'}
+          type='number'
+          autoFocus
+          value={inputValue}
+          onChange={(e) => {
+            setInputValue(e.target.value)
+          }}
+          onKeyDown={(e) => {
+            if (e.key === 'Enter') {
+              props.onChange({ value: Number(inputValue) })
+              setOpenDialog(false)
+            }
+          }}
+          placeholder={String(value)}
+          sx={{
+            height: '42px',
+            borderRadius: '6px',
+            border: '1px solid',
+            px: '8px',
+            mb: 2,
+            width: '100%',
+          }}
+        />
+
+        <Button
+          name='Set'
+          sx={{}}
+          onClick={() => {
+            props.onChange({
+              value: Number(inputValue),
+            })
+            setOpenDialog(false)
+          }}
+        >
+          Set
+        </Button>
+      </Dialog>
+    </>
   )
 }
