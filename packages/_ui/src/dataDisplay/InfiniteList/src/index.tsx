@@ -83,6 +83,10 @@ export default function InfiniteList<DataSchema>(
           margin: 0,
           gap: 2,
 
+          '& li': {
+            display: 'contents',
+          },
+
           ...(props.listSx || {}),
         }}
       >
