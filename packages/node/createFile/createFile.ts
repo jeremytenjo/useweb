@@ -20,17 +20,20 @@ type Options = {
   noTimestamp?: boolean
 }
 
-export default function createFile(
+export default async function createFile(
   filePath: string,
   fileContent: string,
   options?: Options,
 ) {
   const formateed = options?.nojs
     ? fileContent
-    : prettier.format(options?.noTimestamp ? fileContent : addTimestamp(fileContent), {
-        ...prettierConfig,
-        parser: 'babel',
-      })
+    : await prettier.format(
+        options?.noTimestamp ? fileContent : addTimestamp(fileContent),
+        {
+          ...(prettierConfig as any),
+          parser: 'babel',
+        },
+      )
 
   fs.outputFileSync(filePath, formateed, (err) => {
     if (err) throw err
