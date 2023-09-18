@@ -151,6 +151,7 @@ export default function RangeSlider<FormSchema>(
         <ValuePreview
           minOrMax='min'
           value={minValue}
+          label={props.label}
           currentMinValue={minValue}
           currentMaxValue={maxValue}
           labelPrefix={props.labelPrefix}
@@ -167,6 +168,7 @@ export default function RangeSlider<FormSchema>(
           minOrMax='max'
           currentMinValue={minValue}
           currentMaxValue={maxValue}
+          label={props.label}
           value={maxValue}
           labelPrefix={props.labelPrefix}
           minValue={props.min}
@@ -206,6 +208,7 @@ export default function RangeSlider<FormSchema>(
 }
 
 type ValuePreviewProps = {
+  label: RangeSliderProps<any>['label']
   value: number
   labelPrefix?: string
   onChange: (props: { value: number }) => any
@@ -257,6 +260,19 @@ const ValuePreview = (props: ValuePreviewProps) => {
       </Box>
 
       <Dialog open={openDialog} onClose={() => setOpenDialog(false)}>
+        {typeof props.label === 'string' ? (
+          <Text
+            text={`${props.minOrMax} ${props.label}`}
+            tag='p'
+            sx={{
+              textTransform: 'capitalize',
+              mb: 2,
+            }}
+          />
+        ) : (
+          props.label
+        )}
+
         <Box
           data-id='ValuePreview'
           component={'input'}
