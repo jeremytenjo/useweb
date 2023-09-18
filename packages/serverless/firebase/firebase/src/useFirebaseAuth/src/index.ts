@@ -46,7 +46,12 @@ const wasUserSignedInKey = 'wasUserSignedIn'
 
 export const vanillaAuthStore = useAuthStore<any>
 
-export type UseFirebaseAuthProps<UserSchema, SignInFetcherProps, SignUpFetcherProps, OnSignUpProps = any> = {
+export type UseFirebaseAuthProps<
+  UserSchema,
+  SignInFetcherProps,
+  SignUpFetcherProps,
+  OnSignUpProps = any,
+> = {
   auth: AuthInterface
   // sign in
   signInFetcher: (props: SignInFetcherProps) => void | Promise<void>
@@ -58,7 +63,7 @@ export type UseFirebaseAuthProps<UserSchema, SignInFetcherProps, SignUpFetcherPr
   onSignUp?: (props: OnSignUpProps) => any
   onSignUpLoading?: (props: { loading: boolean }) => any
   onSignUpError?: (props: { error: any }) => any
-  
+  // other
   onUserNotInFirestore: (props: { authUser: User }) => any
   onSignOut?: () => any
 }
@@ -72,7 +77,7 @@ export default function useFirebaseAuth<
   UserSchema,
   SignInFetcherProps,
   SignUpFetcherProps,
-  OnSignUpProps = any
+  OnSignUpProps = any,
 >({
   auth,
 
@@ -88,7 +93,12 @@ export default function useFirebaseAuth<
 
   onUserNotInFirestore,
   onSignOut = () => null,
-}: UseFirebaseAuthProps<UserSchema, SignInFetcherProps, SignUpFetcherProps, OnSignUpProps>) {
+}: UseFirebaseAuthProps<
+  UserSchema,
+  SignInFetcherProps,
+  SignUpFetcherProps,
+  OnSignUpProps
+>) {
   const authStore = useAuthStore()
 
   useEffect(() => {
@@ -288,9 +298,7 @@ export async function addUserToFirestore<UserSchema>(
   const { id } = props.userData as any
 
   if (!id) {
-    throw new Error(
-      'addUserToFirestore missing id',
-    )
+    throw new Error('addUserToFirestore missing id')
   }
 
   await setDoc(doc(db, 'users', id), props.userData as any)
@@ -327,11 +335,11 @@ export type UseUserProps<UserSchema = any> = {
 }
 
 // cached users
-export function useUsers<UserSchema extends {
-  id: string
-}>(
-  props: UseUserProps<UserSchema> = {},
-) {
+export function useUsers<
+  UserSchema extends {
+    id: string
+  },
+>(props: UseUserProps<UserSchema> = {}) {
   // hook
   const users = useData<UserSchema>({
     id: Boolean(props?.id) ? `users/${props?.id}` : undefined,
