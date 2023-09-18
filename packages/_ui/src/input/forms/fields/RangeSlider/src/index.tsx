@@ -185,13 +185,13 @@ export default function RangeSlider<FormSchema>(
 
       {/* Slider */}
       <MuiRangeSlider
+        valueLabelDisplay='off'
+        size='small'
         {...(props.muiRangeSliderProps || {})}
         value={value}
         onChange={handleChange}
         disabled={props.disabled}
-        valueLabelDisplay='auto'
         disableSwap
-        size='small'
         min={props.min}
         max={props.max}
       />
