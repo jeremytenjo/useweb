@@ -128,7 +128,7 @@ export default function RangeSlider<FormSchema>(
         width: '100%',
         '& .MuiSlider-root': {
           m: 'auto',
-          width: '99%',
+          width: '95%',
         },
 
         '& .MuiSlider-thumb:is(:hover, .Mui-active)': {
