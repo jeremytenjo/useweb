@@ -126,9 +126,13 @@ export default function RangeSlider<FormSchema>(
       sx={{
         display: 'grid',
         width: '100%',
+        '& .MuiSlider-root': {
+          m: 'auto',
+          width: '99%',
+        },
 
         '& .MuiSlider-thumb:is(:hover, .Mui-active)': {
-          display: 'none',
+          boxShadow: 'none',
         },
 
         ...themeStyleOverrides,
