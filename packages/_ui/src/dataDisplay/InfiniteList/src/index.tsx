@@ -1,4 +1,4 @@
-import React, { Fragment } from 'react'
+import React from 'react'
 import Box from '@useweb/ui/Box'
 import type { InfiniteListFetcherProps as UseInfiniteListFetcherProps } from '@useweb/use-infinite-list'
 import useInfiniteList from '@useweb/use-infinite-list'
@@ -82,7 +82,6 @@ export default function InfiniteList<DataSchema>(
           padding: 0,
           margin: 0,
           gap: 2,
-          gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))',
 
           ...(props.listSx || {}),
         }}
