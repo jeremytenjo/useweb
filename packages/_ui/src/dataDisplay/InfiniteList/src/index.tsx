@@ -102,7 +102,6 @@ export default function InfiniteList<DataSchema>(
           message={'Error loading. Please refresh the page.'}
           sx={{
             borderRadius: '0 0 6px 6px',
-            mt: 2,
           }}
         />
       )}
