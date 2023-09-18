@@ -1,0 +1,140 @@
+import React, { Fragment } from 'react'
+import Box from '@useweb/ui/Box'
+import type { InfiniteListFetcherProps as UseInfiniteListFetcherProps } from '@useweb/use-infinite-list'
+import useInfiniteList from '@useweb/use-infinite-list'
+import ErrorMessage from '@useweb/ui/ErrorMessage'
+import type { EmptyMessageProps } from '@useweb/ui/EmptyMessage'
+import EmptyMessage from '@useweb/ui/EmptyMessage'
+import type { ButtonProps } from '@useweb/ui/Button'
+import Button from '@useweb/ui/Button'
+import { useComponentUiTheme } from '@useweb/ui-theme'
+
+export type InfiniteListFetcherProps = {
+  totalSize: UseInfiniteListFetcherProps<any, any>['totalSize']
+  latestCursor: UseInfiniteListFetcherProps<any, any>['latestCursor']
+}
+
+export type InfiniteListFetcherReturn<DataSchema> = {
+  data: DataSchema[]
+  nextCursor: UseInfiniteListFetcherProps<any, any>['latestCursor']
+  totalSize: UseInfiniteListFetcherProps<any, any>['totalSize']
+}
+
+export type InfiniteListProps<DataSchema> = {
+  dataId: string | undefined
+  fetcher: (
+    props: InfiniteListFetcherProps,
+  ) => Promise<InfiniteListFetcherReturn<DataSchema>>
+  emptyMessageProps: EmptyMessageProps
+  loading: boolean
+  loadingComponent: React.ReactNode
+  loadingItemsLength?: number
+  loadingButtonProps?: Partial<ButtonProps>
+  list: (props: { dataListFn: ReturnType<typeof useInfiniteList<DataSchema>> }) => any
+  onGetError: (props: { error: any }) => any
+}
+
+export default function InfiniteList<DataSchema>(
+  defaultProps: InfiniteListProps<DataSchema>,
+) {
+  const { props, themeStyleOverrides } = useComponentUiTheme<
+    InfiniteListProps<DataSchema>
+  >({
+    defaultProps,
+    componentName: 'InfiniteList',
+  })
+
+  const dataList = useInfiniteList<DataSchema>({
+    id: props.dataId,
+    fetcher: props.fetcher,
+    onGetError({ error }) {
+      props.onGetError({
+        error,
+      })
+    },
+  })
+  const arrayfrom = Array.from({ length: props.loadingItemsLength || 10 }).map(
+    (_, id) => ({
+      id: id.toString(),
+    }),
+  )
+  const showError = dataList.error
+  const showEmpty = dataList.dataIsEmpty && !showError
+  const loading = props.loading || dataList.loading
+
+  return (
+    <Box
+      data-id='InfiniteList'
+      sx={{
+        display: 'grid',
+        gap: 2,
+        ...(themeStyleOverrides ?? {}),
+      }}
+    >
+      {/* Data */}
+      <Box
+        data-id='InfiniteList_Data'
+        sx={{
+          display: 'grid',
+          borderRadius: '6px',
+          overflowX: 'auto',
+        }}
+      >
+        {!dataList.loading &&
+          !showError &&
+          !dataList.dataIsEmpty &&
+          props.list({
+            dataListFn: dataList,
+          })}
+
+        {/* Loading */}
+        {loading &&
+          arrayfrom.map((_, id) => (
+            <Fragment key={id}>{props.loadingComponent}</Fragment>
+          ))}
+      </Box>
+
+      {/* Error */}
+      {showError && (
+        <ErrorMessage
+          error={dataList.error}
+          message={'Error loading. Please refresh the page.'}
+          sx={{
+            borderRadius: '0 0 6px 6px',
+            mt: 2,
+          }}
+        />
+      )}
+
+      {/* Empty */}
+      {showEmpty && (
+        <Box
+          data-id='Empty'
+          sx={{
+            width: '100%',
+            display: 'flex',
+            justifyContent: 'center',
+            alignItems: 'center',
+          }}
+        >
+          <Box data-id='Inner' sx={{}}>
+            <EmptyMessage {...props.emptyMessageProps} />
+          </Box>
+        </Box>
+      )}
+
+      {/* Pagination */}
+      {dataList.hasMoreData && (
+        <Button
+          name='LoadMore'
+          onClick={dataList.getMoreData}
+          loading={dataList.loadingMore}
+          sx={{ mt: 2 }}
+          {...(props.loadingButtonProps ?? {})}
+        >
+          Load More
+        </Button>
+      )}
+    </Box>
+  )
+}

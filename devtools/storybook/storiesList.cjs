@@ -8,6 +8,7 @@ module.exports = [
   '../../packages/_ui/src/dataDisplay/ActionBox/stories/ActionBox.stories.tsx',
   '../../packages/_ui/src/dataDisplay/Carousel/stories/Carousel.stories.tsx',
   '../../packages/_ui/src/dataDisplay/ChipSelector/stories/ChipSelector.stories.tsx',
+  '../../packages/_ui/src/dataDisplay/InfiniteList/stories/InfiniteList.stories.tsx',
   '../../packages/_ui/src/dataDisplay/InfiniteTable/stories/InfiniteTable.stories.tsx',
   '../../packages/_ui/src/dataDisplay/List/stories/List.stories.tsx',
   '../../packages/_ui/src/dataDisplay/SectionHeader/stories/SectionHeader.stories.tsx',

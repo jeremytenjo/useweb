@@ -13,6 +13,7 @@ const muiComponents = [
   'EmptyMessage', 
   'ErrorMessage', 
   'Image', 
+  'InfiniteList', 
   'InfiniteTable', 
   'List', 
   'Rating', 
