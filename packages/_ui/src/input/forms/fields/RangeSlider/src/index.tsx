@@ -261,12 +261,10 @@ const ValuePreview = (props: ValuePreviewProps) => {
 
       <Dialog open={openDialog} onClose={() => setOpenDialog(false)}>
         {typeof props.label === 'string' ? (
-          <Text
-            text={`${props.minOrMax} ${props.label}`}
-            tag='p'
+          <FormFieldHeader
+            label={`${props.minOrMax} ${props.label}`}
             sx={{
               textTransform: 'capitalize',
-              mb: 2,
             }}
           />
         ) : (
