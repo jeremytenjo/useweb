@@ -81,6 +81,8 @@ export default function InfiniteList<DataSchema>(
           listStyle: 'none',
           padding: 0,
           margin: 0,
+          gap: 2,
+          gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))',
 
           ...(props.listSx || {}),
         }}
