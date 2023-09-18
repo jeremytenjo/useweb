@@ -25,13 +25,15 @@ export type InfiniteListProps<DataSchema> = {
   fetcher: (
     props: InfiniteListFetcherProps,
   ) => Promise<InfiniteListFetcherReturn<DataSchema>>
-  emptyMessageProps: EmptyMessageProps
+  itemComponent: (props: { data: DataSchema }) => any
+  sx?: ButtonProps['sx']
+  listSx?: ButtonProps['sx']
   loading: boolean
   loadingComponent: React.ReactNode
   loadingItemsLength?: number
   loadingButtonProps?: Partial<ButtonProps>
-  list: (props: { dataListFn: ReturnType<typeof useInfiniteList<DataSchema>> }) => any
   onGetError: (props: { error: any }) => any
+  emptyMessageProps: EmptyMessageProps
 }
 
 export default function InfiniteList<DataSchema>(
@@ -66,9 +68,8 @@ export default function InfiniteList<DataSchema>(
     <Box
       data-id='InfiniteList'
       sx={{
-        display: 'grid',
-        gap: 2,
         ...(themeStyleOverrides ?? {}),
+        ...(props.sx || {}),
       }}
     >
       {/* Data */}
@@ -76,16 +77,15 @@ export default function InfiniteList<DataSchema>(
         data-id='InfiniteList_Data'
         sx={{
           display: 'grid',
-          borderRadius: '6px',
-          overflowX: 'auto',
+          ...(props.listSx || {}),
         }}
       >
         {!dataList.loading &&
           !showError &&
           !dataList.dataIsEmpty &&
-          props.list({
-            dataListFn: dataList,
-          })}
+          dataList.data.map((data, id) => (
+            <Fragment key={id}>{props.itemComponent({ data })}</Fragment>
+          ))}
 
         {/* Loading */}
         {loading &&
@@ -97,6 +97,7 @@ export default function InfiniteList<DataSchema>(
       {/* Error */}
       {showError && (
         <ErrorMessage
+          data-id='InfiniteList_Error'
           error={dataList.error}
           message={'Error loading. Please refresh the page.'}
           sx={{
@@ -109,7 +110,7 @@ export default function InfiniteList<DataSchema>(
       {/* Empty */}
       {showEmpty && (
         <Box
-          data-id='Empty'
+          data-id='InfiniteList_Empty'
           sx={{
             width: '100%',
             display: 'flex',

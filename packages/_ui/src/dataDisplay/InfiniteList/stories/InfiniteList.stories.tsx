@@ -4,7 +4,9 @@ import React from 'react'
 
 import InfiniteList, { type InfiniteListProps } from '../src'
 
-const defaultArgs: InfiniteListProps<any> = {
+const defaultArgs: InfiniteListProps<{
+  label: string
+}> = {
   dataId: 'InfiniteList',
   emptyMessageProps: {
     title: 'No active items',
@@ -13,7 +15,40 @@ const defaultArgs: InfiniteListProps<any> = {
 
   async fetcher() {
     return {
-      data: [],
+      data: [
+        {
+          id: Math.random(),
+          label: 'hello',
+        },
+        {
+          id: Math.random(),
+          label: 'hello',
+        },
+        {
+          id: Math.random(),
+          label: 'hello',
+        },
+        {
+          id: Math.random(),
+          label: 'hello',
+        },
+        {
+          id: Math.random(),
+          label: 'hello',
+        },
+        {
+          id: Math.random(),
+          label: 'hello',
+        },
+        {
+          id: Math.random(),
+          label: 'hello',
+        },
+        {
+          id: Math.random(),
+          label: 'hello',
+        },
+      ],
       nextCursor: undefined,
       totalSize: 0,
     }
@@ -22,8 +57,8 @@ const defaultArgs: InfiniteListProps<any> = {
   onGetError: ({ error }) => {
     console.log('error', error)
   },
-  list() {
-    return <div>list</div>
+  itemComponent({ data }) {
+    return <div>{data.label}</div>
   },
 }
 
