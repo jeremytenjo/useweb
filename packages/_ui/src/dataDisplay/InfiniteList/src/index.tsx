@@ -75,8 +75,13 @@ export default function InfiniteList<DataSchema>(
       {/* Data */}
       <Box
         data-id='InfiniteList_Data'
+        component='ul'
         sx={{
           display: 'grid',
+          listStyle: 'none',
+          padding: 0,
+          margin: 0,
+
           ...(props.listSx || {}),
         }}
       >
@@ -84,14 +89,11 @@ export default function InfiniteList<DataSchema>(
           !showError &&
           !dataList.dataIsEmpty &&
           dataList.data.map((data, id) => (
-            <Fragment key={id}>{props.itemComponent({ data })}</Fragment>
+            <li key={id}>{props.itemComponent({ data })}</li>
           ))}
 
         {/* Loading */}
-        {loading &&
-          arrayfrom.map((_, id) => (
-            <Fragment key={id}>{props.loadingComponent}</Fragment>
-          ))}
+        {loading && arrayfrom.map((_, id) => <li key={id}>{props.loadingComponent}</li>)}
       </Box>
 
       {/* Error */}
