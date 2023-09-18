@@ -120,7 +120,7 @@
     "husky": "8.0.1",
     "modify-json-file": "1.2.2",
     "npm-check-updates": "16.6.2",
-    "prettier": "2.6.2",
+    "prettier": "3.0.3",
     "react-json-view": "1.21.3",
     "storybook": "7.4.2",
     "ts-node": "10.8.1",

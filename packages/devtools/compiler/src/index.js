@@ -10,8 +10,9 @@
   const removeBuildFolder = require('./handlers/removeBuildFolder')
 
   const packageDir = args.packageDir || process.cwd()
-  const packageJson = require(args.packageJsonPath ||
-    path.join(packageDir, 'package.json'))
+  const packageJson = require(
+    args.packageJsonPath || path.join(packageDir, 'package.json'),
+  )
 
   const outputBuildFolder = args.dontOutputInBuildFolder ? '' : 'build'
   const payload = { packageJson }

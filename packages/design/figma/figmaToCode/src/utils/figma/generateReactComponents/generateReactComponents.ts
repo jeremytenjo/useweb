@@ -257,10 +257,10 @@ const createComponentFile = async (props: GeneratePageProps) => {
       return (
        ${UsewebComponentWrapper.childrenSiblings ? '<>' : ''}
         <${componentDeclaration} ${
-      !UsewebComponentWrapper.resetProps
-        ? `data-id='${componentNameUpper}' sx={${sx.string}}`
-        : ''
-    } ${UsewebComponentWrapper.componentProps}>
+          !UsewebComponentWrapper.resetProps
+            ? `data-id='${componentNameUpper}' sx={${sx.string}}`
+            : ''
+        } ${UsewebComponentWrapper.componentProps}>
           {children}
         </${componentDeclaration}>
         ${UsewebComponentWrapper.childrenSiblings}

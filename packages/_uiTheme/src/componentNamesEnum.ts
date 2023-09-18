@@ -68,4 +68,4 @@ const muiComponents = [
 export { muiComponents }
 
 // https://steveholgado.com/typescript-types-from-arrays/
-export type ComponentNamesEnum = typeof muiComponents[number]
+export type ComponentNamesEnum = (typeof muiComponents)[number]

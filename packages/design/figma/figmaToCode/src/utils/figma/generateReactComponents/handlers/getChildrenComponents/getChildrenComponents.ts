@@ -186,8 +186,8 @@ export default async function getChildrenComponents(props: GetChildrenComponents
 
           comp += `
   ${wrapperComponent.openTag}<Text text={${'`'}${textContent}${'`'}} sx={${
-            childStyles.string
-          }} />${wrapperComponent.closeTag}\n`
+    childStyles.string
+  }} />${wrapperComponent.closeTag}\n`
         }
 
         // Shapes
@@ -213,12 +213,12 @@ export default async function getChildrenComponents(props: GetChildrenComponents
         '& img': ${childStyles.string}
       }}> 
       <Image src={'${imageUrl}'}  width={${childStyles?.raw?.width?.replace(
-              /(px|%)/,
-              '',
-            )}} height={${childStyles?.raw?.height?.replace(
-              /(px|%)/,
-              '',
-            )}} alt='${uniqueName}' />
+        /(px|%)/,
+        '',
+      )}} height={${childStyles?.raw?.height?.replace(
+        /(px|%)/,
+        '',
+      )}} alt='${uniqueName}' />
     </Box>\n
   
     `

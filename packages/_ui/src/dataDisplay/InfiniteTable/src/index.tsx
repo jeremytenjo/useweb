@@ -37,8 +37,12 @@ export type InfiniteTableProps<DataSchema> = {
   onGetError: (props: { error: any }) => any
 }
 
-export default function InfiniteTable<DataSchema>(defaultProps: InfiniteTableProps<DataSchema>) {
-  const { props, themeStyleOverrides } = useComponentUiTheme<InfiniteTableProps<DataSchema>>({
+export default function InfiniteTable<DataSchema>(
+  defaultProps: InfiniteTableProps<DataSchema>,
+) {
+  const { props, themeStyleOverrides } = useComponentUiTheme<
+    InfiniteTableProps<DataSchema>
+  >({
     defaultProps,
     componentName: 'InfiniteTable',
   })
