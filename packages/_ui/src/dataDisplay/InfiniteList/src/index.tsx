@@ -1,6 +1,9 @@
 import React from 'react'
 import Box from '@useweb/ui/Box'
-import type { InfiniteListFetcherProps as UseInfiniteListFetcherProps } from '@useweb/use-infinite-list'
+import type {
+  InfiniteListFetcherProps as UseInfiniteListFetcherProps,
+  UseInfiniteListProps,
+} from '@useweb/use-infinite-list'
 import useInfiniteList from '@useweb/use-infinite-list'
 import ErrorMessage from '@useweb/ui/ErrorMessage'
 import type { EmptyMessageProps } from '@useweb/ui/EmptyMessage'
@@ -34,6 +37,7 @@ export type InfiniteListProps<DataSchema> = {
   loadingButtonProps?: Partial<ButtonProps>
   onGetError: (props: { error: any }) => any
   emptyMessageProps: EmptyMessageProps
+  useInfiniteListProps?: UseInfiniteListProps<DataSchema>
 }
 
 export default function InfiniteList<DataSchema>(
@@ -54,6 +58,7 @@ export default function InfiniteList<DataSchema>(
         error,
       })
     },
+    ...(props.useInfiniteListProps ?? {}),
   })
   const arrayfrom = Array.from({ length: props.loadingItemsLength || 10 }).map(
     (_, id) => ({
