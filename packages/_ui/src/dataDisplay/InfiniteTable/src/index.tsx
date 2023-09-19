@@ -1,6 +1,9 @@
 import React from 'react'
 import Box from '@useweb/ui/Box'
-import type { InfiniteListFetcherProps } from '@useweb/use-infinite-list'
+import type {
+  InfiniteListFetcherProps,
+  UseInfiniteListProps,
+} from '@useweb/use-infinite-list'
 import useInfiniteList from '@useweb/use-infinite-list'
 import TableRow, { TableRowSkeletons, type TableRowProps } from '@useweb/ui/TableRow'
 import ErrorMessage from '@useweb/ui/ErrorMessage'
@@ -35,6 +38,7 @@ export type InfiniteTableProps<DataSchema> = {
   loading: boolean
   list: (props: { dataListFn: ReturnType<typeof useInfiniteList<DataSchema>> }) => any
   onGetError: (props: { error: any }) => any
+  useInfiniteListProps?: UseInfiniteListProps<DataSchema>
 }
 
 export default function InfiniteTable<DataSchema>(
@@ -55,6 +59,7 @@ export default function InfiniteTable<DataSchema>(
         error,
       })
     },
+    ...(props.useInfiniteListProps ?? {}),
   })
 
   const showError = dataList.error
