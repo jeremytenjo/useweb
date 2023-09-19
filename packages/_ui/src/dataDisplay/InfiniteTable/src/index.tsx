@@ -38,7 +38,7 @@ export type InfiniteTableProps<DataSchema> = {
   loading: boolean
   list: (props: { dataListFn: ReturnType<typeof useInfiniteList<DataSchema>> }) => any
   onGetError: (props: { error: any }) => any
-  useInfiniteListProps?: UseInfiniteListProps<DataSchema>
+  useInfiniteListProps?: Partial<UseInfiniteListProps<DataSchema>>
 }
 
 export default function InfiniteTable<DataSchema>(

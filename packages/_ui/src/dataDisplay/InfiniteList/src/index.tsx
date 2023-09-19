@@ -37,7 +37,7 @@ export type InfiniteListProps<DataSchema> = {
   loadingButtonProps?: Partial<ButtonProps>
   onGetError: (props: { error: any }) => any
   emptyMessageProps: EmptyMessageProps
-  useInfiniteListProps?: UseInfiniteListProps<DataSchema>
+  useInfiniteListProps?: Partial<UseInfiniteListProps<DataSchema>>
 }
 
 export default function InfiniteList<DataSchema>(

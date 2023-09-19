@@ -41,7 +41,7 @@ export type UseInfiniteListProps<
   onGetError?: (props: { error: any }) => void
   swrProps?: MutatorOptions
   initFetching?: boolean
-  onFetchedResults?: (props: { data: DataSchema[] }) => any
+  onDataLengthChange?: (props: { dataLength: number }) => any
 }
 
 export default function useInfiniteList<
@@ -79,12 +79,7 @@ export default function useInfiniteList<
       return { ...fetcherRes, hasMoreData }
     },
     {
-      onSuccess: (p) => {
-        if (props.onFetchedResults) {
-          props.onFetchedResults({
-            data: p.data,
-          })
-        }
+      onSuccess: () => {
         setError(false)
       },
       onError: (error: any) => {
@@ -148,12 +143,6 @@ export default function useInfiniteList<
         hasMoreData,
       }
 
-      if (props.onFetchedResults) {
-        props.onFetchedResults({
-          data: updatedData.data,
-        })
-      }
-
       globalMutate(swrKey(), updatedData, {
         revalidate: false,
         ...(props.swrProps || {}),
@@ -164,6 +153,14 @@ export default function useInfiniteList<
       setMoreLoading(false)
     }
   }
+
+  useEffect(() => {
+    if (props?.onDataLengthChange) {
+      props.onDataLengthChange({
+        dataLength: data?.length || 0,
+      })
+    }
+  }, [data.length, props.onDataLengthChange])
 
   return {
     loading,
