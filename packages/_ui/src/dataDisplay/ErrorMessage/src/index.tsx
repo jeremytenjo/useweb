@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useEffect } from 'react'
 import Alert, { type AlertProps } from '@useweb/ui/Alert'
 import Text from '@useweb/ui/Text'
 
@@ -8,6 +8,7 @@ export type ErrorMessageProps = {
   sx?: AlertProps['sx']
   textSx?: AlertProps['sx']
   disableLog?: boolean
+  onError?: (props: { error: any; errorMessage: string }) => any
 }
 
 export default function ErrorMessage(props: ErrorMessageProps) {
@@ -19,6 +20,15 @@ export default function ErrorMessage(props: ErrorMessageProps) {
       props.error instanceof Error ? String(props.error) : JSON.stringify(props.error),
     )
   }
+
+  useEffect(() => {
+    if (props.error && props.onError) {
+      props.onError({
+        error: props.error,
+        errorMessage,
+      })
+    }
+  }, [props.error, props.onError])
 
   return props.error ? (
     <Alert
