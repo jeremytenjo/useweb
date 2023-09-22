@@ -174,6 +174,7 @@ export default function TextField<FormSchema>(defaultProps: TextFieldProps<FormS
           data-id={`textfield_Input`}
           component={props.multiline ? 'textarea' : 'input'}
           placeholder={props.placeholder || props.name}
+          autoCapitalize='off'
           autoComplete='off'
           {...restRegister}
           ref={(e) => {
