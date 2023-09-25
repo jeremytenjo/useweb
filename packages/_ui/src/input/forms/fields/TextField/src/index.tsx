@@ -103,7 +103,7 @@ export default function TextField<FormSchema>(defaultProps: TextFieldProps<FormS
       data-field-name={`textfield_${name}`}
       sx={{
         display: 'grid',
-        width: 'fit-content',
+        width: '100%',
         borderRadius: '6px',
 
         ...themeStyleOverrides,
