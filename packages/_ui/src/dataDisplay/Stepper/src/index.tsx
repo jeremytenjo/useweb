@@ -33,6 +33,12 @@ export default function Stepper(defaultProps: StepperProps) {
       activeStep={props.activeStep}
       {...(props.muiStepperProps || {})}
       sx={{
+        '.MuiStep-root:first-of-type': {
+          pl: 0,
+        },
+        '.MuiStep-root:last-of-type': {
+          pr: 0,
+        },
         ...(themeStyleOverrides as any),
         ...(props.muiStepperProps?.sx || {}),
         ...(props.sx || {}),
