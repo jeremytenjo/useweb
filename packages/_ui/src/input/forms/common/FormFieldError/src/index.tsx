@@ -19,7 +19,7 @@ export default function FormFieldError(defaultProps: FormFieldErrorProps) {
   return (
     <Text
       data-id={props['data-id'] || `FormFieldError`}
-      className={props.className || `FormFieldError`}
+      className={`FormFieldError ${props.className || ''}`}
       text={props.errorMessage || 'Error'}
       sx={{
         color: 'semantic.error.100',
