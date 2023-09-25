@@ -2,7 +2,7 @@ import React from 'react'
 import SyntaxHighlighter from 'react-syntax-highlighter'
 import { atomOneLight } from 'react-syntax-highlighter/dist/esm/styles/hljs'
 
-import CopyButton from '../../input/CopyButton'
+import CopyButton from '../../_ui/src/input/CopyButton/src'
 import Box from '../../_ui/src/dataDisplay/Box/src'
 
 import * as styles from './styles'
@@ -29,7 +29,7 @@ export default function Code({
       </SyntaxHighlighter>
 
       <Box sx={styles.icon}>
-        <CopyButton text={syntax} tooltipOptions={{ placement: tooltipPlacement }} />
+        <CopyButton text={syntax}>copy</CopyButton>
       </Box>
     </Box>
   )
