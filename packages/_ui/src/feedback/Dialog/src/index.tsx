@@ -30,7 +30,12 @@ export type DialogProps = {
  */
 export default function Dialog(props: DialogProps) {
   return (
-    <MuiDialog {...props.muiDialogProps} open={props.open} onClose={props.onClose}>
+    <MuiDialog
+      data-id='Dialog'
+      {...props.muiDialogProps}
+      open={props.open}
+      onClose={props.onClose}
+    >
       <Box
         className='dialog_wrapper'
         sx={{

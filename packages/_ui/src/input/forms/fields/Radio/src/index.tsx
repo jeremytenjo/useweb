@@ -89,6 +89,10 @@ export default function Radio<FormSchema>(defaultProps: RadioProps<FormSchema>) 
         width: 'fit-content',
         borderRadius: '6px',
 
+        '& [data-id="Radio_wrapper"]': {
+          ml: '-11px',
+        },
+
         ...themeStyleOverrides,
         ...(props.sx || {}),
       }}
@@ -102,7 +106,7 @@ export default function Radio<FormSchema>(defaultProps: RadioProps<FormSchema>) 
       />
 
       {/* Radio */}
-      <div>
+      <div data-id='Radio_wrapper'>
         <MuiRadio
           {...(props.muiRadioProps || {})}
           id={props.id}

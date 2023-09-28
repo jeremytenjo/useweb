@@ -97,6 +97,10 @@ export default function Checkbox<FormSchema>(defaultProps: CheckboxProps<FormSch
         cursor: 'pointer',
         userSelect: 'none',
 
+        '& [data-id="Checkbox_wrapper"]': {
+          ml: '-11px',
+        },
+
         ...themeStyleOverrides,
         ...(props.sx || {}),
       }}
@@ -125,7 +129,7 @@ export default function Checkbox<FormSchema>(defaultProps: CheckboxProps<FormSch
         )}
 
         {/* Checkbox */}
-        <div>
+        <div data-id='Checkbox_wrapper'>
           <MuiCheckbox
             {...(props.muiCheckboxProps || {})}
             id={props.id}
