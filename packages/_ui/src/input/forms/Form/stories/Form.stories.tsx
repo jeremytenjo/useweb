@@ -41,7 +41,7 @@ const Template = () => {
 
   return (
     <>
-      <Form
+      <Form<any>
         onSubmit={onSubmit}
         sx={{ display: 'grid', gap: 2, width: '100%' }}
         // onChange={(props) => console.log(props)}
