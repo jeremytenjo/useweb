@@ -50,6 +50,7 @@ const RatingShortStyle = (
       sx={{
         display: 'flex',
         gap: '3px',
+        alignItems: 'center',
         ...(props.themeStyleOverrides || {}),
         ...((props.sx || {}) as any),
       }}
