@@ -1,8 +1,10 @@
 import React from 'react'
+import type { BoxProps } from '@useweb/ui/Box'
 import Box from '@useweb/ui/Box'
 import Text from '@useweb/ui/Text'
 import SvgIcon from '@mui/material/SvgIcon'
 import MuiRating, { type RatingProps as MuiRatingProps } from '@mui/material/Rating'
+import { useComponentUiTheme } from '@useweb/ui-theme'
 
 export type RatingProps = MuiRatingProps & {
   shortStyle?: boolean
@@ -17,27 +19,45 @@ export type RatingProps = MuiRatingProps & {
  * @example
  * <Rating value={5} />
  */
-export default function Rating(props: RatingProps) {
+export default function Rating(defaultProps: RatingProps) {
+  const { props, themeStyleOverrides } = useComponentUiTheme<RatingProps>({
+    defaultProps,
+    componentName: 'Rating',
+  })
+
   return !props.shortStyle ? (
-    <MuiRating {...props} value={props.value === undefined ? 0 : props.value} />
+    <MuiRating
+      {...props}
+      value={props.value === undefined ? 0 : props.value}
+      sx={{
+        ...(themeStyleOverrides || {}),
+        ...(props.sx || {}),
+      }}
+    />
   ) : (
-    <RatingShortStyle {...props} />
+    <RatingShortStyle {...props} themeStyleOverrides={themeStyleOverrides} />
   )
 }
 
-const RatingShortStyle = (props: RatingProps) => {
+const RatingShortStyle = (
+  props: RatingProps & {
+    themeStyleOverrides: BoxProps['sx']
+  },
+) => {
   return (
     <Box
       data-id='RatingShortStyle'
       sx={{
         display: 'flex',
         gap: '3px',
+        ...(props.themeStyleOverrides || {}),
+        ...((props.sx || {}) as any),
       }}
     >
       {/* Star */}
       <SvgIcon
         sx={{
-          width: '20px',
+          width: '18px',
           height: 'auto',
         }}
         data-id='StarIcon'
@@ -56,7 +76,7 @@ const RatingShortStyle = (props: RatingProps) => {
         tag='p'
         sx={{
           fontWeight: '700',
-          fontSize: '16px',
+          fontSize: '14px',
         }}
       />
       {/* Reviews Amount */}
@@ -67,7 +87,7 @@ const RatingShortStyle = (props: RatingProps) => {
           tag='p'
           sx={{
             fontWeight: '400',
-            fontSize: '16px',
+            fontSize: '14px',
           }}
         />
       )}
