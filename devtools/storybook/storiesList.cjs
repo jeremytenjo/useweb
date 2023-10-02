@@ -11,6 +11,7 @@ module.exports = [
   '../../packages/_ui/src/dataDisplay/InfiniteList/stories/InfiniteList.stories.tsx',
   '../../packages/_ui/src/dataDisplay/InfiniteTable/stories/InfiniteTable.stories.tsx',
   '../../packages/_ui/src/dataDisplay/List/stories/List.stories.tsx',
+  '../../packages/_ui/src/dataDisplay/Rating/stories/Rating.stories.tsx',
   '../../packages/_ui/src/dataDisplay/SectionHeader/stories/SectionHeader.stories.tsx',
   '../../packages/_ui/src/dataDisplay/Skeleton/stories/Skeleton.stories.tsx',
   '../../packages/_ui/src/dataDisplay/Stepper/stories/Stepper.stories.tsx',
