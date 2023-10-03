@@ -31,3 +31,11 @@ export const getYesterday = () => {
 
   return yesterday
 }
+
+export const unixToIso = (props: { unix: number }) => {
+  const iso = date(dayjs.unix(props.unix))?.toISOString()
+
+  return {
+    iso,
+  }
+}
