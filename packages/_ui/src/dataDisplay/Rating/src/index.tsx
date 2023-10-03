@@ -58,7 +58,7 @@ const RatingShortStyle = (
       {/* Star */}
       <SvgIcon
         sx={{
-          width: '18px',
+          width: '17px',
           height: 'auto',
         }}
         data-id='StarIcon'
