@@ -119,6 +119,7 @@ export default function Checkbox<FormSchema>(defaultProps: CheckboxProps<FormSch
                 gridTemplateColumns: 'auto 1fr',
                 '& [data-id="FormFieldHeader"]': {
                   mb: 0,
+                  transform: 'translateY(1px)',
                 },
               }
             : {}),
