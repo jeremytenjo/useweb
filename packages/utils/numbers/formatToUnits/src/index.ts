@@ -17,5 +17,5 @@ export default function formatToUnits(props: FormatToUnitsProps) {
       props.precision === undefined ? 1 : props.precision,
     ) + suffix
 
-  return { number: formated }
+  return { number: formated.replace('.0', '') }
 }
