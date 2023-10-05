@@ -20,8 +20,8 @@ export default {
 }
 
 const Template = () => {
-  const onSubmit = ({ values }) => {
-    console.log(values)
+  const onSubmit = ({ formValues }) => {
+    console.log(formValues)
   }
 
   const options: OptionProps[] = [
