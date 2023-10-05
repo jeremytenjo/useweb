@@ -8,11 +8,11 @@ export { useFormContext }
 
 export type FormProps<FormSchema> = {
   children: any
-  onSubmit: (props: { values: FormSchema }) => any
+  onSubmit: (props: { formValues: FormSchema }) => any
   defaultValues?: FormSchema
   sx?: BoxProps['sx']
   resetOnSubmission?: boolean
-  onChange?: (props: { values: FormSchema; changedValue: keyof FormSchema }) => any
+  onChange?: (props: { formValues: FormSchema; changedValue: keyof FormSchema }) => any
   'data-id'?: string
   className?: string
 }
@@ -44,13 +44,13 @@ function FormElement<FormSchema>(props: FormProps<FormSchema>) {
 
   const handleSumbitFn = (formValues) => {
     props.resetOnSubmission && reset()
-    props.onSubmit({ values: formValues })
+    props.onSubmit({ formValues })
   }
 
   useEffect(() => {
     const subscription = watch((value, { name }) => {
       props.onChange &&
-        props.onChange({ values: value as any, changedValue: name as any })
+        props.onChange({ formValues: value as any, changedValue: name as any })
     })
 
     return () => {
@@ -99,13 +99,13 @@ function FormElement<FormSchema>(props: FormProps<FormSchema>) {
  */
 export function ResetForm<FormProps extends FieldValues = FieldValues>(props: {
   resetIfTrue: boolean | string | number | undefined
-  values: FormProps | undefined
+  formValues: FormProps | undefined
 }) {
   const formContext = useFormContext<FormProps>()
 
   useEffect(() => {
-    if (props.resetIfTrue && props.values) {
-      formContext.reset(props.values)
+    if (props.resetIfTrue && props.formValues) {
+      formContext.reset(props.formValues)
     }
   }, [props.resetIfTrue])
 
