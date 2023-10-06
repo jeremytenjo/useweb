@@ -78,6 +78,8 @@ const useLatestMovies = () => {
 const Template = () => {
   const latestMovies = useLatestMovies()
 
+  console.log('latestMovies get', latestMovies.get)
+
   return (
     <div>
       <div style={{ display: 'grid', gridGap: '10px', gridAutoFlow: 'column' }}>

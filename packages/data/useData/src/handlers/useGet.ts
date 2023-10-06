@@ -64,7 +64,7 @@ export default function useGet<DataSchema, FetcherPayloadProps extends object>(
     revalidateIfStale = false,
     revalidateOnFocus = false,
     revalidateOnReconnect = false,
-    revalidateOnMount = false,
+    revalidateOnMount = undefined,
     shouldRetryOnError = false,
   }: GetOptions<DataSchema, FetcherPayloadProps> = {},
 ): GetReturn<DataSchema, FetcherPayloadProps> {
