@@ -40,15 +40,15 @@ const fetcher = async (payload: FetcherPayloadProps = { id: '' }) => {
 
 const creator = async (props: CreatorProps<DataSchema>) => {
   // make database call here
-  console.log(props.value, props.latestData)
+  console.log(props.newItem, props.latestData)
   return {
-    newItem: props.value,
+    newItem: props.newItem,
   }
 }
 
 const updater = async (props: UpdaterProps<DataSchema>) => {
   // make database call here
-  console.log(props.updatedItem, props.latestData)
+  console.log(props.value, props.payload)
   return ''
 }
 

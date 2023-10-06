@@ -105,11 +105,7 @@ export default function useGet<DataSchema, FetcherPayloadProps extends object>(
   const swr = useSWR(
     swrKey(),
     async () => {
-      console.error('fetcher started' + swrKey())
       const fetcherRes = await fetcher(fetcherPayload || ({} as any))
-      console.error('fetcher ended' + swrKey(), fetcherRes)
-      console.error('')
-      console.error('')
 
       return fetcherRes
     },
