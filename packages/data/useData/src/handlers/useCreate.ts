@@ -3,7 +3,7 @@ import arrayDB, { type AddTypes } from '@useweb/array-db'
 
 import type { HandlerPayloadType } from '..'
 
-export type CreatorProps<DataSchema, CreatorPayloadProps = any> = {
+export type CreatorProps<DataSchema, CreatorPayloadProps> = {
   // past to creator function, use when adding a newItem manually
   newItem?: DataSchema
   // use to pass data to creator when creator forms the new newItem
