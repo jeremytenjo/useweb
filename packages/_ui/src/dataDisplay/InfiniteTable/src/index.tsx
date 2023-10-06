@@ -63,9 +63,9 @@ export default function InfiniteTable<DataSchema>(
   })
 
   const showError = dataList.error
-  const loading = props.loading || dataList.loading
   const showEmpty =
     (dataList.dataIsEmpty && !showError) || (!props.loading && !props.dataId)
+  const loading = (props.loading || dataList.loading) && !showEmpty
 
   return (
     <Box
