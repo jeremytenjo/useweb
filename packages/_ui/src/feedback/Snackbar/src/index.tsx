@@ -145,7 +145,7 @@ export const SnackbarProvider = (props: SnackbarProviderProps) => {
             p: 0,
             m: 0,
             boxShadow: 'none',
-            width: '100%',
+            width: '390px',
             background: 'transparent',
 
             '& .MuiSnackbarContent-message': {
