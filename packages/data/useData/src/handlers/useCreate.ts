@@ -11,9 +11,10 @@ export type CreatorProps<DataSchema, CreatorPayloadProps = any> = {
   latestData?: DataSchema[]
 }
 
-type FetcherReturn<DataSchema> = {
+type FetcherReturn<DataSchema, CreatorPayloadProps = any> = {
   createdItem: DataSchema
   latestData: DataSchema[]
+  payload: CreatorPayloadProps
 }
 
 export type CreateOptions<DataSchema, CreatorPayloadProps> = {
@@ -21,7 +22,7 @@ export type CreateOptions<DataSchema, CreatorPayloadProps> = {
     data: CreatorProps<DataSchema, CreatorPayloadProps>,
   ) => { newItem: DataSchema } | Promise<{ newItem: DataSchema }>
 
-  onCreate?: (props: { result: FetcherReturn<DataSchema> }) => any
+  onCreate?: (props: { result: FetcherReturn<DataSchema, CreatorPayloadProps> }) => any
   onCreateError?: (props: { error: any }) => any
   onCreateLoading?: (props: { loading: boolean }) => any
   creatorPayload?: CreatorPayloadProps
@@ -103,7 +104,7 @@ export default function useCreate<DataSchema, CreatorPayloadProps extends object
       throw new Error('newItem prop missing')
     }
 
-    return returnData
+    return { ...returnData, payload: props.payload || {} }
   }
 
   const create = useAsync({
