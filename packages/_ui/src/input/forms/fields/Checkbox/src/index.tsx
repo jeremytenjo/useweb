@@ -97,6 +97,7 @@ export default function Checkbox<FormSchema>(defaultProps: CheckboxProps<FormSch
         borderRadius: '6px',
         cursor: 'pointer',
         userSelect: 'none',
+        pointerEvents: props.disabled ? 'none' : 'auto',
 
         '& [data-id="Checkbox_wrapper"]': {
           ml: !props.placeLabelLeft ? '-11px' : 0,
