@@ -42,9 +42,19 @@ export const WithLabel = {
 export const PlaceLabelRight = {
   ...Default,
   args: {
+    ...defaultArgs,
     label: 'Label',
     placeLabelRight: true,
-  },
+  } satisfies CheckboxProps<any>,
+}
+
+export const PlaceLabelLeft = {
+  ...Default,
+  args: {
+    ...defaultArgs,
+    label: 'Label',
+    placeLabelLeft: true,
+  } satisfies CheckboxProps<any>,
 }
 
 // export const Variant = {
