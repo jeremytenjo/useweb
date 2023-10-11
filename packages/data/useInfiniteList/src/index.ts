@@ -42,6 +42,7 @@ export type UseInfiniteListProps<
   swrProps?: MutatorOptions
   initFetching?: boolean
   onDataLengthChange?: (props: { dataLength: number }) => any
+  revalidateIfStale?: boolean
 }
 
 export default function useInfiniteList<
@@ -86,7 +87,7 @@ export default function useInfiniteList<
         setError(error)
         props.onGetError && props.onGetError({ error })
       },
-      revalidateIfStale: false,
+      revalidateIfStale: props?.revalidateIfStale || false,
       revalidateOnFocus: false,
       revalidateOnReconnect: false,
       shouldRetryOnError: false,
