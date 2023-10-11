@@ -43,7 +43,7 @@ export default function TableRow(defaultProps: TableRowProps) {
         backgroundColor: props.isHeader ? 'gray.50' : 'neutral.100',
         p: '11px 16px',
         alignItems: 'start',
-        gap: '10px',
+        gap: '40px',
         justifyItems: 'start',
         transition: '0.3s',
 
