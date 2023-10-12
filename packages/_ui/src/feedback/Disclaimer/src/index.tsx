@@ -42,6 +42,7 @@ export default function Disclaimer(defaultProps: DisclaimerProps) {
       })}
 
       <Popper
+        data-id='Disclaimer_Popper'
         {...popperProps}
         open={open}
         anchorEl={anchorRef?.current}
