@@ -42,6 +42,8 @@ export default function Checkbox<FormSchema>(defaultProps: CheckboxProps<FormSch
     componentName: 'Checkbox',
   })
   const name = useMemo(() => props.name as string, [props.name])
+  const placeLabelRight =
+    props.placeLabelRight === undefined ? true : props.placeLabelRight
 
   const {
     register,
@@ -114,7 +116,7 @@ export default function Checkbox<FormSchema>(defaultProps: CheckboxProps<FormSch
           display: 'grid',
           width: '100%',
           justifyContent: 'start',
-          ...(props.placeLabelRight || props.horizontal || props.placeLabelLeft
+          ...(placeLabelRight || props.horizontal || props.placeLabelLeft
             ? {
                 gridAutoFlow: 'column',
                 alignItems: 'center',
@@ -127,7 +129,7 @@ export default function Checkbox<FormSchema>(defaultProps: CheckboxProps<FormSch
             : {}),
         }}
       >
-        {!props.placeLabelRight && !props.placeLabelLeft && (
+        {!placeLabelRight && !props.placeLabelLeft && (
           <FormFieldHeader {...(props.formFieldHeaderProps || {})} label={props.label} />
         )}
 
@@ -150,7 +152,7 @@ export default function Checkbox<FormSchema>(defaultProps: CheckboxProps<FormSch
           />
         </div>
 
-        {props.placeLabelRight && (
+        {placeLabelRight && (
           <FormFieldHeader {...(props.formFieldHeaderProps || {})} label={props.label} />
         )}
       </Box>
