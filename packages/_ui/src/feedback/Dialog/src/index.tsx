@@ -1,9 +1,9 @@
 import React from 'react'
 import MuiDialog, { type DialogProps as MuiDialogProps } from '@mui/material/Dialog'
 import Box from '@mui/material/Box'
-import Text from '@useweb/ui/Text'
 import IconButton from '@useweb/ui/IconButton'
 import { createSvgIcon } from '@mui/material'
+import SectionHeader from '@useweb/ui/SectionHeader'
 
 export type DialogProps = {
   open: MuiDialogProps['open']
@@ -95,13 +95,7 @@ const DialogHeader = ({
           alignItems: 'center',
         }}
       >
-        <Text
-          text={title}
-          sx={{
-            fontSize: '16px',
-            fontWeight: '600',
-          }}
-        />
+        <SectionHeader title={title} />
 
         {!hideXIcon && (
           <IconButton
