@@ -83,7 +83,7 @@ const DialogHeader = ({
   return (
     <Box
       sx={{
-        mb: '10px',
+        mb: '15px',
         ...sx,
       }}
       className='dialog_header'
