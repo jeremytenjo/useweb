@@ -149,10 +149,14 @@ export default function useGet<DataSchema, FetcherPayloadProps extends object>(
   }
 
   const exec = (payload: FetcherPayloadProps | undefined) => {
-    globalMutate(swrKey(), async () => await fetcher(payload as FetcherPayloadProps), {
-      revalidate: false,
-      ...(swrProps || {}),
-    })
+    globalMutate(
+      swrKey(),
+      async () => await fetcher(payload || (fetcherPayload as FetcherPayloadProps)),
+      {
+        revalidate: false,
+        ...(swrProps || {}),
+      },
+    )
   }
 
   const getFetching = () => {
