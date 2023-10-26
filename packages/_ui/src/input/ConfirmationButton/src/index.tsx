@@ -22,9 +22,11 @@ export type ConfirmationButtonProps<FetcherReturn = any, FnpayloadSchema = any> 
   acceptButtonProps: Partial<ButtonProps> & {
     acceptText: string
     'data-id'?: string
-    onClickCondition?: () => {
-      preventExec?: boolean
-    }
+    onClickCondition?: () =>
+      | {
+          preventExec?: boolean
+        }
+      | undefined
   }
   errorMessage?: string
   onAccept?: (props: { result: FetcherReturn }) => void
