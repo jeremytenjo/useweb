@@ -116,6 +116,7 @@
     "firebase-tools": "11.1.0",
     "framer-motion": "5.4.4",
     "fs-extra": "10.0.0",
+    "git-changed-files": "1.0.0",
     "glob": "7.2.0",
     "husky": "8.0.1",
     "modify-json-file": "1.2.2",

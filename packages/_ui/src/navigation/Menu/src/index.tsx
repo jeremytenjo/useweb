@@ -9,6 +9,7 @@ export type MenuProps = Omit<MuiMenuProps, 'open' | 'onClose' | 'children'> & {
     key: string | number
     onClick?: (props: { clickedItemProps: any }) => any
   }>[]
+  triggerWrapperSx?: MuiMenuProps['sx']
 }
 
 /**
@@ -20,7 +21,7 @@ export type MenuProps = Omit<MuiMenuProps, 'open' | 'onClose' | 'children'> & {
  * <Menu open={open} onClose={closeMenu}>Hello</Menu>
  */
 export default function Menu(props: MenuProps) {
-  const { triggerComponent, items = [], ...muiMenuProps } = props
+  const { triggerComponent, items = [], triggerWrapperSx, ...muiMenuProps } = props
 
   const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null)
   const open = Boolean(anchorEl)
@@ -43,6 +44,7 @@ export default function Menu(props: MenuProps) {
         aria-haspopup='true'
         aria-expanded={open ? 'true' : undefined}
         onClick={handleClick}
+        sx={triggerWrapperSx}
       >
         {triggerComponent}
       </Box>

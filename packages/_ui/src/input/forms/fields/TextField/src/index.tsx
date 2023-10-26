@@ -40,6 +40,7 @@ export type TextFieldProps<FormSchema> = {
   forcedErrorMessage?: string
   hideClearComponent?: boolean
   labelRightIcon?: React.ReactNode
+  rows?: number
 }
 
 /**
@@ -194,6 +195,7 @@ export default function TextField<FormSchema>(defaultProps: TextFieldProps<FormS
           }}
           disabled={props.disabled}
           {...(((props.inputProps as any) || {}) as any)}
+          rows={props.rows}
         />
 
         {!props.hideClearComponent && !props.disabled ? (
