@@ -22,6 +22,9 @@ export type ConfirmationButtonProps<FetcherReturn = any, FnpayloadSchema = any> 
   acceptButtonProps: Partial<ButtonProps> & {
     acceptText: string
     'data-id'?: string
+    onClickCondition?: () => {
+      preventExec?: boolean
+    }
   }
   errorMessage?: string
   onAccept?: (props: { result: FetcherReturn }) => void
@@ -84,7 +87,8 @@ export default function ConfirmationButton<FetcherReturn = any, FnpayloadSchema 
   const acceptButtonVariant = 'severe' as any
   const triggerButtonVariant = 'severe' as any
   const cancelButtonVariant = 'white' as any
-  const { acceptText, ...acceptButtonProps } = props.acceptButtonProps || {}
+  const { acceptText, onClickCondition, ...acceptButtonProps } =
+    props.acceptButtonProps || {}
   const { cancelText, ...cancelButtonProps } = props.cancelButtonProps || {}
 
   return (
@@ -134,6 +138,12 @@ export default function ConfirmationButton<FetcherReturn = any, FnpayloadSchema 
               }}
               loading={fn.loading}
               onClick={() => {
+                const res = onClickCondition && onClickCondition()
+
+                if (res?.preventExec) {
+                  return
+                }
+
                 fn.exec()
               }}
             >
