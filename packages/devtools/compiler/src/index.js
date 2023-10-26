@@ -51,6 +51,7 @@
   }
 
   await removeBuildFolder()
+
   await generateTypes({
     outputPath,
     entryPointFile,

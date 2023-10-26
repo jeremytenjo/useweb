@@ -9,6 +9,7 @@ import createPackageJson from './handlers/createPackageJson/createPackageJson.js
 type BuildSubPackagesProps = {
   rootPackageName: string
   subPackageNameHook?: (props: { packageName: string }) => string
+  filterFn?: (props: { packages: string[] }) => string[]
 }
 
 export type PayloadProps = {
@@ -18,6 +19,7 @@ export type PayloadProps = {
 export default async function buildSubPackages({
   rootPackageName,
   subPackageNameHook,
+  filterFn,
 }: BuildSubPackagesProps) {
   const buildFolder = path.join(process.cwd(), 'build')
   const payload: PayloadProps = { buildFolder, rootPackageName, subPackageNameHook }
@@ -26,7 +28,19 @@ export default async function buildSubPackages({
   console.log('')
 
   // get list of packages based on index.js
-  const subPackages = await getSubPackagesList()
+  let subPackages = await getSubPackagesList()
+
+  if (filterFn) {
+    const filtered = filterFn({ packages: subPackages })
+
+    if (filtered.length === 0) {
+      console.log('FilterFn returned no packages to compile')
+      process.exit(0)
+    } else {
+      subPackages = filtered
+    }
+  }
+
   await compileSubPackages({ subPackagesPaths: subPackages, payload })
   // compile each package output in build folder
   // create build index.d.ts with packages types similar to MUI
