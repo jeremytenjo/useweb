@@ -37,6 +37,7 @@ export default function Menu(props: MenuProps) {
     <>
       {/* Trigger */}
       <Box
+        data-id={props.id}
         id={props.id}
         aria-controls={open ? props.id : undefined}
         aria-haspopup='true'
