@@ -9,8 +9,8 @@ import { createSvgIcon } from '@mui/material'
 
 type FileProps = File[] | undefined
 
-export type FileInputProps = {
-  name: string
+export type FileInputProps<FormSchema> = {
+  name: keyof FormSchema
   onFileInput?: ({
     files,
   }: {
@@ -54,8 +54,8 @@ export type FileInputProps = {
     ],
   }}
   */
-export default function FileInput(defaultProps: FileInputProps) {
-  const { props, themeStyleOverrides } = useComponentUiTheme<FileInputProps>({
+export default function FileInput<FormSchema>(defaultProps: FileInputProps<FormSchema>) {
+  const { props, themeStyleOverrides } = useComponentUiTheme<FileInputProps<FormSchema>>({
     defaultProps,
     componentName: 'FileInput',
   })
@@ -68,14 +68,16 @@ export default function FileInput(defaultProps: FileInputProps) {
   const form = useFormContext()
 
   const [addedFiles, setAddedFiles] = useState<AddedFilesProps[]>([])
-  const formDefaultValues = form.control?._defaultValues?.[props.name]
+  const formDefaultValues = form.control?._defaultValues?.[props.name as string]
 
   useEffect(() => {
     if (formDefaultValues) {
       const dFiles = formDefaultValues.map((file) => {
         if (!file.type) {
           throw new Error(
-            `Form 'defaultValues' ${props.name} property is missing a 'type' key (image | doc | video) 
+            `Form 'defaultValues' ${
+              props.name as string
+            } property is missing a 'type' key (image | doc | video) 
             example:
             
             defaultValues: {
@@ -104,7 +106,7 @@ export default function FileInput(defaultProps: FileInputProps) {
 
   return (
     <Controller
-      name={props.name}
+      name={props.name as string}
       control={form?.control}
       rules={{
         required: props.required,
@@ -292,11 +294,11 @@ export default function FileInput(defaultProps: FileInputProps) {
 }
 
 // Image Preview
-export type ImageFileProps = {
+export type ImageFileProps<FormSchema> = {
   src: string | undefined
-} & FileInputProps['imageFilePreviewProps']
+} & FileInputProps<FormSchema>['imageFilePreviewProps']
 
-export function ImageFile(props: ImageFileProps) {
+export function ImageFile<FormSchema>(props: ImageFileProps<FormSchema>) {
   return props.src ? (
     <Box
       data-id='ProductImageFile'
