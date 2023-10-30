@@ -64,7 +64,9 @@ export type UseFirebaseAuthProps<
   onSignUpLoading?: (props: { loading: boolean }) => any
   onSignUpError?: (props: { error: any }) => any
   // other
-  onUserNotInFirestore: (props: { authUser: User }) => any
+  onUserNotInFirestore: (props: { authUser: User }) => {
+    user: UserSchema
+  } | void
   onSignOut?: () => any
 }
 
@@ -122,7 +124,13 @@ export default function useFirebaseAuth<
 
             if (!userDoc && user) {
               // when user signin with google when no user exists in firestore
-              return onUserNotInFirestore({ authUser: user })
+              const res: any = onUserNotInFirestore({ authUser: user })
+
+              if (!res?.user) {
+                return
+              } else {
+                userDoc = res.user
+              }
             }
 
             localStorage.setItem(wasUserSignedInKey, 'true')
