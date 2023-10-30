@@ -1,8 +1,12 @@
 import React from 'react'
 import type { AlertColor as MuiAlertColor } from '@mui/material/Alert'
 import MuiAlert, { type AlertProps as MuiAlertProps } from '@mui/material/Alert'
+import type { AlertTitleProps } from '@mui/material/AlertTitle'
+import AlertTitle from '@mui/material/AlertTitle'
 
-export type AlertProps = MuiAlertProps
+export type AlertProps = MuiAlertProps & {
+  titleProps?: Partial<AlertTitleProps>
+}
 
 export type AlertColor = MuiAlertColor
 
@@ -15,5 +19,15 @@ export type AlertColor = MuiAlertColor
  * <Alert>Hello</Alert>
  */
 export default function Alert(props: AlertProps) {
-  return <MuiAlert {...props} data-severity={props.severity} />
+  const { children, ...rest } = props
+
+  return (
+    <MuiAlert {...rest} data-severity={props.severity}>
+      {props.title && (
+        <AlertTitle {...(props.titleProps || {})}>{props.title}</AlertTitle>
+      )}
+
+      {children}
+    </MuiAlert>
+  )
 }
