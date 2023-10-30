@@ -3,9 +3,14 @@ import type { AlertColor as MuiAlertColor } from '@mui/material/Alert'
 import MuiAlert, { type AlertProps as MuiAlertProps } from '@mui/material/Alert'
 import type { AlertTitleProps } from '@mui/material/AlertTitle'
 import AlertTitle from '@mui/material/AlertTitle'
+import type { SkeletonProps } from '@useweb/ui/Skeleton'
+import Skeleton from '@useweb/ui/Skeleton'
 
 export type AlertProps = MuiAlertProps & {
-  titleProps?: Partial<AlertTitleProps>
+  titleProps?: Partial<AlertTitleProps> & {
+    loading?: boolean
+  }
+  skeletonProps?: Partial<SkeletonProps>
 }
 
 export type AlertColor = MuiAlertColor
@@ -19,21 +24,24 @@ export type AlertColor = MuiAlertColor
  * <Alert>Hello</Alert>
  */
 export default function Alert(props: AlertProps) {
-  const { children, ...rest } = props
+  const { children, titleProps, skeletonProps, ...rest } = props
+  const { loading, ...titlePropsRest } = titleProps || {}
 
   return (
     <MuiAlert {...rest} data-severity={props.severity}>
       {props.title && (
-        <AlertTitle
-          {...(props.titleProps || {})}
-          sx={{
-            fontSize: '17px',
-            fontWeight: 'bold',
-            ...props.titleProps?.sx,
-          }}
-        >
-          {props.title}
-        </AlertTitle>
+        <Skeleton {...(skeletonProps || {})} loading={loading}>
+          <AlertTitle
+            {...(titlePropsRest || {})}
+            sx={{
+              fontSize: '16px',
+              fontWeight: 'bold',
+              ...titlePropsRest?.sx,
+            }}
+          >
+            {props.title}
+          </AlertTitle>
+        </Skeleton>
       )}
 
       {children}
