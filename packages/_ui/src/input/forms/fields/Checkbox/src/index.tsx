@@ -144,6 +144,7 @@ export default function Checkbox<FormSchema>(defaultProps: CheckboxProps<FormSch
             id={props.id}
             data-id={`Checkbox_${name}_inner`}
             className='Checkbox_inner'
+            data-disabled={String(Boolean(props.disabled))}
             name={name}
             checked={Boolean(value)}
             onChange={handleChange}

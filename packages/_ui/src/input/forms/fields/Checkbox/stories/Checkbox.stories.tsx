@@ -57,6 +57,16 @@ export const PlaceLabelLeft = {
   } satisfies CheckboxProps<any>,
 }
 
+export const Disabled = {
+  ...Default,
+  args: {
+    ...defaultArgs,
+    label: 'Label',
+    placeLabelLeft: true,
+    disabled: true,
+  } satisfies CheckboxProps<any>,
+}
+
 // export const Variant = {
 //  ...Default,
 //  args: variantArgs
