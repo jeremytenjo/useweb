@@ -24,7 +24,16 @@ export default function Alert(props: AlertProps) {
   return (
     <MuiAlert {...rest} data-severity={props.severity}>
       {props.title && (
-        <AlertTitle {...(props.titleProps || {})}>{props.title}</AlertTitle>
+        <AlertTitle
+          {...(props.titleProps || {})}
+          sx={{
+            fontSize: '17px',
+            fontWeight: 'bold',
+            ...props.titleProps?.sx,
+          }}
+        >
+          {props.title}
+        </AlertTitle>
       )}
 
       {children}
