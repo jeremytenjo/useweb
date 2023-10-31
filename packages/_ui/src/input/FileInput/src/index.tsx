@@ -211,7 +211,7 @@ export default function FileInput<FormSchema>(defaultProps: FileInputProps<FormS
 
             {/* Added Files */}
             {Boolean(addedFiles.length) && !props.hidePreviews && (
-              <FilesPreview
+              <FilesPreviewList
                 files={addedFiles}
                 disabled={props.disabled}
                 onRemove={({ updatedAddedFiles }) => {
@@ -242,7 +242,7 @@ export default function FileInput<FormSchema>(defaultProps: FileInputProps<FormS
 }
 
 // Files Preview
-export type FilesPreviewProps = {
+export type FilesPreviewListProps = {
   files: AddedFilesProps[]
   onRemove?: FileWrapperProps['onRemove']
   disabled?: boolean
@@ -250,10 +250,10 @@ export type FilesPreviewProps = {
   docFilePreviewProps?: any
 }
 
-export function FilesPreview(props: FilesPreviewProps) {
+export function FilesPreviewList(props: FilesPreviewListProps) {
   return (
     <Box
-      data-id='FilesPreview'
+      data-id='FilesPreviewList'
       sx={{
         mt: 2,
         display: 'grid',
