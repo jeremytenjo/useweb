@@ -5,7 +5,7 @@ import Button from '@useweb/ui/Button'
 
 import FileInput, { type FileInputProps } from '../src'
 
-const defaultArgs: FileInputProps = {
+const defaultArgs: FileInputProps<any> = {
   name: 'fileInput',
   onFileInput({ files }) {
     console.log(files)
@@ -17,7 +17,7 @@ export default {
   args: defaultArgs,
 }
 
-const Template = (args: FileInputProps) => {
+const Template = (args: FileInputProps<any>) => {
   const { defaultValues } = args as any
 
   return (
@@ -27,7 +27,7 @@ const Template = (args: FileInputProps) => {
       }}
       defaultValues={defaultValues}
     >
-      <FileInput {...args} />
+      <FileInput<any> {...args} />
       <Button
         name='submit'
         type='submit'
@@ -48,7 +48,7 @@ export const Default = {
   },
 }
 
-const variantArgs: FileInputProps = {
+const variantArgs: FileInputProps<any> = {
   ...defaultArgs,
 }
 
