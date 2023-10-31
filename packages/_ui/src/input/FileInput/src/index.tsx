@@ -211,66 +211,14 @@ export default function FileInput<FormSchema>(defaultProps: FileInputProps<FormS
 
             {/* Added Files */}
             {Boolean(addedFiles.length) && !props.hidePreviews && (
-              <Box
-                sx={{
-                  mt: 2,
-                  display: 'grid',
-                  gridAutoFlow: 'column',
-                  gap: 1,
-                  justifyContent: 'start',
-                  overflowY: 'hidden',
-                  overflowX: 'auto',
+              <AddedFilesPreview
+                files={addedFiles}
+                disabled={props.disabled}
+                onRemove={({ updatedAddedFiles }) => {
+                  setAddedFiles(updatedAddedFiles)
+                  onFileInput({ updatedAddedFiles })
                 }}
-              >
-                {addedFiles.map((file) => {
-                  const isImage = file?.file?.type?.includes('image/')
-
-                  if (isImage || file.type === 'image') {
-                    return (
-                      <FileWrapper
-                        key={file.id}
-                        id={file.id}
-                        addedFiles={addedFiles}
-                        disabled={props.disabled}
-                        onRemove={({ updatedAddedFiles }) => {
-                          setAddedFiles(updatedAddedFiles)
-                          onFileInput({ updatedAddedFiles })
-                        }}
-                      >
-                        <ImageFile
-                          src={
-                            file.type === 'image'
-                              ? file.src
-                              : URL.createObjectURL(file.file)
-                          }
-                          {...props.imageFilePreviewProps}
-                        />
-                      </FileWrapper>
-                    )
-                  } else {
-                    return (
-                      <FileWrapper
-                        key={file.id}
-                        disabled={props.disabled}
-                        id={file.id}
-                        addedFiles={addedFiles}
-                        onRemove={({ updatedAddedFiles }) => {
-                          setAddedFiles(updatedAddedFiles)
-                          onFileInput({ updatedAddedFiles })
-                        }}
-                      >
-                        <DocFile
-                          fileName={file?.file?.name || ''}
-                          fileType={file?.file?.type || ''}
-                          sx={{
-                            ...(props.docFilePreviewProps?.sx || {}),
-                          }}
-                        />
-                      </FileWrapper>
-                    )
-                  }
-                })}
-              </Box>
+              />
             )}
 
             {/* Error Message */}
@@ -293,6 +241,71 @@ export default function FileInput<FormSchema>(defaultProps: FileInputProps<FormS
   )
 }
 
+// Added Files Preview
+export type AddedFilesPreviewProps = {
+  files: AddedFilesProps[]
+  onRemove?: FileWrapperProps['onRemove']
+  disabled?: boolean
+  imageFilePreviewProps?: any
+  docFilePreviewProps?: any
+}
+
+export function AddedFilesPreview(props: AddedFilesPreviewProps) {
+  return (
+    <Box
+      data-id='AddedFilesPreview'
+      sx={{
+        mt: 2,
+        display: 'grid',
+        gridAutoFlow: 'column',
+        gap: 1,
+        justifyContent: 'start',
+        overflowY: 'hidden',
+        overflowX: 'auto',
+      }}
+    >
+      {props.files.map((file) => {
+        const isImage = file?.file?.type?.includes('image/')
+
+        if (isImage || file.type === 'image') {
+          return (
+            <FileWrapper
+              key={file.id}
+              id={file.id}
+              addedFiles={props.files}
+              disabled={props.disabled}
+              onRemove={props.onRemove}
+            >
+              <ImageFile
+                src={file.type === 'image' ? file.src : URL.createObjectURL(file.file)}
+                {...props.imageFilePreviewProps}
+              />
+            </FileWrapper>
+          )
+        } else {
+          return (
+            <FileWrapper
+              key={file.id}
+              disabled={props.disabled}
+              id={file.id}
+              addedFiles={props.files}
+              onRemove={props.onRemove}
+            >
+              <DocFile
+                fileName={file?.file?.name || ''}
+                fileType={file?.file?.type || ''}
+                sx={{
+                  ...(props.docFilePreviewProps?.sx || {}),
+                }}
+              />
+            </FileWrapper>
+          )
+        }
+      })}
+    </Box>
+  )
+}
+
 // Image Preview
 export type ImageFileProps<FormSchema> = {
   src: string | undefined
@@ -301,7 +314,7 @@ export type ImageFileProps<FormSchema> = {
 export function ImageFile<FormSchema>(props: ImageFileProps<FormSchema>) {
   return props.src ? (
     <Box
-      data-id='ProductImageFile'
+      data-id='ImageFile'
       sx={{
         position: 'relative',
         width: 'fit-content',
@@ -412,21 +425,25 @@ type AddedFilesProps = {
   name?: string
 }
 
-const FileWrapper = (props: {
+type FileWrapperProps = {
   id: string
   children: any
-  onRemove: (props: { updatedAddedFiles: AddedFilesProps[] }) => any
+  onRemove?: (props: { updatedAddedFiles: AddedFilesProps[] }) => any
   addedFiles: AddedFilesProps[]
   disabled?: boolean
-}) => {
-  const handleRemove = () => {
-    const updatedAddedFiles: AddedFilesProps[] = props.addedFiles.filter(
-      (file) => file.id !== props.id,
-    )
+}
 
-    props.onRemove({
-      updatedAddedFiles,
-    })
+const FileWrapper = (props: FileWrapperProps) => {
+  const handleRemove = () => {
+    if (props.onRemove) {
+      const updatedAddedFiles: AddedFilesProps[] = props.addedFiles.filter(
+        (file) => file.id !== props.id,
+      )
+
+      props.onRemove({
+        updatedAddedFiles,
+      })
+    }
   }
 
   return (
@@ -438,7 +455,7 @@ const FileWrapper = (props: {
     >
       {props.children}
 
-      {!props.disabled && (
+      {!props.disabled && props.onRemove && (
         <RemoveIcon
           onClick={handleRemove}
           sx={{
