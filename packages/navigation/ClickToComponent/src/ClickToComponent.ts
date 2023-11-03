@@ -41,8 +41,10 @@ export default function ClickToComponent({ editor = 'vscode' }) {
       if (state === State.HOVER && target instanceof HTMLElement) {
         const source = getSourceForElement(target)
         if (!source) return null
-        const path = getPathToSource(source)
-        const url = `${editor}://file/${path}`
+        const path = getPathToSource(source).startsWith('/')
+          ? getPathToSource(source)
+          : `/${getPathToSource(source)}`
+        const url = `${editor}://file${path}`
 
         event.preventDefault()
         window.open(url)
@@ -56,7 +58,9 @@ export default function ClickToComponent({ editor = 'vscode' }) {
   const onClose = React.useCallback(
     function handleClose(returnValue) {
       if (returnValue) {
-        const url = `${editor}://file/${returnValue}`
+        const url = `${editor}://file${
+          returnValue.startsWith('/') ? returnValue : `/${returnValue}`
+        }`
         window.open(url)
       }
 
