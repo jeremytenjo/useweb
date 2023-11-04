@@ -19,7 +19,7 @@
   const { entryPoint, entryPointFile } = await getEntryPoint(packageDir)
   const outputPath = args.outputPath || packageDir
   const format = args.format || 'esm'
-  let target = args.target || 'es2019'
+  let target = args.target || 'es2022'
   const typesOutputDir = args.typesOutputDir || 'types'
   let outfile = path.join(outputPath, outputBuildFolder, 'index.js')
   const platform = args.node ? 'node' : 'browser'

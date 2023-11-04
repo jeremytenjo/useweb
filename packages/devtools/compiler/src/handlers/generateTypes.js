@@ -33,6 +33,7 @@ module.exports = async function generateTypes({
     allowJs: true,
     noImplicitThis: true,
     noUnusedLocals: true,
+    moduleResolution: 'node',
     noUnusedParameters: true,
     noUncheckedIndexedAccess: true,
     skipLibCheck: true,
