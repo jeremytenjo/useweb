@@ -11,9 +11,15 @@ export type AssertProps<PropsSchema = object> = {
  */
 export default function assert<PropsSchema = object>(props: AssertProps<PropsSchema>) {
   const missingProps: string[] = []
+  const throwExtra = {
+    cause: {
+      props,
+      missingProps,
+    },
+  }
 
   if (!props.props && !props.condition) {
-    throw new Error('props are undefined')
+    throw new Error('props are undefined', throwExtra)
   }
 
   if (props.props) {
@@ -22,16 +28,16 @@ export default function assert<PropsSchema = object>(props: AssertProps<PropsSch
         const reqProp = String(requiredProp)
 
         if (props.props?.[reqProp] === undefined) {
-          throw new Error(`Missing required prop: ${reqProp}`)
+          throw new Error(`Missing required prop: ${reqProp}`, throwExtra)
         }
       })
     }
 
     if (missingProps.length) {
-      throw new Error(`Missing props: ${missingProps.join(',')}`)
+      throw new Error(`Missing props: ${missingProps.join(',')}`, throwExtra)
     }
   } else if (!Boolean(props.condition)) {
-    throw new Error(`condition failed`)
+    throw new Error(`condition failed`, throwExtra)
   }
 }
 

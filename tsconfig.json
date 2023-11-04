@@ -21,6 +21,11 @@
       "*": ["devtools/ts/declaredModules/*"]
     }
   },
-  "include": ["./devtools/**/*", "./scripts/**/*", "devtools/ts/declaredModules/*"],
+  "include": [
+    "./devtools/**/*",
+    "./scripts/**/*",
+    "devtools/ts/declaredModules/*",
+    "packages"
+  ],
   "exclude": ["node_modules"]
 }

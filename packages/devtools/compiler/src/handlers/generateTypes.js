@@ -11,6 +11,7 @@ module.exports = async function generateTypes({
   outputBuildFolder,
   typesOutputDir,
   indexDtsDirPathFallback,
+  target,
 }) {
   if (entryPointFile !== 'index.ts' && entryPointFile !== 'index.tsx') return null
 
@@ -25,8 +26,8 @@ module.exports = async function generateTypes({
     esModuleInterop: true,
     isolatedModules: true,
     jsx: 'react',
-    lib: ['ESNext', 'dom'],
-    target: 'es5',
+    lib: [target],
+    target,
     noImplicitAny: false,
     noImplicitReturns: false,
     allowJs: true,

@@ -1,6 +1,6 @@
 {
   "name": "@useweb/assert",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "main": "./build/index.js",
   "type": "module",
   "author": "Jeremy Tenjo",
@@ -9,13 +9,13 @@
     "build"
   ],
   "scripts": {
-    "build": "node ./node_modules/@useweb/compiler/build",
+    "build": "node ./node_modules/@useweb/compiler/build --target es2022",
     "build:watch": "node ./node_modules/@useweb/compiler/build --watch",
     "deploy:major": "npm run build && npm version major && npm publish --access public",
     "deploy:minor": "npm run build && npm version minor && npm publish --access public",
     "deploy:patch": "npm run build && npm version patch && npm publish --access public"
   },
   "devDependencies": {
-    "@useweb/compiler": "2.15.0"
+    "@useweb/compiler": "2.17.1"
   }
 }

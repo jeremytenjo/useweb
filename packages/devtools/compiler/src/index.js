@@ -59,6 +59,7 @@
     outputBuildFolder,
     typesOutputDir,
     indexDtsDirPathFallback: args.indexDtsDirPathFallback,
+    target,
   })
 
   const buildOptions = {
