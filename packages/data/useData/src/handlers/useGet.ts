@@ -110,7 +110,12 @@ export default function useGet<DataSchema, FetcherPayloadProps extends object>(
 
         return fetcherRes
       } catch (error) {
-        throw new Error(String(error), { cause: error.cause })
+        throw new Error(String(error), {
+          cause: {
+            dataId: swrKey(),
+            ...(error.cause || {}),
+          },
+        })
       }
     },
     {
