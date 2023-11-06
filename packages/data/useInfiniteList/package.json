@@ -21,7 +21,7 @@
     "swr": "2.0.4"
   },
   "devDependencies": {
-    "@useweb/compiler": "3.0.0",
+    "@useweb/compiler": "3.0.1",
     "@useweb/use-async": "7.6.8",
     "@useweb/async-tester": "3.2.1"
   }

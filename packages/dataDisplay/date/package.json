@@ -17,7 +17,7 @@
   },
   "devDependencies": {
     "@useweb/async-tester": "2.32.0",
-    "@useweb/compiler": "3.0.0",
+    "@useweb/compiler": "3.0.1",
     "@useweb/use-async": "7.4.0"
   },
   "dependencies": {
