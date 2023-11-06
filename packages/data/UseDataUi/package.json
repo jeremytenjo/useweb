@@ -20,6 +20,6 @@
     "@useweb/use-data": "latest"
   },
   "devDependencies": {
-    "@useweb/compiler": "^3.0.1"
+    "@useweb/compiler": "3.0.1"
   }
 }
