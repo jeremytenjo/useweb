@@ -26,7 +26,7 @@ module.exports = async function generateTypes({
     esModuleInterop: true,
     isolatedModules: true,
     jsx: 'react',
-    lib: [target],
+    lib: [target, 'dom'],
     target,
     noImplicitAny: false,
     noImplicitReturns: false,

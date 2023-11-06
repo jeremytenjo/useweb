@@ -1,6 +1,6 @@
 {
   "name": "@useweb/ui-builder",
-  "version": "12.5.0",
+  "version": "12.7.0",
   "description": "UI components to speed up app development",
   "main": "index.js",
   "type": "module",
@@ -34,7 +34,7 @@
     "ts-toolbelt": "^9.6.0"
   },
   "devDependencies": {
-    "@useweb/compiler": "3.0.0"
+    "@useweb/compiler": "3.0.1"
   },
   "peerDependenciesMeta": {
     "next": {

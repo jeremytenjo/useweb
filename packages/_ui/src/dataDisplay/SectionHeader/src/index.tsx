@@ -27,6 +27,7 @@ export default function SectionHeader(defaultProps: SectionHeaderProps) {
     >
       <Skeleton loading={props.loading}>
         <Text
+          data-id='SectionHeader_title'
           text={props.title}
           tag='h2'
           sx={{
@@ -41,6 +42,7 @@ export default function SectionHeader(defaultProps: SectionHeaderProps) {
       {props.subTitle && (
         <Skeleton loading={props.loading}>
           <Text
+            data-id='SectionHeader_subTitle'
             text={props.subTitle}
             tag='p'
             sx={{

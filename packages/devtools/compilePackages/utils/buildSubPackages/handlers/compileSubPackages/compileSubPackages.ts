@@ -6,7 +6,7 @@ import { type PayloadProps } from '../../buildSubPackages'
 import shell from '../../../../../../node/shell/shell.js'
 
 export default async function compileSubPackages({
-  subPackagesPaths,
+  subPackagesPaths = [],
   payload = {} as PayloadProps,
 }) {
   return await Promise.all(
