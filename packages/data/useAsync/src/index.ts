@@ -1,7 +1,9 @@
 import { useState, useCallback, useEffect } from 'react'
 
 export type UseAsyncProps<ExecPayload = any, ResultSchema = any> = {
-  fn: (props: ExecPayload) => any | ((props: ExecPayload) => Promise<any>)
+  fn: (
+    props: ExecPayload,
+  ) => ResultSchema | ((props: ExecPayload) => Promise<ResultSchema>)
   autoExec?: boolean
   defaultData?: ResultSchema
   defaultPayload?: ExecPayload
@@ -54,7 +56,7 @@ export default function useAsync<ExecPayload, ResultSchema>({
         onLoading && onLoading({ loading: true })
         setResult(defaultData as ResultSchema)
         setError(null)
-        const res: ResultSchema = await fn(payloadFull)
+        const res: ResultSchema = (await fn(payloadFull)) as any
         setResult(res)
         onResult && onResult({ result: res })
         return { result: res, error: undefined }
