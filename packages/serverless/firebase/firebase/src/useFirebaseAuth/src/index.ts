@@ -175,7 +175,7 @@ export default function useFirebaseAuth<
     onLoading: (loading) => {
       onSignUpLoading(loading)
     },
-    onError: (error) => {
+    onError: ({ error }) => {
       onSignUpError({ error })
     },
   })
