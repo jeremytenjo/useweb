@@ -138,7 +138,12 @@ export default function FetchingUi<ResultProps = any, ExecProps = any>(
               },
             }}
           >
-            <Tabs value={value} onChange={handleChange} aria-label='Fetching UI Tabs'>
+            <Tabs
+              data-id='FetchingUI_Tabs'
+              value={value}
+              onChange={handleChange}
+              aria-label='Fetching UI Tabs'
+            >
               <Tab label='Results' />
               {showTSTypesTab && <Tab label='Result TS Types' />}
             </Tabs>
