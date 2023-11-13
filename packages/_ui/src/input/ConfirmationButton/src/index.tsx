@@ -2,7 +2,6 @@ import React, { useState } from 'react'
 import Button, { type ButtonProps } from '@useweb/ui/Button'
 import Dialog, { type DialogProps } from '@useweb/ui/Dialog'
 import ErrorMessage from '@useweb/ui/ErrorMessage'
-import Text from '@useweb/ui/Text'
 import useAsync, { type UseAsyncProps } from '@useweb/use-async'
 import { useComponentUiTheme } from '@useweb/ui-theme'
 
@@ -16,8 +15,6 @@ export type ConfirmationButtonProps<FetcherReturn = any, FnpayloadSchema = any> 
     children?: any
     'data-id'?: string
   }
-  message?: string
-  messageSx?: ButtonProps['sx']
   fn: Omit<UseAsyncProps<FnpayloadSchema, FetcherReturn>, 'onResult'>
   acceptButtonProps: Partial<ButtonProps> & {
     acceptText: string
@@ -154,20 +151,7 @@ export default function ConfirmationButton<FetcherReturn = any, FnpayloadSchema 
           </>
         }
       >
-        {props.message ? (
-          <Text
-            text={props.message}
-            tag='p'
-            sx={{
-              ...(props.messageSx || {
-                fontSize: '14px',
-                color: 'gray.700',
-              }),
-            }}
-          />
-        ) : (
-          props.dialogProps.children || 'Missing message or dialogProps.children'
-        )}
+        {props.dialogProps.children || 'Missing message or dialogProps.children'}
         <ErrorMessage
           sx={{
             mt: 1,
