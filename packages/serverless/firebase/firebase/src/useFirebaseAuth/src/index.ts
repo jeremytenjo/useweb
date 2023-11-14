@@ -7,7 +7,7 @@ import {
 } from 'firebase/auth'
 import { doc, getDoc, getFirestore, setDoc, updateDoc } from 'firebase/firestore'
 import create from 'zustand'
-import useAsync from '@useweb/use-async'
+import useAsync, { type UseAsyncProps } from '@useweb/use-async'
 import assert from '@useweb/assert'
 import useData, { useDataCache, type UseDataProps } from '@useweb/use-data'
 
@@ -54,15 +54,15 @@ export type UseFirebaseAuthProps<
 > = {
   auth: AuthInterface
   // sign in
-  signInFetcher: (props: SignInFetcherProps) => void | Promise<void>
+  signInFetcher: UseAsyncProps<SignInFetcherProps>['fn']
   onSignIn?: (props: { result: UserSchema }) => any
   onSignInLoading?: (props: { loading: boolean }) => any
   onSignInError?: (props: { error: any }) => any
   // sign up
-  signUpFetcher: (props: SignUpFetcherProps) => void | Promise<void>
+  signUpFetcher: UseAsyncProps<SignUpFetcherProps>['fn']
   onSignUp?: (props: OnSignUpProps) => any
   onSignUpLoading?: (props: { loading: boolean }) => any
-  onSignUpError?: (props: { error: any }) => any
+  onSignUpError?: UseAsyncProps['onError']
   // other
   onUserNotInFirestore: (props: { authUser: User }) => {
     user: UserSchema
