@@ -15,6 +15,7 @@ export type PhoneInputProps<FormSchema> = {
   hideErrorMessage?: boolean
   innerSx?: BoxProps['sx']
   errorSx?: BoxProps['sx']
+  disabled?: boolean
   required?: string
   onChange?: (newValue: { value: number }) => any
   onInputClear?: () => any
@@ -29,7 +30,8 @@ export type PhoneInputProps<FormSchema> = {
   labelRightIcon?: React.ReactNode
   defaultCountry?: Country
   placeholder?: string
-} & FeatureProps<any>
+  phoneInputLibProps?: FeatureProps<any>
+}
 
 /**
  * @example
@@ -146,7 +148,7 @@ export default function PhoneInput<FormSchema>(
 
       {/* PhoneInput */}
       <PhoneInputLib
-        {...props}
+        {...(props.phoneInputLibProps || {})}
         defaultCountry={props.defaultCountry || 'US'}
         placeholder={props.placeholder || name}
         value={value}
@@ -159,6 +161,7 @@ export default function PhoneInput<FormSchema>(
             shouldTouch: true,
           })
         }}
+        disabled={props.disabled}
       />
 
       {/* Error Message */}
