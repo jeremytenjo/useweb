@@ -13,6 +13,7 @@ import Checkbox from '../../fields/Checkbox/src'
 import Radio from '../../fields/Radio/src'
 import RatingInput from '../../fields/RatingInput/src'
 import RangeSlider from '../../fields/RangeSlider/src'
+import PhoneInput from '../../fields/PhoneInput/src'
 
 export default {
   title: 'Input/Forms/Form',
@@ -46,6 +47,7 @@ const Template = () => {
         sx={{ display: 'grid', gap: 2, width: '100%' }}
         // onChange={(props) => console.log(props)}
       >
+        <PhoneInput name='phone' label='Phone Input' />
         <TextField name='test-textfield' label={'Textfield'} />
         <RangeSlider
           minName='test-rangeSlider-min'

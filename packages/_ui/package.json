@@ -1,6 +1,6 @@
 {
   "name": "@useweb/ui-builder",
-  "version": "12.7.1",
+  "version": "12.8.0",
   "description": "UI components to speed up app development",
   "main": "index.js",
   "type": "module",
@@ -34,7 +34,8 @@
     "ts-toolbelt": "^9.6.0"
   },
   "devDependencies": {
-    "@useweb/compiler": "3.0.1"
+    "@useweb/compiler": "3.0.1",
+    "react-phone-number-input": "3.3.7"
   },
   "peerDependenciesMeta": {
     "next": {
