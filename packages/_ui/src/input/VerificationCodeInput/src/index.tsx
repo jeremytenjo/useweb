@@ -15,7 +15,6 @@ export type VerificationCodeInputProps = {
   fieldWidth?: number
   fieldHeight?: number
   autoFocus?: boolean
-  className?: string
   values?: string[]
   disabled?: boolean
   required?: boolean
@@ -37,7 +36,7 @@ export default function VerificationCodeInput(defaultProps: VerificationCodeInpu
         ...(sx || {}),
       }}
     >
-      <ReactCodeInput {...ReactCodeInputProps} />
+      <ReactCodeInput {...ReactCodeInputProps} className='VerificationCodeInput_lib' />
     </Box>
   )
 }
