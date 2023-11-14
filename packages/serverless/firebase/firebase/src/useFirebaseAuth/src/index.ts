@@ -57,7 +57,7 @@ export type UseFirebaseAuthProps<
   signInFetcher: UseAsyncProps<SignInFetcherProps>['fn']
   onSignIn?: (props: { result: UserSchema }) => any
   onSignInLoading?: (props: { loading: boolean }) => any
-  onSignInError?: (props: { error: any }) => any
+  onSignInError?: UseAsyncProps['onError']
   // sign up
   signUpFetcher: UseAsyncProps<SignUpFetcherProps>['fn']
   onSignUp?: (props: OnSignUpProps) => any
@@ -163,7 +163,7 @@ export default function useFirebaseAuth<
       onSignInLoading(loading)
     },
     onError: (error) => {
-      onSignInError({ error })
+      onSignInError(error)
     },
   })
 
@@ -175,8 +175,8 @@ export default function useFirebaseAuth<
     onLoading: (loading) => {
       onSignUpLoading(loading)
     },
-    onError: ({ error }) => {
-      onSignUpError({ error })
+    onError: (error) => {
+      onSignUpError(error)
     },
   })
 
