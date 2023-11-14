@@ -6,6 +6,7 @@ import FormFieldHeader from '@useweb/ui/FormFieldHeader'
 import FormFieldError from '@useweb/ui/FormFieldError'
 import { inputFieldSx } from '@useweb/ui/TextField'
 // https://gitlab.com/catamphetamine/react-phone-number-input
+import type { FeatureProps } from 'react-phone-number-input'
 import PhoneInputLib, { type Country } from 'react-phone-number-input'
 
 export type PhoneInputProps<FormSchema> = {
@@ -14,7 +15,6 @@ export type PhoneInputProps<FormSchema> = {
   hideErrorMessage?: boolean
   innerSx?: BoxProps['sx']
   errorSx?: BoxProps['sx']
-  disabled?: boolean
   required?: string
   onChange?: (newValue: { value: number }) => any
   onInputClear?: () => any
@@ -29,7 +29,7 @@ export type PhoneInputProps<FormSchema> = {
   labelRightIcon?: React.ReactNode
   defaultCountry?: Country
   placeholder?: string
-}
+} & FeatureProps<any>
 
 /**
  * @example
@@ -85,7 +85,7 @@ export default function PhoneInput<FormSchema>(
         '& .PhoneInput': {
           display: 'grid',
           width: '100%',
-          gridTemplateColumns: '40px 1fr',
+          gridTemplateColumns: props.disabled ? '8px 1fr' : '40px 1fr',
           borderWidth: '1px',
           borderStyle: 'solid',
           borderColor: 'gray.300',
@@ -117,7 +117,7 @@ export default function PhoneInput<FormSchema>(
             '& .PhoneInputCountryIcon': {
               width: '100%',
               height: '25px',
-              display: 'block',
+              display: props.disabled ? 'none' : 'block',
               overflow: 'hidden',
 
               '& img': {
@@ -146,7 +146,9 @@ export default function PhoneInput<FormSchema>(
 
       {/* PhoneInput */}
       <PhoneInputLib
+        {...props}
         defaultCountry={props.defaultCountry || 'US'}
+        placeholder={props.placeholder || name}
         value={value}
         onChange={(newValue) => {
           props.onChange && props.onChange({ value: newValue as any })
@@ -157,7 +159,6 @@ export default function PhoneInput<FormSchema>(
             shouldTouch: true,
           })
         }}
-        placeholder={props.placeholder || name}
       />
 
       {/* Error Message */}
