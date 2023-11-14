@@ -27,6 +27,7 @@ export type PhoneInputProps<FormSchema> = {
   forcedErrorMessage?: string
   labelRightIcon?: React.ReactNode
   defaultCountry?: Country
+  placeholder?: string
 }
 
 /**
@@ -155,6 +156,7 @@ export default function PhoneInput<FormSchema>(
             shouldTouch: true,
           })
         }}
+        placeholder={props.placeholder || name}
       />
 
       {/* Error Message */}
