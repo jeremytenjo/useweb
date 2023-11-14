@@ -55,6 +55,7 @@ const muiComponents = [
   'Form', 
   'IconButton', 
   'PasteButton', 
+  'VerificationCodeInput', 
   'Link', 
   'Menu', 
   'MenuItem', 
