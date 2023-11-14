@@ -4,7 +4,8 @@ import { useFormContext, type RegisterOptions } from 'react-hook-form'
 import { useComponentUiTheme } from '@useweb/ui-theme'
 import FormFieldHeader from '@useweb/ui/FormFieldHeader'
 import FormFieldError from '@useweb/ui/FormFieldError'
-import PhoneInputLib from 'react-phone-number-input'
+import { inputFieldSx } from '@useweb/ui/TextField'
+import PhoneInputLib, { type Country } from 'react-phone-number-input'
 
 export type PhoneInputProps<FormSchema> = {
   name: keyof FormSchema
@@ -25,6 +26,7 @@ export type PhoneInputProps<FormSchema> = {
   hintSx?: BoxProps['sx']
   forcedErrorMessage?: string
   labelRightIcon?: React.ReactNode
+  defaultCountry?: Country
 }
 
 /**
@@ -75,8 +77,58 @@ export default function PhoneInput<FormSchema>(
       data-id={`PhoneInput_${name}`}
       sx={{
         display: 'grid',
-        width: 'fit-content',
+        width: '100%',
         borderRadius: '6px',
+
+        '& .PhoneInput': {
+          display: 'grid',
+          width: '100%',
+          gridTemplateColumns: '40px 1fr',
+          borderWidth: '1px',
+          borderStyle: 'solid',
+          borderColor: 'gray.300',
+          boxShadow: '0px 1px 2px rgba(16, 24, 40, 0.05)',
+          borderRadius: '6px',
+          backgroundColor: 'neutral.100',
+          height: '42px',
+
+          '& .PhoneInputCountry': {
+            position: 'relative',
+            alignSelf: 'stretch',
+            display: 'flex',
+            alignItems: 'center',
+            marginRight: '2px',
+
+            '& select': {
+              position: 'absolute',
+              top: '0',
+              left: '0',
+              height: '100%',
+              width: '100%',
+              zIndex: '1',
+              border: '0',
+              opacity: '0',
+              cursor: 'pointer',
+              overflow: 'hidden',
+            },
+
+            '& .PhoneInputCountryIcon': {
+              width: '100%',
+              height: '25px',
+              display: 'block',
+              overflow: 'hidden',
+
+              '& img': {
+                transform: 'scale(0.7)',
+                borderRadius: '6px',
+              },
+            },
+          },
+
+          '& input': {
+            ...(inputFieldSx as any),
+          },
+        },
 
         ...themeStyleOverrides,
         ...(props.sx || {}),
@@ -91,21 +143,19 @@ export default function PhoneInput<FormSchema>(
       />
 
       {/* PhoneInput */}
-      <div>
-        <PhoneInputLib
-          defaultCountry='US'
-          value={value}
-          onChange={(newValue) => {
-            props.onChange && props.onChange({ value: newValue as any })
+      <PhoneInputLib
+        defaultCountry={props.defaultCountry || 'US'}
+        value={value}
+        onChange={(newValue) => {
+          props.onChange && props.onChange({ value: newValue as any })
 
-            setValue(name, newValue, {
-              shouldValidate: true,
-              shouldDirty: true,
-              shouldTouch: true,
-            })
-          }}
-        />
-      </div>
+          setValue(name, newValue, {
+            shouldValidate: true,
+            shouldDirty: true,
+            shouldTouch: true,
+          })
+        }}
+      />
 
       {/* Error Message */}
       {showError && (

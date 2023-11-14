@@ -184,14 +184,7 @@ export default function TextField<FormSchema>(defaultProps: TextFieldProps<FormS
           }}
           type={props.type !== 'password' ? props.type : showToggle ? 'text' : 'password'}
           sx={{
-            outline: 'none',
-            border: 'none',
-            fontSize: '14px',
-            minWidth: 'fill-available',
-            backgroundColor: 'transparent',
-            '&::placeholder': {
-              textTransform: 'capitalize',
-            },
+            ...inputFieldSx,
           }}
           disabled={props.disabled}
           {...(((props.inputProps as any) || {}) as any)}
@@ -303,4 +296,15 @@ export default function TextField<FormSchema>(defaultProps: TextFieldProps<FormS
       )}
     </Box>
   )
+}
+
+export const inputFieldSx: BoxProps['sx'] = {
+  outline: 'none',
+  border: 'none',
+  fontSize: '14px',
+  minWidth: 'fill-available',
+  backgroundColor: 'transparent',
+  '&::placeholder': {
+    textTransform: 'capitalize',
+  },
 }
