@@ -14,5 +14,13 @@ export type LinearProgressProps = MuiLinearProgressProps
  * <LinearProgress open={open} onClose={closeLinearProgress}>Hello</LinearProgress>
  */
 export default function LinearProgress(props: LinearProgressProps) {
-  return <MuiLinearProgress {...props} />
+  return (
+    <MuiLinearProgress
+      {...props}
+      sx={{
+        borderRadius: '100px',
+        ...(props.sx || {}),
+      }}
+    />
+  )
 }
