@@ -40,6 +40,7 @@ const muiComponents = [
   'FileInput', 
   'FormFieldError', 
   'FormFieldHeader', 
+  'Autocomplete', 
   'Checkbox', 
   'Counter', 
   'DatePicker', 
