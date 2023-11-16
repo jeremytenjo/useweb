@@ -74,3 +74,5 @@ export default function Menu(props: MenuProps) {
     </>
   )
 }
+
+export { MuiMenu }

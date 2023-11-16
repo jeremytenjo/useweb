@@ -5,7 +5,7 @@ import Popover, { type PopoverProps } from '../src/index'
 
 const defaultArgs: PopoverProps = {
   children: 'content',
-  trigger: <>asdf</>,
+  open: true,
 }
 
 export default {
