@@ -212,37 +212,13 @@ export default function TextField<FormSchema>(defaultProps: TextFieldProps<FormS
                 {props.clearComponent}
               </Box>
             ) : (
-              <IconButton
-                name={`${name} reset`}
-                aria-label={`${name} reset`}
+              <DefaultTextFieldClearComponent
+                name={name}
                 onClick={clearInput}
-                sx={{
-                  visibility: !!value ? 'visible' : 'hidden',
-                  width: '24px',
-                  height: '24px',
-                  border: 'none',
-                  display: 'grid',
-                  alignItems: 'center',
-                  p: '0px',
-                  alignSelf: 'start',
-                  transform: props.RightIcon ? 'translateY(3px)' : 'none',
-                }}
-              >
-                {props.resetIcon || (
-                  <svg
-                    width='10'
-                    height='10'
-                    viewBox='0 0 10 10'
-                    fill='none'
-                    xmlns='http://www.w3.org/2000/svg'
-                  >
-                    <path
-                      d='M9.5 0.956786L8.54321 0L4.75 3.79321L0.956786 0L0 0.956786L3.79321 4.75L0 8.54321L0.956786 9.5L4.75 5.70679L8.54321 9.5L9.5 8.54321L5.70679 4.75L9.5 0.956786Z'
-                      fill='#667085'
-                    />
-                  </svg>
-                )}
-              </IconButton>
+                value={value}
+                RightIcon={props.RightIcon}
+                resetIcon={props.resetIcon}
+              />
             )}
           </Box>
         ) : null}
@@ -307,4 +283,46 @@ export const inputFieldSx: BoxProps['sx'] = {
   '&::placeholder': {
     textTransform: 'capitalize',
   },
+}
+
+export const DefaultTextFieldClearComponent = (props: {
+  name: string
+  onClick: () => any
+  value: any
+  RightIcon: TextFieldProps<any>['RightIcon']
+  resetIcon: TextFieldProps<any>['resetIcon']
+}) => {
+  return (
+    <IconButton
+      name={`${props.name} reset`}
+      aria-label={`${props.name} reset`}
+      onClick={props.onClick}
+      sx={{
+        visibility: !!props.value ? 'visible' : 'hidden',
+        width: '24px',
+        height: '24px',
+        border: 'none',
+        display: 'grid',
+        alignItems: 'center',
+        p: '0px',
+        alignSelf: 'start',
+        transform: props.RightIcon ? 'translateY(3px)' : 'none',
+      }}
+    >
+      {props.resetIcon || (
+        <svg
+          width='10'
+          height='10'
+          viewBox='0 0 10 10'
+          fill='none'
+          xmlns='http://www.w3.org/2000/svg'
+        >
+          <path
+            d='M9.5 0.956786L8.54321 0L4.75 3.79321L0.956786 0L0 0.956786L3.79321 4.75L0 8.54321L0.956786 9.5L4.75 5.70679L8.54321 9.5L9.5 8.54321L5.70679 4.75L9.5 0.956786Z'
+            fill='#667085'
+          />
+        </svg>
+      )}
+    </IconButton>
+  )
 }
