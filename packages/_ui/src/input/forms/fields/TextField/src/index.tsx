@@ -286,11 +286,12 @@ export const inputFieldSx: BoxProps['sx'] = {
 }
 
 export const DefaultTextFieldClearComponent = (props: {
-  name: string
   onClick: () => any
   value: any
-  RightIcon: TextFieldProps<any>['RightIcon']
-  resetIcon: TextFieldProps<any>['resetIcon']
+  name?: string
+  RightIcon?: TextFieldProps<any>['RightIcon']
+  resetIcon?: TextFieldProps<any>['resetIcon']
+  sx?: BoxProps['sx']
 }) => {
   return (
     <IconButton
@@ -307,6 +308,7 @@ export const DefaultTextFieldClearComponent = (props: {
         p: '0px',
         alignSelf: 'start',
         transform: props.RightIcon ? 'translateY(3px)' : 'none',
+        ...(props.sx || {}),
       }}
     >
       {props.resetIcon || (
