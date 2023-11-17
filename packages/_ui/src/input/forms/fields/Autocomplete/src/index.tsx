@@ -41,7 +41,7 @@ export default function Autocomplete<DataSchema>(
       disablePortal
       id={props.id}
       options={props.options || []}
-      getOptionLabel={(option) => props.getOptionLabel({ option })}
+      getOptionLabel={(option: any) => props.getOptionLabel({ option })}
       filterOptions={(x) => x}
       sx={{
         width: 300,
