@@ -5,7 +5,11 @@ import Form from '../../../Form/src'
 import Autocomplete, { type AutocompleteProps } from '../src/index'
 
 const defaultArgs: AutocompleteProps<any> = {
-  name: 'Autocomplete',
+  id: 'Autocomplete',
+  options: [],
+  hitComponent: () => null,
+  placeholder: 'placeholder',
+  getOptionLabel: () => 'getOptionLabel',
 }
 
 export default {
@@ -37,13 +41,6 @@ export const Default = {
   },
 }
 
-export const Disabled = {
-  ...Default,
-  args: {
-    name: 'dasfasdf',
-    disabled: true,
-  } satisfies AutocompleteProps<any>,
-}
 // export const Variant = {
 //  ...Default,
 //  args: {

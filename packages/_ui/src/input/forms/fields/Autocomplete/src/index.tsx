@@ -1,117 +1,130 @@
-import React, { type ReactElement, useMemo } from 'react'
-import Box, { type BoxProps } from '@mui/material/Box'
-import { useFormContext, type RegisterOptions } from 'react-hook-form'
+import React from 'react'
+import { type BoxProps } from '@mui/material/Box'
 import { useComponentUiTheme } from '@useweb/ui-theme'
-import FormFieldHeader from '@useweb/ui/FormFieldHeader'
-import FormFieldError from '@useweb/ui/FormFieldError'
-import { inputFieldSx } from '@useweb/ui/TextField'
-// https://gitlab.com/catamphetamine/react-phone-number-input
-import type { FeatureProps } from 'react-phone-number-input'
+import Popper from '@useweb/ui/Popper'
+import MuiAutocomplete from '@mui/material/Autocomplete'
+import TextField, { type TextFieldProps } from '@mui/material/TextField'
 
-export type AutocompleteProps<FormSchema> = {
-  name: keyof FormSchema
+export type AutocompleteProps<DataSchema> = {
+  id: string
+  options: DataSchema[]
+  hitComponent: React.FC<{ hit: DataSchema; onClose: () => any }>
+  placeholder: string
+  getOptionLabel: (props: { option: DataSchema }) => string
+  onTextfieldChange?: (props: { value: string }) => any
   sx?: BoxProps['sx']
-  hideErrorMessage?: boolean
-  innerSx?: BoxProps['sx']
-  errorSx?: BoxProps['sx']
-  disabled?: boolean
-  required?: string
-  onChange?: (newValue: { value: number }) => any
-  onInputClear?: () => any
-  registerProps?: RegisterOptions
-  // https://react-hook-form.com/docs/useform/register#options
-  validate?: RegisterOptions['validate']
-  label?: ReactElement | string
-  labelWrapperSx?: BoxProps['sx']
-  hint?: ReactElement | string
-  hintSx?: BoxProps['sx']
-  forcedErrorMessage?: string
-  labelRightIcon?: React.ReactNode
-  placeholder?: string
-  phoneInputLibProps?: FeatureProps<any>
+  textFieldProps?: TextFieldProps
 }
 
 /**
  * @example
  * <Autocomplete name='recipeQuery' />
  */
-export default function Autocomplete<FormSchema>(
-  defaultProps: AutocompleteProps<FormSchema>,
+export default function Autocomplete<DataSchema>(
+  defaultProps: AutocompleteProps<DataSchema>,
 ) {
   const { props, themeStyleOverrides } = useComponentUiTheme<
-    AutocompleteProps<FormSchema>
+    AutocompleteProps<DataSchema>
   >({
     defaultProps,
     componentName: 'Autocomplete',
   })
-  const name = useMemo(() => props.name as string, [props.name])
+  const [autocompleKey, setAutocompleKey] = React.useState(0)
 
-  const {
-    register,
-    watch,
-    setValue,
-    formState: { errors = {} },
-  } = useFormContext()
-
-  register(name, {
-    required: props.required,
-    ...(props.registerProps || {}),
-    validate: props.validate,
-    ...(props.registerProps?.pattern
-      ? {
-          ...props.registerProps?.pattern,
-        }
-      : {}),
-  })
-  const value: string = watch(name) || ''
-  const error = errors[name]
-  const showError =
-    (error && !props.hideErrorMessage && Boolean(error?.message)) ||
-    props.forcedErrorMessage
-  const errorMessage = !error?.message
-    ? props.forcedErrorMessage
-    : error?.message instanceof Error
-    ? String(error?.message).replace(/"/g, '')
-    : JSON.stringify(error?.message).replace(/"/g, '')
-
-  console.log(setValue, value)
+  const resetAutocomplete = () => {
+    setAutocompleKey(autocompleKey + 1)
+  }
 
   return (
-    <Box
-      data-id={`Autocomplete_${name}`}
+    <MuiAutocomplete
+      key={autocompleKey}
+      disablePortal
+      id={props.id}
+      options={props.options || []}
+      getOptionLabel={(option) => props.getOptionLabel({ option })}
+      filterOptions={(x) => x}
       sx={{
-        display: 'grid',
-        width: '100%',
-        borderRadius: '6px',
-
-        '& input': {
-          ...(inputFieldSx as any),
-        },
-
-        ...themeStyleOverrides,
+        width: 300,
+        ...(themeStyleOverrides || {}),
         ...(props.sx || {}),
       }}
-    >
-      <FormFieldHeader
-        label={props.label}
-        labelRightIcon={props.labelRightIcon}
-        labelSx={props.labelWrapperSx}
-        hint={props.hint}
-        hintSx={props.hintSx}
-      />
-      {/* Autocomplete */}
-      Autocomplete
-      {/* Error Message */}
-      {showError && (
-        <FormFieldError
-          errorMessage={errorMessage}
-          className='Autocomplete_ErrorMessage'
-          data-id={`Autocomplete_ErrorMessage`}
+      renderOption={(_, option) => {
+        const handleOnclose = () => {
+          resetAutocomplete()
+        }
+        return <props.hitComponent hit={option} onClose={handleOnclose} />
+      }}
+      PopperComponent={PopperMy}
+      renderInput={(params) => (
+        <TextField
+          {...props.textFieldProps}
+          {...params}
+          onChange={(event) => {
+            props.onTextfieldChange?.({ value: event.currentTarget.value })
+          }}
+          placeholder={props.placeholder}
+          InputProps={{
+            ...params.InputProps,
+            ...(props.textFieldProps?.InputProps || {}),
+          }}
           sx={{
-            ...(props.errorSx || {}),
+            backgroundColor: 'neutral.400',
+            border: `1px solid`,
+            borderColor: 'neutral.300',
+            borderRadius: '14px',
+
+            '& .MuiInputBase': {
+              p: '8px !important',
+            },
+
+            '& fieldset': {
+              border: 'none',
+            },
+
+            '& .MuiInputBase-root': {
+              pr: '8px !important',
+            },
+
+            '& .MuiAutocomplete-endAdornment': {
+              display: 'none',
+            },
+
+            '& input': {
+              color: 'neutral.100',
+              p: '0px !important',
+              fontSize: '14px',
+              '&::placeholder': {
+                color: 'neutral.100',
+              },
+            },
+
+            ...(props?.textFieldProps?.sx || {}),
           }}
         />
       )}
-    </Box>
+    />
+  )
+}
+
+const PopperMy = function (props: any) {
+  return (
+    <Popper
+      {...props}
+      sx={{
+        pt: 1,
+        '& .MuiPaper-root': {
+          backgroundColor: 'neutral.500',
+          border: `1px solid`,
+          borderColor: 'neutral.300',
+          borderRadius: '14px',
+          color: 'neutral.100',
+
+          '& .MuiAutocomplete-noOptions': {
+            color: 'neutral.100',
+          },
+        },
+      }}
+      placement='bottom-start'
+    />
   )
 }
