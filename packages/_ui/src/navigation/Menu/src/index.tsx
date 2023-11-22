@@ -57,6 +57,10 @@ export default function Menu(props: MenuProps) {
         onClose={handleClose}
         MenuListProps={{
           'aria-labelledby': props.id,
+          sx: {
+            p: 0,
+            ...(props.MenuListProps?.sx || {}),
+          },
         }}
       >
         {items?.map((item) => {
