@@ -34,7 +34,7 @@ export default function TableRow(defaultProps: TableRowProps) {
   return (
     <Box
       data-id='TableRow'
-      data-is-header={String(props.isHeader)}
+      data-is-header={String(Boolean(props.isHeader))}
       sx={{
         display: 'grid',
         gridTemplateColumns: props.gridTemplateColumns,

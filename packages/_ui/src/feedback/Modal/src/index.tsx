@@ -1,6 +1,6 @@
 import React from 'react'
 import Box, { type BoxProps } from '@mui/material/Box'
-import Backdrop from '@mui/material/Backdrop'
+import Backdrop, { type BackdropProps } from '@mui/material/Backdrop'
 import MuiModal from '@mui/material/Modal'
 import Fade from '@mui/material/Fade'
 
@@ -8,6 +8,8 @@ export type ModalProps = {
   open: boolean | undefined
   onClose: any | undefined
   children: any
+  backdropProps?: Partial<BackdropProps>
+  wrapperSx?: BoxProps['sx']
   sx?: BoxProps['sx']
 }
 
@@ -15,6 +17,8 @@ export default function Modal({
   open = false,
   onClose = () => null,
   children,
+  backdropProps = {},
+  wrapperSx = {},
   sx = {},
   ...rest
 }: ModalProps) {
@@ -34,9 +38,11 @@ export default function Modal({
         BackdropComponent={Backdrop}
         BackdropProps={{
           timeout: 500,
+          ...backdropProps,
           sx: {
             backdropFilter: 'blur(12.7465px)',
             background: 'linear-gradient(180deg,#dfdfdf 0%, rgba(255, 245, 245, 0) 100%)',
+            ...backdropProps.sx,
           },
         }}
         sx={{
@@ -44,6 +50,7 @@ export default function Modal({
             outline: 'none',
           },
           outline: 'none',
+          ...wrapperSx,
         }}
         {...rest}
       >
