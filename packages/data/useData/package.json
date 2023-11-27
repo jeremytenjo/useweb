@@ -8,7 +8,7 @@
     "build"
   ],
   "scripts": {
-    "build": "node ./node_modules/@useweb/compiler/build",
+    "build": "node ./node_modules/@useweb/compiler/build --debug",
     "build:watch": "node ./node_modules/@useweb/compiler/build --watch",
     "deploy:major": "npm run build && npm version major && npm publish --access public",
     "deploy:minor": "npm run build && npm version minor && npm publish --access public",
@@ -20,7 +20,7 @@
     "swr": "2.0.4"
   },
   "devDependencies": {
-    "@useweb/compiler": "3.0.1"
+    "@useweb/compiler": "3.0.6"
   },
   "dependencies": {
     "@useweb/array-db": "^1.4.0",

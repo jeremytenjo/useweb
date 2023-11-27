@@ -1,6 +1,6 @@
 {
   "name": "@useweb/compiler",
-  "version": "3.0.1",
+  "version": "3.0.6",
   "main": "./build/index.js",
   "author": "Jeremy Tenjo",
   "files": [
