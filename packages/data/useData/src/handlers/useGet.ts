@@ -230,3 +230,25 @@ export default function useGet<DataSchema, FetcherPayloadProps extends object>(
     id: swrId,
   }
 }
+
+// utils
+
+export function genDataId<PayloadSchema>(props: { id: string; payload: PayloadSchema }) {
+  let dataId: string | undefined = props.id
+
+  if (props === undefined) {
+    return { dataId }
+  } else {
+    const params = new URLSearchParams()
+
+    for (const [key, value] of Object.entries(props || {})) {
+      if (value !== undefined) {
+        params.append(key, String(value))
+      }
+    }
+
+    dataId = params.size ? `${dataId}/${params.toString()}` : undefined
+  }
+
+  return { dataId }
+}
