@@ -25,6 +25,6 @@
     "json-to-ts": "^1.7.0"
   },
   "devDependencies": {
-    "@useweb/compiler": "3.0.1"
+    "@useweb/compiler": "3.3.0"
   }
 }

@@ -17,6 +17,6 @@
   },
   "devDependencies": {
     "@useweb/on-swipe": "^1.0.0",
-    "@useweb/compiler": "3.0.1"
+    "@useweb/compiler": "3.3.0"
   }
 }

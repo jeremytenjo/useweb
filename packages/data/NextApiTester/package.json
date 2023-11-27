@@ -25,6 +25,6 @@
     "@useweb/use-fetch": "^1.2.1"
   },
   "devDependencies": {
-    "@useweb/compiler": "3.0.1"
+    "@useweb/compiler": "3.3.0"
   }
 }
