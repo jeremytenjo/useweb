@@ -1,6 +1,6 @@
 {
   "name": "@useweb/compiler",
-  "version": "3.2.3",
+  "version": "3.3.0",
   "main": "./build/index.js",
   "author": "Jeremy Tenjo",
   "files": [
@@ -9,7 +9,9 @@
   "scripts": {
     "build": "node ./src/index --node",
     "build:watch": "node ./src/index --node --watch",
-    "deploy": "npm run build && npm version patch && npm publish --access public"
+    "major": "npm run build && npm version minor && npm publish --access public",
+    "minor": "npm run build && npm version minor && npm publish --access public",
+    "patch": "npm run build && npm version patch && npm publish --access public"
   },
   "peerDependencies": {
     "esbuild": "^0.14.38",
