@@ -32,6 +32,7 @@ export type RemoverProps<DataSchema, RemoverPayloadProps = any> = Remover<
 
 export { default as prefetch } from './helpers/prefetch/prefetch'
 export { default as useDataCache } from './helpers/useDataCache/useDataCache'
+export { genDataId } from './handlers/useGet'
 
 export type UseDataProps<
   DataSchema,
