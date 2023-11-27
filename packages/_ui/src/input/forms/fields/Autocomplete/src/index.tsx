@@ -2,7 +2,9 @@ import React from 'react'
 import { type BoxProps } from '@mui/material/Box'
 import { useComponentUiTheme } from '@useweb/ui-theme'
 import Popper from '@useweb/ui/Popper'
-import MuiAutocomplete from '@mui/material/Autocomplete'
+import MuiAutocomplete, {
+  type AutocompleteProps as MuiAutocompleteProps,
+} from '@mui/material/Autocomplete'
 import TextField, { type TextFieldProps } from '@mui/material/TextField'
 
 export type AutocompleteProps<DataSchema> = {
@@ -14,6 +16,7 @@ export type AutocompleteProps<DataSchema> = {
   onTextfieldChange?: (props: { value: string }) => any
   sx?: BoxProps['sx']
   textFieldProps?: TextFieldProps
+  muiAutocompleteProps?: Partial<MuiAutocompleteProps<any, any, any, any>>
 }
 
 /**
@@ -37,8 +40,10 @@ export default function Autocomplete<DataSchema>(
 
   return (
     <MuiAutocomplete
-      key={autocompleKey}
+      PopperComponent={PopperMy}
+      {...props.muiAutocompleteProps}
       disablePortal
+      key={autocompleKey}
       id={props.id}
       options={props.options || []}
       getOptionLabel={(option: any) => props.getOptionLabel({ option })}
@@ -54,7 +59,6 @@ export default function Autocomplete<DataSchema>(
         }
         return <props.hitComponent hit={option} onClose={handleOnclose} />
       }}
-      PopperComponent={PopperMy}
       renderInput={(params) => (
         <TextField
           {...props.textFieldProps}
