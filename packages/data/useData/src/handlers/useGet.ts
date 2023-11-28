@@ -233,13 +233,27 @@ export default function useGet<DataSchema, FetcherPayloadProps extends object>(
 
 // utils
 
-export function genDataId<PayloadSchema>(props: { id: string; payload: PayloadSchema }) {
+export function genDataId<PayloadSchema>(props: {
+  id: string
+  payload: PayloadSchema
+  undefinedUntilTrue: (keyof PayloadSchema)[]
+}) {
   let dataId: string | undefined = props.id
 
   if (props === undefined) {
     return { dataId }
   } else {
     const params = new URLSearchParams()
+
+    if (props.undefinedUntilTrue?.length) {
+      for (const [key, value] of Object.entries(props || {})) {
+        if (props.undefinedUntilTrue.includes(key as any) && value === undefined) {
+          return {
+            dataId: undefined,
+          }
+        }
+      }
+    }
 
     for (const [key, value] of Object.entries(props || {})) {
       if (value !== undefined) {
