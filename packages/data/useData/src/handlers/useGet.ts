@@ -246,8 +246,8 @@ export function genDataId<PayloadSchema>(props: {
     const params = new URLSearchParams()
 
     if (props.undefinedUntilTrue?.length) {
-      for (const [key, value] of Object.entries(props || {})) {
-        if (props.undefinedUntilTrue.includes(key as any) && value === undefined) {
+      for (const [key1, value1] of Object.entries(props || {})) {
+        if (props.undefinedUntilTrue.includes(key1 as any) && value1 === undefined) {
           return {
             dataId: undefined,
           }
@@ -255,9 +255,9 @@ export function genDataId<PayloadSchema>(props: {
       }
     }
 
-    for (const [key, value] of Object.entries(props || {})) {
-      if (value !== undefined) {
-        params.append(key, String(value))
+    for (const [key2, value2] of Object.entries(props || {})) {
+      if (value2 !== undefined) {
+        params.append(key2, String(value2))
       }
     }
 
