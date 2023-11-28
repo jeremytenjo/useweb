@@ -256,7 +256,7 @@ export function genDataId<PayloadSchema>(props: {
 
     const params = new URLSearchParams()
 
-    for (const [key2, value2] of Object.entries(payload)) {
+    for (const [key2, value2] of Object.entries(payload).sort()) {
       if (value2 !== undefined) {
         params.append(key2, String(value2))
       }
