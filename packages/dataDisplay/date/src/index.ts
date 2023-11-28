@@ -39,3 +39,11 @@ export const unixToIso = (props: { unix: number }) => {
     iso,
   }
 }
+
+export const isoToUnix = (props: { iso: string }) => {
+  const unix = date(props.iso)?.unix()
+
+  return {
+    unix,
+  }
+}
