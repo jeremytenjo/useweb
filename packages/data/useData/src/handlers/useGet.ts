@@ -40,6 +40,7 @@ export type GetReturn<DataSchema, FetcherPayloadProps extends object> = {
   firstItem: DataSchema | undefined
   lastItem: DataSchema | undefined
   id: string | null
+  refetch: () => void
 }
 
 export default function useGet<DataSchema, FetcherPayloadProps extends object>(
@@ -212,6 +213,10 @@ export default function useGet<DataSchema, FetcherPayloadProps extends object>(
     return { latestData, dataId: swrKey() }
   }
 
+  const refetch = () => {
+    globalMutate(swrId)
+  }
+
   const dataIsEmpty = Boolean(id && !fetching && Boolean(!data.length))
   const firstItem = useMemo(() => data?.[0], [data])
   const lastItem = useMemo(() => data?.[data?.length - 1], [data])
@@ -228,6 +233,7 @@ export default function useGet<DataSchema, FetcherPayloadProps extends object>(
     firstItem,
     lastItem,
     id: swrId,
+    refetch,
   }
 }
 
