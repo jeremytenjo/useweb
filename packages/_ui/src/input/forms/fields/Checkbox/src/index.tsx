@@ -100,7 +100,7 @@ export default function Checkbox<FormSchema>(defaultProps: CheckboxProps<FormSch
         display: 'grid',
         width: '100%',
         borderRadius: '6px',
-        cursor: 'pointer',
+        cursor: !props.preventLabelClick ? 'pointer' : 'default',
         userSelect: 'none',
         pointerEvents: props.disabled ? 'none' : 'auto',
 
