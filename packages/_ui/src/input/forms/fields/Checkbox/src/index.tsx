@@ -30,6 +30,7 @@ export type CheckboxProps<FormSchema> = {
   placeLabelRight?: boolean
   placeLabelLeft?: boolean
   horizontal?: boolean
+  preventLabelClick?: boolean
 }
 
 /**
@@ -86,7 +87,9 @@ export default function Checkbox<FormSchema>(defaultProps: CheckboxProps<FormSch
   }
 
   const onLabelClick = () => {
-    handleChange({ target: { checked: !value } } as any)
+    if (!props.preventLabelClick) {
+      handleChange({ target: { checked: !value } } as any)
+    }
   }
 
   return (
