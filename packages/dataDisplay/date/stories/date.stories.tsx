@@ -1,7 +1,7 @@
 //https://storybook.js.org/docs/react/writing-docs/docs-page
 import React from 'react'
 
-import date, { type DateProps, getDateTimestamp } from '../src/index'
+import date, { type DateProps, getToday } from '../src/index'
 
 const defaultArgs: DateProps = {} as any
 
@@ -13,11 +13,11 @@ export default {
 
 // eslint-disable-next-line @typescript-eslint/no-unused-vars
 const Template = (args: DateProps) => {
-  const currentDate = getDateTimestamp()
+  const currentDate = getToday()
 
   return (
     <>
-      <p>getDateTimestamp()</p>
+      <p>getToday()</p>
       <br />
       <p>{currentDate}</p> = <p>{date(currentDate).format('DD/MM/YYYY HH:mm:ss')}</p>
     </>
