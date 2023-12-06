@@ -203,7 +203,7 @@ export default function useFirebaseAuth<
 
   const user: UserSchema = useMemo(() => {
     return authStore?.user
-  }, [authStore?.user])
+  }, [authStore?.user]) as UserSchema
 
   const isSigningIn = useMemo(() => {
     return Boolean(signIn.loading) || Boolean(authStore.isSigningIn)
