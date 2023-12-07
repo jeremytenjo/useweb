@@ -147,7 +147,6 @@ export function Skeleton({
     <span
       className={containerClassName}
       data-testid={containerTestId}
-      aria-live='polite'
       aria-busy={styleOptions.enableAnimation ?? defaultEnableAnimation}
     >
       {Wrapper ? elements.map((el, i) => <Wrapper key={i}>{el}</Wrapper>) : elements}
