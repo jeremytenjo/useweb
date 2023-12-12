@@ -9,6 +9,7 @@ export type ErrorMessageProps = {
   textSx?: AlertProps['sx']
   disableLog?: boolean
   onError?: (props: { error: any; errorMessage: string }) => any
+  metadata?: object
 }
 
 export default function ErrorMessage(props: ErrorMessageProps) {
@@ -19,6 +20,10 @@ export default function ErrorMessage(props: ErrorMessageProps) {
     console.log(
       props.error instanceof Error ? String(props.error) : JSON.stringify(props.error),
     )
+
+    if (props.metadata) {
+      console.log('Metadata:', props.metadata)
+    }
   }
 
   useEffect(() => {
