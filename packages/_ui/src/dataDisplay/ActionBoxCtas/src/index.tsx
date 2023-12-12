@@ -83,6 +83,7 @@ export default function ActionBoxCtas(defaultProps: ActionBoxCtasProps) {
         }}
       >
         <Box
+          data-id='ActionBoxCtas_Inner'
           sx={{
             display: 'grid',
             gap: '15px',
