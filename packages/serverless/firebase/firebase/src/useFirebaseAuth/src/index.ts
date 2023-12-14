@@ -58,6 +58,7 @@ export type UseFirebaseAuthProps<
   onSignIn?: (props: { result: UserSchema }) => any
   onSignInLoading?: (props: { loading: boolean }) => any
   onSignInError?: UseAsyncProps['onError']
+  onSignInFirstTime?: (props: { result: UserSchema }) => any
   // sign up
   signUpFetcher: UseAsyncProps<SignUpFetcherProps>['fn']
   onSignUp?: (props: OnSignUpProps) => any
@@ -87,6 +88,7 @@ export default function useFirebaseAuth<
   onSignIn = () => null,
   onSignInLoading = () => null,
   onSignInError = () => null,
+  onSignInFirstTime = () => null,
 
   signUpFetcher,
   onSignUp = () => null,
@@ -131,6 +133,10 @@ export default function useFirebaseAuth<
               } else {
                 userDoc = res.user
               }
+            }
+
+            if (useAuthStore.getState().user === undefined) {
+              onSignInFirstTime({ result: userDoc as UserSchema })
             }
 
             localStorage.setItem(wasUserSignedInKey, 'true')
