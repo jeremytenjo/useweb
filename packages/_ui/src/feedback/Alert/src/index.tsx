@@ -28,7 +28,11 @@ export default function Alert(props: AlertProps) {
   const { loading, ...titlePropsRest } = titleProps || {}
 
   return (
-    <MuiAlert {...rest} data-severity={props.severity}>
+    <MuiAlert
+      {...rest}
+      data-severity={props.severity}
+      data-has-title={String(Boolean(props?.title))}
+    >
       {props.title && (
         <Skeleton {...(skeletonProps || {})} loading={loading}>
           <AlertTitle
