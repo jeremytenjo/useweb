@@ -313,15 +313,17 @@ export const DefaultTextFieldClearComponent = (props: {
     >
       {props.resetIcon || (
         <svg
-          width='10'
-          height='10'
-          viewBox='0 0 10 10'
-          fill='none'
           xmlns='http://www.w3.org/2000/svg'
+          width='16'
+          height='16'
+          fill='none'
+          viewBox='0 0 16 16'
         >
           <path
-            d='M9.5 0.956786L8.54321 0L4.75 3.79321L0.956786 0L0 0.956786L3.79321 4.75L0 8.54321L0.956786 9.5L4.75 5.70679L8.54321 9.5L9.5 8.54321L5.70679 4.75L9.5 0.956786Z'
-            fill='#667085'
+            fill='#515C6D'
+            fillRule='evenodd'
+            d='M.5 8a7.5 7.5 0 1 1 15 0 7.5 7.5 0 0 1-15 0Zm5.78-2.78a.75.75 0 0 0-1.06 1.06L6.94 8 5.22 9.72a.75.75 0 1 0 1.06 1.06L8 9.06l1.72 1.72a.75.75 0 1 0 1.06-1.06L9.06 8l1.72-1.72a.75.75 0 1 0-1.06-1.06L8 6.94 6.28 5.22Z'
+            clipRule='evenodd'
           />
         </svg>
       )}

@@ -50,6 +50,7 @@ module.exports = [
   '../../packages/_ui/src/navigation/MenuItem/stories/MenuItem.stories.tsx',
   '../../packages/_ui/src/navigation/NavLink/stories/NavLink.stories.tsx',
   '../../packages/_ui/src/navigation/Tabs/stories/Tabs.stories.tsx',
+  '../../packages/_ui/src/progress/CircularProgress/stories/CircularProgress.stories.tsx',
   '../../packages/_ui/src/progress/LinearProgress/stories/LinearProgress.stories.tsx',
   '../../packages/_ui/src/services/google/googleAds/GoogleAdUnit/stories/GoogleAdUnit.stories.tsx',
   '../../packages/_ui/src/theme/DesignSystem/DesignSystemPalette/stories/Palette.stories.tsx',
