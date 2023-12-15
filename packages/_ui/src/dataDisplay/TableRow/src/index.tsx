@@ -46,6 +46,7 @@ export default function TableRow(defaultProps: TableRowProps) {
         gap: '40px',
         justifyItems: 'start',
         transition: '0.3s',
+        pointerEvents: props.loading ? 'none' : 'auto',
 
         '&:hover': {
           backgroundColor: props.isHeader ? 'grey.50' : 'gray.25',
