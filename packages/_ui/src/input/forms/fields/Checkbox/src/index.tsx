@@ -153,6 +153,35 @@ export default function Checkbox<FormSchema>(defaultProps: CheckboxProps<FormSch
             onChange={handleChange}
             inputProps={{ 'aria-label': 'controlled' }}
             disabled={props.disabled}
+            icon={
+              <svg
+                data-id='Checkbox_uncheckedIcon'
+                xmlns='http://www.w3.org/2000/svg'
+                width='18'
+                height='18'
+                fill='none'
+                viewBox='0 0 18 18'
+              >
+                <rect width='17' height='17' x='.5' y='.5' stroke='#646464' rx='8.5' />
+              </svg>
+            }
+            checkedIcon={
+              <svg
+                data-id='Checkbox_checkedIcon'
+                xmlns='http://www.w3.org/2000/svg'
+                width='18'
+                height='18'
+                fill='none'
+                viewBox='0 0 18 18'
+              >
+                <rect width='17' height='17' x='.5' y='.5' fill='#0E0E0E' rx='8.5' />
+                <rect width='17' height='17' x='.5' y='.5' stroke='#646464' rx='8.5' />
+                <path
+                  fill='#fff'
+                  d='m7.178 11.023-2.37-2.177L4 9.582 7.178 12.5 14 6.236l-.802-.736-6.02 5.523Z'
+                />
+              </svg>
+            }
           />
         </div>
 
