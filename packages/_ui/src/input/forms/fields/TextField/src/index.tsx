@@ -283,7 +283,9 @@ export default function TextField<FormSchema>(defaultProps: TextFieldProps<FormS
                     valueLength: value?.length || 0,
                     maxLength: props.maxLength,
                   })
-                : `${value?.length || 0}/${props.maxLength}`
+                : `${
+                    value?.length?.toLocaleString() || 0
+                  }/${props.maxLength?.toLocaleString()}`
             }
             tag='p'
             sx={{

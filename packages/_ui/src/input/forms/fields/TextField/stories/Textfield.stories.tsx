@@ -210,7 +210,7 @@ export const MaxLength = {
     label: 'here is a label',
     labelRightIcon: <p>asdf</p>,
     multiline: true,
-    maxLength: 15,
+    maxLength: 1500,
   } satisfies TextFieldProps<any>,
 }
 
