@@ -57,6 +57,9 @@ export default function NavLink(defaultProps: NavLinkProps) {
             ? isActiveColor || 'red'
             : isInactiveColor || 'red',
         },
+        height: '100%',
+        display: 'flex',
+        alignItems: 'center',
         ...themeStyleOverrides,
         ...(props.sx || {}),
         ...((isActive ? props.activeSx || {} : {}) as any),
