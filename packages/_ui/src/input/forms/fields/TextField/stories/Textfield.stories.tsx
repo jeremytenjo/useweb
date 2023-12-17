@@ -4,10 +4,11 @@ import Button from '@useweb/ui/Button'
 
 import Text from '../../../../../dataDisplay/Text/src'
 import Form from '../../../Form/src'
+import type { TextFieldProps } from '../src'
 
-import { TextField, type TextFieldProps } from './component'
+import { TextField } from './component'
 
-const defaultArgs: TextFieldProps = {
+const defaultArgs: TextFieldProps<any> = {
   name: 'TextField',
 }
 
@@ -34,7 +35,7 @@ export const Default = {
   },
 }
 
-const variantArgs: TextFieldProps = {
+const variantArgs: TextFieldProps<any> = {
   name: 'World',
   registerProps: {
     pattern: {
@@ -50,7 +51,7 @@ export const Validate = {
   args: variantArgs,
 }
 
-const RequiredArgs: TextFieldProps = {
+const RequiredArgs: TextFieldProps<any> = {
   name: 'World',
   required: 'required field',
 }
@@ -60,7 +61,7 @@ export const Required = {
   args: RequiredArgs,
 }
 
-const LabelArgs: TextFieldProps = {
+const LabelArgs: TextFieldProps<any> = {
   name: 'World',
   required: 'required field',
   label: <Text text='Video Url' />,
@@ -74,7 +75,7 @@ export const Label = {
   args: LabelArgs,
 }
 
-const PasswordArgs: TextFieldProps = {
+const PasswordArgs: TextFieldProps<any> = {
   name: 'withpass',
   type: 'password',
 }
@@ -84,7 +85,7 @@ export const Password = {
   args: PasswordArgs,
 }
 
-const IsNumberArgs: TextFieldProps = {
+const IsNumberArgs: TextFieldProps<any> = {
   name: 'number',
   type: 'number',
 }
@@ -186,9 +187,45 @@ export const Disabled = {
 export const LabelRightIcon = {
   ...Default,
   args: {
+    ...defaultArgs,
     label: 'here is a label',
     labelRightIcon: <p>asdf</p>,
   },
+}
+
+export const Multiline = {
+  ...Default,
+  args: {
+    ...defaultArgs,
+    label: 'here is a label',
+    labelRightIcon: <p>asdf</p>,
+    multiline: true,
+  } satisfies TextFieldProps<any>,
+}
+
+export const MaxLength = {
+  ...Default,
+  args: {
+    ...defaultArgs,
+    label: 'here is a label',
+    labelRightIcon: <p>asdf</p>,
+    multiline: true,
+    maxLength: 15,
+  } satisfies TextFieldProps<any>,
+}
+
+export const MaxLengthLabel = {
+  ...Default,
+  args: {
+    ...defaultArgs,
+    label: 'here is a label',
+    labelRightIcon: <p>asdf</p>,
+    multiline: true,
+    maxLength: 15,
+    maxLengthLabel: (p) => {
+      return `You have ${p.valueLength} of ${p.maxLength} characters left`
+    },
+  } satisfies TextFieldProps<any>,
 }
 // export const Variant = {
 //  ...Default,

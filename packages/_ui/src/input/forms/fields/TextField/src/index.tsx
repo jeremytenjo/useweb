@@ -41,6 +41,11 @@ export type TextFieldProps<FormSchema> = {
   hideClearComponent?: boolean
   labelRightIcon?: React.ReactNode
   rows?: number
+  maxLength?: number
+  maxLengthLabel?: (props: {
+    maxLength: number
+    valueLength: number
+  }) => ReactElement | string
 }
 
 /**
@@ -67,6 +72,7 @@ export default function TextField<FormSchema>(defaultProps: TextFieldProps<FormS
   } = useFormContext()
   const { ref, ...restRegister } = register(name, {
     required: props.required,
+    maxLength: props?.maxLength,
     onChange: () => props.onChange && props.onChange({ value: getValues(name) }),
     ...(props.registerProps || {}),
     validate: props.validate,
@@ -118,7 +124,6 @@ export default function TextField<FormSchema>(defaultProps: TextFieldProps<FormS
         hint={props.hint}
         hintSx={props.hintSx}
       />
-
       <Box
         id={props.id}
         data-id={`textfield_inner`}
@@ -174,6 +179,7 @@ export default function TextField<FormSchema>(defaultProps: TextFieldProps<FormS
         <Box
           data-id={`textfield_Input`}
           component={props.multiline ? 'textarea' : 'input'}
+          maxLength={props.maxLength}
           placeholder={props.placeholder || props.name}
           autoCapitalize='off'
           autoComplete='off'
@@ -259,6 +265,34 @@ export default function TextField<FormSchema>(defaultProps: TextFieldProps<FormS
           </Box>
         )}
       </Box>
+
+      {props.maxLength && (
+        <Box
+          data-id='Textfield_MaxWords'
+          sx={{
+            width: '100%',
+            display: 'grid',
+            justifyContent: 'end',
+            mt: '5px',
+          }}
+        >
+          <Text
+            text={
+              props.maxLengthLabel
+                ? props.maxLengthLabel({
+                    valueLength: value?.length || 0,
+                    maxLength: props.maxLength,
+                  })
+                : `${value?.length || 0}/${props.maxLength}`
+            }
+            tag='p'
+            sx={{
+              fontWeight: '500',
+              fontSize: '12px',
+            }}
+          />
+        </Box>
+      )}
 
       {/* Error Message */}
       {showError && (
