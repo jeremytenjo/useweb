@@ -62,8 +62,16 @@ export const Disabled = {
   args: {
     ...defaultArgs,
     label: 'Label',
-    placeLabelLeft: true,
     disabled: true,
+  } satisfies CheckboxProps<any>,
+}
+
+export const DisableCheckIconHoverEffect = {
+  ...Default,
+  args: {
+    ...defaultArgs,
+    label: 'Label',
+    disableCheckIconHoverEffect: true,
   } satisfies CheckboxProps<any>,
 }
 

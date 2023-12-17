@@ -31,6 +31,7 @@ export type CheckboxProps<FormSchema> = {
   placeLabelLeft?: boolean
   horizontal?: boolean
   preventLabelClick?: boolean
+  disableCheckIconHoverEffect?: boolean
 }
 
 /**
@@ -105,7 +106,7 @@ export default function Checkbox<FormSchema>(defaultProps: CheckboxProps<FormSch
         pointerEvents: props.disabled ? 'none' : 'auto',
 
         '& [data-id="Checkbox_wrapper"]': {
-          ml: !props.placeLabelLeft ? '-11px' : 0,
+          ml: !props.placeLabelLeft ? '-9px' : 0,
         },
 
         ...themeStyleOverrides,
@@ -127,6 +128,14 @@ export default function Checkbox<FormSchema>(defaultProps: CheckboxProps<FormSch
                 '& [data-id="FormFieldHeader"]': {
                   mb: 0,
                   transform: 'translateY(1px)',
+                },
+              }
+            : {}),
+
+          ...(props.disableCheckIconHoverEffect
+            ? {
+                '& .MuiButtonBase-root.MuiCheckbox-root': {
+                  backgroundColor: 'transparent !important',
                 },
               }
             : {}),
