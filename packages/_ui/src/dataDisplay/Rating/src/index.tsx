@@ -2,7 +2,6 @@ import React from 'react'
 import type { BoxProps } from '@useweb/ui/Box'
 import Box from '@useweb/ui/Box'
 import Text from '@useweb/ui/Text'
-import SvgIcon from '@mui/material/SvgIcon'
 import MuiRating, { type RatingProps as MuiRatingProps } from '@mui/material/Rating'
 import { useComponentUiTheme } from '@useweb/ui-theme'
 
@@ -51,25 +50,11 @@ const RatingShortStyle = (
         display: 'flex',
         gap: '3px',
         alignItems: 'center',
+        position: 'relative',
         ...(props.themeStyleOverrides || {}),
         ...((props.sx || {}) as any),
       }}
     >
-      {/* Star */}
-      <SvgIcon
-        sx={{
-          width: '17px',
-          height: 'auto',
-        }}
-        data-id='StarIcon'
-        className='MuiSvgIcon-root MuiSvgIcon-fontSizeInherit css-1vooibu-MuiSvgIcon-root'
-        focusable='false'
-        aria-hidden='true'
-        viewBox='0 0 24 24'
-        data-testid='StarIcon'
-      >
-        <path d='M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z'></path>
-      </SvgIcon>
       {/* Rating */}
       <Text
         data-id='RatingShortStyle_rating'
@@ -78,6 +63,15 @@ const RatingShortStyle = (
         sx={{
           fontWeight: '700',
           fontSize: '14px',
+          ml: '16px',
+          '&::before': {
+            position: 'absolute',
+            top: '1px',
+            bottom: '0',
+            left: '0px',
+            margin: 'auto',
+            content: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='none' viewBox='0 0 14 14'%3E%3Cpath fill='%23FFBD59' d='M5.738.626c.336-.835 1.518-.835 1.855 0l1.291 3.201a.333.333 0 0 0 .282.208l3.244.265c.88.071 1.242 1.164.58 1.747l-2.462 2.165a.333.333 0 0 0-.106.322l.787 3.578c.197.894-.81 1.56-1.556 1.03l-2.794-1.99a.333.333 0 0 0-.387 0l-2.794 1.99c-.746.53-1.754-.136-1.557-1.03l.787-3.578a.333.333 0 0 0-.105-.322L.34 6.047C-.323 5.464.04 4.371.92 4.3l3.243-.265a.333.333 0 0 0 .282-.208L5.738.626Z'/%3E%3C/svg%3E")`,
+          },
         }}
       />
       {/* Reviews Amount */}
