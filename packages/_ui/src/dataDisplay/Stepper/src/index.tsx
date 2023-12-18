@@ -9,6 +9,7 @@ export type StepperProps = {
   steps: {
     label: string
     onClick?: (props: { stepIndex: number }) => any
+    disabled?: boolean
   }[]
   activeStep: number
   muiStepperProps?: MuiStepperProps
@@ -56,7 +57,13 @@ export default function Stepper(defaultProps: StepperProps) {
             data-id='Stepper'
             key={step.label}
             {...stepProps}
+            sx={{
+              cursor: step?.onClick ? 'pointer' : 'default',
+              pointerEvents: step?.disabled ? 'none' : 'auto',
+              ...(props.sx || {}),
+            }}
             onClick={() =>
+              step?.onClick &&
               step?.onClick({
                 stepIndex,
               })
