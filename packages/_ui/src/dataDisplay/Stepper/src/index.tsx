@@ -60,6 +60,7 @@ export default function Stepper(defaultProps: StepperProps) {
             sx={{
               cursor: step?.onClick ? 'pointer' : 'default',
               pointerEvents: step?.disabled ? 'none' : 'auto',
+              userSelect: 'none',
               ...(props.sx || {}),
             }}
             onClick={() =>
