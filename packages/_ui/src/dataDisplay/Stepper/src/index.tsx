@@ -8,6 +8,7 @@ import { useComponentUiTheme } from '@useweb/ui-theme'
 export type StepperProps = {
   steps: {
     label: string
+    onClick?: (props: { stepIndex: number }) => any
   }[]
   activeStep: number
   muiStepperProps?: MuiStepperProps
@@ -44,14 +45,23 @@ export default function Stepper(defaultProps: StepperProps) {
         ...(props.sx || {}),
       }}
     >
-      {props.steps.map((step) => {
+      {props.steps.map((step, stepIndex) => {
         const stepProps: { completed?: boolean } = {}
         const labelProps: {
           optional?: React.ReactNode
         } = {}
 
         return (
-          <Step data-id='Stepper' key={step.label} {...stepProps}>
+          <Step
+            data-id='Stepper'
+            key={step.label}
+            {...stepProps}
+            onClick={() =>
+              step?.onClick({
+                stepIndex,
+              })
+            }
+          >
             <StepLabel {...labelProps}>
               <Text text={step.label} tag='p' data-id='Stepper_label' />
             </StepLabel>
