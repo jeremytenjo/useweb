@@ -24,7 +24,6 @@ export default function Avatar(props: AvatarProps) {
   return (
     <MuiAvatar
       sx={{
-        posiiton: 'relative',
         '& img': {
           objectFit: 'cover',
         },
