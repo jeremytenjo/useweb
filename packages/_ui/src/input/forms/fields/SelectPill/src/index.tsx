@@ -6,11 +6,9 @@ import FormFieldHeader from '@useweb/ui/FormFieldHeader'
 import FormFieldError from '@useweb/ui/FormFieldError'
 import Text from '@useweb/ui/Text'
 
-type ValueSchema = string | number
-
-export type SelectPillProps<FormSchema> = {
+export type SelectPillProps<FormSchema, OptionValueSchema = string | number> = {
   name: keyof FormSchema
-  options: { label: string; value: ValueSchema; disabled?: boolean }[]
+  options: { label: string; value: OptionValueSchema; disabled?: boolean }[]
   sx?: BoxProps['sx']
   hideErrorMessage?: boolean
   innerSx?: BoxProps['sx']
@@ -18,7 +16,7 @@ export type SelectPillProps<FormSchema> = {
   id?: string
   disabled?: boolean
   required?: string
-  onChange?: (newValue: { value: ValueSchema }) => any
+  onChange?: (newValue: { value: OptionValueSchema }) => any
   registerProps?: RegisterOptions
   // https://react-hook-form.com/docs/useform/register#options
   validate?: RegisterOptions['validate']
@@ -34,7 +32,7 @@ export type SelectPillProps<FormSchema> = {
  * @example
  * <SelectPill name='pill' options={[]} />
  */
-export default function SelectPill<FormSchema>(
+export default function SelectPill<FormSchema, OptionValueSchema>(
   defaultProps: SelectPillProps<FormSchema>,
 ) {
   const { props, themeStyleOverrides } = useComponentUiTheme<SelectPillProps<FormSchema>>(
@@ -75,7 +73,7 @@ export default function SelectPill<FormSchema>(
     ? String(error?.message).replace(/"/g, '')
     : JSON.stringify(error?.message).replace(/"/g, '')
 
-  const onSelectChange = (p: { value: ValueSchema }) => {
+  const onSelectChange = (p: { value: OptionValueSchema }) => {
     setValue(name, p.value)
   }
 
@@ -124,7 +122,9 @@ export default function SelectPill<FormSchema>(
                 label={option.label}
                 disabled={props.disabled || option.disabled}
                 selected={option.value === value}
-                onClick={() => onSelectChange({ value: option.value })}
+                onClick={() =>
+                  onSelectChange({ value: option.value as OptionValueSchema })
+                }
               />
             </Box>
           )
@@ -170,10 +170,6 @@ export const Pill = (props: PillProps) => {
         cursor: 'pointer',
         color: props.selected ? 'neutral.100' : 'neutral.600',
         backgroundColor: props.selected ? 'primary.main' : 'transparent',
-
-        '&:hover, &:focus, &:active': {
-          borderColor: 'primary.light',
-        },
       }}
     >
       <Text

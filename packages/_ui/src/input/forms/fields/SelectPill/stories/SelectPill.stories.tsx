@@ -27,7 +27,7 @@ const Template = (args) => {
 
   return (
     <Form onSubmit={onSubmit}>
-      <SelectPill<{ title: string; lastName: string }> {...args} name='title' />
+      <SelectPill<{ title: string; lastName: string }, any> {...args} name='title' />
     </Form>
   )
 }
