@@ -157,9 +157,9 @@ export const Pill = (props: PillProps) => {
   return (
     <Box
       data-id='Pill'
+      data-selected={String(Boolean(props.selected))}
+      data-disabled={String(Boolean(props.disabled))}
       onClick={props.onClick}
-      data-aria-selected={String(Boolean(props.selected))}
-      data-aria-disabled={String(Boolean(props.disabled))}
       sx={{
         padding: '7px 16px',
         transition: '0.2s',
