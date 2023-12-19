@@ -5,7 +5,7 @@ import Button from '@useweb/ui/Button'
 import Form from '../../../Form/src'
 import DatePicker, { type DatePickerProps } from '../src/index'
 
-const defaultArgs: DatePickerProps = {
+const defaultArgs: DatePickerProps<any> = {
   name: 'date',
   label: 'DatePicker',
 }
@@ -15,7 +15,7 @@ export default {
   args: defaultArgs,
 }
 
-const Template = (args: DatePickerProps) => {
+const Template = (args: DatePickerProps<any>) => {
   return (
     <Form
       defaultValues={{
@@ -46,7 +46,7 @@ export const Default = {
   },
 }
 
-// const variantArgs: DatePickerProps = {
+// const variantArgs: DatePickerProps<any> = {
 //  name: 'World',
 // }
 
@@ -68,5 +68,5 @@ export const Disabled = {
   ...Default,
   args: {
     disabled: true,
-  },
+  } satisfies Partial<DatePickerProps<any>>,
 }

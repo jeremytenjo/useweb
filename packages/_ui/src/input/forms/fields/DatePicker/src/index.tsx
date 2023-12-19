@@ -183,8 +183,9 @@ const ActionBar = (
       }}
     >
       <Button
-        variant={cancelButtonVariant}
+        data-id='DatePickerCancelButton'
         name='DatePickerCancelButton'
+        variant={cancelButtonVariant}
         onClick={props.onCancel}
         sx={{}}
       >
@@ -192,8 +193,9 @@ const ActionBar = (
       </Button>
 
       <Button
-        variant={acceptButtonVariant}
+        data-id='DatePickerOkButton'
         name='DatePickerOkButton'
+        variant={acceptButtonVariant}
         onClick={props.onAccept}
         sx={{}}
       >

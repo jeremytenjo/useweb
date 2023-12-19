@@ -104,9 +104,10 @@ export default function Checkbox<FormSchema>(defaultProps: CheckboxProps<FormSch
         cursor: !props.preventLabelClick ? 'pointer' : 'default',
         userSelect: 'none',
         pointerEvents: props.disabled ? 'none' : 'auto',
+        transform: !props.placeLabelLeft ? 'translateX(3px)' : 'none',
 
         '& [data-id="Checkbox_wrapper"]': {
-          ml: !props.placeLabelLeft ? '-9px' : 0,
+          ml: !props.placeLabelLeft ? '-11px' : '2px',
         },
 
         ...themeStyleOverrides,
