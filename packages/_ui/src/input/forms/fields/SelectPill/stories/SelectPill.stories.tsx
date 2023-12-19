@@ -11,6 +11,9 @@ const defaultArgs: SelectPillProps<any> = {
     { label: 'United States', value: 'us' },
     { label: 'Canada', value: 'ca' },
     { label: 'Mexico', value: 'mx' },
+    { label: 'Mexico', value: 'ma' },
+    { label: 'Mexico', value: 'mr' },
+    { label: 'Mexico', value: 'ml' },
   ],
 }
 

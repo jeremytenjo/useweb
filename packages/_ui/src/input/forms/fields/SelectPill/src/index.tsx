@@ -101,10 +101,9 @@ export default function SelectPill<FormSchema, OptionValueSchema>(
         data-id={`SelectPill_SelectPillList`}
         component='ul'
         sx={{
-          display: 'grid',
-          gridAutoFlow: 'column',
-          justifyContent: 'start',
+          display: 'flex',
           listStyle: 'none',
+          flexWrap: 'wrap',
           gap: 1,
           p: 0,
           m: 0,
