@@ -164,15 +164,15 @@ export const Pill = (props: PillProps) => {
         padding: '7px 16px',
         transition: '0.2s',
         border: '1px solid',
-        borderColor: props.selected ? 'primary.main' : 'transparent',
+        borderColor: props.selected ? 'primary.light' : 'transparent',
         borderRadius: '6px',
         width: 'fit-content',
         cursor: 'pointer',
         color: props.selected ? 'neutral.100' : 'neutral.600',
-        backgroundColor: props.selected ? 'primary.light' : 'transparent',
+        backgroundColor: props.selected ? 'primary.main' : 'transparent',
 
         '&:hover, &:focus, &:active': {
-          borderColor: 'primary.main',
+          borderColor: 'primary.light',
         },
       }}
     >
