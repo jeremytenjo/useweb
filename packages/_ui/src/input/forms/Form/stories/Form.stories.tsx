@@ -14,6 +14,7 @@ import Radio from '../../fields/Radio/src'
 import RatingInput from '../../fields/RatingInput/src'
 import RangeSlider from '../../fields/RangeSlider/src'
 import PhoneInput from '../../fields/PhoneInput/src'
+import SelectPill from '../../fields/SelectPill/src'
 
 export default {
   title: 'Input/Forms/Form',
@@ -48,6 +49,7 @@ const Template = () => {
         // onChange={(props) => console.log(props)}
       >
         <PhoneInput name='phone' label='Phone Input' />
+        <SelectPill name='test-select-pill' label='Select Pill' options={options} />
         <TextField name='test-textfield' label={'Textfield'} />
         <RangeSlider
           minName='test-rangeSlider-min'
