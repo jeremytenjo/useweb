@@ -13,7 +13,6 @@ export type ActionBoxCtasProps = {
   loading?: boolean
   ctas?: any
   forceColumnsOnMobile?: boolean
-  hideIfCtasComponentDoesNotHaveChildren?: boolean
 }
 
 export default function ActionBoxCtas(defaultProps: ActionBoxCtasProps) {
@@ -83,21 +82,19 @@ export default function ActionBoxCtas(defaultProps: ActionBoxCtasProps) {
           width: '50px',
         }}
       >
-        {props.hideIfCtasComponentDoesNotHaveChildren && !props.ctas?.children ? null : (
-          <Box
-            data-id='ActionBoxCtas_Inner'
-            sx={{
-              display: 'grid',
-              gap: '15px',
-              gridAutoFlow: 'column',
-              alignItems: 'center',
-              justifyContent: [mobileJustifyContent, 'end'],
-              ...(props.ctasSx || {}),
-            }}
-          >
-            {props.ctas}
-          </Box>
-        )}
+        <Box
+          data-id='ActionBoxCtas_Inner'
+          sx={{
+            display: 'grid',
+            gap: '15px',
+            gridAutoFlow: 'column',
+            alignItems: 'center',
+            justifyContent: [mobileJustifyContent, 'end'],
+            ...(props.ctasSx || {}),
+          }}
+        >
+          {props.ctas}
+        </Box>
       </Skeleton>
     </Box>
   )
