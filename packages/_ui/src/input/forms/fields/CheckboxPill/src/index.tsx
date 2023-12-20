@@ -101,7 +101,6 @@ export default function CheckboxPill<FormSchema>(
       data-field-name={`CheckboxPill_${name}`}
       sx={{
         display: 'grid',
-        width: '100%',
         borderRadius: '6px',
         cursor: !props.preventLabelClick ? 'pointer' : 'default',
         userSelect: 'none',
