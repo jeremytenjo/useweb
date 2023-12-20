@@ -16,7 +16,7 @@ export type GetOptions<DataSchema, FetcherPayloadProps extends object> = {
   fetcherPayload?: FetcherPayloadProps
   swrProps?: MutatorOptions
   onGet?: (props: { result: DataSchema[] }) => void
-  onGetError: (props: { error: any }) => void
+  onGetError?: (props: { error: any }) => void
   getOnMount?: boolean
   localStorageOptions?: LocalStorageOptionsTypes
   formatDataFn?: (props: { data: DataSchema[] }) => DataSchema[]
@@ -67,9 +67,7 @@ export default function useGet<DataSchema, FetcherPayloadProps extends object>(
     revalidateOnReconnect = false,
     revalidateOnMount = undefined,
     shouldRetryOnError = false,
-  }: GetOptions<DataSchema, FetcherPayloadProps> = {
-    onGetError: () => null,
-  },
+  }: GetOptions<DataSchema, FetcherPayloadProps> = {},
 ): GetReturn<DataSchema, FetcherPayloadProps> {
   const idIsStringUndefined = typeof id === 'string' && id.includes('undefined')
 
