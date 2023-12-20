@@ -15,6 +15,7 @@ import RatingInput from '../../fields/RatingInput/src'
 import RangeSlider from '../../fields/RangeSlider/src'
 import PhoneInput from '../../fields/PhoneInput/src'
 import SelectPill from '../../fields/SelectPill/src'
+import CheckboxPill from '../../fields/CheckboxPill/src'
 
 export default {
   title: 'Input/Forms/Form',
@@ -70,6 +71,13 @@ const Template = () => {
           label='Checkbox'
           onChange={({ value }) => {
             console.log('checkbox', value)
+          }}
+        />
+        <CheckboxPill
+          title='Checkbox Pill'
+          name='test-checkbox-pill'
+          onChange={({ value }) => {
+            console.log('checkbox pill', value)
           }}
         />
         <Counter name='test-counter' label='Counter' max={10} min={0} />

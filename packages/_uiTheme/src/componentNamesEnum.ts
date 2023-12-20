@@ -43,6 +43,7 @@ const muiComponents = [
   'FormFieldHeader', 
   'Autocomplete', 
   'Checkbox', 
+  'CheckboxPill', 
   'Counter', 
   'DatePicker', 
   'PhoneInput', 
