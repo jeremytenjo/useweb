@@ -17,6 +17,7 @@ const muiComponents = [
   'InfiniteList', 
   'InfiniteTable', 
   'List', 
+  'Pill', 
   'Rating', 
   'SectionHeader', 
   'Skeleton', 

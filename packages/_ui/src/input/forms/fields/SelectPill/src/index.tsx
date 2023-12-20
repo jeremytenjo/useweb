@@ -4,7 +4,7 @@ import { useFormContext, type RegisterOptions } from 'react-hook-form'
 import { useComponentUiTheme } from '@useweb/ui-theme'
 import FormFieldHeader from '@useweb/ui/FormFieldHeader'
 import FormFieldError from '@useweb/ui/FormFieldError'
-import Text from '@useweb/ui/Text'
+import Pill from '@useweb/ui/Pill'
 
 export type SelectPillProps<FormSchema, OptionValueSchema = string | number> = {
   name: keyof FormSchema
@@ -141,45 +141,6 @@ export default function SelectPill<FormSchema, OptionValueSchema>(
           }}
         />
       )}
-    </Box>
-  )
-}
-
-export type PillProps = {
-  label: string
-  selected: boolean
-  disabled: boolean
-  onClick?: () => any
-}
-
-export const Pill = (props: PillProps) => {
-  return (
-    <Box
-      data-id='Pill'
-      data-selected={String(Boolean(props.selected))}
-      data-disabled={String(Boolean(props.disabled))}
-      onClick={props.onClick}
-      sx={{
-        padding: '7px 16px',
-        transition: '0.2s',
-        border: '1px solid',
-        borderColor: props.selected ? 'primary.light' : 'transparent',
-        borderRadius: '6px',
-        width: 'fit-content',
-        cursor: 'pointer',
-        color: props.selected ? 'neutral.100' : 'neutral.600',
-        backgroundColor: props.selected ? 'primary.main' : 'transparent',
-      }}
-    >
-      <Text
-        text={props.label}
-        tag='p'
-        sx={{
-          fontWeight: '600',
-          whiteSpace: 'nowrap',
-          fontSize: '14px',
-        }}
-      />
     </Box>
   )
 }
