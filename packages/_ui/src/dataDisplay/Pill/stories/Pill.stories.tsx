@@ -5,7 +5,7 @@ import Pill, { type PillProps } from '../src/index'
 
 const defaultArgs: PillProps = {
   label: 'Countries',
-  selected: false,
+  selected: true,
 }
 
 export default {
@@ -23,8 +23,3 @@ export const Default = {
     return <Template {...args} />
   },
 }
-
-// export const Variant = {
-//  ...Default,
-//  args: variantArgs
-// }
