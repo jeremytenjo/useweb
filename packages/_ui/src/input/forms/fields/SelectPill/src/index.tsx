@@ -103,8 +103,8 @@ export default function SelectPill<FormSchema, OptionValueSchema>(
         sx={{
           display: 'flex',
           flexWrap: 'wrap',
-          listStyle: 'none',
           gap: 1,
+          listStyle: 'none',
           p: 0,
           m: 0,
 
