@@ -157,7 +157,7 @@ export default function FileInput<FormSchema>(defaultProps: FileInputProps<FormS
                 sx={{
                   mb: props.hint ? '4px' : '10px',
                   fontWeight: 500,
-                  color: 'gray.700',
+                  color: 'neutral.600',
                   ...(props.titleSx || {}),
                 }}
               >

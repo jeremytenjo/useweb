@@ -44,7 +44,7 @@ export default function FormFieldHeader(defaultProps: FormFieldHeaderProps) {
           sx={{
             mb: props.hint ? '4px' : '1px',
             fontWeight: 500,
-            color: 'gray.700',
+            color: 'neutral.600',
             display: 'flex',
             alignItems: 'center',
             gap: '5px',

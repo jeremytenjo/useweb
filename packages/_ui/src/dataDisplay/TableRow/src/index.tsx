@@ -55,7 +55,7 @@ export default function TableRow(defaultProps: TableRowProps) {
         ...(props.isHeader
           ? {
               '& *': {
-                color: 'gray.700',
+                color: 'neutral.600',
                 fontWeight: 600,
                 fontSize: '12px',
               },
