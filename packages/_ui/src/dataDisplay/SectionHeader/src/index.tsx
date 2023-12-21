@@ -5,8 +5,8 @@ import Text from '@useweb/ui/Text'
 import Skeleton from '@useweb/ui/Skeleton'
 
 export type SectionHeaderProps = {
-  title: string
-  subTitle?: string
+  title: string | React.ReactNode
+  subTitle?: string | React.ReactNode
   sx?: BoxProps['sx']
   loading?: boolean
 }
@@ -26,30 +26,38 @@ export default function SectionHeader(defaultProps: SectionHeaderProps) {
       }}
     >
       <Skeleton loading={props.loading}>
-        <Text
-          data-id='SectionHeader_title'
-          text={props.title}
-          tag='h2'
-          sx={{
-            fontWeight: '600',
-            fontSize: ['16px', '21px'],
-            color: 'gray.900',
-            mb: props.subTitle ? '3px' : '0',
-          }}
-        />
+        {typeof props.title === 'string' ? (
+          <Text
+            data-id='SectionHeader_title'
+            text={props.title}
+            tag='h2'
+            sx={{
+              fontWeight: '600',
+              fontSize: ['16px', '21px'],
+              color: 'gray.900',
+              mb: props.subTitle ? '3px' : '0',
+            }}
+          />
+        ) : (
+          props.title || null
+        )}
       </Skeleton>
 
       {props.subTitle && (
         <Skeleton loading={props.loading}>
-          <Text
-            data-id='SectionHeader_subTitle'
-            text={props.subTitle}
-            tag='p'
-            sx={{
-              fontSize: ['12px', '14px'],
-              color: 'gray.600',
-            }}
-          />
+          {typeof props.subTitle === 'string' ? (
+            <Text
+              data-id='SectionHeader_subTitle'
+              text={props.subTitle}
+              tag='p'
+              sx={{
+                fontSize: ['12px', '14px'],
+                color: 'gray.600',
+              }}
+            />
+          ) : (
+            props.subTitle || null
+          )}
         </Skeleton>
       )}
     </Box>
