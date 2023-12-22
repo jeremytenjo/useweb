@@ -9,10 +9,11 @@ import AccordionDetails from '@mui/material/AccordionDetails'
 import { useComponentUiTheme } from '@useweb/ui-theme'
 
 export type AccordionProps = {
-  wrapperProps?: Omit<MuiAccordionProps, 'children'>
-  header: AccordionSummaryProps
-  contentProps?: AccordionDetailsProps
   children: any
+  header: AccordionSummaryProps
+  wrapperProps?: Omit<MuiAccordionProps, 'children'>
+  contentProps?: AccordionDetailsProps
+  sx?: MuiAccordionProps['sx']
 }
 
 /**
@@ -36,6 +37,7 @@ export default function Accordion(defaultProps: AccordionProps) {
       sx={{
         ...themeStyleOverrides,
         ...(props.wrapperProps?.sx || {}),
+        ...((props.sx as any) || {}),
       }}
     >
       <AccordionSummary {...(props.header || {})} />
