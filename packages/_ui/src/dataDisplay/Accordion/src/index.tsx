@@ -26,10 +26,12 @@ export default function Accordion(defaultProps: AccordionProps) {
     componentName: 'Accordion',
   })
   const [open, setOpen] = React.useState(false)
+  const dataIdOpen = String(Boolean(open))
 
   return (
     <Box
       data-id='Accordion'
+      data-open={dataIdOpen}
       sx={{
         p: 1,
         border: '1px solid',
@@ -41,6 +43,7 @@ export default function Accordion(defaultProps: AccordionProps) {
     >
       <Box
         data-id='Accordion_Header'
+        data-open={dataIdOpen}
         onClick={() => setOpen(!open)}
         sx={{
           cursor: 'pointer',
@@ -60,6 +63,7 @@ export default function Accordion(defaultProps: AccordionProps) {
       {open && (
         <Box
           data-id='Accordion_Content'
+          data-open={dataIdOpen}
           sx={{
             width: '100%',
             mt: '10px',
