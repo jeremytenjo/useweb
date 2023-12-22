@@ -9,6 +9,9 @@ module.exports = {
   // https://storybook.js.org/docs/react/configure/images-and-assets#serving-static-files-via-storybook
   staticDirs: ['./public'],
   core: { builder: 'webpack5', disableTelemetry: true },
+  typescript: {
+    reactDocgen: 'react-docgen',
+  },
   addons: [
     {
       name: '@storybook/addon-essentials',
