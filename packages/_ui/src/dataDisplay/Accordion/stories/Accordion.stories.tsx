@@ -5,7 +5,7 @@ import Accordion, { type AccordionProps } from '../src/index'
 
 const defaultArgs: AccordionProps = {
   header: {
-    title: 'header',
+    component: 'header',
   },
   content: {
     component: 'content',

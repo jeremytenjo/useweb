@@ -1,12 +1,11 @@
 import React from 'react'
 import type { BoxProps } from '@useweb/ui/Box'
 import Box from '@useweb/ui/Box'
-import Text from '@useweb/ui/Text'
 import { useComponentUiTheme } from '@useweb/ui-theme'
 
 export type AccordionProps = {
   header: {
-    title: string | React.ReactNode
+    component: any
     sx?: BoxProps['sx']
   }
   content: {
@@ -18,7 +17,7 @@ export type AccordionProps = {
 
 /**
  * @example
- * <Accordion header={{title: 'header'}} content={{component: 'content'}}  />
+ * <Accordion header={{component: 'header'}} content={{component: 'content'}}  />
  */
 export default function Accordion(defaultProps: AccordionProps) {
   const { props, themeStyleOverrides } = useComponentUiTheme<AccordionProps>({
@@ -53,11 +52,7 @@ export default function Accordion(defaultProps: AccordionProps) {
           ...props?.header?.sx,
         }}
       >
-        {typeof props?.header?.title === 'string' ? (
-          <Text text={props?.header?.title} tag='p' sx={{}} />
-        ) : (
-          props?.header?.title || null
-        )}
+        {props?.header?.component || null}
       </Box>
 
       {open && (
