@@ -1,49 +1,74 @@
 import React from 'react'
-import MuiAccordion, {
-  type AccordionProps as MuiAccordionProps,
-} from '@mui/material/Accordion'
-import type { AccordionSummaryProps } from '@mui/material/AccordionSummary'
-import AccordionSummary from '@mui/material/AccordionSummary'
-import type { AccordionDetailsProps } from '@mui/material/AccordionDetails'
-import AccordionDetails from '@mui/material/AccordionDetails'
+import type { BoxProps } from '@useweb/ui/Box'
+import Box from '@useweb/ui/Box'
+import Text from '@useweb/ui/Text'
 import { useComponentUiTheme } from '@useweb/ui-theme'
 
 export type AccordionProps = {
-  children: any
-  header: AccordionSummaryProps
-  wrapperProps?: Omit<MuiAccordionProps, 'children'>
-  contentProps?: AccordionDetailsProps
-  sx?: MuiAccordionProps['sx']
+  header: {
+    title: string | React.ReactNode
+    sx?: BoxProps['sx']
+  }
+  content: {
+    component: any
+    sx?: BoxProps['sx']
+  }
+  sx?: BoxProps['sx']
 }
 
 /**
- * [API](https://mui.com/material-ui/api/accordion/)
- *
- * [Demo](https://mui.com/material-ui/react-accordion/)
- *
  * @example
- * <Accordion header={{children: 'header'}} content={{children: 'content'}}  />
+ * <Accordion header={{title: 'header'}} content={{component: 'content'}}  />
  */
 export default function Accordion(defaultProps: AccordionProps) {
   const { props, themeStyleOverrides } = useComponentUiTheme<AccordionProps>({
     defaultProps,
     componentName: 'Accordion',
   })
+  const [open, setOpen] = React.useState(false)
 
   return (
-    <MuiAccordion
+    <Box
       data-id='Accordion'
-      {...(props.wrapperProps || {})}
       sx={{
+        p: 1,
+        border: '1px solid',
+        borderColor: 'neutral.300',
+        borderRadius: '14px',
         ...themeStyleOverrides,
-        ...(props.wrapperProps?.sx || {}),
         ...((props.sx as any) || {}),
       }}
     >
-      <AccordionSummary {...(props.header || {})} />
-      <AccordionDetails {...(props.contentProps || {})}>
-        {props.children}
-      </AccordionDetails>
-    </MuiAccordion>
+      <Box
+        data-id='Accordion_Header'
+        onClick={() => setOpen(!open)}
+        sx={{
+          cursor: 'pointer',
+          width: '100%',
+          py: 1,
+
+          ...props?.header?.sx,
+        }}
+      >
+        {typeof props?.header?.title === 'string' ? (
+          <Text text={props?.header?.title} tag='p' sx={{}} />
+        ) : (
+          props?.header?.title || null
+        )}
+      </Box>
+
+      {open && (
+        <Box
+          data-id='Accordion_Content'
+          sx={{
+            width: '100%',
+            mt: '10px',
+            ...props?.content?.sx,
+          }}
+        >
+          {props?.content?.component}
+        </Box>
+      )}
+    </Box>
   )
 }

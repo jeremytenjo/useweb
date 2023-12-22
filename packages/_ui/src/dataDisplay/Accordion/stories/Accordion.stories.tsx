@@ -4,13 +4,12 @@ import React from 'react'
 import Accordion, { type AccordionProps } from '../src/index'
 
 const defaultArgs: AccordionProps = {
-  wrapperProps: {
-    sx: { color: 'green' },
-  },
   header: {
-    children: 'header',
+    title: 'header',
   },
-  children: 'content',
+  content: {
+    component: 'content',
+  },
 }
 
 export default {
