@@ -10,6 +10,7 @@ export type UseFirebaseFunctionProps = {
   onLoading?: UseAsyncProps['onLoading']
   onError?: UseAsyncProps['onError']
   prodUrl?: string
+  forceProductionUrl?: boolean
 }
 
 type FetchProps<PayloadSchema = object | object[]> = {
@@ -34,6 +35,7 @@ export default function useFirebaseFunction({
   onError = () => null,
   onLoading = () => null,
   prodUrl: defaultProdUrl,
+  forceProductionUrl,
 }: UseFirebaseFunctionProps) {
   const firebase = useFirebase()
 
@@ -45,7 +47,16 @@ export default function useFirebaseFunction({
   })
 
   const exec = (options?: FetchProps) => {
-    cloudFunction.exec({ options, firebase, fetchOptions, name, defaultProdUrl })
+    cloudFunction.exec({
+      options,
+      firebase: {
+        ...firebase,
+        envIsDev: forceProductionUrl || firebase?.envIsDev,
+      },
+      fetchOptions,
+      name,
+      defaultProdUrl,
+    })
   }
 
   return { ...cloudFunction, fetcher: googleCloudFunction, exec }

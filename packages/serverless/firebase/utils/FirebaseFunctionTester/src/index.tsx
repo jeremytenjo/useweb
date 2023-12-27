@@ -1,19 +1,24 @@
 import React, { useEffect } from 'react'
 import FetchingUi, { type FetchingUiProps } from '@useweb/fetching-ui'
-import useFirebaseFunction from '@useweb/firebase/useFirebaseFunction'
+import useFirebaseFunction, {
+  type UseFirebaseFunctionProps,
+} from '@useweb/firebase/useFirebaseFunction'
 
 export type FirebaseFunctionTesterProps<ResultProps = any, ExecProps = any> = {
   functionName: string
   payload?: ExecProps
   autoExec?: boolean
+  firebaseFunctionHookProps?: Partial<UseFirebaseFunctionProps>
 } & FetchingUiProps<ResultProps, ExecProps>
 
 export default function FirebaseFunctionTester<ResultProps = any, ExecProps = any>(
   props: FirebaseFunctionTesterProps<ResultProps, ExecProps>,
 ) {
   const payload = props?.payload || {}
+  const { firebaseFunctionHookProps, ...fetchingUiProps } = props
   const func = useFirebaseFunction({
     name: props.functionName,
+    ...(firebaseFunctionHookProps || {}),
   })
 
   useEffect(() => {
@@ -26,7 +31,7 @@ export default function FirebaseFunctionTester<ResultProps = any, ExecProps = an
 
   return (
     <FetchingUi<ResultProps, ExecProps>
-      {...props}
+      {...fetchingUiProps}
       onClick={(execProps) =>
         func.exec({
           payload: execProps || payload,
