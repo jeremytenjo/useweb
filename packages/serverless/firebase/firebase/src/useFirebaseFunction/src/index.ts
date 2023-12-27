@@ -51,7 +51,7 @@ export default function useFirebaseFunction({
       options,
       firebase: {
         ...firebase,
-        envIsDev: forceProductionUrl || firebase?.envIsDev,
+        envIsDev: forceProductionUrl ? false : firebase?.envIsDev,
       },
       fetchOptions,
       name,
