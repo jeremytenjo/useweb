@@ -139,6 +139,7 @@ export default function InfiniteList<DataSchema>(
       {/* Pagination */}
       {dataList.hasMoreData && (
         <Button
+          data-id='InfiniteList_LoadMoreButton'
           name='LoadMore'
           onClick={dataList.getMoreData}
           loading={dataList.loadingMore}
