@@ -14,6 +14,7 @@ export type StepperProps = {
   activeStep: number
   muiStepperProps?: MuiStepperProps
   sx?: MuiStepperProps['sx']
+  stepSx?: MuiStepperProps['sx']
 }
 
 /**
@@ -61,7 +62,7 @@ export default function Stepper(defaultProps: StepperProps) {
               cursor: step?.onClick ? 'pointer' : 'default',
               pointerEvents: step?.disabled ? 'none' : 'auto',
               userSelect: 'none',
-              ...(props.sx || {}),
+              ...(props.stepSx || {}),
             }}
             onClick={() =>
               step?.onClick &&
