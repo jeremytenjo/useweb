@@ -50,7 +50,14 @@ export const PlaceLabelRight = {
   },
 }
 
-// export const Variant = {
-//  ...Default,
-//  args: variantArgs
-// }
+export const ValueAffix = {
+  ...Default,
+  args: {
+    max: 10,
+    maxName: 'max',
+    min: 1,
+    minName: 'min',
+    minValueAffix: 'a',
+    maxValueAffix: 'b',
+  } satisfies RangeSliderProps<any>,
+}

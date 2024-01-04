@@ -32,6 +32,8 @@ export type RangeSliderProps<FormSchema> = {
   muiRangeSliderProps?: MuiRangeSliderProps
   formFieldHeaderProps?: FormFieldHeaderProps
   labelPrefix?: ValuePreviewProps['labelPrefix']
+  minValueAffix?: string
+  maxValueAffix?: string
 }
 
 /**
@@ -164,6 +166,7 @@ export default function RangeSlider<FormSchema>(
           onChange={(p) => {
             handleChange(null, [p.value, maxValue])
           }}
+          valueAffix={props.minValueAffix}
         />
         <Box component={'span'} data-id='RangeSlider_divider'>
           -
@@ -180,6 +183,7 @@ export default function RangeSlider<FormSchema>(
           onChange={(p) => {
             handleChange(null, [minValue, p.value])
           }}
+          valueAffix={props.maxValueAffix}
         />
       </Box>
 
@@ -221,6 +225,7 @@ type ValuePreviewProps = {
   minOrMax: 'min' | 'max'
   currentMinValue: number
   currentMaxValue: number
+  valueAffix: string
 }
 
 const ValuePreview = (props: ValuePreviewProps) => {
@@ -244,6 +249,8 @@ const ValuePreview = (props: ValuePreviewProps) => {
     }
   }
 
+  const valueText = `${value}${props.valueAffix || ''}`
+
   return (
     <>
       <Box
@@ -260,7 +267,7 @@ const ValuePreview = (props: ValuePreviewProps) => {
           cursor: 'pointer',
         }}
       >
-        <Text text={value} tag='p' sx={{}} />
+        <Text text={valueText} tag='p' sx={{}} />
       </Box>
 
       <Dialog open={openDialog} onClose={() => setOpenDialog(false)}>
@@ -289,7 +296,7 @@ const ValuePreview = (props: ValuePreviewProps) => {
               onEnter()
             }
           }}
-          placeholder={String(value)}
+          placeholder={String(valueText)}
           sx={{
             height: '42px',
             borderRadius: '6px',
