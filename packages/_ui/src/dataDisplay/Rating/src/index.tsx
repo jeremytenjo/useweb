@@ -76,7 +76,7 @@ const RatingShortStyle = (
         }}
       />
       {/* Reviews Amount */}
-      {props.reviewsAmount && (
+      {(props.reviewsAmount || props.reviewsAmount === 0) && (
         <Text
           data-id='RatingShortStyle_reviewsAmount'
           text={`(${props.reviewsAmount.toLocaleString()})`}
