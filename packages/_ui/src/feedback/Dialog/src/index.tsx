@@ -19,6 +19,7 @@ export type DialogProps = {
   ctasPrefix?: any
   addWrapper?: boolean
   hideXIcon?: boolean
+  resetStyles?: boolean
 }
 
 /**
@@ -52,6 +53,15 @@ export default function Dialog(props: DialogProps) {
           borderWidth: '1px',
           borderStyle: 'solid',
           borderColor: 'gray.200',
+
+          ...(props.resetStyles
+            ? {
+                borderRadius: 0,
+                border: 'none',
+                p: 0,
+              }
+            : {}),
+
           ...(props.wrapperSx || {}),
         }}
       >
