@@ -1,41 +1,34 @@
-import React, { useState, createContext, useContext, useRef } from 'react'
-import Snackbar, { type SnackbarOrigin } from '@mui/material/Snackbar'
-import SnackbarContent from '@mui/material/SnackbarContent'
+import React from 'react'
 import { type AlertColor } from '@mui/material/Alert'
 import { createSvgIcon } from '@mui/material'
-import Slide from '@mui/material/Slide'
 import Text from '@useweb/ui/Text'
 import type { BoxProps } from '@useweb/ui/Box'
 import Box from '@useweb/ui/Box'
 import IconButton from '@useweb/ui/IconButton'
+import { Toaster, toast } from 'sonner'
 
 type Return = {
   show: (props: ShowProps) => any
-  hide: () => any
 }
 
 type ShowProps = ToastProps & {
   autoHideDuration?: number
   disableAutoHide?: boolean
-  action?: any
-  anchorOrigin?: SnackbarOrigin
   hideOnClick?: boolean
+  anchorOrigin?:
+    | 'top-left'
+    | 'top-right'
+    | 'bottom-left'
+    | 'bottom-right'
+    | 'top-center'
+    | 'bottom-center'
 }
 
-export const SnackbarContext = createContext<Return>({
+export const SnackbarContext = React.createContext<Return>({
   show: () => null,
-  hide: () => null,
 })
 
 const defaultSeverity = 'success'
-
-function TransitionLeft(props) {
-  return <Slide {...props} direction='left' />
-}
-
-function Transitiondown(props) {
-  return <Slide {...props} direction='down' />
-}
 
 type SnackbarProviderProps = {
   children: any
@@ -44,123 +37,62 @@ type SnackbarProviderProps = {
 
 export const SnackbarProvider = (props: SnackbarProviderProps) => {
   const defaultAutoHideDuration = 4000 as any
-  const defaultAlertAnchorOrigin = {
-    vertical: 'top',
-    horizontal: 'center',
-  } as any
-
-  const hideOnClickRef = useRef(true)
-  const [open, setOpen] = useState(false)
-  const [title, setTitle] = useState<ToastProps['title']>('')
-  const [message, setMessage] = useState<ToastProps['message']>('')
-  const [ctas, setctas] = useState<ToastProps['ctas']>([])
-  const [hideSeverity, sethideSeverity] = useState<ToastProps['hideSeverity']>(false)
-  const [autoHideDuration, setAutoHideDuration] = useState(defaultAutoHideDuration)
-  const [severity, setSeverity] = useState<ToastProps['severity']>(defaultSeverity)
-  const [slideInDirection, setslideInDirection] = useState('down')
-  const [alertAnchorOrigin, setAlertAnchorOrigin] = useState<SnackbarOrigin>(
-    defaultAlertAnchorOrigin,
-  )
 
   const show = ({
     title = '',
     message = '',
+    anchorOrigin = 'top-right',
     hideOnClick = true,
     ctas = [],
     autoHideDuration = defaultAutoHideDuration,
     severity = defaultSeverity,
-    anchorOrigin = defaultAlertAnchorOrigin,
     disableAutoHide,
     hideSeverity,
   }: ShowProps) => {
-    hideOnClickRef.current = hideOnClick
-    setTitle(title)
-    setMessage(message)
-    setctas(ctas)
-    hideSeverity && sethideSeverity(hideSeverity)
-    setSeverity(severity)
-    setAutoHideDuration(autoHideDuration)
+    let position = anchorOrigin
     // show snackbar top right on desktop, down center on mobile
     if (window.innerWidth > 900) {
-      setAlertAnchorOrigin({
-        vertical: 'top',
-        horizontal: 'right',
-      })
-      setslideInDirection('left')
+      position = 'top-right'
     } else {
-      setAlertAnchorOrigin(anchorOrigin)
-      setslideInDirection('down')
+      position = 'top-center'
     }
 
-    disableAutoHide && setAutoHideDuration(null)
-
-    setOpen(true)
-  }
-
-  const hide = () => {
-    setOpen(false)
-  }
-
-  const onClick = () => {
-    if (hideOnClickRef.current) {
-      hide()
-    }
+    toast.custom(
+      (t) => (
+        <Toast
+          title={title}
+          message={message}
+          severity={severity}
+          ctas={ctas}
+          hideSeverity={hideSeverity}
+          onClose={() => toast.dismiss(t)}
+          onClick={() => {
+            if (hideOnClick) {
+              toast.dismiss(t)
+            }
+          }}
+        />
+      ),
+      {
+        position,
+        duration: disableAutoHide ? undefined : autoHideDuration,
+      },
+    )
   }
 
   return (
     <SnackbarContext.Provider
       value={{
         show,
-        hide,
       }}
     >
+      <Toaster />
       {props.children}
-
-      <Snackbar
-        onClick={onClick}
-        open={open}
-        autoHideDuration={autoHideDuration}
-        onClose={hide}
-        TransitionComponent={
-          slideInDirection === 'left' ? TransitionLeft : Transitiondown
-        }
-        anchorOrigin={alertAnchorOrigin}
-        sx={{
-          left: '20px',
-          right: '20px',
-          ...(props.sx || {}),
-        }}
-      >
-        <SnackbarContent
-          message={
-            <Toast
-              title={title}
-              message={message}
-              severity={severity}
-              ctas={ctas}
-              hideSeverity={hideSeverity}
-            />
-          }
-          sx={{
-            p: 0,
-            m: 0,
-            boxShadow: 'none',
-            width: '390px',
-            background: 'transparent',
-
-            '& .MuiSnackbarContent-message': {
-              width: '100%',
-              padding: '0',
-              background: 'transparent',
-            },
-          }}
-        />
-      </Snackbar>
     </SnackbarContext.Provider>
   )
 }
 
-const useSnackbar = () => useContext<Return>(SnackbarContext)
+const useSnackbar = () => React.useContext<Return>(SnackbarContext)
 
 export default useSnackbar
 
@@ -174,6 +106,8 @@ type ToastProps = {
   }[]
   severity?: AlertColor
   hideSeverity?: boolean
+  onClose?: () => any
+  onClick?: () => any
 }
 
 export const Toast = (props: ToastProps) => {
@@ -188,6 +122,7 @@ export const Toast = (props: ToastProps) => {
     <Box
       data-id='Toast'
       className='Toast'
+      onClick={props.onClick}
       sx={{
         display: 'grid',
         gridAutoFlow: 'column',
@@ -282,6 +217,7 @@ export const Toast = (props: ToastProps) => {
       {/* Close Button */}
       {!props.hideCloseButton && (
         <IconButton
+          onClick={props.onClose}
           name='Toast_closeButton'
           data-id='Toast_closeButton'
           sx={{
