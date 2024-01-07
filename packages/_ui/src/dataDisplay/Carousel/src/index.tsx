@@ -27,6 +27,9 @@ export default function Carousel(props: CarouselProps) {
         component='ul'
         sx={{
           display: 'flex',
+          listStyle: 'none',
+          m: 0,
+          p: 0,
         }}
       >
         {props.slides.map((slide, index) => (
