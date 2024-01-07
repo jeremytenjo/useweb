@@ -1,10 +1,12 @@
 import React from 'react'
 import Box from '@mui/material/Box'
 import useEmblaCarousel from 'embla-carousel-react'
+import type { BoxProps } from '@useweb/ui/Box'
 
 export type CarouselProps = {
   slides: any[]
   options?: (typeof useEmblaCarousel)['globalOptions']
+  sx?: BoxProps['sx']
 }
 
 export default function Carousel(props: CarouselProps) {
@@ -17,6 +19,7 @@ export default function Carousel(props: CarouselProps) {
       ref={emblaRef}
       sx={{
         overflow: 'hidden',
+        ...props.sx,
       }}
     >
       <Box
@@ -29,6 +32,7 @@ export default function Carousel(props: CarouselProps) {
         {props.slides.map((slide, index) => (
           <Box
             key={index}
+            component='li'
             data-id='Carousel_li'
             sx={{
               flex: '0 0 100%',
