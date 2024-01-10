@@ -3,11 +3,21 @@ import React from 'react'
 import Box, { type BoxProps } from '@mui/material/Box'
 import Text from '@useweb/ui/Text'
 import { useComponentUiTheme } from '@useweb/ui-theme'
+import type { LinkProps } from '@useweb/ui/Link'
+import Link from '@useweb/ui/Link'
+import type { ButtonProps } from '@useweb/ui/Button'
+import Button from '@useweb/ui/Button'
 
 export type EmptyMessageProps = {
   title?: string
   subTitle?: string
   icon?: React.ReactNode
+  link?: {
+    href: string
+    label: string
+    linkProps?: LinkProps
+    buttonProps?: ButtonProps
+  }
   content?: any
   sx?: BoxProps['sx']
 }
@@ -54,6 +64,29 @@ export default function EmptyMessage(defaultProps: EmptyMessageProps) {
             fontSize: '12px',
           }}
         />
+      )}
+
+      {props.link && (
+        <Link
+          href={props.link.href}
+          {...props.link.linkProps}
+          sx={{
+            mt: 2,
+            display: 'block',
+            ...props.link?.linkProps?.sx,
+          }}
+        >
+          <Button
+            name={props.link.label}
+            {...props.link.buttonProps}
+            sx={{
+              width: 'fit-content',
+              ...props.link?.buttonProps?.sx,
+            }}
+          >
+            {props.link.label}
+          </Button>
+        </Link>
       )}
 
       {props.content || null}
