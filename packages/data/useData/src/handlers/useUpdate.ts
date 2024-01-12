@@ -49,6 +49,7 @@ export default function useUpdate<DataSchema, UpdaterPayloadProps>(
     onChange = () => null,
     idKey,
     getLatestData,
+    id,
   }: HandlerPayloadType<DataSchema, any, any>,
   {
     updater,
@@ -132,7 +133,7 @@ export default function useUpdate<DataSchema, UpdaterPayloadProps>(
     fn: fetcher,
     onResult: (props: { result: FetcherReturn<DataSchema, UpdaterPayloadProps> }) => {
       updateData({ newData: props.result.latestData })
-      onUpdate({ result: props.result, dataId: idKey })
+      onUpdate({ result: props.result, dataId: id })
       onChange({ latestData: props.result.latestData })
     },
     onLoading: (loading) => {

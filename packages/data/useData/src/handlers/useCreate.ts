@@ -45,7 +45,7 @@ export default function useCreate<DataSchema, CreatorPayloadProps extends object
     updateData,
     onChange = () => null,
     getLatestData,
-    idKey,
+    id,
   }: HandlerPayloadType<DataSchema, any, CreatorPayloadProps>,
   {
     creator,
@@ -115,7 +115,7 @@ export default function useCreate<DataSchema, CreatorPayloadProps extends object
     fn: fetcher,
     onResult: (props: { result: FetcherReturn<DataSchema, CreatorPayloadProps> }) => {
       updateData({ newData: props.result.latestData })
-      onCreate({ result: props.result, dataId: idKey })
+      onCreate({ result: props.result, dataId: id })
       onChange({ latestData: props.result.latestData })
     },
     onError: ({ error }) => {

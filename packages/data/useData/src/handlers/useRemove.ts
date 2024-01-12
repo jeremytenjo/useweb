@@ -36,6 +36,7 @@ export default function useRemove<DataSchema, RemoverPayloadProps>(
     updateData,
     onChange = () => null,
     idKey,
+    id,
     getLatestData,
   }: HandlerPayloadType<DataSchema, any, any>,
   {
@@ -78,7 +79,7 @@ export default function useRemove<DataSchema, RemoverPayloadProps>(
     fn: fetcher,
     onResult: (props: { result: RemoverProps<DataSchema, RemoverPayloadProps> }) => {
       updateData({ newData: props.result.latestData })
-      onRemove({ result: props.result, dataId: idKey })
+      onRemove({ result: props.result, dataId: id })
       onChange({ latestData: props.result.latestData })
     },
     onError: ({ error }) => {
