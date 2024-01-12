@@ -26,7 +26,10 @@ export type UpdateOptions<DataSchema, UpdaterPayloadProps> = {
   updater?: (
     data: UpdaterProps<DataSchema, UpdaterPayloadProps>,
   ) => Promise<UpdaterReturn<DataSchema>>
-  onUpdate?: (props: { result: FetcherReturn<DataSchema, UpdaterPayloadProps> }) => any
+  onUpdate?: (props: {
+    result: FetcherReturn<DataSchema, UpdaterPayloadProps>
+    dataId: string
+  }) => any
   onUpdateError?: (props: { error: any }) => any
   onUpdateLoading?: (props: { loading: boolean }) => any
   updaterPayload?: UpdaterPayloadProps
@@ -129,7 +132,7 @@ export default function useUpdate<DataSchema, UpdaterPayloadProps>(
     fn: fetcher,
     onResult: (props: { result: FetcherReturn<DataSchema, UpdaterPayloadProps> }) => {
       updateData({ newData: props.result.latestData })
-      onUpdate({ result: props.result })
+      onUpdate({ result: props.result, dataId: idKey })
       onChange({ latestData: props.result.latestData })
     },
     onLoading: (loading) => {

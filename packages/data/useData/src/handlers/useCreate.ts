@@ -22,7 +22,10 @@ export type CreateOptions<DataSchema, CreatorPayloadProps> = {
     data: CreatorProps<DataSchema, CreatorPayloadProps>,
   ) => { newItem: DataSchema } | Promise<{ newItem: DataSchema }>
 
-  onCreate?: (props: { result: FetcherReturn<DataSchema, CreatorPayloadProps> }) => any
+  onCreate?: (props: {
+    result: FetcherReturn<DataSchema, CreatorPayloadProps>
+    dataId: string
+  }) => any
   onCreateError?: (props: { error: any }) => any
   onCreateLoading?: (props: { loading: boolean }) => any
   creatorPayload?: CreatorPayloadProps
@@ -42,6 +45,7 @@ export default function useCreate<DataSchema, CreatorPayloadProps extends object
     updateData,
     onChange = () => null,
     getLatestData,
+    idKey,
   }: HandlerPayloadType<DataSchema, any, CreatorPayloadProps>,
   {
     creator,
@@ -111,7 +115,7 @@ export default function useCreate<DataSchema, CreatorPayloadProps extends object
     fn: fetcher,
     onResult: (props: { result: FetcherReturn<DataSchema, CreatorPayloadProps> }) => {
       updateData({ newData: props.result.latestData })
-      onCreate({ result: props.result })
+      onCreate({ result: props.result, dataId: idKey })
       onChange({ latestData: props.result.latestData })
     },
     onError: ({ error }) => {

@@ -15,7 +15,7 @@ export type GetOptions<DataSchema, FetcherPayloadProps extends object> = {
   fetcher?: (payload: FetcherPayloadProps) => DataSchema[] | Promise<DataSchema[]>
   fetcherPayload?: FetcherPayloadProps
   swrProps?: MutatorOptions
-  onGet?: (props: { result: DataSchema[] }) => void
+  onGet?: (props: { result: DataSchema[]; dataId: string }) => void
   onGetError?: (props: { error: any }) => void
   getOnMount?: boolean
   localStorageOptions?: LocalStorageOptionsTypes
@@ -97,7 +97,7 @@ export default function useGet<DataSchema, FetcherPayloadProps extends object>(
   const localStorageData = useLocalStorage(localStorageKey(), {
     localStorageOptions,
     onGet: (result) => {
-      onGet({ result: formatDataFn({ data: result }) })
+      onGet({ result: formatDataFn({ data: result }), dataId: swrId })
       onChange({ latestData: formatDataFn({ data: result }) })
     },
   })
@@ -123,7 +123,7 @@ export default function useGet<DataSchema, FetcherPayloadProps extends object>(
       onSuccess: (data = []) => {
         const result = formatDataFn({ data })
         enableLocalStorage && !onlyLocalStorage && localStorageData.update(result)
-        onGet({ result: result })
+        onGet({ result, dataId: swrId })
         onChange({ latestData: result })
       },
       onError: (error) => {

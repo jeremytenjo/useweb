@@ -18,7 +18,10 @@ export type RemoveOptions<DataSchema, RemoverPayloadProps> = {
   remover?: (
     data: RemoverProps<DataSchema, RemoverPayloadProps>,
   ) => any | Promise<any> | undefined
-  onRemove?: (props: { result: RemoverProps<DataSchema, RemoverPayloadProps> }) => any
+  onRemove?: (props: {
+    result: RemoverProps<DataSchema, RemoverPayloadProps>
+    dataId: string
+  }) => any
   onRemoveError?: (props: { error: any }) => any
   onRemoveLoading?: (props: { loading: boolean }) => any
   removerPayload?: RemoverPayloadProps
@@ -75,7 +78,7 @@ export default function useRemove<DataSchema, RemoverPayloadProps>(
     fn: fetcher,
     onResult: (props: { result: RemoverProps<DataSchema, RemoverPayloadProps> }) => {
       updateData({ newData: props.result.latestData })
-      onRemove({ result: props.result })
+      onRemove({ result: props.result, dataId: idKey })
       onChange({ latestData: props.result.latestData })
     },
     onError: ({ error }) => {
