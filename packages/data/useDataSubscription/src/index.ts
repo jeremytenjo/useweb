@@ -115,8 +115,18 @@ export default function useDataSubscription<
   UpdaterMetadataSchema extends object = any,
   RemoverMetadataSchema extends object = any,
 >(
-  props: UseDataSubscriptionProps<DataSchema>,
-): UseDataSubscriptionPropsReturn<DataSchema> {
+  props: UseDataSubscriptionProps<
+    DataSchema,
+    CreatorMetadataSchema,
+    UpdaterMetadataSchema,
+    RemoverMetadataSchema
+  >,
+): UseDataSubscriptionPropsReturn<
+  DataSchema,
+  CreatorMetadataSchema,
+  UpdaterMetadataSchema,
+  RemoverMetadataSchema
+> {
   const sWRSubscription = useSWRSubscription(props.id, ([], { next }) => {
     if (!props.get?.fetcher) {
       return
