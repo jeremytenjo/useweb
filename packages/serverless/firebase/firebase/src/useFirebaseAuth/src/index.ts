@@ -371,7 +371,7 @@ export function useUsers<
   // utils
   const dataCache = useDataCache()
 
-  const addUser = (props: { user: UserSchema }) => {
+  const addUser = (props: { user: UserSchema; debug?: boolean }) => {
     if (!props.user) {
       throw new Error('user is missing')
     }
@@ -386,14 +386,19 @@ export function useUsers<
       id: `users/${user.id}`,
       method: 'add',
       data: props.user,
+      debug: props.debug,
     })
   }
 
-  const getUser = async (props: { id: string }) => {
+  const getUser = async (props: { id: string; debug?: boolean }) => {
     const cachedUsers: any[] =
       dataCache.getData({
-        id: 'users',
+        id: `users/${props.id}`,
       }) || []
+
+    if (props.debug) {
+      console.log('cachedUsers', cachedUsers)
+    }
 
     // no users in cache
     if (!cachedUsers?.length) {
@@ -403,8 +408,13 @@ export function useUsers<
       })
 
       if (firestoreUser) {
+        if (props.debug) {
+          console.log('added user to cache', firestoreUser)
+        }
+
         addUser({
           user: firestoreUser,
+          debug: props.debug,
         })
 
         return firestoreUser
@@ -415,6 +425,9 @@ export function useUsers<
     const cachedUser = cachedUsers.find((u) => u.id === props.id)
 
     if (cachedUser) {
+      if (props.debug) {
+        console.log('found user in cache', cachedUser)
+      }
       return cachedUser
     }
 
@@ -425,8 +438,13 @@ export function useUsers<
     })
 
     if (firestoreUser) {
+      if (props.debug) {
+        console.log('added user to cache', firestoreUser)
+      }
+
       addUser({
         user: firestoreUser,
+        debug: props.debug,
       })
     }
 
