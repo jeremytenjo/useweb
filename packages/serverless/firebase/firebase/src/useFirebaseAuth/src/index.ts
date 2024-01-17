@@ -329,7 +329,7 @@ export type UpdateUserDataProps<UserSchema> = {
 }
 
 export async function updateUserData<UserSchema>(props: UpdateUserDataProps<UserSchema>) {
-  assert({ props, requiredProps: ['user', 'updatedData'] })
+  assert({ props, requiredProps: ['user'] })
   const user: any = props.user
 
   if (!user?.id) {
