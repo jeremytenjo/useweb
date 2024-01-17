@@ -68,6 +68,7 @@ export default function Switch<FormSchema>(defaultProps: SwitchProps<FormSchema>
   return (
     <Box
       data-id='Switch'
+      data-on={String(Boolean(value))}
       sx={{
         width: '100%',
         ...themeStyleOverrides,
