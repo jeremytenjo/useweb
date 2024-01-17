@@ -16,6 +16,7 @@ import RangeSlider from '../../fields/RangeSlider/src'
 import PhoneInput from '../../fields/PhoneInput/src'
 import SelectPill from '../../fields/SelectPill/src'
 import CheckboxPill from '../../fields/CheckboxPill/src'
+import Switch from '../../fields/Switch/src'
 
 export default {
   title: 'Input/Forms/Form',
@@ -49,6 +50,7 @@ const Template = () => {
         sx={{ display: 'grid', gap: 2, width: '100%' }}
         // onChange={(props) => console.log(props)}
       >
+        <Switch name='test-switch' label='Switch' hint='this is a hint' />
         <PhoneInput name='phone' label='Phone Input' />
         <SelectPill name='test-select-pill' label='Select Pill' options={options} />
         <TextField name='test-textfield' label={'Textfield'} />

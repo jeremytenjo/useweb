@@ -30,7 +30,7 @@ const Template = (args) => {
             console.log('change', props)
           }}
           label='Enable'
-          defaultValue
+          hint='This is a hint'
         />
         <Button type='submit'>Submit</Button>
       </Form>

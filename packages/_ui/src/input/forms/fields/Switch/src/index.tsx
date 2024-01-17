@@ -1,73 +1,126 @@
 import React, { useMemo } from 'react'
 import MuiSwitch, { type SwitchProps as MuiSwitchProps } from '@mui/material/Switch'
-import { Controller, useFormContext } from 'react-hook-form'
-import FormControlLabel, {
-  type FormControlLabelProps,
-} from '@mui/material/FormControlLabel'
+import { useFormContext } from 'react-hook-form'
+import { type RegisterOptions } from 'react-hook-form'
+import { useComponentUiTheme } from '@useweb/ui-theme'
+import type { BoxProps } from '@useweb/ui/Box'
+import Box from '@useweb/ui/Box'
+import FormFieldError from '@useweb/ui/FormFieldError'
+import FormFieldHeader from '@useweb/ui/FormFieldHeader'
 
 export type SwitchProps<FormSchema> = {
   name: keyof FormSchema
   label?: string
-  labelPlacement?: FormControlLabelProps['labelPlacement']
   defaultValue?: boolean
   sx?: MuiSwitchProps['sx']
-  onChange?: (props: { event: any; value: any }) => any
+  onChange?: (newValue: { value: boolean }) => any
   muiSwitchProps?: MuiSwitchProps
-  children?: any
-  formControlLabelProps?: Partial<FormControlLabelProps>
   disabled?: boolean
+  errorSx?: BoxProps['sx']
+  validate?: RegisterOptions['validate']
+  forcedErrorMessage?: string
+  required?: string
+  registerProps?: RegisterOptions
+  labelRightIcon?: React.ReactNode
+  labelWrapperSx?: BoxProps['sx']
+  hint?: string
+  hintSx?: BoxProps['sx']
+  labelComponent?: React.ReactNode
 }
 
-export default function Switch<FormSchema>({
-  name: rawName,
-  defaultValue,
-  sx = {},
-  onChange: hookOnChange,
-  muiSwitchProps = {},
-  label,
-  labelPlacement = 'end',
-  formControlLabelProps = {} as any,
-  disabled,
-}: SwitchProps<FormSchema>) {
-  const formContext = useFormContext()
-  const name = useMemo(() => rawName as string, [rawName])
+export default function Switch<FormSchema>(defaultProps: SwitchProps<FormSchema>) {
+  const { props, themeStyleOverrides } = useComponentUiTheme<SwitchProps<FormSchema>>({
+    defaultProps,
+    componentName: 'Switch',
+  })
+  const name = useMemo(() => props.name as string, [props.name])
+
+  const {
+    register,
+    watch,
+    setValue,
+    formState: { errors = {} },
+  } = useFormContext()
+  const { ref, ...restRegister } = register(name, {
+    required: props.required,
+    ...(props.registerProps || {}),
+    validate: props.validate,
+    ...(props.registerProps?.pattern
+      ? {
+          ...props.registerProps?.pattern,
+        }
+      : {}),
+  })
+  const value = watch(name)
+  const error = errors[name]
+  const showError = (error && Boolean(error?.message)) || props.forcedErrorMessage
+  const errorMessage = !error?.message
+    ? props.forcedErrorMessage
+    : error?.message instanceof Error
+    ? String(error?.message).replace(/"/g, '')
+    : JSON.stringify(error?.message).replace(/"/g, '')
+
+  const handleChange = (p: { newValue: boolean }) => {
+    setValue(name, p.newValue)
+    props.onChange && props.onChange({ value: p.newValue })
+  }
 
   return (
-    <Controller
-      name={name}
-      control={formContext?.control}
-      defaultValue={Boolean(defaultValue)}
-      render={({ field: { onChange, value, ref } }) => (
-        <FormControlLabel
-          sx={{
-            position: 'relative',
-            height: 'auto',
-            width: 'auto',
-            clip: 'auto',
-            overflow: 'auto',
-            margin: 'auto',
-            ...sx,
+    <Box
+      data-id='Switch'
+      sx={{
+        width: '100%',
+        ...themeStyleOverrides,
+        ...props.sx,
+      }}
+    >
+      <Box
+        data-id='Switch_Body'
+        sx={{
+          display: 'flex',
+          justifyContent: 'space-between',
+          alignItems: 'center',
+          width: '100%',
+          gap: 2,
+        }}
+      >
+        {/* Label */}
+        {props.labelComponent || (
+          <FormFieldHeader
+            label={props.label}
+            labelRightIcon={props.labelRightIcon}
+            labelSx={props.labelWrapperSx}
+            hint={props.hint}
+            hintSx={props.hintSx}
+          />
+        )}
+
+        {/* Switch */}
+        <MuiSwitch
+          name={name}
+          defaultChecked={Boolean(props.defaultValue)}
+          ref={ref}
+          id={name}
+          value={value}
+          onChange={(_, newValue) => {
+            handleChange({ newValue })
           }}
-          {...formControlLabelProps}
-          control={
-            <MuiSwitch
-              defaultChecked={Boolean(defaultValue)}
-              ref={ref}
-              data-id={`switch_${name}`}
-              id={name}
-              value={value}
-              onChange={(event, newValue) => {
-                onChange(event)
-                hookOnChange && hookOnChange({ event, value: newValue })
-              }}
-              disabled={disabled}
-              {...muiSwitchProps}
-            />
-          }
-          label={label}
-          labelPlacement={labelPlacement}
+          disabled={props.disabled}
+          {...restRegister}
+          {...props.muiSwitchProps}
+        />
+      </Box>
+
+      {/* Error Message */}
+      {showError && (
+        <FormFieldError
+          errorMessage={errorMessage}
+          data-id={`Switch_ErrorMessage`}
+          sx={{
+            ...(props.errorSx || {}),
+          }}
         />
       )}
-    />
+    </Box>
   )
 }
