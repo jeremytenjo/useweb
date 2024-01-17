@@ -48,6 +48,9 @@ const Template = () => {
       <Form<any>
         onSubmit={onSubmit}
         sx={{ display: 'grid', gap: 2, width: '100%' }}
+        defaultValues={{
+          'test-switch': true,
+        }}
         // onChange={(props) => console.log(props)}
       >
         <Switch name='test-switch' label='Switch' hint='this is a hint' />

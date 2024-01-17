@@ -11,7 +11,6 @@ import FormFieldHeader from '@useweb/ui/FormFieldHeader'
 export type SwitchProps<FormSchema> = {
   name: keyof FormSchema
   label?: string
-  defaultValue?: boolean
   sx?: MuiSwitchProps['sx']
   onChange?: (newValue: { value: boolean }) => any
   muiSwitchProps?: MuiSwitchProps
@@ -52,6 +51,7 @@ export default function Switch<FormSchema>(defaultProps: SwitchProps<FormSchema>
       : {}),
   })
   const value = watch(name)
+  console.log(value)
   const error = errors[name]
   const showError = (error && Boolean(error?.message)) || props.forcedErrorMessage
   const errorMessage = !error?.message
@@ -61,7 +61,7 @@ export default function Switch<FormSchema>(defaultProps: SwitchProps<FormSchema>
     : JSON.stringify(error?.message).replace(/"/g, '')
 
   const handleChange = (p: { newValue: boolean }) => {
-    setValue(name, p.newValue)
+    setValue(name, Boolean(p.newValue))
     props.onChange && props.onChange({ value: p.newValue })
   }
 
@@ -99,16 +99,19 @@ export default function Switch<FormSchema>(defaultProps: SwitchProps<FormSchema>
         {/* Switch */}
         <MuiSwitch
           name={name}
-          defaultChecked={Boolean(props.defaultValue)}
           ref={ref}
           id={name}
-          value={value}
+          checked={Boolean(value)}
           onChange={(_, newValue) => {
-            handleChange({ newValue })
+            handleChange({ newValue: Boolean(newValue) })
           }}
           disabled={props.disabled}
           {...restRegister}
           {...props.muiSwitchProps}
+          inputProps={{
+            'aria-label': 'controlled',
+            ...(props?.muiSwitchProps?.inputProps || {}),
+          }}
         />
       </Box>
 
