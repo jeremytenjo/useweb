@@ -51,7 +51,6 @@ export default function Switch<FormSchema>(defaultProps: SwitchProps<FormSchema>
       : {}),
   })
   const value = watch(name)
-  console.log(value)
   const error = errors[name]
   const showError = (error && Boolean(error?.message)) || props.forcedErrorMessage
   const errorMessage = !error?.message
