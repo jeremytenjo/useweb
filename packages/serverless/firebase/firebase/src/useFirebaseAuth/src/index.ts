@@ -321,7 +321,10 @@ export async function addUserToFirestore<UserSchema>(
 // Update auth user firestore data
 export type UpdateUserDataProps<UserSchema> = {
   user: UserSchema
-  updatedData: Partial<UserSchema>
+  updatedData?: Partial<UserSchema>
+  nestedUpdatedData?: {
+    [key in `${keyof UserSchema & string}.${string}`]: any
+  }
   preventRefetchFirestoreUser?: boolean
 }
 
@@ -333,10 +336,14 @@ export async function updateUserData<UserSchema>(props: UpdateUserDataProps<User
     throw new Error("user is missing id, can't update user data")
   }
 
+  if (!props.updatedData && !props.nestedUpdatedData) {
+    throw new Error('missing updatedData or nestedUpdatedData')
+  }
+
   const db = getFirestore()
   const docRef = doc(db, 'users', user.id) as any
 
-  await updateDoc(docRef, props.updatedData as any)
+  await updateDoc(docRef, props.nestedUpdatedData || (props.updatedData as any))
 
   if (!props.preventRefetchFirestoreUser) {
     await refetchFirestoreUser<UserSchema>()
