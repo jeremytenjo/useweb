@@ -1,4 +1,4 @@
-export { useSWRConfig as useDataConfig } from 'swr'
+export { useSWRConfig as useDataConfig, SWRConfig as DataConfig } from 'swr'
 
 import useGet, { type GetOptions, type GetReturn } from './handlers/useGet'
 import useCreate, {
