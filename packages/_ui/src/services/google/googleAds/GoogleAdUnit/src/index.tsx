@@ -4,6 +4,7 @@ import Box, { type BoxProps } from '@mui/material/Box'
 import Text from '../../../../../dataDisplay/Text/src'
 
 export type GoogleAdUnitProps = {
+  ['data-id']: string
   isProd: boolean
   dataAdClient: string
   dataAdFormat: string
@@ -21,14 +22,10 @@ declare global {
 
 export default function GoogleAdUnit(props: GoogleAdUnitProps) {
   return (
-    <Wrapper>
+    <Box data-id={props['data-id'] || 'GoogleAdUnit'}>
       <Ad {...props} />
-    </Wrapper>
+    </Box>
   )
-}
-
-const Wrapper = ({ children }) => {
-  return <Box>{children}</Box>
 }
 
 const Ad = (props: GoogleAdUnitProps) => {
