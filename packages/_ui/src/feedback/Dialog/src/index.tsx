@@ -41,14 +41,7 @@ export default function Dialog(props: DialogProps) {
         '& .MuiPaper-root': {
           width: '100%',
 
-          ...(props.resetStyles
-            ? {
-                borderRadius: 0,
-                border: 'none',
-                p: 0,
-                borderColor: 'transparent',
-              }
-            : {}),
+          ...(props.resetStyles ? resetStyles : {}),
         },
 
         ...(props.sx || ({} as any)),
@@ -63,15 +56,7 @@ export default function Dialog(props: DialogProps) {
           borderStyle: 'solid',
           borderColor: 'gray.200',
 
-          ...(props.resetStyles
-            ? {
-                borderRadius: 0,
-                border: 'none',
-                p: 0,
-                borderColor: 'transparent',
-              }
-            : {}),
-
+          ...(props.resetStyles ? (resetStyles as any) : {}),
           ...(props.wrapperSx || {}),
         }}
       >
@@ -183,3 +168,10 @@ const IconxSmall = createSvgIcon(
   </svg>,
   'Xsmall',
 )
+
+const resetStyles: DialogProps['sx'] = {
+  borderRadius: '0 !important',
+  border: 'none !important',
+  p: '0 !important',
+  borderColor: 'transparent !important',
+}
