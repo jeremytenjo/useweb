@@ -18,6 +18,7 @@ export type UseAsyncReturn<ExecPayload = any, ResultSchema = any> = {
   exec: (
     payload?: ExecPayload | undefined,
   ) => Promise<{ result: ResultSchema | undefined; error: Error | undefined } | null>
+  publicErrorMessage: string | null
 }
 
 /**
@@ -39,6 +40,7 @@ export default function useAsync<ExecPayload, ResultSchema>({
   const [result, setResult] = useState<ResultSchema>(defaultData as ResultSchema)
   const [loading, setLoading] = useState(Boolean(autoExec))
   const [error, setError] = useState(null)
+  const [publicErrorMessage, setPublicErrorMessage] = useState(null)
 
   const exec = useCallback(
     async (payload?: any) => {
@@ -54,12 +56,18 @@ export default function useAsync<ExecPayload, ResultSchema>({
         onLoading && onLoading({ loading: true })
         setResult(defaultData as ResultSchema)
         setError(null)
+        setPublicErrorMessage(null)
         const res: ResultSchema = await fn(payloadFull)
         setResult(res)
         onResult && onResult({ result: res })
         return { result: res, error: undefined }
       } catch (error) {
         setError(error)
+
+        if (error?.cause?.publicErrorMessage) {
+          setPublicErrorMessage(error?.cause?.publicErrorMessage)
+        }
+
         onError && onError({ error })
         return { error, result: undefined }
       } finally {
@@ -74,5 +82,5 @@ export default function useAsync<ExecPayload, ResultSchema>({
     if (autoExec) exec()
   }, [exec, autoExec])
 
-  return { loading, error, result, exec }
+  return { loading, error, result, exec, publicErrorMessage }
 }
