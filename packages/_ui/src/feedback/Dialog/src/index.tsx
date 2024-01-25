@@ -40,6 +40,15 @@ export default function Dialog(props: DialogProps) {
       sx={{
         '& .MuiPaper-root': {
           width: '100%',
+
+          ...(props.resetStyles
+            ? {
+                borderRadius: 0,
+                border: 'none',
+                p: 0,
+                borderColor: 'transparent',
+              }
+            : {}),
         },
 
         ...(props.sx || ({} as any)),
@@ -59,6 +68,7 @@ export default function Dialog(props: DialogProps) {
                 borderRadius: 0,
                 border: 'none',
                 p: 0,
+                borderColor: 'transparent',
               }
             : {}),
 
