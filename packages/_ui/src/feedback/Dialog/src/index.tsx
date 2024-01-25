@@ -174,4 +174,5 @@ const resetStyles: DialogProps['sx'] = {
   border: 'none !important',
   p: '0 !important',
   borderColor: 'transparent !important',
+  backgroundColor: 'transparent !important',
 }
