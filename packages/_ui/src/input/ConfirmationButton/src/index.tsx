@@ -62,7 +62,7 @@ export type ConfirmationButtonProps<FetcherReturn = any, FnpayloadSchema = any> 
 export default function ConfirmationButton<FetcherReturn = any, FnpayloadSchema = any>(
   defaultProps: ConfirmationButtonProps<FetcherReturn, FnpayloadSchema>,
 ) {
-  const { props } = useComponentUiTheme<ConfirmationButtonProps>({
+  const { props, themeStyleOverrides } = useComponentUiTheme<ConfirmationButtonProps>({
     defaultProps,
     componentName: 'ConfirmationButton',
   })
@@ -105,6 +105,10 @@ export default function ConfirmationButton<FetcherReturn = any, FnpayloadSchema 
         {...props.dialogProps}
         open={openDialog}
         onClose={closeDialog}
+        sx={{
+          ...(props.dialogProps?.sx || {}),
+          ...themeStyleOverrides,
+        }}
         ctasSx={{
           '& [data-id="CTAS"]': {
             justifyContent: ['space-between', 'end'],
