@@ -76,8 +76,8 @@ export default function FormFieldHeader(defaultProps: FormFieldHeaderProps) {
 
 export type FormFieldHeaderWithChildrenProps = {
   title: string
-  formFieldHeaderProps: Partial<FormFieldHeaderProps>
   children: any
+  formFieldHeaderProps?: Partial<FormFieldHeaderProps>
   sx?: BoxProps['sx']
 }
 
