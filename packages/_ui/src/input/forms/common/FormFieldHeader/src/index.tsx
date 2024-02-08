@@ -73,3 +73,23 @@ export default function FormFieldHeader(defaultProps: FormFieldHeaderProps) {
     </Box>
   )
 }
+
+export type FormFieldHeaderWithChildrenProps = {
+  title: string
+  formFieldHeaderProps: Partial<FormFieldHeaderProps>
+  children: any
+  sx?: BoxProps['sx']
+}
+
+export const FormFieldHeaderWithChildren = (props: FormFieldHeaderWithChildrenProps) => {
+  return (
+    <Box data-id='FormFieldHeaderWithChildren' sx={props.sx}>
+      <FormFieldHeader
+        {...props?.formFieldHeaderProps}
+        label={props.title || props.formFieldHeaderProps?.label}
+      />
+
+      {props.children}
+    </Box>
+  )
+}
