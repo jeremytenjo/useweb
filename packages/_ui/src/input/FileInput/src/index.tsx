@@ -17,7 +17,7 @@ export type FileInputProps<FormSchema> = {
     files: FileProps
     event?: React.ChangeEvent<HTMLInputElement>
   }) => any
-  label?: string
+  label?: string | ReactElement
   sx?: ButtonProps['sx']
   disabled?: boolean
   required?: string
@@ -190,6 +190,12 @@ export default function FileInput<FormSchema>(defaultProps: FileInputProps<FormS
                 whiteSpace: 'nowrap',
                 ...themeStyleOverrides,
                 ...(props.sx || {}),
+
+                ...(props?.label && typeof props.label !== 'string'
+                  ? {
+                      p: 0,
+                    }
+                  : {}),
               }}
               {...((props.buttonProps as any) || {})}
               name='FileInput'
