@@ -397,7 +397,10 @@ export function useUsers<
     })
   }
 
-  const getUser = async (props: { id: string; debug?: boolean }) => {
+  const getUser = async (props: {
+    id: string
+    debug?: boolean
+  }): Promise<UserSchema | undefined> => {
     const cachedUsers: any[] =
       dataCache.getData({
         id: `users/${props.id}`,
@@ -455,7 +458,7 @@ export function useUsers<
       })
     }
 
-    return firestoreUser
+    return firestoreUser || undefined
   }
 
   const findUserInCache = (props: {
