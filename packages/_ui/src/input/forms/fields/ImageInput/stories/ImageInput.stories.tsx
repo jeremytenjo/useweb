@@ -1,6 +1,7 @@
 //https://storybook.js.org/docs/react/writing-docs/docs-page
 // https://github.com/storybookjs/storybook/tree/next/code/frameworks/nextjs?ref=storybook-blog
 import React from 'react'
+import Form from '@useweb/ui/Form'
 
 import ImageInput, { type ImageInputProps } from '../src/index'
 
@@ -22,9 +23,9 @@ export default {
 // eslint-disable-next-line @typescript-eslint/no-unused-vars
 const Template = (args: ImageInputProps<any>) => {
   return (
-    <>
+    <Form onSubmit={() => null}>
       <ImageInput {...(args as any)} />
-    </>
+    </Form>
   )
 }
 
