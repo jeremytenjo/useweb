@@ -14,7 +14,7 @@ export type SelectProps<FormSchema, OptionValueSchema> = {
   name: keyof FormSchema
   placeholder?: string
   options?: OptionProps<OptionValueSchema>[]
-  defaultValue?: string | number
+  defaultValue?: OptionValueSchema
   sx?: NativeSelectProps['sx']
   optionSx?: NativeSelectProps['sx']
   onChange?: (props: { event: any; value: any }) => any
