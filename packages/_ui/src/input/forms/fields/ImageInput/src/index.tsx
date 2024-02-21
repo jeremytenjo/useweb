@@ -14,6 +14,7 @@ import SvgIcon, { type SvgIconProps } from '@mui/material/SvgIcon'
 export type ImageInputProps<FormSchema> = {
   name: keyof FormSchema
   alt: string
+  accept?: FileInputProps<FormSchema>['inputProps']['accept']
   defaultImage?: string
   overrideImage?: string
   inputProps?: FileInputProps<FormSchema>['inputProps']
