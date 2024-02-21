@@ -15,6 +15,8 @@ export type ImageInputProps<FormSchema> = {
   name: keyof FormSchema
   alt: string
   accept?: FileInputProps<FormSchema>['inputProps']['accept']
+  loading?: boolean
+  showSkeletonIfNoValue?: boolean
   defaultImage?: string
   overrideImage?: string
   inputProps?: FileInputProps<FormSchema>['inputProps']
@@ -115,7 +117,8 @@ export default function ImageInput<FormSchema>(
         }}
         label={
           <Skeleton
-            loading={!value}
+            data-id='ImageInput_Skeleton'
+            loading={props.loading || props.showSkeletonIfNoValue ? !value : undefined}
             circle
             sx={{
               width: '80px',
@@ -123,12 +126,13 @@ export default function ImageInput<FormSchema>(
             }}
           >
             <Box
-              data-id='Wrapper'
+              data-id='ImageInput_Preview'
               sx={{
                 position: 'relative',
               }}
             >
               <Avatar
+                data-id='ImageInput_Avatar'
                 src={value}
                 alt={props.alt}
                 imgProps={{
@@ -170,9 +174,9 @@ export default function ImageInput<FormSchema>(
       {/* Error Message */}
       {showError && (
         <FormFieldError
+          data-id={`ImageInput_ErrorMessage`}
           errorMessage={errorMessage}
           className='ImageInput_ErrorMessage'
-          data-id={`ImageInput_ErrorMessage`}
           sx={{
             ...(props.errorSx || {}),
           }}
