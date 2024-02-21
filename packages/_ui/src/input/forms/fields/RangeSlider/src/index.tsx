@@ -23,6 +23,7 @@ export type RangeSliderProps<FormSchema> = {
   errorSx?: BoxProps['sx']
   disabled?: boolean
   required?: string
+  isRequired?: boolean
   onChange?: (newValue: { value: MuiRangeSliderProps['value'] }) => any
   registerProps?: RegisterOptions
   // https://react-hook-form.com/docs/useform/register#options
@@ -60,7 +61,7 @@ export default function RangeSlider<FormSchema>(
   // Min Value
   const minName = useMemo(() => props.minName as string, [props.minName])
   register(minName, {
-    required: props.required,
+    required: props.isRequired ? `${props.label} is required` : props.required,
     ...(props.registerProps || {}),
     validate: props.validate,
     ...(props.registerProps?.pattern

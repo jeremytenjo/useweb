@@ -15,6 +15,7 @@ export type RadioProps<FormSchema> = {
   id?: string
   disabled?: boolean
   required?: string
+  isRequired?: boolean
   onChange?: (newValue: { value: boolean }) => any
   onInputClear?: () => any
   registerProps?: RegisterOptions
@@ -48,7 +49,7 @@ export default function Radio<FormSchema>(defaultProps: RadioProps<FormSchema>) 
   } = useFormContext()
 
   register(name, {
-    required: props.required,
+    required: props.isRequired ? `${props.label} is required` : props.required,
     ...(props.registerProps || {}),
     validate: props.validate,
     ...(props.registerProps?.pattern

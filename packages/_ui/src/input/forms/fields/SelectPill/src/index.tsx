@@ -16,6 +16,7 @@ export type SelectPillProps<FormSchema, OptionValueSchema = string | number> = {
   id?: string
   disabled?: boolean
   required?: string
+  isRequired?: boolean
   onChange?: (newValue: { value: OptionValueSchema }) => any
   registerProps?: RegisterOptions
   // https://react-hook-form.com/docs/useform/register#options
@@ -52,7 +53,7 @@ export default function SelectPill<FormSchema, OptionValueSchema>(
   } = useFormContext()
 
   register(name, {
-    required: props.required,
+    required: props.isRequired ? `${props.label} is required` : props.required,
     onChange: () => props.onChange && props.onChange({ value: getValues(name) }),
     ...(props.registerProps || {}),
     validate: props.validate,

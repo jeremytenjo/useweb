@@ -16,6 +16,7 @@ export type RatingInputProps<FormSchema> = {
   errorSx?: BoxProps['sx']
   disabled?: boolean
   required?: string
+  isRequired?: boolean
   onChange?: (newValue: { value: number }) => any
   onInputClear?: () => any
   registerProps?: RegisterOptions
@@ -53,7 +54,7 @@ export default function RatingInput<FormSchema>(
   } = useFormContext()
 
   register(name, {
-    required: props.required,
+    required: props.isRequired ? `${props.label} is required` : props.required,
     ...(props.registerProps || {}),
     validate: props.validate,
     ...(props.registerProps?.pattern

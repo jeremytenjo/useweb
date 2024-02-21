@@ -27,6 +27,7 @@ export type DatePickerProps<FormSchema> = Omit<
   labelWrapperSx?: BoxProps['sx']
   errorSx?: BoxProps['sx']
   required?: string
+  isRequired?: boolean
   registerProps?: RegisterOptions
   forcedErrorMessage?: string
   disabled?: boolean
@@ -76,7 +77,7 @@ export default function DatePicker<FormSchema>(
     getValues,
   } = useFormContext()
   register(name, {
-    required: required,
+    required: props.isRequired ? `${props.label} is required` : required,
     onChange: () => onChange && onChange({ value: getValues(name) }),
     ...(registerProps || {}),
   })

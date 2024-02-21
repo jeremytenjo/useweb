@@ -28,6 +28,7 @@ export type ImageInputProps<FormSchema> = {
   id?: string
   disabled?: boolean
   required?: string
+  isRequired?: boolean
   onChange?: (newValue: { value: boolean }) => any
   registerProps?: RegisterOptions
   // https://react-hook-form.com/docs/useform/register#options
@@ -64,7 +65,7 @@ export default function ImageInput<FormSchema>(
   } = useFormContext()
 
   register(name, {
-    required: props.required,
+    required: props.isRequired ? `${props.label} is required` : props.required,
     ...(props.registerProps || {}),
     validate: props.validate,
     ...(props.registerProps?.pattern

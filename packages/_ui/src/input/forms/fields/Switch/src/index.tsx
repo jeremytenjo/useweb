@@ -19,6 +19,7 @@ export type SwitchProps<FormSchema> = {
   validate?: RegisterOptions['validate']
   forcedErrorMessage?: string
   required?: string
+  isRequired?: boolean
   registerProps?: RegisterOptions
   labelRightIcon?: React.ReactNode
   labelWrapperSx?: BoxProps['sx']
@@ -41,7 +42,7 @@ export default function Switch<FormSchema>(defaultProps: SwitchProps<FormSchema>
     formState: { errors = {} },
   } = useFormContext()
   const { ref, ...restRegister } = register(name, {
-    required: props.required,
+    required: props.isRequired ? `${props.label} is required` : props.required,
     ...(props.registerProps || {}),
     validate: props.validate,
     ...(props.registerProps?.pattern
