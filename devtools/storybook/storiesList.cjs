@@ -35,6 +35,7 @@ module.exports = [
   '../../packages/_ui/src/input/forms/fields/CheckboxPill/stories/CheckboxPill.stories.tsx',
   '../../packages/_ui/src/input/forms/fields/Counter/stories/Counter.stories.tsx',
   '../../packages/_ui/src/input/forms/fields/DatePicker/stories/DatePicker.stories.tsx',
+  '../../packages/_ui/src/input/forms/fields/ImageInput/stories/ImageInput.stories.tsx',
   '../../packages/_ui/src/input/forms/fields/PhoneInput/stories/PhoneInput.stories.tsx',
   '../../packages/_ui/src/input/forms/fields/Radio/stories/Radio.stories.tsx',
   '../../packages/_ui/src/input/forms/fields/RadioGroup/stories/RadioGroup.stories.tsx',

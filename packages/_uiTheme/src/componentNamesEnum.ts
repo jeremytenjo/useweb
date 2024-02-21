@@ -46,6 +46,8 @@ const muiComponents = [
   'CheckboxPill', 
   'Counter', 
   'DatePicker', 
+  'ImageInput', 
+  'InvisibleField', 
   'PhoneInput', 
   'Radio', 
   'RadioGroup', 
