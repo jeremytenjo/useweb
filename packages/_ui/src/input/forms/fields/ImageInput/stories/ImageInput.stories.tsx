@@ -2,7 +2,7 @@
 // https://github.com/storybookjs/storybook/tree/next/code/frameworks/nextjs?ref=storybook-blog
 import React from 'react'
 
-import ImageInput, { type ImageInputProps } from '../src/index.js'
+import ImageInput, { type ImageInputProps } from '../src/index'
 
 const defaultArgs: ImageInputProps<any> = {
   name: 'ImageInput',
