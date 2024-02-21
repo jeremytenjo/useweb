@@ -22,6 +22,7 @@ export type TextFieldProps<FormSchema> = {
       })
 
   required?: string
+  isRequired?: boolean
   onChange?: (newValue: { value: string | number }) => any
   onInputClear?: () => any
   LeftIcon?: any
@@ -71,7 +72,7 @@ export default function TextField<FormSchema>(defaultProps: TextFieldProps<FormS
     getValues,
   } = useFormContext()
   const { ref, ...restRegister } = register(name, {
-    required: props.required,
+    required: props.isRequired ? `${props.label} is required` : props.required,
     maxLength: props?.maxLength,
     onChange: () => props.onChange && props.onChange({ value: getValues(name) }),
     ...(props.registerProps || {}),
