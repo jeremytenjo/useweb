@@ -4,7 +4,12 @@ import React from 'react'
 import Carousel, { type CarouselProps } from '../src/index'
 
 const defaultArgs: CarouselProps = {
-  slides: ['asdf', 'asdf', 'asdf'],
+  slides: [
+    <img key={1} src='https://via.placeholder.com/151' alt='placeholder' />,
+    <img key={2} src='https://via.placeholder.com/152' alt='placeholder' />,
+    <img key={3} src='https://via.placeholder.com/153' alt='placeholder' />,
+    <img key={4} src='https://via.placeholder.com/154' alt='placeholder' />,
+  ],
   options: { loop: true },
 }
 
@@ -35,5 +40,3 @@ export const Default = {
 //  ...Default,
 //  args: variantArgs
 // }
-
-

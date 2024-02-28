@@ -7,6 +7,8 @@ export type CarouselProps = {
   slides: any[]
   options?: (typeof useEmblaCarousel)['globalOptions']
   sx?: BoxProps['sx']
+  ulSx?: BoxProps['sx']
+  liSx?: BoxProps['sx']
 }
 
 export default function Carousel(props: CarouselProps) {
@@ -30,6 +32,7 @@ export default function Carousel(props: CarouselProps) {
           listStyle: 'none',
           m: 0,
           p: 0,
+          ...props.ulSx,
         }}
       >
         {props.slides.map((slide, index) => (
@@ -40,6 +43,7 @@ export default function Carousel(props: CarouselProps) {
             sx={{
               flex: '0 0 100%',
               minWidth: 0,
+              ...props.liSx,
             }}
           >
             {slide}
