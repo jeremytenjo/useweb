@@ -1,55 +1,41 @@
 import React from 'react'
 import Box from '@mui/material/Box'
-import useEmblaCarousel from 'embla-carousel-react'
 import type { BoxProps } from '@useweb/ui/Box'
+import type { SplideProps } from '@splidejs/react-splide'
+import { Splide, SplideSlide } from '@splidejs/react-splide'
+import '@splidejs/react-splide/css'
+import '@splidejs/react-splide/css/core'
 
 export type CarouselProps = {
   slides: any[]
-  options?: (typeof useEmblaCarousel)['globalOptions']
+  splideProps?: SplideProps
   sx?: BoxProps['sx']
-  ulSx?: BoxProps['sx']
-  liSx?: BoxProps['sx']
 }
 
+// https://splidejs.com/guides/options/
 export default function Carousel(props: CarouselProps) {
-  // https://www.embla-carousel.com/get-started/react/
-  const [emblaRef] = useEmblaCarousel(props.options)
-
   return (
     <Box
       data-id='Carousel'
-      ref={emblaRef}
       sx={{
-        overflow: 'hidden',
         ...props.sx,
+        '& .splide': {
+          display: 'grid',
+          ...props.sx?.['& .splide'],
+        },
       }}
     >
-      <Box
-        data-id='Carousel_ul'
-        component='ul'
-        sx={{
-          display: 'flex',
-          listStyle: 'none',
-          m: 0,
-          p: 0,
-          ...props.ulSx,
+      <Splide
+        {...props.splideProps}
+        options={{
+          gap: '20px',
+          ...props.splideProps?.options,
         }}
       >
         {props.slides.map((slide, index) => (
-          <Box
-            key={index}
-            component='li'
-            data-id='Carousel_li'
-            sx={{
-              flex: '0 0 100%',
-              minWidth: 0,
-              ...props.liSx,
-            }}
-          >
-            {slide}
-          </Box>
+          <SplideSlide key={index}>{slide}</SplideSlide>
         ))}
-      </Box>
+      </Splide>
     </Box>
   )
 }

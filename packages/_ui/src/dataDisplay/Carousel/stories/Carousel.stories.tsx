@@ -10,7 +10,6 @@ const defaultArgs: CarouselProps = {
     <img key={3} src='https://via.placeholder.com/153' alt='placeholder' />,
     <img key={4} src='https://via.placeholder.com/154' alt='placeholder' />,
   ],
-  options: { loop: true },
 }
 
 export default {
