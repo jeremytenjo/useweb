@@ -6,15 +6,15 @@ import { Splide, SplideSlide } from '@splidejs/react-splide'
 import '@splidejs/react-splide/css'
 import '@splidejs/react-splide/css/core'
 
-export type CarouselProps = {
-  slides: any[]
-  slideKeyProp: string
+export type CarouselProps<SlideSchema> = {
+  slides: React.ReactElement<SlideSchema>[]
+  slideKeyProp: (p: { slideProps: SlideSchema }) => string
   splideProps?: SplideProps
   sx?: BoxProps['sx']
 }
 
 // https://splidejs.com/guides/options/
-export default function Carousel(props: CarouselProps) {
+export default function Carousel<SlideSchema>(props: CarouselProps<SlideSchema>) {
   return (
     <Box
       data-id='Carousel'
@@ -34,9 +34,9 @@ export default function Carousel(props: CarouselProps) {
         }}
       >
         {props.slides.map((slide) => {
-          return (
-            <SplideSlide key={slide?.props?.[props.slideKeyProp]}>{slide}</SplideSlide>
-          )
+          const key = props.slideKeyProp({ slideProps: slide.props })
+
+          return <SplideSlide key={key}>{slide}</SplideSlide>
         })}
       </Splide>
     </Box>
