@@ -1,44 +1,136 @@
 import React from 'react'
-import Box from '@mui/material/Box'
 import type { BoxProps } from '@useweb/ui/Box'
-import type { SplideProps } from '@splidejs/react-splide'
-import { Splide, SplideSlide } from '@splidejs/react-splide'
-import '@splidejs/react-splide/css'
-import '@splidejs/react-splide/css/core'
+import Box from '@useweb/ui/Box'
+import useEmblaCarousel from 'embla-carousel-react'
+import SvgIcon from '@mui/material/SvgIcon'
+import type { EmblaOptionsType, EmblaPluginType } from 'embla-carousel'
 
-export type CarouselProps<SlideSchema> = {
-  slides: React.ReactElement<SlideSchema>[]
-  slideKeyProp: (p: { slideProps: SlideSchema }) => string
-  splideProps?: SplideProps
+export type CarouselProps = {
+  slides: any[]
+  gap?: BoxProps['gap']
+  slideSize?: BoxProps['width']
+  options?: EmblaOptionsType
+  plugins?: EmblaPluginType[]
   sx?: BoxProps['sx']
+  hideNavButtons?: boolean
 }
 
 // https://splidejs.com/guides/options/
-export default function Carousel<SlideSchema>(props: CarouselProps<SlideSchema>) {
+export default function Carousel(props: CarouselProps) {
+  const [emblaRef, emblaApi] = useEmblaCarousel(props.options, props.plugins)
+
+  const scrollPrev = React.useCallback(() => {
+    if (emblaApi) emblaApi.scrollPrev()
+  }, [emblaApi])
+
+  const scrollNext = React.useCallback(() => {
+    if (emblaApi) emblaApi.scrollNext()
+  }, [emblaApi])
+
   return (
     <Box
       data-id='Carousel'
       sx={{
+        position: 'relative',
+        overflow: 'hidden',
         ...props.sx,
-        '& .splide': {
-          display: 'grid',
-          ...props.sx?.['& .splide'],
+
+        '& [data-id="Carousel_Container"]': {
+          '& > *': {
+            flex: `0 0 ${props.slideSize || 'auto'}`,
+            maxWidth: '100%',
+            mr: props.gap || 2,
+          },
         },
       }}
     >
-      <Splide
-        {...props.splideProps}
-        options={{
-          gap: '20px',
-          ...props.splideProps?.options,
+      <div
+        data-id='Carousel_Wrapper'
+        ref={emblaRef}
+        style={{
+          overflow: 'hidden',
+          maxWidth: '900px',
         }}
       >
-        {props.slides.map((slide) => {
-          const key = props.slideKeyProp({ slideProps: slide.props })
+        <Box
+          data-id='Carousel_Container'
+          sx={{
+            display: 'flex',
+            position: 'relative',
+          }}
+        >
+          {props.slides}
+        </Box>
 
-          return <SplideSlide key={key}>{slide}</SplideSlide>
-        })}
-      </Splide>
+        {!props.hideNavButtons && (
+          <>
+            <NavigationButton
+              data-id='PrevButton'
+              onClick={scrollPrev}
+              sx={{
+                transform: 'rotate(180deg)',
+                left: 0,
+                right: 'auto',
+                '& .Carousel__NavigationButtonIcon': {
+                  right: 'auto',
+                  left: 0,
+                },
+              }}
+            />
+
+            <NavigationButton data-id='NextButton' onClick={scrollNext} />
+          </>
+        )}
+      </div>
+    </Box>
+  )
+}
+
+const NavigationButton = (props: {
+  ['data-id']: string
+  onClick: () => any
+  sx?: BoxProps['sx']
+}) => {
+  return (
+    <Box
+      data-id={props['data-id']}
+      className='Carousel__NavigationButton'
+      onClick={props.onClick}
+      sx={{
+        backgroundColor: 'neutral.500',
+        top: 0,
+        right: 0,
+        bottom: 0,
+        position: 'absolute',
+        height: '100%',
+        width: '32px',
+        ...props.sx,
+      }}
+    >
+      <SvgIcon
+        className='Carousel__NavigationButtonIcon'
+        xmlns='http://www.w3.org/2000/svg'
+        width='42'
+        height='42'
+        fill='none'
+        viewBox='0 0 42 42'
+        sx={{
+          width: '26px',
+          height: 'auto',
+          position: 'absolute',
+          top: '0px',
+          bottom: '0px',
+          right: 0,
+          cursor: 'pointer',
+          m: 'auto',
+        }}
+      >
+        <rect width='42' height='42' fill='#BBB' rx='21' />
+        <path
+          fill='#000'
+          d='M15.953 8.014 13 11.134l9.957 10.402L13 31.866 15.953 35l10.026-10.401L29 21.536 25.979 18.4 15.953 8v.014Z'
+        />
+      </SvgIcon>
     </Box>
   )
 }

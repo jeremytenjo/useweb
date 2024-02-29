@@ -44,7 +44,6 @@
     "@mui/material": "5.10.1",
     "@mui/system": "5.10.1",
     "@mui/x-date-pickers": "6.0.4",
-    "@splidejs/react-splide": "0.7.12",
     "@storybook/addon-actions": "7.6.3",
     "@storybook/addon-essentials": "7.6.3",
     "@storybook/addon-interactions": "7.6.3",
