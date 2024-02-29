@@ -71,7 +71,7 @@ export default function Carousel(props: CarouselProps) {
               onClick={scrollPrev}
               sx={{
                 transform: 'rotate(180deg)',
-                left: 0,
+                left: '-6px',
                 right: 'auto',
                 '& .Carousel__NavigationButtonIcon': {
                   right: 'auto',
