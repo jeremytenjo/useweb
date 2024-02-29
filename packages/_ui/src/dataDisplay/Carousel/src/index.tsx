@@ -33,6 +33,8 @@ export default function Carousel(props: CarouselProps) {
       sx={{
         position: 'relative',
         overflow: 'hidden',
+        width: ['100%', 'auto'],
+
         ...props.sx,
 
         '& [data-id="Carousel_Container"]': {
