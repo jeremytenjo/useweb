@@ -5,11 +5,18 @@ import Carousel, { type CarouselProps } from '../src/index'
 
 const defaultArgs: CarouselProps = {
   slides: [
-    <img key={1} src='https://via.placeholder.com/151' alt='placeholder' />,
-    <img key={2} src='https://via.placeholder.com/152' alt='placeholder' />,
-    <img key={3} src='https://via.placeholder.com/153' alt='placeholder' />,
-    <img key={4} src='https://via.placeholder.com/154' alt='placeholder' />,
+    <img key={Math.random()} src='https://placehold.co/151' alt='placeholder' />,
+    <img key={Math.random()} src='https://placehold.co/152' alt='placeholder' />,
+    <img key={Math.random()} src='https://placehold.co/153' alt='placeholder' />,
+    <img key={Math.random()} src='https://placehold.co/154' alt='placeholder' />,
+    <img key={Math.random()} src='https://placehold.co/155' alt='placeholder' />,
+    <img key={Math.random()} src='https://placehold.co/156' alt='placeholder' />,
+    <img key={Math.random()} src='https://placehold.co/157' alt='placeholder' />,
+    <img key={Math.random()} src='https://placehold.co/158' alt='placeholder' />,
   ],
+  options: {
+    loop: true,
+  },
 }
 
 export default {

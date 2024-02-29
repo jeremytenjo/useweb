@@ -97,7 +97,6 @@ const NavigationButton = (props: {
       className='Carousel__NavigationButton'
       onClick={props.onClick}
       sx={{
-        backgroundColor: 'neutral.500',
         top: 0,
         right: 0,
         bottom: 0,
