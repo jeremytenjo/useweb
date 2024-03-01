@@ -15,7 +15,10 @@ export type CarouselProps = {
   hideNavButtons?: boolean
 }
 
-// https://splidejs.com/guides/options/
+/**
+ * A carousel component that uses the Embla Carousel library.
+ * @see [Docs](https://www.embla-carousel.com/api/options/)
+ */
 export default function Carousel(props: CarouselProps) {
   const [emblaRef, emblaApi] = useEmblaCarousel(props.options, props.plugins)
 
