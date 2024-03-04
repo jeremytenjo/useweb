@@ -9,6 +9,7 @@ type FetcherReturnSchema<DataSchema, CursorProps> = {
   data: DataSchema[]
   nextCursor: CursorProps
   totalSize: number
+  totalTableSize?: number
 }
 
 export type InternalFetcherReturn<DataSchema, CursorProps> = FetcherReturnSchema<
