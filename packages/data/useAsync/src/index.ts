@@ -7,7 +7,7 @@ export type UseAsyncProps<ExecPayload = any, ResultSchema = any> = {
   defaultPayload?: ExecPayload
   additionalPayload?: ExecPayload
   onResult?: (props: { result: ResultSchema }) => any
-  onError?: (props: { error: Error | string }) => any
+  onError?: (props: { error: Error | string; fnProps: ExecPayload }) => any
   onLoading?: (props: { loading: boolean }) => any
 }
 
@@ -68,7 +68,7 @@ export default function useAsync<ExecPayload, ResultSchema>({
           setPublicErrorMessage(error?.cause?.publicErrorMessage)
         }
 
-        onError && onError({ error })
+        onError && onError({ error, fnProps: payloadFull })
         return { error, result: undefined }
       } finally {
         setLoading(false)
