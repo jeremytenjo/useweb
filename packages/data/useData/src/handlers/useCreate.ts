@@ -9,6 +9,7 @@ export type CreatorProps<DataSchema, CreatorPayloadProps> = {
   // use to pass data to creator when creator forms the new newItem
   payload?: CreatorPayloadProps
   latestData?: DataSchema[]
+  onlyAddLocally?: boolean
 }
 
 type FetcherReturn<DataSchema, CreatorPayloadProps> = {
@@ -63,6 +64,17 @@ export default function useCreate<DataSchema, CreatorPayloadProps extends object
     const createdItem = props.newItem as DataSchema
     const { latestData } = getLatestData()
     let returnData = { createdItem, latestData }
+
+    // if onlyAddLocally, do not call creator, just add to cache
+    if (props.onlyAddLocally) {
+      const updatedData = arrayDB.add(latestData, {
+        data: createdItem,
+        insertMethod,
+        ifExists,
+      })
+
+      return { createdItem, latestData: updatedData, payload: props.payload }
+    }
 
     if (creator) {
       // creator returns new item with id set by database
