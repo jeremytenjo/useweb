@@ -173,7 +173,7 @@ export default function FileInput<FormSchema>(defaultProps: FileInputProps<FormS
 
             {/* Input */}
             <Button
-              data-id='FileInput_Input'
+              data-id='FileInput_Button'
               component='label'
               variant='white'
               disabled={props.disabled}
