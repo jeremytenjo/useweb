@@ -6,6 +6,7 @@ import Box, { type BoxProps } from '@useweb/ui/Box'
 import Image, { type ImageProps } from '@useweb/ui/Image'
 import Text from '@useweb/ui/Text'
 import { createSvgIcon } from '@mui/material'
+import FormFieldHeader from '@useweb/ui/FormFieldHeader'
 
 type FileProps = File[] | undefined
 
@@ -38,6 +39,7 @@ export type FileInputProps<FormSchema> = {
   docFilePreviewProps?: {
     sx?: ButtonProps['sx']
   }
+  labelRightIcon?: React.ReactNode
 }
 
 /** Must be wrapped in a `@useweb/ui/Form` component
@@ -149,35 +151,14 @@ export default function FileInput<FormSchema>(defaultProps: FileInputProps<FormS
 
         return (
           <Box>
-            {/* Title */}
-            {props.title && (
-              <Box
-                data-id='fileInput_title'
-                className='fileInput_title'
-                sx={{
-                  mb: props.hint ? '4px' : '10px',
-                  fontWeight: 500,
-                  color: 'neutral.600',
-                  ...(props.titleSx || {}),
-                }}
-              >
-                {props.title}
-              </Box>
-            )}
-
-            {/* Hint */}
-            {props.hint && (
-              <Text
-                text={props.hint}
-                tag='p'
-                sx={{
-                  color: 'gray.600',
-                  fontSize: '13px',
-                  mb: '10px',
-                  ...(props.hintSx || {}),
-                }}
-              />
-            )}
+            {/* Form Field Header */}
+            <FormFieldHeader
+              label={props.title}
+              labelSx={props.titleSx}
+              labelRightIcon={props.labelRightIcon}
+              hint={props.hint}
+              hintSx={props.hintSx}
+            />
 
             {/* Input */}
             <Button
