@@ -1,4 +1,4 @@
-import React, { type ReactElement, useState, useEffect, useRef } from 'react'
+import React, { type ReactElement, useState, useEffect, useRef, useMemo } from 'react'
 import { Controller, useFormContext, type ControllerProps } from 'react-hook-form'
 import Button, { type ButtonProps } from '@mui/material/Button'
 import { useComponentUiTheme } from '@useweb/ui-theme'
@@ -7,6 +7,7 @@ import Image, { type ImageProps } from '@useweb/ui/Image'
 import Text from '@useweb/ui/Text'
 import { createSvgIcon } from '@mui/material'
 import FormFieldHeader from '@useweb/ui/FormFieldHeader'
+import FormFieldError from '@useweb/ui/FormFieldError'
 
 type FileProps = File[] | undefined
 
@@ -40,6 +41,7 @@ export type FileInputProps<FormSchema> = {
     sx?: ButtonProps['sx']
   }
   labelRightIcon?: React.ReactNode
+  forcedErrorMessage?: string
 }
 
 /** Must be wrapped in a `@useweb/ui/Form` component
@@ -68,9 +70,12 @@ export default function FileInput<FormSchema>(defaultProps: FileInputProps<FormS
   }
 
   const form = useFormContext()
+  const name = useMemo(() => props.name as string, [props.name])
 
   const [addedFiles, setAddedFiles] = useState<AddedFilesProps[]>([])
   const formDefaultValues = form.control?._defaultValues?.[props.name as string]
+  const error = form?.formState?.errors?.[name]
+  const showError = (error && Boolean(error?.message)) || props.forcedErrorMessage
 
   useEffect(() => {
     if (formDefaultValues) {
@@ -150,7 +155,13 @@ export default function FileInput<FormSchema>(defaultProps: FileInputProps<FormS
         }
 
         return (
-          <Box>
+          <Box
+            data-id='FileInput'
+            sx={{
+              ...themeStyleOverrides,
+              ...(props.sx || {}),
+            }}
+          >
             {/* Form Field Header */}
             <FormFieldHeader
               label={props.title}
@@ -162,16 +173,13 @@ export default function FileInput<FormSchema>(defaultProps: FileInputProps<FormS
 
             {/* Input */}
             <Button
-              data-id='FileInput'
+              data-id='FileInput_Input'
               component='label'
               variant='white'
               disabled={props.disabled}
               sx={{
                 width: 'fit-content',
                 whiteSpace: 'nowrap',
-                ...themeStyleOverrides,
-                ...(props.sx || {}),
-
                 ...(props?.label && typeof props.label !== 'string'
                   ? {
                       p: 0,
@@ -209,14 +217,11 @@ export default function FileInput<FormSchema>(defaultProps: FileInputProps<FormS
             )}
 
             {/* Error Message */}
-            {errorMessage && (
-              <Text
-                text={errorMessage}
-                data-id={`textfield_ErrorMessage`}
+            {showError && (
+              <FormFieldError
+                errorMessage={errorMessage}
+                data-id={`FileInput_ErrorMessage`}
                 sx={{
-                  color: 'semantic.error.100',
-                  mt: 1,
-                  fontSize: '14px',
                   ...(props.errorSx || {}),
                 }}
               />
