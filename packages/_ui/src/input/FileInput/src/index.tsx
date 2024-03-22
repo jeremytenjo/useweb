@@ -158,6 +158,7 @@ export default function FileInput<FormSchema>(defaultProps: FileInputProps<FormS
           <Box
             data-id='FileInput'
             sx={{
+              overflow: 'hidden',
               ...themeStyleOverrides,
               ...(props.sx || {}),
             }}
