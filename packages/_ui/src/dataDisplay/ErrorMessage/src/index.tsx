@@ -3,8 +3,8 @@ import Alert, { type AlertProps } from '@useweb/ui/Alert'
 import Text from '@useweb/ui/Text'
 
 export type ErrorMessageProps = {
-  message: string | Error | null
   error: any
+  message?: string | Error | null
   sx?: AlertProps['sx']
   textSx?: AlertProps['sx']
   disableLog?: boolean
@@ -13,8 +13,11 @@ export type ErrorMessageProps = {
 }
 
 export default function ErrorMessage(props: ErrorMessageProps) {
-  const errorMessage =
-    props.message instanceof Error ? String(props.message) : String(props.message)
+  const errorMessage = !props.message
+    ? String(props.error)
+    : props.message instanceof Error
+    ? String(props.message)
+    : String(props.message)
 
   if (props.error && !props.disableLog && process.env.NODE_ENV !== 'production') {
     console.log(

@@ -15,6 +15,11 @@ export type FormProps<FormSchema> = {
   onChange?: (props: { formValues: FormSchema; changedValue: keyof FormSchema }) => any
   'data-id'?: string
   className?: string
+  validate?: (props: { formValues: FormSchema }) =>
+    | {
+        errorMessage: string
+      }
+    | undefined
 }
 
 /**
@@ -32,6 +37,7 @@ export default function Form<FormSchema>(props: FormProps<FormSchema>) {
         sx={props.sx || {}}
         resetOnSubmission={props?.resetOnSubmission}
         onChange={props?.onChange}
+        validate={props?.validate}
       >
         {props.children}
       </FormElement>
@@ -40,9 +46,18 @@ export default function Form<FormSchema>(props: FormProps<FormSchema>) {
 }
 
 function FormElement<FormSchema>(props: FormProps<FormSchema>) {
-  const { handleSubmit, register, reset, watch, formState } = useFormContext()
+  const { handleSubmit, register, reset, watch, formState, setError } = useFormContext()
 
   const handleSumbitFn = (formValues) => {
+    if (props.validate) {
+      const validationRes = props.validate({ formValues })
+
+      if (validationRes.errorMessage) {
+        setError('validationError', { message: validationRes.errorMessage })
+        return
+      }
+    }
+
     props.resetOnSubmission && reset()
     props.onSubmit({ formValues })
   }
