@@ -78,7 +78,7 @@ export default function FileInput<FormSchema>(defaultProps: FileInputProps<FormS
   const showError = (error && Boolean(error?.message)) || props.forcedErrorMessage
 
   useEffect(() => {
-    if (formDefaultValues) {
+    if (formDefaultValues?.length) {
       const dFiles = formDefaultValues.map((file) => {
         if (!file.type) {
           throw new Error(
