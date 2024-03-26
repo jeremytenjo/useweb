@@ -2,6 +2,7 @@
 import React from 'react'
 import Form from '@useweb/ui/Form'
 import Button from '@useweb/ui/Button'
+import Box from '@useweb/ui/Box'
 
 import FileInput, { type FileInputProps } from '../src'
 
@@ -17,27 +18,27 @@ export default {
   args: defaultArgs,
 }
 
-const Template = (args: FileInputProps<any>) => {
-  const { defaultValues } = args as any
-
+const Template = (args) => {
   return (
     <Form
-      onSubmit={(formValues) => {
+      onSubmit={({ formValues }) => {
         console.log('formValues', formValues)
       }}
-      defaultValues={defaultValues}
+      defaultValues={args.formArgs?.defaultValues as any}
     >
       <FileInput<any> {...args} />
-      <Button
-        name='submit'
-        type='submit'
-        sx={{
-          width: 'fit-content',
-          mt: 2,
-        }}
-      >
-        Submit
-      </Button>
+      <Box data-id='Hi' sx={{}}>
+        <Button
+          name='submit'
+          type='submit'
+          sx={{
+            width: 'fit-content',
+            mt: 2,
+          }}
+        >
+          Submit
+        </Button>
+      </Box>
     </Form>
   )
 }
@@ -56,6 +57,7 @@ export const WithAddedFiles = {
   ...Default,
   args: {
     ...variantArgs,
+    inputProps: { multiple: true, accept: 'image/*' },
     formArgs: {
       defaultValues: {
         fileInput: [

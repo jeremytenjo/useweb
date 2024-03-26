@@ -1,5 +1,9 @@
-import React, { type ReactElement, useState, useEffect, useRef, useMemo } from 'react'
-import { Controller, useFormContext, type ControllerProps } from 'react-hook-form'
+import React, { type ReactElement, useEffect, useRef, useMemo } from 'react'
+import {
+  useFormContext,
+  type ControllerProps,
+  type RegisterOptions,
+} from 'react-hook-form'
 import Button, { type ButtonProps } from '@mui/material/Button'
 import { useComponentUiTheme } from '@useweb/ui-theme'
 import Box, { type BoxProps } from '@useweb/ui/Box'
@@ -23,6 +27,10 @@ export type FileInputProps<FormSchema> = {
   sx?: ButtonProps['sx']
   disabled?: boolean
   required?: string
+  isRequired?: boolean
+  onChange?: (newValue: { value: FileProps }) => any
+  registerProps?: RegisterOptions
+  validate?: RegisterOptions['validate']
   rules?: ControllerProps['rules']
   inputProps?: React.HTMLProps<HTMLInputElement>
   buttonProps?: ButtonProps
@@ -64,24 +72,39 @@ export default function FileInput<FormSchema>(defaultProps: FileInputProps<FormS
     componentName: 'FileInput',
   })
   const inputRef = useRef<HTMLInputElement>(null)
-
-  if (!props.name) {
-    console.error("FileInput: 'name' prop is missing.")
-  }
-
   const formContext = useFormContext()
   const name = useMemo(() => props.name as string, [props.name])
-
-  const [addedFiles, setAddedFiles] = useState<AddedFilesProps[]>([])
+  formContext.register(name, {
+    required: props.isRequired ? `${props.label} is required` : props.required,
+    onChange: () =>
+      props.onChange && props.onChange({ value: formContext.getValues(name) }),
+    ...(props.registerProps || {}),
+    validate: props.validate,
+  })
+  const addedFiles = formContext.watch(name) || []
   const formDefaultValues = formContext.control?._defaultValues?.[props.name as string]
   const error = formContext?.formState?.errors?.[name]
+  const errorMessage = !error?.message
+    ? props.forcedErrorMessage
+    : error?.message instanceof Error
+    ? String(error?.message).replace(/"/g, '')
+    : JSON.stringify(error?.message).replace(/"/g, '')
+
   const showError = (error && Boolean(error?.message)) || props.forcedErrorMessage
+
+  const setAddedFiles = (files: AddedFilesProps[]) => {
+    formContext.setValue(name, files, {
+      shouldValidate: true,
+      shouldDirty: true,
+      shouldTouch: true,
+    })
+  }
 
   useEffect(() => {
     if (formDefaultValues) {
       if (Array.isArray(formDefaultValues)) {
-        const dFiles = formDefaultValues.map((file, index) => {
-          if (!file.type) {
+        const dFiles = formDefaultValues.map((defaultFile, index) => {
+          if (!defaultFile.type) {
             throw new Error(
               `Form 'defaultValues' ${
                 props.name as string
@@ -99,10 +122,10 @@ export default function FileInput<FormSchema>(defaultProps: FileInputProps<FormS
             )
           }
           const newFile: AddedFilesProps = {
-            id: String(file?.src + index),
-            file,
-            type: file?.type,
-            src: file?.src,
+            id: String(defaultFile?.src + index),
+            file: defaultFile,
+            type: defaultFile?.type,
+            src: defaultFile?.src,
           }
 
           return newFile
@@ -122,135 +145,109 @@ export default function FileInput<FormSchema>(defaultProps: FileInputProps<FormS
     }
   }, [formDefaultValues])
 
+  const onFileInput = (onFileInputProps: {
+    event?: React.ChangeEvent<HTMLInputElement>
+    updatedAddedFiles?: AddedFilesProps[]
+  }) => {
+    const rawFiles = inputRef?.current?.files || []
+    const files: FileProps =
+      (onFileInputProps?.updatedAddedFiles
+        ? onFileInputProps?.updatedAddedFiles.map((uf) => uf.file)
+        : Array.from(rawFiles)) || []
+
+    let updatedAddedFiles = files.map((file, index) => {
+      return {
+        id: String(file.name + index),
+        file,
+      }
+    })
+
+    if (props?.inputProps?.multiple) {
+      updatedAddedFiles = [...addedFiles, ...updatedAddedFiles]
+    }
+
+    setAddedFiles(
+      props?.inputProps?.multiple
+        ? updatedAddedFiles
+        : onFileInputProps?.updatedAddedFiles || updatedAddedFiles,
+    )
+
+    props.onFileInput && props.onFileInput({ files, event: onFileInputProps.event })
+  }
+
   return (
-    <Controller
-      name={props.name as string}
-      control={formContext?.control}
-      rules={{
-        required: props.required,
-        ...(props.rules || {}),
+    <Box
+      data-id='FileInput'
+      sx={{
+        overflow: 'hidden',
+        ...themeStyleOverrides,
+        ...(props.sx || {}),
       }}
-      render={({
-        field: { onChange },
-        formState: {
-          errors: { [props.name as string]: error },
-        },
-      }) => {
-        const errorMessage = error
-          ? (error.message as string)
-          : !props.error
-          ? undefined
-          : props.error instanceof Error
-          ? String(props.error).replace(/"/g, '')
-          : JSON.stringify(props.error).replace(/"/g, '')
+    >
+      {/* Form Field Header */}
+      <FormFieldHeader
+        label={props.title}
+        labelSx={props.titleSx}
+        labelRightIcon={props.labelRightIcon}
+        hint={props.hint}
+        hintSx={props.hintSx}
+      />
 
-        const onFileInput = (onFileInputProps: {
-          event?: React.ChangeEvent<HTMLInputElement>
-          updatedAddedFiles?: AddedFilesProps[]
-        }) => {
-          const rawFiles = inputRef?.current?.files || []
-          const files: FileProps =
-            (onFileInputProps?.updatedAddedFiles
-              ? onFileInputProps?.updatedAddedFiles.map((uf) => uf.file)
-              : Array.from(rawFiles)) || []
+      {/* Input */}
+      <Button
+        data-id='FileInput_Button'
+        component='label'
+        variant='white'
+        disabled={props.disabled}
+        sx={{
+          width: 'fit-content',
+          whiteSpace: 'nowrap',
+          ...(props?.label && typeof props.label !== 'string'
+            ? {
+                p: 0,
+              }
+            : {}),
+        }}
+        {...((props.buttonProps as any) || {})}
+        name='FileInput'
+      >
+        {props.label || 'Upload File'}
+        <input
+          ref={inputRef}
+          hidden
+          type='file'
+          onChange={(event) => {
+            onFileInput({ event })
+          }}
+          onClick={(e: any) => {
+            e.target.value = null
+          }}
+          {...(props.inputProps || {})}
+        />
+      </Button>
 
-          let updatedAddedFiles = files.map((file, index) => {
-            return {
-              id: String(index),
-              file,
-            }
-          })
+      {/* Added Files */}
+      {Boolean(addedFiles.length) && !props.hidePreviews && (
+        <FilesPreviewList
+          files={addedFiles}
+          disabled={props.disabled}
+          onRemove={({ updatedAddedFiles }) => {
+            setAddedFiles(updatedAddedFiles)
+          }}
+        />
+      )}
 
-          if (props?.inputProps?.multiple) {
-            updatedAddedFiles = [...addedFiles, ...updatedAddedFiles]
-          }
-
-          setAddedFiles(
-            props?.inputProps?.multiple
-              ? updatedAddedFiles
-              : onFileInputProps?.updatedAddedFiles || updatedAddedFiles,
-          )
-          onChange(files)
-          props.onFileInput && props.onFileInput({ files, event: onFileInputProps.event })
-        }
-
-        return (
-          <Box
-            data-id='FileInput'
-            sx={{
-              overflow: 'hidden',
-              ...themeStyleOverrides,
-              ...(props.sx || {}),
-            }}
-          >
-            {/* Form Field Header */}
-            <FormFieldHeader
-              label={props.title}
-              labelSx={props.titleSx}
-              labelRightIcon={props.labelRightIcon}
-              hint={props.hint}
-              hintSx={props.hintSx}
-            />
-
-            {/* Input */}
-            <Button
-              data-id='FileInput_Button'
-              component='label'
-              variant='white'
-              disabled={props.disabled}
-              sx={{
-                width: 'fit-content',
-                whiteSpace: 'nowrap',
-                ...(props?.label && typeof props.label !== 'string'
-                  ? {
-                      p: 0,
-                    }
-                  : {}),
-              }}
-              {...((props.buttonProps as any) || {})}
-              name='FileInput'
-            >
-              {props.label || 'Upload File'}
-              <input
-                ref={inputRef}
-                hidden
-                type='file'
-                onChange={(event) => {
-                  onFileInput({ event })
-                }}
-                onClick={(e: any) => {
-                  e.target.value = null
-                }}
-                {...(props.inputProps || {})}
-              />
-            </Button>
-
-            {/* Added Files */}
-            {Boolean(addedFiles.length) && !props.hidePreviews && (
-              <FilesPreviewList
-                files={addedFiles}
-                disabled={props.disabled}
-                onRemove={({ updatedAddedFiles }) => {
-                  setAddedFiles(updatedAddedFiles)
-                  onFileInput({ updatedAddedFiles })
-                }}
-              />
-            )}
-
-            {/* Error Message */}
-            {showError && (
-              <FormFieldError
-                errorMessage={errorMessage}
-                data-id={`FileInput_ErrorMessage`}
-                sx={{
-                  ...(props.errorSx || {}),
-                }}
-              />
-            )}
-          </Box>
-        )
-      }}
-    />
+      {/* Error Message */}
+      {showError && (
+        <FormFieldError
+          errorMessage={errorMessage}
+          data-id={`FileInput_ErrorMessage`}
+          sx={{
+            ...(props.errorSx || {}),
+          }}
+        />
+      )}
+    </Box>
   )
 }
 
