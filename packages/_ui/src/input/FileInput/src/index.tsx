@@ -159,6 +159,8 @@ export default function FileInput<FormSchema>(defaultProps: FileInputProps<FormS
       return {
         id: String(file.name + index),
         file,
+        type: formDefaultValues?.type,
+        src: formDefaultValues?.src,
       }
     })
 
@@ -276,6 +278,10 @@ export function FilesPreviewList(props: FilesPreviewListProps) {
     >
       {props.files.map((file) => {
         const isImage = file?.file?.type?.includes('image/')
+
+        if (!file?.id) {
+          return null
+        }
 
         if (isImage || file.type === 'image') {
           return (
