@@ -69,12 +69,12 @@ export default function FileInput<FormSchema>(defaultProps: FileInputProps<FormS
     console.error("FileInput: 'name' prop is missing.")
   }
 
-  const form = useFormContext()
+  const formContext = useFormContext()
   const name = useMemo(() => props.name as string, [props.name])
 
   const [addedFiles, setAddedFiles] = useState<AddedFilesProps[]>([])
-  const formDefaultValues = form.control?._defaultValues?.[props.name as string]
-  const error = form?.formState?.errors?.[name]
+  const formDefaultValues = formContext.control?._defaultValues?.[props.name as string]
+  const error = formContext?.formState?.errors?.[name]
   const showError = (error && Boolean(error?.message)) || props.forcedErrorMessage
 
   useEffect(() => {
@@ -125,7 +125,7 @@ export default function FileInput<FormSchema>(defaultProps: FileInputProps<FormS
   return (
     <Controller
       name={props.name as string}
-      control={form?.control}
+      control={formContext?.control}
       rules={{
         required: props.required,
         ...(props.rules || {}),
@@ -154,13 +154,22 @@ export default function FileInput<FormSchema>(defaultProps: FileInputProps<FormS
               ? onFileInputProps?.updatedAddedFiles.map((uf) => uf.file)
               : Array.from(rawFiles)) || []
 
-          const updatedAddedFiles = files.map((file, index) => {
+          let updatedAddedFiles = files.map((file, index) => {
             return {
               id: String(index),
               file,
             }
           })
-          setAddedFiles(onFileInputProps?.updatedAddedFiles || updatedAddedFiles)
+
+          if (props?.inputProps?.multiple) {
+            updatedAddedFiles = [...addedFiles, ...updatedAddedFiles]
+          }
+
+          setAddedFiles(
+            props?.inputProps?.multiple
+              ? updatedAddedFiles
+              : onFileInputProps?.updatedAddedFiles || updatedAddedFiles,
+          )
           onChange(files)
           props.onFileInput && props.onFileInput({ files, event: onFileInputProps.event })
         }
