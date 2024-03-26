@@ -78,36 +78,47 @@ export default function FileInput<FormSchema>(defaultProps: FileInputProps<FormS
   const showError = (error && Boolean(error?.message)) || props.forcedErrorMessage
 
   useEffect(() => {
-    if (Array.isArray(formDefaultValues)) {
-      const dFiles = formDefaultValues.map((file, index) => {
-        if (!file.type) {
-          throw new Error(
-            `Form 'defaultValues' ${
-              props.name as string
-            } property is missing a 'type' key (image | doc | video) 
-            example:
-            
-            defaultValues: {
-              fileInput: [
-                {
-                  src: 'path/to/file',
-                  type: 'image',
-                },
-              ],
-            }, `,
-          )
-        }
+    if (formDefaultValues) {
+      if (Array.isArray(formDefaultValues)) {
+        const dFiles = formDefaultValues.map((file, index) => {
+          if (!file.type) {
+            throw new Error(
+              `Form 'defaultValues' ${
+                props.name as string
+              } property is missing a 'type' key (image | doc | video) 
+              example:
+              
+              defaultValues: {
+                fileInput: [
+                  {
+                    src: 'path/to/file',
+                    type: 'image',
+                  },
+                ],
+              }, `,
+            )
+          }
+          const newFile: AddedFilesProps = {
+            id: String(file?.src + index),
+            file,
+            type: file?.type,
+            src: file?.src,
+          }
+
+          return newFile
+        })
+
+        setAddedFiles(dFiles)
+      } else {
         const newFile: AddedFilesProps = {
-          id: String(file?.src + index),
-          file,
-          type: file?.type,
-          src: file?.src,
+          id: String(formDefaultValues?.src),
+          file: formDefaultValues,
+          type: formDefaultValues?.type,
+          src: formDefaultValues?.src,
         }
 
-        return newFile
-      })
-
-      setAddedFiles(dFiles)
+        setAddedFiles([newFile])
+      }
     }
   }, [formDefaultValues])
 
