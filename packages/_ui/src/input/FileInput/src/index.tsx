@@ -339,6 +339,11 @@ export function ImageFile<FormSchema>(props: ImageFileProps<FormSchema>) {
             maxHeight: 'none !important',
             backgroundColor: 'transparent',
             boxShadow: 'none',
+            border: 'none !important',
+            borderRadius: '0 !important',
+          },
+          '& .MuiDialog-paper': {
+            borderRadius: '0 !important',
           },
         }}
       >
@@ -347,7 +352,6 @@ export function ImageFile<FormSchema>(props: ImageFileProps<FormSchema>) {
           sx={{
             position: 'relative',
             width: 'fit-content !important',
-
             '& img': {
               objectFit: 'contain',
               width: '100% !important',
