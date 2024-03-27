@@ -8,6 +8,7 @@ import Text from '@useweb/ui/Text'
 import { createSvgIcon } from '@mui/material'
 import FormFieldHeader from '@useweb/ui/FormFieldHeader'
 import FormFieldError from '@useweb/ui/FormFieldError'
+import Dialog from '@useweb/ui/Dialog'
 
 type FileProps = File[] | undefined
 
@@ -323,27 +324,69 @@ export type ImageFileProps<FormSchema> = {
 } & FileInputProps<FormSchema>['imageFilePreviewProps']
 
 export function ImageFile<FormSchema>(props: ImageFileProps<FormSchema>) {
+  const [openDialog, setOpenDialog] = React.useState(false)
+
   return props.src ? (
-    <Box
-      data-id='ImageFile'
-      sx={{
-        position: 'relative',
-        width: 'fit-content',
-        '& img': {
-          width: '200px',
-          height: '200px',
-          objectFit: 'cover',
-        },
-      }}
-    >
-      <Image
-        width={100}
-        height={100}
-        {...(props?.imageProps || {})}
-        src={props.src}
-        alt={`preview image`}
-      />
-    </Box>
+    <>
+      <Dialog
+        open={openDialog}
+        onClose={() => setOpenDialog(false)}
+        resetStyles
+        sx={{
+          width: '100vw !important',
+          '& .MuiPaper-root': {
+            maxWidth: 'none !important',
+            maxHeight: 'none !important',
+            backgroundColor: 'transparent',
+            boxShadow: 'none',
+          },
+        }}
+      >
+        <Box
+          data-id='FullScreenImage'
+          sx={{
+            position: 'relative',
+            width: 'fit-content !important',
+
+            '& img': {
+              objectFit: 'contain',
+              width: '100% !important',
+            },
+          }}
+        >
+          <Image
+            width={500}
+            height={500}
+            {...(props?.imageProps || {})}
+            src={props.src}
+            alt={`fullscreen preview image`}
+          />
+        </Box>
+      </Dialog>
+
+      <Box
+        data-id='ImageFile'
+        onClick={() => setOpenDialog(true)}
+        sx={{
+          position: 'relative',
+          width: 'fit-content',
+          cursor: 'pointer',
+          '& img': {
+            width: '200px',
+            height: '200px',
+            objectFit: 'cover',
+          },
+        }}
+      >
+        <Image
+          width={100}
+          height={100}
+          {...(props?.imageProps || {})}
+          src={props.src}
+          alt={`preview image`}
+        />
+      </Box>
+    </>
   ) : (
     <PreviewIcon
       sx={{
