@@ -1,9 +1,5 @@
 import React, { type ReactElement, useEffect, useRef, useMemo } from 'react'
-import {
-  useFormContext,
-  type ControllerProps,
-  type RegisterOptions,
-} from 'react-hook-form'
+import { useFormContext, type RegisterOptions } from 'react-hook-form'
 import Button, { type ButtonProps } from '@mui/material/Button'
 import { useComponentUiTheme } from '@useweb/ui-theme'
 import Box, { type BoxProps } from '@useweb/ui/Box'
@@ -31,7 +27,6 @@ export type FileInputProps<FormSchema> = {
   onChange?: (newValue: { value: FileProps }) => any
   registerProps?: RegisterOptions
   validate?: RegisterOptions['validate']
-  rules?: ControllerProps['rules']
   inputProps?: React.HTMLProps<HTMLInputElement>
   buttonProps?: ButtonProps
   error?: string | Error
