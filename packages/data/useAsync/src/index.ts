@@ -3,6 +3,8 @@ import { useState, useCallback, useEffect } from 'react'
 export type UseAsyncProps<ExecPayload = any, ResultSchema = any> = {
   fn: (props: ExecPayload) => Promise<ResultSchema>
   autoExec?: boolean
+  // use when calling awaiting exec() to throw error on fail
+  throwErrorOnExecFail?: boolean
   defaultData?: ResultSchema
   defaultPayload?: ExecPayload
   additionalPayload?: ExecPayload
@@ -30,6 +32,7 @@ export type UseAsyncReturn<ExecPayload = any, ResultSchema = any> = {
 export default function useAsync<ExecPayload, ResultSchema>({
   fn,
   autoExec,
+  throwErrorOnExecFail,
   defaultData,
   defaultPayload,
   additionalPayload,
@@ -62,6 +65,10 @@ export default function useAsync<ExecPayload, ResultSchema>({
         onResult && onResult({ result: res })
         return { result: res, error: undefined }
       } catch (error) {
+        if (throwErrorOnExecFail) {
+          throw error
+        }
+
         setError(error)
 
         if (error?.cause?.publicErrorMessage) {

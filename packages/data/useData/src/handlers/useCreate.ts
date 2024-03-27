@@ -32,6 +32,7 @@ export type CreateOptions<DataSchema, CreatorPayloadProps> = {
   creatorPayload?: CreatorPayloadProps
   insertMethod?: 'push' | 'unshift'
   ifExists?: AddTypes['ifExists']
+  exitOnError?: boolean
 }
 
 export type CreateReturn<DataSchema, CreatorPayloadProps> = Omit<
@@ -56,6 +57,7 @@ export default function useCreate<DataSchema, CreatorPayloadProps extends object
     insertMethod,
     ifExists,
     creatorPayload,
+    exitOnError,
   }: CreateOptions<DataSchema, CreatorPayloadProps> = {},
 ): CreateReturn<DataSchema, CreatorPayloadProps> {
   const fetcher = async (
@@ -136,6 +138,7 @@ export default function useCreate<DataSchema, CreatorPayloadProps extends object
     onLoading: ({ loading }) => {
       onCreateLoading({ loading })
     },
+    throwErrorOnExecFail: exitOnError,
   })
 
   return create

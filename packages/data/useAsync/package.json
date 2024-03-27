@@ -1,6 +1,6 @@
 {
   "name": "@useweb/use-async",
-  "version": "7.9.0",
+  "version": "7.10.1",
   "main": "./build/index.js",
   "author": "Jeremy Tenjo",
   "types": "./build/types/index.d.ts",
