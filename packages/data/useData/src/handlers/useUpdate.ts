@@ -42,7 +42,12 @@ export type UpdateReturn<DataSchema, UpdaterPayloadProps> = Omit<
 > & {
   exec: (
     props: UpdaterProps<DataSchema, UpdaterPayloadProps>,
-  ) => ReturnType<UseAsyncReturn['exec']>
+  ) => ReturnType<
+    UseAsyncReturn<
+      UpdaterPayloadProps,
+      FetcherReturn<DataSchema, UpdaterPayloadProps>
+    >['exec']
+  >
 }
 
 export default function useUpdate<DataSchema, UpdaterPayloadProps>(

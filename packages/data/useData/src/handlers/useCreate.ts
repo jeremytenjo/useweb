@@ -41,7 +41,12 @@ export type CreateReturn<DataSchema, CreatorPayloadProps> = Omit<
 > & {
   exec: (
     props: CreatorProps<DataSchema, CreatorPayloadProps>,
-  ) => ReturnType<UseAsyncReturn['exec']>
+  ) => ReturnType<
+    UseAsyncReturn<
+      CreatorPayloadProps,
+      FetcherReturn<DataSchema, CreatorPayloadProps>
+    >['exec']
+  >
 }
 
 export default function useCreate<DataSchema, CreatorPayloadProps extends object>(
