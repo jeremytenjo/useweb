@@ -1,5 +1,6 @@
 import useAsync, { type UseAsyncReturn } from '@useweb/use-async'
 import arrayDB, { type AddTypes } from '@useweb/array-db'
+import type { UseAsyncOnErrorProps, UseAsyncOnLoadingProps } from '@useweb/use-async'
 
 import type { HandlerPayloadType } from '..'
 
@@ -27,8 +28,8 @@ export type CreateOptions<DataSchema, CreatorPayloadProps> = {
     result: FetcherReturn<DataSchema, CreatorPayloadProps>
     dataId: string
   }) => any
-  onCreateError?: (props: { error: any }) => any
-  onCreateLoading?: (props: { loading: boolean }) => any
+  onCreateError?: (props: UseAsyncOnErrorProps<CreatorPayloadProps>) => any
+  onCreateLoading?: (props: UseAsyncOnLoadingProps) => any
   creatorPayload?: CreatorPayloadProps
   insertMethod?: 'push' | 'unshift'
   ifExists?: AddTypes['ifExists']
@@ -123,18 +124,18 @@ export default function useCreate<DataSchema, CreatorPayloadProps extends object
     return { ...returnData, payload: props.payload }
   }
 
-  const create = useAsync({
+  const create = useAsync<CreatorPayloadProps, any>({
     fn: fetcher,
     onResult: (props: { result: FetcherReturn<DataSchema, CreatorPayloadProps> }) => {
       updateData({ newData: props.result.latestData })
       onCreate({ result: props.result, dataId: id })
       onChange({ latestData: props.result.latestData })
     },
-    onError: ({ error }) => {
-      onCreateError({ error })
+    onError: (error) => {
+      onCreateError(error)
     },
-    onLoading: ({ loading }) => {
-      onCreateLoading({ loading })
+    onLoading: (loading) => {
+      onCreateLoading(loading)
     },
   })
 

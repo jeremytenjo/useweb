@@ -1,14 +1,27 @@
 import { useState, useCallback, useEffect } from 'react'
 
+export type UseAsyncOnResultProps<ResultSchema> = {
+  result: ResultSchema
+}
+
+export type UseAsyncOnErrorProps<ExecPayload> = {
+  error: Error | string
+  fnProps: ExecPayload
+}
+
+export type UseAsyncOnLoadingProps = {
+  loading: boolean
+}
+
 export type UseAsyncProps<ExecPayload = any, ResultSchema = any> = {
   fn: (props: ExecPayload) => Promise<ResultSchema>
   autoExec?: boolean
   defaultData?: ResultSchema
   defaultPayload?: ExecPayload
   additionalPayload?: ExecPayload
-  onResult?: (props: { result: ResultSchema }) => any
-  onError?: (props: { error: Error | string; fnProps: ExecPayload }) => any
-  onLoading?: (props: { loading: boolean }) => any
+  onResult?: (props: UseAsyncOnResultProps<ResultSchema>) => any
+  onError?: (props: UseAsyncOnErrorProps<ExecPayload>) => any
+  onLoading?: (props: UseAsyncOnLoadingProps) => any
 }
 
 export type UseAsyncReturn<ExecPayload = any, ResultSchema = any> = {
