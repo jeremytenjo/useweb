@@ -96,6 +96,7 @@ export default function FileInput<FormSchema>(defaultProps: FileInputProps<FormS
     })
   }
 
+  // Handle Default Values
   useEffect(() => {
     if (formDefaultValues) {
       if (Array.isArray(formDefaultValues)) {
@@ -119,9 +120,9 @@ export default function FileInput<FormSchema>(defaultProps: FileInputProps<FormS
           }
           const newFile: AddedFilesProps = {
             id: String(defaultFile?.src + index),
-            file: defaultFile,
             type: defaultFile?.type,
             src: defaultFile?.src,
+            file: undefined,
           }
 
           return newFile
@@ -131,9 +132,9 @@ export default function FileInput<FormSchema>(defaultProps: FileInputProps<FormS
       } else {
         const newFile: AddedFilesProps = {
           id: String(formDefaultValues?.src),
-          file: formDefaultValues,
           type: formDefaultValues?.type,
           src: formDefaultValues?.src,
+          file: undefined,
         }
 
         setAddedFiles([newFile])
@@ -154,9 +155,9 @@ export default function FileInput<FormSchema>(defaultProps: FileInputProps<FormS
     let updatedAddedFiles = files.map((file, index) => {
       return {
         id: String(file.name + index),
-        file,
         type: formDefaultValues?.type,
         src: formDefaultValues?.src,
+        file,
       }
     })
 
