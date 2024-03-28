@@ -8,7 +8,7 @@ import Text from '@useweb/ui/Text'
 import { createSvgIcon } from '@mui/material'
 import FormFieldHeader from '@useweb/ui/FormFieldHeader'
 import FormFieldError from '@useweb/ui/FormFieldError'
-import Dialog from '@useweb/ui/Dialog'
+import FullscreenImage from '@useweb/ui/FullscreenImage'
 
 type FileProps = File[] | undefined
 
@@ -327,45 +327,12 @@ export function ImageFile<FormSchema>(props: ImageFileProps<FormSchema>) {
 
   return props.src ? (
     <>
-      <Dialog
+      <FullscreenImage
+        src={props.src}
         open={openDialog}
         onClose={() => setOpenDialog(false)}
-        resetStyles
-        sx={{
-          width: '100vw !important',
-          '& .MuiPaper-root': {
-            maxWidth: 'none !important',
-            maxHeight: 'none !important',
-            backgroundColor: 'transparent',
-            boxShadow: 'none',
-            border: 'none !important',
-            borderRadius: '0 !important',
-          },
-          '& .MuiDialog-paper': {
-            borderRadius: '0 !important',
-          },
-        }}
-      >
-        <Box
-          data-id='FullScreenImage'
-          sx={{
-            position: 'relative',
-            width: 'fit-content !important',
-            '& img': {
-              objectFit: 'contain',
-              width: '100% !important',
-            },
-          }}
-        >
-          <Image
-            width={500}
-            height={500}
-            {...(props?.imageProps || {})}
-            src={props.src}
-            alt={`fullscreen preview image`}
-          />
-        </Box>
-      </Dialog>
+        imageProps={props?.imageProps || {}}
+      />
 
       <Box
         data-id='ImageFile'
