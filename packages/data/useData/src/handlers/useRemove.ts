@@ -28,7 +28,7 @@ export type RemoveOptions<DataSchema, RemoverPayloadProps> = {
 }
 
 export type RemoveReturn<RemoverPayloadProps> = Omit<UseAsyncReturn, 'exec'> & {
-  exec: (props: ExecProps<RemoverPayloadProps>) => any
+  exec: (props: ExecProps<RemoverPayloadProps>) => ReturnType<UseAsyncReturn['exec']>
 }
 
 export default function useRemove<DataSchema, RemoverPayloadProps>(

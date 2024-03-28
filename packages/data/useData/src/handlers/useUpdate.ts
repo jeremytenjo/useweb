@@ -40,7 +40,9 @@ export type UpdateReturn<DataSchema, UpdaterPayloadProps> = Omit<
   UseAsyncReturn,
   'exec'
 > & {
-  exec: (props: UpdaterProps<DataSchema, UpdaterPayloadProps>) => any
+  exec: (
+    props: UpdaterProps<DataSchema, UpdaterPayloadProps>,
+  ) => ReturnType<UseAsyncReturn['exec']>
 }
 
 export default function useUpdate<DataSchema, UpdaterPayloadProps>(
@@ -129,7 +131,7 @@ export default function useUpdate<DataSchema, UpdaterPayloadProps>(
     return returnData
   }
 
-  const update = useAsync({
+  const update = useAsync<any, FetcherReturn<DataSchema, UpdaterPayloadProps>>({
     fn: fetcher,
     onResult: (props: { result: FetcherReturn<DataSchema, UpdaterPayloadProps> }) => {
       updateData({ newData: props.result.latestData })

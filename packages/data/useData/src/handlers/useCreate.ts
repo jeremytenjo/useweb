@@ -39,7 +39,9 @@ export type CreateReturn<DataSchema, CreatorPayloadProps> = Omit<
   UseAsyncReturn,
   'exec'
 > & {
-  exec: (props: CreatorProps<DataSchema, CreatorPayloadProps>) => any
+  exec: (
+    props: CreatorProps<DataSchema, CreatorPayloadProps>,
+  ) => ReturnType<UseAsyncReturn['exec']>
 }
 
 export default function useCreate<DataSchema, CreatorPayloadProps extends object>(
@@ -124,7 +126,10 @@ export default function useCreate<DataSchema, CreatorPayloadProps extends object
     return { ...returnData, payload: props.payload }
   }
 
-  const create = useAsync<CreatorPayloadProps, any>({
+  const create = useAsync<
+    CreatorPayloadProps,
+    FetcherReturn<DataSchema, CreatorPayloadProps>
+  >({
     fn: fetcher,
     onResult: (props: { result: FetcherReturn<DataSchema, CreatorPayloadProps> }) => {
       updateData({ newData: props.result.latestData })
