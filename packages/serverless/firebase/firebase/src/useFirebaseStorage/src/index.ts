@@ -1,4 +1,11 @@
-import { getDownloadURL, getStorage, ref, uploadBytes } from 'firebase/storage'
+import type { StorageReference } from 'firebase/storage'
+import {
+  deleteObject,
+  getDownloadURL,
+  getStorage,
+  ref,
+  uploadBytes,
+} from 'firebase/storage'
 import assert from '@useweb/assert'
 import useAsync from '@useweb/use-async'
 
@@ -14,7 +21,7 @@ export async function uploadFile(props: UploadFileProps) {
   })
   const downloadUrl = await getDownloadURL(uploadSnapshot.ref)
 
-  return { downloadUrl }
+  return { downloadUrl, storageRef }
 }
 
 export type UploadFileReturn = ReturnType<typeof uploadFile>
@@ -54,4 +61,10 @@ export function useUploadFile(
   })
 
   return upload
+}
+
+export type DeleteFileProps = { storageRef: StorageReference }
+
+export async function deleteFile(props: DeleteFileProps) {
+  await deleteObject(props.storageRef)
 }
