@@ -122,7 +122,6 @@ export default function FileInput<FormSchema>(defaultProps: FileInputProps<FormS
             id: String(defaultFile?.src + index),
             type: defaultFile?.type,
             src: defaultFile?.src,
-            file: undefined,
           }
 
           return newFile
@@ -134,7 +133,6 @@ export default function FileInput<FormSchema>(defaultProps: FileInputProps<FormS
           id: String(formDefaultValues?.src),
           type: formDefaultValues?.type,
           src: formDefaultValues?.src,
-          file: undefined,
         }
 
         setAddedFiles([newFile])
@@ -478,7 +476,7 @@ export function DocFile(props: DocFileProps) {
 // Common
 type AddedFilesProps = {
   id: string
-  file: File
+  file?: File
   type?: 'image' | 'doc' | 'video'
   src?: string
   name?: string
