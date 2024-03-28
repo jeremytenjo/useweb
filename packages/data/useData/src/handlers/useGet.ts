@@ -208,7 +208,12 @@ export default function useGet<DataSchema, FetcherPayloadProps extends object>(
 
   // makes sure that the latest data is returned, eg in dom listeners, firestore snapshot listeners
   const getLatestData = () => {
-    const latestData = cache.get(swrKey())?.data || []
+    let latestData = cache.get(swrKey())?.data || []
+
+    // data is defined if user used infinite list data
+    if (latestData.data) {
+      latestData = latestData.data
+    }
 
     return { latestData, dataId: swrKey() }
   }
