@@ -17,7 +17,7 @@ import useRemove, {
   type RemoverProps as Remover,
 } from './handlers/useRemove'
 
-export type RequiredPartial<T> = { [P in keyof T]: T[P] | undefined }
+export type PartialRequired<T> = { [P in keyof T]: T[P] | undefined }
 
 export type CreatorProps<DataSchema, CreatorPayloadProps = any> = Creator<
   DataSchema,
