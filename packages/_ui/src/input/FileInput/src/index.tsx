@@ -142,19 +142,13 @@ export default function FileInput<FormSchema>(defaultProps: FileInputProps<FormS
 
   const onFileInput = (onFileInputProps: {
     event?: React.ChangeEvent<HTMLInputElement>
-    updatedAddedFiles?: AddedFilesProps[]
   }) => {
     const rawFiles = inputRef?.current?.files || []
-    const files: FileProps =
-      (onFileInputProps?.updatedAddedFiles
-        ? onFileInputProps?.updatedAddedFiles.map((uf) => uf.file)
-        : Array.from(rawFiles)) || []
+    const files: FileProps = Array.from(rawFiles)
 
     let updatedAddedFiles = files.map((file, index) => {
       return {
         id: String(file.name + index),
-        type: formDefaultValues?.type,
-        src: formDefaultValues?.src,
         file,
       }
     })
@@ -163,11 +157,7 @@ export default function FileInput<FormSchema>(defaultProps: FileInputProps<FormS
       updatedAddedFiles = [...addedFiles, ...updatedAddedFiles]
     }
 
-    setAddedFiles(
-      props?.inputProps?.multiple
-        ? updatedAddedFiles
-        : onFileInputProps?.updatedAddedFiles || updatedAddedFiles,
-    )
+    setAddedFiles(updatedAddedFiles)
 
     props.onFileInput && props.onFileInput({ files, event: onFileInputProps.event })
   }
