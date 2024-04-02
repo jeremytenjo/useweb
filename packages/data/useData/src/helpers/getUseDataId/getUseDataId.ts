@@ -14,22 +14,10 @@ export default function getUseDataId<DataSchema>(props: GetUseDataIdProps<DataSc
 } {
   assert<GetUseDataIdProps<DataSchema>>({ props, requiredProps: ['name'] })
 
-  // If there are optional props, we need to check if they are defined
-  if (props.optionalProps) {
-    for (const propKey of props.optionalProps) {
-      const propValue = props.props[propKey]
+  for (const [key, value] of Object.entries(props.props)) {
+    const isKeyValueOptional = props.optionalProps?.includes(key as keyof DataSchema)
 
-      if (propValue === undefined) {
-        return { id: undefined }
-      }
-    }
-  } else {
-    // If there are no optional props, we need to check if all props are defined
-    if (
-      Object.values(props.props).some((prop) => {
-        return prop === undefined
-      })
-    ) {
+    if (!isKeyValueOptional && value === undefined) {
       return { id: undefined }
     }
   }
