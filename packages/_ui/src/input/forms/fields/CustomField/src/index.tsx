@@ -7,21 +7,24 @@ import type { FormFieldErrorProps } from '@useweb/ui/FormFieldError'
 import FormFieldError from '@useweb/ui/FormFieldError'
 import { useFormContext } from '@useweb/ui/Form'
 
-export type CustomFieldProps<FormSchema> = {
+export type CustomFieldProps<FormSchema, Name extends keyof FormSchema> = {
   name: keyof FormSchema
   children: React.ReactNode
+  'data-id'?: string
   header?: FormFieldHeaderProps
   error?: FormFieldErrorProps
   sx?: BoxProps['sx']
   forcedErrorMessage?: string
-  onChange?: (newValue: { value: FormSchema[keyof FormSchema] }) => any
+  onChange?: (newValue: { value: FormSchema[Name] }) => any
   isRequired?: boolean
   required?: string
   registerProps?: RegisterOptions
   validate?: RegisterOptions['validate']
 }
 
-export default function CustomField<FormSchema>(props: CustomFieldProps<FormSchema>) {
+export default function CustomField<FormSchema, Name extends keyof FormSchema>(
+  props: CustomFieldProps<FormSchema, Name>,
+) {
   const formContext = useFormContext()
   const name = useMemo(() => props.name as string, [props.name])
   formContext.register(name, {
@@ -44,7 +47,7 @@ export default function CustomField<FormSchema>(props: CustomFieldProps<FormSche
 
   return (
     <Box
-      data-id='CustomField'
+      data-id={props['data-id'] || 'CustomField'}
       sx={{
         ...props.sx,
       }}
@@ -65,4 +68,27 @@ export default function CustomField<FormSchema>(props: CustomFieldProps<FormSche
       )}
     </Box>
   )
+}
+
+export type UseCustomFieldProps<FormSchema> = {
+  name: keyof FormSchema
+}
+
+export function useCustomField<FormSchema, Name extends keyof FormSchema>(
+  props: UseCustomFieldProps<FormSchema>,
+) {
+  const formContext = useFormContext()
+  const name = useMemo(() => props.name as string, [props.name])
+  const value = formContext.watch(name)
+  const defaultValues = formContext.control?._defaultValues?.[props.name as string]
+
+  const setValue = (p: { value: FormSchema[Name] }) => {
+    formContext.setValue(name, p.value, {
+      shouldValidate: true,
+      shouldDirty: true,
+      shouldTouch: true,
+    })
+  }
+
+  return { value, setValue, defaultValues }
 }

@@ -9,7 +9,7 @@ type FormSchema = {
   customField: string
 }
 
-const defaultArgs: CustomFieldProps<FormSchema> = {
+const defaultArgs: CustomFieldProps<FormSchema, 'customField'> = {
   name: 'customField',
   children: 'CustomField',
 }
@@ -24,7 +24,7 @@ export default {
 }
 
 // eslint-disable-next-line @typescript-eslint/no-unused-vars
-const Template = (args: CustomFieldProps<FormSchema>) => {
+const Template = (args: CustomFieldProps<FormSchema, 'customField'>) => {
   return (
     <>
       <CustomField {...args} />
@@ -33,7 +33,7 @@ const Template = (args: CustomFieldProps<FormSchema>) => {
 }
 
 export const Default = {
-  render: (args: CustomFieldProps<FormSchema>) => {
+  render: (args: CustomFieldProps<FormSchema, 'customField'>) => {
     return (
       <Form<FormSchema>
         onSubmit={({ formValues }) => {
