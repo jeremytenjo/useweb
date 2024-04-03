@@ -10,7 +10,9 @@ import FormFieldHeader from '@useweb/ui/FormFieldHeader'
 import FormFieldError from '@useweb/ui/FormFieldError'
 import FullscreenImage from '@useweb/ui/FullscreenImage'
 
-type FileProps = File[] | undefined
+export type FileInputValueSchema = File[]
+
+type FileProps = FileInputValueSchema | undefined
 
 export type FileInputProps<FormSchema> = {
   name: keyof FormSchema
