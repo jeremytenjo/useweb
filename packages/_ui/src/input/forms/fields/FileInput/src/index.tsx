@@ -35,7 +35,7 @@ export type FileInputProps<FormSchema> = {
   isRequired?: boolean
   onChange?: (newValue: { value: FileProps }) => any
   registerProps?: RegisterOptions
-  validate?: (p: { values: FileInputValueSchema }) => string | void
+  validate?: (p: { files: FileInputValueSchema }) => string | void
   inputProps?: React.HTMLProps<HTMLInputElement>
   buttonProps?: ButtonProps
   error?: string | Error
@@ -83,7 +83,7 @@ export default function FileInput<FormSchema>(defaultProps: FileInputProps<FormS
     onChange: () =>
       props.onChange && props.onChange({ value: formContext.getValues(name) }),
     ...(props.registerProps || {}),
-    validate: props.validate ? (v) => props.validate({ values: v }) as any : undefined,
+    validate: props.validate ? (v) => props.validate({ files: v }) as any : undefined,
   })
   const addedFiles = formContext.watch(name) || []
   const formDefaultValues = formContext.control?._defaultValues?.[props.name as string]
