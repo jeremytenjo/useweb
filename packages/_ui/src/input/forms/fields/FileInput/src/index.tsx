@@ -10,9 +10,15 @@ import FormFieldHeader from '@useweb/ui/FormFieldHeader'
 import FormFieldError from '@useweb/ui/FormFieldError'
 import FullscreenImage from '@useweb/ui/FullscreenImage'
 
-export type FileInputValueSchema = File[]
+export type FileInputValueSchema = {
+  id?: string
+  src?: string
+  type?: 'image' | 'video' | 'doc'
+  // value used in forms to check for updated files in FileInput
+  file?: File
+}[]
 
-type FileProps = FileInputValueSchema | undefined
+type FileProps = File[] | undefined
 
 export type FileInputProps<FormSchema> = {
   name: keyof FormSchema
@@ -29,7 +35,7 @@ export type FileInputProps<FormSchema> = {
   isRequired?: boolean
   onChange?: (newValue: { value: FileProps }) => any
   registerProps?: RegisterOptions
-  validate?: RegisterOptions['validate']
+  validate?: (p: { value: FileInputValueSchema }) => string | void
   inputProps?: React.HTMLProps<HTMLInputElement>
   buttonProps?: ButtonProps
   error?: string | Error
@@ -77,7 +83,7 @@ export default function FileInput<FormSchema>(defaultProps: FileInputProps<FormS
     onChange: () =>
       props.onChange && props.onChange({ value: formContext.getValues(name) }),
     ...(props.registerProps || {}),
-    validate: props.validate,
+    validate: props.validate ? (v) => props.validate({ value: v }) as any : undefined,
   })
   const addedFiles = formContext.watch(name) || []
   const formDefaultValues = formContext.control?._defaultValues?.[props.name as string]
