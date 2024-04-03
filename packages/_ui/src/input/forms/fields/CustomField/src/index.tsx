@@ -81,7 +81,7 @@ export function useCustomField<FormSchema, Name extends keyof FormSchema>(
 ) {
   const formContext = useFormContext()
   const name = useMemo(() => props.name as string, [props.name])
-  const value = formContext.watch(name)
+  const value = formContext.watch(name) as FormSchema[Name]
   const defaultValues = formContext.control?._defaultValues?.[
     props.name as string
   ] as FormSchema[Name]
