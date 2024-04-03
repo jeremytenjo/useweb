@@ -8,7 +8,7 @@ import FormFieldError from '@useweb/ui/FormFieldError'
 import { useFormContext } from '@useweb/ui/Form'
 
 export type CustomFieldProps<FormSchema, Name extends keyof FormSchema> = {
-  name: keyof FormSchema
+  name: Name
   children: React.ReactNode
   'data-id'?: string
   header?: FormFieldHeaderProps
@@ -72,12 +72,12 @@ export default function CustomField<FormSchema, Name extends keyof FormSchema>(
   )
 }
 
-export type UseCustomFieldProps<FormSchema> = {
-  name: keyof FormSchema
+export type UseCustomFieldProps<FormSchema, Name extends keyof FormSchema> = {
+  name: Name
 }
 
 export function useCustomField<FormSchema, Name extends keyof FormSchema>(
-  props: UseCustomFieldProps<FormSchema>,
+  props: UseCustomFieldProps<FormSchema, Name>,
 ) {
   const formContext = useFormContext()
   const name = useMemo(() => props.name as string, [props.name])

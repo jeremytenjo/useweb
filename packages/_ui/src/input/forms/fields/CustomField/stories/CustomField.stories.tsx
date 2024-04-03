@@ -27,7 +27,7 @@ export default {
 const Template = (args: CustomFieldProps<FormSchema, 'customField'>) => {
   return (
     <>
-      <CustomField {...args} />
+      <CustomField<FormSchema, 'customField'> {...args} />
     </>
   )
 }
