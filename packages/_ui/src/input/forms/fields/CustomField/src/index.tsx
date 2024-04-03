@@ -45,9 +45,11 @@ export default function CustomField<FormSchema, Name extends keyof FormSchema>(
 
   const showError = (error && Boolean(error?.message)) || props.forcedErrorMessage
 
+  const dataId = props['data-id'] || 'CustomField'
+
   return (
     <Box
-      data-id={props['data-id'] || 'CustomField'}
+      data-id={dataId}
       sx={{
         ...props.sx,
       }}
@@ -62,7 +64,7 @@ export default function CustomField<FormSchema, Name extends keyof FormSchema>(
       {showError && (
         <FormFieldError
           errorMessage={errorMessage}
-          data-id={`CustomField_ErrorMessage`}
+          data-id={`${dataId}_ErrorMessage`}
           {...props.error}
         />
       )}
@@ -80,7 +82,9 @@ export function useCustomField<FormSchema, Name extends keyof FormSchema>(
   const formContext = useFormContext()
   const name = useMemo(() => props.name as string, [props.name])
   const value = formContext.watch(name)
-  const defaultValues = formContext.control?._defaultValues?.[props.name as string]
+  const defaultValues = formContext.control?._defaultValues?.[
+    props.name as string
+  ] as FormSchema[Name]
 
   const setValue = (p: { value: FormSchema[Name] }) => {
     formContext.setValue(name, p.value, {
