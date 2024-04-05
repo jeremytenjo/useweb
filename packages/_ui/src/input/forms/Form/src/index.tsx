@@ -15,6 +15,10 @@ export type FormProps<FormSchema> = {
   onChange?: (props: { formValues: FormSchema; changedValue: keyof FormSchema }) => any
   'data-id'?: string
   className?: string
+  htmlFormElementProps?: React.DetailedHTMLProps<
+    React.FormHTMLAttributes<HTMLFormElement>,
+    HTMLFormElement
+  >
 }
 
 /**
@@ -32,6 +36,7 @@ export default function Form<FormSchema>(props: FormProps<FormSchema>) {
         sx={props.sx || {}}
         resetOnSubmission={props?.resetOnSubmission}
         onChange={props?.onChange}
+        htmlFormElementProps={props?.htmlFormElementProps}
       >
         {props.children}
       </FormElement>
@@ -65,6 +70,7 @@ function FormElement<FormSchema>(props: FormProps<FormSchema>) {
       onSubmit={handleSubmit(handleSumbitFn)}
       sx={props.sx}
       className={props.className}
+      {...(props.htmlFormElementProps as any)}
     >
       {Array.isArray(props.children)
         ? props.children.map((child) => {
