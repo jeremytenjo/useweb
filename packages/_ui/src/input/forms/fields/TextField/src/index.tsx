@@ -47,6 +47,7 @@ export type TextFieldProps<FormSchema> = {
     maxLength: number
     valueLength: number
   }) => ReactElement | string
+  isCurrency?: boolean
 }
 
 /**
@@ -63,6 +64,7 @@ export default function TextField<FormSchema>(defaultProps: TextFieldProps<FormS
   })
 
   const name = useMemo(() => props.name as string, [props.name])
+  const leftIcon = props.isCurrency ? '$' : props.LeftIcon || null
 
   const {
     register,
@@ -156,7 +158,7 @@ export default function TextField<FormSchema>(defaultProps: TextFieldProps<FormS
         }}
       >
         {/* Left Icon */}
-        {props.LeftIcon && (
+        {leftIcon && (
           <Box
             data-id={`textfield_leftIcon`}
             sx={{
@@ -166,13 +168,17 @@ export default function TextField<FormSchema>(defaultProps: TextFieldProps<FormS
               mr: '-5px',
               transform: 'translateY(-0.6px)',
 
+              ...(props?.isCurrency && {
+                transform: 'translateY(0)',
+              }),
+
               '& svg': {
                 width: '20px',
                 height: '20px',
               },
             }}
           >
-            {props.LeftIcon}
+            {leftIcon}
           </Box>
         )}
 
