@@ -138,7 +138,7 @@ export default function TextField<FormSchema>(defaultProps: TextFieldProps<FormS
           borderRadius: '6px',
           transition: '0.2s',
           py: 1,
-          pl: props.LeftIcon ? 0 : 1,
+          pl: leftIcon ? 0 : 1,
           pr: props.RightIcon ? 0 : 1,
           borderWidth: '1px',
           borderStyle: 'solid',
@@ -147,7 +147,7 @@ export default function TextField<FormSchema>(defaultProps: TextFieldProps<FormS
           gridAutoFlow: 'column',
           justifyContent: 'space-between',
           alignItems: 'center',
-          gridTemplateColumns: props.LeftIcon
+          gridTemplateColumns: leftIcon
             ? 'fit-content(100%) 1fr fit-content(100%)'
             : props.RightIcon
             ? '1fr fit-content(100%) fit-content(100%)'
