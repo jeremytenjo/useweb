@@ -23,7 +23,6 @@ export type DatePickerProps<FormSchema> = Omit<
   label?: string
   dataId?: string
   onChange?: (selectedDate: { value: DatePickerValue }) => any
-  defaultValue?: DatePickerValue
   labelWrapperSx?: BoxProps['sx']
   errorSx?: BoxProps['sx']
   required?: string
@@ -61,7 +60,6 @@ export default function DatePicker<FormSchema>(
     errorSx,
     registerProps,
     forcedErrorMessage,
-    defaultValue = new Date(),
     disabled,
     ...muiDatePickerProps
   } = props
@@ -75,13 +73,15 @@ export default function DatePicker<FormSchema>(
     setValue,
     formState: { errors = {} },
     getValues,
+    control,
   } = useFormContext()
   register(name, {
     required: props.isRequired ? `${props.label} is required` : required,
     onChange: () => onChange && onChange({ value: getValues(name) }),
     ...(registerProps || {}),
   })
-  const value = watch(name) || defaultValue
+  const formDefaultValue = control?._defaultValues?.[props.name as string]
+  const value = watch(name) || formDefaultValue
   const error = errors[name]
   const showError = (error && Boolean(error?.message)) || forcedErrorMessage
   const errorMessage = !error?.message
@@ -139,7 +139,7 @@ export default function DatePicker<FormSchema>(
           actionBar: ActionBar,
           ...muiDatePickerProps.slots,
         }}
-        value={date(value)}
+        value={value ? date(value) : undefined}
         onChange={handleOnChange}
         disabled={disabled}
       />

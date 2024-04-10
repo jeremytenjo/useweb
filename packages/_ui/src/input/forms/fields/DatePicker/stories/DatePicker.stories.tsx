@@ -25,17 +25,19 @@ const Template = (args: DatePickerProps<any>) => {
         console.log(formValues)
       }}
     >
-      <DatePicker {...args} onChange={(n) => console.log(n)} />
+      <DatePicker {...args} onChange={(n) => console.log(n)} name='date' />
 
-      <Button
-        name='submit'
-        type='submit'
-        sx={{
-          mt: 2,
-        }}
-      >
-        Submit
-      </Button>
+      <div>
+        <Button
+          name='submit'
+          type='submit'
+          sx={{
+            mt: 2,
+          }}
+        >
+          Submit
+        </Button>
+      </div>
     </Form>
   )
 }
