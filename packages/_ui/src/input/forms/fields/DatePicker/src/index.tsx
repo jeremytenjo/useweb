@@ -132,6 +132,10 @@ export default function DatePicker<FormSchema>(
             boxShadow: '0px 1px 2px rgba(16, 24, 40, 0.05)',
             fontSize: '14px',
             fontWeight: 400,
+
+            ...(!value && {
+              color: '#BCBEC0',
+            }),
           },
           ...(muiDatePickerProps.sx || {}),
         }}
@@ -142,6 +146,7 @@ export default function DatePicker<FormSchema>(
         value={value ? date(value) : 'MM / DD / YYYY'}
         onChange={handleOnChange}
         disabled={disabled}
+        className={!value ? 'DatePicker_EmptyValue' : ''}
       />
 
       {/* Error Message */}
