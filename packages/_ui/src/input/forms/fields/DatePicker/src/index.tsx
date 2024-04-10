@@ -139,7 +139,7 @@ export default function DatePicker<FormSchema>(
           actionBar: ActionBar,
           ...muiDatePickerProps.slots,
         }}
-        value={value ? date(value) : undefined}
+        value={value ? date(value) : 'MM / DD / YYYY'}
         onChange={handleOnChange}
         disabled={disabled}
       />
