@@ -3,7 +3,7 @@ import { useFormContext } from 'react-hook-form'
 
 export type HiddenFieldProps<FormSchema, Name extends keyof FormSchema> = {
   name: Name
-  value: Name extends any ? any : FormSchema[Name] | undefined
+  value: FormSchema[Name] | undefined
 }
 
 /**
