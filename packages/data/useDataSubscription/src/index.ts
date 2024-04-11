@@ -105,6 +105,7 @@ export type UseDataSubscriptionPropsReturn<
     RemoverPayloadSchema<DataSchema, RemoverMetadataSchema>,
     DataSchema
   >
+  id: string | undefined
 }
 
 export default function useDataSubscription<
@@ -184,7 +185,7 @@ export default function useDataSubscription<
     },
   })
 
-  return { get, create, update, remove }
+  return { get, create, update, remove, id: props.id }
 }
 
 export type UseDataSubscriptionReturn = ReturnType<typeof useDataSubscription>
