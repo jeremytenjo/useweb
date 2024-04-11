@@ -1,16 +1,18 @@
 import { useEffect } from 'react'
 import { useFormContext } from 'react-hook-form'
 
-export type HiddenFieldProps<FormSchema> = {
-  name: keyof FormSchema
-  value: any
+export type HiddenFieldProps<FormSchema, Name extends keyof FormSchema> = {
+  name: Name
+  value: Name extends any ? any : FormSchema[Name] | undefined
 }
 
 /**
  * @example
  * <HiddenField name='recipeQuery' placeholder='Search recipe' />
  */
-export default function HiddenField<FormSchema>(props: HiddenFieldProps<FormSchema>) {
+export default function HiddenField<FormSchema, Name extends keyof FormSchema>(
+  props: HiddenFieldProps<FormSchema, Name>,
+) {
   const { setValue } = useFormContext()
 
   useEffect(() => {
