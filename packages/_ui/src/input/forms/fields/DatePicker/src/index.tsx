@@ -13,7 +13,8 @@ import { useComponentUiTheme } from '@useweb/ui-theme'
 import { useFormContext, type RegisterOptions } from 'react-hook-form'
 import FormFieldHeader from '@useweb/ui/FormFieldHeader'
 
-type DatePickerValue = string
+// Value is a string in ISO format
+export type DatePickerValue = string
 
 export type DatePickerProps<FormSchema> = Omit<
   React.ComponentProps<typeof MuiDatePicker>,
