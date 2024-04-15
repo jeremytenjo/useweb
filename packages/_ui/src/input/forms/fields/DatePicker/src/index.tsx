@@ -12,6 +12,7 @@ import { MobileDatePicker as MuiDatePicker } from '@mui/x-date-pickers/MobileDat
 import { useComponentUiTheme } from '@useweb/ui-theme'
 import { useFormContext, type RegisterOptions } from 'react-hook-form'
 import FormFieldHeader from '@useweb/ui/FormFieldHeader'
+import { DefaultTextFieldClearComponent } from '@useweb/ui/TextField'
 
 // Value is a string in ISO format
 export type DatePickerValue = string
@@ -118,37 +119,64 @@ export default function DatePicker<FormSchema>(
       />
 
       {/* Date Picker */}
-      <MuiDatePicker
-        {...muiDatePickerProps}
+      <Box
+        data-id='DatePickerInputWrapper'
         sx={{
-          '*:not(input)': {
-            borderColor: 'transparent !important',
-          },
-          '& input': {
-            borderRadius: '6px',
-            p: '9.5px 9px',
-            borderWidth: '1px',
-            borderStyle: 'solid',
-            borderColor: 'gray.300',
-            boxShadow: '0px 1px 2px rgba(16, 24, 40, 0.05)',
-            fontSize: '14px',
-            fontWeight: 400,
+          position: 'relative',
+        }}
+      >
+        <MuiDatePicker
+          {...muiDatePickerProps}
+          sx={{
+            '*': {
+              cursor: 'pointer',
+            },
+            '*:not(input)': {
+              borderColor: 'transparent !important',
+            },
+            '& input': {
+              borderRadius: '6px',
+              p: '9.5px 9px',
+              borderWidth: '1px',
+              borderStyle: 'solid',
+              borderColor: 'gray.300',
+              boxShadow: '0px 1px 2px rgba(16, 24, 40, 0.05)',
+              fontSize: '14px',
+              fontWeight: 400,
 
-            ...(!value && {
-              color: '#BCBEC0',
-            }),
-          },
-          ...(muiDatePickerProps.sx || {}),
-        }}
-        slots={{
-          actionBar: ActionBar,
-          ...muiDatePickerProps.slots,
-        }}
-        value={value ? date(value) : 'MM / DD / YYYY'}
-        onChange={handleOnChange}
-        disabled={disabled}
-        className={!value ? 'DatePicker_EmptyValue' : ''}
-      />
+              ...(!value && {
+                color: '#BCBEC0',
+              }),
+            },
+            ...(muiDatePickerProps.sx || {}),
+          }}
+          slots={{
+            actionBar: ActionBar,
+            ...muiDatePickerProps.slots,
+          }}
+          value={value ? date(value) : 'MM / DD / YYYY'}
+          onChange={handleOnChange}
+          disabled={disabled}
+          className={!value ? 'DatePicker_EmptyValue' : ''}
+        />
+
+        <DefaultTextFieldClearComponent
+          sx={{
+            position: 'absolute',
+            right: '10px',
+            top: '50%',
+            transform: 'translateY(-50%)',
+            cursor: 'pointer',
+          }}
+          value={value}
+          onClick={() => {
+            setValue(name, null, {
+              shouldValidate: true,
+              shouldDirty: true,
+            })
+          }}
+        />
+      </Box>
 
       {/* Error Message */}
       {showError && (
