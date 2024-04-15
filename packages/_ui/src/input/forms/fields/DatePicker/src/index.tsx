@@ -163,7 +163,7 @@ export default function DatePicker<FormSchema>(
         <DefaultTextFieldClearComponent
           sx={{
             position: 'absolute',
-            right: '10px',
+            right: '8px',
             top: '50%',
             transform: 'translateY(-50%)',
             cursor: 'pointer',
