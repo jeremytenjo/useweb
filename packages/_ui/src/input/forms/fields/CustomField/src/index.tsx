@@ -79,20 +79,20 @@ export type UseCustomFieldProps<FormSchema, Name extends keyof FormSchema> = {
 export function useCustomField<FormSchema, Name extends keyof FormSchema>(
   props: UseCustomFieldProps<FormSchema, Name>,
 ) {
-  const formContext = useFormContext()
+  const formContext = useFormContext<FormSchema>()
   const name = useMemo(() => props.name as string, [props.name])
-  const value = formContext.watch(name) as FormSchema[Name]
+  const value = formContext.watch(name as any) as FormSchema[Name]
   const defaultValues = formContext.control?._defaultValues?.[
     props.name as string
   ] as FormSchema[Name]
 
   const setValue = (p: { value: FormSchema[Name] }) => {
-    formContext.setValue(name, p.value, {
+    formContext.setValue(name as any, p.value as any, {
       shouldValidate: true,
       shouldDirty: true,
       shouldTouch: true,
     })
   }
 
-  return { value, setValue, defaultValues }
+  return { value, setValue, defaultValues, formContext }
 }
