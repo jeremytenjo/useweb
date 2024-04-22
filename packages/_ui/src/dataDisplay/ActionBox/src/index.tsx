@@ -64,7 +64,7 @@ export default function ActionBox(defaultProps: ActionBoxProps) {
         {props.children}
       </Box>
 
-      {props.hideCTAs ? null : props.ctas ? (
+      {props.hideCTAs ? null : props.ctas || props.title ? (
         <ActionBoxCtas
           title={props.title}
           singleCTA={props.singleCTA}
