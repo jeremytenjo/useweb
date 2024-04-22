@@ -7,7 +7,8 @@ import { useComponentUiTheme } from '@useweb/ui-theme'
 
 export type StepperProps = {
   steps: {
-    label: string
+    id: string | number
+    content: any
     onClick?: (props: { stepIndex: number }) => any
     disabled?: boolean
   }[]
@@ -56,7 +57,8 @@ export default function Stepper(defaultProps: StepperProps) {
         return (
           <Step
             data-id='Stepper'
-            key={step.label}
+            data-active={String(Boolean(stepIndex === props.activeStep))}
+            key={step.id}
             {...stepProps}
             sx={{
               cursor: step?.onClick ? 'pointer' : 'default',
@@ -72,7 +74,11 @@ export default function Stepper(defaultProps: StepperProps) {
             }
           >
             <StepLabel {...labelProps}>
-              <Text text={step.label} tag='p' data-id='Stepper_label' />
+              {typeof step.content === 'string' ? (
+                <Text text={step.content} tag='p' data-id='Stepper_label' />
+              ) : (
+                step.content
+              )}
             </StepLabel>
           </Step>
         )

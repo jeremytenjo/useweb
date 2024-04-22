@@ -6,10 +6,12 @@ import Stepper, { type StepperProps } from '../src/index'
 const defaultArgs: StepperProps = {
   steps: [
     {
-      label: 'Step 1',
+      id: '1',
+      content: 'Step 1',
     },
     {
-      label: 'Step 2',
+      id: '2',
+      content: 'Step 2',
     },
   ],
   activeStep: 0,
