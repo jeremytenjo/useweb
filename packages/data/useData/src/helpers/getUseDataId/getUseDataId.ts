@@ -23,7 +23,9 @@ export default function getUseDataId<DataSchema>(props: GetUseDataIdProps<DataSc
   }
 
   const propsValues = Object.values(props.props).sort()
-  const id = `${props.name}/${propsValues.join('/')}`
+  const params = propsValues.join('/')
+
+  const id = `${props.name}/${params}`
 
   return { id }
 }
