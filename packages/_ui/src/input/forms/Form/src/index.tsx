@@ -3,13 +3,14 @@ import Box, { type BoxProps } from '@mui/material/Box'
 // http://localhost:6006/?path=/story/api-tiktok-watermark-remover--test
 import type { UseFormReturn } from 'react-hook-form'
 import { FormProvider, useForm, useFormContext, type FieldValues } from 'react-hook-form'
+import type { PartialRequired } from '@useweb/use-data'
 
 export { useFormContext }
 
 export type FormProps<FormSchema> = {
   children: any
   onSubmit: (props: { formValues: FormSchema }) => any
-  defaultValues?: FormSchema
+  defaultValues?: PartialRequired<FormSchema>
   sx?: BoxProps['sx']
   resetOnSubmission?: boolean
   onChange?: (props: { formValues: FormSchema; changedValue: keyof FormSchema }) => any
@@ -27,7 +28,7 @@ export type FormProps<FormSchema> = {
  * <Form onSubmit={onSubmit}></Form>
  */
 export default function Form<FormSchema>(props: FormProps<FormSchema>) {
-  const methods = useForm({ defaultValues: props.defaultValues || {} })
+  const methods = useForm({ defaultValues: props.defaultValues || ({} as any) })
 
   return (
     <FormProvider {...methods}>
