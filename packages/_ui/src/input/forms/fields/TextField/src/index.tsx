@@ -65,6 +65,13 @@ export default function TextField<FormSchema>(defaultProps: TextFieldProps<FormS
 
   const name = useMemo(() => props.name as string, [props.name])
   const leftIcon = props.isCurrency ? '$' : props.LeftIcon || null
+  const inputType = props.isCurrency
+    ? 'number'
+    : props.type !== 'password'
+    ? props.type
+    : showToggle
+    ? 'text'
+    : 'password'
 
   const {
     register,
@@ -82,7 +89,7 @@ export default function TextField<FormSchema>(defaultProps: TextFieldProps<FormS
     ...(props.registerProps?.pattern
       ? {
           ...props.registerProps?.pattern,
-          ...(props.type === 'number'
+          ...(inputType === 'number'
             ? {
                 value: /^\d*[.]?\d*$/,
                 message: 'Must be a number.',
@@ -195,7 +202,7 @@ export default function TextField<FormSchema>(defaultProps: TextFieldProps<FormS
             ref(e)
             inputRef.current = e
           }}
-          type={props.type !== 'password' ? props.type : showToggle ? 'text' : 'password'}
+          type={inputType}
           sx={{
             ...inputFieldSx,
           }}
@@ -236,7 +243,7 @@ export default function TextField<FormSchema>(defaultProps: TextFieldProps<FormS
           </Box>
         ) : null}
 
-        {props.type === 'password' && Boolean(value) && (
+        {inputType === 'password' && Boolean(value) && (
           <Text
             onClick={() => {
               setShowToggle((s) => !s)
