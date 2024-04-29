@@ -33,7 +33,7 @@ export default function SectionHeader(defaultProps: SectionHeaderProps) {
             tag='h2'
             sx={{
               fontWeight: '600',
-              fontSize: ['16px', '21px'],
+              fontSize: ['16px', '20px'],
               color: 'gray.900',
               mb: props.subTitle ? '3px' : '0',
             }}
