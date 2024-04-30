@@ -6,8 +6,8 @@ export type UseAsyncOnResultProps<ResultSchema> = {
 
 export type UseAsyncOnErrorProps<ExecPayload> = {
   error: Error | string
-  cause: any
   fnProps: ExecPayload
+  cause: any
 }
 
 export type UseAsyncOnLoadingProps = {
