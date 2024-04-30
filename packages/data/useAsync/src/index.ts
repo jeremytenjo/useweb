@@ -6,6 +6,7 @@ export type UseAsyncOnResultProps<ResultSchema> = {
 
 export type UseAsyncOnErrorProps<ExecPayload> = {
   error: Error | string
+  cause: any
   fnProps: ExecPayload
 }
 
@@ -81,7 +82,7 @@ export default function useAsync<ExecPayload, ResultSchema>({
           setPublicErrorMessage(error?.cause?.publicErrorMessage)
         }
 
-        onError && onError({ error, fnProps: payloadFull })
+        onError && onError({ error, fnProps: payloadFull, cause: error?.cause || null })
         return { error, result: undefined }
       } finally {
         setLoading(false)

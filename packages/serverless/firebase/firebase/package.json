@@ -1,6 +1,6 @@
 {
   "name": "@useweb/firebase-builder",
-  "version": "12.7.1",
+  "version": "12.8.0",
   "author": "Jeremy Tenjo",
   "type": "module",
   "private": true,
@@ -18,14 +18,12 @@
     "@useweb/use-data": "20.0.14",
     "firebase": "^9.6.0",
     "react": "^18.0.0",
-    "zustand": "^3.7.1"
+    "zustand": "^3.7.1",
+    "@useweb/array-db": "1.4.0",
+    "@useweb/use-async": "7.12.0",
+    "@useweb/use-local-storage": "2.5.0"
   },
   "devDependencies": {
     "@useweb/compiler": "3.3.0"
-  },
-  "dependencies": {
-    "@useweb/array-db": "1.4.0",
-    "@useweb/use-async": "^7.7.1",
-    "@useweb/use-local-storage": "2.5.0"
   }
 }
