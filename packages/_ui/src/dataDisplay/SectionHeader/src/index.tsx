@@ -49,7 +49,7 @@ export default function SectionHeader(defaultProps: SectionHeaderProps) {
             <Text
               data-id='SectionHeader_subTitle'
               text={props.subTitle}
-              tag='p'
+              tag='pre'
               sx={{
                 fontSize: ['12px', '14px'],
                 color: 'gray.600',
