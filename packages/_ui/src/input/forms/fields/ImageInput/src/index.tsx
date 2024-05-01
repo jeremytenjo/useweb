@@ -77,8 +77,8 @@ export default function ImageInput<FormSchema>(
   const rawValue: boolean = watch(name)
 
   const value =
-    props.overrideImage || rawValue?.[0]
-      ? URL.createObjectURL(rawValue[0])
+    props.overrideImage || rawValue?.[0]?.file
+      ? URL.createObjectURL(rawValue[0]?.file)
       : props.defaultImage || ''
 
   const error = errors[name]
