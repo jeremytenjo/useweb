@@ -3,9 +3,7 @@ import Box, { type BoxProps } from '@mui/material/Box'
 import { useFormContext, type RegisterOptions } from 'react-hook-form'
 import { useComponentUiTheme } from '@useweb/ui-theme'
 import type { FormFieldHeaderProps } from '@useweb/ui/FormFieldHeader'
-import FormFieldHeader from '@useweb/ui/FormFieldHeader'
-import FormFieldError from '@useweb/ui/FormFieldError'
-import type { FileInputProps } from '@useweb/ui/FileInput'
+import type { FileInputProps, FileInputValueSchema } from '@useweb/ui/FileInput'
 import FileInput from '@useweb/ui/FileInput'
 import Skeleton from '@useweb/ui/Skeleton'
 import Avatar from '@useweb/ui/Avatar'
@@ -28,8 +26,7 @@ export type ImageInputProps<FormSchema> = {
   id?: string
   disabled?: boolean
   required?: string
-  isRequired?: boolean
-  onChange?: (newValue: { value: boolean }) => any
+  onChange?: (newValue: { value: FileInputValueSchema }) => any
   registerProps?: RegisterOptions
   // https://react-hook-form.com/docs/useform/register#options
   validate?: RegisterOptions['validate']
@@ -58,39 +55,14 @@ export default function ImageInput<FormSchema>(
 
   const name = useMemo(() => props.name as string, [props.name])
 
-  const {
-    register,
-    watch,
-    formState: { errors = {} },
-  } = useFormContext()
+  const { watch } = useFormContext()
 
-  register(name, {
-    required: props.isRequired ? `${props.label} is required` : props.required,
-    ...(props.registerProps || {}),
-    validate: props.validate,
-    ...(props.registerProps?.pattern
-      ? {
-          ...props.registerProps?.pattern,
-        }
-      : {}),
-  })
-  const rawValue: boolean = watch(name)
+  const rawValue: FileInputValueSchema = watch(name)
 
   const value =
     props.overrideImage || rawValue?.[0]?.file
       ? URL.createObjectURL(rawValue[0]?.file)
       : props.defaultImage || ''
-
-  const error = errors[name]
-  const showError =
-    (error && !props.hideErrorMessage && Boolean(error?.message)) ||
-    props.forcedErrorMessage
-
-  const errorMessage = !error?.message
-    ? props.forcedErrorMessage
-    : error?.message instanceof Error
-    ? String(error?.message).replace(/"/g, '')
-    : JSON.stringify(error?.message).replace(/"/g, '')
 
   return (
     <Box
@@ -101,14 +73,6 @@ export default function ImageInput<FormSchema>(
         ...(props.sx || {}),
       }}
     >
-      <FormFieldHeader
-        label={props.label}
-        labelRightIcon={props.labelRightIcon}
-        labelSx={props.labelWrapperSx}
-        hint={props.hint}
-        hintSx={props.hintSx}
-      />
-
       <FileInput<FormSchema>
         name={name as any}
         hidePreviews
@@ -116,6 +80,10 @@ export default function ImageInput<FormSchema>(
           accept: 'image/png, image/jpeg, image/jpg',
           ...props.inputProps,
         }}
+        required={props.required}
+        labelRightIcon={props.labelRightIcon}
+        hint={props.hint}
+        hintSx={props.hintSx}
         label={
           <Skeleton
             data-id='ImageInput_Skeleton'
@@ -171,18 +139,6 @@ export default function ImageInput<FormSchema>(
           </Skeleton>
         }
       />
-
-      {/* Error Message */}
-      {showError && (
-        <FormFieldError
-          data-id={`ImageInput_ErrorMessage`}
-          errorMessage={errorMessage}
-          className='ImageInput_ErrorMessage'
-          sx={{
-            ...(props.errorSx || {}),
-          }}
-        />
-      )}
     </Box>
   )
 }
