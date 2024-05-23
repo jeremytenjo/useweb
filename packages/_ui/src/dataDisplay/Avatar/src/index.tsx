@@ -19,7 +19,13 @@ export type AvatarProps = {
  * <Avatar />
  */
 export default function Avatar(props: AvatarProps) {
-  const src = Boolean(props.src) ? props.src : undefined
+  const [src, setSrc] = React.useState(undefined)
+
+  React.useEffect(() => {
+    if (Boolean(props.src)) {
+      setSrc(props.src)
+    }
+  }, [props.src])
 
   return (
     <MuiAvatar
@@ -32,7 +38,15 @@ export default function Avatar(props: AvatarProps) {
       {...(props.avatarProps || {})}
     >
       {src && (
-        <Image src={src} alt={`${props.alt} avatar`} fill {...(props.imgProps || {})} />
+        <Image
+          src={src}
+          alt={`${props.alt} avatar`}
+          fill
+          {...(props.imgProps || {})}
+          onError={() => {
+            setSrc(undefined)
+          }}
+        />
       )}
     </MuiAvatar>
   )
