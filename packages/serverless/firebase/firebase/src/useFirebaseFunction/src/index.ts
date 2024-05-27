@@ -13,7 +13,7 @@ export type UseFirebaseFunctionProps = {
   forceProductionUrl?: boolean
 }
 
-type FetchProps<PayloadSchema = object | object[]> = {
+export type UseFirebaseFunctionFetchProps<PayloadSchema = object | object[]> = {
   payload?: PayloadSchema
 }
 
@@ -46,7 +46,7 @@ export default function useFirebaseFunction({
     onLoading,
   })
 
-  const exec = (options?: FetchProps) => {
+  const exec = (options?: UseFirebaseFunctionFetchProps) => {
     cloudFunction.exec({
       options,
       firebase: {
@@ -74,7 +74,7 @@ export type GoogleCloudFunctionProps<PayloadSchema = any> = {
       region?: string
     }
   }
-  options?: FetchProps<PayloadSchema>
+  options?: UseFirebaseFunctionFetchProps<PayloadSchema>
   // eslint-disable-next-line no-undef
   fetchOptions?: RequestInit
   defaultProdUrl?: string
