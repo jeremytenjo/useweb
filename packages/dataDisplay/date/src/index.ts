@@ -24,6 +24,10 @@ export const getToday = () => {
   return Date.now()
 }
 
+export const getTodayInFirebaseCloudFunction = () => {
+  return date(new Date())
+}
+
 export const getYesterday = () => {
   const today = new Date()
   const yesterday = new Date(today)
