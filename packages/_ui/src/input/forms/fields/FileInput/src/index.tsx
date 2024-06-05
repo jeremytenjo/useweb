@@ -71,7 +71,7 @@ export type FileInputProps<FormSchema> = {
         type: 'image',
       },
     ],
-  }}
+  }
   */
 export default function FileInput<FormSchema>(defaultProps: FileInputProps<FormSchema>) {
   const { props, themeStyleOverrides } = useComponentUiTheme<FileInputProps<FormSchema>>({

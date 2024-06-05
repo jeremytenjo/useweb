@@ -161,7 +161,7 @@ export default function ConfirmationButton<FetcherReturn = any, FnpayloadSchema 
             mt: 1,
           }}
           error={fn.error}
-          message={props.errorMessage || fn.error}
+          message={props.errorMessage || fn.publicErrorMessage || fn.error}
         />
       </Dialog>
     </>
