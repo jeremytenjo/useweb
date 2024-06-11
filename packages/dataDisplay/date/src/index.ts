@@ -4,15 +4,17 @@ export type DateProps = Dayjs
 
 export type DateReturn = ReturnType<typeof date>
 
+type InternalDateProps = string | number | Date | daysjsLib.Dayjs | null | undefined
+
 /**
  * [Format](https://day.js.org/docs/en/display/format)
  *
  * [Plugins](https://day.js.org/docs/en/plugin/is-today)
  */
-export default function date(
-  props?: string | number | Date | daysjsLib.Dayjs | null | undefined,
-) {
-  return daysjsLib(props)
+export default function date(props?: InternalDateProps) {
+  const _props = typeof props === 'number' ? unixToIso({ unix: props }).iso : props
+
+  return daysjsLib(_props)
 }
 
 export const dayjs = daysjsLib
@@ -37,7 +39,7 @@ export const getYesterday = () => {
 }
 
 export const unixToIso = (props: { unix: number }) => {
-  const iso = date(dayjs.unix(props.unix))?.toISOString()
+  const iso = date(dayjs.unix(props.unix))?.toISOString() as string
 
   return {
     iso,
