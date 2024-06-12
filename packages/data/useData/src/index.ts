@@ -43,6 +43,7 @@ export type UseDataProps<
   CreatorPayloadProps extends object = any,
   UpdaterPayloadProps extends object = any,
   RemoverPayloadProps extends object = any,
+  CreatorReturnExtraData = any,
 > = {
   id: string | undefined
   defaultData?: DataSchema[]
@@ -51,7 +52,7 @@ export type UseDataProps<
   idKey?: string
   onChange?: (props: { latestData: DataSchema[] | undefined }) => any
   get?: GetOptions<DataSchema, FetcherPayloadProps>
-  create?: CreateOptions<DataSchema, CreatorPayloadProps>
+  create?: CreateOptions<DataSchema, CreatorPayloadProps, CreatorReturnExtraData>
   remove?: RemoveOptions<DataSchema, RemoverPayloadProps>
   update?: UpdateOptions<DataSchema, UpdaterPayloadProps>
 }
@@ -117,6 +118,7 @@ export default function useData<
   CreatorPayloadProps extends object = any,
   UpdaterPayloadProps extends object = any,
   RemoverPayloadProps extends object = any,
+  CreatorReturnExtraData extends object = any,
 >({
   id,
   defaultData,
@@ -128,7 +130,14 @@ export default function useData<
   create: createOptions,
   update: updateOptions,
   remove: removeOptions,
-}: UseDataProps<DataSchema, FetcherPayloadProps, CreatorPayloadProps>): UseDataReturn<
+}: UseDataProps<
+  DataSchema,
+  FetcherPayloadProps,
+  CreatorPayloadProps,
+  any,
+  any,
+  CreatorReturnExtraData
+>): UseDataReturn<
   DataSchema,
   FetcherPayloadProps,
   CreatorPayloadProps,
@@ -158,7 +167,10 @@ export default function useData<
   handlerPayload.updateData = get.update
   handlerPayload.getLatestData = get.getLatestData
 
-  const create = useCreate<DataSchema, CreatorPayloadProps>(handlerPayload, createOptions)
+  const create = useCreate<DataSchema, CreatorPayloadProps, CreatorReturnExtraData>(
+    handlerPayload,
+    createOptions,
+  )
   const update = useUpdate<DataSchema, UpdaterPayloadProps>(handlerPayload, updateOptions)
   const remove = useRemove<DataSchema, RemoverPayloadProps>(handlerPayload, removeOptions)
 

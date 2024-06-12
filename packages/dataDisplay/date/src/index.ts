@@ -12,6 +12,12 @@ type InternalDateProps = string | number | Date | daysjsLib.Dayjs | null | undef
  * [Plugins](https://day.js.org/docs/en/plugin/is-today)
  */
 export default function date(props?: InternalDateProps) {
+  const isValid = daysjsLib(props).isValid()
+
+  if (!isValid) {
+    console.error('Invalid date', props)
+  }
+
   const _props = typeof props === 'number' ? unixToIso({ unix: props }).iso : props
 
   return daysjsLib(_props)
@@ -23,7 +29,7 @@ export const dayjs = daysjsLib
  * Returns current date in UNIX, perfect for current date timestamps
  */
 export const getToday = () => {
-  return date().unix()
+  return Date.now()
 }
 
 export const getTodayInFirebaseCloudFunction = () => {

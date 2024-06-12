@@ -19,10 +19,12 @@ type FetcherReturn<DataSchema, CreatorPayloadProps> = {
   payload: CreatorPayloadProps | undefined
 }
 
-export type CreateOptions<DataSchema, CreatorPayloadProps> = {
+export type CreateOptions<DataSchema, CreatorPayloadProps, CreatorReturnExtraData> = {
   creator?: (
     data: CreatorProps<DataSchema, CreatorPayloadProps>,
-  ) => { newItem: DataSchema } | Promise<{ newItem: DataSchema }>
+  ) =>
+    | { newItem: DataSchema; extraData?: CreatorReturnExtraData }
+    | Promise<{ newItem: DataSchema; extraData?: CreatorReturnExtraData }>
 
   onCreate?: (props: {
     result: FetcherReturn<DataSchema, CreatorPayloadProps>
@@ -49,7 +51,11 @@ export type CreateReturn<DataSchema, CreatorPayloadProps> = Omit<
   >
 }
 
-export default function useCreate<DataSchema, CreatorPayloadProps extends object>(
+export default function useCreate<
+  DataSchema,
+  CreatorPayloadProps extends object,
+  CreatorReturnExtraData,
+>(
   {
     updateData,
     onChange = () => null,
@@ -64,7 +70,7 @@ export default function useCreate<DataSchema, CreatorPayloadProps extends object
     insertMethod,
     ifExists,
     creatorPayload,
-  }: CreateOptions<DataSchema, CreatorPayloadProps> = {},
+  }: CreateOptions<DataSchema, CreatorPayloadProps, CreatorReturnExtraData> = {},
 ): CreateReturn<DataSchema, CreatorPayloadProps> {
   const fetcher = async (
     props: CreatorProps<DataSchema, CreatorPayloadProps>,
