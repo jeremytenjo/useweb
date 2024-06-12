@@ -12,9 +12,7 @@ type InternalDateProps = string | number | Date | daysjsLib.Dayjs | null | undef
  * [Plugins](https://day.js.org/docs/en/plugin/is-today)
  */
 export default function date(props?: InternalDateProps) {
-  const _props = typeof props === 'number' ? unixToIso({ unix: props }).iso : props
-
-  return daysjsLib(_props)
+  return daysjsLib(props)
 }
 
 export const dayjs = daysjsLib
