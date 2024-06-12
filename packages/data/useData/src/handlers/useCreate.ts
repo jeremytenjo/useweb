@@ -13,10 +13,11 @@ export type CreatorProps<DataSchema, CreatorPayloadProps> = {
   onlyAddLocally?: boolean
 }
 
-type FetcherReturn<DataSchema, CreatorPayloadProps> = {
+type FetcherReturn<DataSchema, CreatorPayloadProps, CreatorReturnExtraData> = {
   createdItem: DataSchema
   latestData: DataSchema[]
   payload: CreatorPayloadProps | undefined
+  extaData: CreatorReturnExtraData | undefined
 }
 
 export type CreateOptions<DataSchema, CreatorPayloadProps, CreatorReturnExtraData> = {
@@ -27,7 +28,7 @@ export type CreateOptions<DataSchema, CreatorPayloadProps, CreatorReturnExtraDat
     | Promise<{ newItem: DataSchema; extraData?: CreatorReturnExtraData }>
 
   onCreate?: (props: {
-    result: FetcherReturn<DataSchema, CreatorPayloadProps>
+    result: FetcherReturn<DataSchema, CreatorPayloadProps, CreatorReturnExtraData>
     dataId: string
   }) => any
   onCreateError?: (props: UseAsyncOnErrorProps<CreatorPayloadProps>) => any
@@ -37,7 +38,7 @@ export type CreateOptions<DataSchema, CreatorPayloadProps, CreatorReturnExtraDat
   ifExists?: AddTypes['ifExists']
 }
 
-export type CreateReturn<DataSchema, CreatorPayloadProps> = Omit<
+export type CreateReturn<DataSchema, CreatorPayloadProps, CreatorReturnExtraData> = Omit<
   UseAsyncReturn,
   'exec'
 > & {
@@ -46,7 +47,7 @@ export type CreateReturn<DataSchema, CreatorPayloadProps> = Omit<
   ) => ReturnType<
     UseAsyncReturn<
       CreatorPayloadProps,
-      FetcherReturn<DataSchema, CreatorPayloadProps>
+      FetcherReturn<DataSchema, CreatorPayloadProps, CreatorReturnExtraData>
     >['exec']
   >
 }
@@ -71,13 +72,13 @@ export default function useCreate<
     ifExists,
     creatorPayload,
   }: CreateOptions<DataSchema, CreatorPayloadProps, CreatorReturnExtraData> = {},
-): CreateReturn<DataSchema, CreatorPayloadProps> {
+): CreateReturn<DataSchema, CreatorPayloadProps, CreatorReturnExtraData> {
   const fetcher = async (
     props: CreatorProps<DataSchema, CreatorPayloadProps>,
-  ): Promise<FetcherReturn<DataSchema, CreatorPayloadProps>> => {
+  ): Promise<FetcherReturn<DataSchema, CreatorPayloadProps, CreatorReturnExtraData>> => {
     const createdItem = props.newItem as DataSchema
     const { latestData } = getLatestData()
-    let returnData = { createdItem, latestData }
+    let returnData = { createdItem, latestData, extaData: undefined }
 
     // if onlyAddLocally, do not call creator, just add to cache
     if (props.onlyAddLocally) {
@@ -87,7 +88,12 @@ export default function useCreate<
         ifExists,
       })
 
-      return { createdItem, latestData: updatedData, payload: props.payload }
+      return {
+        createdItem,
+        latestData: updatedData,
+        payload: props.payload,
+        extaData: undefined,
+      }
     }
 
     if (creator) {
@@ -113,7 +119,11 @@ export default function useCreate<
           ifExists,
         })
 
-        returnData = { createdItem: creatorRes.newItem, latestData: updatedData }
+        returnData = {
+          createdItem: creatorRes.newItem,
+          latestData: updatedData,
+          extaData: creatorRes?.extraData,
+        }
       }
     } else {
       if (!createdItem) {
@@ -127,7 +137,7 @@ export default function useCreate<
         ifExists,
       })
 
-      returnData = { createdItem, latestData: updatedData }
+      returnData = { createdItem, latestData: updatedData, extaData: undefined }
     }
 
     if (!returnData.createdItem) {
@@ -139,10 +149,12 @@ export default function useCreate<
 
   const create = useAsync<
     CreatorPayloadProps,
-    FetcherReturn<DataSchema, CreatorPayloadProps>
+    FetcherReturn<DataSchema, CreatorPayloadProps, CreatorReturnExtraData>
   >({
     fn: fetcher,
-    onResult: (props: { result: FetcherReturn<DataSchema, CreatorPayloadProps> }) => {
+    onResult: (props: {
+      result: FetcherReturn<DataSchema, CreatorPayloadProps, CreatorReturnExtraData>
+    }) => {
       updateData({ newData: props.result.latestData })
       onCreate({ result: props.result, dataId: id })
       onChange({ latestData: props.result.latestData })

@@ -63,9 +63,10 @@ export type UseDataReturn<
   CreatorPayloadProps extends object = any,
   UpdaterPayloadProps extends object = any,
   RemoverPayloadProps extends object = any,
+  CreatorReturnExtraData = any,
 > = {
   get: GetReturn<DataSchema, FetcherPayloadProps>
-  create: CreateReturn<DataSchema, CreatorPayloadProps>
+  create: CreateReturn<DataSchema, CreatorPayloadProps, CreatorReturnExtraData>
   update: UpdateReturn<DataSchema, UpdaterPayloadProps>
   remove: RemoveReturn<RemoverPayloadProps>
   mutate: UpdateDateType<DataSchema>
@@ -135,8 +136,7 @@ export default function useData<
   FetcherPayloadProps,
   CreatorPayloadProps,
   any,
-  any,
-  CreatorReturnExtraData
+  any
 >): UseDataReturn<
   DataSchema,
   FetcherPayloadProps,
