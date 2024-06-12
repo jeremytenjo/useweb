@@ -68,3 +68,29 @@ export type DeleteFileProps = { storageRef: StorageReference }
 export async function deleteFile(props: DeleteFileProps) {
   await deleteObject(props.storageRef)
 }
+
+export type DownloadFileProps = {
+  path: string
+  showDownloadPrompt?: {
+    fileName: string
+  }
+}
+
+export const downloadFile = async (props: DownloadFileProps) => {
+  const storage = getStorage()
+  const url = await getDownloadURL(ref(storage, props.path))
+  const response = await fetch(url)
+  const file = await response.blob()
+
+  if (props.showDownloadPrompt) {
+    const url = window.URL.createObjectURL(file)
+    const a = document.createElement('a')
+    a.href = url
+    a.download = props.showDownloadPrompt.fileName
+    document.body.appendChild(a) // Required for Firefox
+    a.click()
+    a.remove()
+  }
+
+  return { file, url }
+}
