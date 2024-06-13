@@ -46,6 +46,7 @@ export default function FirebaseStorageFileLink(props: FirebaseStorageFileLinkPr
     <Link
       href={url}
       sx={{
+        pointerEvents: 'auto',
         ...props.sx,
       }}
     >
