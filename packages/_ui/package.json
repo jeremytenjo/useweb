@@ -1,6 +1,6 @@
 {
   "name": "@useweb/ui-builder",
-  "version": "13.28.0",
+  "version": "13.29.0",
   "description": "UI components to speed up app development",
   "main": "index.js",
   "type": "module",
@@ -33,7 +33,9 @@
     "react-hook-form": "^7.41.2",
     "ts-toolbelt": "^9.6.0",
     "embla-carousel-autoplay": "^8.0.0",
-    "embla-carousel-react": "^8.0.0"
+    "embla-carousel-react": "^8.0.0",
+    "@useweb/use-data": "*",
+    "@useweb/firebase": "*"
   },
   "devDependencies": {
     "@useweb/compiler": "3.3.0",

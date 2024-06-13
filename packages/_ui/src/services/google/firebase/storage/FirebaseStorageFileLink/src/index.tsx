@@ -1,11 +1,13 @@
 import React from 'react'
 import useData from '@useweb/use-data'
+import type { LinkProps } from '@useweb/ui/Link'
 import Link from '@useweb/ui/Link'
 import { downloadFile } from '@useweb/firebase/useFirebaseStorage'
 
 export type FirebaseStorageFileLinkProps = {
   path: string
   children: any
+  sx?: LinkProps['sx']
 }
 
 export default function FirebaseStorageFileLink(props: FirebaseStorageFileLinkProps) {
@@ -34,5 +36,20 @@ export default function FirebaseStorageFileLink(props: FirebaseStorageFileLinkPr
     },
   })
 
-  return <Link href={res.get?.firstItem?.url || ''}>{props.children}</Link>
+  const url = res.get?.firstItem?.url
+
+  if (!url) {
+    return props.children
+  }
+
+  return (
+    <Link
+      href={url}
+      sx={{
+        ...props.sx,
+      }}
+    >
+      {props.children}
+    </Link>
+  )
 }
