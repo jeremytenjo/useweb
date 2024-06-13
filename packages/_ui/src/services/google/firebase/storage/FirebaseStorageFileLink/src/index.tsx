@@ -45,6 +45,8 @@ export default function FirebaseStorageFileLink(props: FirebaseStorageFileLinkPr
   return (
     <Link
       href={url}
+      newTab
+      download
       sx={{
         pointerEvents: 'auto',
         ...props.sx,
