@@ -22,7 +22,7 @@ export default function FirebaseStorageFileLink(props: FirebaseStorageFileLinkPr
           path: props.path,
         })
 
-        if (res?.url) {
+        if (!res?.url) {
           return []
         }
 
