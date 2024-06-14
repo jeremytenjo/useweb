@@ -8,6 +8,8 @@ export type FirebaseStorageFileLinkProps = {
   path: string
   children: any
   sx?: LinkProps['sx']
+  onResult?: (props: { result: { id: string; url: string } }) => any
+  onError?: (props: { error: Error | string }) => any
 }
 
 export default function FirebaseStorageFileLink(props: FirebaseStorageFileLinkProps) {
@@ -33,6 +35,16 @@ export default function FirebaseStorageFileLink(props: FirebaseStorageFileLinkPr
           },
         ]
       },
+      onGet(result) {
+        if (props.onResult) {
+          props.onResult({ result: result[0] })
+        }
+      },
+      onGetError(error) {
+        if (props.onError) {
+          props.onError(error)
+        }
+      },
     },
   })
 
@@ -43,16 +55,18 @@ export default function FirebaseStorageFileLink(props: FirebaseStorageFileLinkPr
   }
 
   return (
-    <Link
-      href={url}
-      newTab
-      download
-      sx={{
-        pointerEvents: 'auto',
-        ...props.sx,
-      }}
-    >
-      {props.children}
-    </Link>
+    <>
+      <Link
+        href={url}
+        newTab
+        download
+        sx={{
+          pointerEvents: 'auto',
+          ...props.sx,
+        }}
+      >
+        {props.children}
+      </Link>
+    </>
   )
 }
