@@ -79,13 +79,14 @@ export type DownloadFileProps = {
 export const downloadFile = async (props: DownloadFileProps) => {
   const storage = getStorage()
   const url = await getDownloadURL(ref(storage, props.path))
-  const response = await fetch(url)
-  const file = await response.blob()
+  let file = null
 
   if (props.showDownloadPrompt) {
-    const url = window.URL.createObjectURL(file)
+    const response = await fetch(url)
+    file = await response.blob()
+    const src = window.URL.createObjectURL(file)
     const a = document.createElement('a')
-    a.href = url
+    a.href = src
     a.download = props.showDownloadPrompt.fileName
     document.body.appendChild(a) // Required for Firefox
     a.click()
