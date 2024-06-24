@@ -142,8 +142,8 @@ export default function InfiniteList<DataSchema>(
           name='LoadMore'
           onClick={dataList.getMoreData}
           loading={dataList.loadingMore}
-          sx={{ mt: 2 }}
           {...(props.loadingButtonProps ?? {})}
+          sx={{ mt: 2, ...(props.loadingButtonProps?.sx || {}) }}
         >
           Load More
         </Button>
