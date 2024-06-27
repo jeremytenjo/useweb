@@ -2,6 +2,7 @@ import React from 'react'
 import MuiButton, { type ButtonProps as MuiButtonProps } from '@mui/material/Button'
 import Box from '@mui/material/Box'
 import { useComponentUiTheme } from '@useweb/ui-theme'
+import type { BoxProps } from '@useweb/ui/Box'
 
 export type ButtonProps = MuiButtonProps & {
   name: string
@@ -63,12 +64,17 @@ export default function Button(defaultProps: ButtonProps) {
 }
 
 // https://stephanwagner.me/only-css-loading-spinner
-export const ButtonSpinner = (props: { color: string; variant: any }) => {
+export const ButtonSpinner = (props: {
+  color: string
+  variant: any
+  sx?: BoxProps['sx']
+}) => {
   return (
     <Box
       data-id='ButtonSpinner'
       sx={{
         margin: '0 auto',
+        ...props.sx,
       }}
     >
       <Box
