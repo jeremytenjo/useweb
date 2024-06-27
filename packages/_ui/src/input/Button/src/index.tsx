@@ -42,7 +42,7 @@ export default function Button(defaultProps: ButtonProps) {
       }}
       startIcon={
         rest.startIcon || loading ? (
-          <Spinner color={spinnerColor} variant={props.variant} />
+          <ButtonSpinner color={spinnerColor} variant={props.variant} />
         ) : undefined
       }
     >
@@ -63,7 +63,7 @@ export default function Button(defaultProps: ButtonProps) {
 }
 
 // https://stephanwagner.me/only-css-loading-spinner
-const Spinner = (props: { color: string; variant: any }) => {
+export const ButtonSpinner = (props: { color: string; variant: any }) => {
   return (
     <Box
       data-id='ButtonSpinner'
