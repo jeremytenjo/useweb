@@ -67,7 +67,7 @@ export default function Carousel(props: CarouselProps) {
           {props.slides}
         </Box>
 
-        {!props.hideNavButtons && (
+        {!props.hideNavButtons && props?.slides?.length > 1 && (
           <>
             <NavigationButton
               data-id='PrevButton'
