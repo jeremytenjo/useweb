@@ -1,3 +1,49 @@
+import type { DocumentReference, DocumentSnapshot } from 'firebase/firestore'
 import { type QueryDocumentSnapshot, type DocumentData } from 'firebase/firestore'
+import { onSnapshot } from 'firebase/firestore'
+import useDataSubscription from '@useweb/use-data-subscription'
 
 export type FirestoreDocumentType = QueryDocumentSnapshot<DocumentData>
+
+export type UseFirestoreListenerProps<
+  DataSchema extends {
+    id: string
+  },
+> = {
+  id: string | undefined
+  query: DocumentReference
+  onChange: (props: { data: DataSchema; doc: DocumentSnapshot }) => any
+  onError?: (props: { error: any }) => any
+}
+
+export function useFirestoreListener<
+  DataSchema extends {
+    id: string
+  },
+>(props: UseFirestoreListenerProps<DataSchema>) {
+  const data = useDataSubscription<DataSchema>({
+    id: Boolean(props.id) ? `useFirestoreListener/${props.id}` : undefined,
+    get: {
+      fetcher({ next }) {
+        const unsubscribe = onSnapshot(
+          props.query,
+          (doc) => {
+            next(null, doc.data())
+            props.onChange({ data: doc.data() as DataSchema, doc })
+          },
+          (error) => next(error),
+        )
+
+        return {
+          unsubscribe,
+        }
+      },
+
+      onGetError: (error) => {
+        props.onError && props.onError({ error })
+      },
+    },
+  })
+
+  return data
+}
