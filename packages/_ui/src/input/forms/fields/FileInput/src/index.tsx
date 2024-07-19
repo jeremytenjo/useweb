@@ -9,6 +9,7 @@ import { createSvgIcon } from '@mui/material'
 import FormFieldHeader from '@useweb/ui/FormFieldHeader'
 import FormFieldError from '@useweb/ui/FormFieldError'
 import FullscreenImage from '@useweb/ui/FullscreenImage'
+import useEventListener from '@useweb/use-event-listener'
 
 export type FileInputValueSchema = {
   id?: string
@@ -155,9 +156,21 @@ export default function FileInput<FormSchema>(defaultProps: FileInputProps<FormS
 
   const onFileInput = (onFileInputProps: {
     event?: React.ChangeEvent<HTMLInputElement>
+    filesList?: File[]
   }) => {
     const rawFiles = inputRef?.current?.files || []
     const files: FileProps = Array.from(rawFiles)
+
+    if (onFileInputProps?.filesList) {
+      // push files to files
+      if (props?.inputProps?.multiple) {
+        console.log(files)
+        files.push(...onFileInputProps?.filesList)
+        console.log(files)
+      } else {
+        files.push(onFileInputProps?.filesList[0])
+      }
+    }
 
     let updatedAddedFiles = files.map((file, index) => {
       return {
@@ -174,6 +187,23 @@ export default function FileInput<FormSchema>(defaultProps: FileInputProps<FormS
 
     props.onFileInput && props.onFileInput({ files, event: onFileInputProps.event })
   }
+
+  useEventListener('paste', (e: ClipboardEvent) => {
+    const files = e.clipboardData?.files
+
+    const filterOutNotAcceptedFiles = Array.from(files).filter((file) => {
+      if (props.inputProps?.accept) {
+        const type = file.type.split('/')?.[0] || file.type
+        return props.inputProps.accept.includes(type)
+      } else {
+        return true
+      }
+    })
+
+    if (filterOutNotAcceptedFiles && filterOutNotAcceptedFiles.length > 0) {
+      onFileInput({ filesList: filterOutNotAcceptedFiles })
+    }
+  })
 
   return (
     <Box
@@ -192,7 +222,6 @@ export default function FileInput<FormSchema>(defaultProps: FileInputProps<FormS
         hint={props.hint}
         hintSx={props.hintSx}
       />
-
       {/* Input */}
       <Button
         data-id='FileInput_Button'
@@ -225,7 +254,6 @@ export default function FileInput<FormSchema>(defaultProps: FileInputProps<FormS
           {...(props.inputProps || {})}
         />
       </Button>
-
       {/* Added Files */}
       {Boolean(addedFiles.length) && !props.hidePreviews && (
         <FilesPreviewList
@@ -236,7 +264,6 @@ export default function FileInput<FormSchema>(defaultProps: FileInputProps<FormS
           }}
         />
       )}
-
       {/* Error Message */}
       {showError && (
         <FormFieldError
