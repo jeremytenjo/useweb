@@ -18,13 +18,25 @@ export default {
 }
 
 const Template = (args) => {
-  const onSubmit = (values) => {
-    console.log(values)
+  const onSubmit = ({ formValues }) => {
+    console.log(formValues)
   }
 
   return (
     <Form onSubmit={onSubmit}>
       <TextField<{ title: string; lastName: string }> {...args} name='title' />
+
+      <div>
+        <Button
+          name='sub'
+          type='submit'
+          sx={{
+            mt: 3,
+          }}
+        >
+          Submit
+        </Button>
+      </div>
     </Form>
   )
 }
