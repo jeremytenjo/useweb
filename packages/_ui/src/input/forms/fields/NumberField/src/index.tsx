@@ -56,7 +56,6 @@ export default function NumberField<FormSchema>(
     })
 
     if (inputRef.current) {
-      inputRef.current.value = ''
       inputRef.current.focus()
     }
 
@@ -145,6 +144,7 @@ export default function NumberField<FormSchema>(
         {/* Input */}
         <NumericFormat
           {...(props.inputProps as any)}
+          value={field.value || ''}
           placeholder={props.placeholder}
           getInputRef={(ref: any) => {
             inputRef.current = ref
@@ -152,7 +152,7 @@ export default function NumberField<FormSchema>(
           thousandSeparator
           onValueChange={(v) => {
             field.setValue({
-              value: Number(v.value),
+              value: v.value ? Number(v.value) : '',
             })
           }}
         />
