@@ -47,7 +47,6 @@ export type TextFieldProps<FormSchema> = {
     maxLength: number
     valueLength: number
   }) => ReactElement | string
-  isCurrency?: boolean
 }
 
 /**
@@ -64,14 +63,8 @@ export default function TextField<FormSchema>(defaultProps: TextFieldProps<FormS
   })
 
   const name = useMemo(() => props.name as string, [props.name])
-  const leftIcon = props.isCurrency ? '$' : props.LeftIcon || null
-  const inputType = props.isCurrency
-    ? 'number'
-    : props.type !== 'password'
-    ? props.type
-    : showToggle
-    ? 'text'
-    : 'password'
+  const inputType =
+    props.type !== 'password' ? props.type : showToggle ? 'text' : 'password'
 
   const {
     register,
@@ -89,12 +82,6 @@ export default function TextField<FormSchema>(defaultProps: TextFieldProps<FormS
     ...(props.registerProps?.pattern
       ? {
           ...props.registerProps?.pattern,
-          ...(inputType === 'number'
-            ? {
-                value: /^\d*[.]?\d*$/,
-                message: 'Must be a number.',
-              }
-            : {}),
         }
       : {}),
   })
@@ -145,7 +132,7 @@ export default function TextField<FormSchema>(defaultProps: TextFieldProps<FormS
           borderRadius: '6px',
           transition: '0.2s',
           py: 1,
-          pl: leftIcon ? 0 : 1,
+          pl: props.LeftIcon ? 0 : 1,
           pr: props.RightIcon ? 0 : 1,
           borderWidth: '1px',
           borderStyle: 'solid',
@@ -154,7 +141,7 @@ export default function TextField<FormSchema>(defaultProps: TextFieldProps<FormS
           gridAutoFlow: 'column',
           justifyContent: 'space-between',
           alignItems: 'center',
-          gridTemplateColumns: leftIcon
+          gridTemplateColumns: props.LeftIcon
             ? 'fit-content(100%) 1fr fit-content(100%)'
             : props.RightIcon
             ? '1fr fit-content(100%) fit-content(100%)'
@@ -165,7 +152,7 @@ export default function TextField<FormSchema>(defaultProps: TextFieldProps<FormS
         }}
       >
         {/* Left Icon */}
-        {leftIcon && (
+        {props.LeftIcon && (
           <Box
             data-id={`textfield_leftIcon`}
             sx={{
@@ -175,17 +162,13 @@ export default function TextField<FormSchema>(defaultProps: TextFieldProps<FormS
               mr: '-5px',
               transform: 'translateY(-0.6px)',
 
-              ...(props?.isCurrency && {
-                transform: 'translateY(0)',
-              }),
-
               '& svg': {
                 width: '20px',
                 height: '20px',
               },
             }}
           >
-            {leftIcon}
+            {props.LeftIcon}
           </Box>
         )}
 

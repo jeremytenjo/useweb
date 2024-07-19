@@ -23,6 +23,7 @@ export type NumberFieldProps<FormSchema> = {
   hintSx?: BoxProps['sx']
   innerSx?: BoxProps['sx']
   isRequired?: boolean
+  required?: string
   validate?: CustomFieldProps<FormSchema, any>['validate']
   LeftIcon?: any
   RightIcon?: any
@@ -69,6 +70,7 @@ export default function NumberField<FormSchema>(
       name={props.name}
       isRequired={props.isRequired}
       validate={props.validate}
+      required={props.required}
       header={{
         label: props.label,
         labelSx: props.labelSx,
