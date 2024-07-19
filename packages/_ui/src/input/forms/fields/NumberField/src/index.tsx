@@ -42,7 +42,7 @@ export default function NumberField<FormSchema>(
     NumberFieldProps<FormSchema>
   >({
     defaultProps,
-    componentName: 'TextField',
+    componentName: 'NumberField',
   })
   const inputRef = useRef<HTMLInputElement>()
   const field = useCustomField<any, any>({
