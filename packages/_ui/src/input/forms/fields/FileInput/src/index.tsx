@@ -164,9 +164,7 @@ export default function FileInput<FormSchema>(defaultProps: FileInputProps<FormS
     if (onFileInputProps?.filesList) {
       // push files to files
       if (props?.inputProps?.multiple) {
-        console.log(files)
         files.push(...onFileInputProps?.filesList)
-        console.log(files)
       } else {
         files.push(onFileInputProps?.filesList[0])
       }
