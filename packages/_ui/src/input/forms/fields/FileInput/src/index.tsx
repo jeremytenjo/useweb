@@ -58,6 +58,7 @@ export type FileInputProps<FormSchema> = {
   }
   labelRightIcon?: React.ReactNode
   forcedErrorMessage?: string
+  allowAddOnPaste?: boolean
 }
 
 /** Must be wrapped in a `@useweb/ui/Form` component
@@ -190,19 +191,21 @@ export default function FileInput<FormSchema>(defaultProps: FileInputProps<FormS
   }
 
   useEventListener('paste', (e: ClipboardEvent) => {
-    const files = e.clipboardData?.files
+    if (props.allowAddOnPaste) {
+      const files = e.clipboardData?.files
 
-    const filterOutNotAcceptedFiles = Array.from(files).filter((file) => {
-      if (props.inputProps?.accept) {
-        const type = file.type.split('/')?.[0] || file.type
-        return props.inputProps.accept.includes(type)
-      } else {
-        return true
+      const filterOutNotAcceptedFiles = Array.from(files).filter((file) => {
+        if (props.inputProps?.accept) {
+          const type = file.type.split('/')?.[0] || file.type
+          return props.inputProps.accept.includes(type)
+        } else {
+          return true
+        }
+      })
+
+      if (filterOutNotAcceptedFiles && filterOutNotAcceptedFiles.length > 0) {
+        onFileInput({ filesList: filterOutNotAcceptedFiles })
       }
-    })
-
-    if (filterOutNotAcceptedFiles && filterOutNotAcceptedFiles.length > 0) {
-      onFileInput({ filesList: filterOutNotAcceptedFiles })
     }
   })
 
