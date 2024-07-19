@@ -37,6 +37,7 @@ module.exports = [
   '../../packages/_ui/src/input/forms/fields/DatePicker/stories/DatePicker.stories.tsx',
   '../../packages/_ui/src/input/forms/fields/FileInput/stories/InputFile.stories.tsx',
   '../../packages/_ui/src/input/forms/fields/ImageInput/stories/ImageInput.stories.tsx',
+  '../../packages/_ui/src/input/forms/fields/NumberField/stories/NumberField.stories.tsx',
   '../../packages/_ui/src/input/forms/fields/PhoneInput/stories/PhoneInput.stories.tsx',
   '../../packages/_ui/src/input/forms/fields/Radio/stories/Radio.stories.tsx',
   '../../packages/_ui/src/input/forms/fields/RadioGroup/stories/RadioGroup.stories.tsx',
