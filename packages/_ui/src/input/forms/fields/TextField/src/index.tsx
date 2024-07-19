@@ -35,12 +35,12 @@ export type TextFieldProps<FormSchema> = {
   validate?: RegisterOptions['validate']
   label?: ReactElement | string
   labelWrapperSx?: BoxProps['sx']
+  labelRightIcon?: React.ReactNode
   hint?: ReactElement | string
   hintSx?: BoxProps['sx']
   multiline?: boolean
-  forcedErrorMessage?: string
   hideClearComponent?: boolean
-  labelRightIcon?: React.ReactNode
+  forcedErrorMessage?: string
   rows?: number
   maxLength?: number
   maxLengthLabel?: (props: {
