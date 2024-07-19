@@ -182,8 +182,8 @@ export default function FileInput<FormSchema>(defaultProps: FileInputProps<FormS
     if (props?.inputProps?.multiple) {
       updatedAddedFiles = [...addedFiles, ...updatedAddedFiles]
     } else {
-      const lastFile = updatedAddedFiles[updatedAddedFiles.length - 1]
-      updatedAddedFiles = [lastFile]
+      const newestFile = updatedAddedFiles[updatedAddedFiles.length - 1]
+      updatedAddedFiles = [newestFile]
     }
 
     setAddedFiles(updatedAddedFiles)
