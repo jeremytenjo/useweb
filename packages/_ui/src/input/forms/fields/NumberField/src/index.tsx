@@ -147,7 +147,7 @@ export default function NumberField<FormSchema>(
         <NumericFormat
           {...(props.inputProps as any)}
           value={field.value || ''}
-          placeholder={props.placeholder}
+          placeholder={props.placeholder || props.label || props.name}
           getInputRef={(ref: any) => {
             inputRef.current = ref
           }}
