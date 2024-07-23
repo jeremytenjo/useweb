@@ -46,37 +46,37 @@ const defaultRemoveFunction = ({ key }: RemoveType) => {
  * @example
  * const getLocalTimers = useLocalStorage('timers')
  */
-export default function useLocalStorage<DataSchema>(
-  key: string | undefined,
-  options?: UseLocalStorageOptions<DataSchema>,
-): UseLocalStorageReturn<DataSchema> {
+export default function useLocalStorage<DataSchema>(props: {
+  key: string | undefined
+  options?: UseLocalStorageOptions<DataSchema>
+}): UseLocalStorageReturn<DataSchema> {
   const [updating, setUpdating] = useState<boolean>(false)
   const [error, setError] = useState<boolean>(false)
 
   const fetcher = async () => {
-    if (!key) return null
+    if (!props.key) return null
 
     const getterFunction =
-      options?.localStorageOptions?.getterFunction || defaultGetterFunction
-    const localStorageData = await getterFunction({ key })
+      props?.options?.localStorageOptions?.getterFunction || defaultGetterFunction
+    const localStorageData = await getterFunction({ key: props.key })
     const valueParsed = JSON.parse(localStorageData)
 
     return valueParsed
   }
 
   // https://swr.vercel.app/docs/options
-  const swr = useSWRImmutable(key, fetcher, {
+  const swr = useSWRImmutable(props.key, fetcher, {
     onSuccess: (data) => {
-      options?.onGet && options?.onGet(data)
+      props?.options?.onGet && props?.options?.onGet(data)
     },
     onError: (error) => {
       setError(error)
-      options?.onError && options?.onError(error)
+      props?.options?.onError && props?.options?.onError(error)
     },
   })
 
   const update = async (newData) => {
-    if (!key) return null
+    if (!props.key) return null
 
     setError(false)
     setUpdating(true)
@@ -84,10 +84,10 @@ export default function useLocalStorage<DataSchema>(
     try {
       const valueStringifyed = JSON.stringify(newData)
       const setterFunction =
-        options?.localStorageOptions?.setterFunction || defaultSetterFunction
-      await setterFunction({ key: key, data: valueStringifyed })
+        props?.options?.localStorageOptions?.setterFunction || defaultSetterFunction
+      await setterFunction({ key: props.key, data: valueStringifyed })
       swr.mutate(newData, false)
-      options?.onUpdate && options?.onUpdate(newData)
+      props?.options?.onUpdate && props?.options?.onUpdate(newData)
     } catch (error) {
       setError(error)
     } finally {
@@ -96,11 +96,11 @@ export default function useLocalStorage<DataSchema>(
   }
 
   const remove = async () => {
-    if (!key) return null
+    if (!props.key) return null
 
     const removeFunction =
-      options?.localStorageOptions?.removeFunction || defaultRemoveFunction
-    await removeFunction({ key })
+      props?.options?.localStorageOptions?.removeFunction || defaultRemoveFunction
+    await removeFunction({ key: props.key })
   }
 
   const fetching = !swr.data && !swr.error
