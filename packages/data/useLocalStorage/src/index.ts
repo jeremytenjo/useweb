@@ -11,15 +11,15 @@ export type LocalStorageOptionsTypes = {
   removeFunction?: (options: RemoveType) => void
 }
 
-type UseLocalStorageOptions = {
-  onGet?: (result: any) => void
-  onUpdate?: (result: any) => void
+type UseLocalStorageOptions<DataSchema> = {
+  onGet?: (result: DataSchema) => void
+  onUpdate?: (result: DataSchema) => void
   onError?: (error: any) => void
   localStorageOptions?: LocalStorageOptionsTypes
 }
 
-type UseLocalStorageReturn = {
-  data: any
+type UseLocalStorageReturn<DataSchema> = {
+  data: DataSchema
   error: any
   updating: boolean
   fetching: boolean
@@ -46,10 +46,10 @@ const defaultRemoveFunction = ({ key }: RemoveType) => {
  * @example
  * const getLocalTimers = useLocalStorage('timers')
  */
-export default function useLocalStorage(
+export default function useLocalStorage<DataSchema>(
   key: string | undefined,
-  options?: UseLocalStorageOptions,
-): UseLocalStorageReturn {
+  options?: UseLocalStorageOptions<DataSchema>,
+): UseLocalStorageReturn<DataSchema> {
   const [updating, setUpdating] = useState<boolean>(false)
   const [error, setError] = useState<boolean>(false)
 
