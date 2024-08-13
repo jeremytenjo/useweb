@@ -10,6 +10,7 @@
   "superCodeGenerator.schemaFilePath": "devtools/codeGenerator/superCodeGen.schema.cjs",
   "storyExplorer.storybookConfigDir": "./devtools/storybook",
   "search.exclude": {
-    "packages/_ui/build": true
+    "packages/_ui/build": true,
+    "packages/design/figma/figmaToCode/generatedComponents": true
   }
 }
