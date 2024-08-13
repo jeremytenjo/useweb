@@ -41,9 +41,6 @@ export default async function buildSubPackages({
     }
   }
 
-  console.log(subPackages)
-  process.exit(0)
-
   await compileSubPackages({ subPackagesPaths: subPackages, payload })
   // compile each package output in build folder
   // create build index.d.ts with packages types similar to MUI
