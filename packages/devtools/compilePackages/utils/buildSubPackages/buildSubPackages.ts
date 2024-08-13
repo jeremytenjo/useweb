@@ -10,6 +10,7 @@ type BuildSubPackagesProps = {
   rootPackageName: string
   subPackageNameHook?: (props: { packageName: string }) => string
   filterFn?: (props: { packages: string[] }) => string[]
+  onlyRemoveCompiledPackageOutputBuildFolder?: boolean
 }
 
 export type PayloadProps = {
@@ -20,6 +21,7 @@ export default async function buildSubPackages({
   rootPackageName,
   subPackageNameHook,
   filterFn,
+  onlyRemoveCompiledPackageOutputBuildFolder,
 }: BuildSubPackagesProps) {
   const buildFolder = path.join(process.cwd(), 'build')
   const payload: PayloadProps = { buildFolder, rootPackageName, subPackageNameHook }
@@ -41,7 +43,11 @@ export default async function buildSubPackages({
     }
   }
 
-  await compileSubPackages({ subPackagesPaths: subPackages, payload })
+  await compileSubPackages({
+    subPackagesPaths: subPackages,
+    payload,
+    onlyRemoveCompiledPackageOutputBuildFolder,
+  })
   // compile each package output in build folder
   // create build index.d.ts with packages types similar to MUI
   console.log('')

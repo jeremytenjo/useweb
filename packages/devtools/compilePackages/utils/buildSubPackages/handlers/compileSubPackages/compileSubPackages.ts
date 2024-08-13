@@ -8,6 +8,7 @@ import shell from '../../../../../../node/shell/shell.js'
 export default async function compileSubPackages({
   subPackagesPaths = [],
   payload = {} as PayloadProps,
+  onlyRemoveCompiledPackageOutputBuildFolder = false,
 }) {
   return await Promise.all(
     subPackagesPaths.map(async (subPackage: string) => {
@@ -22,7 +23,11 @@ export default async function compileSubPackages({
       console.log('')
 
       await shell(
-        `node ./node_modules/@useweb/compiler/build --packageDir ${packageDir} --outputPath ${outputPath} --packageJsonPath ${subPackagePackageJsonPath} --dontOutputInBuildFolder --typesOutputDir '/' --indexDtsDirPathFallback ${indexDtsDirPathFallback} --addUseClientDirective`,
+        `node ./node_modules/@useweb/compiler/build --packageDir ${packageDir} --outputPath ${outputPath} --packageJsonPath ${subPackagePackageJsonPath} --dontOutputInBuildFolder --typesOutputDir '/' --indexDtsDirPathFallback ${indexDtsDirPathFallback} --addUseClientDirective ${
+          onlyRemoveCompiledPackageOutputBuildFolder
+            ? '--onlyRemoveCompiledPackageOutputBuildFolder'
+            : ''
+        }`,
       )
 
       console.log('')

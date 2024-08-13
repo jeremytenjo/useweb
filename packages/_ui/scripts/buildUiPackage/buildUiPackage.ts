@@ -48,6 +48,7 @@ export default async function buildUiPackage() {
 
   await buildSubPackages({
     rootPackageName: '@useweb/ui',
+    onlyRemoveCompiledPackageOutputBuildFolder: true,
     filterFn: ({ packages }) => {
       return packages.filter((pkg) => {
         const pkgName = getUiComponentNameFromPath({ filePath: pkg }).name
