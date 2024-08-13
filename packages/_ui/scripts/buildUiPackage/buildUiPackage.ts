@@ -1,21 +1,48 @@
+// https://github.com/enquirer/enquirer
+import enquirer from 'enquirer'
 import gitChangedFiles from 'git-changed-files'
 
 import buildSubPackages from '../../../devtools/compilePackages/utils/buildSubPackages/buildSubPackages.js'
 import getUsewebUiComponents from '../../utils/getUsewebUiComponents/getUsewebUiComponents.js'
 import getUiComponentNameFromPath from '../../utils/getUiComponentNameFromPath/getUiComponentNameFromPath.js'
+import log from '../../../../devtools/utils/log.js'
+
+const { MultiSelect } = enquirer as any
 
 export default async function buildUiPackage() {
   const { unCommittedFiles } = await gitChangedFiles()
 
-  const packagesToUpdate = unCommittedFiles
-    .filter((file) => {
+  let packagesToUpdate: string[] = unCommittedFiles
+    .filter((file: string) => {
       return file.includes('src/')
     })
-    .map((uncommitedFile) => {
-      console.log(getUiComponentNameFromPath({ filePath: uncommitedFile }))
+    .map((uncommitedFile: string) => {
+      return getUiComponentNameFromPath({ filePath: uncommitedFile }).name
     })
 
   const { usewebUiComponents } = await getUsewebUiComponents()
+
+  if (!packagesToUpdate.length) {
+    // ask user to select packages to update
+    const prompt = new MultiSelect({
+      name: 'selectedComponentsToUpdate',
+      message: 'Which Components do you want to build?',
+      choices: usewebUiComponents,
+    })
+
+    const answers = await prompt.run()
+
+    if (!answers.length) return
+
+    packagesToUpdate = answers
+  }
+
+  // validate
+  packagesToUpdate.forEach((packageToUpdate: string) => {
+    if (!usewebUiComponents.includes(packageToUpdate)) {
+      log.error(`${packageToUpdate} not found in packages/ui`)
+    }
+  })
 
   // console.log(usewebUiComponents)
 
