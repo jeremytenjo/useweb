@@ -17,6 +17,7 @@ module.exports = function getCommandLineArgs() {
     { name: 'importRequire', type: Boolean },
     { name: 'debug', type: Boolean },
     { name: 'addUseClientDirective', type: Boolean },
+    { name: 'onlyRemoveCompiledPackageOutputBuildFolder', type: Boolean },
   ]
   const commandLineArgs = require('command-line-args')
   const options = commandLineArgs(optionDefinitions)

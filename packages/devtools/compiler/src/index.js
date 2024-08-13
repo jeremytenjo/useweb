@@ -50,7 +50,11 @@
     }
   }
 
-  await removeBuildFolder()
+  await removeBuildFolder({
+    outputPath: args.outputPath,
+    onlyRemoveCompiledPackageOutputBuildFolder:
+      args.onlyRemoveCompiledPackageOutputBuildFolder,
+  })
 
   await generateTypes({
     outputPath,

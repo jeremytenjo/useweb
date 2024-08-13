@@ -39,7 +39,7 @@
     "react-number-format": "5.4.*"
   },
   "devDependencies": {
-    "@useweb/compiler": "3.3.0",
+    "@useweb/compiler": "3.4.0",
     "react-phone-number-input": "3.3.7",
     "react-verification-code-input": "1.2.9"
   },
