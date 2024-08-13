@@ -59,6 +59,7 @@ export default function Button(defaultProps: ButtonProps) {
       ) : (
         rest.children
       )}
+      hello
     </MuiButton>
   )
 }
