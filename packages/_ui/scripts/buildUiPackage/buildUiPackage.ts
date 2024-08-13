@@ -46,17 +46,14 @@ export default async function buildUiPackage() {
     }
   })
 
-  console.log(packagesToUpdate)
-
-  process.exit(0)
-
   await buildSubPackages({
     rootPackageName: '@useweb/ui',
-    // filterFn: ({ packages }) => {
-    //   return packages.filter((pkg) => {
-    //     return packagesToUpdate.includes(`src/${pkg.split('src/')[1]}src/index.tsx`)
-    //   })
-    // },
+    filterFn: ({ packages }) => {
+      return packages.filter((pkg) => {
+        const pkgName = getUiComponentNameFromPath({ filePath: pkg }).name
+        return packagesToUpdate.includes(pkgName)
+      })
+    },
     subPackageNameHook: ({ packageName }) => {
       let newPackageName = packageName
 
