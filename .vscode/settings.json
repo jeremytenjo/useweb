@@ -8,5 +8,8 @@
   "prettier.configPath": "devtools/prettier/prettierConfig.json",
   "superCodeGenerator.prettierConfigFilePath": "devtools/prettier/prettierConfig.json",
   "superCodeGenerator.schemaFilePath": "devtools/codeGenerator/superCodeGen.schema.cjs",
-  "storyExplorer.storybookConfigDir": "./devtools/storybook"
+  "storyExplorer.storybookConfigDir": "./devtools/storybook",
+  "search.exclude": {
+    "packages/_ui/build": true
+  }
 }
