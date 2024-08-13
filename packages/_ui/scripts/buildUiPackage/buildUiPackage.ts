@@ -38,13 +38,13 @@ export default async function buildUiPackage() {
   }
 
   // validate
+  const { usewebUiComponents: usewebUiComponents2 } = await getUsewebUiComponents()
+
   packagesToUpdate.forEach((packageToUpdate: string) => {
-    if (!usewebUiComponents.includes(packageToUpdate)) {
+    if (!usewebUiComponents2.includes(packageToUpdate)) {
       log.error(`${packageToUpdate} not found in packages/ui`)
     }
   })
-
-  // console.log(usewebUiComponents)
 
   console.log(packagesToUpdate)
 
