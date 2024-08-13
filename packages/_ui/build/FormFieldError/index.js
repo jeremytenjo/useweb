@@ -1,0 +1,2 @@
+'use client'
+import s from"@useweb/ui/Text";import{useComponentUiTheme as t}from"@useweb/ui-theme";import{jsx as i}from"react/jsx-runtime";function m(o){let{props:r,themeStyleOverrides:e}=t({defaultProps:o,componentName:"FormFieldError"});return i(s,{"data-id":r["data-id"]||"FormFieldError",className:`FormFieldError ${r.className||""}`,text:r.errorMessage||"Error",sx:{color:"semantic.error.100",mt:2,fontSize:"13px",...e??{},...r.sx||{}}})}export{m as default};

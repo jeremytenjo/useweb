@@ -1,0 +1,2 @@
+'use client'
+import a from"@mui/material/Box";import y from"@mui/material/Typography";import{jsx as n}from"react/jsx-runtime";function p({text:t,tag:r="p",variant:o="body1",...x}){return n(y,{component:r,variant:o,...x,children:t})}import{jsx as e,jsxs as g}from"react/jsx-runtime";function m({variantNames:t=[]}){let r="The quick brown fox jumps over the lazy dog.";return e(a,{sx:{padding:"10px"},children:t.map(o=>g(a,{sx:{padding:"10px"},children:[e(p,{sx:{marginBottom:"10px",color:"gray.main"},text:o}),e(p,{variant:o,text:r})]},o))})}export{m as default};

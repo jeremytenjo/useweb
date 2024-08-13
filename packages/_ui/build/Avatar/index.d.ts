@@ -1,0 +1,19 @@
+/// <reference types="react" />
+import { type AvatarProps as MuiAvatarProps } from '@mui/material/Avatar';
+import { type ImageProps as NextImageProps } from 'next/image';
+export type AvatarProps = {
+    src: string | undefined;
+    alt: string | undefined;
+    sx?: MuiAvatarProps['sx'];
+    avatarProps?: Partial<MuiAvatarProps>;
+    imgProps?: Partial<NextImageProps>;
+};
+/**
+ * [API](https://mui.com/material-ui/api/avatar/)
+ *
+ * [Demo](https://mui.com/material-ui/react-avatar/)
+ *
+ * @example
+ * <Avatar />
+ */
+export default function Avatar(props: AvatarProps): JSX.Element;

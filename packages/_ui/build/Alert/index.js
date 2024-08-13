@@ -1,0 +1,2 @@
+'use client'
+import a from"@mui/material/Alert";import n from"@mui/material/AlertTitle";import A from"@useweb/ui/Skeleton";import{jsx as r,jsxs as P}from"react/jsx-runtime";function m(t){let{children:o,titleProps:l,skeletonProps:i,...p}=t,{loading:s,...e}=l||{};return P(a,{...p,"data-severity":t.severity,"data-has-title":String(Boolean(t?.title)),children:[t.title&&r(A,{...i||{},loading:s,children:r(n,{...e||{},sx:{fontSize:"16px",fontWeight:"bold",...e?.sx},children:t.title})}),o]})}export{m as default};

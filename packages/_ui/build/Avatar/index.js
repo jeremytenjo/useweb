@@ -1,0 +1,2 @@
+'use client'
+import e from"react";import o from"@mui/material/Avatar";import i from"next/image";import{jsx as s}from"react/jsx-runtime";function n(a){let[r,t]=e.useState(void 0);return e.useEffect(()=>{Boolean(a.src)&&t(a.src)},[a.src]),s(o,{sx:{"& img":{objectFit:"cover"},...a.sx},...a.avatarProps||{},children:r&&s(i,{src:r,alt:`${a.alt} avatar`,fill:!0,...a.imgProps||{},onError:()=>{t(void 0)}})})}export{n as default};

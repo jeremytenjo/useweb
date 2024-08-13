@@ -1,0 +1,2 @@
+'use client'
+import i from"next/image";import n from"@useweb/ui/Box";import m from"@useweb/ui/Skeleton";import{jsx as o}from"react/jsx-runtime";function d(t){let{sx:r={},wrapperSx:s={},skeletonProps:a={},"data-id":p="Image",...e}=t;return o(m,{loading:e.src===void 0||e.src==="",width:e.width,height:e.height,...a,children:o(n,{"data-id":p,sx:{display:"contents",...s,"& img":{...r}},children:t.src!==void 0&&o(i,{...e})})})}export{d as default};

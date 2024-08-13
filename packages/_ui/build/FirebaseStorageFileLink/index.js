@@ -1,0 +1,2 @@
+'use client'
+import i from"@useweb/use-data";import o from"@useweb/ui/Link";import{downloadFile as s}from"@useweb/firebase/useFirebaseStorage";import{Fragment as l,jsx as n}from"react/jsx-runtime";function a(r){let e=i({id:r.path,get:{fetcher:async()=>{let t=await s({path:r.path});return t?.url?[{id:r.path,...t}]:[]},onGet(t){r.onResult&&r.onResult({result:t[0]})},onGetError(t){r.onError&&r.onError(t)}}}).get?.firstItem?.url;return e?n(l,{children:n(o,{href:e,newTab:!0,download:!0,sx:{pointerEvents:"auto",...r.sx},children:r.children})}):r.children}export{a as default};

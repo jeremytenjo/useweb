@@ -1,0 +1,2 @@
+'use client'
+import p from"@useweb/ui/Box";import{useComponentUiTheme as t}from"@useweb/ui-theme";import{jsx as d}from"react/jsx-runtime";function a(r){let{props:o,themeStyleOverrides:e}=t({defaultProps:r,componentName:"Table"});return d(p,{"data-id":o["data-id"]||"Table",sx:{border:"1px solid",borderColor:"gray.300",borderRadius:"6px",display:"grid",...e??{},...o.sx??{}},children:o.children})}export{a as default};
