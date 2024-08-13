@@ -3,7 +3,7 @@ import getUiComponentNameFromPath from '../getUiComponentNameFromPath/getUiCompo
 
 export default async function getUsewebUiComponents() {
   const usewebUiComponents = await glob({
-    pattern: 'src/**/index.tsx',
+    pattern: 'src/**/index.{tsx,ts}',
   }).then((files) => {
     return files.map((file) => {
       return getUiComponentNameFromPath({ filePath: file }).name
