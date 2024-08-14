@@ -10,6 +10,7 @@ import log from '../../../../devtools/utils/log.js'
 const { MultiSelect } = enquirer as any
 
 export default async function buildUiPackage() {
+  // Does not track new files (untracked files)
   const { unCommittedFiles } = await gitChangedFiles()
 
   let packagesToUpdate: string[] = unCommittedFiles
