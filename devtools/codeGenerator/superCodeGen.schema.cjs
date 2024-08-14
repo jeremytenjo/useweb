@@ -63,6 +63,7 @@ const componentPackage = require('./templates/componentPackage.cjs')
 const muiComponentPackage = require('./templates/muiComponent.cjs')
 const functions = require('./templates/function.cjs')
 const functionPackage = require('./templates/functionPackage.cjs')
+const uiComponent = require('./templates/uiComponent.cjs')
 
 module.exports = [
   ...websiteCodeGenTemaplates,
@@ -70,4 +71,5 @@ module.exports = [
   functionPackage.template,
   functions.template,
   muiComponentPackage.template,
+  uiComponent.template,
 ]
