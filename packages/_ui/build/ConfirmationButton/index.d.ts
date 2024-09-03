@@ -29,7 +29,10 @@ export type ConfirmationButtonProps<FetcherReturn = any, FnpayloadSchema = any> 
         cancelText?: string;
         'data-id'?: string;
     };
-    customErrorComponent?: any;
+    customErrorComponent?: React.ComponentType<{
+        error: Error | string;
+        message: string | Error;
+    }>;
 };
 /**
  *
