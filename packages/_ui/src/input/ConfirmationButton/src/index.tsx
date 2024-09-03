@@ -63,9 +63,11 @@ export type ConfirmationButtonProps<FetcherReturn = any, FnpayloadSchema = any> 
       }}
     />
  */
-export default function ConfirmationButton<FetcherReturn = any, FnpayloadSchema = any>(
-  defaultProps: ConfirmationButtonProps<FetcherReturn, FnpayloadSchema>,
-) {
+export default function ConfirmationButton<
+  FetcherReturn = any,
+  FnpayloadSchema = any,
+  ErrorCauseSchema = any,
+>(defaultProps: ConfirmationButtonProps<FetcherReturn, FnpayloadSchema>) {
   const { props, themeStyleOverrides } = useComponentUiTheme<ConfirmationButtonProps>({
     defaultProps,
     componentName: 'ConfirmationButton',
@@ -173,6 +175,7 @@ export default function ConfirmationButton<FetcherReturn = any, FnpayloadSchema 
           <props.customErrorComponent
             error={fn.error}
             message={props.errorMessage || fn.publicErrorMessage || fn.error}
+            errorCause={fn.error?.cause as ErrorCauseSchema}
           />
         )}
       </Dialog>

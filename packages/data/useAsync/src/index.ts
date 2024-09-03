@@ -25,7 +25,11 @@ export type UseAsyncProps<ExecPayload = any, ResultSchema = any> = {
   onLoading?: (props: UseAsyncOnLoadingProps) => any
 }
 
-export type UseAsyncReturn<ExecPayload = any, ResultSchema = any> = {
+export type UseAsyncReturn<
+  ExecPayload = any,
+  ResultSchema = any,
+  ErrorCauseSchema = any,
+> = {
   loading: boolean
   error: Error | string | null
   result: ResultSchema
@@ -33,6 +37,7 @@ export type UseAsyncReturn<ExecPayload = any, ResultSchema = any> = {
     payload?: ExecPayload | undefined,
   ) => Promise<{ result: ResultSchema | undefined; error: Error | undefined } | null>
   publicErrorMessage: string | null
+  errorCause: ErrorCauseSchema
 }
 
 /**
@@ -41,7 +46,7 @@ export type UseAsyncReturn<ExecPayload = any, ResultSchema = any> = {
  * fn
  * })
  */
-export default function useAsync<ExecPayload, ResultSchema>({
+export default function useAsync<ExecPayload, ResultSchema, ErrorCauseSchema = any>({
   fn,
   autoExec,
   defaultData,
@@ -50,10 +55,15 @@ export default function useAsync<ExecPayload, ResultSchema>({
   onResult,
   onError,
   onLoading,
-}: UseAsyncProps<ExecPayload, ResultSchema>): UseAsyncReturn<ExecPayload, ResultSchema> {
+}: UseAsyncProps<ExecPayload, ResultSchema>): UseAsyncReturn<
+  ExecPayload,
+  ResultSchema,
+  ErrorCauseSchema
+> {
   const [result, setResult] = useState<ResultSchema>(defaultData as ResultSchema)
   const [loading, setLoading] = useState(Boolean(autoExec))
   const [error, setError] = useState(null)
+  const [errorCause, setErrorCause] = useState<ErrorCauseSchema>()
   const [publicErrorMessage, setPublicErrorMessage] = useState(null)
 
   const exec = useCallback(
@@ -77,6 +87,7 @@ export default function useAsync<ExecPayload, ResultSchema>({
         return { result: res, error: undefined }
       } catch (error) {
         setError(error)
+        setErrorCause(error?.cause)
 
         if (error?.cause?.publicErrorMessage) {
           setPublicErrorMessage(error?.cause?.publicErrorMessage)
@@ -96,5 +107,5 @@ export default function useAsync<ExecPayload, ResultSchema>({
     if (autoExec) exec()
   }, [exec, autoExec])
 
-  return { loading, error, result, exec, publicErrorMessage }
+  return { loading, error, result, exec, publicErrorMessage, errorCause }
 }
