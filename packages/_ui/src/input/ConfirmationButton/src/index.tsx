@@ -5,7 +5,11 @@ import ErrorMessage from '@useweb/ui/ErrorMessage'
 import useAsync, { type UseAsyncProps } from '@useweb/use-async'
 import { useComponentUiTheme } from '@useweb/ui-theme'
 
-export type ConfirmationButtonProps<FetcherReturn = any, FnpayloadSchema = any> = {
+export type ConfirmationButtonProps<
+  FetcherReturn = any,
+  FnpayloadSchema = any,
+  ErrorCauseSchema = any,
+> = {
   triggerButtonProps: Omit<ButtonProps, 'children'> & {
     label: string | React.ReactNode
     'data-id'?: string
@@ -35,6 +39,7 @@ export type ConfirmationButtonProps<FetcherReturn = any, FnpayloadSchema = any> 
   customErrorComponent?: React.ComponentType<{
     error: Error | string
     message: string | Error
+    errorCause: ErrorCauseSchema
   }>
 }
 
@@ -67,14 +72,16 @@ export default function ConfirmationButton<
   FetcherReturn = any,
   FnpayloadSchema = any,
   ErrorCauseSchema = any,
->(defaultProps: ConfirmationButtonProps<FetcherReturn, FnpayloadSchema>) {
+>(
+  defaultProps: ConfirmationButtonProps<FetcherReturn, FnpayloadSchema, ErrorCauseSchema>,
+) {
   const { props, themeStyleOverrides } = useComponentUiTheme<ConfirmationButtonProps>({
     defaultProps,
     componentName: 'ConfirmationButton',
   })
 
   const [openDialog, setOpenDialog] = useState(false)
-  const fn = useAsync<any, FetcherReturn>({
+  const fn = useAsync<any, FetcherReturn, ErrorCauseSchema>({
     ...props.fn,
     onResult(result) {
       props.onAccept && props.onAccept(result)
@@ -175,7 +182,7 @@ export default function ConfirmationButton<
           <props.customErrorComponent
             error={fn.error}
             message={props.errorMessage || fn.publicErrorMessage || fn.error}
-            errorCause={fn.error?.cause as ErrorCauseSchema}
+            errorCause={fn.errorCause}
           />
         )}
       </Dialog>
