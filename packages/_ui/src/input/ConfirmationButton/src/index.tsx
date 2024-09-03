@@ -170,19 +170,19 @@ export default function ConfirmationButton<
       >
         {props.dialogProps.children || 'Missing message or dialogProps.children'}
 
-        {!props?.customErrorComponent && fn.error ? (
+        {props?.customErrorComponent && fn.error ? (
+          <props.customErrorComponent
+            error={fn.error}
+            message={props.errorMessage || fn.publicErrorMessage || fn.error}
+            errorCause={fn.errorCause}
+          />
+        ) : (
           <ErrorMessage
             sx={{
               mt: 1,
             }}
             error={fn.error}
             message={props.errorMessage || fn.publicErrorMessage || fn.error}
-          />
-        ) : (
-          <props.customErrorComponent
-            error={fn.error}
-            message={props.errorMessage || fn.publicErrorMessage || fn.error}
-            errorCause={fn.errorCause}
           />
         )}
       </Dialog>
