@@ -32,6 +32,7 @@ export type ConfirmationButtonProps<FetcherReturn = any, FnpayloadSchema = any> 
     cancelText?: string
     'data-id'?: string
   }
+  customErrorComponent?: any
 }
 
 /**
@@ -156,13 +157,16 @@ export default function ConfirmationButton<FetcherReturn = any, FnpayloadSchema 
         }
       >
         {props.dialogProps.children || 'Missing message or dialogProps.children'}
-        <ErrorMessage
-          sx={{
-            mt: 1,
-          }}
-          error={fn.error}
-          message={props.errorMessage || fn.publicErrorMessage || fn.error}
-        />
+
+        {props?.customErrorComponent || (
+          <ErrorMessage
+            sx={{
+              mt: 1,
+            }}
+            error={fn.error}
+            message={props.errorMessage || fn.publicErrorMessage || fn.error}
+          />
+        )}
       </Dialog>
     </>
   )
