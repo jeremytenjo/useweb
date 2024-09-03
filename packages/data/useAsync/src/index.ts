@@ -1,5 +1,9 @@
 import { useState, useCallback, useEffect } from 'react'
 
+type ExtendedError<CauseSchema extends object> = Error & {
+  cause: CauseSchema
+}
+
 export type UseAsyncOnResultProps<ResultSchema> = {
   result: ResultSchema
 }
@@ -28,14 +32,15 @@ export type UseAsyncProps<ExecPayload = any, ResultSchema = any> = {
 export type UseAsyncReturn<
   ExecPayload = any,
   ResultSchema = any,
-  ErrorCauseSchema = any,
+  ErrorCauseSchema extends object = any,
 > = {
   loading: boolean
   error: Error | string | null
   result: ResultSchema
-  exec: (
-    payload?: ExecPayload | undefined,
-  ) => Promise<{ result: ResultSchema | undefined; error: Error | undefined } | null>
+  exec: (payload?: ExecPayload | undefined) => Promise<{
+    result: ResultSchema | undefined
+    error: ExtendedError<ErrorCauseSchema> | undefined
+  } | null>
   publicErrorMessage: string | null
   errorCause: ErrorCauseSchema
 }
@@ -46,7 +51,11 @@ export type UseAsyncReturn<
  * fn
  * })
  */
-export default function useAsync<ExecPayload, ResultSchema, ErrorCauseSchema = any>({
+export default function useAsync<
+  ExecPayload,
+  ResultSchema,
+  ErrorCauseSchema extends object = any,
+>({
   fn,
   autoExec,
   defaultData,
