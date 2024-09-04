@@ -72,7 +72,7 @@ export default function useAsync<
   const [result, setResult] = useState<ResultSchema>(defaultData as ResultSchema)
   const [loading, setLoading] = useState(Boolean(autoExec))
   const [error, setError] = useState(null)
-  const [errorCause, setErrorCause] = useState<ErrorCauseSchema>()
+  const [errorCause, setErrorCause] = useState<ErrorCauseSchema | null>(null)
   const [publicErrorMessage, setPublicErrorMessage] = useState(null)
 
   const exec = useCallback(
@@ -89,6 +89,7 @@ export default function useAsync<
         onLoading && onLoading({ loading: true })
         setResult(defaultData as ResultSchema)
         setError(null)
+        setErrorCause(null)
         setPublicErrorMessage(null)
         const res: ResultSchema = await fn(payloadFull)
         setResult(res)
@@ -96,7 +97,7 @@ export default function useAsync<
         return { result: res, error: undefined }
       } catch (error) {
         setError(error)
-        setErrorCause(error?.cause)
+        setErrorCause(error?.cause || null)
 
         if (error?.cause?.publicErrorMessage) {
           setPublicErrorMessage(error?.cause?.publicErrorMessage)
