@@ -36,4 +36,5 @@ export const decorators = [
     )
   },
 ]
-export const tags = ['autodocs', 'autodocs'];
+
+export const tags = isProd ? ['autodocs'] : []
