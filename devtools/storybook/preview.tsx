@@ -5,8 +5,6 @@ import { UiLocalizationProvider } from '../../packages/_ui/src/input/forms/field
 
 import UsewebTheme from './theme/usewebTheme'
 
-const isProd = process.env.NODE_ENV === 'production'
-
 export const parameters = {
   controls: {
     matchers: {
@@ -15,7 +13,6 @@ export const parameters = {
     },
   },
   options: {
-    viewMode: isProd ? 'docs' : undefined,
     storySort: {
       order: ['Introduction', '*'],
     },
@@ -36,5 +33,3 @@ export const decorators = [
     )
   },
 ]
-
-export const tags = isProd ? ['autodocs'] : []
