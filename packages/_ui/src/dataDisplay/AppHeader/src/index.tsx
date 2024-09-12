@@ -1,0 +1,36 @@
+import React from 'react'
+import Box, { type BoxProps } from '@useweb/ui/Box'
+
+import type { AppHeaderDesktopProps } from './components/AppHeaderDesktop/AppHeaderDesktop'
+import AppHeaderDesktop from './components/AppHeaderDesktop/AppHeaderDesktop'
+import type { AppHeaderMobileProps } from './components/AppHeaderMobile/AppHeaderMobile'
+import AppHeaderMobile from './components/AppHeaderMobile/AppHeaderMobile'
+
+export type AppHeaderProps = {
+  mobileHeaderProps: AppHeaderMobileProps
+  desktopHeaderProps: AppHeaderDesktopProps
+  topContent?: React.ReactNode
+  bottomContent?: React.ReactNode
+  sx?: BoxProps['sx']
+}
+
+/**
+ * @example
+ * <AppHeader />
+ */
+export default function AppHeader(props: AppHeaderProps) {
+  return (
+    <Box
+      data-id='AppHeader'
+      component={'header'}
+      sx={{
+        ...((props.sx as any) || {}),
+      }}
+    >
+      {props.topContent || null}
+      <AppHeaderMobile {...props.mobileHeaderProps} />
+      <AppHeaderDesktop {...props.desktopHeaderProps} />
+      {props.bottomContent || null}
+    </Box>
+  )
+}
