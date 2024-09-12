@@ -6,7 +6,7 @@ import Drawer from '@useweb/ui/Drawer'
 import { useAppHeaderStore } from '../..'
 
 export type AppHeaderMobileProps = {
-  barContent: React.ReactNode
+  content: React.ReactNode
   drawerContent: React.ReactNode
   drawerProps?: Partial<DrawerProps>
 }
@@ -43,7 +43,7 @@ export default function AppHeaderMobile(props: AppHeaderMobileProps) {
           position: 'relative',
         }}
       >
-        {props.barContent}
+        {props.content}
       </Box>
 
       <Drawer

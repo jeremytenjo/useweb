@@ -1,7 +1,7 @@
 import React from 'react';
 import type { DrawerProps } from '@useweb/ui/Drawer';
 export type AppHeaderMobileProps = {
-    barContent: React.ReactNode;
+    content: React.ReactNode;
     drawerContent: React.ReactNode;
     drawerProps?: Partial<DrawerProps>;
 };

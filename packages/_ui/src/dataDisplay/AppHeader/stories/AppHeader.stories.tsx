@@ -4,8 +4,7 @@ import { createSvgIcon } from '@mui/material'
 import Box from '@useweb/ui/Box'
 import IconButton from '@useweb/ui/IconButton'
 
-import AppHeader, { type AppHeaderProps } from '../src/index'
-import { useAppHeaderMobileMenuStore } from '../src/components/AppHeaderMobile/AppHeaderMobile'
+import AppHeader, { useAppHeaderStore, type AppHeaderProps } from '../src/index'
 
 const MenuIcon = createSvgIcon(
   <svg viewBox='0 0 18 12' fill='none' xmlns='http://www.w3.org/2000/svg'>
@@ -23,7 +22,7 @@ const BarContent = () => {
       name='BarContent'
       sx={{}}
       onClick={() => {
-        useAppHeaderMobileMenuStore.setState({ openDrawer: true })
+        useAppHeaderStore.setState({ openDrawer: true })
       }}
     >
       <MenuIcon />
@@ -33,7 +32,7 @@ const BarContent = () => {
 
 const defaultArgs: AppHeaderProps = {
   mobileHeaderProps: {
-    barContent: <BarContent />,
+    content: <BarContent />,
     drawerContent: (
       <Box data-id='DrawerContent' sx={{}}>
         drawer
