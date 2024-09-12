@@ -15,11 +15,7 @@ export default function AppHeaderDesktop(props: AppHeaderDesktopProps) {
           lg: 'grid',
         },
         p: '0 20px 0 20px',
-        alignContent: 'start',
         width: '100%',
-        gridAutoFlow: 'row',
-        gridGap: '10px',
-        justifyItems: 'center',
         position: 'relative',
       }}
     >
