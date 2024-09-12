@@ -30,21 +30,7 @@ export default function AppHeaderMobile(props: AppHeaderMobileProps) {
         height: '64px',
       }}
     >
-      <Box
-        data-id='AppHeaderMobileInner'
-        sx={{
-          display: 'grid',
-          gridAutoFlow: 'column',
-          alignItems: 'center',
-          justifyContent: 'space-between',
-          gridTemplateColumns: 'fit-content(100%) fit-content(100%)',
-          gap: '12px',
-          justifyItems: 'center',
-          position: 'relative',
-        }}
-      >
-        {props.content}
-      </Box>
+      {props.content}
 
       <Drawer
         data-id='AppHeaderMobileDrawer'
