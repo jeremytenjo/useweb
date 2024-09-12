@@ -1,10 +1,21 @@
 import React from 'react'
+import create from 'zustand'
 import Box, { type BoxProps } from '@useweb/ui/Box'
 
 import type { AppHeaderDesktopProps } from './components/AppHeaderDesktop/AppHeaderDesktop'
 import AppHeaderDesktop from './components/AppHeaderDesktop/AppHeaderDesktop'
 import type { AppHeaderMobileProps } from './components/AppHeaderMobile/AppHeaderMobile'
 import AppHeaderMobile from './components/AppHeaderMobile/AppHeaderMobile'
+
+type UseAppHeaderStoreProps = {
+  openDrawer: boolean
+  setOpenDrawer: (openDrawer: { value: boolean }) => any
+}
+
+export const useAppHeaderStore = create<UseAppHeaderStoreProps>((set) => ({
+  openDrawer: false,
+  setOpenDrawer: ({ value }) => set(() => ({ openDrawer: value })),
+}))
 
 export type AppHeaderProps = {
   mobileHeaderProps: AppHeaderMobileProps

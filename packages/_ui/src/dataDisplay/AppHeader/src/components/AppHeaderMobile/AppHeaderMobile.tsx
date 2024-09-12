@@ -2,19 +2,8 @@ import React from 'react'
 import Box from '@useweb/ui/Box'
 import type { DrawerProps } from '@useweb/ui/Drawer'
 import Drawer from '@useweb/ui/Drawer'
-import create from 'zustand'
 
-type AppHeaderMobileMenuStoreProps = {
-  openDrawer: boolean
-  setOpenDrawer: (openDrawer: { value: boolean }) => any
-}
-
-export const useAppHeaderMobileMenuStore = create<AppHeaderMobileMenuStoreProps>(
-  (set) => ({
-    openDrawer: false,
-    setOpenDrawer: ({ value }) => set(() => ({ openDrawer: value })),
-  }),
-)
+import { useAppHeaderStore } from '../..'
 
 export type AppHeaderMobileProps = {
   barContent: React.ReactNode
@@ -23,7 +12,7 @@ export type AppHeaderMobileProps = {
 }
 
 export default function AppHeaderMobile(props: AppHeaderMobileProps) {
-  const appHeaderMobileStore = useAppHeaderMobileMenuStore()
+  const appHeaderStore = useAppHeaderStore()
 
   return (
     <Box
@@ -60,8 +49,8 @@ export default function AppHeaderMobile(props: AppHeaderMobileProps) {
       <Drawer
         data-id='AppHeaderMobileDrawer'
         anchor='left'
-        open={appHeaderMobileStore.openDrawer}
-        onClose={() => appHeaderMobileStore.setOpenDrawer({ value: false })}
+        open={appHeaderStore.openDrawer}
+        onClose={() => appHeaderStore.setOpenDrawer({ value: false })}
         sx={{
           '& .MuiPaper-root': {
             width: 'fit-content',
