@@ -23,6 +23,7 @@ export type AppHeaderProps = {
   topContent?: React.ReactNode
   bottomContent?: React.ReactNode
   sx?: BoxProps['sx']
+  className?: string
 }
 
 /**
@@ -34,6 +35,7 @@ export default function AppHeader(props: AppHeaderProps) {
     <Box
       data-id='AppHeader'
       component={'header'}
+      className={props.className}
       sx={{
         ...((props.sx as any) || {}),
       }}

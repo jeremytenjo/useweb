@@ -15,6 +15,7 @@ export type AppHeaderProps = {
     topContent?: React.ReactNode;
     bottomContent?: React.ReactNode;
     sx?: BoxProps['sx'];
+    className?: string;
 };
 /**
  * @example
