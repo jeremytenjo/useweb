@@ -28,6 +28,7 @@ export default function AppHeaderMobile(props: AppHeaderMobileProps) {
           lg: 'none',
         },
         height: '64px',
+        zIndex: 3,
       }}
     >
       {props.content}
