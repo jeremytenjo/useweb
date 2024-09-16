@@ -16,6 +16,7 @@ export type InfiniteListProps<DataSchema> = {
     fetcher: (props: InfiniteListFetcherProps) => Promise<InfiniteListFetcherReturn<DataSchema>>;
     itemComponent: (props: {
         data: DataSchema;
+        index: number;
     }) => any;
     sx?: ButtonProps['sx'];
     listSx?: ButtonProps['sx'];
@@ -29,4 +30,6 @@ export type InfiniteListProps<DataSchema> = {
     emptyMessageProps: EmptyMessageProps;
     useInfiniteListProps?: Partial<UseInfiniteListProps<DataSchema>>;
 };
-export default function InfiniteList<DataSchema>(defaultProps: InfiniteListProps<DataSchema>): JSX.Element;
+export default function InfiniteList<DataSchema extends {
+    id: string | number;
+}>(defaultProps: InfiniteListProps<DataSchema>): JSX.Element;

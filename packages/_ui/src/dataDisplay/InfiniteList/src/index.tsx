@@ -28,7 +28,7 @@ export type InfiniteListProps<DataSchema> = {
   fetcher: (
     props: InfiniteListFetcherProps,
   ) => Promise<InfiniteListFetcherReturn<DataSchema>>
-  itemComponent: (props: { data: DataSchema }) => any
+  itemComponent: (props: { data: DataSchema; index: number }) => any
   sx?: ButtonProps['sx']
   listSx?: ButtonProps['sx']
   loading: boolean
@@ -40,7 +40,7 @@ export type InfiniteListProps<DataSchema> = {
   useInfiniteListProps?: Partial<UseInfiniteListProps<DataSchema>>
 }
 
-export default function InfiniteList<DataSchema>(
+export default function InfiniteList<DataSchema extends { id: string | number }>(
   defaultProps: InfiniteListProps<DataSchema>,
 ) {
   const { props, themeStyleOverrides } = useComponentUiTheme<
@@ -98,8 +98,8 @@ export default function InfiniteList<DataSchema>(
         {!dataList.loading &&
           !showError &&
           !dataList.dataIsEmpty &&
-          dataList.data.map((data, id) => (
-            <li key={id}>{props.itemComponent({ data })}</li>
+          dataList.data.map((data, index) => (
+            <li key={data.id}>{props.itemComponent({ data, index })}</li>
           ))}
 
         {/* Loading */}
