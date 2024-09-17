@@ -1,0 +1,2 @@
+'use client'
+import n from"react";import r from"@useweb/ui/Box";import o from"@useweb/ui/Text";import s from"@useweb/ui/Link";import{jsx as x,jsxs as k}from"react/jsx-runtime";function a(e){return x(r,{"data-id":"TextWithLinks",sx:{...e.sx},children:e.content.map((t,i)=>k(n.Fragment,{children:[t.text&&x(o,{text:t.text.text,tag:"span",sx:{fontWeight:"500",...e.textSx}}),t.link&&x(s,{href:t.link.href,sx:{fontWeight:"600",textDecoration:"underline",color:"primary.main",mx:"4px",...e.linkSx},children:t.link.text})]},i))})}export{a as default};
