@@ -229,9 +229,10 @@ export default function useFirebaseAuth<
   return {
     user,
     getIsSignedIn,
+    signInRes: signIn,
     signIn: signIn.exec,
     isSigningIn,
-    signingInError: signIn.error || authStore.signingInError,
+    signingInError: signIn.publicErrorMessage || signIn.error || authStore.signingInError,
     signOut,
     auth,
     setUser,
