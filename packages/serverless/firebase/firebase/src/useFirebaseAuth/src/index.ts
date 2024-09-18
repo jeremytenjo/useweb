@@ -22,6 +22,8 @@ type StoreTypes = {
   setFetchingFirestoreUser: (newValue: any) => void
   wasUserSignedIn: boolean
   setWasUserSignedIn: (newValue: any) => void
+  signedOutThisSession: boolean
+  setSignedOutThisSession: (newValue: boolean) => void
 }
 
 const useAuthStore = create<StoreTypes>((set) => ({
@@ -40,6 +42,8 @@ const useAuthStore = create<StoreTypes>((set) => ({
     set(() => ({ refetchingFirestoreUser: newValue })),
   wasUserSignedIn: false,
   setWasUserSignedIn: (newValue) => set(() => ({ wasUserSignedIn: newValue })),
+  signedOutThisSession: false,
+  setSignedOutThisSession: (newValue) => set(() => ({ signedOutThisSession: newValue })),
 }))
 
 const wasUserSignedInKey = 'wasUserSignedIn'
@@ -188,6 +192,7 @@ export default function useFirebaseAuth<
 
   const signOut = async () => {
     if (authStore.user) {
+      authStore.setSignedOutThisSession(true)
       authStore.setWasUserSignedIn(false)
       localStorage.setItem(wasUserSignedInKey, 'false')
       authStore.setUser(undefined)
@@ -242,6 +247,7 @@ export default function useFirebaseAuth<
     signUp,
     wasUserSignedIn: authStore.wasUserSignedIn,
     userWasSignedInOrIsSignedIn,
+    signedOutThisSession: authStore.signedOutThisSession,
   }
 }
 
