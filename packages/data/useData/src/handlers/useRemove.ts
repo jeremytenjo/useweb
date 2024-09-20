@@ -6,6 +6,7 @@ import type { HandlerPayloadType } from '..'
 export type RemoverProps<DataSchema, RemoverPayloadProps> = {
   removedItemId: ExecProps<RemoverPayloadProps>['id']
   latestData: DataSchema[]
+  removedItem: DataSchema
   payload?: RemoverPayloadProps
 }
 
@@ -57,20 +58,26 @@ export default function useRemove<DataSchema, RemoverPayloadProps>(
       throw new Error('missing id from remove exec')
     }
     const { latestData } = getLatestData()
+    const removedItem = latestData.find((item) => item[idKey] === removedItemId)
 
     const payload = {
       ...(dynamicPayload || ({} as RemoverPayloadProps)),
       ...(defaultRemoverPayload || ({} as RemoverPayloadProps)),
     }
 
-    await remover({ removedItemId, payload, latestData })
+    await remover({
+      removedItemId,
+      payload,
+      latestData,
+      removedItem,
+    })
 
     const updatedData = arrayDB.remove<DataSchema>(latestData, {
       id: removedItemId,
       idKey,
     })
 
-    const returnData = { removedItemId, latestData: updatedData, payload }
+    const returnData = { removedItemId, latestData: updatedData, payload, removedItem }
 
     return returnData
   }
