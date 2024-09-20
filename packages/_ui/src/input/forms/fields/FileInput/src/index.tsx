@@ -84,7 +84,9 @@ export default function FileInput<FormSchema>(defaultProps: FileInputProps<FormS
   const formContext = useFormContext()
   const name = useMemo(() => props.name as string, [props.name])
   formContext.register(name, {
-    required: props.isRequired ? `${props.label} is required` : props.required,
+    required: props.isRequired
+      ? `${props.title || props.label} is required`
+      : props.required,
     onChange: () =>
       props.onChange && props.onChange({ value: formContext.getValues(name) }),
     ...(props.registerProps || {}),
