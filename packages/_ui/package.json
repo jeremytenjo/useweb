@@ -1,6 +1,6 @@
 {
   "name": "@useweb/ui-builder",
-  "version": "14.6.2",
+  "version": "14.7.0",
   "description": "UI components to speed up app development",
   "main": "index.js",
   "type": "module",
@@ -46,7 +46,6 @@
     "@useweb/compiler": "3.4.0",
     "react-phone-number-input": "3.3.7",
     "react-verification-code-input": "1.2.9",
-    "image-extensions": "1.1.0",
     "is-url": "1.2.4"
   },
   "peerDependenciesMeta": {

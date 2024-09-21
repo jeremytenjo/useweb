@@ -4,7 +4,6 @@ import { ReactEditor, useFocused, useSelected, useSlateStatic } from 'slate-reac
 import type { BaseEditor } from 'slate'
 import { Transforms } from 'slate'
 import isUrl from 'is-url'
-import imageExtensions from 'image-extensions'
 import SvgIcon, { type SvgIconProps } from '@mui/material/SvgIcon'
 import FileInput from '@useweb/ui/FileInput'
 import Image from '@useweb/ui/Image'
@@ -13,6 +12,7 @@ import useData from '@useweb/use-data'
 
 import richTextEditorInsertNode from '../../../utils/richTextEditorInsertNode/richTextEditorInsertNode.js'
 
+import { imageExtensions } from './utils/imageExtensions.js'
 import {
   richTextEditorImageUploadStore,
   getRichTextEditorImageUploadStoreFileByBlobUrl,

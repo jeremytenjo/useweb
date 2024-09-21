@@ -1,7 +1,7 @@
 {
   "name": "@useweb/ui",
   "description": "UI components to speed up app development",
-  "version": "14.6.2",
+  "version": "14.7.0",
   "main": "index.js",
   "types": "index.d.ts",
   "author": "Jeremy Tenjo",
@@ -26,6 +26,9 @@
     "react-hook-form": "^7.41.2",
     "ts-toolbelt": "^9.6.0",
     "react-number-format": "5.4.*",
-    "zustand": "4.*"
+    "zustand": "4.*",
+    "slate": "0.103.0",
+    "slate-history": "0.109.0",
+    "slate-react": "0.110.1"
   }
 }
