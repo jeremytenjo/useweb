@@ -96,7 +96,9 @@
     "zustand": "4.2.0",
     "slate": "0.103.0",
     "slate-history": "0.109.0",
-    "slate-react": "0.110.1"
+    "slate-react": "0.110.1",
+    "image-extensions": "1.1.0",
+    "is-url": "1.2.4"
   },
   "devDependencies": {
     "@chromatic-com/storybook": "1.9.0",
