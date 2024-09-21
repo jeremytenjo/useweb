@@ -1,0 +1,162 @@
+import React from 'react'
+import type { Descendant } from 'slate'
+import { createEditor } from 'slate'
+import { Slate, withReact } from 'slate-react'
+import { withHistory } from 'slate-history'
+import type { BoxProps } from '@useweb/ui/Box'
+import Box from '@useweb/ui/Box'
+import type { CustomFieldProps } from '@useweb/ui/CustomField'
+import CustomField, { useCustomField } from '@useweb/ui/CustomField'
+
+import RichTextEditorEditable from './RichTextEditorEditable/RichTextEditorEditable.js'
+import type { RichTextEditorImageUploadElementCustomPublicProps } from './RichTextEditorEditable/customElements/RichTextEditorImageUpload/RichTextEditorImageUpload.js'
+import {
+  RichTextEditorImageUploadTriggerButton,
+  withImages,
+} from './RichTextEditorEditable/customElements/RichTextEditorImageUpload/RichTextEditorImageUpload.js'
+import { RichTextEditorBoldTriggerButton } from './RichTextEditorEditable/customFormatting/RichTextEditorBold/RichTextEditorBold.js'
+import RichTextEditorViewer from './RichTextEditorViewer/RichTextEditorViewer'
+
+export { RichTextEditorEditable, RichTextEditorViewer }
+
+export type RichTextEditorProps<FormSchema> = Partial<
+  Omit<CustomFieldProps<FormSchema, any>, 'name'>
+> & {
+  name: keyof FormSchema
+  toolbarButtons: {
+    image: RichTextEditorImageUploadElementCustomPublicProps
+  }
+  label?: string
+  sx?: BoxProps['sx']
+  initialValue?: Descendant[]
+  placeholder?: string
+  disabled?: boolean
+}
+
+export default function RichTextEditor<FormSchema>(
+  props: RichTextEditorProps<FormSchema>,
+) {
+  const [editor] = React.useState(() =>
+    withImages(withHistory(withReact(createEditor()))),
+  )
+  const field = useCustomField<any, any>({
+    name: props.name,
+  })
+
+  const isFieldEmpty = (p: { descendants: Descendant[] }) => {
+    const resetP = p.descendants as any
+    const isEmpty = p.descendants.length <= 1 && !resetP?.[0]?.children?.[0]?.text
+
+    return { isEmpty }
+  }
+
+  const initialValue = React.useMemo(() => {
+    const d = props.initialValue || [
+      {
+        type: 'paragraph',
+        children: [{ text: '' }],
+      },
+    ]
+
+    return d
+  }, [props.initialValue])
+
+  React.useEffect(() => {
+    const isEmpty = isFieldEmpty({ descendants: initialValue }).isEmpty
+
+    if (!isEmpty) {
+      field.setValue({
+        value: JSON.stringify(initialValue),
+      })
+    }
+  }, [initialValue])
+
+  return (
+    <Slate
+      editor={editor}
+      initialValue={initialValue}
+      onValueChange={(p) => {
+        const isEmpty = isFieldEmpty({ descendants: p }).isEmpty
+
+        if (isEmpty) {
+          field.setValue({
+            value: '',
+          })
+        } else {
+          field.setValue({
+            value: JSON.stringify(p),
+          })
+        }
+      }}
+    >
+      <CustomField<any, any>
+        data-id='RichTextEditor'
+        name={props.name}
+        header={{
+          label: props.label,
+        }}
+        isRequired={props.isRequired}
+        sx={{
+          ...props.sx,
+
+          '& [role="textbox"]': {
+            p: 1,
+            fontSize: '14px',
+            color: 'neutral.100',
+            outline: 'none !important',
+            minHeight: ['200px !important', '400px !important'],
+
+            ...props?.sx?.['& [role="textbox"]'],
+
+            ...(props.disabled && {
+              pointerEvents: 'none',
+            }),
+
+            '& [data-slate-placeholder="true"]': {
+              top: '8px !important',
+              fontWeight: 'normal !important',
+            },
+          },
+        }}
+      >
+        <Box
+          data-id='RichTextEditorContent'
+          sx={{
+            backgroundColor: 'neutral.300',
+            border: '1px solid',
+            borderColor: 'neutral.300',
+            borderRadius: '14px',
+          }}
+        >
+          <Box
+            data-id='RichTextEditorContentToolbar'
+            sx={{
+              borderBottom: '1px solid',
+              borderColor: 'neutral.250',
+              p: 1,
+              display: 'flex',
+              gap: 1,
+
+              '& [data-toolbarbutton-active="true"]': {
+                backgroundColor: 'neutral.250',
+              },
+              ...(props.disabled && {
+                pointerEvents: 'none',
+              }),
+            }}
+          >
+            <RichTextEditorImageUploadTriggerButton />
+            <RichTextEditorBoldTriggerButton />
+          </Box>
+
+          <RichTextEditorEditable<FormSchema>
+            name={props.name}
+            toolbarButtons={props.toolbarButtons}
+            placeholder={props.placeholder}
+            label={props.label}
+          />
+        </Box>
+      </CustomField>
+    </Slate>
+  )
+}
