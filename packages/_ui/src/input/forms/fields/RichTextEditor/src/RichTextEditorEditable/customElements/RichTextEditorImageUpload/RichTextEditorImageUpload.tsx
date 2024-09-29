@@ -144,6 +144,7 @@ export function RichTextEditorImageUploadElement(props: RichTextEditorImageUploa
       <div contentEditable={false} style={{ position: 'relative' }}>
         <Image
           src={props.renderElementProps.element.url}
+          onClick={() => setOpenDialog(true)}
           alt={`user uploaded image`}
           width={200}
           height={200}
