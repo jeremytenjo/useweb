@@ -9,6 +9,7 @@ import FileInput from '@useweb/ui/FileInput'
 import Image from '@useweb/ui/Image'
 import IconButton from '@useweb/ui/IconButton'
 import useData from '@useweb/use-data'
+import FullscreenImage from '@useweb/ui/FullscreenImage'
 
 import richTextEditorInsertNode from '../../../utils/richTextEditorInsertNode/richTextEditorInsertNode.js'
 
@@ -42,6 +43,7 @@ export type RichTextEditorImageUploadProps = {
 }
 
 export function RichTextEditorImageUploadElement(props: RichTextEditorImageUploadProps) {
+  const [openDialog, setOpenDialog] = React.useState(false)
   const editor = useSlateStatic() as any
   const path = ReactEditor.findPath(editor, props.renderElementProps.element)
   const selected = useSelected()
@@ -132,6 +134,12 @@ export function RichTextEditorImageUploadElement(props: RichTextEditorImageUploa
   return (
     <div {...props.renderElementProps.attributes}>
       {props.renderElementProps.children}
+
+      <FullscreenImage
+        src={props.renderElementProps.element.url}
+        open={openDialog}
+        onClose={() => setOpenDialog(false)}
+      />
 
       <div contentEditable={false} style={{ position: 'relative' }}>
         <Image
