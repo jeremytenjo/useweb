@@ -153,6 +153,7 @@ export function RichTextEditorImageUploadElement(props: RichTextEditorImageUploa
             height: 'auto',
             boxShadow: selected && focused ? '0 0 0 3px #B4D5FF' : 'none',
             borderRadius: '8px',
+            cursor: 'pointer',
           }}
         />
 
