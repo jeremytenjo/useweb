@@ -66,12 +66,12 @@ export default function FullscreenImage(props: FullscreenImageProps) {
         {...props.closeIconProps}
         sx={{
           position: 'fixed',
-          top: '10px',
-          right: '10px',
+          top: '20px',
+          right: '20px',
           cursor: 'pointer',
           zIndex: 1,
-          width: '40px',
-          height: '40px',
+          width: ['30px', '40px'],
+          height: ['30px', '40px'],
 
           '& path': {
             fill: props.closeIconProps?.color || 'white',
