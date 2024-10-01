@@ -4,6 +4,7 @@ import type { BoxProps } from '@useweb/ui/Box'
 import Box from '@useweb/ui/Box'
 import type { ImageProps } from '@useweb/ui/Image'
 import Image from '@useweb/ui/Image'
+import SvgIcon, { type SvgIconProps } from '@mui/material/SvgIcon'
 
 export type FullscreenImageProps = {
   src: string
@@ -11,6 +12,9 @@ export type FullscreenImageProps = {
   onClose: () => void
   sx?: BoxProps['sx']
   imageProps?: Partial<ImageProps>
+  closeIconProps?: SvgIconProps & {
+    color: string
+  }
 }
 
 export default function FullscreenImage(props: FullscreenImageProps) {
@@ -57,6 +61,51 @@ export default function FullscreenImage(props: FullscreenImageProps) {
           {...props.imageProps}
         />
       </Box>
+
+      <FullscreenImageCloseIcon
+        {...props.closeIconProps}
+        sx={{
+          position: 'fixed',
+          top: '10px',
+          right: '10px',
+          cursor: 'pointer',
+          zIndex: 1,
+          width: '40px',
+          height: '40px',
+
+          '& path': {
+            fill: props.closeIconProps?.color || 'white',
+            ...props.closeIconProps?.sx?.['& path'],
+          },
+
+          ...props.closeIconProps?.sx,
+        }}
+        onClick={props.onClose}
+      />
     </Dialog>
+  )
+}
+
+function FullscreenImageCloseIcon(props: SvgIconProps) {
+  return (
+    <SvgIcon
+      {...(props || {})}
+      sx={{
+        width: '15px',
+        height: 'auto',
+        ...(props?.sx || {}),
+      }}
+      data-id='CloseIcon'
+      xmlns='http://www.w3.org/2000/svg'
+      width='20'
+      height='20'
+      fill='none'
+      viewBox='0 0 20 20'
+    >
+      <path
+        fill='#000'
+        d='M3.053 17.193A10 10 0 1 1 16.947 2.807 10 10 0 0 1 3.053 17.193Zm8.47-7.07 2.83-2.83-1.41-1.41-2.82 2.83-2.83-2.83-1.41 1.41 2.83 2.83-2.83 2.83 1.41 1.41 2.83-2.83 2.83 2.83 1.41-1.41-2.83-2.83h-.01Z'
+      />
+    </SvgIcon>
   )
 }
