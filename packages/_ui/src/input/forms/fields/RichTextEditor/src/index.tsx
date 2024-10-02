@@ -72,6 +72,14 @@ export default function RichTextEditor<FormSchema>(
     }
   }, [initialValue])
 
+  React.useEffect(() => {
+    if (field.value === 'reset_RichTextEditor_now') {
+      field.setValue({
+        value: JSON.stringify(initialValue),
+      })
+    }
+  }, [field.value])
+
   return (
     <Slate
       editor={editor}
