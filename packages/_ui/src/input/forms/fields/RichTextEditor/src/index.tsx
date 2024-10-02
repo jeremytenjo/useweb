@@ -96,6 +96,7 @@ export default function RichTextEditor<FormSchema>(
           label: props.label,
         }}
         isRequired={props.isRequired}
+        required={props.required}
         sx={{
           ...props.sx,
 
