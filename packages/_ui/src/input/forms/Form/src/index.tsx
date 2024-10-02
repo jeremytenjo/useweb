@@ -9,7 +9,10 @@ export { useFormContext }
 
 export type FormProps<FormSchema> = {
   children: any
-  onSubmit: (props: { formValues: FormSchema }) => any
+  onSubmit: (props: {
+    formValues: FormSchema
+    formContext: UseFormReturn<FormSchema, any>
+  }) => any
   defaultValues?: PartialRequired<FormSchema>
   sx?: BoxProps['sx']
   resetOnSubmission?: boolean
@@ -46,15 +49,15 @@ export default function Form<FormSchema>(props: FormProps<FormSchema>) {
 }
 
 function FormElement<FormSchema>(props: FormProps<FormSchema>) {
-  const { handleSubmit, register, reset, watch, formState } = useFormContext()
+  const formContext = useFormContext<FormSchema>()
 
   const handleSumbitFn = (formValues) => {
-    props.resetOnSubmission && reset()
-    props.onSubmit({ formValues })
+    props.resetOnSubmission && formContext.reset()
+    props.onSubmit({ formValues, formContext })
   }
 
   useEffect(() => {
-    const subscription = watch((value, { name }) => {
+    const subscription = formContext.watch((value, { name }) => {
       props.onChange &&
         props.onChange({ formValues: value as any, changedValue: name as any })
     })
@@ -62,13 +65,13 @@ function FormElement<FormSchema>(props: FormProps<FormSchema>) {
     return () => {
       subscription.unsubscribe()
     }
-  }, [watch, props.onChange])
+  }, [formContext.watch, props.onChange])
 
   return (
     <Box
       component='form'
       data-id={props['data-id'] || 'Form'}
-      onSubmit={handleSubmit(handleSumbitFn)}
+      onSubmit={formContext.handleSubmit(handleSumbitFn)}
       sx={props.sx}
       className={props.className}
       {...(props.htmlFormElementProps as any)}
@@ -80,7 +83,7 @@ function FormElement<FormSchema>(props: FormProps<FormSchema>) {
                 ...{
                   ...(child?.props || {}),
                   key: 'submit-button',
-                  disabled: child?.props?.disabled || !formState?.isDirty,
+                  disabled: child?.props?.disabled || !formContext.formState?.isDirty,
                 },
               })
             }
@@ -89,7 +92,7 @@ function FormElement<FormSchema>(props: FormProps<FormSchema>) {
               ? React.createElement(child.type, {
                   ...{
                     ...child.props,
-                    register,
+                    register: formContext.register,
                     key: child.props.name,
                   },
                 })

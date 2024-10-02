@@ -8,6 +8,7 @@ export type FormProps<FormSchema> = {
     children: any;
     onSubmit: (props: {
         formValues: FormSchema;
+        formContext: UseFormReturn<FormSchema, any>;
     }) => any;
     defaultValues?: PartialRequired<FormSchema>;
     sx?: BoxProps['sx'];
