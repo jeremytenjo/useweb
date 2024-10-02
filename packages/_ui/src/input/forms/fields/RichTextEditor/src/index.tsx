@@ -1,6 +1,7 @@
 import React from 'react'
 import type { Descendant } from 'slate'
 import { createEditor } from 'slate'
+import type { ReactEditor } from 'slate-react'
 import { Slate, withReact } from 'slate-react'
 import { withHistory } from 'slate-history'
 import type { BoxProps } from '@useweb/ui/Box'
@@ -36,7 +37,7 @@ export type RichTextEditorProps<FormSchema> = Partial<
 export default function RichTextEditor<FormSchema>(
   props: RichTextEditorProps<FormSchema>,
 ) {
-  const [editor] = React.useState(() =>
+  const [editor] = React.useState<ReactEditor>(() =>
     withImages(withHistory(withReact(createEditor()))),
   )
   const field = useCustomField<any, any>({
