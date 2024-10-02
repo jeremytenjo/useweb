@@ -1,6 +1,6 @@
 import React from 'react'
 import type { Descendant } from 'slate'
-import { createEditor } from 'slate'
+import { createEditor, Transforms } from 'slate'
 import type { ReactEditor } from 'slate-react'
 import { Slate, withReact } from 'slate-react'
 import { withHistory } from 'slate-history'
@@ -72,11 +72,29 @@ export default function RichTextEditor<FormSchema>(
     }
   }, [initialValue])
 
+  const resetRichTextEditor = () => {
+    // reset field value
+    field.setValue({
+      value: JSON.stringify(initialValue),
+    })
+
+    // loop delete all
+    editor.children.map(() => {
+      Transforms.delete(editor, { at: [0] })
+    })
+
+    // reset init
+    editor.children = [
+      {
+        type: 'paragraph',
+        children: [{ text: '' }],
+      },
+    ]
+  }
+
   React.useEffect(() => {
     if (field.value === 'reset_RichTextEditor_now') {
-      field.setValue({
-        value: JSON.stringify(initialValue),
-      })
+      resetRichTextEditor()
     }
   }, [field.value])
 
