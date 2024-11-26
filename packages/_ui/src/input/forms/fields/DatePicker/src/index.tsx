@@ -94,6 +94,7 @@ export default function DatePicker<FormSchema>(
 
   // methods
   const handleOnChange = (newValue: DateReturn) => {
+    // return if value is a string, means that the user has not selected a date
     if (typeof newValue === 'string') {
       return
     }
