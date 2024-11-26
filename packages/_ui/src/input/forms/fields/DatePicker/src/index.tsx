@@ -94,7 +94,12 @@ export default function DatePicker<FormSchema>(
 
   // methods
   const handleOnChange = (newValue: DateReturn) => {
+    if (typeof newValue === 'string') {
+      return
+    }
+
     const valueISO = newValue.toISOString()
+
     setValue(name, valueISO, {
       shouldValidate: true,
       shouldDirty: true,
