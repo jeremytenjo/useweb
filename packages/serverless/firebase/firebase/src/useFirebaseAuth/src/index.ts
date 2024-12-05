@@ -5,11 +5,24 @@ import {
   signOut as signOutFromFirebase,
   type Auth as AuthInterface,
 } from 'firebase/auth'
-import { doc, getDoc, getFirestore, setDoc, updateDoc } from 'firebase/firestore'
+import {
+  collection,
+  doc,
+  getDoc,
+  getDocs,
+  getFirestore,
+  limit,
+  query,
+  setDoc,
+  updateDoc,
+  where,
+} from 'firebase/firestore'
 import create from 'zustand'
 import useAsync, { type UseAsyncProps } from '@useweb/use-async'
 import assert from '@useweb/assert'
 import useData, { useDataCache, type UseDataProps } from '@useweb/use-data'
+
+const usersCollectionName = 'users'
 
 type StoreTypes = {
   user: any
@@ -292,7 +305,7 @@ export async function getUserFromFirestore<UserSchema>({
   }
 
   const db = getFirestore()
-  const docRef = doc(db, 'users', id as string)
+  const docRef = doc(db, usersCollectionName, id as string)
   const docSnap = await getDoc(docRef)
 
   if (docSnap.exists()) {
@@ -322,7 +335,7 @@ export async function addUserToFirestore<UserSchema>(
     throw new Error('addUserToFirestore missing id')
   }
 
-  await setDoc(doc(db, 'users', id), props.userData as any)
+  await setDoc(doc(db, usersCollectionName, id), props.userData as any)
 }
 
 // Update auth user firestore data
@@ -348,7 +361,7 @@ export async function updateUserData<UserSchema>(props: UpdateUserDataProps<User
   }
 
   const db = getFirestore()
-  const docRef = doc(db, 'users', user.id) as any
+  const docRef = doc(db, usersCollectionName, user.id) as any
 
   await updateDoc(docRef, props.nestedUpdatedData || (props.updatedData as any))
 
@@ -370,7 +383,7 @@ export function useUsers<
 >(props: UseUserProps<UserSchema> = {}) {
   // hook
   const users = useData<UserSchema>({
-    id: Boolean(props?.id) ? `users/${props?.id}` : undefined,
+    id: Boolean(props?.id) ? `${usersCollectionName}/${props?.id}` : undefined,
     get: {
       fetcher: async () => {
         const user = await getUserFromFirestore<UserSchema>({
@@ -397,7 +410,7 @@ export function useUsers<
     }
 
     dataCache.mutate({
-      id: `users/${user.id}`,
+      id: `${usersCollectionName}/${user.id}`,
       method: 'add',
       data: props.user,
       debug: props.debug,
@@ -410,7 +423,7 @@ export function useUsers<
   }): Promise<UserSchema | undefined> => {
     const cachedUsers: any[] =
       dataCache.getData({
-        id: `users/${props.id}`,
+        id: `${usersCollectionName}/${props.id}`,
       }) || []
 
     if (props.debug) {
@@ -473,7 +486,7 @@ export function useUsers<
   }) => {
     const cachedUsers: any[] =
       dataCache.getDataFromIdFamily({
-        id: 'users',
+        id: usersCollectionName,
       }) || []
 
     const cachedUser = props.getFn({ cachedUsers })
@@ -488,5 +501,31 @@ export function useUsers<
     getUser,
     findUserInCache,
     addUser,
+  }
+}
+
+export async function getIsUsernameTaken<
+  UserSchema extends {
+    displayName: string
+  },
+>(props: { username: string }) {
+  if (!props.username) {
+    throw new Error(`username is undefined`, { cause: {} })
+  }
+
+  const db = getFirestore()
+  const usersRef = collection(db, usersCollectionName)
+  const userQuery = query(
+    usersRef,
+    where('displayName' satisfies keyof UserSchema, '==', props.username),
+    limit(1),
+  )
+  const querySnapshot = await getDocs(userQuery)
+  const usernameTaken = !querySnapshot.empty
+
+  if (usernameTaken) {
+    throw new Error('Username taken, please try a different one.', {
+      cause: { username: props.username },
+    })
   }
 }
