@@ -62,6 +62,7 @@ const muiComponents = [
   'RangeSlider', 
   'RatingInput', 
   'RichTextEditor', 
+  'RouterLinkedSelect', 
   'Select', 
   'SelectPill', 
   'Switch', 
