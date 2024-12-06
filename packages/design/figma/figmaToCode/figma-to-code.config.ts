@@ -1,6 +1,6 @@
 import dotenv from 'dotenv'
 
-import prettierConfig from '../../../../devtools/prettier/prettierConfig.json'
+import prettierConfig from '../../../../devtools/prettier/prettierConfig'
 
 dotenv.config({ path: '.env.local' })
 

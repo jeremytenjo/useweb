@@ -1,4 +1,6 @@
-module.exports = function getReadme() {
+import type { SuperCodeGeneratorFilesSchema } from '@jeremytenjo/super-code-generator'
+
+export default function getReadme(): SuperCodeGeneratorFilesSchema[0] {
   return {
     path: () => 'README.md',
     template: ({ name, helpers: { changeCase } }) => {

@@ -1,10 +1,4 @@
-const shell = require('child_process')
-
-// templates for the `Super Code Generator` vscode plugin
-// https://marketplace.visualstudio.com/items?itemName=tenjojeremy.super-code-generator
-const websiteCodeGenTemaplates = require('@useweb/starter-website-code-gen-templates/superCodeGen.schema.cjs')
-
-// changeCase API https://github.com/blakeembrey/change-case#core
+import shell from 'child_process'
 
 const packageJsonCommon = `
   "version": "0.0.0",
@@ -30,7 +24,7 @@ const onCreate = ({ outputPath }) => {
   shell.exec(`cd ${outputPath} && npm i`)
 }
 
-exports.old = [
+export const old = [
   {
     type: 'React Hook',
     hooks: {
@@ -59,17 +53,16 @@ exports.old = [
   },
 ]
 
-const componentPackage = require('./templates/componentPackage.cjs')
-const muiComponentPackage = require('./templates/muiComponent.cjs')
-const functions = require('./templates/function.cjs')
-const functionPackage = require('./templates/functionPackage.cjs')
-const uiComponent = require('./templates/uiComponent.cjs')
+import muiComponentPackage from './templates/muiComponent.js'
+import uiComponent from './templates/uiComponent.js'
+import componentPackage from './templates/componentPackage'
+import functionPackage from './templates/functionPackage'
+import functions from './templates/function'
 
-module.exports = [
-  ...websiteCodeGenTemaplates,
-  componentPackage.template,
-  functionPackage.template,
-  functions.template,
-  muiComponentPackage.template,
-  uiComponent.template,
+export default [
+  componentPackage,
+  functionPackage,
+  functions,
+  muiComponentPackage,
+  uiComponent,
 ]

@@ -1,29 +1,33 @@
-const shell = require('child_process')
+import shell from 'child_process'
 
-const getPackageJsonCommon = require('../utils/getPackageJsonCommon.cjs')
-const getReadme = require('../utils/getReadme.cjs')
-const getNpmrc = require('../utils/getNpmrc.cjs')
+import type { SuperCodeGeneratorTemplateSchema } from '@jeremytenjo/super-code-generator'
 
-const component = require('./component.cjs')
-const story = require('./story.cjs')
+import getPackageJsonCommon from '../utils/getPackageJsonCommon.js'
+import getReadme from '../utils/getReadme.js'
+import getNpmrc from '../utils/getNpmrc.js'
+
+import component from './component.js'
+import { componentStoryFiles } from './story.js'
 
 const onCreate = ({ outputPath }) => {
   shell.exec(`cd ${outputPath} && npm i`)
 }
 
-const template = {
+const template: SuperCodeGeneratorTemplateSchema = {
   type: 'Component Package',
   hooks: {
     onCreate,
   },
   files: [
     ...component.files,
-    ...story.componentStoryFiles,
+    ...componentStoryFiles,
     {
       path: () => 'package.json',
       template: ({ name, helpers: { changeCase } }) => {
         const packageJsonCommon = getPackageJsonCommon({
           addMuiPeerDeps: true,
+          addFunctionPeerDeps: false,
+          peerDependencies: [],
         })
 
         return `{
@@ -47,6 +51,4 @@ audit=false`
   ],
 }
 
-module.exports = {
-  template,
-}
+export default template

@@ -1,31 +1,3 @@
-// const docsTemplate = () => {
-//   return {
-//     path: ({ name }) => `stories/${name}.docs.tsx`,
-//     template: ({ name, helpers }) => {
-//       return `import React from 'react'
-//       import {
-//         Title,
-//         Description,
-//         Primary,
-//         ArgsTable,
-//         PRIMARY_STORY,
-//       } from '@storybook/addon-docs'
-
-//       // https://storybook.js.org/docs/react/writing-docs/docs-page#remixing-docspage-using-doc-blocks
-//       export default function Docs() {
-//         return (
-//           <>
-//             <Title />
-//             <Description>This is a ${helpers.changeCase.pascalCase(name)}</Description>
-//             <Primary />
-//             <ArgsTable story={PRIMARY_STORY} />
-//           </>
-//         )
-//       }`
-//     },
-//   }
-// }
-
 const getStoryTemplate = ({ name, type = 'component', helpers, folderPath }) => {
   const isFunction = type === 'function'
   const propsName = `${helpers.changeCase.capitalCase(name).split(' ').join('')}Props`
@@ -87,7 +59,4 @@ const componentStory = ({ type }) => {
 const componentStoryFiles = [componentStory({ type: 'component' })]
 const functionStoryFiles = [componentStory({ type: 'function' })]
 
-module.exports = {
-  componentStoryFiles,
-  functionStoryFiles,
-}
+export { componentStoryFiles, functionStoryFiles }

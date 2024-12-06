@@ -1,9 +1,14 @@
-const getPackagejson = require('../utils/getPackageJsonCommon.cjs')
-const getReadme = require('../utils/getReadme.cjs')
+import type {
+  SuperCodeGeneratorTemplateSchema,
+  SuperCodeGeneratorFilesSchema,
+} from '@jeremytenjo/super-code-generator'
 
-const story = require('./story.cjs')
+import getPackagejson from '../utils/getPackageJsonCommon.js'
+import getReadme from '../utils/getReadme.js'
 
-const files = [
+import { componentStoryFiles } from './story.js'
+
+const files: SuperCodeGeneratorFilesSchema = [
   {
     path: () => `src/index.tsx`,
     template: ({ name, helpers }) => {
@@ -33,21 +38,22 @@ const files = [
       const nameLowerCase = helpers.changeCase.lowerCase(name)
       return `{
         "name": "@useweb/${nameLowerCase}",
-        ${getPackagejson({ addMuiPeerDeps: true })}
+        ${getPackagejson({
+          addMuiPeerDeps: true,
+          addFunctionPeerDeps: false,
+          peerDependencies: [],
+        })}
       }
       `
     },
   },
-  ...story.componentStoryFiles,
+  ...componentStoryFiles,
   getReadme(),
 ]
 
-const template = {
+const template: SuperCodeGeneratorTemplateSchema = {
   type: 'Mui Component Package',
   files,
 }
 
-module.exports = {
-  files,
-  template,
-}
+export default template

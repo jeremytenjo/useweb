@@ -1,4 +1,9 @@
-const files = [
+import type {
+  SuperCodeGeneratorTemplateSchema,
+  SuperCodeGeneratorFilesSchema,
+} from '@jeremytenjo/super-code-generator'
+
+const files: SuperCodeGeneratorFilesSchema = [
   {
     path: () => `src/index.tsx`,
     template: ({ name, helpers }) => {
@@ -26,12 +31,9 @@ const files = [
   },
 ]
 
-const template = {
+const template: SuperCodeGeneratorTemplateSchema = {
   type: 'Component',
   files,
 }
 
-module.exports = {
-  files,
-  template,
-}
+export default template

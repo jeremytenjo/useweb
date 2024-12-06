@@ -1,7 +1,7 @@
-const packageJson = require('../../../package.json')
-const compilerPackageJson = require('../../../packages/devtools/compiler/package.json')
+import packageJson from '../../../package.json' assert { type: 'json' }
+import compilerPackageJson from '../../../packages/devtools/compiler/package.json'
 
-module.exports = function getPackageJsonCommon({
+export default function getPackageJsonCommon({
   peerDependencies = [],
   addMuiPeerDeps,
   addFunctionPeerDeps,

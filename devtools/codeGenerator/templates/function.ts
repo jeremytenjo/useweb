@@ -1,5 +1,10 @@
+import type {
+  SuperCodeGeneratorTemplateSchema,
+  SuperCodeGeneratorFilesSchema,
+} from '@jeremytenjo/super-code-generator'
+
 // https://github.com/jeremytenjo/super-code-generator/tree/master#component-type-properties
-const files = [
+const files: SuperCodeGeneratorFilesSchema = [
   {
     path: () => `src/index.ts`,
     template: ({ name, helpers }) => {
@@ -37,12 +42,9 @@ export function use${pascalCase}(props: Use${pascalCase}Props) {
   },
 ]
 
-const template = {
+const template: SuperCodeGeneratorTemplateSchema = {
   type: 'Function with Hook',
   files,
 }
 
-module.exports = {
-  files,
-  template,
-}
+export default template

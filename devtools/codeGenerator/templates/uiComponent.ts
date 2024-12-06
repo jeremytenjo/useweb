@@ -1,6 +1,11 @@
-const story = require('./story.cjs')
+import type {
+  SuperCodeGeneratorTemplateSchema,
+  SuperCodeGeneratorFilesSchema,
+} from '@jeremytenjo/super-code-generator'
 
-const files = [
+import { componentStoryFiles } from './story.js'
+
+const files: SuperCodeGeneratorFilesSchema = [
   // Component
   {
     path: () => {
@@ -44,15 +49,12 @@ export default function ${namePascalCase}(defaultProps: ${namePascalCase}Props) 
   },
 
   // Story
-  ...story.componentStoryFiles,
+  ...componentStoryFiles,
 ]
 
-const template = {
+const template: SuperCodeGeneratorTemplateSchema = {
   type: 'UI Component',
   files,
 }
 
-module.exports = {
-  files,
-  template,
-}
+export default template

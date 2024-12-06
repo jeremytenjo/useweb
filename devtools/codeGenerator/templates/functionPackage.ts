@@ -1,24 +1,26 @@
-const shell = require('child_process')
+import shell from 'child_process'
 
-const getPackageJsonCommon = require('../utils/getPackageJsonCommon.cjs')
-const getReadme = require('../utils/getReadme.cjs')
-const getNpmrc = require('../utils/getNpmrc.cjs')
+import type { SuperCodeGeneratorTemplateSchema } from '@jeremytenjo/super-code-generator'
 
-const method = require('./function.cjs')
-const story = require('./story.cjs')
+import getPackageJsonCommon from '../utils/getPackageJsonCommon.js'
+import getReadme from '../utils/getReadme.js'
+import getNpmrc from '../utils/getNpmrc.js'
+
+import method from './function.js'
+import { functionStoryFiles } from './story.js'
 
 const onCreate = ({ outputPath }) => {
   shell.exec(`cd ${outputPath} && npm i`)
 }
 
-const template = {
+const template: SuperCodeGeneratorTemplateSchema = {
   type: 'Function Package',
   hooks: {
     onCreate,
   },
   files: [
     ...method.files,
-    ...story.functionStoryFiles,
+    ...functionStoryFiles,
     {
       path: () => 'package.json',
       template: ({ name, helpers: { changeCase } }) => {
@@ -38,6 +40,4 @@ const template = {
   ],
 }
 
-module.exports = {
-  template,
-}
+export default template

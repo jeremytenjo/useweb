@@ -1,4 +1,4 @@
-module.exports = function getNpmrc() {
+export default function getNpmrc() {
   return {
     path: () => '.npmrc',
     template: () => {
