@@ -6,7 +6,7 @@ module.exports = {
   framework: {
     name: '@storybook/nextjs',
     options: {
-      builder: {}
+      builder: {},
     },
   },
 
@@ -14,19 +14,23 @@ module.exports = {
   staticDirs: ['./public'],
 
   core: {
-    disableTelemetry: true
+    disableTelemetry: true,
   },
 
   typescript: {
     reactDocgen: 'react-docgen',
   },
 
-  addons: [{
-    name: '@storybook/addon-essentials',
-    options: {
-      actions: false,
+  addons: [
+    {
+      name: '@storybook/addon-essentials',
+      options: {
+        actions: false,
+      },
     },
-  }, '@storybook/addon-links', '@storybook/addon-interactions', '@chromatic-com/storybook'],
+    '@storybook/addon-links',
+    '@storybook/addon-interactions',
+  ],
 
-  docs: {}
+  docs: {},
 }
