@@ -130,7 +130,7 @@ export default function LinkTab(defaultProps: LinkTabProps) {
           : {}),
 
         '&:hover': {
-          bgcolor: 'neutral.300',
+          bgcolor: 'neutral.350',
           color: 'neutral.100',
           ...(props.sx?.['&:hover'] || {}),
         },
