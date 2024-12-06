@@ -1,7 +1,7 @@
 import fs from 'fs-extra'
 import prettier from 'prettier'
 
-import prettierConfig from '../../../devtools/prettier/prettierConfig' assert { type: 'json' }
+import prettierConfig from '../../../devtools/prettier/prettierConfig'
 
 const addTimestamp = (fileContent: string) => {
   const fileContentWithTimestamp = `
