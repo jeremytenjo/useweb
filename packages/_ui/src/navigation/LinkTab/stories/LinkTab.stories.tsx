@@ -4,7 +4,7 @@ import React from 'react'
 import LinkTab, { type LinkTabProps } from '../src/index'
 
 const defaultArgs: LinkTabProps = {
-  name: 'LinkTab',
+  label: 'Home',
 }
 
 export default {
