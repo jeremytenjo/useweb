@@ -340,7 +340,7 @@ export async function addUserToFirestore<UserSchema>(
 
 // Update auth user firestore data
 export type UpdateUserDataProps<UserSchema> = {
-  user: UserSchema
+  uid: string
   updatedData?: Partial<UserSchema>
   nestedUpdatedData?: {
     [key in `${keyof UserSchema & string}.${string}`]: any
@@ -349,19 +349,14 @@ export type UpdateUserDataProps<UserSchema> = {
 }
 
 export async function updateUserData<UserSchema>(props: UpdateUserDataProps<UserSchema>) {
-  assert({ props, requiredProps: ['user'] })
-  const user: any = props.user
-
-  if (!user?.id) {
-    throw new Error("user is missing id, can't update user data")
-  }
+  assert({ props, requiredProps: ['uid'] })
 
   if (!props.updatedData && !props.nestedUpdatedData) {
     throw new Error('missing updatedData or nestedUpdatedData')
   }
 
   const db = getFirestore()
-  const docRef = doc(db, usersCollectionName, user.id) as any
+  const docRef = doc(db, usersCollectionName, props.uid) as any
 
   await updateDoc(docRef, props.nestedUpdatedData || (props.updatedData as any))
 
