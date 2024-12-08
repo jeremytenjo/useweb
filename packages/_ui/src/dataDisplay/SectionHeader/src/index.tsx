@@ -50,6 +50,7 @@ export default function SectionHeader(defaultProps: SectionHeaderProps) {
               text={props.subTitle}
               tag='pre'
               sx={{
+                whiteSpace: 'pre-wrap',
                 fontSize: ['12px', '14px'],
               }}
             />
