@@ -48,10 +48,6 @@ export default function TableRow(defaultProps: TableRowProps) {
         transition: '0.3s',
         pointerEvents: props.loading ? 'none' : 'auto',
 
-        '&:hover': {
-          backgroundColor: props.isHeader ? 'grey.50' : 'gray.25',
-        },
-
         ...(props.isHeader
           ? {
               '& *': {

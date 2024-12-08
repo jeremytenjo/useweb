@@ -179,12 +179,6 @@ export default function ChipSelector<FormSchema>(
             top: 0,
           },
 
-          '&:hover': {
-            '&& fieldset': {
-              borderColor: 'gray.300',
-            },
-          },
-
           '& legend': {
             display: 'none',
           },
@@ -197,7 +191,6 @@ export default function ChipSelector<FormSchema>(
           '& fieldset.MuiOutlinedInput-notchedOutline[aria-hidden="true"]': {
             top: 0,
             borderWidth: '1px !important',
-            borderColor: 'gray.300',
           },
 
           ...themeStyleOverrides,

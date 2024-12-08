@@ -34,7 +34,6 @@ export default function SectionHeader(defaultProps: SectionHeaderProps) {
             sx={{
               fontWeight: '600',
               fontSize: ['16px', '20px'],
-              color: 'gray.900',
               mb: props.subTitle ? '3px' : '0',
             }}
           />
@@ -52,7 +51,6 @@ export default function SectionHeader(defaultProps: SectionHeaderProps) {
               tag='pre'
               sx={{
                 fontSize: ['12px', '14px'],
-                color: 'gray.600',
               }}
             />
           ) : (

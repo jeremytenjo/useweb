@@ -54,7 +54,6 @@ export default function Dialog(props: DialogProps) {
           p: '15px',
           borderWidth: '1px',
           borderStyle: 'solid',
-          borderColor: 'gray.200',
 
           ...(props.resetStyles ? (resetStyles as any) : {}),
           ...(props.wrapperSx || {}),

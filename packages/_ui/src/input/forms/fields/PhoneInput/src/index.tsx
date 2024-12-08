@@ -91,7 +91,6 @@ export default function PhoneInput<FormSchema>(
           gridTemplateColumns: props.disabled ? '8px 1fr' : '40px 1fr',
           borderWidth: '1px',
           borderStyle: 'solid',
-          borderColor: 'gray.300',
           boxShadow: '0px 1px 2px rgba(16, 24, 40, 0.05)',
           borderRadius: '6px',
           backgroundColor: 'neutral.100',

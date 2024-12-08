@@ -22,7 +22,6 @@ export default function Divider(defaultProps: DividerProps) {
     <MuiDivider
       {...props}
       sx={{
-        borderColor: 'gray.200',
         ...(themeStyleOverrides ?? {}),
         ...(props.sx || {}),
       }}

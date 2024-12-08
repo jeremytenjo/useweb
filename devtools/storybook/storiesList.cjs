@@ -17,6 +17,7 @@ module.exports = [
   '../../packages/_ui/src/dataDisplay/List/stories/List.stories.tsx',
   '../../packages/_ui/src/dataDisplay/Pill/stories/Pill.stories.tsx',
   '../../packages/_ui/src/dataDisplay/Rating/stories/Rating.stories.tsx',
+  '../../packages/_ui/src/dataDisplay/RouterLinkedSelect/stories/RouterLinkedSelect.stories.tsx',
   '../../packages/_ui/src/dataDisplay/SectionHeader/stories/SectionHeader.stories.tsx',
   '../../packages/_ui/src/dataDisplay/Skeleton/stories/Skeleton.stories.tsx',
   '../../packages/_ui/src/dataDisplay/Stepper/stories/Stepper.stories.tsx',

@@ -114,7 +114,6 @@ export default function Counter<FormSchema>(defaultProps: CounterProps<FormSchem
           transition: '0.2s',
           borderWidth: '1px',
           borderStyle: 'solid',
-          borderColor: 'gray.300',
           boxShadow: '0px 1px 2px rgba(16, 24, 40, 0.05)',
           gridAutoFlow: 'column',
           justifyContent: 'space-between',
@@ -166,8 +165,6 @@ export default function Counter<FormSchema>(defaultProps: CounterProps<FormSchem
             color: 'neutral.600',
             borderRight: '1px solid',
             borderLeft: '1px solid',
-            borderRightColor: 'gray.300',
-            borderLeftColor: 'gray.300',
           }}
         >
           {value}

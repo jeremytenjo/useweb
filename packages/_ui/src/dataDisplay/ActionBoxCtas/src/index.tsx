@@ -44,7 +44,6 @@ export default function ActionBoxCtas(defaultProps: ActionBoxCtasProps) {
           : 'column',
         borderTopStyle: 'solid',
         borderTopWidth: '1px',
-        borderTopColor: 'gray.200',
         borderBottomLeftRadius: '6px',
         borderBottomRightRadius: '6px',
         alignItems: 'center',

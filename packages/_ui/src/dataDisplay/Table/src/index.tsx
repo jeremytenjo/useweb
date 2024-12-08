@@ -20,7 +20,6 @@ export default function Table(defaultProps: TableProps) {
       data-id={props['data-id'] || 'Table'}
       sx={{
         border: '1px solid',
-        borderColor: 'gray.300',
         borderRadius: '6px',
         display: 'grid',
 

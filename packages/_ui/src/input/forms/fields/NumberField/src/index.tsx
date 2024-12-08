@@ -104,7 +104,6 @@ export default function NumberField<FormSchema>(
           pr: props.RightIcon ? 0 : 1,
           borderWidth: '1px',
           borderStyle: 'solid',
-          borderColor: 'gray.300',
           boxShadow: '0px 1px 2px rgba(16, 24, 40, 0.05)',
           gridAutoFlow: 'column',
           justifyContent: 'space-between',

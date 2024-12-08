@@ -64,7 +64,6 @@ export default function FormFieldHeader(defaultProps: FormFieldHeaderProps) {
           text={props.hint}
           tag='p'
           sx={{
-            color: 'gray.600',
             fontSize: '12px',
             ...(props.hintSx || {}),
           }}
