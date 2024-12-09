@@ -6,8 +6,6 @@ import sleep from '../../../../../utils/misc/sleep/sleep'
 import { ConfirmationButton, type ConfirmationButtonProps } from './component'
 
 const defaultArgs: ConfirmationButtonProps = {
-  message:
-    'Are you sure you want to deactivate your account? All of your data will be permanently removed. This action cannot be undone.',
   acceptButtonProps: {
     acceptText: 'Deactivate',
   },
