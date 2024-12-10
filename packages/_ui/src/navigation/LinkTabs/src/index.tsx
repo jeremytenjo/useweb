@@ -89,7 +89,7 @@ export default function LinkTabs(defaultProps: LinkTabsProps) {
             }}
             defaultValue={() => {
               if (router.pathname) {
-                let defaultV =
+                let selectValue =
                   String(
                     cleanLink({
                       dynamicHref: {
@@ -106,17 +106,22 @@ export default function LinkTabs(defaultProps: LinkTabsProps) {
                     const isDefault = o.isDefaultFn({ router })?.isDefault
 
                     if (isDefault) {
-                      defaultV = o.value
+                      selectValue = o.value
                     }
                   }
                 })
 
-                console.log('defaultV', {
-                  defaultV,
-                  optioins: linkSelectOptions,
-                })
+                const selectValueNotInOptions = !linkSelectOptions.find(
+                  (o) => o.value === selectValue,
+                )
 
-                return defaultV
+                if (selectValueNotInOptions) {
+                  selectValue = linkSelectOptions.find((o) =>
+                    selectValue.includes(o.value),
+                  )?.value
+                }
+
+                return selectValue
               }
 
               return linkSelectOptions[0].value

@@ -73,28 +73,12 @@ export default function RouterLinkedSelect(defaultProps: RouterLinkedSelectProps
 }
 
 const Fields = (props: RouterLinkedSelectProps) => {
-  const router = useRouter()
   const formContext = useFormContext()
   const selectFieldName = 'select'
-
-  console.log({
-    formContext,
-    props,
-  })
 
   useEffect(() => {
     if (props.controlledValue) {
       formContext.setValue(selectFieldName, props.controlledValue)
-    }
-  }, [props.controlledValue])
-
-  useEffect(() => {
-    if (!props.controlledValue) {
-      const pathnameNotInOptions = !props.options.find((o) =>
-        router.pathname.includes(o.value),
-      )
-
-      console.log({ pathnameNotInOptions, options: props.options })
     }
   }, [props.controlledValue])
 
