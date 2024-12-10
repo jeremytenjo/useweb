@@ -111,6 +111,11 @@ export default function LinkTabs(defaultProps: LinkTabsProps) {
                   }
                 })
 
+                console.log('defaultV', {
+                  defaultV,
+                  optioins: linkSelectOptions,
+                })
+
                 return defaultV
               }
 
