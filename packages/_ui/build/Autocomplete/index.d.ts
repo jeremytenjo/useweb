@@ -2,7 +2,9 @@ import React from 'react';
 import { type BoxProps } from '@mui/material/Box';
 import { type AutocompleteProps as MuiAutocompleteProps } from '@mui/material/Autocomplete';
 import { type TextFieldProps } from '@mui/material/TextField';
-export type AutocompleteProps<DataSchema> = {
+export type AutocompleteProps<DataSchema extends {
+    id: any;
+}> = {
     id: string;
     options: DataSchema[];
     hitComponent: React.FC<{
@@ -24,4 +26,6 @@ export type AutocompleteProps<DataSchema> = {
  * @example
  * <Autocomplete name='recipeQuery' />
  */
-export default function Autocomplete<DataSchema>(defaultProps: AutocompleteProps<DataSchema>): JSX.Element;
+export default function Autocomplete<DataSchema extends {
+    id: any;
+}>(defaultProps: AutocompleteProps<DataSchema>): JSX.Element;

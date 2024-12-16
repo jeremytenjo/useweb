@@ -7,7 +7,11 @@ import MuiAutocomplete, {
 } from '@mui/material/Autocomplete'
 import TextField, { type TextFieldProps } from '@mui/material/TextField'
 
-export type AutocompleteProps<DataSchema> = {
+export type AutocompleteProps<
+  DataSchema extends {
+    id: any
+  },
+> = {
   id: string
   options: DataSchema[]
   hitComponent: React.FC<{ hit: DataSchema; onClose: () => any }>
@@ -23,9 +27,11 @@ export type AutocompleteProps<DataSchema> = {
  * @example
  * <Autocomplete name='recipeQuery' />
  */
-export default function Autocomplete<DataSchema>(
-  defaultProps: AutocompleteProps<DataSchema>,
-) {
+export default function Autocomplete<
+  DataSchema extends {
+    id: any
+  },
+>(defaultProps: AutocompleteProps<DataSchema>) {
   const { props, themeStyleOverrides } = useComponentUiTheme<
     AutocompleteProps<DataSchema>
   >({
@@ -57,7 +63,7 @@ export default function Autocomplete<DataSchema>(
         const handleOnclose = () => {
           resetAutocomplete()
         }
-        return <props.hitComponent hit={option} onClose={handleOnclose} />
+        return <props.hitComponent hit={option} key={option.id} onClose={handleOnclose} />
       }}
       renderInput={(params) => (
         <TextField
