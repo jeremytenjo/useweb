@@ -2,20 +2,22 @@ import React from 'react'
 import Box from '@mui/material/Box'
 import objectToArray from '@useweb/object-to-array'
 import flattenObject from '@useweb/flatten-object'
+import type { BoxProps } from '@useweb/ui/Box'
 
 import Swatch from './Swatch/Swatch'
 import * as styles from './styles'
 
 export type PaletteProps = {
   colors: any
+  sx?: BoxProps['sx']
 }
 
-export default function Palette({ colors = {} }: PaletteProps) {
-  const flattenObj = flattenObject(colors)
+export default function Palette(props: PaletteProps) {
+  const flattenObj = flattenObject(props.colors)
   const colorsArray = objectToArray({ object: flattenObj }) || []
 
   return (
-    <Box sx={styles.wrapper}>
+    <Box sx={{ ...styles.wrapper, ...(props.sx as any) }}>
       {colorsArray.map((color) => {
         return (
           <Swatch
