@@ -45,7 +45,10 @@ export default function ErrorMessage(props: ErrorMessageProps) {
       }}
     >
       <Text
-        text={errorMessage.replace(/"/g, '').replace('Error:', '')}
+        text={
+          props?.error?.cause?.overrideErrorMessage ||
+          errorMessage.replace(/"/g, '').replace('Error:', '')
+        }
         sx={{
           color: 'semantic.error.200',
           fontSize: 'inherit',
