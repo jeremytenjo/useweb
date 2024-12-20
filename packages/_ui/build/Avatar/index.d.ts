@@ -7,6 +7,7 @@ export type AvatarProps = {
     sx?: MuiAvatarProps['sx'];
     avatarProps?: Partial<MuiAvatarProps>;
     imgProps?: Partial<NextImageProps>;
+    size?: string;
 };
 /**
  * [API](https://mui.com/material-ui/api/avatar/)

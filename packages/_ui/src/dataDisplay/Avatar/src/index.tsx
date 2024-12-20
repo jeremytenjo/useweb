@@ -8,6 +8,7 @@ export type AvatarProps = {
   sx?: MuiAvatarProps['sx']
   avatarProps?: Partial<MuiAvatarProps>
   imgProps?: Partial<NextImageProps>
+  size?: string
 }
 
 /**
@@ -34,6 +35,7 @@ export default function Avatar(props: AvatarProps) {
           objectFit: 'cover',
         },
         ...props.sx,
+        ...(props.size && { width: props.size, height: props.size }),
       }}
       {...(props.avatarProps || {})}
     >
