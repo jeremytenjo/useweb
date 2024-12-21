@@ -120,6 +120,7 @@ export default function RichTextEditor<FormSchema>(
         data-id='RichTextEditor'
         name={props.name}
         header={{
+          ...props.header,
           label: props.label,
         }}
         isRequired={props.isRequired}
