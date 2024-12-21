@@ -143,6 +143,7 @@ export default function RichTextEditor<FormSchema>(
             '& [data-slate-placeholder="true"]': {
               top: '8px !important',
               fontWeight: 'normal !important',
+              opacity: '1 !important',
             },
           },
         }}
