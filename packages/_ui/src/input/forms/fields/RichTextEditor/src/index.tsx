@@ -144,6 +144,7 @@ export default function RichTextEditor<FormSchema>(
               top: '8px !important',
               fontWeight: 'normal !important',
               opacity: '1 !important',
+              color: '#bcbcbc',
             },
           },
         }}
