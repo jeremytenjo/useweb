@@ -54,14 +54,16 @@ export default function Stepper(defaultProps: StepperProps) {
           optional?: React.ReactNode
         } = {}
 
+        const isActive = stepIndex === props.activeStep
+
         return (
           <Step
             data-id='Stepper'
-            data-active={String(Boolean(stepIndex === props.activeStep))}
+            data-active={String(Boolean(isActive))}
             key={step.id}
             {...stepProps}
             sx={{
-              cursor: step?.onClick ? 'pointer' : 'default',
+              cursor: step?.onClick && !isActive ? 'pointer' : 'default',
               pointerEvents: step?.disabled ? 'none' : 'auto',
               userSelect: 'none',
               ...(props.stepSx || {}),
