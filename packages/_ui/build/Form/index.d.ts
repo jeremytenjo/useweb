@@ -4,6 +4,7 @@ import type { UseFormReturn } from 'react-hook-form';
 import { useFormContext, type FieldValues } from 'react-hook-form';
 import type { PartialRequired } from '@useweb/use-data';
 export { useFormContext, UseFormReturn as FormContextSchema };
+export declare const ignoreFormValueName = "ignoreFormValueName";
 export type FormProps<FormSchema> = {
     children: any;
     onSubmit: (props: {

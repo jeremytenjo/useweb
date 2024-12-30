@@ -7,6 +7,8 @@ import type { PartialRequired } from '@useweb/use-data'
 
 export { useFormContext, UseFormReturn as FormContextSchema }
 
+export const ignoreFormValueName = 'ignoreFormValueName'
+
 export type FormProps<FormSchema> = {
   children: any
   onSubmit: (props: {
@@ -52,6 +54,7 @@ function FormElement<FormSchema>(props: FormProps<FormSchema>) {
   const formContext = useFormContext<FormSchema>()
 
   const handleSumbitFn = (formValues) => {
+    delete formValues[ignoreFormValueName]
     props.resetOnSubmission && formContext.reset()
     props.onSubmit({ formValues, formContext })
   }

@@ -10,6 +10,7 @@ import Image from '@useweb/ui/Image'
 import IconButton from '@useweb/ui/IconButton'
 import useData from '@useweb/use-data'
 import FullscreenImage from '@useweb/ui/FullscreenImage'
+import { ignoreFormValueName } from '@useweb/ui/Form'
 
 import richTextEditorInsertNode from '../../../utils/richTextEditorInsertNode/richTextEditorInsertNode.js'
 
@@ -189,7 +190,7 @@ export const RichTextEditorImageUploadTriggerButton = () => {
 
   return (
     <FileInput<any>
-      name='ignorethisvalue'
+      name={ignoreFormValueName}
       label={<ImageUploadIcon />}
       inputProps={{
         accept: 'image/*',
