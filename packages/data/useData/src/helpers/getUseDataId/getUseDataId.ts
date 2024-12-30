@@ -8,8 +8,8 @@ export type GetUseDataIdProps<DataSchema> = {
   // all props are required by default unless specified in optionalProps
   optionalProps?: (keyof DataSchema)[]
   overrideParamsKey?: keyof DataSchema
-  customParamsFn?: (props: { props: DataSchema }) => {
-    customParams: string | number
+  customParamsFn?: (props: { props: PartialRequired<DataSchema> }) => {
+    customParams: string | number | undefined
   }
 }
 
@@ -21,6 +21,10 @@ export default function getUseDataId<DataSchema>(props: GetUseDataIdProps<DataSc
   // customParamsFn is used to generate a custom id based on the props
   if (props.customParamsFn) {
     const customParams = props.customParamsFn({ props: props.props })
+
+    if (customParams.customParams === undefined) {
+      return { id: undefined }
+    }
 
     return { id: `${props.name}/${customParams.customParams}` }
   }
