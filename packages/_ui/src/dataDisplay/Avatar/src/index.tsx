@@ -1,6 +1,7 @@
 import React from 'react'
 import MuiAvatar, { type AvatarProps as MuiAvatarProps } from '@mui/material/Avatar'
 import Image, { type ImageProps as NextImageProps } from 'next/image'
+import Skeleton from '@useweb/ui/Skeleton'
 
 export type AvatarProps = {
   src: string | undefined
@@ -9,6 +10,7 @@ export type AvatarProps = {
   avatarProps?: Partial<MuiAvatarProps>
   imgProps?: Partial<NextImageProps>
   size?: string
+  loading?: boolean
 }
 
 /**
@@ -27,6 +29,21 @@ export default function Avatar(props: AvatarProps) {
       setSrc(props.src)
     }
   }, [props.src])
+
+  if (props.loading) {
+    return (
+      <Skeleton
+        loading
+        sx={{
+          width: props.size,
+          height: props.size,
+          ...props.sx,
+        }}
+      >
+        Skeleton
+      </Skeleton>
+    )
+  }
 
   return (
     <MuiAvatar
