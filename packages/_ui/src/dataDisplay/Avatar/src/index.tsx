@@ -37,6 +37,8 @@ export default function Avatar(props: AvatarProps) {
         sx={{
           width: props.size,
           height: props.size,
+          display: 'block',
+          borderRadius: '100px',
           ...props.sx,
         }}
       >
