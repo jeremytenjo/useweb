@@ -63,7 +63,7 @@ export default function Stepper(defaultProps: StepperProps) {
             key={step.id}
             {...stepProps}
             sx={{
-              cursor: step?.onClick && !isActive ? 'pointer' : 'default',
+              cursor: step?.onClick ? 'pointer' : 'default',
               pointerEvents: step?.disabled ? 'none' : 'auto',
               userSelect: 'none',
               ...(props.stepSx || {}),
