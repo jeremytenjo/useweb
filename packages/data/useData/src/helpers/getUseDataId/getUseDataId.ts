@@ -8,18 +8,31 @@ export type GetUseDataIdProps<DataSchema> = {
   // all props are required by default unless specified in optionalProps
   optionalProps?: (keyof DataSchema)[]
   overrideParamsKey?: keyof DataSchema
+  customParamsFn?: (props: { props: DataSchema }) => {
+    customParams: string | number
+  }
 }
 
 export default function getUseDataId<DataSchema>(props: GetUseDataIdProps<DataSchema>): {
   id: string | undefined
 } {
   assert<GetUseDataIdProps<DataSchema>>({ props, requiredProps: ['name'] })
+
+  // customParamsFn is used to generate a custom id based on the props
+  if (props.customParamsFn) {
+    const customParams = props.customParamsFn({ props: props.props })
+
+    return { id: `${props.name}/${customParams.customParams}` }
+  }
+
+  // if overrideParamsKey is provided, only use the key provided
   let paramsRaw = props.props
 
   if (props.overrideParamsKey) {
     paramsRaw = props.props[props.overrideParamsKey] as PartialRequired<DataSchema>
   }
 
+  // if optionalProps is provided, check if all optional props are defined
   for (const [key, value] of Object.entries(paramsRaw)) {
     const isKeyValueOptional = props.optionalProps?.includes(key as keyof DataSchema)
 
