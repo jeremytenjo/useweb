@@ -41,6 +41,13 @@ export default function Avatar(props: AvatarProps) {
           borderRadius: '100px',
           ...props.sx,
         }}
+        wrapperSx={{
+          width: props.size,
+          height: props.size,
+          display: 'block',
+          borderRadius: '100px',
+          ...props.sx,
+        }}
       >
         Skeleton
       </Skeleton>
