@@ -71,6 +71,7 @@ export type UseDataReturn<
   remove: RemoveReturn<RemoverPayloadProps>
   mutate: UpdateDateType<DataSchema>
   id: GetReturn<DataSchema, FetcherPayloadProps>['id']
+  firstItem: DataSchema | undefined
 }
 
 export type HandlerPayloadType<
@@ -181,5 +182,6 @@ export default function useData<
     remove,
     create,
     mutate: get.update,
+    firstItem: get?.firstItem,
   }
 }
