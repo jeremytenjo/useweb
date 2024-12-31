@@ -39,6 +39,8 @@ export type TextFieldProps<FormSchema> = {
         maxLength: number;
         valueLength: number;
     }) => ReactElement | string;
+    noPaddingLeftIcon?: boolean;
+    noPaddingRightIcon?: boolean;
 };
 /**
  * @example

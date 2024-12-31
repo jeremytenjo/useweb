@@ -47,6 +47,8 @@ export type TextFieldProps<FormSchema> = {
     maxLength: number
     valueLength: number
   }) => ReactElement | string
+  noPaddingLeftIcon?: boolean
+  noPaddingRightIcon?: boolean
 }
 
 /**
@@ -155,7 +157,7 @@ export default function TextField<FormSchema>(defaultProps: TextFieldProps<FormS
           <Box
             data-id={`textfield_leftIcon`}
             sx={{
-              pl: '9px',
+              pl: props.noPaddingLeftIcon ? '0px' : '9px',
               display: 'grid',
               alignItems: 'center',
               mr: '-5px',
@@ -247,7 +249,7 @@ export default function TextField<FormSchema>(defaultProps: TextFieldProps<FormS
           <Box
             data-id={`textfield_RightIcon`}
             sx={{
-              pr: '9px',
+              pr: props.noPaddingRightIcon ? '0px' : '9px',
               display: 'grid',
               alignItems: 'center',
 
