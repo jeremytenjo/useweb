@@ -46,7 +46,7 @@ export default function ErrorMessage(props: ErrorMessageProps) {
     >
       <Text
         text={
-          props?.error?.cause?.overrideErrorMessage ||
+          props?.error?.cause?.publicErrorMessage ||
           errorMessage.replace(/"/g, '').replace('Error:', '')
         }
         sx={{
