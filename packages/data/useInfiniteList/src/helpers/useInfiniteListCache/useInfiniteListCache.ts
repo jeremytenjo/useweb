@@ -175,5 +175,10 @@ export default function useInfiniteListCache() {
     return allData
   }
 
-  return { mutate, getData, override, getDataFromIdFamily, cache }
+  const revalidate = (p: { id: string }) => {
+    const id = formatKey(p.id)
+    swrMutate(id)
+  }
+
+  return { mutate, getData, override, getDataFromIdFamily, cache, revalidate }
 }
