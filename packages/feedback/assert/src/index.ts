@@ -2,6 +2,7 @@ export type AssertProps<PropsSchema = object> = {
   condition?: any
   props?: PropsSchema
   requiredProps?: (keyof PropsSchema)[]
+  partialRequiredProps?: (keyof PropsSchema)[]
 }
 
 /**
@@ -16,6 +17,25 @@ export default function assert<PropsSchema = object>(props: AssertProps<PropsSch
       props,
       missingProps,
     },
+  }
+
+  if (props.partialRequiredProps) {
+    props.partialRequiredProps.forEach((requiredProp) => {
+      const reqProp = String(requiredProp)
+
+      if (props.props?.[reqProp] === undefined) {
+        missingProps.push(reqProp)
+      }
+    })
+
+    if (missingProps.length === props.partialRequiredProps.length) {
+      throw new Error(
+        `Missing at least one of these props ${props.partialRequiredProps.join(',')}`,
+        throwExtra,
+      )
+    }
+
+    return
   }
 
   if (!props.props && !props.condition) {

@@ -1,6 +1,6 @@
 {
   "name": "@useweb/assert",
-  "version": "2.1.0",
+  "version": "2.2.3",
   "main": "./build/index.js",
   "type": "module",
   "author": "Jeremy Tenjo",
