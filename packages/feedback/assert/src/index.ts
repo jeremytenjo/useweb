@@ -19,6 +19,7 @@ export default function assert<PropsSchema = object>(props: AssertProps<PropsSch
     },
   }
 
+  // Require at least one of the partialRequiredProps
   if (props.partialRequiredProps) {
     props.partialRequiredProps.forEach((requiredProp) => {
       const reqProp = String(requiredProp)
