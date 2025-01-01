@@ -11,12 +11,24 @@ export type GetUseDataIdProps<DataSchema> = {
   customIdFn?: (props: { props: PartialRequired<DataSchema> }) => {
     customId: string | number | undefined
   }
+  useFirstDefinedProperty?: boolean
 }
 
 export default function getUseDataId<DataSchema>(props: GetUseDataIdProps<DataSchema>): {
   id: string | undefined
 } {
   assert<GetUseDataIdProps<DataSchema>>({ props, requiredProps: ['name'] })
+
+  // if useFirstDefinedProperty is provided, only one prop is required to generate the id
+  if (props.useFirstDefinedProperty) {
+    for (const [key, value] of Object.entries(props.props)) {
+      if (value !== undefined) {
+        return { id: `${props.name}/${key}/${value}` }
+      }
+    }
+
+    return { id: undefined }
+  }
 
   // customIdFn is used to generate a custom id based on the props
   if (props.customIdFn) {
