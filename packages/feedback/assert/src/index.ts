@@ -30,7 +30,9 @@ export default function assert<PropsSchema = object>(props: AssertProps<PropsSch
 
     if (missingProps.length === props.partialRequiredProps.length) {
       throw new Error(
-        `Missing at least one of these props ${props.partialRequiredProps.join(',')}`,
+        `Missing at least one of these props ${props.partialRequiredProps.join(
+          ', ',
+        )} - Received ${Object.keys(props.partialRequiredProps).join(', ')}`,
         throwExtra,
       )
     }
