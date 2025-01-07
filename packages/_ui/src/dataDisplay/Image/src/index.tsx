@@ -36,8 +36,21 @@ export default function Image(props: ImageProps) {
         ...skeletonProps?.sx,
 
         '& .react-loading-skeleton': {
-          ...(sx?.width && { width: sx.width }),
-          ...(sx?.height && { height: sx.height }),
+          ...(sx?.width && {
+            width: Array.isArray(sx.width)
+              ? sx?.width(
+                  (w: string) => `${w} ${!w.includes('important') ? '!important' : ''}`,
+                )
+              : sx.width,
+          }),
+
+          ...(sx?.height && {
+            height: Array.isArray(sx.height)
+              ? sx?.height(
+                  (h: string) => `${h} ${!h.includes('important') ? '!important' : ''}`,
+                )
+              : sx.height,
+          }),
         },
       }}
     >
