@@ -28,12 +28,17 @@ export default function Image(props: ImageProps) {
       height={nextImageProps.height}
       {...skeletonProps}
       wrapperSx={{
-        borderRadius: sx?.borderRadius || 0,
+        ...sx,
         ...skeletonProps?.wrapperSx,
       }}
       sx={{
-        borderRadius: sx?.borderRadius || 0,
+        ...sx,
         ...skeletonProps?.sx,
+
+        '& .react-loading-skeleton': {
+          ...(sx?.width && { width: sx.width }),
+          ...(sx?.height && { height: sx.height }),
+        },
       }}
     >
       <Box
