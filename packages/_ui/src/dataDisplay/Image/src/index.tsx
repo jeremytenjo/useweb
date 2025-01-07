@@ -31,6 +31,10 @@ export default function Image(props: ImageProps) {
         borderRadius: sx?.borderRadius || 0,
         ...skeletonProps?.wrapperSx,
       }}
+      sx={{
+        borderRadius: sx?.borderRadius || 0,
+        ...skeletonProps?.sx,
+      }}
     >
       <Box
         data-id={dataId}
