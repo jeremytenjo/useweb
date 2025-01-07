@@ -8,9 +8,10 @@ export type RichTextEditorViewerProps = { value: string | undefined }
 
 export default function RichTextEditorViewer(props: RichTextEditorViewerProps) {
   const [editor] = React.useState(() => withReact(createEditor()))
+  const value = JSON.parse(props.value || '[]')
 
   return (
-    <Slate editor={editor} initialValue={JSON.parse(props.value || '[]')}>
+    <Slate key={value} editor={editor} initialValue={value}>
       <RichTextEditorEditable readOnly />
     </Slate>
   )
