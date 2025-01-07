@@ -14,7 +14,7 @@ export type ImageProps = Omit<NextImageProps, 'src'> & {
 
 export default function Image(props: ImageProps) {
   const {
-    sx = {},
+    sx = {} as any,
     wrapperSx = {},
     skeletonProps = {},
     'data-id': dataId = 'Image',
@@ -27,6 +27,10 @@ export default function Image(props: ImageProps) {
       width={nextImageProps.width}
       height={nextImageProps.height}
       {...skeletonProps}
+      wrapperSx={{
+        borderRadius: sx?.borderRadius || 0,
+        ...skeletonProps?.wrapperSx,
+      }}
     >
       <Box
         data-id={dataId}
@@ -35,7 +39,7 @@ export default function Image(props: ImageProps) {
           ...wrapperSx,
           '& img': {
             ...sx,
-          } as any,
+          },
         }}
       >
         {props.src !== undefined && <NextImage {...(nextImageProps as any)} />}
