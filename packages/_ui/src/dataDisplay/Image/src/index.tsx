@@ -38,16 +38,16 @@ export default function Image(props: ImageProps) {
         '& .react-loading-skeleton': {
           ...(sx?.width && {
             width: Array.isArray(sx.width)
-              ? sx?.width(
-                  (w: string) => `${w} ${!w.includes('important') ? '!important' : ''}`,
+              ? sx?.width.map((w: string) =>
+                  !w ? '' : `${w} ${!w.includes('important') ? '!important' : ''}`,
                 )
               : sx.width,
           }),
 
           ...(sx?.height && {
             height: Array.isArray(sx.height)
-              ? sx?.height(
-                  (h: string) => `${h} ${!h.includes('important') ? '!important' : ''}`,
+              ? sx?.height.map((h: string) =>
+                  !h ? '' : `${h} ${!h.includes('important') ? '!important' : ''}`,
                 )
               : sx.height,
           }),
