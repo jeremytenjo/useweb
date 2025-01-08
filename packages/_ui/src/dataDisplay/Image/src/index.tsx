@@ -41,7 +41,9 @@ export default function Image(props: ImageProps) {
               ? sx?.width.map((w: string) =>
                   !w ? '' : `${w} ${!w.includes('important') ? '!important' : ''}`,
                 )
-              : sx.width,
+              : sx.width.includes('!important')
+              ? sx.width
+              : `${sx.width} !important`,
           }),
 
           ...(sx?.height && {
@@ -49,7 +51,9 @@ export default function Image(props: ImageProps) {
               ? sx?.height.map((h: string) =>
                   !h ? '' : `${h} ${!h.includes('important') ? '!important' : ''}`,
                 )
-              : sx.height,
+              : sx.height.includes('!important')
+              ? sx.height
+              : `${sx.height} !important`,
           }),
         },
       }}
