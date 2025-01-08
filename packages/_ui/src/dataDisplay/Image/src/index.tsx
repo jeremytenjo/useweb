@@ -32,9 +32,9 @@ export default function Image(props: ImageProps) {
         ...skeletonProps?.wrapperSx,
       }}
       sx={{
-        ...(sx?.borderRadius && {
-          borderRadius: sx?.borderRadius,
-        }),
+        ...sx,
+        m: 0,
+        p: 0,
 
         ...skeletonProps?.sx,
 
