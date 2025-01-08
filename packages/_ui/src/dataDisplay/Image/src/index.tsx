@@ -32,7 +32,10 @@ export default function Image(props: ImageProps) {
         ...skeletonProps?.wrapperSx,
       }}
       sx={{
-        ...sx,
+        ...(sx?.borderRadius && {
+          borderRadius: sx?.borderRadius,
+        }),
+
         ...skeletonProps?.sx,
 
         '& .react-loading-skeleton': {
