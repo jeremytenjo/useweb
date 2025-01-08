@@ -1,5 +1,6 @@
 import type { UseAsyncProps, UseAsyncReturn } from '@useweb/use-async'
 import useAsync from '@useweb/use-async'
+import { useEffect } from 'react'
 import useSWRSubscription, { type SWRSubscriptionOptions } from 'swr/subscription'
 
 type DataSchemaRoot = {
@@ -184,6 +185,12 @@ export default function useDataSubscription<
       return res
     },
   })
+
+  useEffect(() => {
+    if (get.error) {
+      props.get?.onGetError?.(get.error)
+    }
+  }, [get.error])
 
   return { get, create, update, remove, id: props.id }
 }
