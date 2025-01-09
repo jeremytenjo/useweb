@@ -56,19 +56,19 @@ export function useFirestoreListener<
 
 export type CreateFirestoreDocProps<DataSchema> = {
   collectionName: string
-  doc: DataSchema
+  data: DataSchema
 }
 
 export async function createFirestoreDoc<DataSchema>(
   props: CreateFirestoreDocProps<DataSchema>,
 ) {
   const newDocRef = firebaseDoc(collection(getFirestore(), props.collectionName))
-  const createdDoc: DataSchema = {
-    ...props.doc,
+  const doc: DataSchema = {
+    ...props.data,
     id: newDocRef.id,
   }
 
-  await setDoc(newDocRef, createdDoc)
+  await setDoc(newDocRef, doc)
 
-  return createdDoc
+  return { doc }
 }
