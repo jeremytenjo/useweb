@@ -6,6 +6,7 @@ import {
   doc as firebaseDoc,
   setDoc,
   getFirestore,
+  updateDoc,
 } from 'firebase/firestore'
 import useDataSubscription from '@useweb/use-data-subscription'
 
@@ -74,4 +75,18 @@ export async function createFirestoreDoc<DataSchema>(
   await setDoc(newDocRef, doc)
 
   return { doc }
+}
+
+export type UpdateFirestoreDocProps<DataSchema> = {
+  collectionName: string
+  id: string
+  data: Partial<Omit<DataSchema, 'id'>>
+}
+
+export async function updateFirestoreDoc<DataSchema>(
+  props: UpdateFirestoreDocProps<DataSchema>,
+) {
+  const docRef = firebaseDoc(getFirestore(), props.collectionName, props.id)
+
+  await updateDoc(docRef, props.data)
 }
