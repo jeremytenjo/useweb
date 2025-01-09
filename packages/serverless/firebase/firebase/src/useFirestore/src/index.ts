@@ -1,6 +1,12 @@
 import type { DocumentReference, DocumentSnapshot } from 'firebase/firestore'
 import { type QueryDocumentSnapshot, type DocumentData } from 'firebase/firestore'
-import { onSnapshot } from 'firebase/firestore'
+import {
+  onSnapshot,
+  collection,
+  doc as firebaseDoc,
+  setDoc,
+  getFirestore,
+} from 'firebase/firestore'
 import useDataSubscription from '@useweb/use-data-subscription'
 
 export type FirestoreDocumentType = QueryDocumentSnapshot<DocumentData>
@@ -46,4 +52,23 @@ export function useFirestoreListener<
   })
 
   return data
+}
+
+export type CreateFirestoreDocProps<DataSchema> = {
+  collectionName: string
+  doc: DataSchema
+}
+
+export async function createFirestoreDoc<DataSchema>(
+  props: CreateFirestoreDocProps<DataSchema>,
+) {
+  const newDocRef = firebaseDoc(collection(getFirestore(), props.collectionName))
+  const createdDoc: DataSchema = {
+    ...props.doc,
+    id: newDocRef.id,
+  }
+
+  await setDoc(newDocRef, createdDoc)
+
+  return createdDoc
 }
