@@ -186,11 +186,14 @@ export const Snackbar = (defaultProps: SnackbarProps) => {
           <Text
             text={props.message}
             className='Snackbar_message'
-            tag='p'
+            tag='pre'
             sx={{
               color: 'neutral.600',
               fontSize: '14px',
               fontWeight: '400',
+              whiteSpace: 'pre-wrap',
+              overflow: 'hidden',
+              textOverflow: 'ellipsis',
             }}
           />
         )}
