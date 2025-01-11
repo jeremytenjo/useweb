@@ -44,6 +44,7 @@ export default function RichTextEditor<FormSchema>(
   const field = useCustomField<any, any>({
     name: props.name,
   })
+  const formDefaultValue = field.formContext.formState.defaultValues?.[props.name]
 
   const isFieldEmpty = (p: { descendants: Descendant[] }) => {
     const resetP = p.descendants as any
@@ -53,15 +54,20 @@ export default function RichTextEditor<FormSchema>(
   }
 
   const initialValue = React.useMemo(() => {
-    const d = props.initialValue || [
-      {
-        type: 'paragraph',
-        children: [{ text: '' }],
-      },
-    ]
+    const formDefaultValueJSON = formDefaultValue
+      ? JSON.parse(formDefaultValue)
+      : undefined
+
+    const d = props.initialValue ||
+      formDefaultValueJSON || [
+        {
+          type: 'paragraph',
+          children: [{ text: '' }],
+        },
+      ]
 
     return d
-  }, [props.initialValue])
+  }, [props.initialValue, formDefaultValue])
 
   React.useEffect(() => {
     const isEmpty = isFieldEmpty({ descendants: initialValue }).isEmpty
