@@ -33,10 +33,12 @@ export default function Skeleton(defaultProps: SkeletonProps) {
         sx={{
           ...(!props?.circle ? { width: '100%' } : {}),
           ...(props.wrapperSx || {}),
+          ...(themeStyleOverrides ?? {}),
+
           '& span': {
             ...(props?.sx || ({} as any)),
+            ...(themeStyleOverrides?.['& span'] ?? {}),
           },
-          ...(themeStyleOverrides ?? {}),
         }}
       >
         <SkeletonRaw {...(props || {})} />
