@@ -4,8 +4,9 @@ import { type DialogProps } from '@useweb/ui/Dialog';
 import { type UseAsyncProps } from '@useweb/use-async';
 export type ConfirmationButtonProps<FetcherReturn = any, FnpayloadSchema = any, ErrorCauseSchema = any> = {
     triggerButtonProps: Omit<ButtonProps, 'children'> & {
-        label: string | React.ReactNode;
+        label?: string | React.ReactNode;
         'data-id'?: string;
+        customComponent?: any;
     };
     dialogProps: Omit<DialogProps, 'open' | 'onClose' | 'children'> & {
         title: string;
@@ -60,4 +61,4 @@ export type ConfirmationButtonProps<FetcherReturn = any, FnpayloadSchema = any, 
       }}
     />
  */
-export default function ConfirmationButton<FetcherReturn = any, FnpayloadSchema = any, ErrorCauseSchema = any>(defaultProps: ConfirmationButtonProps<FetcherReturn, FnpayloadSchema, ErrorCauseSchema>): JSX.Element;
+export default function ConfirmationButton<FetcherReturn = any, FnpayloadSchema = any, ErrorCauseSchema extends object = any>(defaultProps: ConfirmationButtonProps<FetcherReturn, FnpayloadSchema, ErrorCauseSchema>): JSX.Element;

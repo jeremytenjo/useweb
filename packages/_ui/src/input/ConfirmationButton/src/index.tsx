@@ -11,8 +11,9 @@ export type ConfirmationButtonProps<
   ErrorCauseSchema = any,
 > = {
   triggerButtonProps: Omit<ButtonProps, 'children'> & {
-    label: string | React.ReactNode
+    label?: string | React.ReactNode
     'data-id'?: string
+    customComponent?: any
   }
   dialogProps: Omit<DialogProps, 'open' | 'onClose' | 'children'> & {
     title: string
@@ -71,7 +72,7 @@ export type ConfirmationButtonProps<
 export default function ConfirmationButton<
   FetcherReturn = any,
   FnpayloadSchema = any,
-  ErrorCauseSchema = any,
+  ErrorCauseSchema extends object = any,
 >(
   defaultProps: ConfirmationButtonProps<FetcherReturn, FnpayloadSchema, ErrorCauseSchema>,
 ) {
@@ -105,13 +106,24 @@ export default function ConfirmationButton<
 
   return (
     <>
-      <Button
-        variant={triggerButtonVariant}
-        {...props.triggerButtonProps}
-        onClick={openDialogTrigger}
-      >
-        {props.triggerButtonProps.label}
-      </Button>
+      {!props.triggerButtonProps?.customComponent ? (
+        <Button
+          variant={triggerButtonVariant}
+          {...props.triggerButtonProps}
+          onClick={openDialogTrigger}
+        >
+          {props.triggerButtonProps.label}
+        </Button>
+      ) : (
+        <div
+          data-id={
+            props.triggerButtonProps['data-id'] || 'ConfirmationButtonCustomTriggerButton'
+          }
+          onClick={openDialogTrigger}
+        >
+          {props.triggerButtonProps.customComponent}
+        </div>
+      )}
 
       <Dialog
         hideXIcon
