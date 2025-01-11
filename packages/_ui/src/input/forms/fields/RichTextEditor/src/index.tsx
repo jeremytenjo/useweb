@@ -77,6 +77,8 @@ export default function RichTextEditor<FormSchema>(
         value: JSON.stringify(initialValue),
       })
 
+      editor.children = initialValue
+
       // prevent from looping infinitly
       addedIntialValueRef.current = true
     }
