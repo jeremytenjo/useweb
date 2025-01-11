@@ -37,6 +37,7 @@ export type RichTextEditorProps<FormSchema> = Partial<
 export default function RichTextEditor<FormSchema>(
   props: RichTextEditorProps<FormSchema>,
 ) {
+  const addedIntialValueRef = React.useRef(false)
   const [editor] = React.useState<ReactEditor>(() =>
     withImages(withHistory(withReact(createEditor()))),
   )
@@ -65,10 +66,13 @@ export default function RichTextEditor<FormSchema>(
   React.useEffect(() => {
     const isEmpty = isFieldEmpty({ descendants: initialValue }).isEmpty
 
-    if (!isEmpty) {
+    if (!isEmpty && !addedIntialValueRef.current) {
       field.setValue({
         value: JSON.stringify(initialValue),
       })
+
+      // prevent from looping infinitly
+      addedIntialValueRef.current = true
     }
   }, [initialValue])
 
