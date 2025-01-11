@@ -223,7 +223,10 @@ export const RichTextEditorImageUploadTriggerButton = () => {
 
         '& label': {
           p: '0 !important',
+          backgroundColor: 'transparent !important',
           minWidth: '0',
+          border: 'none !important',
+          borderRadius: '100px !important',
           '&:hover': {
             backgroundColor: 'rgba(255, 255, 255, 0.1) !important',
           },
