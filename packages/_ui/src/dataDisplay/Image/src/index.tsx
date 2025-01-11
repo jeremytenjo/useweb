@@ -42,9 +42,17 @@ export default function Image(props: ImageProps) {
           ...(sx?.width && {
             width: Array.isArray(sx.width)
               ? sx?.width.map((w: string) =>
-                  !w ? '' : `${w} ${!w.includes('important') ? '!important' : ''}`,
+                  !w
+                    ? ''
+                    : `${w} ${
+                        typeof w === 'string' && !w.includes('important')
+                          ? '!important'
+                          : ''
+                      }`,
                 )
-              : sx.width.includes('!important')
+              : typeof sx.width === 'number'
+              ? `${sx.width}px !important`
+              : sx.width?.includes('!important')
               ? sx.width
               : `${sx.width} !important`,
           }),
@@ -52,9 +60,17 @@ export default function Image(props: ImageProps) {
           ...(sx?.height && {
             height: Array.isArray(sx.height)
               ? sx?.height.map((h: string) =>
-                  !h ? '' : `${h} ${!h.includes('important') ? '!important' : ''}`,
+                  !h
+                    ? ''
+                    : `${h} ${
+                        typeof h === 'string' && !h.includes('important')
+                          ? '!important'
+                          : ''
+                      }`,
                 )
-              : sx.height.includes('!important')
+              : typeof sx.height === 'number'
+              ? `${sx.height}px !important`
+              : sx.height?.includes('!important')
               ? sx.height
               : `${sx.height} !important`,
           }),
