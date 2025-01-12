@@ -57,6 +57,8 @@ export const isoToUnix = (props: { iso: string }) => {
  *
  * To escape characters, wrap them in square brackets (e.g. [MM]).
  *
+ * @usage https://day.js.org/docs/en/display/format
+ *
  * @example
  * dayjs().format(); // => current date in ISO8601, without fraction seconds e.g. '2020-04-02T08:02:17-05:00'
  * dayjs('2019-01-25').format('[YYYYescape] YYYY-MM-DDTHH:mm:ssZ[Z]'); // 'YYYYescape 2019-01-25T00:00:00-02:00Z'
