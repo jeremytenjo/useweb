@@ -306,11 +306,11 @@ export async function getUserFromFirestore<UserSchema>({
   }
 
   const db = getFirestore()
+  const usersCollection = collection(db, usersCollectionName)
 
   // search by displayName
   if (idIsDisplayName) {
-    const usersRef = collection(db, usersCollectionName)
-    const userQuery = query(usersRef, where('displayName', '==', id), limit(1))
+    const userQuery = query(usersCollection, where('displayName', '==', id), limit(1))
     const querySnapshot = await getDocs(userQuery)
 
     if (querySnapshot.empty) {
@@ -325,20 +325,20 @@ export async function getUserFromFirestore<UserSchema>({
     return firestoreUser
   }
 
-  // search by id
-  const docRef = doc(db, usersCollectionName, id as string)
-  const docSnap = await getDoc(docRef)
+  // search by uid
+  const userQuery = query(usersCollection, where('id', '==', id), limit(1))
+  const querySnapshot = await getDocs(userQuery)
 
-  if (docSnap.exists()) {
-    const firestoreUser: UserSchema = docSnap.data() as UserSchema
-    return firestoreUser
-  } else {
+  if (querySnapshot.empty) {
     if (!supressError) {
       throw new Error(errorMessage)
     } else {
       return false
     }
   }
+
+  const firestoreUser = querySnapshot.docs[0].data() as UserSchema
+  return firestoreUser
 }
 
 // addUserToFirestore
