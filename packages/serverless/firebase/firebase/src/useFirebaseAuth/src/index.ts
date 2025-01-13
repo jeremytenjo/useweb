@@ -8,7 +8,6 @@ import {
 import {
   collection,
   doc,
-  getDoc,
   getDocs,
   getFirestore,
   limit,
@@ -310,6 +309,13 @@ export async function getUserFromFirestore<UserSchema>({
 
   // search by displayName
   if (idIsDisplayName) {
+    if (cachedUsers) {
+      const cachedUser = cachedUsers.find((user: any) => user?.displayName === id)
+      if (cachedUser) {
+        return cachedUser
+      }
+    }
+
     const userQuery = query(usersCollection, where('displayName', '==', id), limit(1))
     const querySnapshot = await getDocs(userQuery)
 
@@ -326,6 +332,13 @@ export async function getUserFromFirestore<UserSchema>({
   }
 
   // search by uid
+  if (cachedUsers) {
+    const cachedUser = cachedUsers.find((user: any) => user?.id === id)
+    if (cachedUser) {
+      return cachedUser
+    }
+  }
+
   const userQuery = query(usersCollection, where('id', '==', id), limit(1))
   const querySnapshot = await getDocs(userQuery)
 
