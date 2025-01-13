@@ -8,6 +8,7 @@ import {
 import {
   collection,
   doc,
+  getDoc,
   getDocs,
   getFirestore,
   limit,
@@ -288,17 +289,19 @@ export async function refetchFirestoreUser<UserSchema>() {
   }
 }
 
-export async function getUserFromFirestore<UserSchema>({
-  id,
-  supressError = false,
-  errorMessage = 'User was not found in users collection',
-  cachedUsers = undefined as UserSchema[] | undefined,
-  idIsDisplayName = false,
+export async function getUserFromFirestore<UserSchema>(props: {
+  id: string
+  supressError?: boolean
+  errorMessage?: string
+  cachedUsers?: UserSchema[] | undefined
+  idIsDisplayName?: boolean
 }) {
-  if (!id) throw new Error('Missing id')
+  const errorMessage = props.errorMessage || `Couldn't find user with id ${props.id}`
 
-  if (cachedUsers) {
-    const cachedUser = cachedUsers.find((user: any) => user?.id === id)
+  if (!props.id) throw new Error('Missing id')
+
+  if (props.cachedUsers) {
+    const cachedUser = props.cachedUsers.find((user: any) => user?.id === props.id)
     if (cachedUser) {
       return cachedUser
     }
@@ -308,19 +311,25 @@ export async function getUserFromFirestore<UserSchema>({
   const usersCollection = collection(db, usersCollectionName)
 
   // search by displayName
-  if (idIsDisplayName) {
-    if (cachedUsers) {
-      const cachedUser = cachedUsers.find((user: any) => user?.displayName === id)
+  if (props.idIsDisplayName) {
+    if (props.cachedUsers) {
+      const cachedUser = props.cachedUsers.find(
+        (user: any) => user?.displayName === props.id,
+      )
       if (cachedUser) {
         return cachedUser
       }
     }
 
-    const userQuery = query(usersCollection, where('displayName', '==', id), limit(1))
+    const userQuery = query(
+      usersCollection,
+      where('displayName', '==', props.id),
+      limit(1),
+    )
     const querySnapshot = await getDocs(userQuery)
 
     if (querySnapshot.empty) {
-      if (!supressError) {
+      if (!props.supressError) {
         throw new Error(errorMessage)
       } else {
         return false
@@ -332,26 +341,21 @@ export async function getUserFromFirestore<UserSchema>({
   }
 
   // search by uid
-  if (cachedUsers) {
-    const cachedUser = cachedUsers.find((user: any) => user?.id === id)
+  if (props.cachedUsers) {
+    const cachedUser = props.cachedUsers.find((user: any) => user?.id === props.id)
     if (cachedUser) {
       return cachedUser
     }
   }
 
-  const userQuery = query(usersCollection, where('id', '==', id), limit(1))
-  const querySnapshot = await getDocs(userQuery)
+  const docRef = doc(db, usersCollectionName, props.id)
+  const docSnap = await getDoc(docRef)
 
-  if (querySnapshot.empty) {
-    if (!supressError) {
-      throw new Error(errorMessage)
-    } else {
-      return false
-    }
+  if (docSnap.exists()) {
+    return docSnap.data() as UserSchema
+  } else {
+    throw new Error(errorMessage)
   }
-
-  const firestoreUser = querySnapshot.docs[0].data() as UserSchema
-  return firestoreUser
 }
 
 // addUserToFirestore
