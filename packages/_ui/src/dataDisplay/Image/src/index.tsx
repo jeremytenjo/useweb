@@ -91,6 +91,9 @@ export default function Image(props: ImageProps) {
           display: 'contents',
           ...wrapperSx,
           '& img': {
+            ...(circle && {
+              borderRadius: '50% !important',
+            }),
             ...sx,
           },
         }}
