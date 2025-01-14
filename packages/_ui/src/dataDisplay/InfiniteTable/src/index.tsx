@@ -82,7 +82,7 @@ export default function InfiniteTable<DataSchema, FetcherPayloadProps, CursorPro
     >
       {/* Table */}
       <Box
-        data-id='Table'
+        data-id='InfiniteTableList'
         sx={{
           display: 'grid',
           overflowX: 'auto',
@@ -131,7 +131,7 @@ export default function InfiniteTable<DataSchema, FetcherPayloadProps, CursorPro
       {/* Empty */}
       {showEmpty && (
         <Box
-          data-id='Empty'
+          data-id='InfiniteTableEmpty'
           sx={{
             width: '100%',
             display: 'flex',
