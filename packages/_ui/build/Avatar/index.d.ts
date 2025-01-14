@@ -1,6 +1,7 @@
 /// <reference types="react" />
 import { type AvatarProps as MuiAvatarProps } from '@mui/material/Avatar';
 import { type ImageProps as NextImageProps } from 'next/image';
+import type { SkeletonProps } from '@useweb/ui/Skeleton';
 export type AvatarProps = {
     src: string | undefined;
     alt: string | undefined;
@@ -9,6 +10,7 @@ export type AvatarProps = {
     imgProps?: Partial<NextImageProps>;
     size?: string;
     loading?: boolean;
+    skeletonProps?: Partial<SkeletonProps>;
 };
 /**
  * [API](https://mui.com/material-ui/api/avatar/)

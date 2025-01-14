@@ -1,6 +1,7 @@
 import React from 'react'
 import MuiAvatar, { type AvatarProps as MuiAvatarProps } from '@mui/material/Avatar'
 import Image, { type ImageProps as NextImageProps } from 'next/image'
+import type { SkeletonProps } from '@useweb/ui/Skeleton'
 import Skeleton from '@useweb/ui/Skeleton'
 
 export type AvatarProps = {
@@ -11,6 +12,7 @@ export type AvatarProps = {
   imgProps?: Partial<NextImageProps>
   size?: string
   loading?: boolean
+  skeletonProps?: Partial<SkeletonProps>
 }
 
 /**
@@ -34,11 +36,13 @@ export default function Avatar(props: AvatarProps) {
     return (
       <Skeleton
         loading
+        {...(props.skeletonProps || {})}
         sx={{
           width: props.size,
           height: props.size,
           display: 'block',
           borderRadius: '100px',
+          ...((props.skeletonProps?.sx || {}) as any),
           ...props.sx,
         }}
         wrapperSx={{
@@ -46,6 +50,7 @@ export default function Avatar(props: AvatarProps) {
           height: props.size,
           display: 'block',
           borderRadius: '100px',
+          ...((props.skeletonProps?.wrapperSx || {}) as any),
           ...props.sx,
         }}
       >

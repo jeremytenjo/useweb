@@ -30,6 +30,7 @@ export default function Skeleton(defaultProps: SkeletonProps) {
     return (
       <Box
         data-id={props['data-id'] || 'Skeleton'}
+        data-circle={String(Boolean(props?.circle))}
         sx={{
           ...(!props?.circle ? { width: '100%' } : {}),
           ...(props.wrapperSx || {}),
