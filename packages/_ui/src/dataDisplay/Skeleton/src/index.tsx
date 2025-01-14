@@ -38,11 +38,6 @@ export default function Skeleton(defaultProps: SkeletonProps) {
           '& span': {
             ...(props?.sx || ({} as any)),
             ...(themeStyleOverrides?.['& span'] ?? {}),
-
-            '&.react-loading-skeleton': {
-              width: '100%',
-              height: '100%',
-            },
           },
         }}
       >
