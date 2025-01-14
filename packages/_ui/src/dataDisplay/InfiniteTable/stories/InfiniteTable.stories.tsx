@@ -40,6 +40,14 @@ const defaultArgs: InfiniteTableProps<DataSchema, any> = {
           status: 'Status 2',
           price: 'Price 2',
         },
+        // Uncomment to show load more button, refresh thepage after uncommenting
+
+        // {
+        //   id: '3',
+        //   game: 'Game 3',
+        //   status: 'Status 3',
+        //   price: 'Price 3',
+        // },
       ],
       nextCursor: undefined,
       totalSize: 3,

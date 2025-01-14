@@ -76,7 +76,6 @@ export default function InfiniteTable<DataSchema, FetcherPayloadProps, CursorPro
         borderRadius: '14px',
         border: '1px solid #E7E7E7',
         overflow: 'hidden',
-        p: 2,
         ...(themeStyleOverrides ?? {}),
       }}
     >
@@ -86,8 +85,6 @@ export default function InfiniteTable<DataSchema, FetcherPayloadProps, CursorPro
         sx={{
           display: 'grid',
           overflowX: 'auto',
-          mx: -2,
-          mt: -2,
         }}
       >
         {/* Header */}
@@ -137,6 +134,8 @@ export default function InfiniteTable<DataSchema, FetcherPayloadProps, CursorPro
             display: 'flex',
             justifyContent: 'center',
             alignItems: 'center',
+            mt: -2,
+            p: 2,
           }}
         >
           <Box data-id='Inner' sx={{}}>
@@ -150,10 +149,8 @@ export default function InfiniteTable<DataSchema, FetcherPayloadProps, CursorPro
         <Box
           data-id='InfiniteTablePagination'
           sx={{
-            mx: -2,
             mt: -2,
-            px: 2,
-            pt: 2,
+            p: 2,
           }}
         >
           <Button
