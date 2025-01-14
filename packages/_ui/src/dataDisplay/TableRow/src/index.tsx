@@ -50,6 +50,10 @@ export default function TableRow(defaultProps: TableRowProps) {
         transition: '0.3s',
         pointerEvents: props.loading ? 'none' : 'auto',
 
+        '&:last-child': {
+          borderBottom: 'none',
+        },
+
         ...(props.isHeader
           ? {
               '& *': {

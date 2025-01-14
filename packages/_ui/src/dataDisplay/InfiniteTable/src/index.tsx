@@ -157,6 +157,7 @@ export default function InfiniteTable<
           sx={{
             mt: -2,
             p: 2,
+            borderTop: '1px solid #E7E7E7',
           }}
         >
           <Button

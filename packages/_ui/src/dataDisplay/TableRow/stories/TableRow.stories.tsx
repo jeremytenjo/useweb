@@ -39,6 +39,9 @@ const Template = (args: TableRowProps) => {
   return (
     <>
       <TableRow {...args} />
+      <TableRow {...args} isHeader={false} />
+      <TableRow {...args} isHeader={false} />
+      <TableRow {...args} isHeader={false} />
     </>
   )
 }
