@@ -73,6 +73,10 @@ export default function InfiniteTable<DataSchema, FetcherPayloadProps, CursorPro
       sx={{
         display: 'grid',
         gap: 2,
+        borderRadius: '14px',
+        border: '1px solid #E7E7E7',
+        overflow: 'hidden',
+        p: 2,
         ...(themeStyleOverrides ?? {}),
       }}
     >
@@ -81,9 +85,9 @@ export default function InfiniteTable<DataSchema, FetcherPayloadProps, CursorPro
         data-id='Table'
         sx={{
           display: 'grid',
-          borderRadius: '6px',
-          border: '1px solid #E7E7E7',
           overflowX: 'auto',
+          mx: -2,
+          mt: -2,
         }}
       >
         {/* Header */}
@@ -116,11 +120,10 @@ export default function InfiniteTable<DataSchema, FetcherPayloadProps, CursorPro
       {/* Error */}
       {showError && (
         <ErrorMessage
-          error={dataList.error}
+          error={!dataList.error}
           message={'Error loading. Please refresh the page.'}
           sx={{
             borderRadius: '0 0 6px 6px',
-            mt: 2,
           }}
         />
       )}
@@ -144,14 +147,24 @@ export default function InfiniteTable<DataSchema, FetcherPayloadProps, CursorPro
 
       {/* Pagination */}
       {dataList.hasMoreData && (
-        <Button
-          name='LoadMore'
-          onClick={dataList.getMoreData}
-          loading={dataList.loadingMore}
-          sx={{ mt: 2 }}
+        <Box
+          data-id='InfiniteTablePagination'
+          sx={{
+            mx: -2,
+            mt: -2,
+            px: 2,
+            pt: 2,
+          }}
         >
-          Load More
-        </Button>
+          <Button
+            name='InfiniteTablePaginationLoadMoreButton'
+            variant={'loadMore' as any}
+            onClick={dataList.getMoreData}
+            loading={dataList.loadingMore}
+          >
+            Load More
+          </Button>
+        </Box>
       )}
     </Box>
   )
