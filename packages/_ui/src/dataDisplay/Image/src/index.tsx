@@ -22,7 +22,7 @@ export default function Image(props: ImageProps) {
     ...nextImageProps
   } = props
 
-  const circle = props?.circle || props.skeletonProps.circle
+  const circle = props?.circle || props?.skeletonProps?.circle
 
   return (
     <Skeleton
