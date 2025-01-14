@@ -86,11 +86,18 @@ const DialogHeader = ({
 }) => {
   return (
     <Box
+      className='dialog_header'
       sx={{
         mb: '15px',
+        marginLeft: '-15px',
+        marginRight: '-15px',
+        paddingLeft: '15px',
+        paddingRight: '15px',
+        paddingBottom: '15px',
+        borderBottom: '1px solid',
+        borderBottomColor: 'neutral.300',
         ...sx,
       }}
-      className='dialog_header'
     >
       <Box
         sx={{
