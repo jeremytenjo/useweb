@@ -19,10 +19,11 @@ export default function Image(props: ImageProps) {
     wrapperSx = {},
     skeletonProps = {},
     'data-id': dataId = 'Image',
+    circle: _circle,
     ...nextImageProps
   } = props
 
-  const circle = props?.circle || props?.skeletonProps?.circle
+  const circle = _circle || props?.skeletonProps?.circle
 
   return (
     <Skeleton
