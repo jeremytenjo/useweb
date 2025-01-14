@@ -12,8 +12,10 @@ import EmptyMessage from '@useweb/ui/EmptyMessage'
 import Button from '@useweb/ui/Button'
 import { useComponentUiTheme } from '@useweb/ui-theme'
 
-export type InfiniteTableFetcherProps<FetcherPayloadProps, CursorProps> =
-  InfiniteListFetcherProps<FetcherPayloadProps, CursorProps>
+export type InfiniteTableFetcherProps<
+  FetcherPayloadProps,
+  CursorProps = any,
+> = InfiniteListFetcherProps<FetcherPayloadProps, CursorProps>
 
 export type InfiniteTableFetcherReturn<DataSchema> = {
   data: DataSchema[]
@@ -21,7 +23,7 @@ export type InfiniteTableFetcherReturn<DataSchema> = {
   totalSize: InfiniteListFetcherProps<any, any>['totalSize']
 }
 
-export type InfiniteTableProps<DataSchema, FetcherPayloadProps, CursorProps> = {
+export type InfiniteTableProps<DataSchema, FetcherPayloadProps, CursorProps = any> = {
   dataId: string | undefined
   currentUserUid: string | undefined
   fetcher: (
@@ -39,7 +41,7 @@ export type InfiniteTableProps<DataSchema, FetcherPayloadProps, CursorProps> = {
   useInfiniteListProps?: Partial<UseInfiniteListProps<DataSchema>>
 }
 
-export default function InfiniteTable<DataSchema, FetcherPayloadProps, CursorProps>(
+export default function InfiniteTable<DataSchema, FetcherPayloadProps, CursorProps = any>(
   defaultProps: InfiniteTableProps<DataSchema, FetcherPayloadProps, CursorProps>,
 ) {
   const { props, themeStyleOverrides } = useComponentUiTheme<
