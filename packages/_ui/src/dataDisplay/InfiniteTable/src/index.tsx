@@ -12,10 +12,8 @@ import EmptyMessage from '@useweb/ui/EmptyMessage'
 import Button from '@useweb/ui/Button'
 import { useComponentUiTheme } from '@useweb/ui-theme'
 
-export type InfiniteTableFetcherProps = {
-  totalSize: InfiniteListFetcherProps<any, any>['totalSize']
-  latestCursor: InfiniteListFetcherProps<any, any>['latestCursor']
-}
+export type InfiniteTableFetcherProps<FetcherPayloadProps, CursorProps> =
+  InfiniteListFetcherProps<FetcherPayloadProps, CursorProps>
 
 export type InfiniteTableFetcherReturn<DataSchema> = {
   data: DataSchema[]
@@ -23,11 +21,11 @@ export type InfiniteTableFetcherReturn<DataSchema> = {
   totalSize: InfiniteListFetcherProps<any, any>['totalSize']
 }
 
-export type InfiniteTableProps<DataSchema> = {
+export type InfiniteTableProps<DataSchema, FetcherPayloadProps, CursorProps> = {
   dataId: string | undefined
   currentUserUid: string | undefined
   fetcher: (
-    props: InfiniteTableFetcherProps,
+    props: InfiniteTableFetcherProps<FetcherPayloadProps, CursorProps>,
   ) => Promise<InfiniteTableFetcherReturn<DataSchema>>
   gridTemplateColumns: string
   headerProps: {
@@ -41,11 +39,11 @@ export type InfiniteTableProps<DataSchema> = {
   useInfiniteListProps?: Partial<UseInfiniteListProps<DataSchema>>
 }
 
-export default function InfiniteTable<DataSchema>(
-  defaultProps: InfiniteTableProps<DataSchema>,
+export default function InfiniteTable<DataSchema, FetcherPayloadProps, CursorProps>(
+  defaultProps: InfiniteTableProps<DataSchema, FetcherPayloadProps, CursorProps>,
 ) {
   const { props, themeStyleOverrides } = useComponentUiTheme<
-    InfiniteTableProps<DataSchema>
+    InfiniteTableProps<DataSchema, FetcherPayloadProps, CursorProps>
   >({
     defaultProps,
     componentName: 'InfiniteTable',
