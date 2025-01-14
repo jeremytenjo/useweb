@@ -3,13 +3,13 @@ import type { InfiniteListFetcherProps, UseInfiniteListProps } from '@useweb/use
 import useInfiniteList from '@useweb/use-infinite-list';
 import { type TableRowProps } from '@useweb/ui/TableRow';
 import type { EmptyMessageProps } from '@useweb/ui/EmptyMessage';
-export type InfiniteTableFetcherProps<FetcherPayloadProps, CursorProps = any> = InfiniteListFetcherProps<FetcherPayloadProps, CursorProps>;
+export type InfiniteTableFetcherProps<FetcherPayloadProps = any, CursorProps = any> = InfiniteListFetcherProps<FetcherPayloadProps, CursorProps>;
 export type InfiniteTableFetcherReturn<DataSchema> = {
     data: DataSchema[];
     nextCursor: InfiniteListFetcherProps<any, any>['latestCursor'];
     totalSize: InfiniteListFetcherProps<any, any>['totalSize'];
 };
-export type InfiniteTableProps<DataSchema, FetcherPayloadProps, CursorProps = any> = {
+export type InfiniteTableProps<DataSchema, FetcherPayloadProps = any, CursorProps = any> = {
     dataId: string | undefined;
     currentUserUid: string | undefined;
     fetcher: (props: InfiniteTableFetcherProps<FetcherPayloadProps, CursorProps>) => Promise<InfiniteTableFetcherReturn<DataSchema>>;
@@ -28,4 +28,4 @@ export type InfiniteTableProps<DataSchema, FetcherPayloadProps, CursorProps = an
     }) => any;
     useInfiniteListProps?: Partial<UseInfiniteListProps<DataSchema>>;
 };
-export default function InfiniteTable<DataSchema, FetcherPayloadProps, CursorProps = any>(defaultProps: InfiniteTableProps<DataSchema, FetcherPayloadProps, CursorProps>): JSX.Element;
+export default function InfiniteTable<DataSchema, FetcherPayloadProps = any, CursorProps = any>(defaultProps: InfiniteTableProps<DataSchema, FetcherPayloadProps, CursorProps>): JSX.Element;
