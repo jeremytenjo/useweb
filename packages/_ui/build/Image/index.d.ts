@@ -8,5 +8,6 @@ export type ImageProps = Omit<NextImageProps, 'src'> & {
     sx?: BoxProps['sx'];
     wrapperSx?: BoxProps['sx'];
     skeletonProps?: Partial<SkeletonProps>;
+    circle?: boolean;
 };
 export default function Image(props: ImageProps): JSX.Element;

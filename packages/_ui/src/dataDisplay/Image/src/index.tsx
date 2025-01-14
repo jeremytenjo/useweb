@@ -10,6 +10,7 @@ export type ImageProps = Omit<NextImageProps, 'src'> & {
   sx?: BoxProps['sx']
   wrapperSx?: BoxProps['sx']
   skeletonProps?: Partial<SkeletonProps>
+  circle?: boolean
 }
 
 export default function Image(props: ImageProps) {
@@ -21,6 +22,8 @@ export default function Image(props: ImageProps) {
     ...nextImageProps
   } = props
 
+  const circle = props?.circle || props.skeletonProps.circle
+
   return (
     <Skeleton
       loading={nextImageProps.src === undefined || nextImageProps.src === ''}
@@ -31,12 +34,17 @@ export default function Image(props: ImageProps) {
         ...sx,
         ...skeletonProps?.wrapperSx,
       }}
+      circle={circle}
       sx={{
         ...sx,
         m: 0,
         p: 0,
 
         ...skeletonProps?.sx,
+
+        ...(circle && {
+          borderRadius: '50% !important',
+        }),
 
         '& .react-loading-skeleton': {
           ...(sx?.width && {
