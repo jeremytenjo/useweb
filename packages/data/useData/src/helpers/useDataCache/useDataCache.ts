@@ -162,5 +162,12 @@ export default function useDataCache() {
     return allData
   }
 
-  return { mutate, getData, override, getDataFromIdFamily, cache }
+  function markIdAsStale(props: { id: string }) {
+    assert({ props })
+    const id = formatKey(props.id)
+
+    swrMutate(id)
+  }
+
+  return { mutate, getData, override, getDataFromIdFamily, cache, markIdAsStale }
 }
