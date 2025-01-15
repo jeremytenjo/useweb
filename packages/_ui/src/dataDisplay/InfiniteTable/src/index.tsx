@@ -123,7 +123,7 @@ export default function InfiniteTable<
       {/* Error */}
       {showError && (
         <ErrorMessage
-          error={!dataList.error}
+          error={dataList.error}
           message={'Error loading. Please refresh the page.'}
           sx={{
             borderRadius: '0 0 6px 6px',
