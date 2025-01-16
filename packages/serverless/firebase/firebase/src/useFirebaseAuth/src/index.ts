@@ -418,7 +418,9 @@ export function useUsers<
 >(props: UseUserProps<UserSchema> = {}) {
   // hook
   const users = useData<UserSchema>({
-    id: Boolean(props?.id) ? `${usersCollectionName}/${props?.id}` : undefined,
+    id: Boolean(props?.id)
+      ? `${usersCollectionName}/${props?.id.includes('undefined') ? '_' : props.id}`
+      : undefined,
     get: {
       fetcher: async () => {
         const user = await getUserFromFirestore<UserSchema>({
