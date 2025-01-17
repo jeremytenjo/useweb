@@ -112,9 +112,6 @@ export default function InfiniteList<DataSchema extends { id: string | number }>
           data-id='InfiniteList_Error'
           error={dataList.error}
           message={'Error loading. Please refresh the page.'}
-          sx={{
-            borderRadius: '0 0 6px 6px',
-          }}
         />
       )}
 

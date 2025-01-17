@@ -71,9 +71,7 @@ export default function UseDataList<DataSchema>(props: UseDataListProps<DataSche
           data-id='UseDataList_Error'
           error={props.asyncFunctionVariable.get.error}
           message={'Error loading. Please refresh the page.'}
-          sx={{
-            borderRadius: '0 0 6px 6px',
-          }}
+          sx={{}}
         />
       )}
 
