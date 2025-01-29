@@ -157,7 +157,8 @@ export default function InfiniteTable<
           data-id='InfiniteTablePagination'
           sx={{
             mt: -2,
-            p: 2,
+            px: 2,
+            py: 1,
             borderTop: '1px solid #E7E7E7',
           }}
         >
