@@ -43,6 +43,7 @@ export type InfiniteTableProps<
   list: (props: { dataListFn: ReturnType<typeof useInfiniteList<DataSchema>> }) => any
   onGetError: (props: { error: any }) => any
   useInfiniteListProps?: Partial<UseInfiniteListProps<DataSchema>>
+  skeletonRowsCount?: number
 }
 
 export default function InfiniteTable<
@@ -114,7 +115,7 @@ export default function InfiniteTable<
         {/* Loading */}
         {loading && (
           <TableRowSkeletons
-            columnsLength={props.headerProps?.columns?.length}
+            columnsLength={props.skeletonRowsCount || props.headerProps?.columns?.length}
             gridTemplateColumns={props.gridTemplateColumns}
           />
         )}

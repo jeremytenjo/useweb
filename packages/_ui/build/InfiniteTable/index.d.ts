@@ -27,5 +27,6 @@ export type InfiniteTableProps<DataSchema, FetcherPayloadProps = any, CursorProp
         error: any;
     }) => any;
     useInfiniteListProps?: Partial<UseInfiniteListProps<DataSchema>>;
+    skeletonRowsCount?: number;
 };
 export default function InfiniteTable<DataSchema, FetcherPayloadProps = any, CursorProps = any>(defaultProps: InfiniteTableProps<DataSchema, FetcherPayloadProps, CursorProps>): JSX.Element;
