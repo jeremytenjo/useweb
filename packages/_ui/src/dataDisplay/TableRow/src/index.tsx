@@ -108,7 +108,7 @@ export function TableRowSkeletons(props: TableRowSkeletonsProps) {
   }))
 
   const columns: TableRowProps['columns'] = Array.from({
-    length: props.columnsLength || 5,
+    length: props.columnsLength || 10,
   }).map(() => ({
     content: <Skeleton loading>column</Skeleton>,
   }))
