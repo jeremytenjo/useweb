@@ -115,8 +115,9 @@ export default function InfiniteTable<
         {/* Loading */}
         {loading && (
           <TableRowSkeletons
-            columnsLength={props.skeletonRowsCount || props.headerProps?.columns?.length}
+            columnsLength={props.headerProps?.columns?.length}
             gridTemplateColumns={props.gridTemplateColumns}
+            rowsLength={props.skeletonRowsCount}
           />
         )}
       </Box>
