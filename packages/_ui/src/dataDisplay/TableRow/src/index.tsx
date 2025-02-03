@@ -103,8 +103,6 @@ type TableRowSkeletonsProps = {
 }
 
 export function TableRowSkeletons(props: TableRowSkeletonsProps) {
-  console.log('props', props)
-
   const rows = Array.from({ length: props.rowsLength || 5 }).map(() => ({
     id: Math.random(),
   }))
@@ -114,8 +112,6 @@ export function TableRowSkeletons(props: TableRowSkeletonsProps) {
   }).map(() => ({
     content: <Skeleton loading>column</Skeleton>,
   }))
-
-  console.log('columns', columns)
 
   return (
     <>
