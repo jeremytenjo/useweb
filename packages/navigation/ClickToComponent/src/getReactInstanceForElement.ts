@@ -1,10 +1,37 @@
-/**
- * @param {HTMLElement} element
- */
-export function getReactInstanceForElement(element) {
+import type { Fiber } from 'react-reconciler'
+
+declare global {
+  interface Window {
+    __REACT_DEVTOOLS_GLOBAL_HOOK__?: {
+      renderers: Map<
+        number,
+        {
+          findFiberByHostInstance: (instance: HTMLElement) => Fiber | null
+        }
+      >
+    }
+  }
+
+  interface HTMLElement {
+    _reactRootContainer?: {
+      _internalRoot: {
+        current: {
+          child: Fiber
+        }
+      }
+    }
+    [key: string]: any
+  }
+}
+
+export function getReactInstanceForElement(
+  element: HTMLElement,
+): Fiber | null | undefined {
   // Prefer React DevTools, which has direct access to `react-dom` for mapping `element` <=> Fiber
-  if ('__REACT_DEVTOOLS_GLOBAL_HOOK__' in window) {
-    // @ts-expect-error - TS2339 - Property '__REACT_DEVTOOLS_GLOBAL_HOOK__' does not exist on type 'Window & typeof globalThis'.
+  if (
+    '__REACT_DEVTOOLS_GLOBAL_HOOK__' in window &&
+    window.__REACT_DEVTOOLS_GLOBAL_HOOK__
+  ) {
     const { renderers } = window.__REACT_DEVTOOLS_GLOBAL_HOOK__
 
     for (const renderer of renderers.values()) {
@@ -21,7 +48,7 @@ export function getReactInstanceForElement(element) {
     }
   }
 
-  if ('_reactRootContainer' in element) {
+  if ('_reactRootContainer' in element && element._reactRootContainer) {
     return element._reactRootContainer._internalRoot.current.child
   }
 

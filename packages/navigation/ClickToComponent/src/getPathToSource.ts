@@ -1,19 +1,21 @@
-/* eslint-disable @typescript-eslint/ban-ts-comment */
-/**
- * @typedef {import('react-reconciler').Source} Source
- */
+import type { Source } from 'react-reconciler'
 
-/**
- * @param {Source} source
- */
-export function getPathToSource(source) {
-  const {
-    // It _does_ exist!
-    // @ts-ignore Property 'columnNumber' does not exist on type 'Source'(2339)
-    columnNumber = 1,
-    fileName,
-    lineNumber = 1,
-  } = source
+import type { PathModifier } from './types'
 
-  return `${fileName}:${lineNumber}:${columnNumber}`
+interface ExtendedSource extends Source {
+  columnNumber?: number
+}
+
+export function getPathToSource(
+  source: ExtendedSource,
+  pathModifier?: PathModifier,
+): string {
+  const { columnNumber = 1, fileName, lineNumber = 1 } = source
+
+  let path = `${fileName}:${lineNumber}:${columnNumber}`
+  if (pathModifier) {
+    path = pathModifier(path)
+  }
+
+  return path
 }

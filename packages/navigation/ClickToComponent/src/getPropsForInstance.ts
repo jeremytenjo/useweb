@@ -1,16 +1,7 @@
-/**
- * @typedef {import('react-reconciler').Fiber} Fiber
- */
+import type { Fiber } from 'react-reconciler'
 
-/**
- * @param {Fiber} instance
- */
-
-export function getPropsForInstance(instance) {
-  /**
-   * @type {Fiber['pendingProps']}
-   */
-  const props = {}
+export function getPropsForInstance(instance: Fiber): Record<string, any> {
+  const props: Record<string, any> = {}
 
   Object.entries(instance.memoizedProps).forEach(([key, value]) => {
     const type = typeof value
