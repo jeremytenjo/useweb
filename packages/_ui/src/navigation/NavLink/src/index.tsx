@@ -1,5 +1,6 @@
 import React, { useMemo } from 'react'
-import { useRouter, type NextRouter } from 'next/router'
+import { type NextRouter } from 'next/router'
+import { useRouter } from 'next/compat/router'
 import Text from '@useweb/ui/Text'
 import Link, { type LinkProps } from '@useweb/ui/Link'
 import { useComponentUiTheme } from '@useweb/ui-theme'
