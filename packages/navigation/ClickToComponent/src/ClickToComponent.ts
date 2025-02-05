@@ -1,8 +1,3 @@
-/**
- * @typedef {import('./types').ClickToComponentProps} Props
- * @typedef {import('./types').Coords} Coords
- */
-
 import { FloatingPortal } from '@floating-ui/react-dom-interactions'
 import { html } from 'htm/react'
 import * as React from 'react'
