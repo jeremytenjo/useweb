@@ -1,7 +1,7 @@
 import React, { forwardRef, useState, useRef, cloneElement } from 'react'
 import Box from '@useweb/ui/Box'
 import Popper, { type PopperProps } from '@mui/material/Popper'
-import ClickAwayListener from '@mui/base/ClickAwayListener'
+import ClickAwayListener from '@mui/material/ClickAwayListener'
 import { useComponentUiTheme } from '@useweb/ui-theme'
 
 export type DisclaimerProps = {
