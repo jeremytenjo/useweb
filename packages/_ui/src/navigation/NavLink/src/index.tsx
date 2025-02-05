@@ -38,10 +38,10 @@ export default function NavLink(defaultProps: NavLinkProps) {
       : getIsUrlActive({
           href: props.href,
           pathname:
-            typeof window !== 'undefined' ? window.location.pathname : router.pathname,
+            typeof window !== 'undefined' ? window.location.pathname : router?.pathname,
           exact: props.exact,
         })
-  }, [props.isActiveFn, props.href, props.exact, router.pathname])
+  }, [props.isActiveFn, props.href, props.exact, router?.pathname])
 
   const isActiveColor = props.isActiveColor || 'primary.dark'
   const isInactiveColor = props.isInactiveColor || 'gray.dark'
