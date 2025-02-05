@@ -100,7 +100,7 @@ export function getIsUrlActive(props: GetIsUrlActiveProps) {
     if (props.exact) {
       isActive = props?.pathname === comparableHref
     } else {
-      isActive = props?.pathname.includes(comparableHref)
+      isActive = props?.pathname?.includes(comparableHref)
     }
   }
 
