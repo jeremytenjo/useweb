@@ -1,6 +1,6 @@
 {
   "name": "@useweb/click-to-component",
-  "version": "2.6.5",
+  "version": "2.6.6",
   "main": "./build/index.js",
   "author": "Jeremy Tenjo",
   "types": "./build/types/index.d.ts",
@@ -10,14 +10,16 @@
   "scripts": {
     "build": "node ./node_modules/@useweb/compiler/build --format cjs",
     "build:watch": "node ./node_modules/@useweb/compiler/build --watch",
-    "deploy": "npm run build && npm publish --access public"
+    "deploy:major": "npm version major && npm run build && npm publish --access public",
+    "deploy:minor": "npm version minor && npm run build && npm publish --access public",
+    "deploy:patch": "npm version patch && npm run build && npm publish --access public"
   },
   "peerDependencies": {
     "react": "^18.0.0"
   },
   "devDependencies": {
     "@types/react": "^18.0.6",
-    "@types/react-reconciler": "^0.26.6",
+    "@types/react-reconciler": "^0.28.9",
     "@useweb/compiler": "3.3.0"
   },
   "dependencies": {
