@@ -98,13 +98,13 @@ export function getIsUrlActive(props: GetIsUrlActiveProps) {
 
   if (!isHomeHref) {
     if (props.exact) {
-      isActive = props.pathname === comparableHref
+      isActive = props?.pathname === comparableHref
     } else {
-      isActive = props.pathname.includes(comparableHref)
+      isActive = props?.pathname.includes(comparableHref)
     }
   }
 
-  if (props.href === '/' && props.pathname === '/') {
+  if (props.href === '/' && props?.pathname === '/') {
     isActive = true
   }
 
