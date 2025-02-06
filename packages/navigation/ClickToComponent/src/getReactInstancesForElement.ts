@@ -1,9 +1,15 @@
-import type { Fiber } from 'react-reconciler'
+/**
+ * @typedef {import('react-reconciler').Fiber} Fiber
+ */
 
 import { getReactInstanceForElement } from './getReactInstanceForElement'
 
-export function getReactInstancesForElement(element: HTMLElement): Fiber[] {
-  const instances = new Set<Fiber>()
+export function getReactInstancesForElement(
+  /** @type {HTMLElement} */
+  element,
+) {
+  /** @type {Set<Fiber>} */
+  const instances = new Set()
   let instance = getReactInstanceForElement(element)
 
   while (instance) {

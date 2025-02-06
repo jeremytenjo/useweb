@@ -1,70 +1,67 @@
+/**
+ * @typedef {import('./types').ClickToComponentProps} Props
+ * @typedef {import('./types').Coords} Coords
+ */
+
 import { FloatingPortal } from '@floating-ui/react-dom-interactions'
 import { html } from 'htm/react'
 import * as React from 'react'
 
 import { ContextMenu } from './ContextMenu'
 import { getPathToSource } from './getPathToSource'
-import { getReactInstancesForElement } from './getReactInstancesForElement'
-import { getSourceForInstance } from './getSourceForInstance'
-import { getUrl } from './getUrl'
-import type { ClickToComponentProps } from './types'
+import { getSourceForElement } from './getSourceForElement'
 
-export const State = {
+export const State = /** @type {const} */ {
   IDLE: 'IDLE',
   HOVER: 'HOVER',
   SELECT: 'SELECT',
-} as const
+}
 
-type StateType = (typeof State)[keyof typeof State]
+/**
+ * @param {Props} props
+ */
+export default function ClickToComponent({ editor = 'vscode' }) {
+  const [state, setState] = React.useState(
+    /** @type {State[keyof State]} */
+    State.IDLE,
+  )
 
-export function ClickToComponent({
-  editor = 'vscode',
-  pathModifier,
-}: ClickToComponentProps) {
-  const [state, setState] = React.useState<StateType>(State.IDLE)
-
-  const [target, setTarget] = React.useState<HTMLElement | null>(null)
+  const [target, setTarget] = React.useState(
+    /** @type {HTMLElement | null} */
+    null,
+  )
 
   const onClick = React.useCallback(
-    function handleClick(event: MouseEvent) {
+    function handleClick(
+      /**
+       * @type {MouseEvent}
+       */
+      event,
+    ) {
       if (state === State.HOVER && target instanceof HTMLElement) {
-        const instance = getReactInstancesForElement(target).find((instance) =>
-          getSourceForInstance(instance),
-        )
-
-        if (!instance) {
-          return console.warn('Could not find React instance for element', target)
-        }
-
-        const source = getSourceForInstance(instance)
-
-        if (!source) {
-          return console.warn('Could not find source for React instance', instance)
-        }
-        const path = getPathToSource(source, pathModifier)
-        const url = getUrl({
-          editor,
-          pathToSource: path,
-        })
+        const source = getSourceForElement(target)
+        if (!source) return null
+        const path = getPathToSource(source).startsWith('/')
+          ? getPathToSource(source)
+          : `/${getPathToSource(source)}`
+        const url = `${editor}://file${path}`
 
         event.preventDefault()
-        window.location.assign(url)
+        window.open(url)
 
         setState(State.IDLE)
       }
     },
-    [editor, pathModifier, state, target],
+    [editor, state, target],
   )
 
   const onClose = React.useCallback(
     function handleClose(returnValue) {
       if (returnValue) {
-        const url = getUrl({
-          editor,
-          pathToSource: returnValue,
-        })
-
-        window.location.assign(url)
+        const url = `${editor}://file${
+          returnValue.startsWith('/') ? returnValue : `/${returnValue}`
+        }`
+        window.open(url)
       }
 
       setState(State.IDLE)
@@ -73,7 +70,12 @@ export function ClickToComponent({
   )
 
   const onContextMenu = React.useCallback(
-    function handleContextMenu(event: MouseEvent) {
+    function handleContextMenu(
+      /**
+       * @type {MouseEvent}
+       */
+      event,
+    ) {
       const { target } = event
 
       if (state === State.HOVER && target instanceof HTMLElement) {
@@ -87,7 +89,12 @@ export function ClickToComponent({
   )
 
   const onKeyDown = React.useCallback(
-    function handleKeyDown(event: KeyboardEvent) {
+    function handleKeyDown(
+      /**
+       * @type {KeyboardEvent}
+       */
+      event,
+    ) {
       switch (state) {
         case State.IDLE:
           if (event.altKey) setState(State.HOVER)
@@ -101,6 +108,9 @@ export function ClickToComponent({
 
   const onKeyUp = React.useCallback(
     function handleKeyUp() {
+      /**
+       * @type {KeyboardEvent}
+       */
       switch (state) {
         case State.HOVER:
           setState(State.IDLE)
@@ -113,7 +123,10 @@ export function ClickToComponent({
   )
 
   const onMouseMove = React.useCallback(
-    function handleMouseMove(event: MouseEvent) {
+    function handleMouseMove(
+      /** @type {MouseEvent} */
+      event,
+    ) {
       if (!(event.target instanceof HTMLElement)) {
         return
       }
@@ -131,19 +144,6 @@ export function ClickToComponent({
     [state],
   )
 
-  const onBlur = React.useCallback(
-    function handleBlur() {
-      switch (state) {
-        case State.HOVER:
-          setState(State.IDLE)
-          break
-
-        default:
-      }
-    },
-    [state],
-  )
-
   React.useEffect(
     function toggleIndicator() {
       for (const element of Array.from(
@@ -155,10 +155,7 @@ export function ClickToComponent({
       }
 
       if (state === State.IDLE) {
-        delete window.document.body.dataset.clickToComponent
-        if (target) {
-          delete target.dataset.clickToComponentTarget
-        }
+        delete window.document.body.dataset.clickToComponentTarget
         return
       }
 
@@ -177,7 +174,6 @@ export function ClickToComponent({
       window.addEventListener('keydown', onKeyDown)
       window.addEventListener('keyup', onKeyUp)
       window.addEventListener('mousemove', onMouseMove)
-      window.addEventListener('blur', onBlur)
 
       return function removeEventListenersFromWindow() {
         window.removeEventListener('click', onClick, { capture: true })
@@ -187,34 +183,26 @@ export function ClickToComponent({
         window.removeEventListener('keydown', onKeyDown)
         window.removeEventListener('keyup', onKeyUp)
         window.removeEventListener('mousemove', onMouseMove)
-        window.removeEventListener('blur', onBlur)
       }
     },
-    [onClick, onContextMenu, onKeyDown, onKeyUp, onMouseMove, onBlur],
+    [onClick, onContextMenu, onKeyDown, onKeyUp, onMouseMove],
   )
 
   return html`
     <style key="click-to-component-style">
-      [data-click-to-component] * {
-        pointer-events: auto !important;
-      }
-
       [data-click-to-component-target] {
         cursor: var(--click-to-component-cursor, context-menu) !important;
-        outline: auto 1px;
         outline: var(
           --click-to-component-outline,
-          -webkit-focus-ring-color auto 1px
+          2px solid lightgreen
         ) !important;
+        outline-offset: -2px;
+        outline-style: inset;
       }
     </style>
 
     <${FloatingPortal} key="click-to-component-portal">
-      ${html`<${ContextMenu}
-        key="click-to-component-contextmenu"
-        onClose=${onClose}
-        pathModifier=${pathModifier}
-      />`}
+      ${html`<${ContextMenu} key="click-to-component-contextmenu" onClose=${onClose} />`}
     </${FloatingPortal}
   `
 }

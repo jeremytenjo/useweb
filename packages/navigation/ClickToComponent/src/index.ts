@@ -1,3 +1,3 @@
-import { ClickToComponent } from './ClickToComponent'
+import ClickToComponent from './ClickToComponent'
 
 export default ClickToComponent

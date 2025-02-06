@@ -1,19 +1,14 @@
-import type { Fiber } from 'react-reconciler'
-
-export function getDisplayNameForInstance(instance: Fiber): string {
+/**
+ * @typedef {import('react-reconciler').Fiber} Fiber
+ * @param {Fiber} instance
+ */
+export function getDisplayNameForInstance(instance) {
   const { elementType, tag } = instance
 
-  // https://github.com/facebook/react/blob/7c8e5e7ab8bb63de911637892392c5efd8ce1d0f/packages/react-reconciler/src/ReactWorkTags.js
   switch (tag) {
     case 0: // FunctionComponent
     case 1: // ClassComponent
       return elementType.displayName || elementType.name || 'Anonymous Component'
-
-    case 3:
-      return 'HostRoot'
-
-    case 4:
-      return 'HostPortal'
 
     case 5: // HostComponent:
       return elementType
@@ -24,9 +19,6 @@ export function getDisplayNameForInstance(instance: Fiber): string {
     case 7: // Fragment
       return 'React.Fragment'
 
-    case 8:
-      return 'Mode'
-
     case 9: // ContextConsumer
       return 'Context.Consumer'
 
@@ -36,42 +28,12 @@ export function getDisplayNameForInstance(instance: Fiber): string {
     case 11: // ForwardRef
       return 'React.forwardRef'
 
-    case 12:
-      return 'Profiler'
-
-    case 13:
-      return 'SuspenseComponent'
-
-    case 14:
-      return 'MemoComponent'
-
-    case 15: // SimpleMemoComponent
+    case 15: // MemoComponent
       // Attempt to get name from wrapped component
-      return elementType.type.name ?? 'MemoComponent'
+      return elementType.type.name || 'React.memo'
 
     case 16: // LazyComponent
       return 'React.lazy'
-
-    case 17:
-      return 'IncompleteClassComponent'
-
-    case 18:
-      return 'DehydratedFragment'
-
-    case 19:
-      return 'SuspenseListComponent'
-
-    case 21:
-      return 'ScopeComponent'
-
-    case 22:
-      return 'OffscreenComponent'
-
-    case 23:
-      return 'LegacyHiddenComponent'
-
-    case 24:
-      return 'CacheComponent'
 
     default:
       console.warn(`Unrecognized React Fiber tag: ${tag}`, instance)

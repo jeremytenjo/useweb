@@ -1,17 +1,20 @@
-import type { Fiber, Source } from 'react-reconciler'
+/**
+ * @typedef {import('react-reconciler').Fiber} Fiber
+ * @typedef {import('react-reconciler').Source} Source
+ */
 
-interface ExtendedSource extends Source {
-  columnNumber?: number
-}
+/**
+ * @param {Fiber} instance
+ */
+export function getSourceForInstance({ _debugSource }) {
+  if (!_debugSource) return
 
-export function getSourceForInstance(
-  instance: Fiber | null | undefined,
-): ExtendedSource | undefined {
-  if (!instance._debugSource) {
-    return
-  }
-
-  const { columnNumber = 1, fileName, lineNumber = 1 } = instance._debugSource as any
+  const {
+    // It _does_ exist!
+    columnNumber = 1,
+    fileName,
+    lineNumber = 1,
+  } = _debugSource
 
   return { columnNumber, fileName, lineNumber }
 }

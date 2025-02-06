@@ -1,6 +1,6 @@
 {
   "name": "@useweb/click-to-component",
-  "version": "2.6.11",
+  "version": "2.6.12",
   "main": "./build/index.js",
   "author": "Jeremy Tenjo",
   "types": "./build/types/index.d.ts",
