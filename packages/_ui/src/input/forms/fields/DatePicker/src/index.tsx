@@ -63,6 +63,7 @@ export default function DatePicker<FormSchema>(
     registerProps,
     forcedErrorMessage,
     disabled,
+    label,
     ...muiDatePickerProps
   } = props
 
@@ -78,7 +79,7 @@ export default function DatePicker<FormSchema>(
     control,
   } = useFormContext()
   register(name, {
-    required: props.isRequired ? `${props.label} is required` : required,
+    required: props.isRequired ? `${label} is required` : required,
     onChange: () => onChange && onChange({ value: getValues(name) }),
     ...(registerProps || {}),
   })
@@ -117,7 +118,7 @@ export default function DatePicker<FormSchema>(
       }}
     >
       <FormFieldHeader
-        label={props.label}
+        label={label}
         labelRightIcon={props.labelRightIcon}
         labelSx={props.labelWrapperSx}
         hint={props.hint}
