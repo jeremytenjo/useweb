@@ -171,7 +171,7 @@ export default function DatePicker<FormSchema>(
             position: 'absolute',
             right: '8px',
             top: '50%',
-            transform: 'translateY(-50%)',
+            transform: 'translate(-15px, -50%)',
             cursor: 'pointer',
           }}
           value={value}
