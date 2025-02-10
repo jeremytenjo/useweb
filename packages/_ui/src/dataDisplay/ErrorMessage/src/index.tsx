@@ -3,8 +3,8 @@ import Alert, { type AlertProps } from '@useweb/ui/Alert'
 import Text from '@useweb/ui/Text'
 
 export type ErrorMessageProps = {
-  message: string | Error | null
   error: any
+  message?: string | Error | null
   sx?: AlertProps['sx']
   textSx?: AlertProps['sx']
   disableLog?: boolean
@@ -47,7 +47,8 @@ export default function ErrorMessage(props: ErrorMessageProps) {
       <Text
         text={
           props?.error?.cause?.publicErrorMessage ||
-          errorMessage.replace(/"/g, '').replace('Error:', '')
+          errorMessage.replace(/"/g, '').replace('Error:', '') ||
+          'Error'
         }
         sx={{
           color: 'semantic.error.200',

@@ -1,8 +1,8 @@
 /// <reference types="react" />
 import { type AlertProps } from '@useweb/ui/Alert';
 export type ErrorMessageProps = {
-    message: string | Error | null;
     error: any;
+    message?: string | Error | null;
     sx?: AlertProps['sx'];
     textSx?: AlertProps['sx'];
     disableLog?: boolean;
