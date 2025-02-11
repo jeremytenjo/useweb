@@ -46,9 +46,11 @@ export default function ErrorMessage(props: ErrorMessageProps) {
     >
       <Text
         text={
-          props?.error?.cause?.publicErrorMessage ||
-          errorMessage.replace(/"/g, '').replace('Error:', '') ||
-          'Error'
+          errorMessage === 'undefined'
+            ? 'Error'
+            : props?.error?.cause?.publicErrorMessage ||
+              errorMessage.replace(/"/g, '').replace('Error:', '') ||
+              'Error'
         }
         sx={{
           color: 'semantic.error.200',
