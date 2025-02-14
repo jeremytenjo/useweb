@@ -1,7 +1,7 @@
 {
   "name": "@useweb/ui",
   "description": "UI components to speed up app development",
-  "version": "14.23.4",
+  "version": "14.23.5",
   "main": "index.js",
   "types": "index.d.ts",
   "author": "Jeremy Tenjo",

@@ -33,6 +33,7 @@ export default function ActionBox(defaultProps: ActionBoxProps) {
         borderRadius: '6px',
         border: `1px solid`,
         borderColor: 'neutral.300',
+        overflow: 'hidden',
         ...(themeStyleOverrides ?? {}),
         ...(props.sx || {}),
       }}
