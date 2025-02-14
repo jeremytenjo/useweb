@@ -14,6 +14,7 @@ export type ActionBoxProps = {
     title?: ActionBoxCtasProps['title'];
     singleCTA?: ActionBoxCtasProps['singleCTA'];
     actionBoxCtasProps?: ActionBoxCtasProps;
+    wrapperProps?: Partial<BoxProps>;
 };
 export default function ActionBox(defaultProps: ActionBoxProps): JSX.Element;
 export type ActionBoxHeaderProps = SectionHeaderProps;

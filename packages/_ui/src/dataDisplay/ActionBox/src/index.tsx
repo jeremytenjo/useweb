@@ -18,6 +18,7 @@ export type ActionBoxProps = {
   title?: ActionBoxCtasProps['title']
   singleCTA?: ActionBoxCtasProps['singleCTA']
   actionBoxCtasProps?: ActionBoxCtasProps
+  wrapperProps?: Partial<BoxProps>
 }
 
 export default function ActionBox(defaultProps: ActionBoxProps) {
@@ -37,6 +38,7 @@ export default function ActionBox(defaultProps: ActionBoxProps) {
         ...(themeStyleOverrides ?? {}),
         ...(props.sx || {}),
       }}
+      {...(props.wrapperProps || {})}
     >
       {props.headerProps && (
         <ActionBoxHeader
