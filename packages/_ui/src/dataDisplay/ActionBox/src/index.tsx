@@ -30,8 +30,9 @@ export default function ActionBox(defaultProps: ActionBoxProps) {
     <Box
       data-id={props['data-id'] || 'ActionBox'}
       sx={{
-        backgroundColor: 'neutral.100',
         borderRadius: '6px',
+        border: `1px solid`,
+        borderColor: 'neutral.300',
         ...(themeStyleOverrides ?? {}),
         ...(props.sx || {}),
       }}
@@ -42,7 +43,8 @@ export default function ActionBox(defaultProps: ActionBoxProps) {
           {...props.headerProps}
           sx={{
             p: '15px',
-            pb: 1,
+            borderBottom: '1px solid',
+            borderBottomColor: 'neutral.300',
             ...(props.headerProps?.sx || {}),
           }}
         />
@@ -51,13 +53,7 @@ export default function ActionBox(defaultProps: ActionBoxProps) {
       <Box
         data-id='ActionBoxContent'
         sx={{
-          px: '15px',
-          mb: !props.hideCTAs ? '15px' : '0',
-          ...(props.headerProps
-            ? {}
-            : {
-                pt: '15px',
-              }),
+          p: '15px',
           ...(props.childrenSx || {}),
         }}
       >

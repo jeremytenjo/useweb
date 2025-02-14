@@ -5,6 +5,10 @@ import React from 'react'
 import ActionBox, { type ActionBoxProps } from '../src'
 
 const defaultArgs: ActionBoxProps = {
+  headerProps: {
+    title: 'This is my title',
+    subTitle: 'This is my subtitle',
+  },
   children: <>Hello Action Box</>,
   title: 'This is my title',
   ctas: (
@@ -47,9 +51,18 @@ export const Loading = {
   } as ActionBoxProps,
 }
 
-// export const Variant = {
-//  ...Default,
-//  args: {
-//  ...defaultArgs,
-// } as ActionBoxProps
-// }
+export const NoCtas = {
+  ...Default,
+  args: {
+    ...defaultArgs,
+    hideCTAs: true,
+  } as ActionBoxProps,
+}
+
+export const NoHeader = {
+  ...Default,
+  args: {
+    ...defaultArgs,
+    headerProps: undefined,
+  } as ActionBoxProps,
+}
