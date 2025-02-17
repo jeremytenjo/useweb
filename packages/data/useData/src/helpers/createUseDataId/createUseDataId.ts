@@ -2,7 +2,7 @@ import assert from '@useweb/assert'
 
 import type { PartialRequired } from '../..'
 
-export type GetUseDataIdProps<DataSchema> = {
+export type CreateUseDataIdProps<DataSchema> = {
   name: string
   props: PartialRequired<DataSchema>
   // all props are required by default unless specified in optionalProps
@@ -14,10 +14,12 @@ export type GetUseDataIdProps<DataSchema> = {
   useFirstDefinedPropertyAsId?: boolean
 }
 
-export default function getUseDataId<DataSchema>(props: GetUseDataIdProps<DataSchema>): {
+export default function createUseDataId<DataSchema>(
+  props: CreateUseDataIdProps<DataSchema>,
+): {
   id: string | undefined
 } {
-  assert<GetUseDataIdProps<DataSchema>>({ props, requiredProps: ['name'] })
+  assert<CreateUseDataIdProps<DataSchema>>({ props, requiredProps: ['name'] })
 
   // if useFirstDefinedPropertyAsId is provided, only one prop is required to generate the id
   if (props.useFirstDefinedPropertyAsId) {
@@ -65,4 +67,4 @@ export default function getUseDataId<DataSchema>(props: GetUseDataIdProps<DataSc
   return { id }
 }
 
-export type GetUseDataIdReturn = ReturnType<typeof getUseDataId>
+export type CreateUseDataIdReturn = ReturnType<typeof createUseDataId>
