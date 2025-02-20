@@ -56,7 +56,9 @@ export default function ActionBox(defaultProps: ActionBoxProps) {
       <Box
         data-id='ActionBoxContent'
         sx={{
-          p: '15px',
+          ...(props.children && {
+            p: '15px',
+          }),
           ...(props.childrenSx || {}),
         }}
       >
