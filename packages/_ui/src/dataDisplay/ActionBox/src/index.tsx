@@ -27,10 +27,6 @@ export default function ActionBox(defaultProps: ActionBoxProps) {
     componentName: 'ActionBox',
   })
 
-  const hasValidChildren = React.useMemo(() => {
-    return props.children && props?.children?.type?.() !== null
-  }, [props.children])
-
   return (
     <Box
       data-id={props['data-id'] || 'ActionBox'}
@@ -60,7 +56,7 @@ export default function ActionBox(defaultProps: ActionBoxProps) {
       <Box
         data-id='ActionBoxContent'
         sx={{
-          ...(hasValidChildren && {
+          ...(props.children && {
             p: '15px',
           }),
           ...(props.childrenSx || {}),
