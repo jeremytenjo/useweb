@@ -3,7 +3,6 @@ import MuiDialog, { type DialogProps as MuiDialogProps } from '@mui/material/Dia
 import Box from '@mui/material/Box'
 import IconButton from '@useweb/ui/IconButton'
 import { createSvgIcon } from '@mui/material'
-import SectionHeader from '@useweb/ui/SectionHeader'
 
 export type DialogProps = {
   open: MuiDialogProps['open']
@@ -51,67 +50,14 @@ export default function Dialog(props: DialogProps) {
       <Box
         className='dialog_wrapper'
         sx={{
-          p: '15px',
-          borderWidth: '1px',
-          borderStyle: 'solid',
-
           ...(props.resetStyles ? (resetStyles as any) : {}),
           ...(props.wrapperSx || {}),
         }}
       >
-        {props.title && (
-          <DialogHeader
-            title={props.title}
-            onClose={props.onClose}
-            sx={props.headerSx}
-            hideXIcon={props.hideXIcon}
-          />
-        )}
-        {props.children}
-        {props.ctas && (
-          <DialogCTAs sx={props.ctasSx} ctasPrefix={props.ctasPrefix}>
-            {props.ctas}
-          </DialogCTAs>
-        )}
-      </Box>
-    </MuiDialog>
-  )
-}
-
-const DialogHeader = ({
-  title = '',
-  onClose,
-  sx = {} as DialogProps['headerSx'],
-  hideXIcon,
-}) => {
-  return (
-    <Box
-      className='dialog_header'
-      sx={{
-        mb: '15px',
-        marginLeft: '-15px',
-        marginRight: '-15px',
-        paddingLeft: '15px',
-        paddingRight: '15px',
-        paddingBottom: '15px',
-        borderBottom: '1px solid',
-        borderBottomColor: 'neutral.300',
-        ...sx,
-      }}
-    >
-      <Box
-        sx={{
-          display: 'flex',
-          justifyContent: 'space-between',
-          alignItems: 'center',
-        }}
-      >
-        <SectionHeader title={title} />
-
-        {!hideXIcon && (
+        {!props.hideXIcon && (
           <IconButton
             name='close modal'
-            onClick={onClose}
+            onClick={(e) => props.onClose(e, 'backdropClick')}
             sx={{
               padding: '0',
               width: '25px',
@@ -121,49 +67,9 @@ const DialogHeader = ({
             <IconxSmall />
           </IconButton>
         )}
+        {props.children}
       </Box>
-    </Box>
-  )
-}
-
-const DialogCTAs = ({ children, sx = {} as DialogProps['headerSx'], ctasPrefix }) => {
-  return (
-    <Box
-      className='dialog_ctas'
-      sx={{
-        display: ctasPrefix ? ['grid', 'flex'] : 'flex',
-        justifyContent: ctasPrefix ? ['center', 'space-between'] : 'space-between',
-        mt: '20px',
-        bgcolor: 'red',
-        p: '12px 15px',
-        mx: '-15px',
-        mb: '-15px',
-        backgroundColor: '#F9FAFB',
-        alignItems: 'center',
-        ...sx,
-      }}
-    >
-      <Box
-        data-id='BoxName'
-        sx={{
-          mb: ctasPrefix ? [3, 0] : 0,
-        }}
-      >
-        {ctasPrefix || null}
-      </Box>
-
-      <Box
-        data-id='CTAS'
-        sx={{
-          display: 'flex',
-          justifyContent: 'flex-end',
-          gap: 2,
-          alignItems: 'center',
-        }}
-      >
-        {children}
-      </Box>
-    </Box>
+    </MuiDialog>
   )
 }
 
