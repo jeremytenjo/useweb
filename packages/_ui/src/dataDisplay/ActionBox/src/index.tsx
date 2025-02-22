@@ -28,7 +28,7 @@ export default function ActionBox(defaultProps: ActionBoxProps) {
   })
 
   const hasValidChildren = React.useMemo(() => {
-    return props.children && props?.children?.type() !== null
+    return props.children && props?.children?.type?.() !== null
   }, [props.children])
 
   return (
