@@ -41,7 +41,6 @@ export default function Dialog(props: DialogProps) {
       sx={{
         '& .MuiPaper-root': {
           width: '100%',
-
           ...(props.resetStyles ? resetStyles : {}),
         },
 
@@ -52,9 +51,6 @@ export default function Dialog(props: DialogProps) {
       <Box
         data-id='DialogWrapper'
         sx={{
-          borderWidth: '1px',
-          borderStyle: 'solid',
-
           ...(props.resetStyles ? (resetStyles as any) : {}),
           ...(props.wrapperSx || {}),
         }}
