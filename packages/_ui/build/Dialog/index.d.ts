@@ -6,6 +6,7 @@ export type DialogProps = {
     children: MuiDialogProps['children'];
     muiDialogProps?: Omit<MuiDialogProps, 'open' | 'onClose'>;
     sx?: MuiDialogProps['sx'];
+    childrenSx?: MuiDialogProps['sx'];
     wrapperSx?: MuiDialogProps['sx'];
     title?: string;
     headerSx?: MuiDialogProps['sx'];
