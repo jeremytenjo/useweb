@@ -97,6 +97,7 @@ export default function Autocomplete<
       renderInput={(params) => {
         return (
           <TextField
+            data-id={'AutocompleteTextField'}
             {...props.textFieldProps}
             {...params}
             onChange={(event) => {
