@@ -185,14 +185,14 @@ export default async function getComponentStyles(
       (isContainer || props.type === 'VECTOR' || isShape)
     ) {
       let additionWidth = 0
-      const hasTextChildren = props?.figmaNode?.children?.some((c) => c.type === 'TEXT')
+      const hasTextChildren = props?.figmaNode?.children?.some((c) => {return c.type === 'TEXT'})
 
       // prevent text from truncating
       if (hasTextChildren) {
         additionWidth = additionWidth + 1
       }
 
-      const round = (num) => Math.round(num * 100 + Number.EPSILON) / 100
+      const round = (num) => {return Math.round(num * 100 + Number.EPSILON) / 100}
       if (
         props?.figmaNode?.children?.length === 0 ||
         isIcon ||

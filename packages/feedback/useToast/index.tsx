@@ -41,4 +41,4 @@ export const ToastProvider = ({ children }) => {
   )
 }
 
-export default () => useContext(ToastContext)
+export default () => {return useContext(ToastContext)}

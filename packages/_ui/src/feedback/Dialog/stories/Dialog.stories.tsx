@@ -45,9 +45,9 @@ const Template = (args) => {
 
   return (
     <>
-      <button onClick={() => setOpen((s) => !s)}>Toggle</button>
+      <button onClick={() => {return setOpen((s) => {return !s})}}>Toggle</button>
 
-      <Dialog {...args} open={open} onClose={() => setOpen(false)}>
+      <Dialog {...args} open={open} onClose={() => {return setOpen(false)}}>
         Dialog
       </Dialog>
     </>

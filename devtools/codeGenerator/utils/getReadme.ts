@@ -2,7 +2,7 @@ import type { SuperCodeGeneratorFilesSchema } from '@jeremytenjo/super-code-gene
 
 export default function getReadme(): SuperCodeGeneratorFilesSchema[0] {
   return {
-    path: () => 'README.md',
+    path: () => {return 'README.md'},
     template: ({ name, helpers: { changeCase } }) => {
       const nameLC = changeCase.lowerCase(name)
 

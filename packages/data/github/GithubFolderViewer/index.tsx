@@ -31,6 +31,6 @@ export default function GithubFolderViewer(props) {
 }
 
 GithubFolderViewer.defaultProps = {
-  onDownloadAllFiles: () => null,
-  onFetchedStories: () => null,
+  onDownloadAllFiles: () => {return null},
+  onFetchedStories: () => {return null},
 }

@@ -45,7 +45,7 @@ export default function getPackageJsonCommon({
 
 const getDevDependencies = ({ peerDependencies }) => {
   const devDependencies = peerDependencies.filter(
-    (pd) => !pd.includes('"react"') || !pd.includes('"react-dom"'),
+    (pd) => {return !pd.includes('"react"') || !pd.includes('"react-dom"')},
   )
   const devDependenciesString = devDependencies.join(',\n')
 

@@ -145,7 +145,7 @@ export default async function getChildrenComponents(props: GetChildrenComponents
           const wrapperComponent = getUsewebComponentTags({
             name: 'Link',
             match: uniqueName,
-            formatHrefText: ({ hrefText }) => hrefText.replace('icon', ''),
+            formatHrefText: ({ hrefText }) => {return hrefText.replace('icon', '')},
             childWrapperOpenTag: `<${usewebIconButtonName} name='${uniqueName}'>`,
             childWrapperCloseTag: `</${usewebIconButtonName}>`,
           })
@@ -192,7 +192,7 @@ export default async function getChildrenComponents(props: GetChildrenComponents
 
         // Shapes
         else if (isShape) {
-          const [fill] = child?.fills?.filter((f) => f.type === 'IMAGE') || []
+          const [fill] = child?.fills?.filter((f) => {return f.type === 'IMAGE'}) || []
 
           const { imageUrl } = await getImageFromImageRef({
             imageRef: fill?.imageRef,

@@ -38,7 +38,7 @@ export function useFirestoreListener<
             next(null, doc.data())
             props.onChange({ data: doc.data() as DataSchema, doc })
           },
-          (error) => next(error),
+          (error) => {return next(error)},
         )
 
         return {

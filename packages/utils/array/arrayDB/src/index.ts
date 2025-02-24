@@ -28,17 +28,17 @@ export default {
   ): ArrayDataSchema[] => {
     validate(data)
     let newData = array.slice() as any
-    const exists = newData.some((cItem) => cItem[idKey] === data[idKey])
+    const exists = newData.some((cItem) => {return cItem[idKey] === data[idKey]})
 
     if (!exists) {
       newData[insertMethod](data)
     } else {
       if (ifExists === 'replace') {
-        newData = newData.map((item: any) => (item[idKey] === data[idKey] ? data : item))
+        newData = newData.map((item: any) => {return (item[idKey] === data[idKey] ? data : item)})
       }
 
       if (ifExists === 'remove') {
-        newData = newData.filter((item: any) => item[idKey] !== data[idKey])
+        newData = newData.filter((item: any) => {return item[idKey] !== data[idKey]})
       }
 
       if (ifExists === 'add') {
@@ -56,7 +56,7 @@ export default {
     validate(data)
     validate(id, { validate: 'id' })
     const newData = array.slice()
-    const itemInDataIndex = array.findIndex((data) => data[idKey] === id)
+    const itemInDataIndex = array.findIndex((data) => {return data[idKey] === id})
     newData[itemInDataIndex] = data
     newData[itemInDataIndex][idKey] = id
 
@@ -73,7 +73,7 @@ export default {
   ): ArrayDataSchema[] => {
     validate(id, { validate: 'id' })
     let newData = array.slice()
-    newData = newData.filter((item) => item[idKey] !== id)
+    newData = newData.filter((item) => {return item[idKey] !== id})
 
     return newData
   },

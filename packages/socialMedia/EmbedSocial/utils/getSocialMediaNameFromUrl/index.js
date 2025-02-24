@@ -17,7 +17,7 @@ export default function getSocialMediaNameFromUrl(url) {
   let socialMediaName = false
 
   socialMedias.forEach((sm) => {
-    const isSocialMedia = sm.matches.map((s) => !!urlHost.includes(s)).includes(true)
+    const isSocialMedia = sm.matches.map((s) => {return !!urlHost.includes(s)}).includes(true)
     if (isSocialMedia) socialMediaName = sm.name
   })
 

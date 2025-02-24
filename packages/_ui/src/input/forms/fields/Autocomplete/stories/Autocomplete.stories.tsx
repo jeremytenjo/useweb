@@ -25,7 +25,7 @@ const defaultArgs: AutocompleteProps<DataSchema> = {
       lastName: '2',
     },
   ],
-  hitComponent: (p) => (
+  hitComponent: (p) => {return (
     <Box
       sx={{
         display: 'flex',
@@ -37,9 +37,9 @@ const defaultArgs: AutocompleteProps<DataSchema> = {
 
       <button onClick={p.onClose}>close</button>
     </Box>
-  ),
+  )},
   placeholder: 'placeholder',
-  getOptionLabel: (p) => p.option.title,
+  getOptionLabel: (p) => {return p.option.title},
 }
 
 export default {

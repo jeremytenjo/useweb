@@ -25,7 +25,7 @@ export default async function figmaApi(props: FigmaApiProps) {
   }
 
   const [figmaNode] = fileNodeData.document.children.filter(
-    (c) => c.name.replace(/ /g, '') === props.figmaPageName.replace(/ /g, ''),
+    (c) => {return c.name.replace(/ /g, '') === props.figmaPageName.replace(/ /g, '')},
   )
   if (!figmaNode) {
     throw new Error(`Could not find figma page ${props.figmaPageName}`)
@@ -54,7 +54,7 @@ export async function getFileNodeData(props: GetFileNodeDataProps) {
         'X-FIGMA-TOKEN': props.personalAccessToken,
       },
     })
-    .then((d) => d.json())
+    .then((d) => {return d.json()})
 
   return { fileNodeData }
 }

@@ -20,7 +20,7 @@ export default function ScrollBackToTopIcon({
 
   useEventListener('scroll', handleScroll)
 
-  const handleClick = () => window.scrollTo({ top: 0, behavior: 'smooth' })
+  const handleClick = () => {return window.scrollTo({ top: 0, behavior: 'smooth' })}
 
   return (
     <Animate show={show} {...animationProps}>

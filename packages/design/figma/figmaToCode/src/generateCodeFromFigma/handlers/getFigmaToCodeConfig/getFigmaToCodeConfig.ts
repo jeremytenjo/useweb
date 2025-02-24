@@ -111,7 +111,7 @@ export default async function getFigmaToCodeConfig(
     figmaToCodeConfig.figmaFileId = props.cliArgs.figmaFileId
     figmaToCodeConfig.figmaPageName = props.cliArgs.figmaPageName
     figmaToCodeConfig.filterRootFigmaNodes = ({ figmaNode }) =>
-      figmaNode.id === props.cliArgs.figmaNodeId.replace('%3A', ':')
+      {return figmaNode.id === props.cliArgs.figmaNodeId.replace('%3A', ':')}
 
     return figmaToCodeConfig
   }
@@ -133,7 +133,7 @@ export default async function getFigmaToCodeConfig(
     figmaToCodeConfig.figmaFileId = enquireResult.figmaFileId
     figmaToCodeConfig.figmaPageName = enquireResult.figmaPageName
     figmaToCodeConfig.filterRootFigmaNodes = ({ figmaNode }) =>
-      figmaNode.id === enquireResult.figmaNodeId.replace('%3A', ':')
+      {return figmaNode.id === enquireResult.figmaNodeId.replace('%3A', ':')}
     figmaToCodeConfig.overwrite = true
 
     return figmaToCodeConfig

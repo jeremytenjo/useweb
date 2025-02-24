@@ -6,7 +6,7 @@ const Example = ({ type }) => {
   const divRef = useRef(null)
   const [show, setshow] = useState(null)
 
-  const toggleAnimation = () => setshow(!show)
+  const toggleAnimation = () => {return setshow(!show)}
 
   return (
     <>

@@ -16,14 +16,14 @@ export default () => {
   return (
     <div style={{ color: 'white', display: 'grid', gridAutoFlow: 'column' }}>
       <B title='original' style={listStyle}>
-        {mockData.map((item, index) => (
+        {mockData.map((item, index) => {return (
           <span key={index}>{item.release_date}</span>
-        ))}
+        )})}
       </B>
       <B title='sorted' style={listStyle}>
-        {sortedData.map((item, index) => (
+        {sortedData.map((item, index) => {return (
           <span key={index}>{item.release_date}</span>
-        ))}
+        )})}
       </B>
     </div>
   )

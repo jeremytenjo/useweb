@@ -27,11 +27,11 @@ export default function Tabs(props: TabsProps) {
         gap: '8px',
       }}
     >
-      {props.tabs.map((tab) => (
+      {props.tabs.map((tab) => {return (
         <Box
           component={'button'}
           key={tab.id}
-          onClick={() => setActiveTab(tab.id)}
+          onClick={() => {return setActiveTab(tab.id)}}
           style={{
             ...(activeTab === tab.id
               ? {}
@@ -75,7 +75,7 @@ export default function Tabs(props: TabsProps) {
           )}
           {tab.label}
         </Box>
-      ))}
+      )})}
     </div>
   )
 }

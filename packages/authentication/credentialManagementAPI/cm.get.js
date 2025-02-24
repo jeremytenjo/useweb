@@ -1,5 +1,5 @@
 export default () =>
-  new Promise(async (resolve) => {
+  {return new Promise(async (resolve) => {
     const credentailApiSupported = window.PasswordCredential || window.FederatedCredential
     let user
 
@@ -16,4 +16,4 @@ export default () =>
     } else {
       resolve({ error: 'credential manager not supported' })
     }
-  })
+  })}

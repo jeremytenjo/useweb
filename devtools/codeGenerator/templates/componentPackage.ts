@@ -22,7 +22,7 @@ const template: SuperCodeGeneratorTemplateSchema = {
     ...component.files,
     ...componentStoryFiles,
     {
-      path: () => 'package.json',
+      path: () => {return 'package.json'},
       template: ({ name, helpers: { changeCase } }) => {
         const packageJsonCommon = getPackageJsonCommon({
           addMuiPeerDeps: true,
@@ -37,7 +37,7 @@ const template: SuperCodeGeneratorTemplateSchema = {
       },
     },
     {
-      path: () => '.npmrc',
+      path: () => {return '.npmrc'},
       template: () => {
         return `legacy-peer-deps = true
 engine-strict = true

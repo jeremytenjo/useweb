@@ -13,7 +13,7 @@ export default ({ mediaQuery = 'max-width: 768px' }) => {
     }
   }, [mediaQuery])
 
-  const handleMq = (mq) => setmatches(mq.matches)
+  const handleMq = (mq) => {return setmatches(mq.matches)}
 
   return matches
 }

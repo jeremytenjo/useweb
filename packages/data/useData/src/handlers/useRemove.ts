@@ -35,16 +35,16 @@ export type RemoveReturn<RemoverPayloadProps> = Omit<UseAsyncReturn, 'exec'> & {
 export default function useRemove<DataSchema, RemoverPayloadProps>(
   {
     updateData,
-    onChange = () => null,
+    onChange = () => {return null},
     idKey,
     id,
     getLatestData,
   }: HandlerPayloadType<DataSchema, any, any>,
   {
-    remover = () => null,
-    onRemove = () => null,
-    onRemoveError = () => null,
-    onRemoveLoading = () => null,
+    remover = () => {return null},
+    onRemove = () => {return null},
+    onRemoveError = () => {return null},
+    onRemoveLoading = () => {return null},
     removerPayload: defaultRemoverPayload,
   }: RemoveOptions<DataSchema, RemoverPayloadProps> = {},
 ): RemoveReturn<RemoverPayloadProps> {
@@ -58,7 +58,7 @@ export default function useRemove<DataSchema, RemoverPayloadProps>(
       throw new Error('missing id from remove exec')
     }
     const { latestData } = getLatestData()
-    const removedItem = latestData.find((item) => item[idKey] === removedItemId)
+    const removedItem = latestData.find((item) => {return item[idKey] === removedItemId})
 
     const payload = {
       ...(dynamicPayload || ({} as RemoverPayloadProps)),

@@ -12,9 +12,9 @@ export default async function removeEmptyFolders(props: RemoveEmptyFoldersProps)
   let fileNames = await fsPromises.readdir(props.folderPath)
   if (fileNames.length > 0) {
     const recursiveRemovalPromises = fileNames.map((fileName) =>
-      removeEmptyFolders({
+      {return removeEmptyFolders({
         folderPath: path.join(props.folderPath, fileName),
-      }),
+      })},
     )
     await Promise.all(recursiveRemovalPromises)
 

@@ -32,22 +32,22 @@ export const old = [
     },
     files: [
       {
-        path: () => 'src/index.ts',
-        template: ({ name }) => `
+        path: () => {return 'src/index.ts'},
+        template: ({ name }) => {return `
         export default function ${name}() {
           const title = '${name}'
           return {
             title
           }
         }
-          `,
+          `},
       },
       {
-        path: () => 'package.json',
-        template: ({ name, helpers: { changeCase } }) => `{
+        path: () => {return 'package.json'},
+        template: ({ name, helpers: { changeCase } }) => {return `{
         "name": "@useweb/${changeCase.paramCase(name)}",
         ${packageJsonCommon}
-      }`,
+      }`},
       },
     ],
   },

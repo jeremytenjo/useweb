@@ -5,7 +5,7 @@ export const defaultProps = {
   wrapperStyles: {},
   typographyStyles: {},
   separator: '',
-  onTimeUp: () => null,
+  onTimeUp: () => {return null},
   noText: false,
 }
 

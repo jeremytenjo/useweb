@@ -72,9 +72,9 @@ export default function RadioGroup<FormSchema, ValueSchema = string>(
               ...(props.radioWrapperSx || {}),
             }}
             onClick={() =>
-              handleChange({
+              {return handleChange({
                 value: option.value,
-              })
+              })}
             }
           >
             {option.component}
@@ -85,9 +85,9 @@ export default function RadioGroup<FormSchema, ValueSchema = string>(
               name={props.name as string}
               checked={option.value === selectedOption}
               onChange={() =>
-                handleChange({
+                {return handleChange({
                   value: option.value,
-                })
+                })}
               }
             />
           </Box>

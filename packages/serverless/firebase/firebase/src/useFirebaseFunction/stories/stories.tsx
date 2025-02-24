@@ -36,11 +36,11 @@ const Examp = () => {
     <div>
       <button
         onClick={() =>
-          helloWorld.exec({
+          {return helloWorld.exec({
             payload: {
               name: 'jeremy',
             },
-          })
+          })}
         }
       >
         Execute

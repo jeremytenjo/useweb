@@ -64,7 +64,7 @@ export default function TextField<FormSchema>(defaultProps: TextFieldProps<FormS
     componentName: 'TextField',
   })
 
-  const name = useMemo(() => props.name as string, [props.name])
+  const name = useMemo(() => {return props.name as string}, [props.name])
   const inputType =
     props.type !== 'password' ? props.type : showToggle ? 'text' : 'password'
 
@@ -78,7 +78,7 @@ export default function TextField<FormSchema>(defaultProps: TextFieldProps<FormS
   const { ref, ...restRegister } = register(name, {
     required: props.isRequired ? `${props.label} is required` : props.required,
     maxLength: props?.maxLength,
-    onChange: () => props.onChange && props.onChange({ value: getValues(name) }),
+    onChange: () => {return props.onChange && props.onChange({ value: getValues(name) })},
     ...(props.registerProps || {}),
     validate: props.validate,
     ...(props.registerProps?.pattern
@@ -230,7 +230,7 @@ export default function TextField<FormSchema>(defaultProps: TextFieldProps<FormS
         {inputType === 'password' && Boolean(value) && (
           <Text
             onClick={() => {
-              setShowToggle((s) => !s)
+              setShowToggle((s) => {return !s})
             }}
             data-id={`textfield_showPasswordToggle`}
             text={showToggle ? 'Hide' : 'Show'}

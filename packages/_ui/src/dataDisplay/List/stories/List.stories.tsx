@@ -5,7 +5,7 @@ import { List, type ListProps } from './component'
 
 const defaultArgs: ListProps = {
   data: [<p key='1'>hola</p>, <p key='2'>hola</p>],
-  ListItemComponent: () => <p>hola</p>,
+  ListItemComponent: () => {return <p>hola</p>},
 }
 
 export default {
@@ -29,12 +29,12 @@ export const Default = {
 
 const variantArgs: ListProps = {
   data: [<p key='1'>hola</p>, <p key='2'>hola</p>],
-  ListItemComponent: () => (
+  ListItemComponent: () => {return (
     <li>
       <p>hola</p>
     </li>
-  ),
-  AdjacentItem: () => <p>AdjacentItem</p>,
+  )},
+  AdjacentItem: () => {return <p>AdjacentItem</p>},
 }
 
 export const WithAdjacentItem = {

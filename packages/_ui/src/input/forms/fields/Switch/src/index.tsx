@@ -33,7 +33,7 @@ export default function Switch<FormSchema>(defaultProps: SwitchProps<FormSchema>
     defaultProps,
     componentName: 'Switch',
   })
-  const name = useMemo(() => props.name as string, [props.name])
+  const name = useMemo(() => {return props.name as string}, [props.name])
 
   const {
     register,

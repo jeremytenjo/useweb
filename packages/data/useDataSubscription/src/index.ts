@@ -135,7 +135,7 @@ export default function useDataSubscription<
     }
 
     const res = props.get.fetcher({ next })
-    return () => res.unsubscribe()
+    return () => {return res.unsubscribe()}
   })
 
   const get = {

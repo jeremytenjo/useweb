@@ -9,7 +9,7 @@ export default {
   component: IconBellFeather,
 }
 
-export const Variations = () => (
+export const Variations = () => {return (
   <>
     <B title='Default'>
       <IconBellFeather />
@@ -54,10 +54,10 @@ export const Variations = () => (
       <IconBellFeather
         inputProps={{
           name: 'file_upload',
-          onInput: (file) => console.log(file),
+          onInput: (file) => {return console.log(file)},
         }}
         size='60px'
       />
     </B>
   </>
-)
+)}

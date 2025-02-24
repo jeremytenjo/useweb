@@ -7,7 +7,7 @@ const Wrapper = styled.div`
   ${system}
 `
 
-export default () => (
+export default () => {return (
   <>
     <Wrapper
       styles={{
@@ -73,4 +73,4 @@ export default () => (
       <div>no theme style</div>
     </Wrapper>
   </>
-)
+)}

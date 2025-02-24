@@ -14,6 +14,6 @@ export const UseGithubFolderViewerPropsProvider = ({ children, props }) => {
   )
 }
 
-const useGithubFolderViewerProps = () => useContext(UseGithubFolderViewerPropsContext)
+const useGithubFolderViewerProps = () => {return useContext(UseGithubFolderViewerPropsContext)}
 
 export default useGithubFolderViewerProps

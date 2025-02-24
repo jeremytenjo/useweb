@@ -58,7 +58,7 @@ export const ThemeProvider = ({ children, theme: UsewebTheme }: UiThemeProviderP
   )
 }
 
-const useTheme = () => useContext<UiThemeProviderReturn>(ThemeContext)
+const useTheme = () => {return useContext<UiThemeProviderReturn>(ThemeContext)}
 
 export default useTheme
 

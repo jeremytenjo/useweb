@@ -8,12 +8,12 @@ export default function DesignSystemTypography({ variantNames = [] }) {
 
   return (
     <Box sx={{ padding: '10px' }}>
-      {variantNames.map((variant) => (
+      {variantNames.map((variant) => {return (
         <Box key={variant} sx={{ padding: '10px' }}>
           <Text sx={{ marginBottom: '10px' }} text={variant} />
           <Text variant={variant} text={text} />
         </Box>
-      ))}
+      )})}
     </Box>
   )
 }

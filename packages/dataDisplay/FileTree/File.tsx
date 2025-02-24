@@ -4,7 +4,7 @@ import CloudDownloadIcon from '@material-ui/icons/CloudDownload'
 import Box from '../../_ui/src/dataDisplay/Box/src'
 import downloadString from '../../utils/files/browser/downloadString'
 
-export default function File({ file, name, content, onFileSelected = (d) => d }) {
+export default function File({ file, name, content, onFileSelected = (d) => {return d} }) {
   return (
     <Box
       sx={{
@@ -18,13 +18,13 @@ export default function File({ file, name, content, onFileSelected = (d) => d })
       <div
         role='button'
         style={{ cursor: 'pointer' }}
-        onClick={() => onFileSelected(file)}
-        onKeyPress={(e) => e.key === 'Enter' && onFileSelected(file)}
+        onClick={() => {return onFileSelected(file)}}
+        onKeyPress={(e) => {return e.key === 'Enter' && onFileSelected(file)}}
         tabIndex={0}
       >
         {name}
       </div>
-      <CloudDownloadIcon onClick={() => downloadString(content, name)} fontSize='small' />
+      <CloudDownloadIcon onClick={() => {return downloadString(content, name)}} fontSize='small' />
     </Box>
   )
 }

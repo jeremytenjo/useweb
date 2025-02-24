@@ -7,7 +7,7 @@ export default {
   title: 'Dates/Day',
 }
 
-const Variations = () => (
+const Variations = () => {return (
   <>
     <B title='Default'>
       <Day />
@@ -29,7 +29,7 @@ const Variations = () => (
       <Day isActive />
     </B>
   </>
-)
+)}
 
 const Template = (args) => {
   return (

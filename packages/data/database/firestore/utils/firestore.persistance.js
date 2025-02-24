@@ -1,7 +1,7 @@
 import 'firebase/firestore'
 
 export default (firebase) =>
-  firebase
+  {return firebase
     .firestore()
     .enablePersistence()
     .catch((err) => {
@@ -14,4 +14,4 @@ export default (firebase) =>
         // features required to enable persistence
         console.log(err.code)
       }
-    })
+    })}

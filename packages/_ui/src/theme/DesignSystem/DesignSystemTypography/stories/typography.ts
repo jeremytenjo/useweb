@@ -97,6 +97,6 @@ const variants = {
   fontFamily: ['PoppinsRegular', '-apple-system', 'Roboto'].join(','),
 }
 
-const variantNames = Object.keys(variants).filter((variant) => variant !== 'fontFamily')
+const variantNames = Object.keys(variants).filter((variant) => {return variant !== 'fontFamily'})
 
 export { variants, variantNames }

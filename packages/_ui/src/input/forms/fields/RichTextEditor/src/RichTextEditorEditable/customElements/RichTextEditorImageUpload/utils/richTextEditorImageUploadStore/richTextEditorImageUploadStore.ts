@@ -23,10 +23,10 @@ export type RichTextEditorImageUploadStoreProps = {
 }
 
 export const richTextEditorImageUploadStore = create<RichTextEditorImageUploadStoreProps>(
-  (set) => ({
+  (set) => {return {
     uploadedFilesStatus: [],
     addUploadedFilesStatus: ({ value }) =>
-      set((current) => {
+      {return set((current) => {
         // add value to uploadedFilesStatus
         const latest = [...current.uploadedFilesStatus].slice()
 
@@ -35,9 +35,9 @@ export const richTextEditorImageUploadStore = create<RichTextEditorImageUploadSt
         return {
           uploadedFilesStatus: latest,
         }
-      }),
+      })},
     updateUploadedFilesStatus: (props: { value: UpdateUploadedFilesStatusSchema }) =>
-      set((current) => {
+      {return set((current) => {
         // update uploadedFilesStatus
         const latest = [...current.uploadedFilesStatus].slice()
 
@@ -56,8 +56,8 @@ export const richTextEditorImageUploadStore = create<RichTextEditorImageUploadSt
         return {
           uploadedFilesStatus: updatedFilesStatus,
         }
-      }),
-  }),
+      })},
+  }},
 )
 
 // Get by blob url
@@ -65,7 +65,7 @@ export const getRichTextEditorImageUploadStoreFileByBlobUrl = (props: { id: stri
   const uploadedFilesStatus =
     richTextEditorImageUploadStore.getState().uploadedFilesStatus
 
-  const file = uploadedFilesStatus.find((f) => f.id === props.id)
+  const file = uploadedFilesStatus.find((f) => {return f.id === props.id})
 
   return {
     file,
@@ -77,7 +77,7 @@ export const getRichTextEditorImageUploadStoreFileByUrl = (props: { url: string 
   const uploadedFilesStatus =
     richTextEditorImageUploadStore.getState().uploadedFilesStatus
 
-  const file = uploadedFilesStatus.find((f) => f.url === props.url)
+  const file = uploadedFilesStatus.find((f) => {return f.url === props.url})
 
   return {
     file,

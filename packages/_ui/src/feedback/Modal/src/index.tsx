@@ -15,7 +15,7 @@ export type ModalProps = {
 
 export default function Modal({
   open = false,
-  onClose = () => null,
+  onClose = () => {return null},
   children,
   backdropProps = {},
   wrapperSx = {},

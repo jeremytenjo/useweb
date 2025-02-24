@@ -37,9 +37,9 @@ const Template = () => {
 
   return (
     <>
-      <button onClick={() => getMovies.exec()}>trigger result</button>
+      <button onClick={() => {return getMovies.exec()}}>trigger result</button>
 
-      <button onClick={() => getMovies.exec({ showError: true })}>trigger error</button>
+      <button onClick={() => {return getMovies.exec({ showError: true })}}>trigger error</button>
 
       <UseAsyncUi<ExecProps, ResultSchema>
         asyncFunctionVariable={getMovies}

@@ -112,12 +112,12 @@ export default function LinkTabs(defaultProps: LinkTabsProps) {
                 })
 
                 const selectValueNotInOptions = !linkSelectOptions.find(
-                  (o) => o.value === selectValue,
+                  (o) => {return o.value === selectValue},
                 )
 
                 if (selectValueNotInOptions) {
                   selectValue = linkSelectOptions.find((o) =>
-                    selectValue.includes(o.value),
+                    {return selectValue.includes(o.value)},
                   )?.value
                 }
 

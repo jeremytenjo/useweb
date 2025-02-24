@@ -33,9 +33,9 @@ export default function FirebaseFunctionTester<ResultProps = any, ExecProps = an
     <FetchingUi<ResultProps, ExecProps>
       {...fetchingUiProps}
       onClick={(execProps) =>
-        func.exec({
+        {return func.exec({
           payload: execProps || payload,
-        })
+        })}
       }
       loading={func.loading}
       error={func.error}

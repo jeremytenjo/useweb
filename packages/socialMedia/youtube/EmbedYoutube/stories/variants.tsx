@@ -25,9 +25,9 @@ const Variants = ({ Component: EmbedYoutube }) => {
 }
 
 export default ({ onlyBase }) =>
-  V({
+  {return V({
     dir: 'socialMedia/youtube/EmbedYoutube',
     // styles: require.context('../styles', true, /index.js$/),
     Variants,
     onlyBase,
-  })
+  })}

@@ -39,7 +39,7 @@ export default function RichTextEditor<FormSchema>(
 ) {
   const addedIntialValueRef = React.useRef(false)
   const [editor] = React.useState<ReactEditor>(() =>
-    withImages(withHistory(withReact(createEditor()))),
+    {return withImages(withHistory(withReact(createEditor())))},
   )
   const field = useCustomField<any, any>({
     name: props.name,

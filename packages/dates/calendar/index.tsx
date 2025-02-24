@@ -83,17 +83,17 @@ const Calendar = ({ onDateSelect, yearRange, events }) => {
         <DatePicker type='year' onSelect={handleYearSelect} yearRange={yearRange} />
       </DatePickersCon>
       <WeekDaysTitles>
-        {daysList.map((title) => (
+        {daysList.map((title) => {return (
           <span key={title}>{title}</span>
-        ))}
+        )})}
       </WeekDaysTitles>
       <DayGrid>
         {currentMonthDaysArray.map((day) => {
           const isCurrentDay = defineIsCurrentDate(day)
           const active = day === selectedDay
           const dayDate = new Date(`${selectedMonth} ${day}, ${selectedYear}`)
-          const filterDate = events.filter(({ date }) => isSameDay(date, dayDate))
-          const statuses = [...new Set(filterDate.map(({ status }) => status))]
+          const filterDate = events.filter(({ date }) => {return isSameDay(date, dayDate)})
+          const statuses = [...new Set(filterDate.map(({ status }) => {return status}))]
 
           return day ? (
             <Day

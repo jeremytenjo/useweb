@@ -56,7 +56,7 @@ export default function RouterLinkedSelect(defaultProps: RouterLinkedSelectProps
 
       {router.isReady && (
         <Form
-          onSubmit={() => null}
+          onSubmit={() => {return null}}
           sx={{
             width: '100%',
             ...(props.sx || {}),

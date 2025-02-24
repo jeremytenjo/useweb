@@ -73,8 +73,12 @@ export default function Autocomplete<
       key={autocompleKey}
       id={props.id}
       options={props.options || []}
-      getOptionLabel={(option: any) => props.getOptionLabel({ option })}
-      filterOptions={(x) => x}
+      getOptionLabel={(option: any) => {
+        return props.getOptionLabel({ option })
+      }}
+      filterOptions={(x) => {
+        return x
+      }}
       sx={{
         width: 300,
         ...(themeStyleOverrides || {}),
@@ -90,53 +94,55 @@ export default function Autocomplete<
           </li>
         )
       }}
-      renderInput={(params) => (
-        <TextField
-          {...props.textFieldProps}
-          {...params}
-          onChange={(event) => {
-            props.onTextfieldChange?.({ value: event.currentTarget.value })
-          }}
-          placeholder={props.placeholder}
-          InputProps={{
-            ...params.InputProps,
-            ...(props.textFieldProps?.InputProps || {}),
-          }}
-          sx={{
-            border: `1px solid`,
-            borderColor: 'neutral.300',
-            borderRadius: '14px',
-            color: 'neutral.600',
-
-            '& .MuiInputBase': {
-              p: '8px !important',
-            },
-
-            '& fieldset': {
-              border: 'none',
-            },
-
-            '& .MuiInputBase-root': {
-              pr: '8px !important',
-            },
-
-            '& .MuiAutocomplete-endAdornment': {
-              display: 'none',
-            },
-
-            '& input': {
+      renderInput={(params) => {
+        return (
+          <TextField
+            {...props.textFieldProps}
+            {...params}
+            onChange={(event) => {
+              props.onTextfieldChange?.({ value: event.currentTarget.value })
+            }}
+            placeholder={props.placeholder}
+            InputProps={{
+              ...params.InputProps,
+              ...(props.textFieldProps?.InputProps || {}),
+            }}
+            sx={{
+              border: `1px solid`,
+              borderColor: 'neutral.300',
+              borderRadius: '14px',
               color: 'neutral.600',
-              p: '0px !important',
-              fontSize: '14px',
-              '&::placeholder': {
-                color: 'neutral.100',
-              },
-            },
 
-            ...(props?.textFieldProps?.sx || {}),
-          }}
-        />
-      )}
+              '& .MuiInputBase': {
+                p: '8px !important',
+              },
+
+              '& fieldset': {
+                border: 'none',
+              },
+
+              '& .MuiInputBase-root': {
+                pr: '8px !important',
+              },
+
+              '& .MuiAutocomplete-endAdornment': {
+                display: 'none',
+              },
+
+              '& input': {
+                color: 'neutral.600',
+                p: '0px !important',
+                fontSize: '14px',
+                '&::placeholder': {
+                  color: 'neutral.100',
+                },
+              },
+
+              ...(props?.textFieldProps?.sx || {}),
+            }}
+          />
+        )
+      }}
     />
   )
 }

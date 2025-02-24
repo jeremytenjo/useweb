@@ -13,18 +13,18 @@ export default async function getAllComponentsInPage(props: GetAllComponentsInPa
 
   const allFigmaNodes: FigmaNodeProps[] = global.allFigmaNodes
   const componentSets: FigmaNodeProps[] = allFigmaNodes.filter(
-    (n) => n.type === 'COMPONENT_SET',
+    (n) => {return n.type === 'COMPONENT_SET'},
   )
-  const components: FigmaNodeProps[] = allFigmaNodes.filter((n) => n.type === 'COMPONENT')
+  const components: FigmaNodeProps[] = allFigmaNodes.filter((n) => {return n.type === 'COMPONENT'})
   const componentsWithoutComponentSetVariants: FigmaNodeProps[] = components.filter((c) =>
-    componentSets.some((cs) => !cs.children.some((cc) => cc.id === c.id)),
+    {return componentSets.some((cs) => {return !cs.children.some((cc) => {return cc.id === c.id})})},
   )
 
-  const componentSetsMainComponents: FigmaNodeProps[] = componentSets.map((cs) => ({
+  const componentSetsMainComponents: FigmaNodeProps[] = componentSets.map((cs) => {return {
     ...cs.children[0],
     name: cs.name,
     variants: cs.children,
-  }))
+  }})
 
   const addRawComponents = props?.cliArgs?.figmaUrl || props?.cliArgs?.enquireFigmaUrl
 

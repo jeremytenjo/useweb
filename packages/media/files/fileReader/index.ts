@@ -39,7 +39,7 @@ export default function fileReader({
 }
 
 const handleFullCompress = (file) =>
-  new Promise(async (resolve) => {
+  {return new Promise(async (resolve) => {
     const resize = await import('../../images/Image/utils/resize/index')
     const fileResized = await resize.default(file, 100)
     const compress = await import('../../images/Image/utils/compress/index')
@@ -50,4 +50,4 @@ const handleFullCompress = (file) =>
     })
 
     resolve(blobToFile)
-  })
+  })}

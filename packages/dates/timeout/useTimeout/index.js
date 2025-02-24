@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react'
 
-export default ({ seconds, callback = () => null, reseter }) => {
+export default ({ seconds, callback = () => {return null}, reseter }) => {
   const timeoutRef = useRef(null)
 
   useEffect(() => {
@@ -8,10 +8,10 @@ export default ({ seconds, callback = () => null, reseter }) => {
       callback()
     }, seconds)
 
-    return () => clear()
+    return () => {return clear()}
   }, [reseter])
 
-  const clear = () => clearTimeout(timeoutRef.current)
+  const clear = () => {return clearTimeout(timeoutRef.current)}
 
   return { clear }
 }

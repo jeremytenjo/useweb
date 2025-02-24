@@ -5,7 +5,7 @@ export default function groupArrayData({
   groupLength = 3,
 }: GroupArrayDataProps) {
   const groupedArray = array.reduce(
-    (r, e, i) => (i % groupLength ? r[r.length - 1].push(e) : r.push([e])) && r,
+    (r, e, i) => {return (i % groupLength ? r[r.length - 1].push(e) : r.push([e])) && r},
     [],
   )
 

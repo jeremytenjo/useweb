@@ -19,7 +19,7 @@ export default async function getAllGithubFiles({ githubFolderUrl, owner, repo }
 
   const foldersData = await getFoldersFiles({ files, owner, repo })
 
-  const rootFiles = files.filter((file) => file.type === 'file')
+  const rootFiles = files.filter((file) => {return file.type === 'file'})
   const allFiles = [...foldersData, ...rootFiles]
 
   return allFiles

@@ -16,7 +16,7 @@ export default function FetchTester<ResultProps = any, ExecProps = any>(
     <FetchingUi<ResultProps, ExecProps>
       {...props}
       onClick={(execProps = {}) =>
-        func.request({ ...(props?.payload || {}), ...execProps })
+        {return func.request({ ...(props?.payload || {}), ...execProps })}
       }
       loading={func.fetching}
       error={func.error}

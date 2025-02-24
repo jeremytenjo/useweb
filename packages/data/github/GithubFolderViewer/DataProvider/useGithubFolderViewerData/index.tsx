@@ -65,6 +65,6 @@ export const UseGithubFolderViewerDataProvider = ({ children }) => {
  * errorFetching: object
  * }} object
  */
-const useGithubFolderViewerData = () => useContext(UseGithubFolderViewerDataContext)
+const useGithubFolderViewerData = () => {return useContext(UseGithubFolderViewerDataContext)}
 
 export default useGithubFolderViewerData

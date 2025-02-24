@@ -47,19 +47,19 @@ export default function useGet<DataSchema, FetcherPayloadProps extends object>(
   {
     id,
     defaultData = [],
-    onChange = () => null,
+    onChange = () => {return null},
     onlyLocalStorage,
     enableLocalStorage,
   }: HandlerPayloadType<DataSchema, FetcherPayloadProps, any>,
   {
-    fetcher = () => [],
+    fetcher = () => {return []},
     fetcherPayload,
     swrProps = {},
-    onGet = () => null,
-    onGetError = () => null,
+    onGet = () => {return null},
+    onGetError = () => {return null},
     getOnMount = true,
     localStorageOptions,
-    formatDataFn = ({ data = [] }) => data,
+    formatDataFn = ({ data = [] }) => {return data},
     /** show loading on mount */
     initFetching,
     revalidateIfStale = false,
@@ -81,14 +81,14 @@ export default function useGet<DataSchema, FetcherPayloadProps extends object>(
 
   // SWR
   const swrKey = (prefix = '') =>
-    idIsStringUndefined ? null : getOnMount && id ? formatKey(prefix + id) : null
-  const swrId = useMemo(() => swrKey(), [id])
+    {return idIsStringUndefined ? null : getOnMount && id ? formatKey(prefix + id) : null}
+  const swrId = useMemo(() => {return swrKey()}, [id])
 
   const localStorageKey = idIsStringUndefined
-    ? () => undefined
+    ? () => {return undefined}
     : enableLocalStorage && id
-    ? () => formatKey('localStorage_' + id)
-    : () => undefined
+    ? () => {return formatKey('localStorage_' + id)}
+    : () => {return undefined}
 
   // https://swr.vercel.app/docs/mutation
   const { mutate: globalMutate, cache } = useSWRConfig()
@@ -161,7 +161,7 @@ export default function useGet<DataSchema, FetcherPayloadProps extends object>(
   const exec = (payload: FetcherPayloadProps | undefined) => {
     globalMutate(
       swrKey(),
-      async () => await fetcher(payload || (fetcherPayload as FetcherPayloadProps)),
+      async () => {return await fetcher(payload || (fetcherPayload as FetcherPayloadProps))},
       {
         revalidate: false,
         ...(swrProps || {}),
@@ -192,12 +192,12 @@ export default function useGet<DataSchema, FetcherPayloadProps extends object>(
   // Return values
 
   const fetching = useMemo(
-    () => getFetching(),
+    () => {return getFetching()},
     [swr.data, swr.error, localStorageData.data, localStorageData.error, swrKey()],
   )
 
   const data = useMemo(
-    () => getReturnData(),
+    () => {return getReturnData()},
     [swr.data, localStorageData.data, defaultData],
   )
 
@@ -223,8 +223,8 @@ export default function useGet<DataSchema, FetcherPayloadProps extends object>(
   }
 
   const dataIsEmpty = Boolean(id && !fetching && Boolean(!data.length))
-  const firstItem = useMemo(() => data?.[0], [data])
-  const lastItem = useMemo(() => data?.[data?.length - 1], [data])
+  const firstItem = useMemo(() => {return data?.[0]}, [data])
+  const lastItem = useMemo(() => {return data?.[data?.length - 1]}, [data])
 
   return {
     exec,

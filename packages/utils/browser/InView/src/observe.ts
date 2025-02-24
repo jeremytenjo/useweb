@@ -46,7 +46,7 @@ function getRootId(root: IntersectionObserverInit['root']) {
 export function optionsToId(options: IntersectionObserverInit) {
   return Object.keys(options)
     .sort()
-    .filter((key) => options[key] !== undefined)
+    .filter((key) => {return options[key] !== undefined})
     .map((key) => {
       return `${key}_${key === 'root' ? getRootId(options.root) : options[key]}`
     })
@@ -70,7 +70,7 @@ function createObserver(options: IntersectionObserverInit) {
         // -Firefox ignores `threshold` when considering `isIntersecting`, so it will never be false again if `threshold` is > 0
         const inView =
           entry.isIntersecting &&
-          thresholds.some((threshold) => entry.intersectionRatio >= threshold)
+          thresholds.some((threshold) => {return entry.intersectionRatio >= threshold})
 
         // @ts-ignore
         if (options.trackVisibility && typeof entry.isVisible === 'undefined') {

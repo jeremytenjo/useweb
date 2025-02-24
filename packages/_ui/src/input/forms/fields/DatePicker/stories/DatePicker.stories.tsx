@@ -25,7 +25,7 @@ const Template = (args: DatePickerProps<any>) => {
         console.log(formValues)
       }}
     >
-      <DatePicker {...args} onChange={(n) => console.log(n)} name='date' />
+      <DatePicker {...args} onChange={(n) => {return console.log(n)}} name='date' />
 
       <div>
         <Button

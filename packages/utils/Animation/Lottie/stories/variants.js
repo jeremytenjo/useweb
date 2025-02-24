@@ -15,9 +15,9 @@ const Variants = ({ Component: Lottie }) => {
 }
 
 export default ({ onlyBase }) =>
-  V({
+  {return V({
     dir: 'utils/Animation/Lottie',
     // styles: require.context('../styles', true, /index.js$/),
     Variants,
     onlyBase,
-  })
+  })}

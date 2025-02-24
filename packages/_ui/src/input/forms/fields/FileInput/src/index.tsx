@@ -82,16 +82,16 @@ export default function FileInput<FormSchema>(defaultProps: FileInputProps<FormS
   })
   const inputRef = useRef<HTMLInputElement>(null)
   const formContext = useFormContext()
-  const name = useMemo(() => props.name as string, [props.name])
+  const name = useMemo(() => {return props.name as string}, [props.name])
   formContext.register(name, {
     required: props.isRequired
       ? `${props.title || String(props.name)} is required`
       : props.required,
     onChange: () =>
-      props.onChange && props.onChange({ value: formContext.getValues(name) }),
+      {return props.onChange && props.onChange({ value: formContext.getValues(name) })},
     ...(props.registerProps || {}),
     validate: props.validate
-      ? (v) => props.validate({ files: v, file: v?.[0] }) as any
+      ? (v) => {return props.validate({ files: v, file: v?.[0] }) as any}
       : undefined,
   })
   const addedFiles = formContext.watch(name) || []
@@ -366,13 +366,13 @@ export function ImageFile<FormSchema>(props: ImageFileProps<FormSchema>) {
       <FullscreenImage
         src={props.src}
         open={openDialog}
-        onClose={() => setOpenDialog(false)}
+        onClose={() => {return setOpenDialog(false)}}
         imageProps={props?.imageProps || {}}
       />
 
       <Box
         data-id='ImageFile'
-        onClick={() => setOpenDialog(true)}
+        onClick={() => {return setOpenDialog(true)}}
         sx={{
           position: 'relative',
           width: 'fit-content',
@@ -497,7 +497,7 @@ const FileWrapper = (props: FileWrapperProps) => {
   const handleRemove = () => {
     if (props.onRemove) {
       const updatedAddedFiles: AddedFilesProps[] = props.addedFiles.filter(
-        (file) => file.id !== props.id,
+        (file) => {return file.id !== props.id},
       )
 
       props.onRemove({

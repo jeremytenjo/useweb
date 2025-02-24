@@ -10,7 +10,7 @@ export default function getTextAndIcon(props) {
   return data
 }
 
-const map = (props) => ({
+const map = (props) => {return {
   loading: {
     text: props.loadingText || props.text,
     icon: <IconLoading plain size='20px' color='secondary' />,
@@ -35,4 +35,4 @@ const map = (props) => ({
     foregroundColor: 'darkgray',
     backgroundColor: '#ECECEC',
   },
-})
+}}

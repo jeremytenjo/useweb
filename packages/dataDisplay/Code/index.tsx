@@ -17,7 +17,6 @@ export default function Code({
   language = 'javascript',
   stringify = false,
   style = atomOneLight,
-  tooltipPlacement = 'left',
   ...rest
 }) {
   const syntax = stringify ? JSON.stringify(code, null, 1) : code

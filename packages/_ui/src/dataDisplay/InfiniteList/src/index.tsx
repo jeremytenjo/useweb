@@ -61,9 +61,9 @@ export default function InfiniteList<DataSchema extends { id: string | number }>
     ...(props.useInfiniteListProps ?? {}),
   })
   const arrayfrom = Array.from({ length: props.loadingItemsLength || 10 }).map(
-    (_, id) => ({
+    (_, id) => {return {
       id: id.toString(),
-    }),
+    }},
   )
   const showError = dataList.error
   const showEmpty = dataList.dataIsEmpty && !showError
@@ -98,12 +98,12 @@ export default function InfiniteList<DataSchema extends { id: string | number }>
         {!dataList.loading &&
           !showError &&
           !dataList.dataIsEmpty &&
-          dataList.data.map((data, index) => (
+          dataList.data.map((data, index) => {return (
             <li key={data.id}>{props.itemComponent({ data, index })}</li>
-          ))}
+          )})}
 
         {/* Loading */}
-        {loading && arrayfrom.map((_, id) => <li key={id}>{props.loadingComponent}</li>)}
+        {loading && arrayfrom.map((_, id) => {return <li key={id}>{props.loadingComponent}</li>})}
       </Box>
 
       {/* Error */}

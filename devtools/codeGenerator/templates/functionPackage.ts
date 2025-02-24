@@ -22,7 +22,7 @@ const template: SuperCodeGeneratorTemplateSchema = {
     ...method.files,
     ...functionStoryFiles,
     {
-      path: () => 'package.json',
+      path: () => {return 'package.json'},
       template: ({ name, helpers: { changeCase } }) => {
         const packageJsonCommon = getPackageJsonCommon({
           addMuiPeerDeps: false,

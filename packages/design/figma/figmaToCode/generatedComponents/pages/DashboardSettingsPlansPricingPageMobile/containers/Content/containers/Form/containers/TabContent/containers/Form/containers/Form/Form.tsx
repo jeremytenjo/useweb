@@ -30,7 +30,7 @@ const Wrapper = ({ children }) => {
         justifyContent: 'center',
         justifyItems: 'center',
       }}
-      onSubmit={(formProps) => console.log(formProps)}
+      onSubmit={(formProps) => {return console.log(formProps)}}
     >
       {children}
     </Form>

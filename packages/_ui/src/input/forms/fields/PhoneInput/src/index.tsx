@@ -47,7 +47,7 @@ export default function PhoneInput<FormSchema>(
       componentName: 'PhoneInput',
     },
   )
-  const name = useMemo(() => props.name as string, [props.name])
+  const name = useMemo(() => {return props.name as string}, [props.name])
 
   const {
     register,

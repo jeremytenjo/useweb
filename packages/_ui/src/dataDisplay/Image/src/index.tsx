@@ -51,13 +51,13 @@ export default function Image(props: ImageProps) {
           ...(sx?.width && {
             width: Array.isArray(sx.width)
               ? sx?.width.map((w: string) =>
-                  !w
+                  {return !w
                     ? ''
                     : `${w} ${
                         typeof w === 'string' && !w.includes('important')
                           ? '!important'
                           : ''
-                      }`,
+                      }`},
                 )
               : typeof sx.width === 'number'
               ? `${sx.width}px !important`
@@ -69,13 +69,13 @@ export default function Image(props: ImageProps) {
           ...(sx?.height && {
             height: Array.isArray(sx.height)
               ? sx?.height.map((h: string) =>
-                  !h
+                  {return !h
                     ? ''
                     : `${h} ${
                         typeof h === 'string' && !h.includes('important')
                           ? '!important'
                           : ''
-                      }`,
+                      }`},
                 )
               : typeof sx.height === 'number'
               ? `${sx.height}px !important`

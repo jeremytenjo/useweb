@@ -10,7 +10,7 @@ export const defaultProps = {
   activeColor: '#00BFA5',
   statuses: [],
   events: [],
-  onClick: () => null,
+  onClick: () => {return null},
 }
 
 export const propTypes = {

@@ -2,7 +2,7 @@ import React from 'react'
 
 import Lottie from '../..'
 
-export default (props) => (
+export default (props) => {return (
   <Lottie
     {...props}
     animationData={{
@@ -426,4 +426,4 @@ export default (props) => (
       markers: [],
     }}
   />
-)
+)}

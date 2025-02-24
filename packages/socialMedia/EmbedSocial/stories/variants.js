@@ -25,9 +25,9 @@ const Variants = ({ Component: EmbedSocial }) => {
 }
 
 export default ({ onlyBase }) =>
-  V({
+  {return V({
     dir: 'socialMedia/EmbedSocial',
     // styles: require.context('../styles', true, /index.js$/),
     Variants,
     onlyBase,
-  })
+  })}

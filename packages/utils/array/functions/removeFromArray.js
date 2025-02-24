@@ -6,7 +6,7 @@ module.exports = function removeFromArray(
     join: '',
   },
 ) {
-  const index = string.split('/').findIndex((i) => i === word)
+  const index = string.split('/').findIndex((i) => {return i === word})
   return string
     .split(options.split)
     .slice(index + 1)

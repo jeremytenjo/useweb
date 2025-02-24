@@ -9,7 +9,7 @@ export type GenerateComponentsProps = {
 export default async function generatePageComponents(props: GenerateComponentsProps) {
   const figmaPageComponents = props.globalData.rootFigmaNode.children.filter((child) => {
     return (
-      !props.globalData.allComponentsInFigmaPage.some((c) => c.id === child.id) &&
+      !props.globalData.allComponentsInFigmaPage.some((c) => {return c.id === child.id}) &&
       (child.type === 'GROUP' || child.type === 'FRAME')
     )
   })

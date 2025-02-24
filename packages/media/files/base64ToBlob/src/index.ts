@@ -5,7 +5,7 @@ export type Base64ToBinaryProps = { base64: string }
   })
  */
 export default async function base64ToBlob(props: Base64ToBinaryProps) {
-  const blob = await fetch(props.base64).then((res) => res.blob())
+  const blob = await fetch(props.base64).then((res) => {return res.blob()})
 
   return blob
 }

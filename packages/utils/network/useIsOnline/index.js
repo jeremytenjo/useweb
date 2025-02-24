@@ -13,8 +13,8 @@ const getOnlineStatus = () => {
 export const IsOnlineProvider = ({ children }) => {
   const [isOnline, setIsOnline] = useState(getOnlineStatus())
 
-  const goOnline = () => setIsOnline(true)
-  const goOffline = () => setIsOnline(false)
+  const goOnline = () => {return setIsOnline(true)}
+  const goOffline = () => {return setIsOnline(false)}
 
   useEffect(() => {
     Window().addEventListener('online', goOnline)
@@ -39,4 +39,4 @@ export const IsOnlineProvider = ({ children }) => {
   )
 }
 
-export default () => useContext(IsOnlineContext)
+export default () => {return useContext(IsOnlineContext)}

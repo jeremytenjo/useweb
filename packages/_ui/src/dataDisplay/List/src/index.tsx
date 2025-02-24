@@ -26,7 +26,7 @@ export default function List<DataItemType, ListItemPropsTypes = any>({
   ListItemComponent,
   listItemProps = {},
   sx = {},
-  onItemClick = () => null,
+  onItemClick = () => {return null},
   AdjacentItem,
   EmptyDataComponent = null,
   horizontalFullWidth,
@@ -135,7 +135,7 @@ const Li = ({ onItemClick, index, item, listItemProps, Child, outputRaw = false 
         index={index}
         itemData={item}
         listItemProps={listItemProps}
-        onClick={(e) => onItemClick({ event: e, data: item })}
+        onClick={(e) => {return onItemClick({ event: e, data: item })}}
       />
     )
   }
@@ -143,7 +143,7 @@ const Li = ({ onItemClick, index, item, listItemProps, Child, outputRaw = false 
   return (
     <Box
       component='li'
-      onClick={(e) => onItemClick({ event: e, data: item })}
+      onClick={(e) => {return onItemClick({ event: e, data: item })}}
       sx={{
         listStyle: 'none',
       }}
@@ -153,7 +153,7 @@ const Li = ({ onItemClick, index, item, listItemProps, Child, outputRaw = false 
   )
 }
 
-const horizontalFullWidthStyles = ({ leftSpace }) => ({
+const horizontalFullWidthStyles = ({ leftSpace }) => {return {
   gridTemplateColumns: 'fit-content(100%)',
   gridAutoFlow: 'column',
   whiteSpace: 'nowrap',
@@ -166,4 +166,4 @@ const horizontalFullWidthStyles = ({ leftSpace }) => ({
   },
   ...(leftSpace ? { '&:before': { content: "''", width: leftSpace } } : {}),
   '&:after': { content: "''", width: '0.1px' },
-})
+}}

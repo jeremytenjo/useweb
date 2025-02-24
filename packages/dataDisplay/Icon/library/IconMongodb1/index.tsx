@@ -3,7 +3,7 @@ import React from 'react'
 /* eslint-disable react/no-unknown-property */
 import Icon from '../../src'
 
-export default (props) => (
+export default (props) => {return (
   <Icon {...props} customChildren={props.children}>
     <svg viewBox='0 0 512 146'>
       <g fill='none' fillRule='evenodd'>
@@ -42,4 +42,4 @@ export default (props) => (
       </g>
     </svg>
   </Icon>
-)
+)}

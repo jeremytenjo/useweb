@@ -88,7 +88,7 @@ export default async function getUsewebComponent(props: GetUsewebComponentProps)
     }
 
     const buttonChildren =
-      props.figmaNode?.children?.filter((c) => c.type === 'TEXT')?.[0]?.characters ||
+      props.figmaNode?.children?.filter((c) => {return c.type === 'TEXT'})?.[0]?.characters ||
       props.name
     comp += `<Button name='${props.name}'>${buttonChildren}</Button>\n`
   }

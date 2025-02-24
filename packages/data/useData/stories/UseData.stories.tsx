@@ -85,28 +85,28 @@ const Template = () => {
       <div style={{ display: 'grid', gridGap: '10px', gridAutoFlow: 'column' }}>
         <button
           onClick={() =>
-            latestMovies.get.exec({
+            {return latestMovies.get.exec({
               id: 'execId',
-            })
+            })}
           }
         >
           Get
         </button>
         <button
           onClick={() =>
-            latestMovies.create.exec({ value: { id: Math.random(), name: 'Tenjo' } })
+            {return latestMovies.create.exec({ value: { id: Math.random(), name: 'Tenjo' } })}
           }
         >
           Create
         </button>
         <button
           onClick={() =>
-            latestMovies.update.exec({ id: 1, value: { id: 1, name: 'New Jeremy' } })
+            {return latestMovies.update.exec({ id: 1, value: { id: 1, name: 'New Jeremy' } })}
           }
         >
           Update
         </button>
-        <button onClick={() => latestMovies.remove.exec({ id: 1 })}>Remove</button>
+        <button onClick={() => {return latestMovies.remove.exec({ id: 1 })}}>Remove</button>
       </div>
 
       <br />
@@ -142,10 +142,10 @@ type UseNameStoreProps = {
   setcategory: (props: { value: string }) => any
 }
 
-const useCreatorStore = create<UseNameStoreProps>((set) => ({
+const useCreatorStore = create<UseNameStoreProps>((set) => {return {
   category: '1',
-  setcategory: ({ value }) => set(() => ({ category: value })),
-}))
+  setcategory: ({ value }) => {return set(() => {return { category: value }})},
+}})
 
 type FetcherPayloadPropsDynamiId = {
   category: string

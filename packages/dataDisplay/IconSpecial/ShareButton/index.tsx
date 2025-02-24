@@ -13,8 +13,8 @@ type Props = {
 
 export default function ShareButton({
   data,
-  onShare = () => false,
-  onError = () => null,
+  onShare = () => {return false},
+  onError = () => {return null},
   children,
   ...rest
 }: Props) {

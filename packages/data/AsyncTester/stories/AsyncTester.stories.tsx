@@ -4,7 +4,7 @@ import React from 'react'
 import { AsyncTester, type AsyncTesterProps } from './component'
 
 const defaultArgs: AsyncTesterProps = {
-  fn: () => ({ hello: 'you' }),
+  fn: () => {return { hello: 'you' }},
   autoExec: true,
 }
 

@@ -3,14 +3,14 @@ export default function removeDuplicatesFromArray({ data, comp }) {
 }
 
 // [1,2]
-const handleArrayWithSingleValues = (data) => Array.from(new Set(data))
+const handleArrayWithSingleValues = (data) => {return Array.from(new Set(data))}
 // [{name: 'df', name: 'kk}]
 const handleArrayOfObjects = (data, comp) => {
   const uniqueData = data
-    .map((e) => e[comp])
-    .map((e, i, final) => final.indexOf(e) === i && i)
-    .filter((e) => data[e])
-    .map((e) => data[e])
+    .map((e) => {return e[comp]})
+    .map((e, i, final) => {return final.indexOf(e) === i && i})
+    .filter((e) => {return data[e]})
+    .map((e) => {return data[e]})
 
   return uniqueData
 }

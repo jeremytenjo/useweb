@@ -1,3 +1,3 @@
 const chalk = require('chalk')
 
-module.exports = (text, color = 'cyan') => chalk[color](text)
+module.exports = (text, color = 'cyan') => {return chalk[color](text)}

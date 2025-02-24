@@ -10,7 +10,7 @@ import { componentStoryFiles } from './story.js'
 
 const files: SuperCodeGeneratorFilesSchema = [
   {
-    path: () => `src/index.tsx`,
+    path: () => {return `src/index.tsx`},
     template: ({ name, helpers }) => {
       const namePascalCase = helpers.changeCase.pascalCase(name)
       const propsName = `${namePascalCase}Props`
@@ -33,7 +33,7 @@ const files: SuperCodeGeneratorFilesSchema = [
     },
   },
   {
-    path: () => `package.json`,
+    path: () => {return `package.json`},
     template: ({ name, helpers }) => {
       const nameLowerCase = helpers.changeCase.lowerCase(name)
       return `{

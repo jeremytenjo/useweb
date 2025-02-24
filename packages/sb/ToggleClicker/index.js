@@ -16,11 +16,11 @@ export default function ToggleClicker({
 
   return (
     <>
-      <Button text='Toggle' onClick={() => setToggle(!toggle)} />
+      <Button text='Toggle' onClick={() => {return setToggle(!toggle)}} />
 
       {cloneElement(component, {
         [toggleProp]: toggle,
-        [closeFunc]: () => setToggle(!toggle),
+        [closeFunc]: () => {return setToggle(!toggle)},
       })}
 
       {children && children}

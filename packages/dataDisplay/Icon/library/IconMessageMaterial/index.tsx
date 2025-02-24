@@ -3,7 +3,7 @@ import React from 'react'
 /* eslint-disable react/no-unknown-property */
 import Icon from '../../src'
 
-export default (props) => (
+export default (props) => {return (
   <Icon {...props} customChildren={props.children}>
     <svg
       width='24'
@@ -18,4 +18,4 @@ export default (props) => (
       <path d='M6.76025 11.9006H17.2162V13.2189H6.76025V11.9006Z' />
     </svg>
   </Icon>
-)
+)}

@@ -12,10 +12,10 @@ type UseAppHeaderStoreProps = {
   setOpenDrawer: (openDrawer: { value: boolean }) => any
 }
 
-export const useAppHeaderStore = create<UseAppHeaderStoreProps>((set) => ({
+export const useAppHeaderStore = create<UseAppHeaderStoreProps>((set) => {return {
   openDrawer: false,
-  setOpenDrawer: ({ value }) => set(() => ({ openDrawer: value })),
-}))
+  setOpenDrawer: ({ value }) => {return set(() => {return { openDrawer: value }})},
+}})
 
 export type AppHeaderProps = {
   mobileHeaderProps: AppHeaderMobileProps

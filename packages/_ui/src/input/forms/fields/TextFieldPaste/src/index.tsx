@@ -17,7 +17,7 @@ export type TextFieldPasteProps = {
 }
 
 export default function TextFieldPaste({
-  onPaste = () => null,
+  onPaste = () => {return null},
   required,
   name,
   placeholder,
@@ -77,7 +77,7 @@ export default function TextFieldPaste({
 
       <PasteButton
         onPaste={({ clipboardData }) =>
-          getLinkFromClipboard({ clipboardData, updateTextFieldValue })
+          {return getLinkFromClipboard({ clipboardData, updateTextFieldValue })}
         }
       />
     </Box>

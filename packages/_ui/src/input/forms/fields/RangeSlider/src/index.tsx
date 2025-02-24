@@ -59,7 +59,7 @@ export default function RangeSlider<FormSchema>(
   } = useFormContext()
 
   // Min Value
-  const minName = useMemo(() => props.minName as string, [props.minName])
+  const minName = useMemo(() => {return props.minName as string}, [props.minName])
   register(minName, {
     required: props.isRequired ? `${props.label} is required` : props.required,
     ...(props.registerProps || {}),
@@ -79,7 +79,7 @@ export default function RangeSlider<FormSchema>(
     : JSON.stringify(minError?.message).replace(/"/g, '')
 
   // Max Value
-  const maxName = useMemo(() => props.maxName as string, [props.maxName])
+  const maxName = useMemo(() => {return props.maxName as string}, [props.maxName])
   register(maxName, {
     required: props.required,
     ...(props.registerProps || {}),
@@ -256,7 +256,7 @@ const ValuePreview = (props: ValuePreviewProps) => {
     <>
       <Box
         data-id='ValuePreview'
-        onClick={() => setOpenDialog(true)}
+        onClick={() => {return setOpenDialog(true)}}
         sx={{
           height: '42px',
           borderRadius: '6px',
@@ -271,7 +271,7 @@ const ValuePreview = (props: ValuePreviewProps) => {
         <Text text={valueText} tag='p' sx={{}} />
       </Box>
 
-      <Dialog open={openDialog} onClose={() => setOpenDialog(false)}>
+      <Dialog open={openDialog} onClose={() => {return setOpenDialog(false)}}>
         {typeof props.label === 'string' ? (
           <FormFieldHeader
             label={`${props.minOrMax} ${props.label}`}

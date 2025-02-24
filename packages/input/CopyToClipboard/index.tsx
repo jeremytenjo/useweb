@@ -21,7 +21,7 @@ type Props = {
 export default function CopyToClipboard({
   children,
   text,
-  onCopy = () => null,
+  onCopy = () => {return null},
   tooltip = 'Copy to clipboard',
   style = {},
 }: Props) {
@@ -41,7 +41,7 @@ export default function CopyToClipboard({
   return (
     <div
       onMouseEnter={onMouseEnter}
-      onMouseLeave={() => setShowTooltip(false)}
+      onMouseLeave={() => {return setShowTooltip(false)}}
       style={{ cursor: 'pointer', ...style }}
     >
       <Tooltip text={tooltipText} visible={showTooltip}>

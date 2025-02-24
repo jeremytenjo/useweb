@@ -9,11 +9,11 @@ export const Wrapper = styled.div`
   align-content: space-between;
 
   ${({ label }) =>
-    label &&
+    {return label &&
     `    
   grid-gap: var(--spacing-xxs);
   justify-items: center;
-  `};
+  `}};
 `
 export const WrapperIcon = styled.div`
   display: flex;
@@ -21,7 +21,7 @@ export const WrapperIcon = styled.div`
   border-radius: 100px;
   animation-timing-function: ease-out;
   padding: ${({ backgroundSize }) =>
-    backgroundSize ? `${backgroundSize}` : 'var(--spacing-xs, 10px)'} ;  
+    {return backgroundSize ? `${backgroundSize}` : 'var(--spacing-xs, 10px)'}} ;  
   
   &:active {
     background-color: rgba(0, 0, 0, 0.1);
@@ -38,7 +38,7 @@ export const WrapperIcon = styled.div`
   
   /* backgroundColor */
   ${({ backgroundColor }) =>
-    !!backgroundColor &&
+    {return !!backgroundColor &&
     `
     background-color: var(--color-${backgroundColor});    
     border: 2px solid var(--color-${backgroundColor});
@@ -54,11 +54,11 @@ export const WrapperIcon = styled.div`
     border: 2px solid var(--color-${backgroundColor});
     }
 }
-  `}
+  `}}
  
      /* Outlined */
     ${({ outlined, color }) =>
-      outlined &&
+      {return outlined &&
       `
   border: 2px solid var(--color-${color}Darker);
 
@@ -72,11 +72,11 @@ export const WrapperIcon = styled.div`
     background-color: var(--color-${color}Background);   
     border: 2px solid var(--color-${color}Darker);
     }
-  `}
+  `}}
 
       /* Plain */
       ${({ plain }) =>
-        plain &&
+        {return plain &&
         `     
         width: auto;
         height: auto;
@@ -94,48 +94,48 @@ export const WrapperIcon = styled.div`
     }
     }
 
-  `}
+  `}}
 
   svg {
     transition: 0.2s;
     color: ${({ color, dark }) =>
-      color && !dark
+      {return color && !dark
         ? `var(--color-${color})`
         : color && dark
         ? `var(--color-${color}Darker)`
-        : 'var(--color-white)'};
+        : 'var(--color-white)'}};
     fill: ${({ color, dark }) =>
-      color && !dark
+      {return color && !dark
         ? `var(--color-${color})`
         : color && dark
         ? `var(--color-${color}Darker)`
-        : 'var(--color-white)'};
+        : 'var(--color-white)'}};
     
     align-self: center;
-    ${({ width, size }) => `width: ${width || size};`}
-    ${({ height, size }) => `height: ${height || size};
-    `}
+    ${({ width, size }) => {return `width: ${width || size};`}}
+    ${({ height, size }) => {return `height: ${height || size};
+    `}}
      /*  No Background */
   ${({ noBackground }) =>
-    noBackground &&
+    {return noBackground &&
     `    
    width: auto;
-   `}
+   `}}
 
        /* Outlined */
        ${({ outlined, color }) =>
-         outlined &&
+         {return outlined &&
          `
          fill: var(--color-${color}Darker);
-  `}
+  `}}
 
      /* Stroke */
      ${({ color, isStroke }) =>
-       isStroke &&
+       {return isStroke &&
        `
      fill: none;
      stroke: var(--color-${color});     
-     `}
+     `}}
 
 
 `

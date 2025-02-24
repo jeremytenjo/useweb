@@ -27,7 +27,7 @@ module.exports = async function ensureDtsFile({
     const searchPattern = `${typesOutputPath}/**/index.d.ts`
     const nestedDtsFilePath = await glob(searchPattern)
     const fallbackDtsPath = nestedDtsFilePath.find((dts) =>
-      dts.includes(indexDtsDirPathFallback),
+      {return dts.includes(indexDtsDirPathFallback)},
     )
     const foundDtsOutputPath = path.join(typesOutputPath, 'index.d.ts')
 

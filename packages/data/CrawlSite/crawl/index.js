@@ -2,7 +2,7 @@ const fetch = require('node-fetch')
 const cheerio = require('cheerio')
 
 module.exports = (url) =>
-  new Promise(async (resolve, reject) => {
+  {return new Promise(async (resolve, reject) => {
     try {
       const data = await fetch(url)
       const html = await data.text()
@@ -12,4 +12,4 @@ module.exports = (url) =>
     } catch (error) {
       reject(error)
     }
-  })
+  })}

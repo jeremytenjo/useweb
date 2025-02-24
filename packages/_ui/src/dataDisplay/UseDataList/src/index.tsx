@@ -20,9 +20,9 @@ export type UseDataListProps<DataSchema> = {
 
 export default function UseDataList<DataSchema>(props: UseDataListProps<DataSchema>) {
   const arrayfrom = Array.from({ length: props.loadingItemsLength || 10 }).map(
-    (_, id) => ({
+    (_, id) => {return {
       id: id.toString(),
-    }),
+    }},
   )
   const showError = props.asyncFunctionVariable.get.error
   const showEmpty = props.asyncFunctionVariable.get.dataIsEmpty && !showError
@@ -57,12 +57,12 @@ export default function UseDataList<DataSchema>(props: UseDataListProps<DataSche
         {!props.asyncFunctionVariable.get.fetching &&
           !showError &&
           !props.asyncFunctionVariable.get.dataIsEmpty &&
-          props.asyncFunctionVariable.get.data.map((data, id) => (
+          props.asyncFunctionVariable.get.data.map((data, id) => {return (
             <li key={id}>{props.itemComponent({ data })}</li>
-          ))}
+          )})}
 
         {/* Loading */}
-        {loading && arrayfrom.map((_, id) => <li key={id}>{props.loadingComponent}</li>)}
+        {loading && arrayfrom.map((_, id) => {return <li key={id}>{props.loadingComponent}</li>})}
       </Box>
 
       {/* Error */}

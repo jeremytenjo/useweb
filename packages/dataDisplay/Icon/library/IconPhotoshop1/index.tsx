@@ -3,7 +3,7 @@ import React from 'react'
 /* eslint-disable react/no-unknown-property */
 import Icon from '../../src'
 
-export default (props) => (
+export default (props) => {return (
   <Icon {...props} customChildren={props.children}>
     <svg viewBox='0 130.746 595.279 580.398'>
       <radialGradient
@@ -24,4 +24,4 @@ export default (props) => (
       />
     </svg>
   </Icon>
-)
+)}

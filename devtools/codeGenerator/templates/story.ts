@@ -50,9 +50,9 @@ export const Default = {
 
 const componentStory = ({ type }) => {
   return {
-    path: ({ name }) => `stories/${name}.stories.tsx`,
+    path: ({ name }) => {return `stories/${name}.stories.tsx`},
     template: ({ name, helpers, folderPath }) =>
-      getStoryTemplate({ name, type, helpers, folderPath }),
+      {return getStoryTemplate({ name, type, helpers, folderPath })},
   }
 }
 

@@ -45,7 +45,7 @@ export default function ReceiveNotificationStory() {
         !messaging.error &&
         !messaging.isReadyToUse &&
         !messaging.initializing && (
-          <button onClick={() => messaging.init()}>Initialize</button>
+          <button onClick={() => {return messaging.init()}}>Initialize</button>
         )}
 
       {messaging.initializing && 'Loading...'}

@@ -14,7 +14,7 @@ export default {
 }
 
 const Template = (args: FormatToUnitsProps) => {
-  const fn = async () => formatToUnits(args)
+  const fn = async () => {return formatToUnits(args)}
 
   return (
     <>

@@ -24,33 +24,33 @@ export const DayCon = styled.div`
 
   &:active {
     background-color: ${({ activeColor }) =>
-      activeColor ? `var(--color-${activeColor}Background)` : 'rgba(0, 0, 0, 0.1)'};
+      {return activeColor ? `var(--color-${activeColor}Background)` : 'rgba(0, 0, 0, 0.1)'}};
   }
 
   ${({ activeColor, ...props }) =>
-    isCurrentDay(
+    {return isCurrentDay(
       props,
       `
   background: transparent;
   border: 2px solid ${activeColor};
   color: black;`,
-    )}
+    )}}
 
   ${(props) =>
-    isgray(
+    {return isgray(
       props,
       `
   background: transparent;
   color: gray;`,
-    )}
+    )}}
 
   ${({ activeColor, ...props }) =>
-    isActive(
+    {return isActive(
       props,
       `
   background-color: ${activeColor};
   color: white;`,
-    )}
+    )}}
 `
 
 export const StatusCon = styled.div`
@@ -61,6 +61,6 @@ export const StatusCon = styled.div`
 `
 
 // Variants
-const isCurrentDay = ({ isCurrentDay }, styles) => isCurrentDay && styles
-const isgray = ({ gray }, styles) => gray && styles
-const isActive = ({ isActive }, styles) => isActive && styles
+const isCurrentDay = ({ isCurrentDay }, styles) => {return isCurrentDay && styles}
+const isgray = ({ gray }, styles) => {return gray && styles}
+const isActive = ({ isActive }, styles) => {return isActive && styles}

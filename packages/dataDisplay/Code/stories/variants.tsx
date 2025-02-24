@@ -34,8 +34,8 @@ const hello = <Hello />`}
 }
 
 export default ({ onlyBase }) =>
-  V({
+  {return V({
     dir: 'dataDisplay/Code',
     Variants,
     onlyBase,
-  })
+  })}

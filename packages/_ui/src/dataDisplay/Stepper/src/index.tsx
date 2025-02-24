@@ -69,10 +69,10 @@ export default function Stepper(defaultProps: StepperProps) {
               ...(props.stepSx || {}),
             }}
             onClick={() =>
-              step?.onClick &&
+              {return step?.onClick &&
               step?.onClick({
                 stepIndex,
-              })
+              })}
             }
           >
             <StepLabel {...labelProps}>

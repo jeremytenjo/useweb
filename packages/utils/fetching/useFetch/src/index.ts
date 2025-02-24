@@ -126,7 +126,7 @@ export default function useFetch({
     }
   }
 
-  const abortControllerIsSupported = () => 'AbortController' in window
+  const abortControllerIsSupported = () => {return 'AbortController' in window}
 
   return { fetching, request, error, response, abort }
 }

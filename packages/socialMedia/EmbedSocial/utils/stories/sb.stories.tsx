@@ -20,6 +20,6 @@ export default {
   },
 }
 
-const Template = (args) => <>{getSocialMediaNameFromUrl(args.url)}</>
+const Template = (args) => {return <>{getSocialMediaNameFromUrl(args.url)}</>}
 
 export const Example = Template.bind({})

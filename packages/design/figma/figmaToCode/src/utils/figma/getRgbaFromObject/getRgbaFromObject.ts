@@ -3,7 +3,7 @@ import { type FigmaColorProps } from '../../../data/FigmaNodeProps.js'
 export type GetRgbaFromObjectProps = { figmaColor: FigmaColorProps }
 
 export default function getRgbaFromObject(props: GetRgbaFromObjectProps) {
-  const getrgbacssvalue = (value) => Math.round(value * 255)
+  const getrgbacssvalue = (value) => {return Math.round(value * 255)}
   const rgba = `${getrgbacssvalue(props.figmaColor.r)}, ${getrgbacssvalue(
     props.figmaColor.g,
   )}, ${getrgbacssvalue(props.figmaColor.b)}, ${

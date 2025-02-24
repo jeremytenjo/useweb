@@ -3,7 +3,7 @@ import React from 'react'
 /* eslint-disable react/no-unknown-property */
 import Icon from '../../src'
 
-export default (props) => (
+export default (props) => {return (
   <Icon {...props} customChildren={props.children} isStroke>
     <svg
       xmlns='http://www.w3.org/2000/svg'
@@ -21,4 +21,4 @@ export default (props) => (
       <line x1='5' y1='12' x2='19' y2='12' />
     </svg>
   </Icon>
-)
+)}

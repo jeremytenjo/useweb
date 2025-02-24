@@ -104,7 +104,7 @@ export const ContextMenu = React.forwardRef(
     }, [open, update, refs.reference, refs.floating])
 
     const mergedReferenceRef = React.useMemo(
-      () => mergeRefs([ref, reference]),
+      () => {return mergeRefs([ref, reference])},
       [reference, ref],
     )
 
@@ -175,7 +175,7 @@ export const ContextMenu = React.forwardRef(
     }
 
     const instances = getReactInstancesForElement(target).filter((instance) =>
-      getSourceForInstance(instance as any),
+      {return getSourceForInstance(instance as any)},
     )
 
     return html`
@@ -369,7 +369,7 @@ export const ContextMenu = React.forwardRef(
                       <code>
                         ${'<'}${name}
                         ${Object.entries(props).map(
-                          ([prop, value]) => html`
+                          ([prop, value]) => {return html`
                             ${' '}
                             <var
                               key=${prop}
@@ -382,7 +382,7 @@ export const ContextMenu = React.forwardRef(
                               ) || undefined}"
                               >${prop}</var
                             >
-                          `,
+                          `},
                         )}
                         ${'>'}
                       </code>

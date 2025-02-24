@@ -13,9 +13,9 @@ const Variants = ({ Component: UseAwait }) => {
 }
 
 export default ({ onlyBase }) =>
-  V({
+  {return V({
     dir: 'data/useAsync',
     // styles: require.context('../styles', true, /index.js$/),
     Variants,
     onlyBase,
-  })
+  })}

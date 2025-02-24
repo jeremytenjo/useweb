@@ -20,7 +20,7 @@ const Template = (args) => {
 export const Default = Template.bind({}) as any
 
 const defaultArgs: PasteButtonProps = {
-  onPaste: ({ clipboardData }) => console.log(clipboardData),
+  onPaste: ({ clipboardData }) => {return console.log(clipboardData)},
 }
 
 Default.args = defaultArgs

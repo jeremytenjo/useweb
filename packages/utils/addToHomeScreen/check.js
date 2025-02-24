@@ -1,4 +1,4 @@
 const addToHomeScreenCheck = () =>
-  window.addToHomeScreen && window.addToHomeScreen.userChoice
+  {return window.addToHomeScreen && window.addToHomeScreen.userChoice}
 
 export default addToHomeScreenCheck

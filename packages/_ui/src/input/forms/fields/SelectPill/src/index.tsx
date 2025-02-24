@@ -42,7 +42,7 @@ export default function SelectPill<FormSchema, OptionValueSchema>(
       componentName: 'SelectPill',
     },
   )
-  const name = React.useMemo(() => props.name as string, [props.name])
+  const name = React.useMemo(() => {return props.name as string}, [props.name])
 
   const {
     register,
@@ -54,7 +54,7 @@ export default function SelectPill<FormSchema, OptionValueSchema>(
 
   register(name, {
     required: props.isRequired ? `${props.label} is required` : props.required,
-    onChange: () => props.onChange && props.onChange({ value: getValues(name) }),
+    onChange: () => {return props.onChange && props.onChange({ value: getValues(name) })},
     ...(props.registerProps || {}),
     validate: props.validate,
     ...(props.registerProps?.pattern
@@ -123,7 +123,7 @@ export default function SelectPill<FormSchema, OptionValueSchema>(
                 disabled={props.disabled || option.disabled}
                 selected={option.value === value}
                 onClick={() =>
-                  onSelectChange({ value: option.value as OptionValueSchema })
+                  {return onSelectChange({ value: option.value as OptionValueSchema })}
                 }
               />
             </Box>

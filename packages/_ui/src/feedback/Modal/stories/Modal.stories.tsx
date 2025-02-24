@@ -19,9 +19,9 @@ const Template = (props) => {
 
   return (
     <>
-      {!props.trigger && <button onClick={() => setOpen((s) => !s)}>Toggle</button>}
+      {!props.trigger && <button onClick={() => {return setOpen((s) => {return !s})}}>Toggle</button>}
 
-      <Modal {...props} open={open} onClose={() => setOpen(false)} />
+      <Modal {...props} open={open} onClose={() => {return setOpen(false)}} />
     </>
   )
 }

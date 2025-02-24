@@ -42,7 +42,7 @@ export default function Accordion(defaultProps: AccordionProps) {
       <Box
         data-id='Accordion_Header'
         data-open={dataIdOpen}
-        onClick={() => setOpen(!open)}
+        onClick={() => {return setOpen(!open)}}
         sx={{
           cursor: 'pointer',
           width: '100%',
