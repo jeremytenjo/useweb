@@ -89,9 +89,9 @@ export default function Autocomplete<
           resetAutocomplete()
         }
         return (
-          <li {...(liProps as any)} key={option.id}>
+          <div {...(liProps as any)} key={option.id}>
             <props.hitComponent hit={option} onClose={handleOnclose} />
-          </li>
+          </div>
         )
       }}
       renderInput={(params) => {
