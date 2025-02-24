@@ -103,10 +103,9 @@ export const ContextMenu = React.forwardRef(
       }
     }, [open, update, refs.reference, refs.floating])
 
-    const mergedReferenceRef = React.useMemo(
-      () => {return mergeRefs([ref, reference])},
-      [reference, ref],
-    )
+    const mergedReferenceRef = React.useMemo(() => {
+      return mergeRefs([ref, reference])
+    }, [reference, ref])
 
     React.useEffect(() => {
       function onContextMenu(
@@ -174,9 +173,9 @@ export const ContextMenu = React.forwardRef(
       return null
     }
 
-    const instances = getReactInstancesForElement(target).filter((instance) =>
-      {return getSourceForInstance(instance as any)},
-    )
+    const instances = getReactInstancesForElement(target).filter((instance) => {
+      return getSourceForInstance(instance as any)
+    })
 
     return html`
       <style key="click-to-component-contextmenu-style">
@@ -368,8 +367,8 @@ export const ContextMenu = React.forwardRef(
                     >
                       <code>
                         ${'<'}${name}
-                        ${Object.entries(props).map(
-                          ([prop, value]) => {return html`
+                        ${Object.entries(props).map(([prop, value]) => {
+                          return html`
                             ${' '}
                             <var
                               key=${prop}
@@ -382,8 +381,8 @@ export const ContextMenu = React.forwardRef(
                               ) || undefined}"
                               >${prop}</var
                             >
-                          `},
-                        )}
+                          `
+                        })}
                         ${'>'}
                       </code>
                       <cite>
