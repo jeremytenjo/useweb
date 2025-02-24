@@ -47,8 +47,6 @@ export default function Autocomplete<
   return (
     <MuiAutocomplete
       PopperComponent={(p) => {
-        console.log(p)
-
         return (
           <Popper
             {...p}
