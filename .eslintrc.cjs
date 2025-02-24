@@ -29,6 +29,7 @@ module.exports = {
     propWrapperFunctions: ['forbidExtraProps'],
   },
   rules: {
+    // typescript
     '@typescript-eslint/consistent-type-imports': 2,
     '@typescript-eslint/no-explicit-any': 0,
     'import/order': [
@@ -40,6 +41,7 @@ module.exports = {
     ],
     '@typescript-eslint/no-var-requires': 0,
     '@typescript-eslint/no-unused-vars': 1,
+    // misc
     'prefer-const': 2,
     'no-var': 2,
     'no-const-assign': 1,
@@ -51,6 +53,7 @@ module.exports = {
     'no-console': 0,
     'constructor-super': 1,
     'valid-typeof': 1,
+    // react
     'react/display-name': 0,
     'react/prop-types': 0,
     'react/jsx-fragments': [0, 'syntax'],

@@ -1,15 +1,45 @@
 //https://storybook.js.org/docs/react/writing-docs/docs-page
 import React from 'react'
+import Box from '@useweb/ui/Box'
 
 import Form from '../../../Form/src'
 import Autocomplete, { type AutocompleteProps } from '../src/index'
 
-const defaultArgs: AutocompleteProps<any> = {
+type DataSchema = {
+  id: string
+  title: string
+  lastName: string
+}
+
+const defaultArgs: AutocompleteProps<DataSchema> = {
   id: 'Autocomplete',
-  options: [],
-  hitComponent: () => null,
+  options: [
+    {
+      id: '1',
+      title: 'Option 1',
+      lastName: '1',
+    },
+    {
+      id: '2',
+      title: 'Option 2',
+      lastName: '2',
+    },
+  ],
+  hitComponent: (p) => (
+    <Box
+      sx={{
+        display: 'flex',
+        justifyContent: 'space-between',
+      }}
+    >
+      <p>{p.hit.title}</p>
+      <p>{p.hit.lastName}</p>
+
+      <button onClick={p.onClose}>close</button>
+    </Box>
+  ),
   placeholder: 'placeholder',
-  getOptionLabel: () => 'getOptionLabel',
+  getOptionLabel: (p) => p.option.title,
 }
 
 export default {
@@ -18,7 +48,7 @@ export default {
   args: defaultArgs,
 }
 
-const Template = (args) => {
+const Template = (args: AutocompleteProps<DataSchema>) => {
   const onSubmit = (values) => {
     console.log(values)
   }
@@ -30,7 +60,7 @@ const Template = (args) => {
         title: '242342343',
       }}
     >
-      <Autocomplete<{ title: string; lastName: string }> {...args} name='title' />
+      <Autocomplete<DataSchema> {...args} />
     </Form>
   )
 }

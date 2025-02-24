@@ -46,7 +46,30 @@ export default function Autocomplete<
 
   return (
     <MuiAutocomplete
-      PopperComponent={PopperMy}
+      PopperComponent={(p) => {
+        console.log(p)
+
+        return (
+          <Popper
+            {...p}
+            sx={{
+              pt: 1,
+              '& .MuiPaper-root': {
+                backgroundColor: 'neutral.100',
+                border: `1px solid`,
+                borderColor: 'neutral.300',
+                borderRadius: '14px',
+                color: 'neutral.600',
+
+                '& .MuiAutocomplete-noOptions': {
+                  color: 'neutral.100',
+                },
+              },
+            }}
+            placement='bottom-start'
+          />
+        )
+      }}
       {...props.muiAutocompleteProps}
       disablePortal
       key={autocompleKey}
@@ -59,11 +82,15 @@ export default function Autocomplete<
         ...(themeStyleOverrides || {}),
         ...(props.sx || {}),
       }}
-      renderOption={(_, option) => {
+      renderOption={(liProps, option) => {
         const handleOnclose = () => {
           resetAutocomplete()
         }
-        return <props.hitComponent hit={option} key={option.id} onClose={handleOnclose} />
+        return (
+          <li {...(liProps as any)} key={option.id}>
+            <props.hitComponent hit={option} onClose={handleOnclose} />
+          </li>
+        )
       }}
       renderInput={(params) => (
         <TextField
@@ -78,10 +105,10 @@ export default function Autocomplete<
             ...(props.textFieldProps?.InputProps || {}),
           }}
           sx={{
-            backgroundColor: 'neutral.400',
             border: `1px solid`,
             borderColor: 'neutral.300',
             borderRadius: '14px',
+            color: 'neutral.600',
 
             '& .MuiInputBase': {
               p: '8px !important',
@@ -100,7 +127,7 @@ export default function Autocomplete<
             },
 
             '& input': {
-              color: 'neutral.100',
+              color: 'neutral.600',
               p: '0px !important',
               fontSize: '14px',
               '&::placeholder': {
@@ -112,29 +139,6 @@ export default function Autocomplete<
           }}
         />
       )}
-    />
-  )
-}
-
-const PopperMy = function (props: any) {
-  return (
-    <Popper
-      {...props}
-      sx={{
-        pt: 1,
-        '& .MuiPaper-root': {
-          backgroundColor: 'neutral.500',
-          border: `1px solid`,
-          borderColor: 'neutral.300',
-          borderRadius: '14px',
-          color: 'neutral.100',
-
-          '& .MuiAutocomplete-noOptions': {
-            color: 'neutral.100',
-          },
-        },
-      }}
-      placement='bottom-start'
     />
   )
 }
