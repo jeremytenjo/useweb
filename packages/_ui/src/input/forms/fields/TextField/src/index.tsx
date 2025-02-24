@@ -23,7 +23,10 @@ export type TextFieldProps<FormSchema> = {
 
   required?: string
   isRequired?: boolean
-  onChange?: (newValue: { value: string | number }) => any
+  onChange?: (newValue: {
+    value: string | number
+    event: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
+  }) => any
   onInputClear?: () => any
   LeftIcon?: any
   RightIcon?: any
@@ -64,7 +67,9 @@ export default function TextField<FormSchema>(defaultProps: TextFieldProps<FormS
     componentName: 'TextField',
   })
 
-  const name = useMemo(() => {return props.name as string}, [props.name])
+  const name = useMemo(() => {
+    return props.name as string
+  }, [props.name])
   const inputType =
     props.type !== 'password' ? props.type : showToggle ? 'text' : 'password'
 
@@ -78,7 +83,9 @@ export default function TextField<FormSchema>(defaultProps: TextFieldProps<FormS
   const { ref, ...restRegister } = register(name, {
     required: props.isRequired ? `${props.label} is required` : props.required,
     maxLength: props?.maxLength,
-    onChange: () => {return props.onChange && props.onChange({ value: getValues(name) })},
+    onChange: (e) => {
+      return props.onChange && props.onChange({ value: getValues(name), event: e })
+    },
     ...(props.registerProps || {}),
     validate: props.validate,
     ...(props.registerProps?.pattern
@@ -99,7 +106,14 @@ export default function TextField<FormSchema>(defaultProps: TextFieldProps<FormS
   const clearInput = () => {
     setValue(name, '', { shouldValidate: true })
     inputRef.current && inputRef.current.focus()
-    props?.onChange && props.onChange({ value: '' })
+    props?.onChange &&
+      props.onChange({
+        value: '',
+        event: {
+          target: { value: '' },
+          currentTarget: { value: '' },
+        } as React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
+      })
     props?.onInputClear && props.onInputClear()
   }
 
@@ -230,7 +244,9 @@ export default function TextField<FormSchema>(defaultProps: TextFieldProps<FormS
         {inputType === 'password' && Boolean(value) && (
           <Text
             onClick={() => {
-              setShowToggle((s) => {return !s})
+              setShowToggle((s) => {
+                return !s
+              })
             }}
             data-id={`textfield_showPasswordToggle`}
             text={showToggle ? 'Hide' : 'Show'}

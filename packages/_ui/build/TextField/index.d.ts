@@ -16,6 +16,7 @@ export type TextFieldProps<FormSchema> = {
     isRequired?: boolean;
     onChange?: (newValue: {
         value: string | number;
+        event: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>;
     }) => any;
     onInputClear?: () => any;
     LeftIcon?: any;

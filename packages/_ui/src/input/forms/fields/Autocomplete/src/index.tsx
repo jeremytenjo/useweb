@@ -60,7 +60,7 @@ export default function Autocomplete<
                 color: 'neutral.600',
 
                 '& .MuiAutocomplete-noOptions': {
-                  color: 'neutral.100',
+                  color: 'neutral.600',
                 },
               },
             }}
