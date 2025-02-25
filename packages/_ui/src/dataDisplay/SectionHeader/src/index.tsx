@@ -7,6 +7,7 @@ import Skeleton from '@useweb/ui/Skeleton'
 export type SectionHeaderProps = {
   title: string | React.ReactNode
   subTitle?: string | React.ReactNode
+  icon?: React.ReactNode
   sx?: BoxProps['sx']
   loading?: boolean
 }
@@ -26,6 +27,7 @@ export default function SectionHeader(defaultProps: SectionHeaderProps) {
       }}
     >
       <Skeleton loading={props.loading}>
+        {props.icon || null}
         {typeof props.title === 'string' ? (
           <Text
             data-id='SectionHeader_title'
