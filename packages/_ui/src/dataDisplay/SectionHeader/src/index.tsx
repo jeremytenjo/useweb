@@ -27,28 +27,36 @@ export default function SectionHeader(defaultProps: SectionHeaderProps) {
       }}
     >
       <Skeleton loading={props.loading}>
-        {props.icon || null}
-        {typeof props.title === 'string' ? (
-          <Text
-            data-id='SectionHeader_title'
-            text={props.title}
-            tag='h2'
-            sx={{
-              fontWeight: '600',
-              fontSize: ['15px', '16px'],
-              mb: props.subTitle ? '3px' : '0',
-            }}
-          />
-        ) : (
-          props.title || null
-        )}
+        <Box
+          data-id='SectionHeaderTitleWrapper'
+          sx={{
+            display: 'flex',
+            alignItems: 'center',
+            mb: props.subTitle ? '3px' : '0',
+          }}
+        >
+          {props.icon || null}
+          {typeof props.title === 'string' ? (
+            <Text
+              data-id='SectionHeaderTitle'
+              text={props.title}
+              tag='h2'
+              sx={{
+                fontWeight: '600',
+                fontSize: ['15px', '16px'],
+              }}
+            />
+          ) : (
+            props.title || null
+          )}
+        </Box>
       </Skeleton>
 
       {props.subTitle && (
         <Skeleton loading={props.loading}>
           {typeof props.subTitle === 'string' ? (
             <Text
-              data-id='SectionHeader_subTitle'
+              data-id='SectionHeaderSubtitle'
               text={props.subTitle}
               tag='pre'
               sx={{
