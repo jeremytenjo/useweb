@@ -78,7 +78,9 @@ export const PushNotificationsProvider = ({
     try {
       const token = await messaging.getToken()
       token && setFcmRegistrationToken(token)
-      messaging.onMessage((payload) => {return setMessage(payload)})
+      messaging.onMessage((payload) => {
+        return setMessage(payload)
+      })
       //Todo handle messaging unsubscribe
     } catch (error) {
       setError(error)

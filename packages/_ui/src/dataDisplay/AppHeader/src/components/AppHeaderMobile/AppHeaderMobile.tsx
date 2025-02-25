@@ -37,7 +37,9 @@ export default function AppHeaderMobile(props: AppHeaderMobileProps) {
         data-id='AppHeaderMobileDrawer'
         anchor='left'
         open={appHeaderStore.openDrawer}
-        onClose={() => {return appHeaderStore.setOpenDrawer({ value: false })}}
+        onClose={() => {
+          return appHeaderStore.setOpenDrawer({ value: false })
+        }}
         sx={{
           '& .MuiPaper-root': {
             width: 'fit-content',

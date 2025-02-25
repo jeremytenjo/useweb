@@ -9,7 +9,9 @@ import useAsync from '@useweb/use-async'
 
 import useFirebase from '../../useFirebase/src'
 
-const isProduction = () => {return process.env.NODE_ENV === 'production'}
+const isProduction = () => {
+  return process.env.NODE_ENV === 'production'
+}
 
 type MessagingProps = {
   vapidKey?: string
@@ -36,9 +38,15 @@ export default function useFirebaseMessaging({
   vapidKey: defaultVapidKey,
   forceSupport: defaultForceSupport,
   serviceWorkerFileName: defaultServiceWorkerFileName = '/firebase-messaging-sw.js',
-  onMessage: defaultOnMessage = () => {return null},
-  onError: defaultOnError = () => {return null},
-  onFcmRegistrationToken = () => {return null},
+  onMessage: defaultOnMessage = () => {
+    return null
+  },
+  onError: defaultOnError = () => {
+    return null
+  },
+  onFcmRegistrationToken = () => {
+    return null
+  },
 }: MessagingProps = {}): Return {
   const messagingInstance = getMessaging()
   const onMessageRemoveListenerRef = useRef<any>(null)
@@ -46,7 +54,9 @@ export default function useFirebaseMessaging({
   const isSupportedRes = useAsync({
     fn: isSupported,
     autoExec: true,
-    onResult: () => {return console.warn('Firebase messaging is not supported in this device.')},
+    onResult: () => {
+      return console.warn('Firebase messaging is not supported in this device.')
+    },
   })
 
   const forceSupport = firebase?.messagingOptions?.forceSupport || defaultForceSupport

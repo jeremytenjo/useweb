@@ -127,7 +127,11 @@ export default {
 
 const Template = (args) => {
   return (
-    <Form onSubmit={(vals) => {return console.log('vals', vals)}}>
+    <Form
+      onSubmit={(vals) => {
+        return console.log('vals', vals)
+      }}
+    >
       <ChipSelector {...args} />
       <br />
       <button type='submit'>submit</button>
@@ -158,7 +162,9 @@ export const WithDefaultValues = {
   render: (args) => {
     return (
       <Form
-        onSubmit={(vals) => {return console.log('vals', vals)}}
+        onSubmit={(vals) => {
+          return console.log('vals', vals)
+        }}
         defaultValues={{
           [args.name]: ['1', '2'],
         }}

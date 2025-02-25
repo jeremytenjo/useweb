@@ -6,7 +6,9 @@ import Link from '../../_ui/src/navigation/Link/src'
 
 export default {
   title: 'Introduction',
-  component: () => {return <p>Introduction</p>},
+  component: () => {
+    return <p>Introduction</p>
+  },
 } as Meta
 
 const Template = () => {

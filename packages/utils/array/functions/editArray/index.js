@@ -11,7 +11,9 @@ export default function editArray() {
     validate(item)
     validate(id, { validate: 'id' })
     const newData = data.slice()
-    const itemInDataIndex = data.findIndex((item) => {return item[idKey] === id})
+    const itemInDataIndex = data.findIndex((item) => {
+      return item[idKey] === id
+    })
     newData[itemInDataIndex] = item
 
     return newData
@@ -20,7 +22,9 @@ export default function editArray() {
   const remove = (data = [], id, idKey = 'id') => {
     validate(id, { validate: 'id' })
     let newData = data.slice()
-    newData = newData.filter((item) => {return item[idKey] === id})
+    newData = newData.filter((item) => {
+      return item[idKey] === id
+    })
 
     return newData
   }

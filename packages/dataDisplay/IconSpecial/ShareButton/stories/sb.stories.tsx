@@ -7,11 +7,13 @@ export default {
   title: 'Data Display/Icon/Special/Share',
 }
 
-const ShareComp = () => {return (
-  <B title='share' color='black'>
-    <Share />
-  </B>
-)}
+const ShareComp = () => {
+  return (
+    <B title='share' color='black'>
+      <Share />
+    </B>
+  )
+}
 
 const Template = (args) => {
   return (

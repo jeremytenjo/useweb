@@ -13,7 +13,9 @@ const GET = () => {
     url,
     method: 'get',
   })
-  const req = () => {return request()}
+  const req = () => {
+    return request()
+  }
 
   return (
     <B title='GET'>
@@ -32,8 +34,12 @@ const Aborted = () => {
     method: 'get',
   })
 
-  const req = () => {return request()}
-  const abortFetch = () => {return abort()}
+  const req = () => {
+    return request()
+  }
+  const abortFetch = () => {
+    return abort()
+  }
 
   console.log({ response, fetching, error })
 
@@ -50,7 +56,9 @@ const Aborted = () => {
 
 const Dynamic = () => {
   const { request, response, fetching, error } = useFetch({ method: 'get' })
-  const req = () => {return request({ url: 'http://dummy.restapiexample.com/api/v1/employees' })}
+  const req = () => {
+    return request({ url: 'http://dummy.restapiexample.com/api/v1/employees' })
+  }
 
   console.log(response)
 
@@ -72,7 +80,9 @@ const POST = () => {
     url,
     method: 'post',
   })
-  const req = () => {return request({ body })}
+  const req = () => {
+    return request({ body })
+  }
 
   return (
     <B title='POST'>
@@ -84,14 +94,16 @@ const POST = () => {
   )
 }
 
-const Variations = () => {return (
-  <>
-    <GET />
-    <Aborted />
-    <Dynamic />
-    <POST />
-  </>
-)}
+const Variations = () => {
+  return (
+    <>
+      <GET />
+      <Aborted />
+      <Dynamic />
+      <POST />
+    </>
+  )
+}
 
 const Template = (args) => {
   return (

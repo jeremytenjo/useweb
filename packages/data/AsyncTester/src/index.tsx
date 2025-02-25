@@ -19,7 +19,9 @@ export default function AsyncTester<ResultProps = any, ExecProps = any>(
   return (
     <FetchingUi<ResultProps, ExecProps>
       {...props}
-      onClick={(execProps = {}) => {return func.exec(execProps)}}
+      onClick={(execProps = {}) => {
+        return func.exec(execProps)
+      }}
       loading={func.loading}
       error={func.error}
       result={func.result}

@@ -10,6 +10,8 @@ const presets = {
   showHide,
 }
 
-const animationPresets = (name, props) => {return presets[name](props)}
+const animationPresets = (name, props) => {
+  return presets[name](props)
+}
 
 export default animationPresets

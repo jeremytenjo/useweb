@@ -31,9 +31,15 @@ export type UseFirebaseFunctionFetchProps<PayloadSchema = object | object[]> = {
 export default function useFirebaseFunction({
   name,
   fetchOptions = {},
-  onResult = () => {return null},
-  onError = () => {return null},
-  onLoading = () => {return null},
+  onResult = () => {
+    return null
+  },
+  onError = () => {
+    return null
+  },
+  onLoading = () => {
+    return null
+  },
   prodUrl: defaultProdUrl,
   forceProductionUrl,
 }: UseFirebaseFunctionProps) {

@@ -26,7 +26,9 @@ type ShowProps = SnackbarProps & {
 }
 
 export const SnackbarContext = React.createContext<Return>({
-  show: () => {return null},
+  show: () => {
+    return null
+  },
 })
 
 const defaultSeverity = 'success'
@@ -57,21 +59,25 @@ export const SnackbarProvider = (props: SnackbarProviderProps) => {
 
     // https://sonner.emilkowal.ski/toast
     toast.custom(
-      (t) => {return (
-        <Snackbar
-          title={title}
-          message={message}
-          severity={severity}
-          ctas={ctas}
-          hideSeverity={hideSeverity}
-          onClose={() => {return toast.dismiss(t)}}
-          onClick={() => {
-            if (hideOnClick) {
-              toast.dismiss(t)
-            }
-          }}
-        />
-      )},
+      (t) => {
+        return (
+          <Snackbar
+            title={title}
+            message={message}
+            severity={severity}
+            ctas={ctas}
+            hideSeverity={hideSeverity}
+            onClose={() => {
+              return toast.dismiss(t)
+            }}
+            onClick={() => {
+              if (hideOnClick) {
+                toast.dismiss(t)
+              }
+            }}
+          />
+        )
+      },
       {
         position,
         duration: disableAutoHide ? undefined : autoHideDuration,
@@ -91,7 +97,9 @@ export const SnackbarProvider = (props: SnackbarProviderProps) => {
   )
 }
 
-const useSnackbar = () => {return React.useContext<Return>(SnackbarContext)}
+const useSnackbar = () => {
+  return React.useContext<Return>(SnackbarContext)
+}
 
 export default useSnackbar
 

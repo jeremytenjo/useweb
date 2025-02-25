@@ -57,8 +57,9 @@ const Chat = ({
     ChatList_Ref.current.removeEventListener('scroll', handleScroll)
   }
 
-  const scrollToBottom = () =>
-    {return (ChatList_Ref.current.scrollTop = ChatList_Ref.current.scrollHeight)}
+  const scrollToBottom = () => {
+    return (ChatList_Ref.current.scrollTop = ChatList_Ref.current.scrollHeight)
+  }
 
   const handleScroll = () => {
     const reachedTop = ChatList_Ref.current.scrollTop === 0
@@ -76,11 +77,13 @@ const Chat = ({
     }
   }
 
-  const messageInputOnChange = (message) => {return setInputMessageValue(message)}
+  const messageInputOnChange = (message) => {
+    return setInputMessageValue(message)
+  }
 
-  const loadMessages = (data) =>
-    {return data.map((msg) =>
-      {return senderIds.includes(msg.userId) ? (
+  const loadMessages = (data) => {
+    return data.map((msg) => {
+      return senderIds.includes(msg.userId) ? (
         <CurrentUserCompWrapper key={msg.id}>
           <CurrentUserComp {...msg} />
         </CurrentUserCompWrapper>
@@ -88,8 +91,9 @@ const Chat = ({
         <OtherUserCompWrapper key={msg.id}>
           <OtherUserComp {...msg} />
         </OtherUserCompWrapper>
-      )},
-    )}
+      )
+    })
+  }
 
   return (
     <ChatWrapper styles={wrapperStyles} onSubmit={handleOnSubmit}>

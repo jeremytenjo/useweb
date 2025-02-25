@@ -1,6 +1,8 @@
 export default function getNpmrc() {
   return {
-    path: () => {return '.npmrc'},
+    path: () => {
+      return '.npmrc'
+    },
     template: () => {
       return `legacy-peer-deps = true
       engine-strict = true

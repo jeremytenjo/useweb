@@ -123,7 +123,9 @@ export default function useData<
 >({
   id,
   defaultData,
-  onChange = () => {return null},
+  onChange = () => {
+    return null
+  },
   idKey = 'id',
   onlyLocalStorage,
   enableLocalStorage,
@@ -151,15 +153,19 @@ export default function useData<
   > = {
     id,
     defaultData,
-    updateData: () => {return null},
+    updateData: () => {
+      return null
+    },
     onChange,
     onlyLocalStorage,
     enableLocalStorage,
     idKey,
-    getLatestData: () => {return {
-      latestData: [],
-      dataId: null,
-    }},
+    getLatestData: () => {
+      return {
+        latestData: [],
+        dataId: null,
+      }
+    },
   }
 
   const get = useGet<DataSchema, FetcherPayloadProps>(handlerPayload, getOptions)

@@ -7,8 +7,12 @@ export const defaultProps = {
     boxShadow: 2,
   },
   label: { variant: 'body2', styles: { color: 'primary' } },
-  onClick: () => {return null},
-  onSearchSubmit: () => {return null},
+  onClick: () => {
+    return null
+  },
+  onSearchSubmit: () => {
+    return null
+  },
 }
 
 export const propTypes = {

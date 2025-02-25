@@ -28,7 +28,9 @@ const Wrapper = ({ children }) => {
         gridGap: '21.547704696655273px',
         justifyItems: 'center',
       }}
-      onSubmit={(formProps) => {return console.log(formProps)}}
+      onSubmit={(formProps) => {
+        return console.log(formProps)
+      }}
     >
       {children}
     </Form>

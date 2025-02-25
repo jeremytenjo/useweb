@@ -103,15 +103,19 @@ type TableRowSkeletonsProps = {
 }
 
 export function TableRowSkeletons(props: TableRowSkeletonsProps) {
-  const rows = Array.from({ length: props.rowsLength || 5 }).map(() => {return {
-    id: Math.random(),
-  }})
+  const rows = Array.from({ length: props.rowsLength || 5 }).map(() => {
+    return {
+      id: Math.random(),
+    }
+  })
 
   const columns: TableRowProps['columns'] = Array.from({
     length: props.columnsLength,
-  }).map(() => {return {
-    content: <Skeleton loading>column</Skeleton>,
-  }})
+  }).map(() => {
+    return {
+      content: <Skeleton loading>column</Skeleton>,
+    }
+  })
 
   return (
     <>

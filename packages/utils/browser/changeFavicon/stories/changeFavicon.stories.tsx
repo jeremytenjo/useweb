@@ -14,7 +14,9 @@ export default {
 }
 
 const Template = (args: ChangeFaviconProps) => {
-  const fn = async () => {return changeFavicon(args)}
+  const fn = async () => {
+    return changeFavicon(args)
+  }
 
   return (
     <>

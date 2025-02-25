@@ -38,7 +38,11 @@ export default function Disclaimer(defaultProps: DisclaimerProps) {
     >
       {cloneElement(trigger, {
         ref: anchorRef,
-        onClick: () => {return setOpen((prevOpen) => {return !prevOpen})},
+        onClick: () => {
+          return setOpen((prevOpen) => {
+            return !prevOpen
+          })
+        },
       })}
 
       <Popper

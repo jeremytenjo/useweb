@@ -9,7 +9,9 @@ export default {
 
 // Test Data
 const dataSet2 = ['block', 'block', 'block', 'block', 'block', 'block', 'block']
-const itemComponent = ({ item }) => {return <p>{item}</p>}
+const itemComponent = ({ item }) => {
+  return <p>{item}</p>
+}
 
 const Variations = () => {
   return (
@@ -20,11 +22,15 @@ const Variations = () => {
         repeat={3}
         repeatOnMinWidth={4}
         minWidth={800}
-        onItemClick={(e) => {return console.log(e)}}
+        onItemClick={(e) => {
+          return console.log(e)
+        }}
         direction='row'
         gap='xl'
         style={{ height: 100, overflow: 'scroll' }}
-        onScrollEnd={() => {return alert('Reached Bottom')}}
+        onScrollEnd={() => {
+          return alert('Reached Bottom')
+        }}
       />
     </B>
   )

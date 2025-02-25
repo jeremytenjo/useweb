@@ -32,16 +32,18 @@ export default function RichTextEditorEditable<FormSchema>(
       placeholder={props.placeholder || props.label || String(props.name)}
       renderLeaf={renderLeaf}
       readOnly={props.readOnly}
-      renderElement={(p) => {return (
-        <CustomElements
-          renderElementProps={p}
-          toolbarButtons={
-            props.toolbarButtons || {
-              image: {},
+      renderElement={(p) => {
+        return (
+          <CustomElements
+            renderElementProps={p}
+            toolbarButtons={
+              props.toolbarButtons || {
+                image: {},
+              }
             }
-          }
-        />
-      )}}
+          />
+        )
+      }}
       onKeyDown={(event) => {
         if (!event.ctrlKey) {
           return

@@ -86,9 +86,9 @@ export default async function generateReactComponents(
         completedPages = completedPages + 1
         console.log(
           `Completed ${completedPages}/${
-            allFigmaNodes.filter(
-              (c) => {return !getIsComponentVariant({ figmaNode: c }).isComponentVariant},
-            ).length
+            allFigmaNodes.filter((c) => {
+              return !getIsComponentVariant({ figmaNode: c }).isComponentVariant
+            }).length
           } - ${figmaNodeChild.name}`,
         )
       }),
@@ -146,7 +146,10 @@ const createComponentFile = async (props: GeneratePageProps) => {
   let genFile = true
   const isContainerWithChildren = Boolean(props.figmaNode?.children?.length)
   const isIcon = props.figmaNode.type === 'VECTOR'
-  const isImage = props.figmaNode?.fills?.some((f) => {return f.type === 'IMAGE'}) && isIcon
+  const isImage =
+    props.figmaNode?.fills?.some((f) => {
+      return f.type === 'IMAGE'
+    }) && isIcon
 
   // do not render children of component variants
   const { idIsInFigmaNodeIdsNotToCreate } = global_getIdIsInFigmaNodeIdsNotToCreate({
@@ -161,7 +164,9 @@ const createComponentFile = async (props: GeneratePageProps) => {
   const { containersNotToCreate } = global_containersNotToCreate_get()
 
   if (
-    containersNotToCreate.some((fn) => {return fn === props.figmaNode.id}) &&
+    containersNotToCreate.some((fn) => {
+      return fn === props.figmaNode.id
+    }) &&
     !isIcon &&
     props.parentsArePages
   ) {

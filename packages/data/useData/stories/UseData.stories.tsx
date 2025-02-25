@@ -84,29 +84,40 @@ const Template = () => {
     <div>
       <div style={{ display: 'grid', gridGap: '10px', gridAutoFlow: 'column' }}>
         <button
-          onClick={() =>
-            {return latestMovies.get.exec({
+          onClick={() => {
+            return latestMovies.get.exec({
               id: 'execId',
-            })}
-          }
+            })
+          }}
         >
           Get
         </button>
         <button
-          onClick={() =>
-            {return latestMovies.create.exec({ value: { id: Math.random(), name: 'Tenjo' } })}
-          }
+          onClick={() => {
+            return latestMovies.create.exec({
+              value: { id: Math.random(), name: 'Tenjo' },
+            })
+          }}
         >
           Create
         </button>
         <button
-          onClick={() =>
-            {return latestMovies.update.exec({ id: 1, value: { id: 1, name: 'New Jeremy' } })}
-          }
+          onClick={() => {
+            return latestMovies.update.exec({
+              id: 1,
+              value: { id: 1, name: 'New Jeremy' },
+            })
+          }}
         >
           Update
         </button>
-        <button onClick={() => {return latestMovies.remove.exec({ id: 1 })}}>Remove</button>
+        <button
+          onClick={() => {
+            return latestMovies.remove.exec({ id: 1 })
+          }}
+        >
+          Remove
+        </button>
       </div>
 
       <br />
@@ -142,10 +153,16 @@ type UseNameStoreProps = {
   setcategory: (props: { value: string }) => any
 }
 
-const useCreatorStore = create<UseNameStoreProps>((set) => {return {
-  category: '1',
-  setcategory: ({ value }) => {return set(() => {return { category: value }})},
-}})
+const useCreatorStore = create<UseNameStoreProps>((set) => {
+  return {
+    category: '1',
+    setcategory: ({ value }) => {
+      return set(() => {
+        return { category: value }
+      })
+    },
+  }
+})
 
 type FetcherPayloadPropsDynamiId = {
   category: string

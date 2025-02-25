@@ -24,14 +24,15 @@ const Variants = ({ Component: Toast }) => {
   )
 }
 
-export default ({ onlyBase }) =>
-  {return V({
+export default ({ onlyBase }) => {
+  return V({
     dir: 'feedback/useToast',
     styles: require.context('../styles', true, /index.js$/),
     Variants,
     onlyBase,
     noBase: true,
-  })}
+  })
+}
 
 const Children = () => {
   const { showToast } = useToast()
@@ -39,13 +40,13 @@ const Children = () => {
   return (
     <B title='center'>
       <button
-        onClick={() =>
-          {return showToast({
+        onClick={() => {
+          return showToast({
             location: 'center',
             type: 'success',
             message: 'Added to watchlist',
-          })}
-        }
+          })
+        }}
       >
         Show
       </button>
@@ -53,8 +54,10 @@ const Children = () => {
   )
 }
 
-export const Example = () => {return (
-  <ToastProvider>
-    <Children />
-  </ToastProvider>
-)}
+export const Example = () => {
+  return (
+    <ToastProvider>
+      <Children />
+    </ToastProvider>
+  )
+}

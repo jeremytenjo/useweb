@@ -11,8 +11,12 @@ export default function Tree() {
   const props = useGithubFolderViewerProps()
   const data = useGithubFolderViewerData()
 
-  let filtered = data.storyFiles.sort((a, b) => {return (a.name < b.name ? -1 : 1)})
-  filtered = filtered.sort((file) => {return (file.type === 'directory' ? -1 : 0)})
+  let filtered = data.storyFiles.sort((a, b) => {
+    return a.name < b.name ? -1 : 1
+  })
+  filtered = filtered.sort((file) => {
+    return file.type === 'directory' ? -1 : 0
+  })
 
   const onFileSelected = (selectedFile) => {
     data.onFileSelect(selectedFile)

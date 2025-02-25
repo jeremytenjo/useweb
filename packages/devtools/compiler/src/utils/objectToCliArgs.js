@@ -1,7 +1,8 @@
-const match = (array, value) =>
-  {return array.some((element) =>
-    {return element instanceof RegExp ? element.test(value) : element === value},
-  )}
+const match = (array, value) => {
+  return array.some((element) => {
+    return element instanceof RegExp ? element.test(value) : element === value
+  })
+}
 
 module.exports = function objectToCliArgs(object, options) {
   const arguments_ = []

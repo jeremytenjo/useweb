@@ -25,21 +25,25 @@ const defaultArgs: AutocompleteProps<DataSchema> = {
       lastName: '2',
     },
   ],
-  hitComponent: (p) => {return (
-    <Box
-      sx={{
-        display: 'flex',
-        justifyContent: 'space-between',
-      }}
-    >
-      <p>{p.hit.title}</p>
-      <p>{p.hit.lastName}</p>
+  hitComponent: (p) => {
+    return (
+      <Box
+        sx={{
+          display: 'flex',
+          justifyContent: 'space-between',
+        }}
+      >
+        <p>{p.hit.title}</p>
+        <p>{p.hit.lastName}</p>
 
-      <button onClick={p.onClose}>close</button>
-    </Box>
-  )},
+        <button onClick={p.onClose}>close</button>
+      </Box>
+    )
+  },
   placeholder: 'placeholder',
-  getOptionLabel: (p) => {return p.option.title},
+  getOptionLabel: (p) => {
+    return p.option.title
+  },
 }
 
 export default {

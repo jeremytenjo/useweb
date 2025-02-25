@@ -26,13 +26,16 @@ export default function CustomField<FormSchema, Name extends keyof FormSchema>(
   props: CustomFieldProps<FormSchema, Name>,
 ) {
   const formContext = useFormContext()
-  const name = useMemo(() => {return props.name as string}, [props.name])
+  const name = useMemo(() => {
+    return props.name as string
+  }, [props.name])
   formContext.register(name, {
     required: props.isRequired
       ? `${props.header?.label || name} is required`
       : props.required,
-    onChange: () =>
-      {return props.onChange && props.onChange({ value: formContext.getValues(name) })},
+    onChange: () => {
+      return props.onChange && props.onChange({ value: formContext.getValues(name) })
+    },
     ...(props.registerProps || {}),
     validate: props.validate,
   })
@@ -80,7 +83,9 @@ export function useCustomField<FormSchema, Name extends keyof FormSchema>(
   props: UseCustomFieldProps<FormSchema, Name>,
 ) {
   const formContext = useFormContext<FormSchema>()
-  const name = useMemo(() => {return props.name as string}, [props.name])
+  const name = useMemo(() => {
+    return props.name as string
+  }, [props.name])
   const value = formContext.watch(name as any) as FormSchema[Name]
   const defaultValues = formContext.control?._defaultValues?.[
     props.name as string

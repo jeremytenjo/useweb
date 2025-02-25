@@ -4,18 +4,30 @@ import onSwipeFunction from '../../onSwipe/build/types'
 
 export default function OnSwipe({
   // eslint-disable-next-line @typescript-eslint/no-unused-vars
-  onSwipe = (data) => {return null},
-  onSwipeLeft = () => {return null},
-  onSwipeRight = () => {return null},
-  onSwipeUp = () => {return null},
-  onSwipeDown = () => {return null},
+  onSwipe = (data) => {
+    return null
+  },
+  onSwipeLeft = () => {
+    return null
+  },
+  onSwipeRight = () => {
+    return null
+  },
+  onSwipeUp = () => {
+    return null
+  },
+  onSwipeDown = () => {
+    return null
+  },
   children,
 }) {
   const wrapperRef = useRef(null)
 
   useEffect(() => {
     const removeListeners = onSwipeFunction(wrapperRef.current, handleSwipe)
-    return () => {return removeListeners()}
+    return () => {
+      return removeListeners()
+    }
   }, [])
 
   const handleSwipe = ({ dir }) => {

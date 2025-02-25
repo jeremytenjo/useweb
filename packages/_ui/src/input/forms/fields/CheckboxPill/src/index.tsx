@@ -45,7 +45,9 @@ export default function CheckboxPill<FormSchema>(
     defaultProps,
     componentName: 'CheckboxPill',
   })
-  const name = useMemo(() => {return props.name as string}, [props.name])
+  const name = useMemo(() => {
+    return props.name as string
+  }, [props.name])
   const placeLabelRight =
     props.placeLabelRight === undefined ? true : props.placeLabelRight
 

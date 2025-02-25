@@ -67,7 +67,9 @@ export default function DatePicker<FormSchema>(
     ...muiDatePickerProps
   } = props
 
-  const name = useMemo(() => {return props.name as string}, [props.name])
+  const name = useMemo(() => {
+    return props.name as string
+  }, [props.name])
 
   // form data
   const {
@@ -80,7 +82,9 @@ export default function DatePicker<FormSchema>(
   } = useFormContext()
   register(name, {
     required: props.isRequired ? `${label} is required` : required,
-    onChange: () => {return onChange && onChange({ value: getValues(name) })},
+    onChange: () => {
+      return onChange && onChange({ value: getValues(name) })
+    },
     ...(registerProps || {}),
   })
   const formDefaultValue = control?._defaultValues?.[props.name as string]

@@ -20,7 +20,9 @@ export default async function getSVGContent(props: GetSvgContentProps) {
 
     const [imageUrl] = Object.values(images.images)
 
-    const imageContent = await fetch(imageUrl as string).then((r) => {return r.text()})
+    const imageContent = await fetch(imageUrl as string).then((r) => {
+      return r.text()
+    })
 
     const svgStringWithoutWidthHeight = await convertSVGToReactSVG({
       svgString: imageContent,

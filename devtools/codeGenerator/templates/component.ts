@@ -5,7 +5,9 @@ import type {
 
 const files: SuperCodeGeneratorFilesSchema = [
   {
-    path: () => {return `src/index.tsx`},
+    path: () => {
+      return `src/index.tsx`
+    },
     template: ({ name, helpers }) => {
       const namePascalCase = helpers.changeCase.pascalCase(name)
       const propsName = `${namePascalCase}Props`

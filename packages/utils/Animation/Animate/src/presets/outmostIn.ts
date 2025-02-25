@@ -68,16 +68,17 @@ export default ({ el, config, show, direction = 'bottomUp', returnsOnEnd, childr
 
     if (!returnsOnEnd && show !== null && !show) {
       const anim = el.animate(keyframesEnd(), configEndQuick)
-      anim.onfinish = () => {return (el.style.display = 'none')}
+      anim.onfinish = () => {
+        return (el.style.display = 'none')
+      }
     }
 
     if (returnsOnEnd) {
       const container = children ? el.childNodes[0] : el
 
-      onSwipe(
-        container,
-        (dir) => {return dir.dir === 'down' && animateOut(elementHeight, dir.removeListeners)},
-      )
+      onSwipe(container, (dir) => {
+        return dir.dir === 'down' && animateOut(elementHeight, dir.removeListeners)
+      })
 
       const elementHeight = `${container.offsetHeight}px`
       const anim = el.animate(keyframesEnd(elementHeight), configEnd)

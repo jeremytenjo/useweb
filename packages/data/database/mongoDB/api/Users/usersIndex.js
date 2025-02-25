@@ -19,11 +19,21 @@ router.use((req, res, next) => {
 })
 
 // Router
-router.post('/create', (req, res) => {return create(req, res)})
-router.post('/addCategory', (req, res) => {return addCategory(req, res)})
-router.post('/removeCategory', (req, res) => {return removeCategory(req, res)})
-router.post('/searchByName', (req, res) => {return searchByName(req, res)})
-router.post('/searchByCategory', (req, res) => {return searchByCategory(req, res)})
+router.post('/create', (req, res) => {
+  return create(req, res)
+})
+router.post('/addCategory', (req, res) => {
+  return addCategory(req, res)
+})
+router.post('/removeCategory', (req, res) => {
+  return removeCategory(req, res)
+})
+router.post('/searchByName', (req, res) => {
+  return searchByName(req, res)
+})
+router.post('/searchByCategory', (req, res) => {
+  return searchByCategory(req, res)
+})
 
 // Exports
 module.exports = router

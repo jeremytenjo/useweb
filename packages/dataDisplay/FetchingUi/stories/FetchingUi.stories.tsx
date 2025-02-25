@@ -66,7 +66,9 @@ const withComponent: FetchingUiProps = {
   result: {
     name: 'hello',
   },
-  component: ({ result }) => {return <div>{result.name}</div>},
+  component: ({ result }) => {
+    return <div>{result.name}</div>
+  },
 }
 
 export const WithComponent = {
@@ -80,11 +82,19 @@ const withTriggerComponent: FetchingUiProps = {
   result: {
     name: Math.random(),
   },
-  triggerComponent: ({ exec }) => {return (
-    <div>
-      <button onClick={() => {return exec({ newdata: 'hello' })}}>exec</button>
-    </div>
-  )},
+  triggerComponent: ({ exec }) => {
+    return (
+      <div>
+        <button
+          onClick={() => {
+            return exec({ newdata: 'hello' })
+          }}
+        >
+          exec
+        </button>
+      </div>
+    )
+  },
 }
 
 export const WithTriggerComponent = {

@@ -6,7 +6,9 @@ import type {
 // https://github.com/jeremytenjo/super-code-generator/tree/master#component-type-properties
 const files: SuperCodeGeneratorFilesSchema = [
   {
-    path: () => {return `src/index.ts`},
+    path: () => {
+      return `src/index.ts`
+    },
     template: ({ name, helpers }) => {
       const camelCase = helpers.changeCase.camelCase(name)
       const pascalCase = helpers.changeCase.pascalCase(name)

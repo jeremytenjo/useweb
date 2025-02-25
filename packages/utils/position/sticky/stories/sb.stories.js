@@ -15,28 +15,30 @@ const DataTabs = [
   { label: 'Edit Profile', link: '/profile/edit' },
 ]
 
-const Variations = () => {return (
-  <B title='simple' contentStyle={{ overflow: 'auto', height: 200, width: 'auto' }}>
-    <p>text</p>
-    <p>text</p>
-    <p>text</p>
-    <p>text</p>
-    <p>text</p>
-    <p>text</p>
-    <Tabs tabList={DataTabs} color='primary' style={sticky} />
-    <p>text</p>
-    <p>text</p>
-    <p>text</p>
-    <p>text</p>
-    <p>text</p>
-    <p>text</p>
-    <p>text</p>
-    <p>text</p>
-    <p>text</p>
-    <p>text</p>
-    <p>text</p>
-  </B>
-)}
+const Variations = () => {
+  return (
+    <B title='simple' contentStyle={{ overflow: 'auto', height: 200, width: 'auto' }}>
+      <p>text</p>
+      <p>text</p>
+      <p>text</p>
+      <p>text</p>
+      <p>text</p>
+      <p>text</p>
+      <Tabs tabList={DataTabs} color='primary' style={sticky} />
+      <p>text</p>
+      <p>text</p>
+      <p>text</p>
+      <p>text</p>
+      <p>text</p>
+      <p>text</p>
+      <p>text</p>
+      <p>text</p>
+      <p>text</p>
+      <p>text</p>
+      <p>text</p>
+    </B>
+  )
+}
 
 const Template = (args) => {
   return (

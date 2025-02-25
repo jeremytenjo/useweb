@@ -1,3 +1,5 @@
-const addToHomeScreen = () => {return window.addToHomeScreen && window.addToHomeScreen.prompt()}
+const addToHomeScreen = () => {
+  return window.addToHomeScreen && window.addToHomeScreen.prompt()
+}
 
 export default addToHomeScreen

@@ -6,8 +6,12 @@ export type GetDirectoriesProps = { source: string }
 export default async function getDirectories(props: GetDirectoriesProps) {
   let directories: any = await readdir(props.source, { withFileTypes: true })
   directories = directories
-    .filter((dirent) => {return dirent.isDirectory()})
-    .map((dirent) => {return dirent.name})
+    .filter((dirent) => {
+      return dirent.isDirectory()
+    })
+    .map((dirent) => {
+      return dirent.name
+    })
 
   return directories
 }

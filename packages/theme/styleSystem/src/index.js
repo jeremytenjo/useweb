@@ -42,8 +42,12 @@ export default function styleSystem(props) {
     let minHeightString = ''
     let masterString = ''
     const _key = decamelize(key, '-')
-    const mindWidthData = value.filter((val) => {return typeof val === 'string'})
-    let mindHeightData = value.filter((val) => {return Array.isArray(val)})
+    const mindWidthData = value.filter((val) => {
+      return typeof val === 'string'
+    })
+    let mindHeightData = value.filter((val) => {
+      return Array.isArray(val)
+    })
     mindHeightData = mindHeightData[0] || []
 
     const getMediaQueryValue = (_key, item, index, type) => {

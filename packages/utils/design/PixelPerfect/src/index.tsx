@@ -18,7 +18,11 @@ export default function PixelPerfect(props: PixelPerfectProps) {
   const [windowWidth, setWindowWidth] = useState(window.innerWidth)
   const [hide, setHide] = useState(props.hide)
 
-  useKeyPress('p', () => {return setHide((c) => {return !c})})
+  useKeyPress('p', () => {
+    return setHide((c) => {
+      return !c
+    })
+  })
 
   useEventListener('resize', () => {
     setWindowWidth(window.innerWidth)

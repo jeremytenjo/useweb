@@ -15,7 +15,9 @@ router.use((req, res, next) => {
 })
 
 // Router
-router.post('/addTag', (req, res) => {return addTag(req, res)})
+router.post('/addTag', (req, res) => {
+  return addTag(req, res)
+})
 
 // Exports
 module.exports = router

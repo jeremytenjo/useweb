@@ -54,7 +54,9 @@ export default function useInfiniteList<
   const [loadingMore, setMoreLoading] = useState(false)
   const [error, setError] = useState(false)
 
-  const swrKey = (prefix = '') => {return (props.id ? formatKey(prefix + props.id) : null)}
+  const swrKey = (prefix = '') => {
+    return props.id ? formatKey(prefix + props.id) : null
+  }
 
   const getHasMoreData = (p: { dataLength: number; totalSize: number }) => {
     return {

@@ -15,7 +15,12 @@ export default () => {
   return (
     <>
       <B title={`endDate - 5 seconds from page load`}>
-        <Countdown endDate={endDate} onTimeUp={() => {return console.log('times up')}} />
+        <Countdown
+          endDate={endDate}
+          onTimeUp={() => {
+            return console.log('times up')
+          }}
+        />
       </B>
       <B title='seperator - :'>
         <Countdown separator=':' endDate={endDate} />

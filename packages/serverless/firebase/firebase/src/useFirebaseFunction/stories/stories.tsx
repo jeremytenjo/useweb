@@ -35,13 +35,13 @@ const Examp = () => {
   return (
     <div>
       <button
-        onClick={() =>
-          {return helloWorld.exec({
+        onClick={() => {
+          return helloWorld.exec({
             payload: {
               name: 'jeremy',
             },
-          })}
-        }
+          })
+        }}
       >
         Execute
       </button>

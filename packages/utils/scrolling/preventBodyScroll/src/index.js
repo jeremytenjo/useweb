@@ -19,9 +19,13 @@ const preventBodyScroll = (prevent, { persist, force } = {}) => {
   }
 }
 
-const enableScroll = () => {return (body.style.overflow = 'auto')}
+const enableScroll = () => {
+  return (body.style.overflow = 'auto')
+}
 
-const preventScroll = () => {return (body.style.overflow = 'hidden')}
+const preventScroll = () => {
+  return (body.style.overflow = 'hidden')
+}
 
 export default preventBodyScroll
 

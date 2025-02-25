@@ -51,7 +51,9 @@ export default function Select<FormSchema, OptionValueSchema>(
     optionSx = {},
     disabled,
   } = props
-  const name = useMemo(() => {return rawName as string}, [rawName])
+  const name = useMemo(() => {
+    return rawName as string
+  }, [rawName])
   const formContext = useFormContext()
   const defaultSelectedOption =
     formContext?.control?._defaultValues?.[name] || defaultValue || options?.[0]?.value

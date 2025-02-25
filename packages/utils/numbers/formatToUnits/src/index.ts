@@ -25,7 +25,9 @@ export default function formatToUnits(props: FormatToUnitsProps) {
     )
   }
 
-  let i = si.findIndex(({ value }) => {return props.number >= value})
+  let i = si.findIndex(({ value }) => {
+    return props.number >= value
+  })
   if (+divideNum(si[i].value) >= 1e3 && si[i - 1]) {
     i -= 1
   }

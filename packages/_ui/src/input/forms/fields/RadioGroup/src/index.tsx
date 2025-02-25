@@ -71,11 +71,11 @@ export default function RadioGroup<FormSchema, ValueSchema = string>(
               cursor: 'pointer',
               ...(props.radioWrapperSx || {}),
             }}
-            onClick={() =>
-              {return handleChange({
+            onClick={() => {
+              return handleChange({
                 value: option.value,
-              })}
-            }
+              })
+            }}
           >
             {option.component}
             <MuiRadio
@@ -84,11 +84,11 @@ export default function RadioGroup<FormSchema, ValueSchema = string>(
               data-checked={String(option.value === selectedOption)}
               name={props.name as string}
               checked={option.value === selectedOption}
-              onChange={() =>
-                {return handleChange({
+              onChange={() => {
+                return handleChange({
                   value: option.value,
-                })}
-              }
+                })
+              }}
             />
           </Box>
         )

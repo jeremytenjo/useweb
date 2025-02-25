@@ -7,7 +7,9 @@ export type GetUsewebComponentTagsProps = {
 }
 
 export default function getUsewebComponentTags(props: GetUsewebComponentTagsProps) {
-  const formatHrefTextFn = (p) => {return p.hrefText}
+  const formatHrefTextFn = (p) => {
+    return p.hrefText
+  }
   const formatHrefText = props.formatHrefText || formatHrefTextFn
   const childWrapperOpenTag = props.childWrapperOpenTag || ''
   const childWrapperCloseTag = props.childWrapperCloseTag || ''

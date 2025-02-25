@@ -59,15 +59,23 @@ export default function useCreate<
 >(
   {
     updateData,
-    onChange = () => {return null},
+    onChange = () => {
+      return null
+    },
     getLatestData,
     id,
   }: HandlerPayloadType<DataSchema, any, CreatorPayloadProps>,
   {
     creator,
-    onCreate = () => {return null},
-    onCreateError = () => {return null},
-    onCreateLoading = () => {return null},
+    onCreate = () => {
+      return null
+    },
+    onCreateError = () => {
+      return null
+    },
+    onCreateLoading = () => {
+      return null
+    },
     insertMethod,
     ifExists,
     creatorPayload,

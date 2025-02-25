@@ -8,7 +8,9 @@ import Styles from './styles'
 
 const defaultProps = {
   text: 'Refresh',
-  onRefresh: () => {return null},
+  onRefresh: () => {
+    return null
+  },
   keys: 'shift r',
 }
 

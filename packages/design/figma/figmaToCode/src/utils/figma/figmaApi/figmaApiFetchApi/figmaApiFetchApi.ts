@@ -37,7 +37,9 @@ export default async function figmaApiFetchApi(props: FigmaApiFetchApiProps) {
 
         return false
       },
-    }).then((d) => {return d.json()})
+    }).then((d) => {
+      return d.json()
+    })
 
     const error = figmaData.err || figmaData.error
     if (error) {

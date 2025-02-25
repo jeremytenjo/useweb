@@ -68,12 +68,14 @@ export default function Stepper(defaultProps: StepperProps) {
               userSelect: 'none',
               ...(props.stepSx || {}),
             }}
-            onClick={() =>
-              {return step?.onClick &&
-              step?.onClick({
-                stepIndex,
-              })}
-            }
+            onClick={() => {
+              return (
+                step?.onClick &&
+                step?.onClick({
+                  stepIndex,
+                })
+              )
+            }}
           >
             <StepLabel {...labelProps}>
               {typeof step.content === 'string' ? (

@@ -21,7 +21,9 @@ type Options = {
   })
  */
 export default function usePullToRefresh(
-  onPullToRefresh: () => any = () => {return null},
+  onPullToRefresh: () => any = () => {
+    return null
+  },
   { color = 'var(--use-pull-to-refresh-spinner-color, black)' }: Options = {},
 ) {
   const bodyElement = document.body
@@ -37,10 +39,13 @@ export default function usePullToRefresh(
     bodyElement.style.minHeight = minHeight
   }
 
-  const isSupported = () =>
-    {return (bodyElement.style.overscrollBehaviorY ||
-      bodyElement.style.overscrollBehaviorY === '') &&
-    isTouchScreen()}
+  const isSupported = () => {
+    return (
+      (bodyElement.style.overscrollBehaviorY ||
+        bodyElement.style.overscrollBehaviorY === '') &&
+      isTouchScreen()
+    )
+  }
 
   useEffect(() => {
     if (isSupported()) {

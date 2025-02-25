@@ -33,9 +33,10 @@ const hello = <Hello />`}
   )
 }
 
-export default ({ onlyBase }) =>
-  {return V({
+export default ({ onlyBase }) => {
+  return V({
     dir: 'dataDisplay/Code',
     Variants,
     onlyBase,
-  })}
+  })
+}

@@ -26,6 +26,8 @@ export const GithubProvider = ({ children }) => {
   )
 }
 
-const useGithub = () => {return useContext(GithubContext)}
+const useGithub = () => {
+  return useContext(GithubContext)
+}
 
 export default useGithub

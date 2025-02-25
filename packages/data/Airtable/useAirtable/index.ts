@@ -12,7 +12,14 @@ import remove from './handlers/remove'
 export default function useAirtable(
   baseId,
   table,
-  { method = 'select', data: initialData, apiKey, onSubmitSuccess = () => {return null} } = {},
+  {
+    method = 'select',
+    data: initialData,
+    apiKey,
+    onSubmitSuccess = () => {
+      return null
+    },
+  } = {},
 ) {
   const fetchNextPageRef = useRef(null)
 
@@ -24,8 +31,8 @@ export default function useAirtable(
 
   const base = new Airtable({ apiKey: airtableApiKey }).base(baseId)(table)
 
-  const fetcher = (data = initialData) =>
-    {return new Promise(async (resolve, reject) => {
+  const fetcher = (data = initialData) => {
+    return new Promise(async (resolve, reject) => {
       let mutlipleData = ''
       try {
         let response = null
@@ -55,7 +62,8 @@ export default function useAirtable(
       } catch (error) {
         reject(error)
       }
-    })}
+    })
+  }
   const dataHook = useAsync(fetcher)
 
   const fetchNextPage = () => {

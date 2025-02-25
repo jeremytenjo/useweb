@@ -34,11 +34,21 @@ const Wrapper = ({ children }) => {
           paddingBottom: '20px',
         }}
         open={openModal}
-        onClose={() => {return setOpenModal(false)}}
+        onClose={() => {
+          return setOpenModal(false)
+        }}
       >
         {children}
       </Modal>
-      <button onClick={() => {return setOpenModal((s) => {return !s})}}>Toggle Modal</button>
+      <button
+        onClick={() => {
+          return setOpenModal((s) => {
+            return !s
+          })
+        }}
+      >
+        Toggle Modal
+      </button>
     </>
   )
 }

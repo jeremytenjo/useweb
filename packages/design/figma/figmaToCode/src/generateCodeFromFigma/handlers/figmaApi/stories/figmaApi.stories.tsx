@@ -18,7 +18,9 @@ export default {
 }
 
 const Template = (args: FigmaApiProps) => {
-  const fn = async () => {return figmaApi(args)}
+  const fn = async () => {
+    return figmaApi(args)
+  }
 
   return (
     <>

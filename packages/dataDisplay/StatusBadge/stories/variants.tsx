@@ -33,7 +33,13 @@ const Variants = ({ Component: StatusBadge }) => {
       <StatusBadge state={state} />
       <br />
       <br />
-      <button onClick={() => {return updateState()}}>update dynamic state</button>
+      <button
+        onClick={() => {
+          return updateState()
+        }}
+      >
+        update dynamic state
+      </button>
       <br />
       <br />
 
@@ -53,9 +59,10 @@ const Variants = ({ Component: StatusBadge }) => {
   )
 }
 
-export default ({ onlyBase }) =>
-  {return V({
+export default ({ onlyBase }) => {
+  return V({
     dir: 'dataDisplay/StatusBadge',
     Variants,
     onlyBase,
-  })}
+  })
+}

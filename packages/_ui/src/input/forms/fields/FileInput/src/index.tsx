@@ -82,16 +82,21 @@ export default function FileInput<FormSchema>(defaultProps: FileInputProps<FormS
   })
   const inputRef = useRef<HTMLInputElement>(null)
   const formContext = useFormContext()
-  const name = useMemo(() => {return props.name as string}, [props.name])
+  const name = useMemo(() => {
+    return props.name as string
+  }, [props.name])
   formContext.register(name, {
     required: props.isRequired
       ? `${props.title || String(props.name)} is required`
       : props.required,
-    onChange: () =>
-      {return props.onChange && props.onChange({ value: formContext.getValues(name) })},
+    onChange: () => {
+      return props.onChange && props.onChange({ value: formContext.getValues(name) })
+    },
     ...(props.registerProps || {}),
     validate: props.validate
-      ? (v) => {return props.validate({ files: v, file: v?.[0] }) as any}
+      ? (v) => {
+          return props.validate({ files: v, file: v?.[0] }) as any
+        }
       : undefined,
   })
   const addedFiles = formContext.watch(name) || []
@@ -366,13 +371,17 @@ export function ImageFile<FormSchema>(props: ImageFileProps<FormSchema>) {
       <FullscreenImage
         src={props.src}
         open={openDialog}
-        onClose={() => {return setOpenDialog(false)}}
+        onClose={() => {
+          return setOpenDialog(false)
+        }}
         imageProps={props?.imageProps || {}}
       />
 
       <Box
         data-id='ImageFile'
-        onClick={() => {return setOpenDialog(true)}}
+        onClick={() => {
+          return setOpenDialog(true)
+        }}
         sx={{
           position: 'relative',
           width: 'fit-content',
@@ -496,9 +505,9 @@ type FileWrapperProps = {
 const FileWrapper = (props: FileWrapperProps) => {
   const handleRemove = () => {
     if (props.onRemove) {
-      const updatedAddedFiles: AddedFilesProps[] = props.addedFiles.filter(
-        (file) => {return file.id !== props.id},
-      )
+      const updatedAddedFiles: AddedFilesProps[] = props.addedFiles.filter((file) => {
+        return file.id !== props.id
+      })
 
       props.onRemove({
         updatedAddedFiles,

@@ -52,9 +52,10 @@ const Variants = () => {
   )
 }
 
-export default ({ onlyBase }) =>
-  {return V({
+export default ({ onlyBase }) => {
+  return V({
     dir: 'dataDisplay/TestDataHookDashboard',
     Variants,
     onlyBase,
-  })}
+  })
+}

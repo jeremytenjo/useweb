@@ -53,7 +53,9 @@ export default function ImageInput<FormSchema>(
     },
   )
 
-  const name = useMemo(() => {return props.name as string}, [props.name])
+  const name = useMemo(() => {
+    return props.name as string
+  }, [props.name])
 
   const { watch } = useFormContext()
 

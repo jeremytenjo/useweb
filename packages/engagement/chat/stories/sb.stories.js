@@ -8,11 +8,13 @@ export default {
   title: 'Engagement/Chat',
 }
 
-const Variations = () => {return (
-  <B title='Default'>
-    <Default />
-  </B>
-)}
+const Variations = () => {
+  return (
+    <B title='Default'>
+      <Default />
+    </B>
+  )
+}
 
 const Template = (args) => {
   return (

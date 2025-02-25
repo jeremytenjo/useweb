@@ -3,7 +3,9 @@ import { func, array, number } from 'prop-types'
 export const defaultProps = {
   events: [],
   yearRange: 5,
-  onEventClick: () => {return null},
+  onEventClick: () => {
+    return null
+  },
 }
 
 export const propTypes = {

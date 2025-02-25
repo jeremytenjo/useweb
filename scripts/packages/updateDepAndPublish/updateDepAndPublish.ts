@@ -12,7 +12,9 @@ export default async function updateDepAndPublish() {
   const depToUpdate = await enquireDep()
 
   await task({
-    fn: async () => {return await updatePackagesWithDep({ depToUpdate })},
+    fn: async () => {
+      return await updatePackagesWithDep({ depToUpdate })
+    },
     title: `Publishing packages with ${depToUpdate.packageName}`,
   })
 }

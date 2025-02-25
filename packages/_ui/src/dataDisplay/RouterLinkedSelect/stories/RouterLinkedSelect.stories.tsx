@@ -5,9 +5,13 @@ import Form from '@useweb/ui/Form'
 import RouterLinkedSelect, { type RouterLinkedSelectProps } from '../src/index'
 
 const defaultArgs: RouterLinkedSelectProps = {
-  defaultValue: () => {return 'defaultValue'},
+  defaultValue: () => {
+    return 'defaultValue'
+  },
   label: 'Label',
-  onChange: ({ value }) => {return console.log(value)},
+  onChange: ({ value }) => {
+    return console.log(value)
+  },
   options: [
     { label: 'Option 1', value: 'option1' },
     { label: 'Option 2', value: 'option2' },

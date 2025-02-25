@@ -35,7 +35,13 @@ const Child = () => {
       {error && <Code code={error} stringify />}
 
       {isSupported() && !isReadyToUse && !initializing && (
-        <button onClick={() => {return init()}}>Initialize</button>
+        <button
+          onClick={() => {
+            return init()
+          }}
+        >
+          Initialize
+        </button>
       )}
 
       {initializing && 'Loading...'}
@@ -64,8 +70,10 @@ const Child = () => {
   )
 }
 
-export default () => {return (
-  <PushNotificationsProvider forceSupport={true}>
-    <Child />
-  </PushNotificationsProvider>
-)}
+export default () => {
+  return (
+    <PushNotificationsProvider forceSupport={true}>
+      <Child />
+    </PushNotificationsProvider>
+  )
+}

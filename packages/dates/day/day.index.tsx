@@ -3,11 +3,13 @@ import React from 'react'
 import { defaultProps, propTypes } from './day.props'
 import { Wrapper, DayCon, StatusCon } from './day.styles'
 
-const CircleIcon = ({ circleWidthHeight, cicleCCyx, circleRadius, color }) => {return (
-  <svg height={circleWidthHeight} width={circleWidthHeight}>
-    <circle cx={cicleCCyx} cy={cicleCCyx} r={circleRadius} fill={color} />
-  </svg>
-)}
+const CircleIcon = ({ circleWidthHeight, cicleCCyx, circleRadius, color }) => {
+  return (
+    <svg height={circleWidthHeight} width={circleWidthHeight}>
+      <circle cx={cicleCCyx} cy={cicleCCyx} r={circleRadius} fill={color} />
+    </svg>
+  )
+}
 
 const Day = ({
   statuses,
@@ -36,7 +38,9 @@ const Day = ({
     rejected: rejectedColor,
   }
 
-  const handleClick = () => {return onClick({ day: number, events })}
+  const handleClick = () => {
+    return onClick({ day: number, events })
+  }
 
   return (
     <Wrapper>
@@ -51,9 +55,11 @@ const Day = ({
       </DayCon>
 
       <StatusCon>
-        {statuses.map((item) => {return (
-          <CircleIcon {...circleDefaultProps} key={item} color={statusColors[item]} />
-        )})}
+        {statuses.map((item) => {
+          return (
+            <CircleIcon {...circleDefaultProps} key={item} color={statusColors[item]} />
+          )
+        })}
       </StatusCon>
     </Wrapper>
   )

@@ -62,6 +62,8 @@ type Return = {
  * ...
  * installPrompt.prompt()
  */
-const useInstallPrompt = () => {return useContext<Return>(UseInstallPromptContext)}
+const useInstallPrompt = () => {
+  return useContext<Return>(UseInstallPromptContext)
+}
 
 export default useInstallPrompt

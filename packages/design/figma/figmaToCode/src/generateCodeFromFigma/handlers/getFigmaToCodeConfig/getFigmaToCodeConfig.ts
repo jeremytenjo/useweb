@@ -110,8 +110,9 @@ export default async function getFigmaToCodeConfig(
   if (allFigmaOptionsDefined) {
     figmaToCodeConfig.figmaFileId = props.cliArgs.figmaFileId
     figmaToCodeConfig.figmaPageName = props.cliArgs.figmaPageName
-    figmaToCodeConfig.filterRootFigmaNodes = ({ figmaNode }) =>
-      {return figmaNode.id === props.cliArgs.figmaNodeId.replace('%3A', ':')}
+    figmaToCodeConfig.filterRootFigmaNodes = ({ figmaNode }) => {
+      return figmaNode.id === props.cliArgs.figmaNodeId.replace('%3A', ':')
+    }
 
     return figmaToCodeConfig
   }
@@ -132,8 +133,9 @@ export default async function getFigmaToCodeConfig(
 
     figmaToCodeConfig.figmaFileId = enquireResult.figmaFileId
     figmaToCodeConfig.figmaPageName = enquireResult.figmaPageName
-    figmaToCodeConfig.filterRootFigmaNodes = ({ figmaNode }) =>
-      {return figmaNode.id === enquireResult.figmaNodeId.replace('%3A', ':')}
+    figmaToCodeConfig.filterRootFigmaNodes = ({ figmaNode }) => {
+      return figmaNode.id === enquireResult.figmaNodeId.replace('%3A', ':')
+    }
     figmaToCodeConfig.overwrite = true
 
     return figmaToCodeConfig

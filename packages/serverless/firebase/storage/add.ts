@@ -26,7 +26,9 @@ const one = (savePath, file) => {
 
     upleadedFile.on(
       'state_changed',
-      () => {return null},
+      () => {
+        return null
+      },
       (error) => {
         reject(error.code)
       },

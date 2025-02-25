@@ -53,16 +53,24 @@ export type UpdateReturn<DataSchema, UpdaterPayloadProps> = Omit<
 export default function useUpdate<DataSchema, UpdaterPayloadProps>(
   {
     updateData,
-    onChange = () => {return null},
+    onChange = () => {
+      return null
+    },
     idKey,
     getLatestData,
     id,
   }: HandlerPayloadType<DataSchema, any, any>,
   {
     updater,
-    onUpdate = () => {return null},
-    onUpdateError = () => {return null},
-    onUpdateLoading = () => {return null},
+    onUpdate = () => {
+      return null
+    },
+    onUpdateError = () => {
+      return null
+    },
+    onUpdateLoading = () => {
+      return null
+    },
     updaterPayload: defaultUpdaterPayload,
     onUpdateStart,
   }: UpdateOptions<DataSchema, UpdaterPayloadProps> = {},

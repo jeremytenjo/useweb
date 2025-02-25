@@ -4,9 +4,15 @@ import Chat from '../'
 
 import dataInit from './chat.default.mockData'
 
-const CurrentUserComp = ({ message }) => {return <p>{message}</p>}
-const OtherUserComp = ({ message }) => {return <p>{message}</p>}
-const LoadingComponent = () => {return <p>Loading....</p>}
+const CurrentUserComp = ({ message }) => {
+  return <p>{message}</p>
+}
+const OtherUserComp = ({ message }) => {
+  return <p>{message}</p>
+}
+const LoadingComponent = () => {
+  return <p>Loading....</p>
+}
 
 const Example = () => {
   const [data, setData] = useState(dataInit)
@@ -45,7 +51,9 @@ const Example = () => {
         senderIds={['1']}
         CurrentUserComp={CurrentUserComp}
         OtherUserComp={OtherUserComp}
-        onReachedTop={() => {return console.log('reachedTop')}}
+        onReachedTop={() => {
+          return console.log('reachedTop')
+        }}
         previousMessageData={[]}
         LoadingComp={LoadingComponent}
         onSubmit={addMessage}

@@ -11,7 +11,12 @@ export default {
 
 const Template = (args) => {
   return (
-    <Form sx={{ p: 2 }} onSubmit={(formData) => {return console.log(formData)}}>
+    <Form
+      sx={{ p: 2 }}
+      onSubmit={(formData) => {
+        return console.log(formData)
+      }}
+    >
       <TextFieldPaste {...args} />
     </Form>
   )
@@ -20,7 +25,9 @@ const Template = (args) => {
 export const Default = Template.bind({}) as any
 
 const defaultArgs: TextFieldPasteProps = {
-  onPaste: ({ clipboardData }) => {return console.log(clipboardData)},
+  onPaste: ({ clipboardData }) => {
+    return console.log(clipboardData)
+  },
   name: 'tikTokLink',
   required: 'TikTok link is required',
   placeholder: 'Paster TikTok link here',

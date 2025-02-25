@@ -5,8 +5,12 @@ import IconCheckmark1 from '../../../../dataDisplay/Icon/library/IconCheckmark1/
 import IconClose1 from '../../../../dataDisplay/Icon/library/IconClose1/index'
 
 export const Wrapper = styled.div`
-  background: ${({ background }) => {return `var(--color-${background})`}};
-  color: ${({ foreground }) => {return `var(--color-${foreground})`}};
+  background: ${({ background }) => {
+    return `var(--color-${background})`
+  }};
+  color: ${({ foreground }) => {
+    return `var(--color-${foreground})`
+  }};
   z-index: 999;
   border-radius: 100px;
   width: fit-content;
@@ -26,12 +30,13 @@ export const Wrapper = styled.div`
   word-break: break-word;
 
   /* location */
-  ${({ location }) =>
-    {return location === 'center'
+  ${({ location }) => {
+    return location === 'center'
       ? `
   margin: 0 auto;  
   `
-      : ``}}
+      : ``
+  }}
 
   * {
     cursor: auto;
@@ -43,7 +48,9 @@ export const Wrapper = styled.div`
   }
 
   span {
-    font-family: ${({ font }) => {return `var(--font-${font})`}};
+    font-family: ${({ font }) => {
+      return `var(--font-${font})`
+    }};
     text-align: left;
     font-weight: 100;
     font-size: 14px;

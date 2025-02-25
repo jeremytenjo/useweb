@@ -22,7 +22,9 @@ export default {
 }
 
 const Template = (args: TaskProps) => {
-  const fn = async () => {return task(args)}
+  const fn = async () => {
+    return task(args)
+  }
 
   return (
     <>

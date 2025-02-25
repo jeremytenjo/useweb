@@ -39,25 +39,50 @@ type StoreTypes = {
   setSignedOutThisSession: (newValue: boolean) => void
 }
 
-const useAuthStore = create<StoreTypes>((set) => {return {
-  // user can be UserSchema, undefined, or false
-  // undefined means we haven't checked auth yet
-  // false means we checked auth and the user is not signed in
-  // true (UserSchema) means we checked auth and the user is signed in return
-  user: undefined,
-  setUser: (newValue) => {return set(() => {return { user: newValue }})},
-  isSigningIn: false,
-  setIsSigninIn: (newValue) => {return set(() => {return { isSigningIn: newValue }})},
-  signingInError: false,
-  setSigningInError: (newValue) => {return set(() => {return { signingInError: newValue }})},
-  refetchingFirestoreUser: false,
-  setFetchingFirestoreUser: (newValue) =>
-    {return set(() => {return { refetchingFirestoreUser: newValue }})},
-  wasUserSignedIn: false,
-  setWasUserSignedIn: (newValue) => {return set(() => {return { wasUserSignedIn: newValue }})},
-  signedOutThisSession: false,
-  setSignedOutThisSession: (newValue) => {return set(() => {return { signedOutThisSession: newValue }})},
-}})
+const useAuthStore = create<StoreTypes>((set) => {
+  return {
+    // user can be UserSchema, undefined, or false
+    // undefined means we haven't checked auth yet
+    // false means we checked auth and the user is not signed in
+    // true (UserSchema) means we checked auth and the user is signed in return
+    user: undefined,
+    setUser: (newValue) => {
+      return set(() => {
+        return { user: newValue }
+      })
+    },
+    isSigningIn: false,
+    setIsSigninIn: (newValue) => {
+      return set(() => {
+        return { isSigningIn: newValue }
+      })
+    },
+    signingInError: false,
+    setSigningInError: (newValue) => {
+      return set(() => {
+        return { signingInError: newValue }
+      })
+    },
+    refetchingFirestoreUser: false,
+    setFetchingFirestoreUser: (newValue) => {
+      return set(() => {
+        return { refetchingFirestoreUser: newValue }
+      })
+    },
+    wasUserSignedIn: false,
+    setWasUserSignedIn: (newValue) => {
+      return set(() => {
+        return { wasUserSignedIn: newValue }
+      })
+    },
+    signedOutThisSession: false,
+    setSignedOutThisSession: (newValue) => {
+      return set(() => {
+        return { signedOutThisSession: newValue }
+      })
+    },
+  }
+})
 
 const wasUserSignedInKey = 'wasUserSignedIn'
 
@@ -102,18 +127,34 @@ export default function useFirebaseAuth<
   auth,
 
   signInFetcher,
-  onSignIn = () => {return null},
-  onSignInLoading = () => {return null},
-  onSignInError = () => {return null},
-  onSignInFirstTime = () => {return null},
+  onSignIn = () => {
+    return null
+  },
+  onSignInLoading = () => {
+    return null
+  },
+  onSignInError = () => {
+    return null
+  },
+  onSignInFirstTime = () => {
+    return null
+  },
 
   signUpFetcher,
-  onSignUp = () => {return null},
-  onSignUpLoading = () => {return null},
-  onSignUpError = () => {return null},
+  onSignUp = () => {
+    return null
+  },
+  onSignUpLoading = () => {
+    return null
+  },
+  onSignUpError = () => {
+    return null
+  },
 
   onUserNotInFirestore,
-  onSignOut = () => {return null},
+  onSignOut = () => {
+    return null
+  },
 }: UseFirebaseAuthProps<
   UserSchema,
   SignInFetcherProps,
@@ -301,7 +342,9 @@ export async function getUserFromFirestore<UserSchema>(props: {
   if (!props.id) throw new Error('Missing id')
 
   if (props.cachedUsers) {
-    const cachedUser = props.cachedUsers.find((user: any) => {return user?.id === props.id})
+    const cachedUser = props.cachedUsers.find((user: any) => {
+      return user?.id === props.id
+    })
     if (cachedUser) {
       return cachedUser
     }
@@ -313,9 +356,9 @@ export async function getUserFromFirestore<UserSchema>(props: {
   // search by displayName
   if (props.idIsDisplayName) {
     if (props.cachedUsers) {
-      const cachedUser = props.cachedUsers.find(
-        (user: any) => {return user?.displayName === props.id},
-      )
+      const cachedUser = props.cachedUsers.find((user: any) => {
+        return user?.displayName === props.id
+      })
       if (cachedUser) {
         return cachedUser
       }
@@ -342,7 +385,9 @@ export async function getUserFromFirestore<UserSchema>(props: {
 
   // search by uid
   if (props.cachedUsers) {
-    const cachedUser = props.cachedUsers.find((user: any) => {return user?.id === props.id})
+    const cachedUser = props.cachedUsers.find((user: any) => {
+      return user?.id === props.id
+    })
     if (cachedUser) {
       return cachedUser
     }
@@ -490,7 +535,9 @@ export function useUsers<
     }
 
     // users in cache
-    const cachedUser = cachedUsers.find((u) => {return u.id === props.id})
+    const cachedUser = cachedUsers.find((u) => {
+      return u.id === props.id
+    })
 
     if (cachedUser) {
       if (props.debug) {

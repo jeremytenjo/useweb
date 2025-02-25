@@ -9,7 +9,9 @@ export default function useDownloadFromUrl(
   { url }: UseDownloadFromUrlProps = { url: undefined as any },
 ): UseAsyncReturn {
   const dfu = useAsync({
-    fn: async ({ url: dynamicUrl }) => {return downloadFromUrl({ url: dynamicUrl || url })},
+    fn: async ({ url: dynamicUrl }) => {
+      return downloadFromUrl({ url: dynamicUrl || url })
+    },
   })
 
   return dfu

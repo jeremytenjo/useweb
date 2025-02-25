@@ -150,7 +150,11 @@ export function Skeleton({
       aria-live='polite'
       aria-busy={styleOptions.enableAnimation ?? defaultEnableAnimation}
     >
-      {Wrapper ? elements.map((el, i) => {return <Wrapper key={i}>{el}</Wrapper>}) : elements}
+      {Wrapper
+        ? elements.map((el, i) => {
+            return <Wrapper key={i}>{el}</Wrapper>
+          })
+        : elements}
     </span>
   )
 }

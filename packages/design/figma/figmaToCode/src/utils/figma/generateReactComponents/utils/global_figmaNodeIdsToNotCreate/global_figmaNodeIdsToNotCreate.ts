@@ -41,7 +41,9 @@ export function global_getIdIsInFigmaNodeIdsNotToCreate(props: {
 }) {
   const { figmaNodeIdsNotToCreate } = global_figmaNodeIdsNotToCreateGet()
   const idsExcludingExludedIds = figmaNodeIdsNotToCreate.filter((r) => {
-    return !getExludedIds().excludedFigmaNodeIdsNotToCreate.some((c) => {return c === r})
+    return !getExludedIds().excludedFigmaNodeIdsNotToCreate.some((c) => {
+      return c === r
+    })
   })
   const idIsInFigmaNodeIdsNotToCreate = idsExcludingExludedIds.some((n) => {
     return n === props.id

@@ -43,7 +43,9 @@ const Template = () => {
   const list = useInfiniteList<DataSchema>({
     id: dataId,
     fetcher: async ({ latestCursor = 1 }) => {
-      await new Promise((resolve) => {return setTimeout(resolve, 1000)})
+      await new Promise((resolve) => {
+        return setTimeout(resolve, 1000)
+      })
       return {
         data: data[latestCursor],
         nextCursor: latestCursor + 1,
@@ -58,11 +60,13 @@ const Template = () => {
 
       <Box data-id='List' sx={{ mb: 2 }}>
         <p>Data:</p>
-        {list.data.map((item) => {return (
-          <Box key={item.id} sx={{}}>
-            {item.name}
-          </Box>
-        )})}
+        {list.data.map((item) => {
+          return (
+            <Box key={item.id} sx={{}}>
+              {item.name}
+            </Box>
+          )
+        })}
       </Box>
 
       {list.hasMoreData && (

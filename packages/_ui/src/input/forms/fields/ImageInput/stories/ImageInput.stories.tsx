@@ -23,7 +23,11 @@ export default {
 // eslint-disable-next-line @typescript-eslint/no-unused-vars
 const Template = (args: ImageInputProps<any>) => {
   return (
-    <Form onSubmit={() => {return null}}>
+    <Form
+      onSubmit={() => {
+        return null
+      }}
+    >
       <ImageInput {...(args as any)} />
     </Form>
   )

@@ -54,7 +54,9 @@ export default function ChipSelector<FormSchema>(
   })
 
   const form = useFormContext()
-  const name = useMemo(() => {return props.name as string}, [props.name])
+  const name = useMemo(() => {
+    return props.name as string
+  }, [props.name])
 
   if (!props.name) {
     throw new Error('ChipSelector missing name prop')
@@ -76,11 +78,17 @@ export default function ChipSelector<FormSchema>(
 
   const handleChange = ({ value: currentSelectValue }) => {
     const selectedOptionsValues = currentSelectValue.map((c) => {
-      return options?.find((d) => {return d.value === c})?.value || c
+      return (
+        options?.find((d) => {
+          return d.value === c
+        })?.value || c
+      )
     })
 
     const selectedOptions = currentSelectValue.map((c) => {
-      return options?.find((d) => {return d.value === c})
+      return options?.find((d) => {
+        return d.value === c
+      })
     })
 
     setSelectValues(selectedOptionsValues)
@@ -150,7 +158,9 @@ export default function ChipSelector<FormSchema>(
           return (
             <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 0.5 }}>
               {selected.map((value) => {
-                const item = options?.find((d) => {return d.value === value})
+                const item = options?.find((d) => {
+                  return d.value === value
+                })
 
                 return (
                   <Chip
@@ -197,11 +207,13 @@ export default function ChipSelector<FormSchema>(
           ...(props.sx || {}),
         }}
       >
-        {options.map((c) => {return (
-          <MenuItem key={c.value} value={c.value}>
-            {capitalizeOptionLabel ? capitalize({ string: c.label }) : c.label}
-          </MenuItem>
-        )})}
+        {options.map((c) => {
+          return (
+            <MenuItem key={c.value} value={c.value}>
+              {capitalizeOptionLabel ? capitalize({ string: c.label }) : c.label}
+            </MenuItem>
+          )
+        })}
 
         <Button
           name='close chip selector'

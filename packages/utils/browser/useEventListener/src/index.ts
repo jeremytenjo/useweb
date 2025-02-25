@@ -13,7 +13,11 @@ export default function useEventListener(
   type SavedHandler = {
     triggerHandler: (event: Event) => void
   }
-  const savedHandler = useRef<SavedHandler>({ triggerHandler: () => {return null} })
+  const savedHandler = useRef<SavedHandler>({
+    triggerHandler: () => {
+      return null
+    },
+  })
 
   // Update ref.current value if handler changes.
   // This allows our effect below to always get latest handler ...
@@ -31,8 +35,9 @@ export default function useEventListener(
       if (!isSupported) return
 
       // Create event listener that calls handler function stored in ref
-      const eventListener = (event: Event) =>
-        {return savedHandler.current && savedHandler.current.triggerHandler(event)}
+      const eventListener = (event: Event) => {
+        return savedHandler.current && savedHandler.current.triggerHandler(event)
+      }
 
       // Add event listener
       el.addEventListener(eventName, eventListener)

@@ -26,7 +26,9 @@ export default function List<DataItemType, ListItemPropsTypes = any>({
   ListItemComponent,
   listItemProps = {},
   sx = {},
-  onItemClick = () => {return null},
+  onItemClick = () => {
+    return null
+  },
   AdjacentItem,
   EmptyDataComponent = null,
   horizontalFullWidth,
@@ -135,7 +137,9 @@ const Li = ({ onItemClick, index, item, listItemProps, Child, outputRaw = false 
         index={index}
         itemData={item}
         listItemProps={listItemProps}
-        onClick={(e) => {return onItemClick({ event: e, data: item })}}
+        onClick={(e) => {
+          return onItemClick({ event: e, data: item })
+        }}
       />
     )
   }
@@ -143,7 +147,9 @@ const Li = ({ onItemClick, index, item, listItemProps, Child, outputRaw = false 
   return (
     <Box
       component='li'
-      onClick={(e) => {return onItemClick({ event: e, data: item })}}
+      onClick={(e) => {
+        return onItemClick({ event: e, data: item })
+      }}
       sx={{
         listStyle: 'none',
       }}
@@ -153,17 +159,19 @@ const Li = ({ onItemClick, index, item, listItemProps, Child, outputRaw = false 
   )
 }
 
-const horizontalFullWidthStyles = ({ leftSpace }) => {return {
-  gridTemplateColumns: 'fit-content(100%)',
-  gridAutoFlow: 'column',
-  whiteSpace: 'nowrap',
-  overflowX: 'auto',
-  maxWidth: '100vw',
-  justifyContent: 'start',
+const horizontalFullWidthStyles = ({ leftSpace }) => {
+  return {
+    gridTemplateColumns: 'fit-content(100%)',
+    gridAutoFlow: 'column',
+    whiteSpace: 'nowrap',
+    overflowX: 'auto',
+    maxWidth: '100vw',
+    justifyContent: 'start',
 
-  '&::-webkit-scrollbar': {
-    display: 'none',
-  },
-  ...(leftSpace ? { '&:before': { content: "''", width: leftSpace } } : {}),
-  '&:after': { content: "''", width: '0.1px' },
-}}
+    '&::-webkit-scrollbar': {
+      display: 'none',
+    },
+    ...(leftSpace ? { '&:before': { content: "''", width: leftSpace } } : {}),
+    '&:after': { content: "''", width: '0.1px' },
+  }
+}

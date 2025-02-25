@@ -20,9 +20,10 @@ const Variants = ({ Component: EmbedTweet }) => {
   )
 }
 
-export default ({ onlyBase }) =>
-  {return V({
+export default ({ onlyBase }) => {
+  return V({
     dir: 'socialMedia/twitter/EmbedTweet',
     Variants,
     onlyBase,
-  })}
+  })
+}

@@ -50,15 +50,15 @@ export default function Image(props: ImageProps) {
         '& .react-loading-skeleton': {
           ...(sx?.width && {
             width: Array.isArray(sx.width)
-              ? sx?.width.map((w: string) =>
-                  {return !w
+              ? sx?.width.map((w: string) => {
+                  return !w
                     ? ''
                     : `${w} ${
                         typeof w === 'string' && !w.includes('important')
                           ? '!important'
                           : ''
-                      }`},
-                )
+                      }`
+                })
               : typeof sx.width === 'number'
               ? `${sx.width}px !important`
               : sx.width?.includes('!important')
@@ -68,15 +68,15 @@ export default function Image(props: ImageProps) {
 
           ...(sx?.height && {
             height: Array.isArray(sx.height)
-              ? sx?.height.map((h: string) =>
-                  {return !h
+              ? sx?.height.map((h: string) => {
+                  return !h
                     ? ''
                     : `${h} ${
                         typeof h === 'string' && !h.includes('important')
                           ? '!important'
                           : ''
-                      }`},
-                )
+                      }`
+                })
               : typeof sx.height === 'number'
               ? `${sx.height}px !important`
               : sx.height?.includes('!important')

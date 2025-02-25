@@ -12,9 +12,15 @@ export type UseNextApiProps = Omit<UseAsyncProps, 'fn'> & {
 
 export default function UseNextApi({
   name,
-  onResult = () => {return null},
-  onError = () => {return null},
-  onLoading = () => {return null},
+  onResult = () => {
+    return null
+  },
+  onError = () => {
+    return null
+  },
+  onLoading = () => {
+    return null
+  },
   fetchOptions: defaultFetchOptions = {
     method: 'POST',
     headers: {

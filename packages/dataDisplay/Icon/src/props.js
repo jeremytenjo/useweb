@@ -4,7 +4,9 @@ export const defaultProps = {
   style: {},
   wrapperStyles: {},
   color: 'white',
-  onClick: () => {return null},
+  onClick: () => {
+    return null
+  },
   backgroundSize: '10px',
   size: '24px',
   backgroundColor: null,
@@ -16,7 +18,11 @@ export const defaultProps = {
   plain: null,
   customChildren: null,
   label: { tag: 'span', variant: 'body2', text: null },
-  router: { push: () => {return null} },
+  router: {
+    push: () => {
+      return null
+    },
+  },
   rawStyles: '',
 }
 

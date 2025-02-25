@@ -39,7 +39,9 @@ export default function Counter<FormSchema>(defaultProps: CounterProps<FormSchem
     defaultProps,
     componentName: 'Counter',
   })
-  const name = useMemo(() => {return props.name as string}, [props.name])
+  const name = useMemo(() => {
+    return props.name as string
+  }, [props.name])
 
   const {
     register,
@@ -51,7 +53,9 @@ export default function Counter<FormSchema>(defaultProps: CounterProps<FormSchem
 
   register(name, {
     required: props.required,
-    onChange: () => {return props.onChange && props.onChange({ value: getValues(name) })},
+    onChange: () => {
+      return props.onChange && props.onChange({ value: getValues(name) })
+    },
     ...(props.registerProps || {}),
     validate: props.validate,
     ...(props.registerProps?.pattern

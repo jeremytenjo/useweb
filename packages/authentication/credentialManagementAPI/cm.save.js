@@ -1,5 +1,5 @@
-export default ({ id, email, password, photoURL: iconURL, name }) =>
-  {return new Promise(async (resolve) => {
+export default ({ id, email, password, photoURL: iconURL, name }) => {
+  return new Promise(async (resolve) => {
     const isSupported =
       window.PublicKeyCredential ||
       window.PasswordCredential ||
@@ -23,4 +23,5 @@ export default ({ id, email, password, photoURL: iconURL, name }) =>
     } else {
       resolve(false)
     }
-  })}
+  })
+}

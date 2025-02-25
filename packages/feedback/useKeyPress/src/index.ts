@@ -12,7 +12,9 @@ import { useEffect, useRef } from 'react'
  * @description WARNING - if `onPress` function updates state, ensure to track that state in useRef and useState to keep state up to date. See `Carousel` for example.
  */
 export default function useKeyPress(keys: string, onPress: () => void) {
-  const keysArray = keys.split(' ').map((key) => {return key?.toLowerCase()})
+  const keysArray = keys.split(' ').map((key) => {
+    return key?.toLowerCase()
+  })
   const isSingleKey = keysArray.length === 1
   const pressedKeys = useRef<string[]>([])
 
@@ -31,7 +33,9 @@ export default function useKeyPress(keys: string, onPress: () => void) {
   const removePressedKey = (key) => {
     key = key?.toLowerCase()
     let update = pressedKeys.current.slice()
-    const index = update.findIndex((sKey) => {return sKey === key})
+    const index = update.findIndex((sKey) => {
+      return sKey === key
+    })
     update = update.slice(0, index)
     pressedKeys.current = update
   }
@@ -50,7 +54,9 @@ export default function useKeyPress(keys: string, onPress: () => void) {
         pressedKeys.current = []
         onPress && onPress()
       } else {
-        const containsAll = keysArray.every((i) => {return pressedKeys.current.includes(i)})
+        const containsAll = keysArray.every((i) => {
+          return pressedKeys.current.includes(i)
+        })
         removePressedKey(key)
         if (containsAll) {
           onPress && onPress()
