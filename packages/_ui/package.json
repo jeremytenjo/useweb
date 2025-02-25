@@ -1,6 +1,6 @@
 {
   "name": "@useweb/ui-builder",
-  "version": "15.0.9",
+  "version": "15.0.10",
   "description": "UI components to speed up app development",
   "main": "index.js",
   "type": "module",
