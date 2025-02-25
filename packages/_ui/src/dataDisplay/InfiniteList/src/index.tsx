@@ -38,6 +38,7 @@ export type InfiniteListProps<DataSchema> = {
   onGetError: (props: { error: any }) => any
   emptyMessageProps: EmptyMessageProps
   useInfiniteListProps?: Partial<UseInfiniteListProps<DataSchema>>
+  hasDataSx?: ButtonProps['sx']
 }
 
 export default function InfiniteList<DataSchema extends { id: string | number }>(
@@ -61,9 +62,11 @@ export default function InfiniteList<DataSchema extends { id: string | number }>
     ...(props.useInfiniteListProps ?? {}),
   })
   const arrayfrom = Array.from({ length: props.loadingItemsLength || 10 }).map(
-    (_, id) => {return {
-      id: id.toString(),
-    }},
+    (_, id) => {
+      return {
+        id: id.toString(),
+      }
+    },
   )
   const showError = dataList.error
   const showEmpty = dataList.dataIsEmpty && !showError
@@ -75,6 +78,7 @@ export default function InfiniteList<DataSchema extends { id: string | number }>
       sx={{
         ...(themeStyleOverrides ?? {}),
         ...(props.sx || {}),
+        ...(dataList?.data?.length && props.hasDataSx ? props.hasDataSx : ({} as any)),
       }}
     >
       {/* Data */}
@@ -98,12 +102,15 @@ export default function InfiniteList<DataSchema extends { id: string | number }>
         {!dataList.loading &&
           !showError &&
           !dataList.dataIsEmpty &&
-          dataList.data.map((data, index) => {return (
-            <li key={data.id}>{props.itemComponent({ data, index })}</li>
-          )})}
+          dataList.data.map((data, index) => {
+            return <li key={data.id}>{props.itemComponent({ data, index })}</li>
+          })}
 
         {/* Loading */}
-        {loading && arrayfrom.map((_, id) => {return <li key={id}>{props.loadingComponent}</li>})}
+        {loading &&
+          arrayfrom.map((_, id) => {
+            return <li key={id}>{props.loadingComponent}</li>
+          })}
       </Box>
 
       {/* Error */}

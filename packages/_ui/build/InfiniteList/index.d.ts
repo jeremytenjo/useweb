@@ -29,6 +29,7 @@ export type InfiniteListProps<DataSchema> = {
     }) => any;
     emptyMessageProps: EmptyMessageProps;
     useInfiniteListProps?: Partial<UseInfiniteListProps<DataSchema>>;
+    hasDataSx?: ButtonProps['sx'];
 };
 export default function InfiniteList<DataSchema extends {
     id: string | number;
