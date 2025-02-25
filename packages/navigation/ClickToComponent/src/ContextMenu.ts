@@ -318,6 +318,10 @@ export const ContextMenu = React.forwardRef(
           height: 8px;
           transform: rotate(45deg);
         }
+
+        #ClickToComponentRoot div:nth-of-type(2) {
+          z-index: 9999999999;
+        }
       </style>
 
       ${open &&

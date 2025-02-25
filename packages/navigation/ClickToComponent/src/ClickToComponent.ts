@@ -201,7 +201,7 @@ export default function ClickToComponent({ editor = 'vscode' }) {
       }
     </style>
 
-    <${FloatingPortal} key="click-to-component-portal">
+    <${FloatingPortal} id='ClickToComponentRoot' key="click-to-component-portal">
       ${html`<${ContextMenu} key="click-to-component-contextmenu" onClose=${onClose} />`}
     </${FloatingPortal}
   `
