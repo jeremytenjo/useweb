@@ -32,6 +32,7 @@ export default function SectionHeader(defaultProps: SectionHeaderProps) {
           sx={{
             display: 'flex',
             alignItems: 'center',
+            gap: props.icon ? 1 : 0,
             mb: props.subTitle ? '3px' : '0',
           }}
         >
