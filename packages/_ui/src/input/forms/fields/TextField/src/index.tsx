@@ -81,7 +81,9 @@ export default function TextField<FormSchema>(defaultProps: TextFieldProps<FormS
     getValues,
   } = useFormContext()
   const { ref, ...restRegister } = register(name, {
-    required: props.isRequired ? `${props.label} is required` : props.required,
+    required: props.isRequired
+      ? `${props.label || String(props.name)} is required`
+      : props.required,
     maxLength: props?.maxLength,
     onChange: (e) => {
       return props.onChange && props.onChange({ value: getValues(name), event: e })

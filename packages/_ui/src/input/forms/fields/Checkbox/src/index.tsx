@@ -58,7 +58,9 @@ export default function Checkbox<FormSchema>(defaultProps: CheckboxProps<FormSch
   } = useFormContext()
 
   register(name, {
-    required: props.isRequired ? `${props.label} is required` : props.required,
+    required: props.isRequired
+      ? `${props.label || String(props.name)} is required`
+      : props.required,
     ...(props.registerProps || {}),
     validate: props.validate,
     ...(props.registerProps?.pattern
