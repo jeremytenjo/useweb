@@ -67,9 +67,10 @@ export default function Dialog(props: DialogProps) {
         <Box
           data-id='DialogContent'
           sx={{
-            ...(props.children && {
-              p: '15px',
-            }),
+            ...(props.children &&
+              !props.resetStyles && {
+                p: '15px',
+              }),
             ...(props.childrenSx || {}),
           }}
         >
