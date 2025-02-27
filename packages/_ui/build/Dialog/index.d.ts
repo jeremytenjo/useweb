@@ -1,15 +1,16 @@
 /// <reference types="react" />
 import { type DialogProps as MuiDialogProps } from '@mui/material/Dialog';
+import type { SectionHeaderProps } from '@useweb/ui/SectionHeader';
 export type DialogProps = {
     open: MuiDialogProps['open'];
     onClose: MuiDialogProps['onClose'];
     children: MuiDialogProps['children'];
+    headerProps?: SectionHeaderProps;
+    headerWrapperSx?: MuiDialogProps['sx'];
     muiDialogProps?: Omit<MuiDialogProps, 'open' | 'onClose'>;
     sx?: MuiDialogProps['sx'];
     childrenSx?: MuiDialogProps['sx'];
     wrapperSx?: MuiDialogProps['sx'];
-    title?: string;
-    headerSx?: MuiDialogProps['sx'];
     ctasSx?: MuiDialogProps['sx'];
     ctas?: any;
     ctasPrefix?: any;

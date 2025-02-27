@@ -2,6 +2,7 @@ import React from 'react'
 import MuiDialog, { type DialogProps as MuiDialogProps } from '@mui/material/Dialog'
 import IconButton from '@useweb/ui/IconButton'
 import { createSvgIcon } from '@mui/material'
+import type { SectionHeaderProps } from '@useweb/ui/SectionHeader'
 import SectionHeader from '@useweb/ui/SectionHeader'
 import Box from '@useweb/ui/Box'
 
@@ -9,12 +10,12 @@ export type DialogProps = {
   open: MuiDialogProps['open']
   onClose: MuiDialogProps['onClose']
   children: MuiDialogProps['children']
+  headerProps?: SectionHeaderProps
+  headerWrapperSx?: MuiDialogProps['sx']
   muiDialogProps?: Omit<MuiDialogProps, 'open' | 'onClose'>
   sx?: MuiDialogProps['sx']
   childrenSx?: MuiDialogProps['sx']
   wrapperSx?: MuiDialogProps['sx']
-  title?: string
-  headerSx?: MuiDialogProps['sx']
   ctasSx?: MuiDialogProps['sx']
   ctas?: any
   ctasPrefix?: any
@@ -55,11 +56,11 @@ export default function Dialog(props: DialogProps) {
           ...(props.wrapperSx || {}),
         }}
       >
-        {props.title && (
+        {props.headerProps && (
           <DialogHeader
-            title={props.title}
             onClose={props.onClose}
-            sx={props.headerSx}
+            headerProps={props.headerProps}
+            sx={props.headerWrapperSx}
             hideXIcon={props.hideXIcon}
           />
         )}
@@ -67,10 +68,8 @@ export default function Dialog(props: DialogProps) {
         <Box
           data-id='DialogContent'
           sx={{
-            ...(props.children &&
-              !props.resetStyles && {
-                p: '15px',
-              }),
+            p: '15px',
+            ...(props.resetStyles ? (resetStyles as any) : {}),
             ...(props.childrenSx || {}),
           }}
         >
@@ -87,11 +86,11 @@ export default function Dialog(props: DialogProps) {
   )
 }
 
-const DialogHeader = ({
-  title = '',
-  onClose,
-  sx = {} as DialogProps['headerSx'],
-  hideXIcon,
+const DialogHeader = (props: {
+  headerProps: SectionHeaderProps
+  onClose: DialogProps['onClose']
+  sx: MuiDialogProps['sx']
+  hideXIcon: DialogProps['hideXIcon']
 }) => {
   return (
     <Box
@@ -100,7 +99,7 @@ const DialogHeader = ({
         p: '15px',
         borderBottom: '1px solid',
         borderBottomColor: 'neutral.300',
-        ...sx,
+        ...props.sx,
       }}
     >
       <Box
@@ -110,12 +109,14 @@ const DialogHeader = ({
           alignItems: 'center',
         }}
       >
-        <SectionHeader title={title} />
+        <SectionHeader {...props.headerProps} />
 
-        {!hideXIcon && (
+        {!props.hideXIcon && (
           <IconButton
             name='close modal'
-            onClick={onClose}
+            onClick={(e) => {
+              props?.onClose?.(e, 'backdropClick')
+            }}
             sx={{
               padding: '0',
               width: '25px',
@@ -130,7 +131,7 @@ const DialogHeader = ({
   )
 }
 
-const DialogCTAs = ({ children, sx = {} as DialogProps['headerSx'], ctasPrefix }) => {
+const DialogCTAs = ({ children, sx = {} as MuiDialogProps['sx'], ctasPrefix }) => {
   return (
     <Box
       data-id='DialogCTAS'
