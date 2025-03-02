@@ -16,7 +16,6 @@ export type ConfirmationButtonProps<
     customComponent?: any
   }
   dialogProps: Omit<DialogProps, 'open' | 'onClose' | 'children'> & {
-    title: string
     children?: any
     'data-id'?: string
   }

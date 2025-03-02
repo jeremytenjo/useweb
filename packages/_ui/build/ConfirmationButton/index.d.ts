@@ -9,7 +9,6 @@ export type ConfirmationButtonProps<FetcherReturn = any, FnpayloadSchema = any, 
         customComponent?: any;
     };
     dialogProps: Omit<DialogProps, 'open' | 'onClose' | 'children'> & {
-        title: string;
         children?: any;
         'data-id'?: string;
     };
