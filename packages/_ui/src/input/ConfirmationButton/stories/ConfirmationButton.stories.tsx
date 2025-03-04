@@ -26,7 +26,9 @@ const defaultArgs: ConfirmationButtonProps = {
     console.log('onCancel')
   },
   dialogProps: {
-    title: 'Deactivate Account',
+    headerProps: {
+      title: 'Deactivate Account',
+    },
   },
 }
 
