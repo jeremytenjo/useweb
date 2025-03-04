@@ -22,5 +22,11 @@ export type SwitchProps<FormSchema> = {
     hint?: string;
     hintSx?: BoxProps['sx'];
     labelComponent?: React.ReactNode;
+    spinnerColor?: string;
+    loading?: boolean;
 };
 export default function Switch<FormSchema>(defaultProps: SwitchProps<FormSchema>): JSX.Element;
+export declare const SwitchSpinner: (props: {
+    color: string;
+    sx?: BoxProps['sx'];
+}) => JSX.Element;

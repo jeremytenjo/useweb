@@ -26,6 +26,8 @@ export type SwitchProps<FormSchema> = {
   hint?: string
   hintSx?: BoxProps['sx']
   labelComponent?: React.ReactNode
+  spinnerColor?: string
+  loading?: boolean
 }
 
 export default function Switch<FormSchema>(defaultProps: SwitchProps<FormSchema>) {
@@ -118,6 +120,7 @@ export default function Switch<FormSchema>(defaultProps: SwitchProps<FormSchema>
             ...(props?.muiSwitchProps?.inputProps || {}),
           }}
         />
+        {props.loading && <SwitchSpinner color={props.spinnerColor} />}
       </Box>
 
       {/* Error Message */}
@@ -130,6 +133,46 @@ export default function Switch<FormSchema>(defaultProps: SwitchProps<FormSchema>
           }}
         />
       )}
+    </Box>
+  )
+}
+
+// https://stephanwagner.me/only-css-loading-spinner
+export const SwitchSpinner = (props: { color: string; sx?: BoxProps['sx'] }) => {
+  return (
+    <Box
+      data-id='SwitchSpinner'
+      sx={{
+        position: 'relative',
+        width: '15px',
+        height: '15px',
+        ...props.sx,
+      }}
+    >
+      <Box
+        data-id='SwitchSpinnerSpinner'
+        sx={{
+          '@keyframes spinner': {
+            to: { transform: 'rotate(360deg)' },
+          },
+          '&:before': {
+            content: "''",
+            boxSizing: 'border-box',
+            position: 'absolute',
+            top: 0,
+            left: 0,
+            right: 0,
+            bottom: 0,
+            width: '15px',
+            height: '15px',
+            m: 'auto',
+            borderRadius: '50%',
+            borderTop: `2.5px solid ${props.color || 'black'}`,
+            borderRight: '2.5px solid transparent',
+            animation: 'spinner .6s linear infinite',
+          },
+        }}
+      />
     </Box>
   )
 }

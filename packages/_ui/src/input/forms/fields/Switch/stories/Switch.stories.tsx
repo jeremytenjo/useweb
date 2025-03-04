@@ -54,3 +54,9 @@ export const DisabledField = {
     disabled: true,
   },
 }
+export const Loading = {
+  ...Default,
+  args: {
+    loading: true,
+  },
+}
