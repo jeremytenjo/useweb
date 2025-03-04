@@ -54,6 +54,7 @@ export default function Switch<FormSchema>(defaultProps: SwitchProps<FormSchema>
       : {}),
   })
   const value = watch(name)
+  const checked = Boolean(value)
   const error = errors[name]
   const showError = (error && Boolean(error?.message)) || props.forcedErrorMessage
   const errorMessage = !error?.message
@@ -64,7 +65,6 @@ export default function Switch<FormSchema>(defaultProps: SwitchProps<FormSchema>
 
   const handleChange = (p: { newValue: boolean }) => {
     setValue(name, Boolean(p.newValue))
-    props.onChange && props.onChange({ value: p.newValue })
   }
 
   return (
@@ -97,15 +97,18 @@ export default function Switch<FormSchema>(defaultProps: SwitchProps<FormSchema>
             hintSx={props.hintSx}
           />
         )}
-
         {/* Switch */}
         <MuiSwitch
           name={name}
           ref={ref}
           id={name}
-          checked={Boolean(value)}
+          checked={checked}
           onChange={(_, newValue) => {
             handleChange({ newValue: Boolean(newValue) })
+          }}
+          onClick={() => {
+            const newValue = !checked
+            props.onChange && props.onChange({ value: newValue })
           }}
           disabled={props.disabled}
           {...restRegister}
