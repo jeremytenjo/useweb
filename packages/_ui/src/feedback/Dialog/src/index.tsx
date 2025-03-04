@@ -33,6 +33,10 @@ export type DialogProps = {
  * <Dialog open={open} onClose={closeDialog}>Hello</Dialog>
  */
 export default function Dialog(props: DialogProps) {
+  const resetStyles = React.useMemo(() => {
+    return props.resetStyles || (!props.headerProps && !props.ctas)
+  }, [props.resetStyles, props.headerProps, props.ctas])
+
   return (
     <MuiDialog
       data-id='Dialog'
@@ -42,7 +46,7 @@ export default function Dialog(props: DialogProps) {
       sx={{
         '& .MuiPaper-root': {
           width: '100%',
-          ...(props.resetStyles ? resetStyles : {}),
+          ...(resetStyles ? resetStylesSx : {}),
         },
 
         ...(props.sx || ({} as any)),
@@ -52,7 +56,7 @@ export default function Dialog(props: DialogProps) {
       <Box
         data-id='DialogWrapper'
         sx={{
-          ...(props.resetStyles ? (resetStyles as any) : {}),
+          ...(resetStyles ? (resetStylesSx as any) : {}),
           ...(props.wrapperSx || {}),
         }}
       >
@@ -69,7 +73,7 @@ export default function Dialog(props: DialogProps) {
           data-id='DialogContent'
           sx={{
             p: '15px',
-            ...(props.resetStyles ? (resetStyles as any) : {}),
+            ...(resetStyles ? (resetStylesSx as any) : {}),
             ...(props.childrenSx || {}),
           }}
         >
@@ -176,7 +180,7 @@ const IconxSmall = createSvgIcon(
   'Xsmall',
 )
 
-const resetStyles: DialogProps['sx'] = {
+const resetStylesSx: DialogProps['sx'] = {
   borderRadius: '0 !important',
   border: 'none !important',
   p: '0 !important',
