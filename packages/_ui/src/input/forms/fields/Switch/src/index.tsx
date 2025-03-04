@@ -99,28 +99,33 @@ export default function Switch<FormSchema>(defaultProps: SwitchProps<FormSchema>
             hintSx={props.hintSx}
           />
         )}
-        {/* Switch */}
-        <MuiSwitch
-          name={name}
-          ref={ref}
-          id={name}
-          checked={checked}
-          onChange={(_, newValue) => {
-            handleChange({ newValue: Boolean(newValue) })
-          }}
-          onClick={() => {
-            const newValue = !checked
-            props.onChange && props.onChange({ value: newValue })
-          }}
-          disabled={props.disabled}
-          {...restRegister}
-          {...props.muiSwitchProps}
-          inputProps={{
-            'aria-label': 'controlled',
-            ...(props?.muiSwitchProps?.inputProps || {}),
-          }}
-        />
-        {props.loading && <SwitchSpinner color={props.spinnerColor} />}
+
+        {/* Loading */}
+        {props.loading ? (
+          <SwitchSpinner color={props.spinnerColor} />
+        ) : (
+          // Switch
+          <MuiSwitch
+            name={name}
+            ref={ref}
+            id={name}
+            checked={checked}
+            onChange={(_, newValue) => {
+              handleChange({ newValue: Boolean(newValue) })
+            }}
+            onClick={() => {
+              const newValue = !checked
+              props.onChange && props.onChange({ value: newValue })
+            }}
+            disabled={props.disabled}
+            {...restRegister}
+            {...props.muiSwitchProps}
+            inputProps={{
+              'aria-label': 'controlled',
+              ...(props?.muiSwitchProps?.inputProps || {}),
+            }}
+          />
+        )}
       </Box>
 
       {/* Error Message */}
