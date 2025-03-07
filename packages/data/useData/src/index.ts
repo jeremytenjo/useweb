@@ -19,6 +19,23 @@ import useRemove, {
 
 export type PartialRequired<T> = { [P in keyof T]: T[P] | undefined }
 
+/**
+ * Utility type that ensures exactly one property from T must be present
+ * while all other properties must be undefined.
+ *
+ * @example
+ * type Example = RequireOneProp<{a: string, b: number}>
+ * // Results in:
+ * // {a: string, b?: undefined} | {a?: undefined, b: number}
+ */
+export type RequireOneProp<T> = {
+  [K in keyof T]: {
+    [P in K]: T[P]
+  } & {
+    [P in keyof T as P extends K ? never : P]?: undefined
+  }
+}[keyof T]
+
 export type CreatorProps<DataSchema, CreatorPayloadProps = any> = Creator<
   DataSchema,
   CreatorPayloadProps
