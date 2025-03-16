@@ -1,9 +1,8 @@
-/// <reference types="react" />
 import type { BoxProps } from '@useweb/ui/Box';
 import { type SectionHeaderProps } from '@useweb/ui/SectionHeader';
 import { type ActionBoxCtasProps } from '@useweb/ui/ActionBoxCtas';
 export type ActionBoxProps = {
-    children: any;
+    children?: any;
     headerProps?: SectionHeaderProps;
     ['data-id']?: string;
     sx?: BoxProps['sx'];
@@ -16,6 +15,6 @@ export type ActionBoxProps = {
     actionBoxCtasProps?: ActionBoxCtasProps;
     wrapperProps?: Partial<BoxProps>;
 };
-export default function ActionBox(defaultProps: ActionBoxProps): JSX.Element;
+export default function ActionBox(defaultProps: ActionBoxProps): any;
 export type ActionBoxHeaderProps = SectionHeaderProps;
-export declare const ActionBoxHeader: (props: ActionBoxHeaderProps) => JSX.Element;
+export declare const ActionBoxHeader: (props: ActionBoxHeaderProps) => any;

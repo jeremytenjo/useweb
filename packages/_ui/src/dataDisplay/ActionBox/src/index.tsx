@@ -6,7 +6,7 @@ import SectionHeader, { type SectionHeaderProps } from '@useweb/ui/SectionHeader
 import ActionBoxCtas, { type ActionBoxCtasProps } from '@useweb/ui/ActionBoxCtas'
 
 export type ActionBoxProps = {
-  children: any
+  children?: any
   headerProps?: SectionHeaderProps
   ['data-id']?: string
   sx?: BoxProps['sx']
@@ -53,17 +53,19 @@ export default function ActionBox(defaultProps: ActionBoxProps) {
         />
       )}
 
-      <Box
-        data-id='ActionBoxContent'
-        sx={{
-          ...(props.children && {
-            p: '15px',
-          }),
-          ...(props.childrenSx || {}),
-        }}
-      >
-        {props.children}
-      </Box>
+      {props.children && (
+        <Box
+          data-id='ActionBoxContent'
+          sx={{
+            ...(props.children && {
+              p: '15px',
+            }),
+            ...(props.childrenSx || {}),
+          }}
+        >
+          {props.children}
+        </Box>
+      )}
 
       {props.hideCTAs ? null : props.ctas || props.title ? (
         <ActionBoxCtas
