@@ -21,7 +21,7 @@ import {
 } from '@floating-ui/react-dom-interactions'
 import { html } from 'htm/react'
 import * as React from 'react'
-import mergeRefs from 'react-merge-refs'
+import { mergeRefs } from 'react-merge-refs'
 
 import { getDisplayNameForInstance } from './getDisplayNameFromReactInstance'
 import { getPathToSource } from './getPathToSource'
