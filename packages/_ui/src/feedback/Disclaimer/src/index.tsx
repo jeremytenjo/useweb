@@ -17,7 +17,6 @@ export default function Disclaimer(defaultProps: DisclaimerProps) {
     componentName: 'Disclaimer',
   })
   const { disclaimer, trigger, disclaimerWrapperSx = {}, ...popperProps } = props
-
   const [open, setOpen] = useState(false)
   const anchorRef = useRef<HTMLButtonElement>(null)
 
@@ -57,11 +56,14 @@ export default function Disclaimer(defaultProps: DisclaimerProps) {
           ...popperProps.sx,
         }}
       >
-        <ClickAwayListener onClickAway={handleClose}>
-          <DisclaimerContent disclaimerWrapperSx={disclaimerWrapperSx}>
-            {disclaimer}
-          </DisclaimerContent>
-        </ClickAwayListener>
+        <ClickAwayListener
+          onClickAway={handleClose}
+          children={
+            <DisclaimerContent disclaimerWrapperSx={disclaimerWrapperSx}>
+              {disclaimer}
+            </DisclaimerContent>
+          }
+        />
       </Popper>
     </Box>
   )
