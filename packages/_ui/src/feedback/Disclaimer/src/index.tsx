@@ -27,7 +27,7 @@ export default function Disclaimer(defaultProps: DisclaimerProps) {
 
     setOpen(false)
   }
-
+  //
   return (
     <Box
       data-id='Disclaimer'
