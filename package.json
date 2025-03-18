@@ -103,7 +103,6 @@
   "devDependencies": {
     "@chromatic-com/storybook": "3.2.5",
     "@types/glob": "8.1.0",
-    "@types/react": "18.2.0",
     "@types/webpack": "5.28.0",
     "@typescript-eslint/eslint-plugin": "6.7.2",
     "@typescript-eslint/parser": "6.7.2",

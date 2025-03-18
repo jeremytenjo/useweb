@@ -43,7 +43,6 @@
     "zustand": "4.*"
   },
   "devDependencies": {
-    "@types/react": "19.0.11",
     "@useweb/compiler": "3.4.0",
     "is-url": "1.2.4",
     "react-phone-number-input": "3.3.7",
