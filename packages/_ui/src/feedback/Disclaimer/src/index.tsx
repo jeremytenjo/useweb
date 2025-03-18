@@ -34,6 +34,7 @@ export default function Disclaimer(defaultProps: DisclaimerProps) {
       data-id='Disclaimer'
       sx={{
         ...(themeStyleOverrides ?? {}),
+        ...(props.sx ?? {}),
       }}
     >
       {cloneElement(trigger, {
