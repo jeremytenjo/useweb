@@ -35,18 +35,19 @@
     "react": "^18.0.0",
     "react-dom": "^18.0.0",
     "react-hook-form": "^7.41.2",
-    "ts-toolbelt": "^9.6.0",
     "react-number-format": "5.4.*",
-    "zustand": "4.*",
     "slate": "0.103.0",
     "slate-history": "0.109.0",
-    "slate-react": "0.110.1"
+    "slate-react": "0.110.1",
+    "ts-toolbelt": "^9.6.0",
+    "zustand": "4.*"
   },
   "devDependencies": {
+    "@types/react": "19.0.11",
     "@useweb/compiler": "3.4.0",
+    "is-url": "1.2.4",
     "react-phone-number-input": "3.3.7",
-    "react-verification-code-input": "1.2.9",
-    "is-url": "1.2.4"
+    "react-verification-code-input": "1.2.9"
   },
   "peerDependenciesMeta": {
     "next": {

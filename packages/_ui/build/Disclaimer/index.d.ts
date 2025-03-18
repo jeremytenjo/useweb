@@ -6,4 +6,4 @@ export type DisclaimerProps = {
     disclaimerWrapperSx?: PopperProps['sx'];
     trigger: React.ReactElement;
 } & Omit<PopperProps, 'open'>;
-export default function Disclaimer(defaultProps: DisclaimerProps): any;
+export default function Disclaimer(defaultProps: DisclaimerProps): React.JSX.Element;
