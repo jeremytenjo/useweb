@@ -56,14 +56,11 @@ export default function Disclaimer(defaultProps: DisclaimerProps) {
           ...popperProps.sx,
         }}
       >
-        <ClickAwayListener
-          onClickAway={handleClose}
-          children={
-            <DisclaimerContent disclaimerWrapperSx={disclaimerWrapperSx}>
-              {disclaimer}
-            </DisclaimerContent>
-          }
-        />
+        <ClickAwayListener onClickAway={handleClose}>
+          <DisclaimerContent disclaimerWrapperSx={disclaimerWrapperSx}>
+            {disclaimer}
+          </DisclaimerContent>
+        </ClickAwayListener>
       </Popper>
     </Box>
   )
