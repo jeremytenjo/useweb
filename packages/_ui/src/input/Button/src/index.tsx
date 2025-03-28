@@ -52,6 +52,7 @@ export default function Button(defaultProps: ButtonProps) {
           data-id='Loading'
           sx={{
             visibility: 'hidden',
+            display: 'contents',
           }}
         >
           {rest.children}
