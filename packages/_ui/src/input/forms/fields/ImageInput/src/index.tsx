@@ -71,6 +71,10 @@ export default function ImageInput<FormSchema>(
       data-id='ImageInput'
       data-field-name={`ImageInput_${name}`}
       sx={{
+        '& [data-id="FileInput_Button"]': {
+          backgroundColor: 'transparent !important',
+          border: 'none !important',
+        },
         ...themeStyleOverrides,
         ...(props.sx || {}),
       }}
