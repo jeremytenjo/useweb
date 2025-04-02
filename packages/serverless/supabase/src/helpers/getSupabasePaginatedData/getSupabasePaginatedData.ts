@@ -12,7 +12,7 @@ export default async function getSupabasePaginatedData<DataSchema>(
 ) {
   assert<GetSupabasePaginatedDataProps>({
     props,
-    requiredProps: ['query', 'latestCursor', 'itemsPerPage'],
+    requiredProps: ['query', 'itemsPerPage'],
   })
 
   const itemsPerPage = props.itemsPerPage

@@ -1,6 +1,6 @@
 {
   "name": "@useweb/supabase",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "main": "./build/index.js",
   "type": "module",
   "author": "Jeremy Tenjo",
