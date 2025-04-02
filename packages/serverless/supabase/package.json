@@ -1,0 +1,28 @@
+{
+  "name": "@useweb/supabase",
+  "version": "0.1.0",
+  "main": "./build/index.js",
+  "author": "Jeremy Tenjo",
+  "types": "./build/types/index.d.ts",
+  "files": [
+    "build"
+  ],
+  "scripts": {
+    "build": "node ./node_modules/@useweb/compiler/build",
+    "build:watch": "node ./node_modules/@useweb/compiler/build --watch",
+    "deploy:major": "npm run build && npm version major && npm publish --access public",
+    "deploy:minor": "npm run build && npm version minor && npm publish --access public",
+    "deploy:patch": "npm run build && npm version patch && npm publish --access public"
+  },
+  "peerDependencies": {
+    "@useweb/async-tester": "3.2.1",
+    "@supabase/postgrest-js": "1.19.4",
+    "@useweb/use-async": "7.14.1"
+  },
+  "devDependencies": {
+    "@useweb/async-tester": "3.2.1",
+    "@supabase/postgrest-js": "1.19.4",
+    "@useweb/compiler": "3.4.0",
+    "@useweb/use-async": "7.14.1"
+  }
+}
