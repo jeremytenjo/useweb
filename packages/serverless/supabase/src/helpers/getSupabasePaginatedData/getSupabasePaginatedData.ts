@@ -37,7 +37,7 @@ export default async function getSupabasePaginatedData<DataSchema>(
 
   const data = res.data || []
 
-  return { data: data as DataSchema[], nextCursor }
+  return { data: data as DataSchema[], nextCursor, res }
 }
 
 export type GetSupabasePaginatedDataReturn = ReturnType<typeof getSupabasePaginatedData>
