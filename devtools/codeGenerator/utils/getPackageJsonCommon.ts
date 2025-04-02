@@ -22,6 +22,7 @@ export default function getPackageJsonCommon({
   return `
   "version": "0.0.0",
   "main": "./build/index.js",
+  "type": "module",
   "author": "Jeremy Tenjo",
   "types": "./build/types/index.d.ts",
   "files": [
