@@ -1,3 +1,1 @@
-import getSupabasePaginatedData from './helpers/getSupabasePaginatedData/getSupabasePaginatedData.js'
-
-export { getSupabasePaginatedData }
+export { default as getSupabasePaginatedData } from './helpers/getSupabasePaginatedData/getSupabasePaginatedData.js'
