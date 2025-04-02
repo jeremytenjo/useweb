@@ -40,14 +40,13 @@ export default function TableRow(defaultProps: TableRowProps) {
       sx={{
         display: 'grid',
         gridTemplateColumns: props.gridTemplateColumns,
-        borderBottom: '1px solid transparent',
+        borderBottom: '1px solid #E7E7E7',
         borderRadius: props.isLast ? '0 0 6px 6px' : props.isHeader ? '6px 6px 0 0' : '0',
         backgroundColor: props.isHeader ? 'gray.50' : 'neutral.100',
         p: '11px 16px',
         alignItems: 'start',
         gap: '40px',
         justifyItems: 'start',
-        transition: '0.3s',
         pointerEvents: props.loading ? 'none' : 'auto',
 
         '&:last-child': {
