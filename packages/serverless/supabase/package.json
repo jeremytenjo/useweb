@@ -1,6 +1,6 @@
 {
   "name": "@useweb/supabase",
-  "version": "0.1.4",
+  "version": "0.1.5",
   "main": "./build/index.js",
   "author": "Jeremy Tenjo",
   "types": "./build/types/index.d.ts",
