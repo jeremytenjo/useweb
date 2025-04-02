@@ -1,6 +1,6 @@
 {
   "name": "@useweb/supabase",
-  "version": "0.1.1",
+  "version": "0.1.3",
   "main": "./build/index.js",
   "author": "Jeremy Tenjo",
   "types": "./build/types/index.d.ts",
@@ -8,7 +8,7 @@
     "build"
   ],
   "scripts": {
-    "build": "node ./node_modules/@useweb/compiler/build",
+    "build": "node ./node_modules/@useweb/compiler/build --format",
     "build:watch": "node ./node_modules/@useweb/compiler/build --watch",
     "deploy:major": "npm run build && npm version major && npm publish --access public",
     "deploy:minor": "npm run build && npm version minor && npm publish --access public",
