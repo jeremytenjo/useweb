@@ -161,7 +161,7 @@ export default function LinkTabs(defaultProps: LinkTabsProps) {
 
 export type LinkTabsListProps = {
   links: LinkTabsProps['links']
-  urlBase: LinkTabsProps['urlBase']
+  urlBase?: LinkTabsProps['urlBase']
   isActiveFn?: LinkTabProps['isActiveFn']
   sx?: BoxProps['sx']
   linksSx?: BoxProps['sx']
@@ -206,7 +206,7 @@ export const LinkTabsList = (props: LinkTabsListProps) => {
             sx={props.linksSx}
             {...itemData}
             urlBase={props.urlBase}
-            preventRedirect={props.preventRedirect}
+            preventRedirect={props.preventRedirect || itemData.preventRedirect}
             onChange={props.onChange}
             controlledValue={props.controlledValue}
             shallow={props.shallow}

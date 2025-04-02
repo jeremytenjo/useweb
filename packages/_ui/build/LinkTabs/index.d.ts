@@ -28,7 +28,7 @@ export type LinkTabsProps<LinksMetadata = any> = {
 export default function LinkTabs(defaultProps: LinkTabsProps): JSX.Element;
 export type LinkTabsListProps = {
     links: LinkTabsProps['links'];
-    urlBase: LinkTabsProps['urlBase'];
+    urlBase?: LinkTabsProps['urlBase'];
     isActiveFn?: LinkTabProps['isActiveFn'];
     sx?: BoxProps['sx'];
     linksSx?: BoxProps['sx'];
