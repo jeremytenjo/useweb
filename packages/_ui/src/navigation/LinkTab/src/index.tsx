@@ -23,7 +23,10 @@ export type LinkTabProps<MetadataSchema = any> = {
   controlledValue?: string | number
   isActiveFn?: (props: { href: string; pathname: string }) => { isActive: boolean }
   isDefaultFn?: (props: { router: NextRouter }) => { isDefault: boolean }
-  onChange?: (props: { value: string }) => any
+  onChange?: (props: {
+    value: string
+    linkProps: Omit<LinkTabProps<MetadataSchema>, 'onChange'>
+  }) => any
   sx?: LinkProps['sx']
   shallow?: boolean
   loading?: boolean
@@ -94,6 +97,9 @@ export default function LinkTab(defaultProps: LinkTabProps) {
             value: cleanLink({
               ...props,
             }),
+            linkProps: {
+              ...props,
+            },
           })
         }
       }}

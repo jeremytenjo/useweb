@@ -26,6 +26,7 @@ export type LinkTabProps<MetadataSchema = any> = {
     };
     onChange?: (props: {
         value: string;
+        linkProps: Omit<LinkTabProps<MetadataSchema>, 'onChange'>;
     }) => any;
     sx?: LinkProps['sx'];
     shallow?: boolean;
