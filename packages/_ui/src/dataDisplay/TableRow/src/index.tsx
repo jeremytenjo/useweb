@@ -40,7 +40,7 @@ export default function TableRow(defaultProps: TableRowProps) {
       sx={{
         display: 'grid',
         gridTemplateColumns: props.gridTemplateColumns,
-        borderBottom: '1px solid #E7E7E7',
+        borderBottom: '1px solid transparent',
         borderRadius: props.isLast ? '0 0 6px 6px' : props.isHeader ? '6px 6px 0 0' : '0',
         backgroundColor: props.isHeader ? 'gray.50' : 'neutral.100',
         p: '11px 16px',
@@ -51,7 +51,7 @@ export default function TableRow(defaultProps: TableRowProps) {
         pointerEvents: props.loading ? 'none' : 'auto',
 
         '&:last-child': {
-          borderBottom: 'none',
+          borderBottom: 'none !important',
         },
 
         ...(props.isHeader
