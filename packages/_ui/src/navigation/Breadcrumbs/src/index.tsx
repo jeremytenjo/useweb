@@ -1,15 +1,19 @@
 import React from 'react'
 import Box, { type BoxProps } from '@useweb/ui/Box'
+import Text from '@useweb/ui/Text'
+import Link from '@useweb/ui/Link'
+import SvgIcon, { type SvgIconProps } from '@mui/material/SvgIcon'
 import { useComponentUiTheme } from '@useweb/ui-theme'
 
 export type BreadcrumbsProps = {
+  links: {
+    label: string
+    url: string
+  }[]
   sx?: BoxProps['sx']
+  separatorProps?: SeparatorIconProps
 }
 
-/**
- * @example
- * <Breadcrumbs />
- */
 export default function Breadcrumbs(defaultProps: BreadcrumbsProps) {
   const { props, themeStyleOverrides } = useComponentUiTheme<BreadcrumbsProps>({
     defaultProps,
@@ -20,11 +24,68 @@ export default function Breadcrumbs(defaultProps: BreadcrumbsProps) {
     <Box
       data-id='Breadcrumbs'
       sx={{
+        display: 'flex',
+        alignItems: 'center',
+        gap: 1.5,
         ...themeStyleOverrides,
-        ...((props.sx as any) || {}),
+        ...props.sx,
       }}
     >
-      Breadcrumbs
+      {props.links.map((link, index) => {
+        const isLastItem = index === props.links.length - 1
+
+        return (
+          <React.Fragment key={index}>
+            <Link href={link.url}>
+              <Text
+                sx={{
+                  color: 'text',
+                  textDecoration: 'none',
+                  fontSize: '14px',
+                  transform: 'translateY(-1px)',
+                  '&:hover': {
+                    textDecoration: 'underline',
+                  },
+                }}
+                text={link.label}
+              />
+            </Link>
+            {!isLastItem && <SeparatorIcon {...props.separatorProps} />}
+          </React.Fragment>
+        )
+      })}
     </Box>
+  )
+}
+
+type SeparatorIconProps = SvgIconProps & {
+  size?: string
+}
+
+function SeparatorIcon(props: SeparatorIconProps) {
+  return (
+    <SvgIcon
+      {...(props || {})}
+      sx={{
+        width: props.size || '8px',
+        height: 'auto',
+        fill: 'none',
+        ...(props?.sx || {}),
+      }}
+      data-id='BreadcrumbsSeparator'
+      xmlns='http://www.w3.org/2000/svg'
+      width='6'
+      height='10'
+      fill='none'
+      viewBox='0 0 6 10'
+    >
+      <path
+        stroke='#A4A7AE'
+        strokeLinecap='round'
+        strokeLinejoin='round'
+        strokeWidth='1.333'
+        d='m1 9 4-4-4-4'
+      />
+    </SvgIcon>
   )
 }

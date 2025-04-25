@@ -4,7 +4,11 @@ import React from 'react'
 import Breadcrumbs, { type BreadcrumbsProps } from '../src/index'
 
 const defaultArgs: BreadcrumbsProps = {
-  name: 'Breadcrumbs',
+  links: [
+    { label: 'Home', url: '/' },
+    { label: 'Products', url: '/products' },
+    { label: 'Electronics', url: '/products/electronics' },
+  ],
 }
 
 export default {

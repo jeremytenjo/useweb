@@ -56,6 +56,7 @@ module.exports = [
   '../../packages/_ui/src/input/IconButton/stories/IconButton.stories.tsx',
   '../../packages/_ui/src/input/PasteButton/stories/PasteButton.stories.tsx',
   '../../packages/_ui/src/input/VerificationCodeInput/stories/VerificationCodeInput.stories.tsx',
+  '../../packages/_ui/src/navigation/Breadcrumbs/stories/Breadcrumbs.stories.tsx',
   '../../packages/_ui/src/navigation/Link/stories/Link.stories.tsx',
   '../../packages/_ui/src/navigation/LinkTab/stories/LinkTab.stories.tsx',
   '../../packages/_ui/src/navigation/LinkTabs/stories/LinkTabs.stories.tsx',
