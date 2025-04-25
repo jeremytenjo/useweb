@@ -36,7 +36,14 @@ export default function Breadcrumbs(defaultProps: BreadcrumbsProps) {
 
         return (
           <React.Fragment key={index}>
-            <Link href={link.url}>
+            <Link
+              href={link.url}
+              sx={{
+                ...(isLastItem && {
+                  pointerEvents: 'none',
+                }),
+              }}
+            >
               <Text
                 sx={{
                   color: 'text',
