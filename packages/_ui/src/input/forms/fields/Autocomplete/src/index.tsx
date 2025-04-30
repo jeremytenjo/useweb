@@ -46,27 +46,28 @@ export default function Autocomplete<
 
   return (
     <MuiAutocomplete
-      PopperComponent={(p) => {
-        return (
-          <Popper
-            {...p}
-            sx={{
-              pt: 1,
-              '& .MuiPaper-root': {
-                backgroundColor: 'neutral.100',
-                border: `1px solid`,
-                borderColor: 'neutral.300',
-                borderRadius: '14px',
-                color: 'neutral.600',
+      slots={{
+        popper: (p) => {
+          return (
+            <Popper
+              {...p}
+              sx={{
+                pt: 1,
+                '& .MuiPaper-root': {
+                  backgroundColor: 'neutral.100',
+                  border: `1px solid`,
+                  borderColor: 'neutral.300',
+                  borderRadius: '14px',
 
-                '& .MuiAutocomplete-noOptions': {
-                  color: 'neutral.600',
+                  '& .MuiAutocomplete-noOptions': {
+                    color: 'neutral.600',
+                  },
                 },
-              },
-            }}
-            placement='bottom-start'
-          />
-        )
+              }}
+              placement='bottom-start'
+            />
+          )
+        },
       }}
       {...props.muiAutocompleteProps}
       disablePortal
@@ -89,8 +90,6 @@ export default function Autocomplete<
           resetAutocomplete()
         }
 
-        console.log('state', state)
-
         return (
           <div {...(liProps as any)} key={option.id}>
             <props.hitComponent
@@ -111,9 +110,11 @@ export default function Autocomplete<
               props.onTextfieldChange?.({ value: event.currentTarget.value })
             }}
             placeholder={props.placeholder}
-            InputProps={{
-              ...params.InputProps,
-              ...(props.textFieldProps?.InputProps || {}),
+            slotProps={{
+              input: {
+                ...params.InputProps,
+                ...(props.textFieldProps?.InputProps || {}),
+              },
             }}
             sx={{
               border: `1px solid`,
