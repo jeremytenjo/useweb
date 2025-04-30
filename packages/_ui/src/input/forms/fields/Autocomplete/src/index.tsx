@@ -21,6 +21,7 @@ export type AutocompleteProps<
   sx?: BoxProps['sx']
   textFieldProps?: TextFieldProps
   muiAutocompleteProps?: Partial<MuiAutocompleteProps<any, any, any, any>>
+  // use when you want to fetch new data on every keystroke
   disableAutoFilter?: boolean
 }
 
