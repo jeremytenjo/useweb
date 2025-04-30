@@ -1,7 +1,7 @@
 //https://storybook.js.org/docs/react/writing-docs/docs-page
 import React from 'react'
 
-import Firebase from '../../../../../../next-app/src/lib/integrations/Google/Firebase/firebase.js'
+import Firebase from '../../../../../../next-app/src/lib/integrations/Google/Firebase/firebase'
 
 import { FirebaseFunctionTester, type FirebaseFunctionTesterProps } from './component'
 
