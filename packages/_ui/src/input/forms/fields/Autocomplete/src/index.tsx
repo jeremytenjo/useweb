@@ -113,7 +113,7 @@ export default function Autocomplete<
             slotProps={{
               input: {
                 ...params.InputProps,
-                ...(props.textFieldProps?.InputProps || {}),
+                ...(props.textFieldProps?.slotProps?.input || {}),
               },
             }}
             sx={{
