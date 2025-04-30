@@ -14,7 +14,7 @@ export type AutocompleteProps<
 > = {
   id: string
   options: DataSchema[]
-  hitComponent: React.FC<{ hit: DataSchema; query: string; onClose: () => any }>
+  hitComponent: React.FC<{ hit: DataSchema; inputValue: string; onClose: () => any }>
   placeholder: string
   getOptionLabel: (props: { option: DataSchema }) => string
   onTextfieldChange?: (props: { value: string }) => any
@@ -84,19 +84,19 @@ export default function Autocomplete<
         ...(themeStyleOverrides || {}),
         ...(props.sx || {}),
       }}
-      renderOption={(liProps, option) => {
+      renderOption={(liProps, option, state) => {
         const handleOnclose = () => {
           resetAutocomplete()
         }
 
-        console.log('option', option)
+        console.log('state', state)
 
         return (
           <div {...(liProps as any)} key={option.id}>
             <props.hitComponent
               hit={option}
               onClose={handleOnclose}
-              query={props.textFieldProps?.slotProps?.input?.name || ''}
+              inputValue={state.inputValue || ''}
             />
           </div>
         )
@@ -138,7 +138,6 @@ export default function Autocomplete<
               },
 
               '& input': {
-                color: 'neutral.600',
                 p: '0px !important',
                 fontSize: '14px',
                 '&::placeholder': {

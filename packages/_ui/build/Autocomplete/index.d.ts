@@ -9,6 +9,7 @@ export type AutocompleteProps<DataSchema extends {
     options: DataSchema[];
     hitComponent: React.FC<{
         hit: DataSchema;
+        inputValue: string;
         onClose: () => any;
     }>;
     placeholder: string;
