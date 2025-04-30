@@ -21,6 +21,7 @@ export type AutocompleteProps<
   sx?: BoxProps['sx']
   textFieldProps?: TextFieldProps
   muiAutocompleteProps?: Partial<MuiAutocompleteProps<any, any, any, any>>
+  disableAutoFilter?: boolean
 }
 
 /**
@@ -77,9 +78,13 @@ export default function Autocomplete<
       getOptionLabel={(option: any) => {
         return props.getOptionLabel({ option })
       }}
-      filterOptions={(x) => {
-        return x
-      }}
+      filterOptions={
+        props.disableAutoFilter
+          ? (x) => {
+              return x
+            }
+          : props?.muiAutocompleteProps?.filterOptions
+      }
       sx={{
         width: 300,
         ...(themeStyleOverrides || {}),
