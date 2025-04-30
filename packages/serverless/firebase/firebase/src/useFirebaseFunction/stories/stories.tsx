@@ -6,7 +6,7 @@ import type { Meta } from '@storybook/react'
 import { FirebaseProvider } from '../../../../firebase/src/useFirebase/src'
 import useFirebaseFunction from '../../useFirebaseFunction/src'
 import ErrorMessage from '../../../../../../_ui/src/dataDisplay/ErrorMessage/src'
-import firebaseConfig from '../../../../../../../firebase/firebase.config'
+import firebaseConfig from '../../../../../../../next-app/src/lib/integrations/Google/Firebase/firebase.config.js'
 
 const firebaseApp = initializeApp(firebaseConfig)
 const functions = getFunctions()

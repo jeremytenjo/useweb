@@ -4,7 +4,7 @@ import { getMessaging } from 'firebase/messaging'
 import type { Meta } from '@storybook/react'
 
 import { FirebaseProvider } from '../../useFirebase/src'
-import firebaseConfig from '../../../../../../../firebase/firebase.config'
+import firebaseConfig from '../../../../../../../next-app/src/lib/integrations/Google/Firebase/firebase.config.js'
 
 import ReceiveNotificationStory from './examples/ReceiveNotificationStory'
 import Docs from './docs.mdx'
