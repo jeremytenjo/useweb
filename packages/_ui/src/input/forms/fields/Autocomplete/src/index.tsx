@@ -17,6 +17,7 @@ export type AutocompleteProps<
   hitComponent: React.FC<{ hit: DataSchema; inputValue: string; onClose: () => any }>
   placeholder: string
   getOptionLabel: (props: { option: DataSchema }) => string
+  onSelect?: (props: { value: DataSchema }) => any
   onTextfieldChange?: (props: { value: string }) => any
   sx?: BoxProps['sx']
   textFieldProps?: TextFieldProps
@@ -72,6 +73,11 @@ export default function Autocomplete<
         },
       }}
       {...props.muiAutocompleteProps}
+      onChange={(_, value) => {
+        if (props.onSelect) {
+          props.onSelect?.({ value })
+        }
+      }}
       disablePortal
       key={autocompleKey}
       id={props.id}

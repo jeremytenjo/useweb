@@ -16,6 +16,9 @@ export type AutocompleteProps<DataSchema extends {
     getOptionLabel: (props: {
         option: DataSchema;
     }) => string;
+    onSelect?: (props: {
+        value: DataSchema;
+    }) => any;
     onTextfieldChange?: (props: {
         value: string;
     }) => any;
