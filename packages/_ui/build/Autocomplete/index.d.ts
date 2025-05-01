@@ -11,6 +11,7 @@ export type AutocompleteProps<DataSchema extends {
         hit: DataSchema;
         inputValue: string;
         onClose: () => any;
+        index: number;
     }>;
     placeholder: string;
     getOptionLabel: (props: {

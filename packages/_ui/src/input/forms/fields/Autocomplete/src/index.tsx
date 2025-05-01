@@ -14,7 +14,12 @@ export type AutocompleteProps<
 > = {
   id: string
   options: DataSchema[]
-  hitComponent: React.FC<{ hit: DataSchema; inputValue: string; onClose: () => any }>
+  hitComponent: React.FC<{
+    hit: DataSchema
+    inputValue: string
+    onClose: () => any
+    index: number
+  }>
   placeholder: string
   getOptionLabel: (props: { option: DataSchema }) => string
   onSelect?: (props: { value: DataSchema }) => any
@@ -108,6 +113,7 @@ export default function Autocomplete<
               hit={option}
               onClose={handleOnclose}
               inputValue={state.inputValue || ''}
+              index={state.index}
             />
           </div>
         )
