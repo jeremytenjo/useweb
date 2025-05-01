@@ -8,6 +8,7 @@ const muiComponents = [
   'Avatar', 
   'AvatarGroup', 
   'Box', 
+  'BoxWithRef', 
   'Carousel', 
   'Chip', 
   'ChipSelector', 
