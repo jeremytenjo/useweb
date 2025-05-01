@@ -29,6 +29,7 @@ export type AutocompleteProps<
   muiAutocompleteProps?: Partial<MuiAutocompleteProps<any, any, any, any>>
   // use when you want to fetch new data on every keystroke
   disableAutoFilter?: boolean
+  limit?: number
 }
 
 /**
@@ -105,6 +106,12 @@ export default function Autocomplete<
       renderOption={(liProps, option, state) => {
         const handleOnclose = () => {
           resetAutocomplete()
+        }
+
+        if (props?.limit) {
+          if (state.index >= props.limit) {
+            return null
+          }
         }
 
         return (
