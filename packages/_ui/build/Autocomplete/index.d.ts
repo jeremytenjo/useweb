@@ -27,6 +27,7 @@ export type AutocompleteProps<DataSchema extends {
     textFieldProps?: TextFieldProps;
     muiAutocompleteProps?: Partial<MuiAutocompleteProps<any, any, any, any>>;
     disableAutoFilter?: boolean;
+    limit?: number;
 };
 /**
  * @example

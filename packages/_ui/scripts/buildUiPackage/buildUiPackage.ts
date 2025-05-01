@@ -23,12 +23,17 @@ export default async function buildUiPackage() {
 
   const { usewebUiComponents } = await getUsewebUiComponents()
 
+  const usewebUiComponentsSortByAlphabet = usewebUiComponents.sort((a, b) => {
+    if (a < b) return -1
+    if (a > b) return 1
+    return 0
+  })
   if (!packagesToUpdate.length) {
     // ask user to select packages to update
     const prompt = new MultiSelect({
       name: 'selectedComponentsToUpdate',
       message: 'Which Components do you want to build?',
-      choices: usewebUiComponents,
+      choices: usewebUiComponentsSortByAlphabet,
     })
 
     const answers = await prompt.run()
