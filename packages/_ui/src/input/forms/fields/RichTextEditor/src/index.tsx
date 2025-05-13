@@ -24,8 +24,9 @@ export type RichTextEditorProps<FormSchema> = Partial<
   Omit<CustomFieldProps<FormSchema, any>, 'name'>
 > & {
   name: keyof FormSchema
-  toolbarButtons: {
-    image: RichTextEditorImageUploadElementCustomPublicProps
+  toolbarButtons?: {
+    bold?: boolean
+    image?: RichTextEditorImageUploadElementCustomPublicProps
   }
   label?: string
   sx?: BoxProps['sx']
@@ -171,26 +172,28 @@ export default function RichTextEditor<FormSchema>(
             borderRadius: '14px',
           }}
         >
-          <Box
-            data-id='RichTextEditorContentToolbar'
-            sx={{
-              borderBottom: '1px solid',
-              borderColor: 'neutral.250',
-              p: 1,
-              display: 'flex',
-              gap: 1,
+          {(props.toolbarButtons?.image || props.toolbarButtons?.bold) && (
+            <Box
+              data-id='RichTextEditorContentToolbar'
+              sx={{
+                borderBottom: '1px solid',
+                borderColor: 'neutral.250',
+                p: 1,
+                display: 'flex',
+                gap: 1,
 
-              '& [data-toolbarbutton-active="true"]': {
-                backgroundColor: 'neutral.250',
-              },
-              ...(props.disabled && {
-                pointerEvents: 'none',
-              }),
-            }}
-          >
-            <RichTextEditorImageUploadTriggerButton />
-            <RichTextEditorBoldTriggerButton />
-          </Box>
+                '& [data-toolbarbutton-active="true"]': {
+                  backgroundColor: 'neutral.250',
+                },
+                ...(props.disabled && {
+                  pointerEvents: 'none',
+                }),
+              }}
+            >
+              {props.toolbarButtons?.image && <RichTextEditorImageUploadTriggerButton />}
+              {props.toolbarButtons?.bold && <RichTextEditorBoldTriggerButton />}
+            </Box>
+          )}
 
           <RichTextEditorEditable<FormSchema>
             name={props.name}

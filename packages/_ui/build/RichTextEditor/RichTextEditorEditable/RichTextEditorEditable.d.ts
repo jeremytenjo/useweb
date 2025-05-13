@@ -1,6 +1,6 @@
 /// <reference types="react" />
-import type { RichTextEditorProps } from '../index.js';
-import type { RichTextEditorImageUploadElementNodeProps } from './customElements/RichTextEditorImageUpload/RichTextEditorImageUpload.js';
+import type { RichTextEditorProps } from '../index';
+import type { RichTextEditorImageUploadElementNodeProps } from './customElements/RichTextEditorImageUpload/RichTextEditorImageUpload';
 export type RichTextEditorEditableProps<FormSchema> = {
     toolbarButtons?: RichTextEditorProps<FormSchema>['toolbarButtons'];
     name?: RichTextEditorProps<FormSchema>['name'];
