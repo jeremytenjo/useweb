@@ -69,12 +69,20 @@ export const isoToUnix = (props: { iso: string }) => {
  * dayjs('2019-01-25').format('DD/MM/YYYY'); // '25/01/2019'
  */
 export const formatDate = (props: {
-  date: number | undefined | null | false
+  date: number | undefined | null | false | string
   format: string
-}) => {
+}): {
+  date: string
+} => {
   if (!props.date) {
     return {
       date: '',
+    }
+  }
+
+  if (typeof props.date === 'string') {
+    return {
+      date: date(props.date).format(props.format),
     }
   }
 
