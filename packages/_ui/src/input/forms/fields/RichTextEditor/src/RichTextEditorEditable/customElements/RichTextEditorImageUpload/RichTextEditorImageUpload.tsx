@@ -12,14 +12,14 @@ import useData from '@useweb/use-data'
 import FullscreenImage from '@useweb/ui/FullscreenImage'
 import { ignoreFormValueName } from '@useweb/ui/Form'
 
-import richTextEditorInsertNode from '../../../utils/richTextEditorInsertNode/richTextEditorInsertNode.js'
+import richTextEditorInsertNode from '../../../utils/richTextEditorInsertNode/richTextEditorInsertNode'
 
-import { imageExtensions } from './utils/imageExtensions.js'
+import { imageExtensions } from './utils/imageExtensions'
 import {
   richTextEditorImageUploadStore,
   getRichTextEditorImageUploadStoreFileByBlobUrl,
   getRichTextEditorImageUploadStoreFileByUrl,
-} from './utils/richTextEditorImageUploadStore/richTextEditorImageUploadStore.js'
+} from './utils/richTextEditorImageUploadStore/richTextEditorImageUploadStore'
 
 type OnImageAddedDataSchema = {
   id: string

@@ -2,7 +2,7 @@ import React from 'react'
 import { createEditor } from 'slate'
 import { Slate, withReact } from 'slate-react'
 
-import RichTextEditorEditable from '../RichTextEditorEditable/RichTextEditorEditable.js'
+import RichTextEditorEditable from '../RichTextEditorEditable/RichTextEditorEditable'
 
 export type RichTextEditorViewerProps = { value: string | undefined }
 

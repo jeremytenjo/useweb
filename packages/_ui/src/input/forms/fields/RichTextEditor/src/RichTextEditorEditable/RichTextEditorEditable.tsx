@@ -2,14 +2,14 @@ import React from 'react'
 import type { RenderElementProps } from 'slate-react'
 import { Editable, useEditor } from 'slate-react'
 
-import type { RichTextEditorProps } from '../index.js'
+import type { RichTextEditorProps } from '../index'
 
 import {
   RichTextEditorBoldLeaf,
   RichTextEditorBoldMethods,
-} from './customFormatting/RichTextEditorBold/RichTextEditorBold.js'
-import type { RichTextEditorImageUploadElementNodeProps } from './customElements/RichTextEditorImageUpload/RichTextEditorImageUpload.js'
-import { RichTextEditorImageUploadElement } from './customElements/RichTextEditorImageUpload/RichTextEditorImageUpload.js'
+} from './customFormatting/RichTextEditorBold/RichTextEditorBold'
+import type { RichTextEditorImageUploadElementNodeProps } from './customElements/RichTextEditorImageUpload/RichTextEditorImageUpload'
+import { RichTextEditorImageUploadElement } from './customElements/RichTextEditorImageUpload/RichTextEditorImageUpload'
 
 export type RichTextEditorEditableProps<FormSchema> = {
   toolbarButtons?: RichTextEditorProps<FormSchema>['toolbarButtons']

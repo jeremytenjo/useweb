@@ -5,10 +5,10 @@ import { useSlate } from 'slate-react'
 import IconButton from '@useweb/ui/IconButton'
 import SvgIcon, { type SvgIconProps } from '@mui/material/SvgIcon'
 
-import type { RichTextCustomElementTypesSchema } from '../../RichTextEditorEditable.js'
+import type { RichTextCustomElementTypesSchema } from '../../RichTextEditorEditable'
 import richTextEditorAddMark, {
   richTextEditorRemoveMark,
-} from '../../../utils/richTextEditorAddMark/richTextEditorAddMark.js'
+} from '../../../utils/richTextEditorAddMark/richTextEditorAddMark'
 
 export type RichTextEditorBoldProps = { text: any; attributes: any }
 

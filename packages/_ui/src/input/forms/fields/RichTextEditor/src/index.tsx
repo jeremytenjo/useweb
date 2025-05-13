@@ -9,13 +9,13 @@ import Box from '@useweb/ui/Box'
 import type { CustomFieldProps } from '@useweb/ui/CustomField'
 import CustomField, { useCustomField } from '@useweb/ui/CustomField'
 
-import RichTextEditorEditable from './RichTextEditorEditable/RichTextEditorEditable.js'
-import type { RichTextEditorImageUploadElementCustomPublicProps } from './RichTextEditorEditable/customElements/RichTextEditorImageUpload/RichTextEditorImageUpload.js'
+import RichTextEditorEditable from './RichTextEditorEditable/RichTextEditorEditable'
+import type { RichTextEditorImageUploadElementCustomPublicProps } from './RichTextEditorEditable/customElements/RichTextEditorImageUpload/RichTextEditorImageUpload'
 import {
   RichTextEditorImageUploadTriggerButton,
   withImages,
-} from './RichTextEditorEditable/customElements/RichTextEditorImageUpload/RichTextEditorImageUpload.js'
-import { RichTextEditorBoldTriggerButton } from './RichTextEditorEditable/customFormatting/RichTextEditorBold/RichTextEditorBold.js'
+} from './RichTextEditorEditable/customElements/RichTextEditorImageUpload/RichTextEditorImageUpload'
+import { RichTextEditorBoldTriggerButton } from './RichTextEditorEditable/customFormatting/RichTextEditorBold/RichTextEditorBold'
 import RichTextEditorViewer from './RichTextEditorViewer/RichTextEditorViewer'
 
 export { RichTextEditorEditable, RichTextEditorViewer }

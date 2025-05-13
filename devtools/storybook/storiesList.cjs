@@ -47,6 +47,7 @@ module.exports = [
   '../../packages/_ui/src/input/forms/fields/Radio/stories/Radio.stories.tsx',
   '../../packages/_ui/src/input/forms/fields/RadioGroup/stories/RadioGroup.stories.tsx',
   '../../packages/_ui/src/input/forms/fields/RangeSlider/stories/RangeSlider.stories.tsx',
+  '../../packages/_ui/src/input/forms/fields/RichTextEditor/stories/RichTextEditor.stories.tsx',
   '../../packages/_ui/src/input/forms/fields/Select/stories/Select.stories.tsx',
   '../../packages/_ui/src/input/forms/fields/SelectPill/stories/SelectPill.stories.tsx',
   '../../packages/_ui/src/input/forms/fields/Switch/stories/Switch.stories.tsx',
