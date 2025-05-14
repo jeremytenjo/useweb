@@ -6,11 +6,10 @@ import animateNumberCounter from '@useweb/animate-number-counter'
 import formatToUnits from '@useweb/format-to-units'
 
 export type AnimatedNumberCounterProps = {
-  number: number
-  label?: string
+  number: number | undefined
   animationDelay?: number
   duration?: number
-  formatNumber?: boolean
+  disableNumberFormatting?: boolean
   sx?: any
   loading?: boolean
 }
@@ -24,7 +23,7 @@ export default function AnimatedNumberCounter(props: AnimatedNumberCounterProps)
   const ref = React.useRef<HTMLDivElement | null>(null)
 
   React.useEffect(() => {
-    if (ref.current && !props.loading) {
+    if (ref.current && !props.loading && props.number !== undefined) {
       const unsub = inView(ref.current, () => {
         if (ref.current) {
           const numberEl = ref.current.querySelector(
@@ -39,7 +38,7 @@ export default function AnimatedNumberCounter(props: AnimatedNumberCounterProps)
                 end: props.number,
                 duration: props.duration || 1000,
                 formatProgressOutputFn(p) {
-                  if (!props.formatNumber) return { output: p.progress }
+                  if (props.disableNumberFormatting) return { output: p.progress }
 
                   return {
                     output: formatToUnits({

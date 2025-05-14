@@ -1,9 +1,8 @@
 export type AnimatedNumberCounterProps = {
-    number: number;
-    label?: string;
+    number: number | undefined;
     animationDelay?: number;
     duration?: number;
-    formatNumber?: boolean;
+    disableNumberFormatting?: boolean;
     sx?: any;
     loading?: boolean;
 };
