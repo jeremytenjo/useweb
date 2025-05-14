@@ -1,7 +1,7 @@
 {
   "name": "@useweb/ui",
   "description": "UI components to speed up app development",
-  "version": "16.15.1",
+  "version": "16.16.0",
   "main": "index.js",
   "types": "index.d.ts",
   "author": "Jeremy Tenjo",
@@ -29,6 +29,9 @@
     "slate-history": "0.109.0",
     "slate-react": "0.110.1",
     "ts-toolbelt": "^9.6.0",
-    "zustand": "4.*"
+    "zustand": "4.*",
+    "@useweb/animate-number-counter": "0.2.0",
+    "@useweb/format-to-units": "1.0.6",
+    "motion": "12.11.3"
   }
 }

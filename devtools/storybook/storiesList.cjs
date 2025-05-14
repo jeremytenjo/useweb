@@ -6,6 +6,7 @@
 module.exports = [
   '../../packages/_ui/src/dataDisplay/Accordion/stories/Accordion.stories.tsx',
   '../../packages/_ui/src/dataDisplay/ActionBox/stories/ActionBox.stories.tsx',
+  '../../packages/_ui/src/dataDisplay/AnimatedNumberCounter/stories/AnimatedNumberCounter.stories.tsx',
   '../../packages/_ui/src/dataDisplay/AppHeader/stories/AppHeader.stories.tsx',
   '../../packages/_ui/src/dataDisplay/AvatarGroup/stories/AvatarGroup.stories.tsx',
   '../../packages/_ui/src/dataDisplay/Carousel/stories/Carousel.stories.tsx',
