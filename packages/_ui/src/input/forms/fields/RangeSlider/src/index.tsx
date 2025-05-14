@@ -282,18 +282,15 @@ const ValuePreview = (props: ValuePreviewProps) => {
         onClose={() => {
           return setOpenDialog(false)
         }}
+        headerProps={{
+          title: props.label || 'Set Value',
+        }}
+        ctas={
+          <Button name='Set' sx={{}} onClick={onEnter} disabled={disabled}>
+            Set
+          </Button>
+        }
       >
-        {typeof props.label === 'string' ? (
-          <FormFieldHeader
-            label={`${props.minOrMax} ${props.label}`}
-            sx={{
-              textTransform: 'capitalize',
-            }}
-          />
-        ) : (
-          props.label
-        )}
-
         <Box
           data-id='ValuePreview'
           component={'input'}
@@ -318,10 +315,6 @@ const ValuePreview = (props: ValuePreviewProps) => {
             width: '100%',
           }}
         />
-
-        <Button name='Set' sx={{}} onClick={onEnter} disabled={disabled}>
-          Set
-        </Button>
       </Dialog>
     </>
   )
