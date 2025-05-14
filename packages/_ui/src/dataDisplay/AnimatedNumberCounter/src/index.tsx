@@ -1,6 +1,5 @@
 import React from 'react'
 import Text from '@useweb/ui/Text'
-import assert from '@useweb/assert'
 import { inView } from 'motion'
 import animateNumberCounter from '@useweb/animate-number-counter'
 import formatToUnits from '@useweb/format-to-units'
@@ -15,11 +14,6 @@ export type AnimatedNumberCounterProps = {
 }
 
 export default function AnimatedNumberCounter(props: AnimatedNumberCounterProps) {
-  assert<AnimatedNumberCounterProps>({
-    props,
-    requiredProps: ['number'],
-  })
-
   const ref = React.useRef<HTMLDivElement | null>(null)
 
   React.useEffect(() => {
