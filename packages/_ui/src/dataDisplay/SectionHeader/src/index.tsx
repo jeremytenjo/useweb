@@ -6,7 +6,9 @@ import Skeleton from '@useweb/ui/Skeleton'
 
 export type SectionHeaderProps = {
   title: string | React.ReactNode
+  titleSx?: BoxProps['sx']
   subTitle?: string | React.ReactNode
+  subTitleSx?: BoxProps['sx']
   icon?: React.ReactNode
   sx?: BoxProps['sx']
   loading?: boolean
@@ -45,6 +47,7 @@ export default function SectionHeader(defaultProps: SectionHeaderProps) {
               sx={{
                 fontWeight: '600',
                 fontSize: ['15px', '16px'],
+                ...(props.titleSx || {}),
               }}
             />
           ) : (
@@ -63,6 +66,7 @@ export default function SectionHeader(defaultProps: SectionHeaderProps) {
               sx={{
                 whiteSpace: 'pre-wrap',
                 fontSize: ['12px', '13px'],
+                ...props.subTitleSx,
               }}
             />
           ) : (
