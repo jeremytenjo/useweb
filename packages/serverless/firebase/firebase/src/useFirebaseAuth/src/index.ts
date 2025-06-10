@@ -102,7 +102,7 @@ export type UseFirebaseAuthProps<
   onSignInError?: UseAsyncProps['onError']
   onSignInFirstTime?: (props: { result: UserSchema }) => any
   // sign up
-  signUpFetcher: UseAsyncProps<SignUpFetcherProps>['fn']
+  signUpFetcher: UseAsyncProps<SignUpFetcherProps, OnSignUpProps>['fn']
   onSignUp?: (props: OnSignUpProps) => any
   onSignUpLoading?: (props: { loading: boolean }) => any
   onSignUpError?: UseAsyncProps['onError']
