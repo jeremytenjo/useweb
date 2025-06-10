@@ -233,8 +233,8 @@ export default function useFirebaseAuth<
 
   const signUp = useAsync({
     fn: signUpFetcher,
-    onResult: () => {
-      onSignUp({} as any)
+    onResult: (p) => {
+      onSignUp(p.result)
     },
     onLoading: (loading) => {
       onSignUpLoading(loading)
