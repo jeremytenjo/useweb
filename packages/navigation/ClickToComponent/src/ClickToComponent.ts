@@ -1,3 +1,4 @@
+'use client'
 /**
  * @typedef {import('./types').ClickToComponentProps} Props
  * @typedef {import('./types').Coords} Coords
