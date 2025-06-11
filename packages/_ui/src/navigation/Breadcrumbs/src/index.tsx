@@ -2,6 +2,7 @@ import React from 'react'
 import Box, { type BoxProps } from '@useweb/ui/Box'
 import Text from '@useweb/ui/Text'
 import Link from '@useweb/ui/Link'
+import Skeleton, { SkeletonProps } from '@useweb/ui/Skeleton'
 import SvgIcon, { type SvgIconProps } from '@mui/material/SvgIcon'
 import { useComponentUiTheme } from '@useweb/ui-theme'
 
@@ -12,6 +13,8 @@ export type BreadcrumbsProps = {
   }[]
   sx?: BoxProps['sx']
   separatorProps?: SeparatorIconProps
+  loading?: boolean
+  skeletonProps?: Partial<SkeletonProps>
 }
 
 export default function Breadcrumbs(defaultProps: BreadcrumbsProps) {
@@ -36,27 +39,35 @@ export default function Breadcrumbs(defaultProps: BreadcrumbsProps) {
 
         return (
           <React.Fragment key={index}>
-            <Link
-              href={link.url}
+            <Skeleton
+              {...props.skeletonProps}
+              loading={props.loading}
               sx={{
-                ...(isLastItem && {
-                  pointerEvents: 'none',
-                }),
+                width: '100px',
               }}
             >
-              <Text
+              <Link
+                href={link.url}
                 sx={{
-                  color: 'text',
-                  textDecoration: 'none',
-                  fontSize: '14px',
-                  transform: 'translateY(-1px)',
-                  '&:hover': {
-                    textDecoration: 'underline',
-                  },
+                  ...(isLastItem && {
+                    pointerEvents: 'none',
+                  }),
                 }}
-                text={link.label}
-              />
-            </Link>
+              >
+                <Text
+                  sx={{
+                    color: 'text',
+                    textDecoration: 'none',
+                    fontSize: '14px',
+                    transform: 'translateY(-1px)',
+                    '&:hover': {
+                      textDecoration: 'underline',
+                    },
+                  }}
+                  text={link.label}
+                />
+              </Link>
+            </Skeleton>
             {!isLastItem && <SeparatorIcon {...props.separatorProps} />}
           </React.Fragment>
         )
