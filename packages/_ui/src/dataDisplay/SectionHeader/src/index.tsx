@@ -2,7 +2,7 @@ import React from 'react'
 import Box, { type BoxProps } from '@mui/material/Box'
 import { useComponentUiTheme } from '@useweb/ui-theme'
 import Text from '@useweb/ui/Text'
-import Skeleton from '@useweb/ui/Skeleton'
+import Skeleton, { SkeletonProps } from '@useweb/ui/Skeleton'
 
 export type SectionHeaderProps = {
   title: string | React.ReactNode
@@ -12,6 +12,7 @@ export type SectionHeaderProps = {
   icon?: React.ReactNode
   sx?: BoxProps['sx']
   loading?: boolean
+  skeletonProps?: Partial<SkeletonProps>
 }
 
 export default function SectionHeader(defaultProps: SectionHeaderProps) {
@@ -28,7 +29,7 @@ export default function SectionHeader(defaultProps: SectionHeaderProps) {
         ...(props.sx || {}),
       }}
     >
-      <Skeleton loading={props.loading}>
+      <Skeleton {...props.skeletonProps} loading={props.loading}>
         <Box
           data-id='SectionHeaderTitleWrapper'
           sx={{
@@ -57,7 +58,7 @@ export default function SectionHeader(defaultProps: SectionHeaderProps) {
       </Skeleton>
 
       {props.subTitle && (
-        <Skeleton loading={props.loading}>
+        <Skeleton {...props.skeletonProps} loading={props.loading}>
           {typeof props.subTitle === 'string' ? (
             <Text
               data-id='SectionHeaderSubtitle'
