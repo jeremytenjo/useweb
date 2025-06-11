@@ -44,6 +44,11 @@ export default function Breadcrumbs(defaultProps: BreadcrumbsProps) {
               loading={props.loading}
               sx={{
                 width: '100px',
+                ...props.skeletonProps?.sx,
+              }}
+              wrapperSx={{
+                width: '100px',
+                ...props.skeletonProps?.wrapperSx,
               }}
             >
               <Link
