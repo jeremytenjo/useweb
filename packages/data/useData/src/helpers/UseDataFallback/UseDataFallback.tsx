@@ -1,13 +1,17 @@
 import React from 'react'
 import { SWRConfig, SWRConfiguration } from 'swr'
 
-export type UseDataFallbackProps<DataSchema> = {
+type DataSchemaProps = {
+  [key: `_${string}`]: any
+}
+
+export type UseDataFallbackProps<DataSchema extends DataSchemaProps> = {
   fallback: DataSchema
   children: React.ReactNode
   swrConfigProps?: SWRConfiguration
 }
 
-export default function UseDataFallback<DataSchema>(
+export default function UseDataFallback<DataSchema extends DataSchemaProps>(
   props: UseDataFallbackProps<DataSchema>,
 ) {
   return (
