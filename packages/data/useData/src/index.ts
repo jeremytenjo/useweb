@@ -1,5 +1,7 @@
-export { useSWRConfig as useDataConfig, SWRConfig as DataConfig } from 'swr'
-
+export {
+  default as UseDataFallback,
+  type UseDataFallbackProps,
+} from './helpers/UseDataFallback/UseDataFallback'
 import useGet, { type GetOptions, type GetReturn } from './handlers/useGet'
 import useCreate, {
   type CreateOptions,
