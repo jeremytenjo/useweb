@@ -14,6 +14,10 @@ export default function UseDataFallback<DataSchema>(
     <SWRConfig
       value={{
         revalidateIfStale: false,
+        revalidateOnFocus: false,
+        revalidateOnReconnect: false,
+        revalidateOnMount: undefined,
+        shouldRetryOnError: false,
         ...props.swrConfigProps,
         fallback: props.fallback,
       }}
