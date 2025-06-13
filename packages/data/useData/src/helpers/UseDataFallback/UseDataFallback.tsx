@@ -1,8 +1,11 @@
 import React from 'react'
 import { SWRConfig, SWRConfiguration } from 'swr'
 
-type DataSchemaProps = {
-  [key: `_${string}`]: any
+type DataSchemaProps = () => {
+  [key: string]: {
+    id: string
+    data: any
+  }
 }
 
 export type UseDataFallbackProps<DataSchema extends DataSchemaProps> = {
@@ -14,6 +17,17 @@ export type UseDataFallbackProps<DataSchema extends DataSchemaProps> = {
 export default function UseDataFallback<DataSchema extends DataSchemaProps>(
   props: UseDataFallbackProps<DataSchema>,
 ) {
+  const fallback: object = Object.entries(props.fallback).reduce(
+    (acc, [key, value]) => {
+      acc[key] = {
+        data: value.data,
+        id: value.id,
+      }
+      return acc
+    },
+    {} as Record<string, { data: any; id: string }>,
+  )
+
   return (
     <SWRConfig
       value={{
@@ -23,7 +37,7 @@ export default function UseDataFallback<DataSchema extends DataSchemaProps>(
         revalidateOnMount: undefined,
         shouldRetryOnError: false,
         ...props.swrConfigProps,
-        fallback: props.fallback,
+        fallback,
       }}
     >
       {props.children}
