@@ -9,7 +9,7 @@ type DataSchemaProps = () => {
 }
 
 export type UseDataFallbackProps<DataSchema extends DataSchemaProps> = {
-  fallback: DataSchema
+  fallbackFn: DataSchema
   children: React.ReactNode
   swrConfigProps?: SWRConfiguration
 }
@@ -18,7 +18,7 @@ export default function UseDataFallback<DataSchema extends DataSchemaProps>(
   props: UseDataFallbackProps<DataSchema>,
 ) {
   const fallback = React.useMemo(() => {
-    return Object.entries(props.fallback).reduce(
+    return Object.entries(props.fallbackFn).reduce(
       (acc, [key, value]) => {
         acc[key] = {
           data: value.data,
@@ -28,7 +28,9 @@ export default function UseDataFallback<DataSchema extends DataSchemaProps>(
       },
       {} as Record<string, { data: any; id: string }>,
     )
-  }, [props.fallback])
+  }, [props.fallbackFn])
+
+  console.log('fallback', fallback)
 
   return (
     <SWRConfig
