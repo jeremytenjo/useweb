@@ -28,8 +28,6 @@ export default function UseDataFallback<DataSchema extends DataSchemaProps>(
     )
   }, [props.fallback])
 
-  console.log('fallback', fallback)
-
   return (
     <SWRConfig
       value={{
