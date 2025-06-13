@@ -1,7 +1,8 @@
 import React from 'react'
 import { SWRConfig, SWRConfiguration } from 'swr'
+import formatKey from '../../utils/formatKey'
 
-type DataSchemaProps = () => {
+type DataSchemaProps = {
   [key: string]: {
     id: string
     data: any
@@ -9,7 +10,7 @@ type DataSchemaProps = () => {
 }
 
 export type UseDataFallbackProps<DataSchema extends DataSchemaProps> = {
-  fallbackFn: DataSchema
+  fallback: DataSchema
   children: React.ReactNode
   swrConfigProps?: SWRConfiguration
 }
@@ -18,17 +19,14 @@ export default function UseDataFallback<DataSchema extends DataSchemaProps>(
   props: UseDataFallbackProps<DataSchema>,
 ) {
   const fallback = React.useMemo(() => {
-    return Object.entries(props.fallbackFn).reduce(
-      (acc, [key, value]) => {
-        acc[key] = {
-          data: value.data,
-          id: value.id,
-        }
+    return Object.entries(props.fallback).reduce(
+      (acc, [, value]) => {
+        acc[formatKey(value.id)] = value.data
         return acc
       },
       {} as Record<string, { data: any; id: string }>,
     )
-  }, [props.fallbackFn])
+  }, [props.fallback])
 
   console.log('fallback', fallback)
 
