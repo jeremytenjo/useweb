@@ -1,9 +1,14 @@
 //https://storybook.js.org/docs/react/writing-docs/docs-page
 import React from 'react'
 
-import Firebase from '../../../../../../next-app/src/lib/integrations/Google/Firebase/firebase'
-
 import { FirebaseFunctionTester, type FirebaseFunctionTesterProps } from './component'
+import { FirebaseProvider } from '../../../firebase/src/useFirebase/src'
+import { firebaseConfig } from '../../../firebase/firebase.config'
+import { getFunctions } from 'firebase/functions'
+import { initializeApp } from 'firebase/app'
+
+const firebaseApp = initializeApp(firebaseConfig)
+const functions = getFunctions()
 
 const defaultArgs: FirebaseFunctionTesterProps = {
   functionName: 'helloWorld',
@@ -19,9 +24,14 @@ export default {
 
 const Template = (args) => {
   return (
-    <Firebase>
+    <FirebaseProvider
+      firebaseConfig={firebaseConfig}
+      firebaseApp={firebaseApp}
+      envIsDev={process.env.NODE_ENV === 'development'}
+      functions={functions}
+    >
       <FirebaseFunctionTester {...args} />
-    </Firebase>
+    </FirebaseProvider>
   )
 }
 
