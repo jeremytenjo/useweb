@@ -4,6 +4,8 @@ lerna-debug.log
 .firebase
 firebase-debug.log
 .env.local
+.next
+next-app/.next
 
 # exclude 
 !packages/_ui/build
