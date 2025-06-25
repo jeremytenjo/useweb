@@ -5,7 +5,6 @@ import Code from '../../../../../../../dataDisplay/Code/index'
 import Text from '../../../../../../../_ui/src/dataDisplay/Text/src'
 import showNotification from '../../../../../../../feedback/notification/showNotification'
 import ErrorMessage from '../../../../../../../_ui/src/dataDisplay/ErrorMessage/src'
-import ShareButton from '../../../../../../../dataDisplay/IconSpecial/ShareButton'
 import Button from '../../../../../../../_ui/src/input/Button/src'
 import useFirebaseMessaging from '../../src'
 
@@ -75,15 +74,7 @@ export default function ReceiveNotificationStory() {
               marginTop: '10px',
             }}
           >
-            <ShareButton
-              data={{
-                title: messaging.fcmRegistrationToken,
-                text: messaging.fcmRegistrationToken,
-                url: messaging.fcmRegistrationToken,
-              }}
-            >
-              <Button name='share'>Share FCM Registration Token</Button>
-            </ShareButton>
+            <Button name='share'>Share FCM Registration Token</Button>
           </div>
 
           <br />
