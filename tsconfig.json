@@ -18,14 +18,22 @@
     "jsx": "react-jsx",
     "baseUrl": "./",
     "paths": {
+      "@/*": ["*"],
       "*": ["devtools/ts/declaredModules/*"]
     }
   },
+  "incremental": true,
+  "plugins": [
+    {
+      "name": "next"
+    }
+  ],
   "include": [
     "./devtools/**/*",
     "./scripts/**/*",
     "devtools/ts/declaredModules/*",
-    "packages"
+    "packages",
+    "next-app"
   ],
   "exclude": ["node_modules"]
 }
