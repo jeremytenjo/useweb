@@ -7,6 +7,9 @@ const defaultArgs: LinkProps = {
   href: '#',
   children: 'link',
   newTab: true,
+  sx: {
+    color: 'red',
+  },
 }
 
 export default {
