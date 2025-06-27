@@ -2,7 +2,6 @@ import { execSync } from 'child_process'
 
 // https://github.com/enquirer/enquirer
 import enquirer from 'enquirer'
-import gitChangedFiles from 'git-changed-files'
 
 import buildSubPackages from '../../../devtools/compilePackages/utils/buildSubPackages/buildSubPackages.js'
 import getUsewebUiComponents from '../../utils/getUsewebUiComponents/getUsewebUiComponents.js'
