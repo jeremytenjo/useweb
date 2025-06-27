@@ -4,10 +4,11 @@ import * as React from 'react'
 import type { LinkProps as NextLinkProps } from 'next/link'
 import NextLink from 'next/link'
 import type { LinkProps as MuiLinkProps } from '@mui/material/Link'
+import MuiLink from '@mui/material/Link'
 import { styled } from '@mui/material/styles'
 
 // Add support for the sx prop for consistency with the other branches.
-const Anchor = styled(NextLink)({})
+const Anchor = styled('a')({})
 
 interface NextLinkComposedProps
   extends Omit<NextLinkProps, 'href' | 'as' | 'onClick' | 'onMouseEnter'> {
@@ -15,6 +16,39 @@ interface NextLinkComposedProps
   linkAs?: NextLinkProps['as']
   dynamicHref?: DynamicHrefProps
 }
+
+export const NextLinkComposed = React.forwardRef<
+  HTMLAnchorElement,
+  NextLinkComposedProps
+>(function NextLinkComposed(props, ref) {
+  const {
+    to,
+    linkAs,
+    replace,
+    scroll,
+    shallow,
+    prefetch,
+    locale,
+    dynamicHref,
+    ...other
+  } = props
+
+  return (
+    <NextLink
+      href={dynamicHref || to}
+      prefetch={prefetch}
+      as={linkAs}
+      replace={replace}
+      scroll={scroll}
+      shallow={shallow}
+      passHref
+      locale={locale}
+      legacyBehavior
+    >
+      <Anchor ref={ref} {...other} />
+    </NextLink>
+  )
+})
 
 type DynamicHrefProps = {
   pathname: string
@@ -46,6 +80,7 @@ const Link = React.forwardRef<HTMLAnchorElement, LinkProps>(function Link(props,
   const {
     as,
     href,
+    linkAs: linkAsProp,
     locale,
     prefetch,
     replace,
@@ -63,11 +98,12 @@ const Link = React.forwardRef<HTMLAnchorElement, LinkProps>(function Link(props,
       }
     : {}
 
-  const nextjsProps = { to: href, replace, scroll, shallow, prefetch, locale }
+  const linkAs = linkAsProp || as
+  const nextjsProps = { to: href, linkAs, replace, scroll, shallow, prefetch, locale }
 
   return (
-    <Anchor
-      href={props.dynamicHref || props.href}
+    <MuiLink
+      component={NextLinkComposed}
       ref={ref}
       {...nextjsProps}
       sx={{
