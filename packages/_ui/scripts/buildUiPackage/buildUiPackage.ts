@@ -1,3 +1,5 @@
+import { execSync } from 'child_process'
+
 // https://github.com/enquirer/enquirer
 import enquirer from 'enquirer'
 import gitChangedFiles from 'git-changed-files'
@@ -9,9 +11,26 @@ import log from '../../../../devtools/utils/log.js'
 
 const { MultiSelect } = enquirer as any
 
+function getChangedFiles() {
+  const command = 'git ls-files --modified --others --exclude-standard'
+
+  try {
+    const output = execSync(command).toString()
+    const changedFiles = output.split('\n').filter((file) => file.trim() !== '')
+    return changedFiles
+  } catch (error) {
+    throw new Error('Failed to get changed files', {
+      cause: {
+        publicErrorMessage: 'Failed to get changed files',
+        error,
+        command,
+      },
+    })
+  }
+}
+
 export default async function buildUiPackage() {
-  // Does not track new files (untracked files)
-  const { unCommittedFiles } = await gitChangedFiles()
+  const unCommittedFiles = getChangedFiles()
 
   let packagesToUpdate: string[] = unCommittedFiles
     .filter((file: string) => {
