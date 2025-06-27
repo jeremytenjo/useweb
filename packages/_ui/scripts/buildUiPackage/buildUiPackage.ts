@@ -1,5 +1,3 @@
-import { execSync } from 'child_process'
-
 // https://github.com/enquirer/enquirer
 import enquirer from 'enquirer'
 
@@ -7,29 +5,12 @@ import buildSubPackages from '../../../devtools/compilePackages/utils/buildSubPa
 import getUsewebUiComponents from '../../utils/getUsewebUiComponents/getUsewebUiComponents.js'
 import getUiComponentNameFromPath from '../../utils/getUiComponentNameFromPath/getUiComponentNameFromPath.js'
 import log from '../../../../devtools/utils/log.js'
+import getUncommittedFiles from '../../../git/getUncommittedFiles/getUncommittedFiles.js'
 
 const { MultiSelect } = enquirer as any
 
-function getChangedFiles() {
-  const command = 'git ls-files --modified --others --exclude-standard'
-
-  try {
-    const output = execSync(command).toString()
-    const changedFiles = output.split('\n').filter((file) => file.trim() !== '')
-    return changedFiles
-  } catch (error) {
-    throw new Error('Failed to get changed files', {
-      cause: {
-        publicErrorMessage: 'Failed to get changed files',
-        error,
-        command,
-      },
-    })
-  }
-}
-
 export default async function buildUiPackage() {
-  const unCommittedFiles = getChangedFiles()
+  const { unCommittedFiles } = getUncommittedFiles()
 
   let packagesToUpdate: string[] = unCommittedFiles
     .filter((file: string) => {
