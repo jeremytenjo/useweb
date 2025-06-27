@@ -46,7 +46,6 @@ const Link = React.forwardRef<HTMLAnchorElement, LinkProps>(function Link(props,
   const {
     as,
     href,
-    linkAs: linkAsProp,
     locale,
     prefetch,
     replace,
@@ -64,8 +63,7 @@ const Link = React.forwardRef<HTMLAnchorElement, LinkProps>(function Link(props,
       }
     : {}
 
-  const linkAs = linkAsProp || as
-  const nextjsProps = { to: href, linkAs, replace, scroll, shallow, prefetch, locale }
+  const nextjsProps = { to: href, replace, scroll, shallow, prefetch, locale }
 
   return (
     <Anchor
