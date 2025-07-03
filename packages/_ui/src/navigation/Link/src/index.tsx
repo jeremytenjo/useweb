@@ -41,6 +41,7 @@ export const NextLinkComposed = React.forwardRef<
       replace={replace}
       scroll={scroll}
       shallow={shallow}
+      onNavigate={props.onNavigate}
       passHref
       locale={locale}
       legacyBehavior
@@ -63,6 +64,7 @@ export type LinkProps = {
   linkAs?: NextLinkProps['as'] // Useful when the as prop is shallow by styled().
   sx?: MuiLinkProps['sx']
   newTab?: boolean
+  onNavigate?: NextLinkComposedProps['onNavigate']
 
   //  dynamicHref example
   // dynamicHref: {
