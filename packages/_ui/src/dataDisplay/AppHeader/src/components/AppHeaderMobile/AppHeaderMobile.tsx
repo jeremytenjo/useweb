@@ -40,12 +40,15 @@ export default function AppHeaderMobile(props: AppHeaderMobileProps) {
         onClose={() => {
           return appHeaderStore.setOpenDrawer({ value: false })
         }}
+        {...props.drawerProps}
         sx={{
+          ...((props.drawerProps?.sx as any) || {}),
+
           '& .MuiPaper-root': {
             width: 'fit-content',
+            ...props.drawerProps?.sx?.['& .MuiPaper-root'],
           },
         }}
-        {...props.drawerProps}
       >
         {props.drawerContent}
       </Drawer>
