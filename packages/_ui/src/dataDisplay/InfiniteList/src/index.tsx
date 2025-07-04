@@ -12,9 +12,13 @@ import type { ButtonProps } from '@useweb/ui/Button'
 import Button from '@useweb/ui/Button'
 import { useComponentUiTheme } from '@useweb/ui-theme'
 
-export type InfiniteListFetcherProps = {
-  totalSize: UseInfiniteListFetcherProps<any, any>['totalSize']
-  latestCursor: UseInfiniteListFetcherProps<any, any>['latestCursor']
+export type InfiniteListFetcherProps<FetcherPayloadProps, CursorProps> = {
+  totalSize: UseInfiniteListFetcherProps<FetcherPayloadProps, CursorProps>['totalSize']
+  latestCursor: UseInfiniteListFetcherProps<
+    FetcherPayloadProps,
+    CursorProps
+  >['latestCursor']
+  payload: UseInfiniteListFetcherProps<FetcherPayloadProps, CursorProps>['fetcherPayload']
 }
 
 export type InfiniteListFetcherReturn<DataSchema> = {
@@ -23,10 +27,10 @@ export type InfiniteListFetcherReturn<DataSchema> = {
   totalSize: UseInfiniteListFetcherProps<any, any>['totalSize']
 }
 
-export type InfiniteListProps<DataSchema> = {
+export type InfiniteListProps<DataSchema, FetcherPayloadProps, CursorProps> = {
   dataId: string | undefined
   fetcher: (
-    props: InfiniteListFetcherProps,
+    props: InfiniteListFetcherProps<FetcherPayloadProps, CursorProps>,
   ) => Promise<InfiniteListFetcherReturn<DataSchema>>
   itemComponent: (props: { data: DataSchema; index: number }) => any
   sx?: ButtonProps['sx']
@@ -41,11 +45,13 @@ export type InfiniteListProps<DataSchema> = {
   hasDataSx?: ButtonProps['sx']
 }
 
-export default function InfiniteList<DataSchema extends { id: string | number }>(
-  defaultProps: InfiniteListProps<DataSchema>,
-) {
+export default function InfiniteList<
+  DataSchema extends { id: string | number },
+  FetcherPayloadProps,
+  CursorProps,
+>(defaultProps: InfiniteListProps<DataSchema, FetcherPayloadProps, CursorProps>) {
   const { props, themeStyleOverrides } = useComponentUiTheme<
-    InfiniteListProps<DataSchema>
+    InfiniteListProps<DataSchema, FetcherPayloadProps, CursorProps>
   >({
     defaultProps,
     componentName: 'InfiniteList',
@@ -53,7 +59,14 @@ export default function InfiniteList<DataSchema extends { id: string | number }>
 
   const dataList = useInfiniteList<DataSchema>({
     id: props.dataId,
-    fetcher: props.fetcher,
+    fetcher: async (hookProps) => {
+      const result = await props.fetcher({
+        totalSize: hookProps.totalSize,
+        latestCursor: hookProps.latestCursor,
+        payload: hookProps.fetcherPayload,
+      })
+      return result
+    },
     onGetError({ error }) {
       props.onGetError({
         error,
