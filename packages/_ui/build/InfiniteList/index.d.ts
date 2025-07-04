@@ -2,7 +2,7 @@ import React from 'react';
 import type { InfiniteListFetcherProps as UseInfiniteListFetcherProps, UseInfiniteListProps } from '@useweb/use-infinite-list';
 import type { EmptyMessageProps } from '@useweb/ui/EmptyMessage';
 import type { ButtonProps } from '@useweb/ui/Button';
-export type InfiniteListFetcherProps<FetcherPayloadProps, CursorProps> = {
+export type InfiniteListFetcherProps<FetcherPayloadProps = any, CursorProps = any> = {
     totalSize: UseInfiniteListFetcherProps<FetcherPayloadProps, CursorProps>['totalSize'];
     latestCursor: UseInfiniteListFetcherProps<FetcherPayloadProps, CursorProps>['latestCursor'];
     payload: UseInfiniteListFetcherProps<FetcherPayloadProps, CursorProps>['fetcherPayload'];
@@ -12,7 +12,7 @@ export type InfiniteListFetcherReturn<DataSchema> = {
     nextCursor: UseInfiniteListFetcherProps<any, any>['latestCursor'];
     totalSize: UseInfiniteListFetcherProps<any, any>['totalSize'];
 };
-export type InfiniteListProps<DataSchema, FetcherPayloadProps, CursorProps> = {
+export type InfiniteListProps<DataSchema, FetcherPayloadProps = any, CursorProps = any> = {
     dataId: string | undefined;
     fetcher: (props: InfiniteListFetcherProps<FetcherPayloadProps, CursorProps>) => Promise<InfiniteListFetcherReturn<DataSchema>>;
     itemComponent: (props: {
@@ -34,4 +34,4 @@ export type InfiniteListProps<DataSchema, FetcherPayloadProps, CursorProps> = {
 };
 export default function InfiniteList<DataSchema extends {
     id: string | number;
-}, FetcherPayloadProps, CursorProps>(defaultProps: InfiniteListProps<DataSchema, FetcherPayloadProps, CursorProps>): JSX.Element;
+}, FetcherPayloadProps = any, CursorProps = any>(defaultProps: InfiniteListProps<DataSchema, FetcherPayloadProps, CursorProps>): JSX.Element;

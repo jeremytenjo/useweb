@@ -12,7 +12,7 @@ import type { ButtonProps } from '@useweb/ui/Button'
 import Button from '@useweb/ui/Button'
 import { useComponentUiTheme } from '@useweb/ui-theme'
 
-export type InfiniteListFetcherProps<FetcherPayloadProps, CursorProps> = {
+export type InfiniteListFetcherProps<FetcherPayloadProps = any, CursorProps = any> = {
   totalSize: UseInfiniteListFetcherProps<FetcherPayloadProps, CursorProps>['totalSize']
   latestCursor: UseInfiniteListFetcherProps<
     FetcherPayloadProps,
@@ -27,7 +27,11 @@ export type InfiniteListFetcherReturn<DataSchema> = {
   totalSize: UseInfiniteListFetcherProps<any, any>['totalSize']
 }
 
-export type InfiniteListProps<DataSchema, FetcherPayloadProps, CursorProps> = {
+export type InfiniteListProps<
+  DataSchema,
+  FetcherPayloadProps = any,
+  CursorProps = any,
+> = {
   dataId: string | undefined
   fetcher: (
     props: InfiniteListFetcherProps<FetcherPayloadProps, CursorProps>,
@@ -47,8 +51,8 @@ export type InfiniteListProps<DataSchema, FetcherPayloadProps, CursorProps> = {
 
 export default function InfiniteList<
   DataSchema extends { id: string | number },
-  FetcherPayloadProps,
-  CursorProps,
+  FetcherPayloadProps = any,
+  CursorProps = any,
 >(defaultProps: InfiniteListProps<DataSchema, FetcherPayloadProps, CursorProps>) {
   const { props, themeStyleOverrides } = useComponentUiTheme<
     InfiniteListProps<DataSchema, FetcherPayloadProps, CursorProps>
