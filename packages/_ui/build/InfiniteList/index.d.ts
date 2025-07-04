@@ -5,7 +5,7 @@ import type { ButtonProps } from '@useweb/ui/Button';
 export type InfiniteListFetcherProps<FetcherPayloadProps = any, CursorProps = any> = {
     totalSize: UseInfiniteListFetcherProps<FetcherPayloadProps, CursorProps>['totalSize'];
     latestCursor: UseInfiniteListFetcherProps<FetcherPayloadProps, CursorProps>['latestCursor'];
-    payload: UseInfiniteListFetcherProps<FetcherPayloadProps, CursorProps>['fetcherPayload'];
+    payload?: UseInfiniteListFetcherProps<FetcherPayloadProps, CursorProps>['fetcherPayload'];
 };
 export type InfiniteListFetcherReturn<DataSchema> = {
     data: DataSchema[];

@@ -18,7 +18,10 @@ export type InfiniteListFetcherProps<FetcherPayloadProps = any, CursorProps = an
     FetcherPayloadProps,
     CursorProps
   >['latestCursor']
-  payload: UseInfiniteListFetcherProps<FetcherPayloadProps, CursorProps>['fetcherPayload']
+  payload?: UseInfiniteListFetcherProps<
+    FetcherPayloadProps,
+    CursorProps
+  >['fetcherPayload']
 }
 
 export type InfiniteListFetcherReturn<DataSchema> = {
