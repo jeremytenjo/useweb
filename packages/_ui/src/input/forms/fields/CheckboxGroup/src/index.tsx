@@ -1,14 +1,14 @@
 import React from 'react'
-import Box from '@mui/material/Box'
+import Box from '@useweb/ui/Box'
 import { useCustomField } from '@useweb/ui/CustomField'
 import { BoxProps } from '@useweb/ui/Box'
 import Checkbox from '@useweb/ui/Checkbox'
 
-export type CheckboxGroupProps<FormSchema, DataSchema> = {
+export type CheckboxGroupProps<FormSchema, DataSchema extends string[]> = {
   name: keyof FormSchema
   options: {
     label: string
-    value: DataSchema
+    value: DataSchema[0]
   }[]
   sx?: BoxProps['sx']
 }
@@ -28,20 +28,24 @@ export default function CheckboxGroup<FormSchema, DataSchema extends string[]>(
       }}
     >
       {props.options.map((option) => {
-        console.log('option', option)
-
         return (
           <Checkbox
             key={option.value.toString()}
             name={`${String(props.name)}_${option.value}`}
             label={option.label}
             onChange={(e) => {
-              // value is an array of selected values
-              const currentValues = field.value || []
+              const currentValues = Array.isArray(field.value) ? field.value : []
+              let newValues = currentValues
 
-              console.log(currentValues)
+              if (e.value) {
+                newValues = [...currentValues, option.value]
+              } else {
+                newValues = currentValues.filter((value) => value !== option.value)
+              }
 
-              field.setValue(currentValues)
+              field.setValue({
+                value: newValues,
+              })
             }}
           />
         )

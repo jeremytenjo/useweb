@@ -9,7 +9,7 @@ type FormSchema = {
   categories: string[]
 }
 
-const defaultArgs: CheckboxGroupProps<FormSchema, 'horror' | 'action' | 'comedy'> = {
+const defaultArgs: CheckboxGroupProps<FormSchema, ('horror' | 'action' | 'comedy')[]> = {
   name: 'categories',
   options: [
     {
@@ -36,7 +36,7 @@ export default {
 
 const Template = (args) => {
   const onSubmit = (values) => {
-    console.log(values)
+    console.log(values.formValues)
   }
 
   return (

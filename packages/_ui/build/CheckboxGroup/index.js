@@ -1,0 +1,2 @@
+'use client'
+import n from"@useweb/ui/Box";import{useCustomField as s}from"@useweb/ui/CustomField";import c from"@useweb/ui/Checkbox";import{jsx as m}from"react/jsx-runtime";function x(a){let r=s({name:a.name});return m(n,{"data-id":"CheckboxGroup",sx:{...a.sx},children:a.options.map(e=>m(c,{name:`${String(a.name)}_${e.value}`,label:e.label,onChange:l=>{let o=Array.isArray(r.value)?r.value:[],t=o;l.value?t=[...o,e.value]:t=o.filter(u=>u!==e.value),r.setValue({value:t})}},e.value.toString()))})}export{x as default};
