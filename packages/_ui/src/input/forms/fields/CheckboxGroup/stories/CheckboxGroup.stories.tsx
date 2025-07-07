@@ -9,12 +9,22 @@ type FormSchema = {
   categories: string[]
 }
 
-const defaultArgs: CheckboxGroupProps<FormSchema, 'horror' | 'action'> = {
+const defaultArgs: CheckboxGroupProps<FormSchema, 'horror' | 'action' | 'comedy'> = {
   name: 'categories',
   options: [
     {
       label: 'Horror',
       value: 'horror',
+    },
+
+    {
+      label: 'Action',
+      value: 'action',
+    },
+
+    {
+      label: 'Comedy',
+      value: 'comedy',
     },
   ],
 }
