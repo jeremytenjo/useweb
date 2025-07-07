@@ -37,6 +37,7 @@ module.exports = [
   '../../packages/_ui/src/input/CopyButton/stories/CopyButton.stories.tsx',
   '../../packages/_ui/src/input/forms/fields/Autocomplete/stories/Autocomplete.stories.tsx',
   '../../packages/_ui/src/input/forms/fields/Checkbox/stories/Checkbox.stories.tsx',
+  '../../packages/_ui/src/input/forms/fields/CheckboxGroup/stories/CheckboxGroup.stories.tsx',
   '../../packages/_ui/src/input/forms/fields/CheckboxPill/stories/CheckboxPill.stories.tsx',
   '../../packages/_ui/src/input/forms/fields/Counter/stories/Counter.stories.tsx',
   '../../packages/_ui/src/input/forms/fields/CustomField/stories/CustomField.stories.tsx',
