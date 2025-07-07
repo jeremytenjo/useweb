@@ -4,11 +4,11 @@ import type { ButtonProps } from '@useweb/ui/Button'
 import Button from '@useweb/ui/Button'
 
 export type ManualSubmitFormButtonProps<FormSchema> = {
+  label: string
   onSubmit: (props: {
     formValues: FormSchema
     formContext: ReturnType<typeof useFormContext<FormSchema>>
   }) => any
-  label: string
   buttonProps?: Partial<ButtonProps>
   children?: React.ReactNode
 }
@@ -26,6 +26,7 @@ export default function ManualSubmitFormButton<FormSchema>(
           props.onSubmit({ formValues, formContext })
         })()
       }}
+      {...props.buttonProps}
     >
       {props.children || props.label}
     </Button>
