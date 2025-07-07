@@ -10,6 +10,7 @@ export type CheckboxGroupProps<FormSchema, DataSchema extends string[]> = {
     label: string
     value: DataSchema[0]
   }[]
+  onChange?: (props: { value: DataSchema }) => void
   sx?: BoxProps['sx']
 }
 
@@ -45,6 +46,10 @@ export default function CheckboxGroup<FormSchema, DataSchema extends string[]>(
 
               field.setValue({
                 value: newValues,
+              })
+
+              props?.onChange?.({
+                value: newValues as DataSchema,
               })
             }}
           />
