@@ -1,4 +1,4 @@
-import React, { type ReactElement, useMemo } from 'react'
+import React, { type ReactElement, useEffect, useMemo } from 'react'
 import Box, { type BoxProps } from '@mui/material/Box'
 import { useFormContext, type RegisterOptions } from 'react-hook-form'
 import { useComponentUiTheme } from '@useweb/ui-theme'
@@ -33,6 +33,7 @@ export type CheckboxProps<FormSchema> = {
   horizontal?: boolean
   preventLabelClick?: boolean
   disableCheckIconHoverEffect?: boolean
+  controlledValue?: boolean | undefined
 }
 
 /**
@@ -97,6 +98,14 @@ export default function Checkbox<FormSchema>(defaultProps: CheckboxProps<FormSch
       handleChange({ target: { checked: !value } } as any)
     }
   }
+
+  useEffect(() => {
+    if (props.controlledValue !== undefined) {
+      setValue(name, props.controlledValue, {
+        shouldValidate: true,
+      })
+    }
+  }, [props.controlledValue, name, setValue])
 
   return (
     <Box

@@ -4,6 +4,7 @@ import Form from '../../../Form/src'
 import Button from '@mui/material/Button'
 
 import CheckboxGroup, { type CheckboxGroupProps } from '../src/index'
+import { ResetForm } from '@useweb/ui/Form'
 
 type FormSchema = {
   categories: string[]
@@ -62,11 +63,36 @@ export const Default = {
   },
 }
 
-// const variantArgs: CheckboxGroupProps = {
-//  name: 'World',
-// }
+const DefaultValuesTemplate = (args) => {
+  const onSubmit = (values) => {
+    console.log(values.formValues)
+  }
 
-// export const Variant = {
-//  ...Default,
-//  args: variantArgs
-// }
+  return (
+    <>
+      <Form onSubmit={onSubmit} sx={{ display: 'grid', gap: 2, justifyContent: 'start' }}>
+        <ResetForm<FormSchema>
+          resetIfTrue
+          formValues={{
+            categories: ['horror', 'action'], // Default values for the checkbox group
+          }}
+        />
+        <CheckboxGroup
+          {...args}
+          onChange={(props) => {
+            console.log('change', props)
+          }}
+          label='Enable'
+          hint='This is a hint'
+        />
+        <Button type='submit'>Submit</Button>
+      </Form>
+    </>
+  )
+}
+
+export const WithDefaultValues = {
+  render: (args) => {
+    return <DefaultValuesTemplate {...args} />
+  },
+}
