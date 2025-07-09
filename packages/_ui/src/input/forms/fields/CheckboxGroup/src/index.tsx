@@ -21,8 +21,6 @@ export default function CheckboxGroup<FormSchema, DataSchema extends string[]>(
     name: props.name,
   })
 
-  console.log('field', field)
-
   return (
     <Box
       data-id='CheckboxGroup'
@@ -33,8 +31,6 @@ export default function CheckboxGroup<FormSchema, DataSchema extends string[]>(
       {props.options.map((option) => {
         const isChecked = field.value?.includes?.(option.value)
         const fieldName = `${String(props.name)}_${option.value}`
-
-        console.log(`${fieldName} isChecked`, isChecked)
 
         return (
           <Checkbox
