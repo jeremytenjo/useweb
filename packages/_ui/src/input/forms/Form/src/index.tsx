@@ -111,16 +111,16 @@ function FormElement<FormSchema>(props: FormProps<FormSchema>) {
  * eg set default values after a fetch completes
  */
 export function ResetForm<FormProps extends FieldValues = FieldValues>(props: {
-  resetIfTrue: boolean | string | number | undefined
+  resetIfTrue: any
   formValues: FormProps | undefined
 }) {
   const formContext = useFormContext<FormProps>()
 
   useEffect(() => {
-    if (props.resetIfTrue && props.formValues) {
+    if (Boolean(props.resetIfTrue) && props.formValues) {
       formContext.reset(props.formValues)
     }
-  }, [props.resetIfTrue])
+  }, [Boolean(props.resetIfTrue)])
 
   return null
 }

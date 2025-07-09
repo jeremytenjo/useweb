@@ -33,7 +33,7 @@ export default function Form<FormSchema>(props: FormProps<FormSchema>): JSX.Elem
  * eg set default values after a fetch completes
  */
 export declare function ResetForm<FormProps extends FieldValues = FieldValues>(props: {
-    resetIfTrue: boolean | string | number | undefined;
+    resetIfTrue: any;
     formValues: FormProps | undefined;
 }): any;
 /**
