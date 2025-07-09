@@ -117,10 +117,10 @@ export function ResetForm<FormProps extends FieldValues = FieldValues>(props: {
   const formContext = useFormContext<FormProps>()
 
   useEffect(() => {
-    if (Boolean(props.resetIfTrue) && props.formValues) {
+    if (props.resetIfTrue && props.formValues) {
       formContext.reset(props.formValues)
     }
-  }, [Boolean(props.resetIfTrue)])
+  }, [props.resetIfTrue])
 
   return null
 }
