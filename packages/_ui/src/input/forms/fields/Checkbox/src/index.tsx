@@ -71,6 +71,8 @@ export default function Checkbox<FormSchema>(defaultProps: CheckboxProps<FormSch
       : {}),
   })
   const value: boolean = watch(name)
+  console.log(`Checkbox ${name} value`, value)
+
   const error = errors[name]
   const showError =
     (error && !props.hideErrorMessage && Boolean(error?.message)) ||
