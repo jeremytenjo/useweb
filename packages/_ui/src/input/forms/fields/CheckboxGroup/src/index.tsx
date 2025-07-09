@@ -21,6 +21,8 @@ export default function CheckboxGroup<FormSchema, DataSchema extends string[]>(
     name: props.name,
   })
 
+  console.log('field', field)
+
   return (
     <Box
       data-id='CheckboxGroup'
