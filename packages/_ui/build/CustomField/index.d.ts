@@ -22,6 +22,9 @@ export type CustomFieldProps<FormSchema, Name extends keyof FormSchema> = {
 export default function CustomField<FormSchema, Name extends keyof FormSchema>(props: CustomFieldProps<FormSchema, Name>): JSX.Element;
 export type UseCustomFieldProps<FormSchema, Name extends keyof FormSchema> = {
     name: Name;
+    onChange?: (newValue: {
+        value: FormSchema[Name];
+    }) => any;
 };
 export declare function useCustomField<FormSchema, Name extends keyof FormSchema>(props: UseCustomFieldProps<FormSchema, Name>): {
     value: FormSchema[Name];

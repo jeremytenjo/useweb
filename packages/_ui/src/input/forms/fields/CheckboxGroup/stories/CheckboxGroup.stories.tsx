@@ -12,6 +12,9 @@ type FormSchema = {
 
 const defaultArgs: CheckboxGroupProps<FormSchema, ('horror' | 'action' | 'comedy')[]> = {
   name: 'categories',
+  header: {
+    label: 'Categories',
+  },
   options: [
     {
       label: 'Horror',
@@ -46,7 +49,7 @@ const Template = (args) => {
         <CheckboxGroup
           {...args}
           onChange={(props) => {
-            console.log('change', props)
+            // console.log('change', props)
           }}
           label='Enable'
           hint='This is a hint'

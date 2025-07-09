@@ -1,8 +1,9 @@
 import React from 'react'
-import Box from '@useweb/ui/Box'
-import { useCustomField } from '@useweb/ui/CustomField'
-import { BoxProps } from '@useweb/ui/Box'
+import Box, { type BoxProps } from '@useweb/ui/Box'
 import Checkbox from '@useweb/ui/Checkbox'
+// import { useCustomField } from '../../CustomField/src'
+import CustomField, { CustomFieldProps } from '@useweb/ui/CustomField'
+import { useCustomField } from '@useweb/ui/CustomField'
 
 export type CheckboxGroupProps<FormSchema, DataSchema extends string[]> = {
   name: keyof FormSchema
@@ -11,7 +12,9 @@ export type CheckboxGroupProps<FormSchema, DataSchema extends string[]> = {
     value: DataSchema[0]
   }[]
   onChange?: (props: { value: DataSchema }) => void
+  header?: CustomFieldProps<FormSchema, any>['header']
   sx?: BoxProps['sx']
+  innerSx?: BoxProps['sx']
 }
 
 export default function CheckboxGroup<FormSchema, DataSchema extends string[]>(
@@ -21,44 +24,59 @@ export default function CheckboxGroup<FormSchema, DataSchema extends string[]>(
     name: props.name,
   })
 
+  React.useEffect(() => {
+    field?.value?.forEach((optionvalue: string) => {
+      field.formContext.setValue(`${String(props.name)}_${optionvalue}`, true, {
+        shouldValidate: true,
+      })
+    })
+  }, [field.value?.length])
+
   return (
-    <Box
+    <CustomField<FormSchema, any>
       data-id='CheckboxGroup'
+      name={props.name}
+      header={props.header}
       sx={{
         ...props.sx,
       }}
     >
-      {props.options.map((option) => {
-        const isChecked = field.value?.includes?.(option.value)
-        const fieldName = `${String(props.name)}_${option.value}`
+      <Box
+        data-id='CheckboxGroupCheckboxes'
+        sx={{
+          ...props.innerSx,
+        }}
+      >
+        {props.options.map((option) => {
+          const fieldName = `${String(props.name)}_${option.value}`
 
-        return (
-          <Checkbox
-            key={option.value.toString()}
-            name={fieldName}
-            controlledValue={isChecked}
-            label={option.label}
-            onChange={(e) => {
-              const currentValues = Array.isArray(field.value) ? field.value : []
-              let newValues = currentValues
+          return (
+            <Checkbox
+              key={option.value.toString()}
+              name={fieldName}
+              label={option.label}
+              onChange={(e) => {
+                const currentValues = Array.isArray(field.value) ? field.value : []
+                let newValues = currentValues
 
-              if (e.value) {
-                newValues = [...currentValues, option.value]
-              } else {
-                newValues = currentValues.filter((value) => value !== option.value)
-              }
+                if (e.value) {
+                  newValues = [...currentValues, option.value]
+                } else {
+                  newValues = currentValues.filter((value) => value !== option.value)
+                }
 
-              field.setValue({
-                value: newValues,
-              })
+                field.setValue({
+                  value: newValues,
+                })
 
-              props?.onChange?.({
-                value: newValues as DataSchema,
-              })
-            }}
-          />
-        )
-      })}
-    </Box>
+                props?.onChange?.({
+                  value: newValues as DataSchema,
+                })
+              }}
+            />
+          )
+        })}
+      </Box>
+    </CustomField>
   )
 }
