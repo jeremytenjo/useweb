@@ -103,16 +103,16 @@ export default function Checkbox<FormSchema>(defaultProps: CheckboxProps<FormSch
   }
 
   useEffect(() => {
-    if (props.enableControlledValue) {
-      if (props.enableControlledValue.value !== value) {
-        setValue(name, props.enableControlledValue.value, {
+    if (props?.enableControlledValue) {
+      if (props.enableControlledValue?.value !== value) {
+        setValue(name, props.enableControlledValue?.value, {
           shouldValidate: true,
           shouldDirty: true,
           shouldTouch: true,
         })
       }
     }
-  }, [props.enableControlledValue.value, value])
+  }, [props.enableControlledValue?.value, value])
 
   return (
     <Box
