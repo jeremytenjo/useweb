@@ -75,7 +75,7 @@ const DefaultValuesTemplate = (args) => {
     <>
       <Form onSubmit={onSubmit} sx={{ display: 'grid', gap: 2, justifyContent: 'start' }}>
         <ResetForm<FormSchema>
-          resetIfTrue
+          resetOnChange
           formValues={{
             categories: ['horror', 'action'], // Default values for the checkbox group
           }}

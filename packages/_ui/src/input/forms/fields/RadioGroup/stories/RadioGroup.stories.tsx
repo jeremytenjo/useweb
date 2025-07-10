@@ -56,7 +56,7 @@ const Template = (args) => {
       >
         <RadioGroup<{ title: string; lastName: string }> {...args} />
         <ResetForm
-          resetIfTrue={!!defaultVAlue}
+          resetOnChange={!!defaultVAlue}
           values={{
             car: defaultVAlue,
           }}
