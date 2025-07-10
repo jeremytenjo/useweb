@@ -10,7 +10,7 @@ export type RadioGroupProps<FormSchema, ValueSchema = string> = {
     value: ValueSchema
     component: any
   }[]
-  onChange?: (newValue: { value: boolean }) => any
+  onChange?: (newValue: { value: ValueSchema }) => any
   sx?: BoxProps['sx']
   radioWrapperSx?: BoxProps['sx']
 }
