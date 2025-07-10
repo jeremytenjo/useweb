@@ -102,6 +102,10 @@ export default function Checkbox<FormSchema>(defaultProps: CheckboxProps<FormSch
 
   useEffect(() => {
     if (props.controlledValue !== undefined) {
+      console.log(
+        `Checkbox: setting controlled value for ${name} to`,
+        props.controlledValue,
+      )
       setValue(name, props.controlledValue, {
         shouldValidate: true,
         shouldDirty: true,
@@ -109,6 +113,8 @@ export default function Checkbox<FormSchema>(defaultProps: CheckboxProps<FormSch
       })
     }
   }, [props.controlledValue, name, setValue])
+
+  console.log(`Checkbox: name: ${name}, value: ${value}`)
 
   return (
     <Box
