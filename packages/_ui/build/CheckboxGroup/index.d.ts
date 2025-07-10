@@ -12,5 +12,6 @@ export type CheckboxGroupProps<FormSchema, DataSchema extends string[]> = {
     }) => void;
     header?: CustomFieldProps<FormSchema, any>['header'];
     sx?: BoxProps['sx'];
+    innerSx?: BoxProps['sx'];
 };
 export default function CheckboxGroup<FormSchema, DataSchema extends string[]>(props: CheckboxGroupProps<FormSchema, DataSchema>): JSX.Element;

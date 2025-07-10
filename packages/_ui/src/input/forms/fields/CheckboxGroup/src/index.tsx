@@ -13,6 +13,7 @@ export type CheckboxGroupProps<FormSchema, DataSchema extends string[]> = {
   onChange?: (props: { value: DataSchema }) => void
   header?: CustomFieldProps<FormSchema, any>['header']
   sx?: BoxProps['sx']
+  innerSx?: BoxProps['sx']
 }
 
 export default function CheckboxGroup<FormSchema, DataSchema extends string[]>(
@@ -31,7 +32,12 @@ export default function CheckboxGroup<FormSchema, DataSchema extends string[]>(
         ...props.sx,
       }}
     >
-      <Box data-id='CheckboxGroupCheckboxes' sx={{}}>
+      <Box
+        data-id='CheckboxGroupCheckboxes'
+        sx={{
+          ...props.innerSx,
+        }}
+      >
         {props.options.map((option) => {
           const fieldName = `${String(props.name)}_${option.value}`
           const isChecked = field.value.includes(option.value)
