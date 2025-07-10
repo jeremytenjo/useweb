@@ -56,6 +56,7 @@ export default function Breadcrumbs(defaultProps: BreadcrumbsProps) {
                 sx={{
                   ...(isLastItem && {
                     pointerEvents: 'none',
+                    fontWeight: 'bold',
                   }),
                 }}
               >
