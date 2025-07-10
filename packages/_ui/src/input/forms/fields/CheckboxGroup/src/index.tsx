@@ -40,7 +40,7 @@ export default function CheckboxGroup<FormSchema, DataSchema extends string[]>(
       >
         {props.options.map((option) => {
           const fieldName = `${String(props.name)}_${option.value}`
-          const isChecked = field.value.includes(option.value)
+          const isChecked = field?.value?.includes(option.value)
 
           return (
             <Checkbox
