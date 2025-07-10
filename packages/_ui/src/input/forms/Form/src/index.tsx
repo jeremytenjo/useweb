@@ -11,7 +11,7 @@ export const ignoreFormValueName = 'ignoreFormValueName'
 
 export type FormProps<FormSchema> = {
   children: any
-  onSubmit: (props: {
+  onSubmit?: (props: {
     formValues: FormSchema
     formContext: UseFormReturn<FormSchema, any>
   }) => any
