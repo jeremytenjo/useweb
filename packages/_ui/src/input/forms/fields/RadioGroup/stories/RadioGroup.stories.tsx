@@ -27,8 +27,8 @@ export default {
 
 const Template = (args) => {
   const [defaultVAlue, setDefaultVAlue] = useState<string | undefined>(undefined)
-  const onSubmit = ({ values }) => {
-    console.log(values)
+  const onSubmit = ({ formValues }) => {
+    console.log(formValues)
   }
 
   useEffect(() => {
@@ -57,7 +57,7 @@ const Template = (args) => {
         <RadioGroup<{ title: string; lastName: string }> {...args} />
         <ResetForm
           resetOnChange={!!defaultVAlue}
-          values={{
+          formValues={{
             car: defaultVAlue,
           }}
         />
