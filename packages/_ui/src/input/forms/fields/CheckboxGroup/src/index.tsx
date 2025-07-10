@@ -24,8 +24,12 @@ export default function CheckboxGroup<FormSchema, DataSchema extends string[]>(
     name: props.name,
   })
 
+  console.log(`field`, field.value?.length)
+
   React.useEffect(() => {
+    console.log('CheckboxGroup field state:', field.value)
     field?.value?.forEach((optionvalue: string) => {
+      console.log(`Setting value for ${String(props.name)}_${optionvalue}`)
       field.formContext.setValue(`${String(props.name)}_${optionvalue}`, true, {
         shouldValidate: true,
       })
