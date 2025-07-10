@@ -1,7 +1,6 @@
 import React from 'react'
-import Box, { type BoxProps } from '@useweb/ui/Box'
+import Box, { BoxProps } from '@useweb/ui/Box'
 import Checkbox from '@useweb/ui/Checkbox'
-// import { useCustomField } from '../../CustomField/src'
 import CustomField, { CustomFieldProps } from '@useweb/ui/CustomField'
 import { useCustomField } from '@useweb/ui/CustomField'
 
@@ -14,7 +13,6 @@ export type CheckboxGroupProps<FormSchema, DataSchema extends string[]> = {
   onChange?: (props: { value: DataSchema }) => void
   header?: CustomFieldProps<FormSchema, any>['header']
   sx?: BoxProps['sx']
-  innerSx?: BoxProps['sx']
 }
 
 export default function CheckboxGroup<FormSchema, DataSchema extends string[]>(
@@ -23,18 +21,6 @@ export default function CheckboxGroup<FormSchema, DataSchema extends string[]>(
   const field = useCustomField<any, any>({
     name: props.name,
   })
-
-  console.log(`field`, field.value?.length)
-
-  React.useEffect(() => {
-    console.log('CheckboxGroup field state:', field.value)
-    field?.value?.forEach((optionvalue: string) => {
-      console.log(`Setting value for ${String(props.name)}_${optionvalue}`)
-      field.formContext.setValue(`${String(props.name)}_${optionvalue}`, true, {
-        shouldValidate: true,
-      })
-    })
-  }, [field.value?.length])
 
   return (
     <CustomField<FormSchema, any>
@@ -45,20 +31,17 @@ export default function CheckboxGroup<FormSchema, DataSchema extends string[]>(
         ...props.sx,
       }}
     >
-      <Box
-        data-id='CheckboxGroupCheckboxes'
-        sx={{
-          ...props.innerSx,
-        }}
-      >
+      <Box data-id='CheckboxGroupCheckboxes' sx={{}}>
         {props.options.map((option) => {
           const fieldName = `${String(props.name)}_${option.value}`
+          const isChecked = field.value.includes(option.value)
 
           return (
             <Checkbox
               key={option.value.toString()}
               name={fieldName}
               label={option.label}
+              controlledValue={isChecked}
               onChange={(e) => {
                 const currentValues = Array.isArray(field.value) ? field.value : []
                 let newValues = currentValues

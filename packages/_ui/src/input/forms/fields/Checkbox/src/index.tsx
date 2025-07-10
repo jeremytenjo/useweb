@@ -104,6 +104,8 @@ export default function Checkbox<FormSchema>(defaultProps: CheckboxProps<FormSch
     if (props.controlledValue !== undefined) {
       setValue(name, props.controlledValue, {
         shouldValidate: true,
+        shouldDirty: true,
+        shouldTouch: true,
       })
     }
   }, [props.controlledValue, name, setValue])
