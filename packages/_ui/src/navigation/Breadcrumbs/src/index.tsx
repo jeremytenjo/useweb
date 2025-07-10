@@ -56,7 +56,6 @@ export default function Breadcrumbs(defaultProps: BreadcrumbsProps) {
                 sx={{
                   ...(isLastItem && {
                     pointerEvents: 'none',
-                    fontWeight: 'bold',
                   }),
                 }}
               >
@@ -66,6 +65,11 @@ export default function Breadcrumbs(defaultProps: BreadcrumbsProps) {
                     textDecoration: 'none',
                     fontSize: '14px',
                     transform: 'translateY(-1px)',
+
+                    ...(isLastItem && {
+                      fontWeight: 'bold',
+                    }),
+
                     '&:hover': {
                       textDecoration: 'underline',
                     },
