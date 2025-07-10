@@ -28,7 +28,9 @@ export type CheckboxProps<FormSchema> = {
     horizontal?: boolean;
     preventLabelClick?: boolean;
     disableCheckIconHoverEffect?: boolean;
-    controlledValue?: boolean | undefined;
+    enableControlledValue?: {
+        value: boolean;
+    };
 };
 /**
  * @example

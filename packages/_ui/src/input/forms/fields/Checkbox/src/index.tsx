@@ -33,7 +33,9 @@ export type CheckboxProps<FormSchema> = {
   horizontal?: boolean
   preventLabelClick?: boolean
   disableCheckIconHoverEffect?: boolean
-  controlledValue?: boolean | undefined
+  enableControlledValue?: {
+    value: boolean
+  }
 }
 
 /**
@@ -101,14 +103,16 @@ export default function Checkbox<FormSchema>(defaultProps: CheckboxProps<FormSch
   }
 
   useEffect(() => {
-    if (props.controlledValue !== value) {
-      setValue(name, props.controlledValue, {
-        shouldValidate: true,
-        shouldDirty: true,
-        shouldTouch: true,
-      })
+    if (props.enableControlledValue) {
+      if (props.enableControlledValue.value !== value) {
+        setValue(name, props.enableControlledValue.value, {
+          shouldValidate: true,
+          shouldDirty: true,
+          shouldTouch: true,
+        })
+      }
     }
-  }, [props.controlledValue, value])
+  }, [props.enableControlledValue.value, value])
 
   return (
     <Box
