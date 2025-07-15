@@ -75,6 +75,7 @@ export default function Carousel(defaultProps: CarouselProps) {
           ...themeStyleOverrides?.['& [data-id="Carousel_Wrapper"]'],
         },
 
+        background: 'transparent',
         ...(props.enableCornerShadow && {
           '& .Carousel__NavigationButton': {
             background: `linear-gradient(90deg, rgba(3, 3, 3, 0.00) 0%, #fff 100%)`,
