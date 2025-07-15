@@ -17,6 +17,7 @@ export type CarouselProps = {
   slideVariant?: 'fullWidth' | 'centered'
   maxWidth?: BoxProps['maxWidth']
   enableCornerShadow?: boolean
+  reduceNavButtonDistance?: number
 }
 
 /**
@@ -119,6 +120,9 @@ export default function Carousel(defaultProps: CarouselProps) {
                 transform: 'rotate(180deg)',
                 left: '-6px',
                 right: 'auto',
+                ...(props.reduceNavButtonDistance && {
+                  left: `calc(-6px + ${props.reduceNavButtonDistance}px)`,
+                }),
 
                 ...props.navButtonsSx,
 
@@ -139,6 +143,11 @@ export default function Carousel(defaultProps: CarouselProps) {
                 '& .Carousel__NavigationButtonIcon': {
                   transform: 'rotate(180deg)',
                 },
+
+                ...(props.reduceNavButtonDistance && {
+                  right: `calc(0px + ${props.reduceNavButtonDistance}px)`,
+                  left: 'auto',
+                }),
               }}
             />
           </>

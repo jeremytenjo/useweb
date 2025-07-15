@@ -128,3 +128,14 @@ export const EnableCornerShadow = {
   ...Default,
   args: EnableCornerShadowArgs,
 }
+
+// Reduce Nav Button Distance
+const ReduceNavButtonDistanceArgs: CarouselProps = {
+  ...defaultArgs,
+  reduceNavButtonDistance: 30,
+}
+
+export const ReduceNavButtonDistance = {
+  ...Default,
+  args: ReduceNavButtonDistanceArgs,
+}

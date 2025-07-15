@@ -12,6 +12,7 @@ export type CarouselProps = {
     slideVariant?: 'fullWidth' | 'centered';
     maxWidth?: BoxProps['maxWidth'];
     enableCornerShadow?: boolean;
+    reduceNavButtonDistance?: number;
 };
 /**
  * A carousel component that uses the Embla Carousel library.
