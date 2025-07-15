@@ -3,12 +3,13 @@ import type { BoxProps } from '@useweb/ui/Box';
 import type { EmblaOptionsType, EmblaPluginType } from 'embla-carousel';
 export type CarouselProps = {
     slides: any[];
-    gap?: BoxProps['gap'];
-    slideSize?: BoxProps['width'];
-    options?: EmblaOptionsType;
+    gap?: Omit<BoxProps['gap'], 'number'>;
+    slideWidth?: Omit<BoxProps['width'], 'number'>;
+    emblaOptions?: EmblaOptionsType;
     plugins?: EmblaPluginType[];
     sx?: BoxProps['sx'];
     hideNavButtons?: boolean;
+    slideVariant?: 'fullWidth' | 'centered';
 };
 /**
  * A carousel component that uses the Embla Carousel library.

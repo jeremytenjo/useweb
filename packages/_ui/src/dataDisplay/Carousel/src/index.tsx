@@ -7,12 +7,13 @@ import type { EmblaOptionsType, EmblaPluginType } from 'embla-carousel'
 
 export type CarouselProps = {
   slides: any[]
-  gap?: BoxProps['gap']
-  slideSize?: BoxProps['width']
-  options?: EmblaOptionsType
+  gap?: Omit<BoxProps['gap'], 'number'>
+  slideWidth?: Omit<BoxProps['width'], 'number'>
+  emblaOptions?: EmblaOptionsType
   plugins?: EmblaPluginType[]
   sx?: BoxProps['sx']
   hideNavButtons?: boolean
+  slideVariant?: 'fullWidth' | 'centered'
 }
 
 /**
@@ -20,7 +21,20 @@ export type CarouselProps = {
  * @see [Docs](https://www.embla-carousel.com/api/options/)
  */
 export default function Carousel(props: CarouselProps) {
-  const [emblaRef, emblaApi] = useEmblaCarousel(props.options, props.plugins)
+  const gap = props.gap || '16px'
+  const slideWidth =
+    props.slideVariant === 'centered'
+      ? 'auto'
+      : props.slideVariant === 'fullWidth'
+      ? '100%'
+      : props.slideWidth || 'auto'
+  const [emblaRef, emblaApi] = useEmblaCarousel(
+    {
+      align: props.slideVariant === 'centered' ? 'center' : 'start',
+      ...props.emblaOptions,
+    },
+    props.plugins,
+  )
 
   const scrollPrev = React.useCallback(() => {
     if (emblaApi) emblaApi.scrollPrev()
@@ -42,9 +56,9 @@ export default function Carousel(props: CarouselProps) {
 
         '& [data-id="Carousel_Container"]': {
           '& > *': {
-            flex: `0 0 ${props.slideSize || 'auto'}`,
+            flex: `0 0 ${slideWidth}`,
             maxWidth: '100%',
-            mr: props.gap || 2,
+            mr: gap,
           },
         },
       }}
@@ -54,14 +68,13 @@ export default function Carousel(props: CarouselProps) {
         ref={emblaRef}
         style={{
           overflow: 'hidden',
-          maxWidth: '900px',
         }}
       >
         <Box
           data-id='Carousel_Container'
           sx={{
             display: 'flex',
-            position: 'relative',
+            touchAction: 'pan-y pinch-zoom',
           }}
         >
           {props.slides}

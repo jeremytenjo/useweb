@@ -14,7 +14,7 @@ const defaultArgs: CarouselProps = {
     <img key={Math.random()} src='https://placehold.co/157' alt='placeholder' />,
     <img key={Math.random()} src='https://placehold.co/158' alt='placeholder' />,
   ],
-  options: {
+  emblaOptions: {
     loop: true,
   },
 }
@@ -27,7 +27,7 @@ export default {
 const Template = (args: CarouselProps) => {
   return (
     <>
-      <Carousel {...args}>asdf</Carousel>
+      <Carousel {...args} />
     </>
   )
 }
@@ -38,11 +38,24 @@ export const Default = {
   },
 }
 
-// const variantArgs: CarouselProps = {
-//  name: 'World',
-// }
+// CenterSlide
+const CenterSlideArgs: CarouselProps = {
+  ...defaultArgs,
+  slideVariant: 'centered',
+}
 
-// export const Variant = {
-//  ...Default,
-//  args: variantArgs
-// }
+export const CenterSlide = {
+  ...Default,
+  args: CenterSlideArgs,
+}
+
+// FullWidthSlide
+const FullWidthSlideArgs: CarouselProps = {
+  ...defaultArgs,
+  slideVariant: 'fullWidth',
+}
+
+export const FullWidthSlide = {
+  ...Default,
+  args: FullWidthSlideArgs,
+}
