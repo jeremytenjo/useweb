@@ -10,9 +10,11 @@ export type CarouselProps = {
     navButtonsSx?: BoxProps['sx'];
     hideNavButtons?: boolean;
     slideVariant?: 'fullWidth' | 'centered';
+    maxWidth?: BoxProps['maxWidth'];
+    enableCornerShadow?: boolean;
 };
 /**
  * A carousel component that uses the Embla Carousel library.
  * @see [Docs](https://www.embla-carousel.com/api/options/)
  */
-export default function Carousel(props: CarouselProps): JSX.Element;
+export default function Carousel(defaultProps: CarouselProps): JSX.Element;

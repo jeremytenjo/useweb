@@ -106,3 +106,25 @@ export const FullWidthSlide = {
   ...Default,
   args: FullWidthSlideArgs,
 }
+
+// MaxWidth
+const MaxWidthArgs: CarouselProps = {
+  ...defaultArgs,
+  maxWidth: '600px',
+}
+
+export const MaxWidth = {
+  ...Default,
+  args: MaxWidthArgs,
+}
+
+// Enadle Corner Shadow
+const EnableCornerShadowArgs: CarouselProps = {
+  ...defaultArgs,
+  enableCornerShadow: true,
+}
+
+export const EnableCornerShadow = {
+  ...Default,
+  args: EnableCornerShadowArgs,
+}

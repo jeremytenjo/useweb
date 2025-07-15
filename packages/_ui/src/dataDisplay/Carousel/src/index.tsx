@@ -4,6 +4,7 @@ import Box from '@useweb/ui/Box'
 import useEmblaCarousel from 'embla-carousel-react'
 import SvgIcon from '@mui/material/SvgIcon'
 import type { EmblaOptionsType, EmblaPluginType } from 'embla-carousel'
+import { useComponentUiTheme } from '@useweb/ui-theme'
 
 export type CarouselProps = {
   slides: any[]
@@ -14,20 +15,29 @@ export type CarouselProps = {
   navButtonsSx?: BoxProps['sx']
   hideNavButtons?: boolean
   slideVariant?: 'fullWidth' | 'centered'
+  maxWidth?: BoxProps['maxWidth']
+  enableCornerShadow?: boolean
 }
 
 /**
  * A carousel component that uses the Embla Carousel library.
  * @see [Docs](https://www.embla-carousel.com/api/options/)
  */
-export default function Carousel(props: CarouselProps) {
+export default function Carousel(defaultProps: CarouselProps) {
+  const { props, themeStyleOverrides } = useComponentUiTheme<CarouselProps>({
+    defaultProps,
+    componentName: 'Carousel',
+  })
+
   const gap = props.gap || '16px'
+  const maxWidth = props.maxWidth || '100%'
   const slideWidth =
     props.slideVariant === 'centered'
       ? 'auto'
       : props.slideVariant === 'fullWidth'
       ? '100%'
       : 'auto'
+
   const [emblaRef, emblaApi] = useEmblaCarousel(
     {
       loop: true,
@@ -52,11 +62,25 @@ export default function Carousel(props: CarouselProps) {
         position: 'relative',
         overflow: 'hidden',
         width: ['100%', 'auto'],
+        ...themeStyleOverrides,
 
         // useweb Image component
         '& [data-id="Image"]': {
           display: 'grid',
         },
+
+        maxWidth,
+        "& [data-id='Carousel_Wrapper']": {
+          maxWidth,
+          ...themeStyleOverrides?.['& [data-id="Carousel_Wrapper"]'],
+        },
+
+        ...(props.enableCornerShadow && {
+          '& .Carousel__NavigationButton': {
+            background: `linear-gradient(90deg, rgba(3, 3, 3, 0.00) 0%, #fff 100%)`,
+            ...themeStyleOverrides?.['& [data-id="Carousel__NavigationButton"]'],
+          },
+        }),
 
         ...props.sx,
       }}
@@ -98,6 +122,7 @@ export default function Carousel(props: CarouselProps) {
                 '& .Carousel__NavigationButtonIcon': {
                   right: 'auto',
                   left: 0,
+                  transform: 'rotate(180deg)',
                 },
               }}
             />
@@ -107,6 +132,10 @@ export default function Carousel(props: CarouselProps) {
               onClick={scrollNext}
               sx={{
                 ...props.navButtonsSx,
+
+                '& .Carousel__NavigationButtonIcon': {
+                  transform: 'rotate(180deg)',
+                },
               }}
             />
           </>
@@ -139,10 +168,10 @@ const NavigationButton = (props: {
       <SvgIcon
         className='Carousel__NavigationButtonIcon'
         xmlns='http://www.w3.org/2000/svg'
-        width='42'
+        width='41'
         height='42'
         fill='none'
-        viewBox='0 0 42 42'
+        viewBox='0 0 41 42'
         sx={{
           width: '26px',
           height: 'auto',
@@ -154,10 +183,20 @@ const NavigationButton = (props: {
           m: 'auto',
         }}
       >
-        <rect width='42' height='42' fill='#BBB' rx='21' />
+        <rect
+          width='41'
+          height='41'
+          y='41.656'
+          fill='#292C33'
+          rx='20.5'
+          transform='rotate(-90 0 41.656)'
+        />
         <path
-          fill='#000'
-          d='M15.953 8.014 13 11.134l9.957 10.402L13 31.866 15.953 35l10.026-10.401L29 21.536 25.979 18.4 15.953 8v.014Z'
+          stroke='#fff'
+          strokeLinecap='round'
+          strokeLinejoin='round'
+          strokeWidth='2.257'
+          d='m23.607 14.943-6.212 6.212 6.212 6.212'
         />
       </SvgIcon>
     </Box>
