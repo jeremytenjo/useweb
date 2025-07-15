@@ -8,7 +8,6 @@ import type { EmblaOptionsType, EmblaPluginType } from 'embla-carousel'
 export type CarouselProps = {
   slides: any[]
   gap?: Omit<BoxProps['gap'], 'number'>
-  slideWidth?: Omit<BoxProps['width'], 'number'>
   emblaOptions?: EmblaOptionsType
   plugins?: EmblaPluginType[]
   sx?: BoxProps['sx']
@@ -27,9 +26,10 @@ export default function Carousel(props: CarouselProps) {
       ? 'auto'
       : props.slideVariant === 'fullWidth'
       ? '100%'
-      : props.slideWidth || 'auto'
+      : 'auto'
   const [emblaRef, emblaApi] = useEmblaCarousel(
     {
+      loop: true,
       align: props.slideVariant === 'centered' ? 'center' : 'start',
       ...props.emblaOptions,
     },
@@ -52,15 +52,12 @@ export default function Carousel(props: CarouselProps) {
         overflow: 'hidden',
         width: ['100%', 'auto'],
 
-        ...props.sx,
-
-        '& [data-id="Carousel_Container"]': {
-          '& > *': {
-            flex: `0 0 ${slideWidth}`,
-            maxWidth: '100%',
-            mr: gap,
-          },
+        // useweb Image component
+        '& [data-id="Image"]': {
+          display: 'grid',
         },
+
+        ...props.sx,
       }}
     >
       <div
@@ -75,6 +72,11 @@ export default function Carousel(props: CarouselProps) {
           sx={{
             display: 'flex',
             touchAction: 'pan-y pinch-zoom',
+            '& > *': {
+              flex: `0 0 ${slideWidth}`,
+              maxWidth: '100%',
+              mr: gap,
+            },
           }}
         >
           {props.slides}

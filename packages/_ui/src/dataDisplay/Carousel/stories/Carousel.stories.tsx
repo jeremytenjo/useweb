@@ -1,22 +1,69 @@
 //https://storybook.js.org/docs/react/writing-docs/docs-page
 import React from 'react'
+import Image, { ImageProps } from '@useweb/ui/Image'
 
 import Carousel, { type CarouselProps } from '../src/index'
 
+const commomProps: Partial<ImageProps> = {
+  width: 300,
+  height: 300,
+  sx: {
+    width: '100%',
+    height: '100%',
+  },
+}
+
 const defaultArgs: CarouselProps = {
   slides: [
-    <img key={Math.random()} src='https://placehold.co/151' alt='placeholder' />,
-    <img key={Math.random()} src='https://placehold.co/152' alt='placeholder' />,
-    <img key={Math.random()} src='https://placehold.co/153' alt='placeholder' />,
-    <img key={Math.random()} src='https://placehold.co/154' alt='placeholder' />,
-    <img key={Math.random()} src='https://placehold.co/155' alt='placeholder' />,
-    <img key={Math.random()} src='https://placehold.co/156' alt='placeholder' />,
-    <img key={Math.random()} src='https://placehold.co/157' alt='placeholder' />,
-    <img key={Math.random()} src='https://placehold.co/158' alt='placeholder' />,
+    <Image
+      key={Math.random()}
+      src='https://placehold.co/151'
+      alt='placeholder'
+      {...commomProps}
+    />,
+    <Image
+      key={Math.random()}
+      src='https://placehold.co/152'
+      alt='placeholder'
+      {...commomProps}
+    />,
+    <Image
+      key={Math.random()}
+      src='https://placehold.co/153'
+      alt='placeholder'
+      {...commomProps}
+    />,
+    <Image
+      key={Math.random()}
+      src='https://placehold.co/154'
+      alt='placeholder'
+      {...commomProps}
+    />,
+    <Image
+      key={Math.random()}
+      src='https://placehold.co/155'
+      alt='placeholder'
+      {...commomProps}
+    />,
+    <Image
+      key={Math.random()}
+      src='https://placehold.co/156'
+      alt='placeholder'
+      {...commomProps}
+    />,
+    <Image
+      key={Math.random()}
+      src='https://placehold.co/157'
+      alt='placeholder'
+      {...commomProps}
+    />,
+    <Image
+      key={Math.random()}
+      src='https://placehold.co/158'
+      alt='placeholder'
+      {...commomProps}
+    />,
   ],
-  emblaOptions: {
-    loop: true,
-  },
 }
 
 export default {
