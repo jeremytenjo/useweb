@@ -14,7 +14,7 @@ export type CarouselProps = {
     enableCornerShadow?: boolean;
     reduceNavButtonDistance?: number;
     carouselThumbnails?: {
-        thumbnails?: any[];
+        thumbnails: any[];
         sx?: BoxProps['sx'];
         thumbnailSx?: BoxProps['sx'];
     };
