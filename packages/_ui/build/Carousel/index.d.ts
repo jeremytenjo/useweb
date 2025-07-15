@@ -13,6 +13,11 @@ export type CarouselProps = {
     maxWidth?: BoxProps['maxWidth'];
     enableCornerShadow?: boolean;
     reduceNavButtonDistance?: number;
+    carouselThumbnails?: {
+        thumbnails?: any[];
+        sx?: BoxProps['sx'];
+        thumbnailSx?: BoxProps['sx'];
+    };
 };
 /**
  * A carousel component that uses the Embla Carousel library.

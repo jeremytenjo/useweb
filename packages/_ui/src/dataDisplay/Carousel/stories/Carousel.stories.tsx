@@ -139,3 +139,30 @@ export const ReduceNavButtonDistance = {
   ...Default,
   args: ReduceNavButtonDistanceArgs,
 }
+
+// Carousel Thumbnails
+const CarouselThumbnailsArgs: CarouselProps = {
+  ...defaultArgs,
+  ...FullWidthSlideArgs,
+  carouselThumbnails: {
+    thumbnails: [
+      <Image
+        key={Math.random()}
+        src='https://placehold.co/151'
+        alt='thumbnail 1'
+        {...commomProps}
+      />,
+      <Image
+        key={Math.random()}
+        src='https://placehold.co/152'
+        alt='thumbnail 2'
+        {...commomProps}
+      />,
+    ],
+  },
+}
+
+export const CarouselThumbnails = {
+  ...Default,
+  args: CarouselThumbnailsArgs,
+}

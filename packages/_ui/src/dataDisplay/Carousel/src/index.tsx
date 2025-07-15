@@ -21,6 +21,7 @@ export type CarouselProps = {
   carouselThumbnails?: {
     thumbnails?: any[]
     sx?: BoxProps['sx']
+    thumbnailSx?: BoxProps['sx']
   }
 }
 
@@ -59,6 +60,13 @@ export default function Carousel(defaultProps: CarouselProps) {
   const scrollNext = React.useCallback(() => {
     if (emblaApi) emblaApi.scrollNext()
   }, [emblaApi])
+
+  const scrollTo = React.useCallback(
+    (p: { scrollTo: number }) => {
+      if (emblaApi) emblaApi.scrollTo(p.scrollTo)
+    },
+    [emblaApi],
+  )
 
   return (
     <>
@@ -163,7 +171,6 @@ export default function Carousel(defaultProps: CarouselProps) {
       {Boolean(props?.carouselThumbnails?.thumbnails) && (
         <Box
           data-id='CarouselThumbnails'
-          onClick={() => {}}
           sx={{
             mt: 2,
             display: 'flex',
@@ -171,11 +178,21 @@ export default function Carousel(defaultProps: CarouselProps) {
             overflowX: 'auto',
             width: '100%',
             overflowY: 'hidden',
-            cursor: 'pointer',
-            ...props.carouselThumbnails.sx,
+            ...props.carouselThumbnails?.sx,
           }}
         >
-          {props?.carouselThumbnails?.thumbnails}
+          {props?.carouselThumbnails?.thumbnails?.map((thumbnail, index) => (
+            <Box
+              key={index}
+              onClick={() => scrollTo({ scrollTo: index })}
+              sx={{
+                cursor: 'pointer',
+                ...props.carouselThumbnails?.thumbnailSx,
+              }}
+            >
+              {thumbnail}
+            </Box>
+          ))}
         </Box>
       )}
     </>
