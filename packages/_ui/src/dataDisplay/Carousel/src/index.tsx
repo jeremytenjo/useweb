@@ -78,7 +78,7 @@ export default function Carousel(defaultProps: CarouselProps) {
         ...(props.enableCornerShadow && {
           '& .Carousel__NavigationButton': {
             background: `linear-gradient(90deg, rgba(3, 3, 3, 0.00) 0%, #fff 100%)`,
-            ...themeStyleOverrides?.['& [data-id="Carousel__NavigationButton"]'],
+            ...themeStyleOverrides?.['& .Carousel__NavigationButton'],
           },
         }),
 
@@ -192,6 +192,7 @@ const NavigationButton = (props: {
           transform='rotate(-90 0 41.656)'
         />
         <path
+          fill='none'
           stroke='#fff'
           strokeLinecap='round'
           strokeLinejoin='round'
