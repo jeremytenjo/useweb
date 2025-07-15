@@ -11,6 +11,7 @@ export type CarouselProps = {
   emblaOptions?: EmblaOptionsType
   plugins?: EmblaPluginType[]
   sx?: BoxProps['sx']
+  navButtonsSx?: BoxProps['sx']
   hideNavButtons?: boolean
   slideVariant?: 'fullWidth' | 'centered'
 }
@@ -91,6 +92,9 @@ export default function Carousel(props: CarouselProps) {
                 transform: 'rotate(180deg)',
                 left: '-6px',
                 right: 'auto',
+
+                ...props.navButtonsSx,
+
                 '& .Carousel__NavigationButtonIcon': {
                   right: 'auto',
                   left: 0,
@@ -98,7 +102,13 @@ export default function Carousel(props: CarouselProps) {
               }}
             />
 
-            <NavigationButton data-id='NextButton' onClick={scrollNext} />
+            <NavigationButton
+              data-id='NextButton'
+              onClick={scrollNext}
+              sx={{
+                ...props.navButtonsSx,
+              }}
+            />
           </>
         )}
       </div>

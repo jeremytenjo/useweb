@@ -7,6 +7,7 @@ export type CarouselProps = {
     emblaOptions?: EmblaOptionsType;
     plugins?: EmblaPluginType[];
     sx?: BoxProps['sx'];
+    navButtonsSx?: BoxProps['sx'];
     hideNavButtons?: boolean;
     slideVariant?: 'fullWidth' | 'centered';
 };
