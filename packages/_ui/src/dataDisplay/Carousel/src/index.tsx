@@ -18,6 +18,10 @@ export type CarouselProps = {
   maxWidth?: BoxProps['maxWidth']
   enableCornerShadow?: boolean
   reduceNavButtonDistance?: number
+  carouselThumbnails?: {
+    thumbnails?: any[]
+    sx?: BoxProps['sx']
+  }
 }
 
 /**
@@ -57,103 +61,124 @@ export default function Carousel(defaultProps: CarouselProps) {
   }, [emblaApi])
 
   return (
-    <Box
-      data-id='Carousel'
-      sx={{
-        position: 'relative',
-        overflow: 'hidden',
-        width: ['100%', 'auto'],
-        ...themeStyleOverrides,
-
-        // useweb Image component
-        '& [data-id="Image"]': {
-          display: 'grid',
-        },
-
-        maxWidth,
-        "& [data-id='Carousel_Wrapper']": {
-          maxWidth,
-          ...themeStyleOverrides?.['& [data-id="Carousel_Wrapper"]'],
-        },
-
-        '& .Carousel__NavigationButton': {
-          background: 'transparent',
-        },
-        ...(props.enableCornerShadow && {
-          '& .Carousel__NavigationButton': {
-            background: `linear-gradient(90deg, rgba(3, 3, 3, 0.00) 0%, #fff 100%)`,
-            ...themeStyleOverrides?.['& .Carousel__NavigationButton'],
-          },
-        }),
-
-        ...props.sx,
-      }}
-    >
-      <div
-        data-id='Carousel_Wrapper'
-        ref={emblaRef}
-        style={{
+    <>
+      <Box
+        data-id='Carousel'
+        sx={{
+          position: 'relative',
           overflow: 'hidden',
+          width: ['100%', 'auto'],
+          ...themeStyleOverrides,
+
+          // useweb Image component
+          '& [data-id="Image"]': {
+            display: 'grid',
+          },
+
+          maxWidth,
+          "& [data-id='Carousel_Wrapper']": {
+            maxWidth,
+            ...themeStyleOverrides?.['& [data-id="Carousel_Wrapper"]'],
+          },
+
+          '& .Carousel__NavigationButton': {
+            background: 'transparent',
+          },
+          ...(props.enableCornerShadow && {
+            '& .Carousel__NavigationButton': {
+              background: `linear-gradient(90deg, rgba(3, 3, 3, 0.00) 0%, #fff 100%)`,
+              ...themeStyleOverrides?.['& .Carousel__NavigationButton'],
+            },
+          }),
+
+          ...props.sx,
         }}
       >
-        <Box
-          data-id='Carousel_Container'
-          sx={{
-            display: 'flex',
-            touchAction: 'pan-y pinch-zoom',
-            '& > *': {
-              flex: `0 0 ${slideWidth}`,
-              maxWidth: '100%',
-              mr: gap,
-            },
+        <div
+          data-id='Carousel_Wrapper'
+          ref={emblaRef}
+          style={{
+            overflow: 'hidden',
           }}
         >
-          {props.slides}
-        </Box>
+          <Box
+            data-id='Carousel_Container'
+            sx={{
+              display: 'flex',
+              touchAction: 'pan-y pinch-zoom',
+              '& > *': {
+                flex: `0 0 ${slideWidth}`,
+                maxWidth: '100%',
+                mr: gap,
+              },
+            }}
+          >
+            {props.slides}
+          </Box>
 
-        {!props.hideNavButtons && props?.slides?.length > 1 && (
-          <>
-            <NavigationButton
-              data-id='PrevButton'
-              onClick={scrollPrev}
-              sx={{
-                transform: 'rotate(180deg)',
-                left: '-6px',
-                right: 'auto',
-                ...(props.reduceNavButtonDistance && {
-                  left: `calc(-6px + ${props.reduceNavButtonDistance}px)`,
-                }),
-
-                ...props.navButtonsSx,
-
-                '& .Carousel__NavigationButtonIcon': {
+          {!props.hideNavButtons && props?.slides?.length > 1 && (
+            <>
+              <NavigationButton
+                data-id='PrevButton'
+                onClick={scrollPrev}
+                sx={{
+                  transform: 'rotate(180deg)',
+                  left: '-6px',
                   right: 'auto',
-                  left: 0,
-                  transform: 'rotate(180deg)',
-                },
-              }}
-            />
+                  ...(props.reduceNavButtonDistance && {
+                    left: `calc(-6px + ${props.reduceNavButtonDistance}px)`,
+                  }),
 
-            <NavigationButton
-              data-id='NextButton'
-              onClick={scrollNext}
-              sx={{
-                ...props.navButtonsSx,
+                  ...props.navButtonsSx,
 
-                '& .Carousel__NavigationButtonIcon': {
-                  transform: 'rotate(180deg)',
-                },
+                  '& .Carousel__NavigationButtonIcon': {
+                    right: 'auto',
+                    left: 0,
+                    transform: 'rotate(180deg)',
+                  },
+                }}
+              />
 
-                ...(props.reduceNavButtonDistance && {
-                  right: `calc(0px + ${props.reduceNavButtonDistance}px)`,
-                  left: 'auto',
-                }),
-              }}
-            />
-          </>
-        )}
-      </div>
-    </Box>
+              <NavigationButton
+                data-id='NextButton'
+                onClick={scrollNext}
+                sx={{
+                  ...props.navButtonsSx,
+
+                  '& .Carousel__NavigationButtonIcon': {
+                    transform: 'rotate(180deg)',
+                  },
+
+                  ...(props.reduceNavButtonDistance && {
+                    right: `calc(0px + ${props.reduceNavButtonDistance}px)`,
+                    left: 'auto',
+                  }),
+                }}
+              />
+            </>
+          )}
+        </div>
+      </Box>
+
+      {Boolean(props?.carouselThumbnails?.thumbnails) && (
+        <Box
+          data-id='CarouselThumbnails'
+          onClick={() => {}}
+          sx={{
+            mt: 2,
+            display: 'flex',
+            gap: 2,
+            overflowX: 'auto',
+            width: '100%',
+            overflowY: 'hidden',
+            cursor: 'pointer',
+            ...props.carouselThumbnails.sx,
+          }}
+        >
+          {props?.carouselThumbnails?.thumbnails}
+        </Box>
+      )}
+    </>
   )
 }
 
