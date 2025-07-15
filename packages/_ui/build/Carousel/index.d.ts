@@ -13,7 +13,7 @@ export type CarouselProps = {
     maxWidth?: BoxProps['maxWidth'];
     enableCornerShadow?: boolean;
     reduceNavButtonDistance?: number;
-    carouselThumbnails?: {
+    thumbnails?: {
         thumbnails: any[];
         sx?: BoxProps['sx'];
         thumbnailSx?: BoxProps['sx'];

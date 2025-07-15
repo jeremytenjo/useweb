@@ -18,7 +18,7 @@ export type CarouselProps = {
   maxWidth?: BoxProps['maxWidth']
   enableCornerShadow?: boolean
   reduceNavButtonDistance?: number
-  carouselThumbnails?: {
+  thumbnails?: {
     thumbnails: any[]
     sx?: BoxProps['sx']
     thumbnailSx?: BoxProps['sx']
@@ -168,7 +168,7 @@ export default function Carousel(defaultProps: CarouselProps) {
         </div>
       </Box>
 
-      {Boolean(props?.carouselThumbnails?.thumbnails) && (
+      {Boolean(props?.thumbnails?.thumbnails) && (
         <Box
           data-id='CarouselThumbnails'
           sx={{
@@ -178,16 +178,16 @@ export default function Carousel(defaultProps: CarouselProps) {
             overflowX: 'auto',
             width: '100%',
             overflowY: 'hidden',
-            ...props.carouselThumbnails?.sx,
+            ...props.thumbnails?.sx,
           }}
         >
-          {props?.carouselThumbnails?.thumbnails?.map((thumbnail, index) => (
+          {props?.thumbnails?.thumbnails?.map((thumbnail, index) => (
             <Box
               key={index}
               onClick={() => scrollTo({ scrollTo: index })}
               sx={{
                 cursor: 'pointer',
-                ...props.carouselThumbnails?.thumbnailSx,
+                ...props.thumbnails?.thumbnailSx,
               }}
             >
               {thumbnail}

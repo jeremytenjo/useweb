@@ -144,7 +144,7 @@ export const ReduceNavButtonDistance = {
 const CarouselThumbnailsArgs: CarouselProps = {
   ...defaultArgs,
   ...FullWidthSlideArgs,
-  carouselThumbnails: {
+  thumbnails: {
     thumbnails: [
       <Image
         key={Math.random()}
