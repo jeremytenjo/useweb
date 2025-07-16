@@ -11,7 +11,7 @@ export type CarouselProps = {
     hideNavButtons?: boolean;
     slideVariant?: 'fullWidth' | 'centered';
     maxWidth?: BoxProps['maxWidth'];
-    enableCornerShadow?: boolean;
+    enableCornerShadows?: boolean;
     reduceNavButtonDistance?: number;
     thumbnails?: {
         thumbnails: any[];

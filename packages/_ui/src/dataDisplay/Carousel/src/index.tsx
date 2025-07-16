@@ -16,7 +16,7 @@ export type CarouselProps = {
   hideNavButtons?: boolean
   slideVariant?: 'fullWidth' | 'centered'
   maxWidth?: BoxProps['maxWidth']
-  enableCornerShadow?: boolean
+  enableCornerShadows?: boolean
   reduceNavButtonDistance?: number
   thumbnails?: {
     thumbnails: any[]
@@ -34,7 +34,7 @@ export default function Carousel(defaultProps: CarouselProps) {
     defaultProps,
     componentName: 'Carousel',
   })
-
+  const reduceNavButtonDistance = props.reduceNavButtonDistance || 20
   const gap = props.gap || '16px'
   const maxWidth = props.maxWidth || '100%'
   const slideWidth =
@@ -89,16 +89,6 @@ export default function Carousel(defaultProps: CarouselProps) {
             ...themeStyleOverrides?.['& [data-id="Carousel_Wrapper"]'],
           },
 
-          '& .Carousel__NavigationButton': {
-            background: 'transparent',
-          },
-          ...(props.enableCornerShadow && {
-            '& .Carousel__NavigationButton': {
-              background: `linear-gradient(90deg, rgba(3, 3, 3, 0.00) 0%, #fff 100%)`,
-              ...themeStyleOverrides?.['& .Carousel__NavigationButton'],
-            },
-          }),
-
           ...props.sx,
         }}
       >
@@ -124,6 +114,38 @@ export default function Carousel(defaultProps: CarouselProps) {
             {props.slides}
           </Box>
 
+          {Boolean(props.enableCornerShadows) && (
+            <>
+              <Box
+                data-id='Carouse_CornerShadow'
+                sx={{
+                  position: 'absolute',
+                  top: 0,
+                  left: 0,
+                  width: '32px',
+                  height: '100%',
+                  pointerEvents: 'none',
+                  background: `linear-gradient(90deg, rgba(3, 3, 3, 0.00) 0%, #fff 100%)`,
+                  transform: 'rotate(180deg)',
+                  zIndex: 0,
+                }}
+              />
+              <Box
+                data-id='Carouse_CornerShadow'
+                sx={{
+                  position: 'absolute',
+                  top: 0,
+                  right: 0,
+                  width: '32px',
+                  height: '100%',
+                  pointerEvents: 'none',
+                  background: `linear-gradient(90deg, rgba(3, 3, 3, 0.00) 0%, #fff 100%)`,
+                  zIndex: 0,
+                }}
+              />
+            </>
+          )}
+
           {!props.hideNavButtons && props?.slides?.length > 1 && (
             <>
               <NavigationButton
@@ -133,8 +155,8 @@ export default function Carousel(defaultProps: CarouselProps) {
                   transform: 'rotate(180deg)',
                   left: '-6px',
                   right: 'auto',
-                  ...(props.reduceNavButtonDistance && {
-                    left: `calc(-6px + ${props.reduceNavButtonDistance}px)`,
+                  ...(reduceNavButtonDistance && {
+                    left: `calc(-6px + ${reduceNavButtonDistance}px)`,
                   }),
 
                   ...props.navButtonsSx,
@@ -157,8 +179,8 @@ export default function Carousel(defaultProps: CarouselProps) {
                     transform: 'rotate(180deg)',
                   },
 
-                  ...(props.reduceNavButtonDistance && {
-                    right: `calc(0px + ${props.reduceNavButtonDistance}px)`,
+                  ...(reduceNavButtonDistance && {
+                    right: `calc(0px + ${reduceNavButtonDistance}px)`,
                     left: 'auto',
                   }),
                 }}

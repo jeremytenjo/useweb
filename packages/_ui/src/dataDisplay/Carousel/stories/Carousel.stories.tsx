@@ -121,7 +121,7 @@ export const MaxWidth = {
 // Enadle Corner Shadow
 const EnableCornerShadowArgs: CarouselProps = {
   ...defaultArgs,
-  enableCornerShadow: true,
+  enableCornerShadows: true,
 }
 
 export const EnableCornerShadow = {
