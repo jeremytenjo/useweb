@@ -1,56 +1,95 @@
-# Javascript and Typescript - Functions that do not return React components
+# Copilot Instructions for Social Seed
 
-- Always use objects as a functions arguments named props
-- Format the Props type as `${functionName}Props`, make sure the name is pascal case
-- Always export the props type
-- Do not spread the props object in the function
-- Always return an object with a key named based on the returned data
-- use the {}[] format for array types
-- always put only one variable in an if statement
-- Use the function arguments/properties directly instead of assigning them to new local variables
-- throw new Error should always include a cause object that includes a publicErrorMessage property and other relevant information
-- When creating function files, always add them in a folder named after the function name
-- Handle return values in variable declarations, not in the return statement
-- Example:
+## Core Commands
 
-  ```typescript
-  // ✅ Good
-  const data = response.data || []
-  const totalSize = count || 0
-  return { data, totalSize }
+- **Development:**
+  - `npm run dev` — Main app/dev server (requires Node v20.18.2)
+  - `npm run dev:signedIn`, `npm run dev:dataSource-prod`, `npm run dev:onlyApp`, `npm run dev:for-testing` — Variants for different data sources and auth
+  - `npm run dev:nextjs` — Next.js dev server
+- **Build & Serve:**
+  - `npm run build` — Build app
+  - `npm run serve` — Serve built app
+  - `npm run build-and-serve` — Build then serve
+- **Lint & Format:**
+  - `npm run tests:lint` — Lint (ESLint)
+  - `npm run prettify` — Prettier formatting
+- **Type Checking:**
+  - `npm run tests:ts-types` — TypeScript check
+- **Testing:**
+  - `npm run tests:vitest:dev` — Unit tests (Vitest, watch)
+  - `npm run tests:vitest:ci` — Unit tests (CI)
+  - `npm run tests:playwright:dev` — Playwright (E2E, watch)
+  - `npm run tests:playwright:single:test` — Single Playwright test
+  - `npm run tests:all` — All checks (type, lint, unit, build)
+- **Storybook:**
+  - `npm run storybook:dev` — Storybook dev
+  - `npm run storybook:test:run` — Storybook tests
+- **Supabase:**
+  - `npm run supabase:start|stop|status` — Local Supabase
+  - `npm run supabase:database:reset` — Reset DB
+  - `npm run supabase:database:generateDevDatabase` — Seed dev DB
+- **Firebase Functions:**
+  - `npm run functions:dev|build|deploy` — Firebase functions
+- **CMS/Prismic:**
+  - `npm run prismic:slicemachine:dev` — Slice Machine
+  - `npm run prismic:login|update` — Prismic CLI
+- **Helpers:**
+  - `npm run helpers:*` — Asset, icon, dependency, folder, and image utilities
 
-  // ❌ Bad
-  return {
-    data: data || [],
-    totalSize: count || 0,
-  }
-  ```
+## High-Level Architecture
 
-- Use the following structure when creating a function
+- **Monorepo** with main app, Firebase functions, Roblox plugin, and devtools
+- **Frontend:** Next.js, React, @useweb/ui, Storybook
+- **Backend/Serverless:** Firebase Functions, Supabase (Postgres)
+- **CMS:** Prismic (Slice Machine)
+- **Testing:** Vitest (unit), Playwright (E2E), Storybook
+- **External APIs:** Roblox, Stripe, Discord, Notion, Google, Posthog
+- **Helpers/Devtools:** Scripts for build, prepare, asset generation, etc.
+- **Roblox Plugin:** Separate package with TypeScript, Argon, roblox-ts
 
-```
-import assert from '@useweb/assert'
+## Repo-Specific Style Rules
 
-export type ${propsName} = {name: string}
+- **General:**
+  - Use TypeScript everywhere
+  - Use `type` imports for types
+  - Prefer named exports for types, default for functions/components
+  - Use `@useweb/assert` for runtime prop validation
+  - Use `cross-fetch` for HTTP requests (not `fetch`)
+  - Use `.eq('field' satisfies keyof Schema, value satisfies Schema['field'])` for Supabase queries
+  - Always use objects as function arguments named `props`
+  - Use maps/forEach, not for-loops
+  - Only one variable in if statements
+  - Return values in variable declarations, not directly in return
+  - Throw errors with a `cause` object including `publicErrorMessage`
+  - Place function files in folders named after the function
+- **React Components:**
+  - Style with inline `sx` prop, use CSS grid
+  - Use `@useweb/ui` components for UI (Text, Box, Button, Image, Link)
+  - Add `data-id` prop to root element (component name)
+  - Use `src/lib/components/dataDisplay/charts/types/LineChart/LineChart.tsx` for line charts
+- **Formatting:**
+  - Prettier and ESLint enforced
+  - Use `{}`[] for array types
+  - Props type: `${FunctionName}Props` (PascalCase)
+  - Export all props types
 
-    export default async function ${camelCase}(props: ${propsName}) {
-      assert<${propsName},>({ props, requiredProps: ['name'] })
+## Roblox Plugin
 
-      const name = props.name
+- Build: `npm run roblox:plugin:build`
+- Dev: `npm run roblox:plugin:dev`
+- Studio: `npm run roblox:plugin:studio:open`
 
-      return { name }
-    }
+## Node/Tooling
 
-    export type ${returnName} = ReturnType<typeof ${camelCase}>
-```
+- Node v20.18.2 required (see README)
+- Use `nvm alias default v20.18.2` if using nvm
 
-- use crossfetch instead of fetch, eg 'import crossfetch from 'cross-fetch'
+## References
 
-# React components
+- See `.github/instructions/javascript.instructions.md` for detailed JS/TS and React rules
+- See package.json scripts for more commands
+- See README.md for quickstart
 
-- prefer css grid over flexbox
-- use src/lib/components/dataDisplay/charts/types/LineChart/LineChart.tsx for line charts
+## Stubs
 
-# Supabase
-
-- .eq in a Supabase query must always include a satisfies type check for the data
+- use placehold.co for placeholder images
