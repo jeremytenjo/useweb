@@ -19,6 +19,7 @@ export type DialogProps = {
   ctasSx?: MuiDialogProps['sx']
   ctas?: any
   ctasPrefix?: any
+  forceTwoColumCtasOnMobile?: boolean
   addWrapper?: boolean
   hideXIcon?: boolean
   resetStyles?: boolean
@@ -81,7 +82,11 @@ export default function Dialog(props: DialogProps) {
         </Box>
 
         {props.ctas && (
-          <DialogCTAs sx={props.ctasSx} ctasPrefix={props.ctasPrefix}>
+          <DialogCTAs
+            sx={props.ctasSx}
+            ctasPrefix={props.ctasPrefix}
+            forceTwoColumCtasOnMobile={props.forceTwoColumCtasOnMobile}
+          >
             {props.ctas}
           </DialogCTAs>
         )}
@@ -135,13 +140,26 @@ const DialogHeader = (props: {
   )
 }
 
-const DialogCTAs = ({ children, sx = {} as MuiDialogProps['sx'], ctasPrefix }) => {
+const DialogCTAs = ({
+  children,
+  sx = {} as MuiDialogProps['sx'],
+  ctasPrefix,
+  forceTwoColumCtasOnMobile,
+}) => {
   return (
     <Box
       data-id='DialogCTAS'
       sx={{
-        display: ctasPrefix ? ['grid', 'flex'] : 'flex',
-        justifyContent: ctasPrefix ? ['center', 'space-between'] : 'space-between',
+        display: forceTwoColumCtasOnMobile
+          ? 'flex'
+          : ctasPrefix
+          ? ['grid', 'flex']
+          : 'flex',
+        justifyContent: forceTwoColumCtasOnMobile
+          ? 'space-between'
+          : ctasPrefix
+          ? ['center', 'space-between']
+          : 'space-between',
         p: '12px 15px',
         backgroundColor: '#F9FAFB',
         alignItems: 'center',
@@ -151,7 +169,7 @@ const DialogCTAs = ({ children, sx = {} as MuiDialogProps['sx'], ctasPrefix }) =
       <Box
         data-id='DialogCTASPrefix'
         sx={{
-          mb: ctasPrefix ? [3, 0] : 0,
+          mb: forceTwoColumCtasOnMobile ? 0 : ctasPrefix ? [3, 0] : 0,
         }}
       >
         {ctasPrefix || null}

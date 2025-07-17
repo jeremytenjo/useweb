@@ -14,6 +14,7 @@ export type DialogProps = {
     ctasSx?: MuiDialogProps['sx'];
     ctas?: any;
     ctasPrefix?: any;
+    forceTwoColumCtasOnMobile?: boolean;
     addWrapper?: boolean;
     hideXIcon?: boolean;
     resetStyles?: boolean;
