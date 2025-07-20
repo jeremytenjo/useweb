@@ -1,4 +1,4 @@
-/// <reference types="react" />
+import React from 'react';
 import { type BoxProps } from '@useweb/ui/Box';
 import { SkeletonProps } from '@useweb/ui/Skeleton';
 import { type SvgIconProps } from '@mui/material/SvgIcon';
@@ -6,6 +6,7 @@ export type BreadcrumbsProps = {
     links: {
         label: string;
         url: string;
+        content?: React.ReactNode;
     }[];
     sx?: BoxProps['sx'];
     separatorProps?: SeparatorIconProps;

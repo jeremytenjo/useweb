@@ -10,6 +10,7 @@ export type BreadcrumbsProps = {
   links: {
     label: string
     url: string
+    content?: React.ReactNode
   }[]
   sx?: BoxProps['sx']
   separatorProps?: SeparatorIconProps
@@ -59,23 +60,25 @@ export default function Breadcrumbs(defaultProps: BreadcrumbsProps) {
                   }),
                 }}
               >
-                <Text
-                  sx={{
-                    color: 'text',
-                    textDecoration: 'none',
-                    fontSize: '14px',
-                    transform: 'translateY(-1px)',
+                {link.content || (
+                  <Text
+                    sx={{
+                      color: 'text',
+                      textDecoration: 'none',
+                      fontSize: '14px',
+                      transform: 'translateY(-1px)',
 
-                    ...(isLastItem && {
-                      fontWeight: 'bold',
-                    }),
+                      ...(isLastItem && {
+                        fontWeight: 'bold',
+                      }),
 
-                    '&:hover': {
-                      textDecoration: 'underline',
-                    },
-                  }}
-                  text={link.label}
-                />
+                      '&:hover': {
+                        textDecoration: 'underline',
+                      },
+                    }}
+                    text={link.label}
+                  />
+                )}
               </Link>
             </Skeleton>
             {!isLastItem && <SeparatorIcon {...props.separatorProps} />}
