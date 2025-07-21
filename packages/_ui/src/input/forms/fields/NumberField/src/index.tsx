@@ -150,6 +150,16 @@ export default function NumberField<FormSchema>(
           getInputRef={(ref: any) => {
             inputRef.current = ref
           }}
+          onChange={
+            props.onChange
+              ? (e) => {
+                  const valueRaw = e.target.value
+                  const valueNumber = Number(valueRaw.replace(/,/g, ''))
+
+                  return props.onChange({ value: valueNumber })
+                }
+              : undefined
+          }
           thousandSeparator
           onValueChange={(v) => {
             field.setValue({

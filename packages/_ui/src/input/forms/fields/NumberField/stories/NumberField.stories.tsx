@@ -64,6 +64,16 @@ export const IsRequired = {
   } satisfies NumberFieldProps<FormSchema>,
 }
 
+export const WithOnChange = {
+  ...Default,
+  args: {
+    ...defaultArgs,
+    onChange: ({ value }) => {
+      console.log('NumberField onChange:', value)
+    },
+  } satisfies NumberFieldProps<FormSchema>,
+}
+
 // export const Variant = {
 //  ...Default,
 //  args: {
