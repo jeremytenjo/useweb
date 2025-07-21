@@ -2,8 +2,7 @@ import { mutate as swrMutate, type Cache, type MutatorOptions, useSWRConfig } fr
 import type { UpdateTypes, RemoveTypes } from '@useweb/array-db'
 import arrayDB, { type AddTypes } from '@useweb/array-db'
 import assert from '@useweb/assert'
-
-import formatKey from '../../../utils/formatKey'
+import formatKey from '../../useData/src/utils/formatKey'
 
 export type GlobalMutateProps<DataSchema> = {
   cache: Cache
