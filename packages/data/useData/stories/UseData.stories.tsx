@@ -5,7 +5,7 @@ import useData, {
   type CreatorProps,
   type UpdaterProps,
   type RemoverProps,
-} from '../useData/src'
+} from '../src/useData/src'
 import UseDataUi from '../../UseDataUi/src'
 
 export default {

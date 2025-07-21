@@ -1,6 +1,6 @@
 import React from 'react'
 import { SWRConfig, SWRConfiguration } from 'swr'
-import formatKey from '../../../utils/formatKey'
+import formatKey from '../../useData/src/utils/formatKey'
 
 type DataSchemaProps = {
   [key: string]: {
