@@ -1,6 +1,5 @@
 import assert from '@useweb/assert'
-
-type PartialRequired<T> = { [P in keyof T]: T[P] | undefined }
+import { PartialRequired } from '../../useData/src'
 
 export type CreateUseDataIdProps<DataSchema> = {
   name: string
