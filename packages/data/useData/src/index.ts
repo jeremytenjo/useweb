@@ -1,7 +1,3 @@
-export {
-  default as UseDataFallback,
-  type UseDataFallbackProps,
-} from './helpers/UseDataFallback/UseDataFallback'
 import useGet, { type GetOptions, type GetReturn } from './handlers/useGet'
 import useCreate, {
   type CreateOptions,
@@ -51,9 +47,6 @@ export type RemoverProps<DataSchema, RemoverPayloadProps = any> = Remover<
   RemoverPayloadProps
 >
 
-export { default as prefetch } from './helpers/prefetch/prefetch'
-export { default as useDataCache } from './helpers/useDataCache/useDataCache'
-export { default as createUseDataId } from './helpers/createUseDataId/createUseDataId'
 export { genDataId } from './handlers/useGet'
 
 export type UseDataProps<

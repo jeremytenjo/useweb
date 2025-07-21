@@ -1,18 +1,16 @@
 {
-  "name": "@useweb/use-data",
-  "version": "22.3.0",
-  "main": "./build/index.js",
+  "name": "@useweb/use-data-builde",
+  "version": "23.0.1",
   "author": "Jeremy Tenjo",
-  "types": "./build/types/index.d.ts",
-  "files": [
-    "build"
-  ],
+  "type": "module",
+  "private": true,
+  "main": "./useData/index.js",
+  "types": "./useData/index.d.ts",
   "scripts": {
-    "build": "node ./node_modules/@useweb/compiler/build",
-    "build:watch": "node ./node_modules/@useweb/compiler/build --watch",
-    "deploy:major": "npm run build && npm version major && npm publish --access public",
-    "deploy:minor": "npm run build && npm version minor && npm publish --access public",
-    "deploy:patch": "npm run build && npm version patch && npm publish --access public"
+    "build": "node  --experimental-json-modules --loader ts-node/esm ./scripts/buildServices/run.ts",
+    "deploy:patch": "npm version patch && npm run build && cd build && npm publish --access public",
+    "deploy:minor": "npm version minor && npm run build && cd build && npm publish --access public",
+    "deploy:major": "npm version major && npm run build && cd build && npm publish --access public"
   },
   "peerDependencies": {
     "@useweb/assert": "^1.0.1",
@@ -24,7 +22,7 @@
   },
   "dependencies": {
     "@useweb/array-db": "^1.4.0",
-    "@useweb/use-async": "^7.6.5",
+    "@useweb/use-async": "^7.14.1",
     "@useweb/use-local-storage": "2.3.2"
   }
 }

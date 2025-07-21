@@ -1,6 +1,6 @@
 import { preload } from 'swr'
 
-import formatKey from '../../utils/formatKey'
+import formatKey from '../../../utils/formatKey'
 
 type PrefetchProps = { id: string; fn: any }
 
