@@ -18,12 +18,16 @@ export default async function compileSubPackages({
       const packageDir = getPackageDir(subPackage)
       const outputPath = path.join(payload.buildFolder, packageName)
       const indexDtsDirPathFallback = path.join(packageName, 'src')
+      const isClientComponent =
+        packageName.startsWith('use') || /^[A-Z]/.test(packageName)
 
       console.log(`Compiling ${chalk.yellow(`${packageName}`)} ...`)
       console.log('')
 
       await shell(
-        `node ./node_modules/@useweb/compiler/build --packageDir ${packageDir} --outputPath ${outputPath} --packageJsonPath ${subPackagePackageJsonPath} --dontOutputInBuildFolder --typesOutputDir '/' --indexDtsDirPathFallback ${indexDtsDirPathFallback} --addUseClientDirective ${
+        `node ./node_modules/@useweb/compiler/build --packageDir ${packageDir} --outputPath ${outputPath} --packageJsonPath ${subPackagePackageJsonPath} --dontOutputInBuildFolder --typesOutputDir '/' --indexDtsDirPathFallback ${indexDtsDirPathFallback} ${
+          isClientComponent ? '--addUseClientDirective' : ''
+        } ${
           onlyRemoveCompiledPackageOutputBuildFolder
             ? '--onlyRemoveCompiledPackageOutputBuildFolder'
             : ''
