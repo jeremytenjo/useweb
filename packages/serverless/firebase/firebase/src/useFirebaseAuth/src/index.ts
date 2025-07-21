@@ -20,7 +20,8 @@ import {
 import create from 'zustand'
 import useAsync, { type UseAsyncProps } from '@useweb/use-async'
 import assert from '@useweb/assert'
-import useData, { useDataCache, type UseDataProps } from '@useweb/use-data'
+import useData, { type UseDataProps } from '@useweb/use-data'
+import useDataCache from '@useweb/use-data/useDataCache'
 
 const usersCollectionName = 'users'
 
