@@ -1,7 +1,11 @@
 import * as React from 'react'
 import create from 'zustand'
 
-import useData, { type CreatorProps, type UpdaterProps, type RemoverProps } from '../src'
+import useData, {
+  type CreatorProps,
+  type UpdaterProps,
+  type RemoverProps,
+} from '../useData/src'
 import UseDataUi from '../../UseDataUi/src'
 
 export default {
