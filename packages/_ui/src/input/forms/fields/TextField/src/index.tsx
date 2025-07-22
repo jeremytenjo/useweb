@@ -347,6 +347,7 @@ export const DefaultTextFieldClearComponent = (props: {
 }) => {
   return (
     <IconButton
+      data-id='DefaultTextFieldClearComponent'
       name={`${props.name} reset`}
       aria-label={`${props.name} reset`}
       onClick={props.onClick}
