@@ -1,6 +1,7 @@
 import React, { type ReactElement } from 'react';
 import { type BoxProps } from '@mui/material/Box';
 import { type RegisterOptions } from 'react-hook-form';
+import { PillProps } from '@useweb/ui/Pill';
 export type SelectPillProps<FormSchema, OptionValueSchema = string | number> = {
     name: keyof FormSchema;
     options: {
@@ -27,6 +28,7 @@ export type SelectPillProps<FormSchema, OptionValueSchema = string | number> = {
     hintSx?: BoxProps['sx'];
     forcedErrorMessage?: string;
     labelRightIcon?: React.ReactNode;
+    pillSx?: PillProps['sx'];
 };
 /**
  * @example

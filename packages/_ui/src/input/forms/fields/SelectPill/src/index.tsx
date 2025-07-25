@@ -4,7 +4,7 @@ import { useFormContext, type RegisterOptions } from 'react-hook-form'
 import { useComponentUiTheme } from '@useweb/ui-theme'
 import FormFieldHeader from '@useweb/ui/FormFieldHeader'
 import FormFieldError from '@useweb/ui/FormFieldError'
-import Pill from '@useweb/ui/Pill'
+import Pill, { PillProps } from '@useweb/ui/Pill'
 
 export type SelectPillProps<FormSchema, OptionValueSchema = string | number> = {
   name: keyof FormSchema
@@ -27,6 +27,7 @@ export type SelectPillProps<FormSchema, OptionValueSchema = string | number> = {
   hintSx?: BoxProps['sx']
   forcedErrorMessage?: string
   labelRightIcon?: React.ReactNode
+  pillSx?: PillProps['sx']
 }
 
 /**
@@ -134,6 +135,7 @@ export default function SelectPill<FormSchema, OptionValueSchema>(
                 sx={{
                   width: '100%',
                   textAlign: 'center',
+                  ...(props.pillSx || {}),
                 }}
               />
             </Box>
