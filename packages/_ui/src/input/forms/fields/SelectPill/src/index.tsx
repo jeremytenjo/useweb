@@ -52,7 +52,6 @@ export default function SelectPill<FormSchema, OptionValueSchema>(
     watch,
     setValue,
     formState: { errors = {} },
-    getValues,
   } = useFormContext()
 
   register(name, {
