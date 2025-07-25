@@ -25,7 +25,7 @@ export default function Pill(defaultProps: PillProps) {
       onClick={props.onClick}
       sx={{
         padding: '7px 16px',
-        transition: '0.2s',
+        transition: 'background-color 0.2s',
         border: '1px solid',
         borderColor: props.selected ? 'primary.light' : 'transparent',
         borderRadius: '6px',
