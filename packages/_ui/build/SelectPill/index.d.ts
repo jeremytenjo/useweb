@@ -2,7 +2,7 @@ import React, { type ReactElement } from 'react';
 import { type BoxProps } from '@mui/material/Box';
 import { type RegisterOptions } from 'react-hook-form';
 import { PillProps } from '@useweb/ui/Pill';
-export type SelectPillProps<FormSchema, OptionValueSchema = string | number> = {
+export type SelectPillProps<FormSchema, OptionValueSchema = string> = {
     name: keyof FormSchema;
     options: {
         label: string;
@@ -34,4 +34,4 @@ export type SelectPillProps<FormSchema, OptionValueSchema = string | number> = {
  * @example
  * <SelectPill name='pill' options={[]} />
  */
-export default function SelectPill<FormSchema, OptionValueSchema>(defaultProps: SelectPillProps<FormSchema>): JSX.Element;
+export default function SelectPill<FormSchema, OptionValueSchema>(defaultProps: SelectPillProps<FormSchema, OptionValueSchema>): JSX.Element;

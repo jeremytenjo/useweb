@@ -6,7 +6,7 @@ import FormFieldHeader from '@useweb/ui/FormFieldHeader'
 import FormFieldError from '@useweb/ui/FormFieldError'
 import Pill, { PillProps } from '@useweb/ui/Pill'
 
-export type SelectPillProps<FormSchema, OptionValueSchema = string | number> = {
+export type SelectPillProps<FormSchema, OptionValueSchema = string> = {
   name: keyof FormSchema
   options: { label: string; value: OptionValueSchema; disabled?: boolean }[]
   sx?: BoxProps['sx']
@@ -35,14 +35,14 @@ export type SelectPillProps<FormSchema, OptionValueSchema = string | number> = {
  * <SelectPill name='pill' options={[]} />
  */
 export default function SelectPill<FormSchema, OptionValueSchema>(
-  defaultProps: SelectPillProps<FormSchema>,
+  defaultProps: SelectPillProps<FormSchema, OptionValueSchema>,
 ) {
-  const { props, themeStyleOverrides } = useComponentUiTheme<SelectPillProps<FormSchema>>(
-    {
-      defaultProps,
-      componentName: 'SelectPill',
-    },
-  )
+  const { props, themeStyleOverrides } = useComponentUiTheme<
+    SelectPillProps<FormSchema, OptionValueSchema>
+  >({
+    defaultProps,
+    componentName: 'SelectPill',
+  })
   const name = React.useMemo(() => {
     return props.name as string
   }, [props.name])
@@ -124,7 +124,7 @@ export default function SelectPill<FormSchema, OptionValueSchema>(
       >
         {props.options?.map((option) => {
           return (
-            <Box key={option.value} component='li'>
+            <Box key={option.value as any} component='li'>
               <Pill
                 label={option.label}
                 disabled={props.disabled || option.disabled}
