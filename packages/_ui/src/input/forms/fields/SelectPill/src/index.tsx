@@ -81,6 +81,10 @@ export default function SelectPill<FormSchema, OptionValueSchema>(
 
   const onSelectChange = (p: { value: OptionValueSchema }) => {
     setValue(name, p.value)
+
+    if (props.onChange) {
+      props.onChange({ value: p.value })
+    }
   }
 
   return (
