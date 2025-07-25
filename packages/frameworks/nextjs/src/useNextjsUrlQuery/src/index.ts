@@ -1,7 +1,7 @@
 import { usePathname, useRouter, useSearchParams } from 'next/navigation'
 import { useMemo } from 'react'
 
-export type UseUrlProps<DataSchema> = {
+export type UseNextjsUrlQueryProps<DataSchema> = {
   returnSchema: {
     name: keyof DataSchema
     type: 'string' | 'array' | 'boolean'
@@ -10,7 +10,9 @@ export type UseUrlProps<DataSchema> = {
   onReset?: () => void
 }
 
-export default function useUrl<DataSchema>(props: UseUrlProps<DataSchema>) {
+export default function useNextjsUrlQuery<DataSchema>(
+  props: UseNextjsUrlQueryProps<DataSchema>,
+) {
   const router = useRouter()
   const pathname = usePathname()
   const searchParams = useSearchParams()
@@ -133,4 +135,4 @@ export default function useUrl<DataSchema>(props: UseUrlProps<DataSchema>) {
   return { query, update, reset, urlString }
 }
 
-export type UseUrlReturn = ReturnType<typeof useUrl>
+export type UseNextjsUrlQueryReturn = ReturnType<typeof useNextjsUrlQuery>
