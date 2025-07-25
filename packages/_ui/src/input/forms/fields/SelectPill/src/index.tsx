@@ -57,9 +57,6 @@ export default function SelectPill<FormSchema, OptionValueSchema>(
 
   register(name, {
     required: props.isRequired ? `${props.label} is required` : props.required,
-    onChange: () => {
-      return props.onChange && props.onChange({ value: getValues(name) })
-    },
     ...(props.registerProps || {}),
     validate: props.validate,
     ...(props.registerProps?.pattern
