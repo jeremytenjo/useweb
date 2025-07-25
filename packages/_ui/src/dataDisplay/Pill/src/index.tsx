@@ -45,6 +45,7 @@ export default function Pill(defaultProps: PillProps) {
           fontWeight: '600',
           whiteSpace: 'nowrap',
           fontSize: '14px',
+          userSelect: 'none',
         }}
       />
     </Box>
