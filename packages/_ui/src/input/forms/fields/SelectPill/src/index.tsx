@@ -108,7 +108,7 @@ export default function SelectPill<FormSchema, OptionValueSchema>(
         component='ul'
         sx={{
           display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fill, minmax(70px, 1fr))',
+          gridTemplateColumns: 'repeat(auto-fit, minmax(70px, 1fr))',
           gap: 1,
           listStyle: 'none',
           p: 0,
