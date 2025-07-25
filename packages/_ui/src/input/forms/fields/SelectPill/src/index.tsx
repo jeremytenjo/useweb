@@ -106,14 +106,16 @@ export default function SelectPill<FormSchema, OptionValueSchema>(
         data-id={`SelectPill_SelectPillList`}
         component='ul'
         sx={{
-          display: 'flex',
-          flexWrap: 'wrap',
+          display: 'grid',
+          gridTemplateColumns: 'repeat(auto-fill, minmax(120px, 1fr))',
           gap: 1,
           listStyle: 'none',
           p: 0,
           m: 0,
+          width: '100%',
 
           '& li': {
+            width: '100%',
             p: 0,
             m: 0,
           },
@@ -128,6 +130,10 @@ export default function SelectPill<FormSchema, OptionValueSchema>(
                 selected={option.value === value}
                 onClick={() => {
                   return onSelectChange({ value: option.value as OptionValueSchema })
+                }}
+                sx={{
+                  width: '100%',
+                  textAlign: 'center',
                 }}
               />
             </Box>
