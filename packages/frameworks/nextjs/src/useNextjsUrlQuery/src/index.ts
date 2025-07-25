@@ -1,0 +1,136 @@
+import { usePathname, useRouter, useSearchParams } from 'next/navigation'
+import { useMemo } from 'react'
+
+export type UseUrlProps<DataSchema> = {
+  returnSchema: {
+    name: keyof DataSchema
+    type: 'string' | 'array' | 'boolean'
+    persistOnReset?: boolean // If true, this parameter will be included in the URL when resetting
+  }[]
+  onReset?: () => void
+}
+
+export default function useUrl<DataSchema>(props: UseUrlProps<DataSchema>) {
+  const router = useRouter()
+  const pathname = usePathname()
+  const searchParams = useSearchParams()
+  const urlString = pathname ? pathname + '?' + searchParams.toString() : undefined
+
+  const reset = () => {
+    const persistedData = props.returnSchema.filter((d) => {
+      return d.persistOnReset
+    })
+
+    if (persistedData.length === 0) {
+      router?.push(pathname)
+    } else {
+      const params = new URLSearchParams()
+
+      // add the current url value to the params
+      persistedData.forEach((d) => {
+        const value = searchParams.get(String(d.name))
+
+        if (value !== null) {
+          if (d.type === 'array') {
+            params.set(String(d.name), value.split('_').join('_'))
+          } else {
+            params.set(String(d.name), value)
+          }
+        }
+      })
+
+      if (params.size === 0) {
+        router.push(pathname)
+      } else {
+        router.push(pathname + '?' + params.toString())
+      }
+    }
+
+    if (props.onReset) {
+      props.onReset()
+    }
+  }
+
+  function update<DataItem extends keyof DataSchema>(p: {
+    name: DataItem
+    value: NonNullable<DataSchema>[DataItem]
+  }) {
+    const params = new URLSearchParams(searchParams.toString())
+    const name = String(p.name)
+
+    const dataInfo = props.returnSchema.find((d) => {
+      return d.name === p.name
+    })
+
+    if (!dataInfo) {
+      console.log(`No data found for name: ${name}`)
+      return
+    }
+
+    if (p.value === undefined || p.value === '') {
+      params.delete(name)
+    } else {
+      if (typeof p.value === 'string') {
+        params.set(name, p.value)
+      }
+
+      if (Array.isArray(p.value)) {
+        params.set(name, p.value.join('_'))
+
+        if ((p.value.length === 1 && p.value[0] === '') || p.value.length === 0) {
+          params.delete(name)
+        }
+      }
+
+      if (dataInfo.type === 'boolean') {
+        if (p.value) {
+          params.set(name, 'true')
+        } else {
+          params.delete(name)
+        }
+      }
+    }
+
+    params.toString()
+
+    if (params.size === 0) {
+      reset()
+    } else {
+      router.push(pathname + '?' + params)
+    }
+  }
+
+  const query = useMemo(() => {
+    const query: DataSchema = {} as any
+
+    searchParams.forEach((value, key) => {
+      const data = props.returnSchema.find((d) => {
+        return d.name === key
+      })
+
+      if (data) {
+        if (data.type === 'string') {
+          query[key] = value
+        }
+
+        if (data.type === 'array') {
+          query[key] = value.split('_')
+        }
+
+        if (data.type === 'boolean') {
+          query[key] = Boolean(value)
+        }
+      }
+    })
+
+    if (Object.keys(query || {}).length === 0) {
+      return undefined
+    }
+
+    return query
+  }, [urlString])
+
+  return { query, update, reset, urlString }
+}
+
+export type UseUrlReturn = ReturnType<typeof useUrl>
