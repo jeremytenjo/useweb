@@ -111,6 +111,7 @@ export default function useNextjsUrlQuery<DataSchema>(
       router.push(pathname + '?' + params)
     }
   }
+  //
 
   const updateMany = (p: { data: Partial<DataSchema> }) => {
     const params = new URLSearchParams(searchParams.toString())
