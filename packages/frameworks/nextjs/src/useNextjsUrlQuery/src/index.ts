@@ -53,6 +53,34 @@ export default function useNextjsUrlQuery<DataSchema>(
     }
   }
 
+  function getParamValue(props: {
+    value: any
+    dataInfo: UseNextjsUrlQueryProps<any>['returnSchema'][0]
+  }) {
+    const { value, dataInfo } = props
+
+    if (value === undefined || value === '') {
+      return null
+    }
+
+    if (dataInfo.type === 'string') {
+      return String(value)
+    }
+
+    if (dataInfo.type === 'array') {
+      const arrayValue = Array.isArray(value) ? value.join('_') : String(value)
+      return (value.length === 1 && value[0] === '') || value.length === 0
+        ? null
+        : arrayValue
+    }
+
+    if (dataInfo.type === 'boolean') {
+      return value ? 'true' : null
+    }
+
+    return null
+  }
+
   function update<DataItem extends keyof DataSchema>(p: {
     name: DataItem
     value: NonNullable<DataSchema>[DataItem]
@@ -69,31 +97,13 @@ export default function useNextjsUrlQuery<DataSchema>(
       return
     }
 
-    if (p.value === undefined || p.value === '') {
+    const value = getParamValue({ value: p.value, dataInfo })
+
+    if (value === null) {
       params.delete(name)
     } else {
-      if (typeof p.value === 'string') {
-        params.set(name, p.value)
-      }
-
-      if (Array.isArray(p.value)) {
-        params.set(name, p.value.join('_'))
-
-        if ((p.value.length === 1 && p.value[0] === '') || p.value.length === 0) {
-          params.delete(name)
-        }
-      }
-
-      if (dataInfo.type === 'boolean') {
-        if (p.value) {
-          params.set(name, 'true')
-        } else {
-          params.delete(name)
-        }
-      }
+      params.set(name, value)
     }
-
-    params.toString()
 
     if (params.size === 0) {
       reset()
@@ -143,16 +153,12 @@ export default function useNextjsUrlQuery<DataSchema>(
         return
       }
 
-      if (value === undefined || value === '') {
+      const paramValue = getParamValue({ value, dataInfo })
+
+      if (paramValue === null) {
         params.delete(key)
       } else {
-        if (dataInfo.type === 'string') {
-          params.set(key, String(value))
-        } else if (dataInfo.type === 'array') {
-          params.set(key, Array.isArray(value) ? value.join('_') : String(value))
-        } else if (dataInfo.type === 'boolean') {
-          params.set(key, value ? 'true' : 'false')
-        }
+        params.set(key, paramValue)
       }
     })
 
