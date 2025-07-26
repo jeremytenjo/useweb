@@ -132,7 +132,38 @@ export default function useNextjsUrlQuery<DataSchema>(
     return query
   }, [urlString])
 
-  return { query, update, reset, urlString }
+  const updateMany = (p: { data: Partial<DataSchema> }) => {
+    const params = new URLSearchParams(searchParams.toString())
+
+    Object.entries(p.data).forEach(([key, value]) => {
+      const dataInfo = props.returnSchema.find((d) => d.name === key)
+
+      if (!dataInfo) {
+        console.warn(`No data found for name: ${key}`)
+        return
+      }
+
+      if (value === undefined || value === '') {
+        params.delete(key)
+      } else {
+        if (dataInfo.type === 'string') {
+          params.set(key, String(value))
+        } else if (dataInfo.type === 'array') {
+          params.set(key, Array.isArray(value) ? value.join('_') : String(value))
+        } else if (dataInfo.type === 'boolean') {
+          params.set(key, value ? 'true' : 'false')
+        }
+      }
+    })
+
+    if (params.size === 0) {
+      reset()
+    } else {
+      router.push(pathname + '?' + params.toString())
+    }
+  }
+
+  return { query, update, reset, urlString, updateMany }
 }
 
 export type UseNextjsUrlQueryReturn = ReturnType<typeof useNextjsUrlQuery>
