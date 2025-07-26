@@ -112,6 +112,32 @@ export default function useNextjsUrlQuery<DataSchema>(
     }
   }
 
+  const updateMany = (p: { data: Partial<DataSchema> }) => {
+    const params = new URLSearchParams(searchParams.toString())
+
+    Object.entries(p.data).forEach(([key, value]) => {
+      const dataInfo = props.returnSchema.find((d) => d.name === key)
+
+      if (!dataInfo) {
+        return
+      }
+
+      const paramValue = getParamValue({ value, dataInfo })
+
+      if (paramValue === null) {
+        params.delete(key)
+      } else {
+        params.set(key, paramValue)
+      }
+    })
+
+    if (params.size === 0) {
+      reset()
+    } else {
+      router.push(pathname + '?' + params.toString())
+    }
+  }
+
   const query = useMemo(() => {
     const query: DataSchema = {} as any
 
@@ -141,33 +167,6 @@ export default function useNextjsUrlQuery<DataSchema>(
 
     return query
   }, [urlString])
-
-  const updateMany = (p: { data: Partial<DataSchema> }) => {
-    const params = new URLSearchParams(searchParams.toString())
-
-    Object.entries(p.data).forEach(([key, value]) => {
-      const dataInfo = props.returnSchema.find((d) => d.name === key)
-
-      if (!dataInfo) {
-        console.warn(`No data found for name: ${key}`)
-        return
-      }
-
-      const paramValue = getParamValue({ value, dataInfo })
-
-      if (paramValue === null) {
-        params.delete(key)
-      } else {
-        params.set(key, paramValue)
-      }
-    })
-
-    if (params.size === 0) {
-      reset()
-    } else {
-      router.push(pathname + '?' + params.toString())
-    }
-  }
 
   return { query, update, reset, urlString, updateMany }
 }
