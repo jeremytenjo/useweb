@@ -267,6 +267,7 @@ export default function Carousel(defaultProps: CarouselProps) {
                 sx={{
                   cursor: 'pointer',
                   transition: 'opacity 0.2s ease',
+                  opacity: index === 0 ? '1' : '0.6',
                   ...props.thumbnails?.thumbnailSx,
                 }}
               >
