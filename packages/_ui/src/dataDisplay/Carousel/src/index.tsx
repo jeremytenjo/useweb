@@ -69,6 +69,19 @@ export default function Carousel(defaultProps: CarouselProps) {
     [emblaApi],
   )
 
+  React.useEffect(() => {
+    //  make first one opacity 1 and rest 0.4
+    const thumbnails = document.querySelectorAll(`[data-id^="Thumbnail_"]`)
+
+    thumbnails.forEach((thumb, index) => {
+      if (index === 0) {
+        ;(thumb as HTMLElement).style.opacity = '1'
+      } else {
+        ;(thumb as HTMLElement).style.opacity = '0.4'
+      }
+    })
+  }, [])
+
   return (
     <Box
       data-id='Carousel'
@@ -236,11 +249,11 @@ export default function Carousel(defaultProps: CarouselProps) {
                   // make this one opacity 0.4 and rest 1
                   const thumbnails = document.querySelectorAll(`[data-id^="Thumbnail_"]`)
                   thumbnails.forEach((thumb) => {
-                    thumb.style.opacity = '0.4'
+                    ;(thumb as HTMLElement).style.opacity = '0.4'
                   })
                   const currentThumbnail = document.querySelector(`[data-id="${dataId}"]`)
                   if (currentThumbnail) {
-                    currentThumbnail.style.opacity = '1'
+                    ;(currentThumbnail as HTMLElement).style.opacity = '1'
                   }
                   scrollTo({ scrollTo: index })
                 }}
