@@ -226,14 +226,27 @@ export default function Carousel(defaultProps: CarouselProps) {
           }}
         >
           {props?.thumbnails?.thumbnails?.map((thumbnail, index) => {
+            const dataId = `Thumbnail_${index}`
+
             return (
               <Box
                 key={index}
+                data-id={dataId}
                 onClick={() => {
+                  // make this one opacity 0.4 and rest 1
+                  const thumbnails = document.querySelectorAll(`[data-id^="Thumbnail_"]`)
+                  thumbnails.forEach((thumb) => {
+                    thumb.style.opacity = '0.4'
+                  })
+                  const currentThumbnail = document.querySelector(`[data-id="${dataId}"]`)
+                  if (currentThumbnail) {
+                    currentThumbnail.style.opacity = '1'
+                  }
                   scrollTo({ scrollTo: index })
                 }}
                 sx={{
                   cursor: 'pointer',
+                  transition: 'opacity 0.2s ease',
                   ...props.thumbnails?.thumbnailSx,
                 }}
               >
