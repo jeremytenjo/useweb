@@ -138,6 +138,17 @@ export default function useNextjsUrlQuery<DataSchema>(
     }
   }
 
+  // create a remove function that removes a specific parameter from the URL
+  function remove<DataItem extends keyof DataSchema>(p: { name: DataItem }) {
+    const params = new URLSearchParams(searchParams.toString())
+    const name = String(p.name)
+
+    if (params.has(name)) {
+      params.delete(name)
+      router.push(pathname + '?' + params.toString())
+    }
+  }
+
   const query = useMemo(() => {
     const query: DataSchema = {} as any
 
@@ -168,7 +179,7 @@ export default function useNextjsUrlQuery<DataSchema>(
     return query
   }, [urlString])
 
-  return { query, update, reset, urlString, updateMany }
+  return { query, update, reset, urlString, updateMany, remove }
 }
 
 export type UseNextjsUrlQueryReturn = ReturnType<typeof useNextjsUrlQuery>
