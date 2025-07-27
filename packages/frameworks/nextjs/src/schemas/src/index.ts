@@ -1,3 +1,5 @@
+import type { Metadata } from 'next'
+
 export type NextjsPagePropsSchema<
   ParamsSchema extends {
     [key: string]: string
@@ -8,3 +10,5 @@ export type NextjsPagePropsSchema<
     [key: string]: string | string[]
   }>
 }
+
+export type NextjsGenerateMetadataReturn = Promise<Metadata>
