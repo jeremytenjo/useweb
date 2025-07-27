@@ -2,6 +2,7 @@
 import type { BoxProps } from '@useweb/ui/Box';
 import type { EmblaOptionsType, EmblaPluginType } from 'embla-carousel';
 export type CarouselProps = {
+    id: string;
     slides: any[];
     gap?: Omit<BoxProps['gap'], 'number'>;
     emblaOptions?: EmblaOptionsType;

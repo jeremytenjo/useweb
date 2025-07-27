@@ -14,6 +14,7 @@ const commomProps: Partial<ImageProps> = {
 }
 
 const defaultArgs: CarouselProps = {
+  id: 'example-carousel',
   slides: [
     <Image
       key={Math.random()}

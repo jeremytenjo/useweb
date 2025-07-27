@@ -7,6 +7,7 @@ import type { EmblaOptionsType, EmblaPluginType } from 'embla-carousel'
 import { useComponentUiTheme } from '@useweb/ui-theme'
 
 export type CarouselProps = {
+  id: string
   slides: any[]
   gap?: Omit<BoxProps['gap'], 'number'>
   emblaOptions?: EmblaOptionsType
@@ -71,7 +72,7 @@ export default function Carousel(defaultProps: CarouselProps) {
 
   React.useEffect(() => {
     //  make first one opacity 1 and rest 0.4
-    const thumbnails = document.querySelectorAll(`[data-id^="Thumbnail_"]`)
+    const thumbnails = document.querySelectorAll(`#${props.id} [data-id^="Thumbnail_"]`)
 
     thumbnails.forEach((thumb, index) => {
       if (index === 0) {
@@ -85,6 +86,7 @@ export default function Carousel(defaultProps: CarouselProps) {
   return (
     <Box
       data-id='Carousel'
+      id={props.id}
       sx={{
         position: 'relative',
         overflow: 'hidden',
@@ -247,11 +249,16 @@ export default function Carousel(defaultProps: CarouselProps) {
                 data-id={dataId}
                 onClick={() => {
                   // make this one opacity 0.4 and rest 1
-                  const thumbnails = document.querySelectorAll(`[data-id^="Thumbnail_"]`)
+                  const thumbnails = document.querySelectorAll(
+                    `#${props.id} [data-id^="Thumbnail_"]`,
+                  )
                   thumbnails.forEach((thumb) => {
                     ;(thumb as HTMLElement).style.opacity = '0.6'
                   })
-                  const currentThumbnail = document.querySelector(`[data-id="${dataId}"]`)
+
+                  const currentThumbnail = document.querySelector(
+                    `#${props.id} [data-id="${dataId}"]`,
+                  )
                   if (currentThumbnail) {
                     ;(currentThumbnail as HTMLElement).style.opacity = '1'
                   }
