@@ -95,10 +95,6 @@ export default function Carousel(defaultProps: CarouselProps) {
         "CarouselThumbnails"
         `,
 
-        ...(Boolean(props.thumbnails?.thumbnails?.length) && {
-          gap: 2,
-        }),
-
         ...(Boolean(props.thumbnails?.thumbnails?.length) &&
           props.thumbnails?.position === 'left' && {
             gridTemplateAreas: `
@@ -217,27 +213,34 @@ export default function Carousel(defaultProps: CarouselProps) {
             overflowX: 'auto',
             width: '100%',
             overflowY: 'hidden',
+            mt: 2,
 
             ...(props.thumbnails?.position === 'left' && {
               display: 'grid',
               alignContent: 'start',
+              mt: 0,
+              pr: 2,
             }),
 
             ...props.thumbnails?.sx,
           }}
         >
-          {props?.thumbnails?.thumbnails?.map((thumbnail, index) => (
-            <Box
-              key={index}
-              onClick={() => scrollTo({ scrollTo: index })}
-              sx={{
-                cursor: 'pointer',
-                ...props.thumbnails?.thumbnailSx,
-              }}
-            >
-              {thumbnail}
-            </Box>
-          ))}
+          {props?.thumbnails?.thumbnails?.map((thumbnail, index) => {
+            return (
+              <Box
+                key={index}
+                onClick={() => {
+                  scrollTo({ scrollTo: index })
+                }}
+                sx={{
+                  cursor: 'pointer',
+                  ...props.thumbnails?.thumbnailSx,
+                }}
+              >
+                {thumbnail}
+              </Box>
+            )
+          })}
         </Box>
       )}
     </Box>
