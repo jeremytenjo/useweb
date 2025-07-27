@@ -77,7 +77,7 @@ export default function Carousel(defaultProps: CarouselProps) {
       if (index === 0) {
         ;(thumb as HTMLElement).style.opacity = '1'
       } else {
-        ;(thumb as HTMLElement).style.opacity = '0.4'
+        ;(thumb as HTMLElement).style.opacity = '0.6'
       }
     })
   }, [])
@@ -249,7 +249,7 @@ export default function Carousel(defaultProps: CarouselProps) {
                   // make this one opacity 0.4 and rest 1
                   const thumbnails = document.querySelectorAll(`[data-id^="Thumbnail_"]`)
                   thumbnails.forEach((thumb) => {
-                    ;(thumb as HTMLElement).style.opacity = '0.4'
+                    ;(thumb as HTMLElement).style.opacity = '0.6'
                   })
                   const currentThumbnail = document.querySelector(`[data-id="${dataId}"]`)
                   if (currentThumbnail) {
