@@ -70,137 +70,159 @@ export default function Carousel(defaultProps: CarouselProps) {
   )
 
   return (
-    <>
-      <Box
-        data-id='Carousel'
-        sx={{
-          position: 'relative',
-          overflow: 'hidden',
-          width: ['100%', 'auto'],
-          ...themeStyleOverrides,
+    <Box
+      data-id='Carousel'
+      sx={{
+        position: 'relative',
+        overflow: 'hidden',
+        width: ['100%', 'auto'],
+        ...themeStyleOverrides,
 
-          // useweb Image component
-          '& [data-id="Image"]': {
-            display: 'grid',
-          },
+        // useweb Image component
+        '& [data-id="Image"]': {
+          display: 'grid',
+        },
 
+        maxWidth,
+        "& [data-id='Carousel_Wrapper']": {
           maxWidth,
-          "& [data-id='Carousel_Wrapper']": {
-            maxWidth,
-            ...themeStyleOverrides?.['& [data-id="Carousel_Wrapper"]'],
-          },
+          ...themeStyleOverrides?.['& [data-id="Carousel_Wrapper"]'],
+        },
 
-          ...props.sx,
+        display: 'grid',
+        gridTemplateAreas: `
+        "Carousel_Wrapper"
+        "CarouselThumbnails"
+        `,
+
+        ...(Boolean(props.thumbnails?.thumbnails?.length) && {
+          gap: 2,
+        }),
+
+        ...(Boolean(props.thumbnails?.thumbnails?.length) &&
+          props.thumbnails?.position === 'left' && {
+            gridTemplateAreas: `
+          "CarouselThumbnails Carousel_Wrapper"`,
+          }),
+
+        ...props.sx,
+      }}
+    >
+      <div
+        data-id='Carousel_Wrapper'
+        ref={emblaRef}
+        style={{
+          overflow: 'hidden',
+          gridArea: 'Carousel_Wrapper',
+          position: 'relative',
         }}
       >
-        <div
-          data-id='Carousel_Wrapper'
-          ref={emblaRef}
-          style={{
-            overflow: 'hidden',
+        <Box
+          data-id='Carousel_Container'
+          sx={{
+            display: 'flex',
+            touchAction: 'pan-y pinch-zoom',
+            '& > *': {
+              flex: `0 0 ${slideWidth}`,
+              maxWidth: '100%',
+              mr: gap,
+            },
           }}
         >
-          <Box
-            data-id='Carousel_Container'
-            sx={{
-              display: 'flex',
-              touchAction: 'pan-y pinch-zoom',
-              '& > *': {
-                flex: `0 0 ${slideWidth}`,
-                maxWidth: '100%',
-                mr: gap,
-              },
-            }}
-          >
-            {props.slides}
-          </Box>
+          {props.slides}
+        </Box>
 
-          {Boolean(props.enableCornerShadows) && (
-            <>
-              <Box
-                data-id='Carouse_CornerShadow'
-                sx={{
-                  position: 'absolute',
-                  top: 0,
-                  left: 0,
-                  width: '32px',
-                  height: '100%',
-                  pointerEvents: 'none',
-                  background: `linear-gradient(90deg, rgba(3, 3, 3, 0.00) 0%, #fff 100%)`,
-                  transform: 'rotate(180deg)',
-                  zIndex: 0,
-                }}
-              />
-              <Box
-                data-id='Carouse_CornerShadow'
-                sx={{
-                  position: 'absolute',
-                  top: 0,
-                  right: 0,
-                  width: '32px',
-                  height: '100%',
-                  pointerEvents: 'none',
-                  background: `linear-gradient(90deg, rgba(3, 3, 3, 0.00) 0%, #fff 100%)`,
-                  zIndex: 0,
-                }}
-              />
-            </>
-          )}
+        {Boolean(props.enableCornerShadows) && (
+          <>
+            <Box
+              data-id='Carouse_CornerShadow'
+              sx={{
+                position: 'absolute',
+                top: 0,
+                left: 0,
+                width: '32px',
+                height: '100%',
+                pointerEvents: 'none',
+                background: `linear-gradient(90deg, rgba(3, 3, 3, 0.00) 0%, #fff 100%)`,
+                transform: 'rotate(180deg)',
+                zIndex: 0,
+              }}
+            />
+            <Box
+              data-id='Carouse_CornerShadow'
+              sx={{
+                position: 'absolute',
+                top: 0,
+                right: 0,
+                width: '32px',
+                height: '100%',
+                pointerEvents: 'none',
+                background: `linear-gradient(90deg, rgba(3, 3, 3, 0.00) 0%, #fff 100%)`,
+                zIndex: 0,
+              }}
+            />
+          </>
+        )}
 
-          {!props.hideNavButtons && props?.slides?.length > 1 && (
-            <>
-              <NavigationButton
-                data-id='PrevButton'
-                onClick={scrollPrev}
-                sx={{
-                  transform: 'rotate(180deg)',
-                  left: '-6px',
+        {!props.hideNavButtons && props?.slides?.length > 1 && (
+          <>
+            <NavigationButton
+              data-id='PrevButton'
+              onClick={scrollPrev}
+              sx={{
+                transform: 'rotate(180deg)',
+                left: '-6px',
+                right: 'auto',
+                ...(reduceNavButtonDistance && {
+                  left: `calc(-6px + ${reduceNavButtonDistance}px)`,
+                }),
+
+                ...props.navButtonsSx,
+
+                '& .Carousel__NavigationButtonIcon': {
                   right: 'auto',
-                  ...(reduceNavButtonDistance && {
-                    left: `calc(-6px + ${reduceNavButtonDistance}px)`,
-                  }),
+                  left: 0,
+                  transform: 'rotate(180deg)',
+                },
+              }}
+            />
 
-                  ...props.navButtonsSx,
+            <NavigationButton
+              data-id='NextButton'
+              onClick={scrollNext}
+              sx={{
+                ...props.navButtonsSx,
 
-                  '& .Carousel__NavigationButtonIcon': {
-                    right: 'auto',
-                    left: 0,
-                    transform: 'rotate(180deg)',
-                  },
-                }}
-              />
+                '& .Carousel__NavigationButtonIcon': {
+                  transform: 'rotate(180deg)',
+                },
 
-              <NavigationButton
-                data-id='NextButton'
-                onClick={scrollNext}
-                sx={{
-                  ...props.navButtonsSx,
-
-                  '& .Carousel__NavigationButtonIcon': {
-                    transform: 'rotate(180deg)',
-                  },
-
-                  ...(reduceNavButtonDistance && {
-                    right: `calc(0px + ${reduceNavButtonDistance}px)`,
-                    left: 'auto',
-                  }),
-                }}
-              />
-            </>
-          )}
-        </div>
-      </Box>
+                ...(reduceNavButtonDistance && {
+                  right: `calc(0px + ${reduceNavButtonDistance}px)`,
+                  left: 'auto',
+                }),
+              }}
+            />
+          </>
+        )}
+      </div>
 
       {Boolean(props?.thumbnails?.thumbnails) && (
         <Box
           data-id='CarouselThumbnails'
+          gridArea='CarouselThumbnails'
           sx={{
-            mt: 2,
             display: 'flex',
             gap: 2,
             overflowX: 'auto',
             width: '100%',
             overflowY: 'hidden',
+
+            ...(props.thumbnails?.position === 'left' && {
+              display: 'grid',
+              alignContent: 'start',
+            }),
+
             ...props.thumbnails?.sx,
           }}
         >
@@ -218,7 +240,7 @@ export default function Carousel(defaultProps: CarouselProps) {
           ))}
         </Box>
       )}
-    </>
+    </Box>
   )
 }
 
