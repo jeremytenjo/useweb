@@ -22,6 +22,7 @@ export type CarouselProps = {
     thumbnails: any[]
     sx?: BoxProps['sx']
     thumbnailSx?: BoxProps['sx']
+    position?: 'bottom' | 'left'
   }
 }
 
