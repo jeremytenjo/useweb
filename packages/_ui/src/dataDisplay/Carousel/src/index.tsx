@@ -172,6 +172,7 @@ export default function Carousel(defaultProps: CarouselProps) {
           gridArea: 'Carousel_Wrapper',
           position: 'relative',
           height: 'fit-content',
+          display: 'grid',
         }}
       >
         <Box
