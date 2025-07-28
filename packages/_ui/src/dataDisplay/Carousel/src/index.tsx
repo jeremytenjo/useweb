@@ -115,6 +115,15 @@ export default function Carousel(defaultProps: CarouselProps) {
       newIndex = thumbnailsLength - 1
     }
 
+    // set current CarouselPagination_index color to black and rest CarouselPagination_index to lightgrey
+    const paginationElements = document.querySelectorAll(
+      `#${props.id} [data-id^="CarouselPagination_"]`,
+    )
+    paginationElements.forEach((el, index) => {
+      ;(el as HTMLElement).style.backgroundColor =
+        index === newIndex ? 'black' : 'lightgrey'
+    })
+
     setThumbnailOpacity({ index: newIndex })
   }, [])
 
@@ -201,19 +210,18 @@ export default function Carousel(defaultProps: CarouselProps) {
             }}
           >
             {props.slides.map((_, index) => {
-              const isSelected = emblaApi?.selectedScrollSnap() === index
-
               return (
                 <Box
                   key={index}
+                  data-id={`CarouselPagination_${index}`}
                   onClick={() => scrollTo({ scrollTo: index })}
                   sx={{
                     width: '8px',
                     height: '8px',
                     borderRadius: '50%',
-                    backgroundColor: isSelected ? 'primary.main' : 'grey.300',
+                    backgroundColor: index === 0 ? 'black' : 'lightgrey',
                     cursor: 'pointer',
-                    transition: 'background-color 0.3s ease',
+                    transition: 'background-color 0.2s ease',
                   }}
                 />
               )
@@ -260,6 +268,7 @@ export default function Carousel(defaultProps: CarouselProps) {
               data-id='PrevButton'
               onClick={scrollPrev}
               sx={{
+                display: ['none', , 'block'],
                 transform: 'rotate(180deg)',
                 left: '-6px',
                 right: 'auto',
@@ -281,6 +290,8 @@ export default function Carousel(defaultProps: CarouselProps) {
               data-id='NextButton'
               onClick={scrollNext}
               sx={{
+                display: ['none', , 'block'],
+
                 ...props.navButtonsSx,
 
                 '& .Carousel__NavigationButtonIcon': {
