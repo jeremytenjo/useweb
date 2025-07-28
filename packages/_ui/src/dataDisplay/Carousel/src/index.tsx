@@ -103,41 +103,48 @@ export default function Carousel(defaultProps: CarouselProps) {
     })
   }, [])
 
-  const onSelectChange = React.useCallback((p: EmblaCarouselType) => {
-    let newIndex = p.selectedScrollSnap()
-    const thumbnailsLength = props.thumbnails?.thumbnails?.length || 0
+  const onSelectChange = React.useCallback(
+    (p: EmblaCarouselType) => {
+      if (props.slides) {
+        let newIndex = p.selectedScrollSnap()
+        const slidesLength = props.slides?.length || 0
 
-    if (newIndex >= thumbnailsLength) {
-      newIndex = 0
-    }
+        if (newIndex >= slidesLength) {
+          newIndex = 0
+        }
 
-    if (newIndex < 0) {
-      newIndex = thumbnailsLength - 1
-    }
+        if (newIndex < 0) {
+          newIndex = slidesLength - 1
+        }
 
-    // set current CarouselPagination_index color to active or inactive based on CSS variables
-    const paginationElements = document.querySelectorAll(
-      `#${props.id} [data-id^="CarouselPagination_"]`,
-    )
-    paginationElements.forEach((el, index) => {
-      ;(el as HTMLElement).style.backgroundColor =
-        index === newIndex
-          ? 'var(--carousel-pagination-color-active)'
-          : 'var(--carousel-pagination-color-inactive)'
-    })
+        // set current CarouselPagination_index color to active or inactive based on CSS variables
+        const paginationElements = document.querySelectorAll(
+          `#${props.id} [data-id^="CarouselPagination_"]`,
+        )
 
-    setThumbnailOpacity({ index: newIndex })
-  }, [])
+        paginationElements.forEach((el, index) => {
+          ;(el as HTMLElement).style.backgroundColor =
+            index === newIndex
+              ? 'var(--carousel-pagination-color-active)'
+              : 'var(--carousel-pagination-color-inactive)'
+        })
+
+        setThumbnailOpacity({ index: newIndex })
+      }
+    },
+
+    [props.slides],
+  )
 
   React.useEffect(() => {
-    if (emblaApi) {
+    if (emblaApi && props.slides) {
       emblaApi.on('select', onSelectChange)
 
       return () => {
         emblaApi.off('select', onSelectChange)
       }
     }
-  }, [emblaApi])
+  }, [emblaApi, props.slides])
 
   return (
     <Box

@@ -169,3 +169,14 @@ export const CarouselThumbnailsLeft = {
   ...Default,
   args: CarouselThumbnailsLeftArgs,
 }
+
+// No Slides
+const NoSlidesArgs: CarouselProps = {
+  ...defaultArgs,
+  slides: [],
+}
+
+export const NoSlides = {
+  ...Default,
+  args: NoSlidesArgs,
+}
