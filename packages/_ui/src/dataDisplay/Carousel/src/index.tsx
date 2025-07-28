@@ -81,7 +81,6 @@ export default function Carousel(defaultProps: CarouselProps) {
     if (emblaApi) {
       const currentIndex = emblaApi.selectedScrollSnap()
       setThumbnailOpacity({ index: currentIndex + 1 })
-
       emblaApi.scrollNext()
     }
   }, [emblaApi])
