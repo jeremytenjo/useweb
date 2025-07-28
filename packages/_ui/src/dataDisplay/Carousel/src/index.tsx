@@ -115,13 +115,15 @@ export default function Carousel(defaultProps: CarouselProps) {
       newIndex = thumbnailsLength - 1
     }
 
-    // set current CarouselPagination_index color to black and rest CarouselPagination_index to lightgrey
+    // set current CarouselPagination_index color to active or inactive based on CSS variables
     const paginationElements = document.querySelectorAll(
       `#${props.id} [data-id^="CarouselPagination_"]`,
     )
     paginationElements.forEach((el, index) => {
       ;(el as HTMLElement).style.backgroundColor =
-        index === newIndex ? 'black' : 'lightgrey'
+        index === newIndex
+          ? 'var(--carousel-pagination-color-active)'
+          : 'var(--carousel-pagination-color-inactive)'
     })
 
     setThumbnailOpacity({ index: newIndex })
@@ -223,7 +225,10 @@ export default function Carousel(defaultProps: CarouselProps) {
                     width: '8px',
                     height: '8px',
                     borderRadius: '50%',
-                    backgroundColor: index === 0 ? 'black' : 'lightgrey',
+                    backgroundColor:
+                      index === 0
+                        ? 'var(--carousel-pagination-color-active)'
+                        : 'var(--carousel-pagination-color-inactive)',
                     cursor: 'pointer',
                     transition: 'background-color 0.2s ease',
                   }}
