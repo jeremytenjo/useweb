@@ -168,8 +168,8 @@ export default function Carousel(defaultProps: CarouselProps) {
         data-id='Carousel_Wrapper'
         ref={emblaRef}
         style={{
-          overflow: 'hidden',
           gridArea: 'Carousel_Wrapper',
+          overflow: 'hidden',
           position: 'relative',
           height: 'fit-content',
           display: 'grid',
@@ -190,6 +190,37 @@ export default function Carousel(defaultProps: CarouselProps) {
           {props.slides}
         </Box>
 
+        {Boolean(props?.thumbnails?.thumbnails?.length > 1) && (
+          <Box
+            data-id='CarouselPagination'
+            sx={{
+              display: ['flex', , 'none'],
+              gap: 1,
+              m: '0 auto',
+              mt: 2,
+            }}
+          >
+            {props.slides.map((_, index) => {
+              const isSelected = emblaApi?.selectedScrollSnap() === index
+
+              return (
+                <Box
+                  key={index}
+                  onClick={() => scrollTo({ scrollTo: index })}
+                  sx={{
+                    width: '8px',
+                    height: '8px',
+                    borderRadius: '50%',
+                    backgroundColor: isSelected ? 'primary.main' : 'grey.300',
+                    cursor: 'pointer',
+                    transition: 'background-color 0.3s ease',
+                  }}
+                />
+              )
+            })}
+          </Box>
+        )}
+
         {Boolean(props.enableCornerShadows) && (
           <>
             <Box
@@ -206,6 +237,7 @@ export default function Carousel(defaultProps: CarouselProps) {
                 zIndex: 0,
               }}
             />
+
             <Box
               data-id='Carouse_CornerShadow'
               sx={{
