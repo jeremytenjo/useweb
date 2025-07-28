@@ -72,15 +72,29 @@ export default function Carousel(defaultProps: CarouselProps) {
   const scrollPrev = React.useCallback(() => {
     if (emblaApi) {
       const currentIndex = emblaApi.selectedScrollSnap()
-      setThumbnailOpacity({ index: currentIndex - 1 })
+      const thumbnailsLength = props.thumbnails?.thumbnails?.length || 0
+      let newIndex = currentIndex - 1
+
+      if (newIndex < 0) {
+        newIndex = thumbnailsLength - 1
+      }
+
+      setThumbnailOpacity({ index: newIndex })
       emblaApi.scrollPrev()
     }
   }, [emblaApi])
 
   const scrollNext = React.useCallback(() => {
     if (emblaApi) {
+      const thumbnailsLength = props.thumbnails?.thumbnails?.length || 0
       const currentIndex = emblaApi.selectedScrollSnap()
-      setThumbnailOpacity({ index: currentIndex + 1 })
+      let newIndex = currentIndex + 1
+
+      if (newIndex >= thumbnailsLength) {
+        newIndex = 0
+      }
+
+      setThumbnailOpacity({ index: newIndex })
       emblaApi.scrollNext()
     }
   }, [emblaApi])
@@ -150,6 +164,7 @@ export default function Carousel(defaultProps: CarouselProps) {
           overflow: 'hidden',
           gridArea: 'Carousel_Wrapper',
           position: 'relative',
+          height: 'fit-content',
         }}
       >
         <Box

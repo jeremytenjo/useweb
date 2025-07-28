@@ -146,20 +146,7 @@ const CarouselThumbnailsArgs: CarouselProps = {
   ...defaultArgs,
   ...FullWidthSlideArgs,
   thumbnails: {
-    thumbnails: [
-      <Image
-        key={Math.random()}
-        src='https://placehold.co/151'
-        alt='thumbnail 1'
-        {...commomProps}
-      />,
-      <Image
-        key={Math.random()}
-        src='https://placehold.co/152'
-        alt='thumbnail 2'
-        {...commomProps}
-      />,
-    ],
+    thumbnails: defaultArgs.slides,
   },
 }
 
@@ -174,20 +161,7 @@ const CarouselThumbnailsLeftArgs: CarouselProps = {
   ...FullWidthSlideArgs,
   thumbnails: {
     position: 'left',
-    thumbnails: [
-      <Image
-        key={Math.random()}
-        src='https://placehold.co/151'
-        alt='thumbnail 1'
-        {...commomProps}
-      />,
-      <Image
-        key={Math.random()}
-        src='https://placehold.co/152'
-        alt='thumbnail 2'
-        {...commomProps}
-      />,
-    ],
+    thumbnails: defaultArgs.slides,
   },
 }
 
