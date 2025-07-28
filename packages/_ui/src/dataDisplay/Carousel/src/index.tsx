@@ -56,16 +56,22 @@ export default function Carousel(defaultProps: CarouselProps) {
   )
 
   const scrollPrev = React.useCallback(() => {
-    if (emblaApi) emblaApi.scrollPrev()
+    if (emblaApi) {
+      emblaApi.scrollPrev()
+    }
   }, [emblaApi])
 
   const scrollNext = React.useCallback(() => {
-    if (emblaApi) emblaApi.scrollNext()
+    if (emblaApi) {
+      emblaApi.scrollNext()
+    }
   }, [emblaApi])
 
   const scrollTo = React.useCallback(
     (p: { scrollTo: number }) => {
-      if (emblaApi) emblaApi.scrollTo(p.scrollTo)
+      if (emblaApi) {
+        emblaApi.scrollTo(p.scrollTo)
+      }
     },
     [emblaApi],
   )
