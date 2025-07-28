@@ -3,7 +3,7 @@ import type { BoxProps } from '@useweb/ui/Box'
 import Box from '@useweb/ui/Box'
 import useEmblaCarousel from 'embla-carousel-react'
 import SvgIcon from '@mui/material/SvgIcon'
-import type { EmblaOptionsType, EmblaPluginType } from 'embla-carousel'
+import type { EmblaCarouselType, EmblaOptionsType, EmblaPluginType } from 'embla-carousel'
 import { useComponentUiTheme } from '@useweb/ui-theme'
 
 export type CarouselProps = {
@@ -71,30 +71,12 @@ export default function Carousel(defaultProps: CarouselProps) {
 
   const scrollPrev = React.useCallback(() => {
     if (emblaApi) {
-      const currentIndex = emblaApi.selectedScrollSnap()
-      const thumbnailsLength = props.thumbnails?.thumbnails?.length || 0
-      let newIndex = currentIndex - 1
-
-      if (newIndex < 0) {
-        newIndex = thumbnailsLength - 1
-      }
-
-      setThumbnailOpacity({ index: newIndex })
       emblaApi.scrollPrev()
     }
   }, [emblaApi])
 
   const scrollNext = React.useCallback(() => {
     if (emblaApi) {
-      const thumbnailsLength = props.thumbnails?.thumbnails?.length || 0
-      const currentIndex = emblaApi.selectedScrollSnap()
-      let newIndex = currentIndex + 1
-
-      if (newIndex >= thumbnailsLength) {
-        newIndex = 0
-      }
-
-      setThumbnailOpacity({ index: newIndex })
       emblaApi.scrollNext()
     }
   }, [emblaApi])
@@ -120,6 +102,31 @@ export default function Carousel(defaultProps: CarouselProps) {
       }
     })
   }, [])
+
+  const onSelectChange = React.useCallback((p: EmblaCarouselType) => {
+    let newIndex = p.selectedScrollSnap()
+    const thumbnailsLength = props.thumbnails?.thumbnails?.length || 0
+
+    if (newIndex >= thumbnailsLength) {
+      newIndex = 0
+    }
+
+    if (newIndex < 0) {
+      newIndex = thumbnailsLength - 1
+    }
+
+    setThumbnailOpacity({ index: newIndex })
+  }, [])
+
+  React.useEffect(() => {
+    if (emblaApi) {
+      emblaApi.on('select', onSelectChange)
+
+      return () => {
+        emblaApi.off('select', onSelectChange)
+      }
+    }
+  }, [emblaApi])
 
   return (
     <Box
