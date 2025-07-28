@@ -145,6 +145,10 @@ export default function Carousel(defaultProps: CarouselProps) {
         position: 'relative',
         overflow: 'hidden',
         width: ['100%', 'auto'],
+
+        '--carousel-pagination-color-active': 'black',
+        '--carousel-pagination-color-inactive': 'lightgrey',
+
         ...themeStyleOverrides,
 
         // useweb Image component
