@@ -55,14 +55,33 @@ export default function Carousel(defaultProps: CarouselProps) {
     props.plugins,
   )
 
+  const setThumbnailOpacity = (p: { index: number }) => {
+    const dataId = `Thumbnail_${p.index}`
+
+    const thumbnails = document.querySelectorAll(`#${props.id} [data-id^="Thumbnail_"]`)
+    thumbnails.forEach((thumb) => {
+      ;(thumb as HTMLElement).style.opacity = '0.6'
+    })
+
+    const currentThumbnail = document.querySelector(`#${props.id} [data-id="${dataId}"]`)
+    if (currentThumbnail) {
+      ;(currentThumbnail as HTMLElement).style.opacity = '1'
+    }
+  }
+
   const scrollPrev = React.useCallback(() => {
     if (emblaApi) {
+      const currentIndex = emblaApi.selectedScrollSnap()
+      setThumbnailOpacity({ index: currentIndex - 1 })
       emblaApi.scrollPrev()
     }
   }, [emblaApi])
 
   const scrollNext = React.useCallback(() => {
     if (emblaApi) {
+      const currentIndex = emblaApi.selectedScrollSnap()
+      setThumbnailOpacity({ index: currentIndex + 1 })
+
       emblaApi.scrollNext()
     }
   }, [emblaApi])
@@ -254,20 +273,7 @@ export default function Carousel(defaultProps: CarouselProps) {
                 key={index}
                 data-id={dataId}
                 onClick={() => {
-                  // make this one opacity 0.4 and rest 1
-                  const thumbnails = document.querySelectorAll(
-                    `#${props.id} [data-id^="Thumbnail_"]`,
-                  )
-                  thumbnails.forEach((thumb) => {
-                    ;(thumb as HTMLElement).style.opacity = '0.6'
-                  })
-
-                  const currentThumbnail = document.querySelector(
-                    `#${props.id} [data-id="${dataId}"]`,
-                  )
-                  if (currentThumbnail) {
-                    ;(currentThumbnail as HTMLElement).style.opacity = '1'
-                  }
+                  setThumbnailOpacity({ index })
                   scrollTo({ scrollTo: index })
                 }}
                 sx={{
