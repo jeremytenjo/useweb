@@ -106,6 +106,8 @@ export default function SidebarLayout(props: SidebarLayoutProps) {
           m: '0 auto',
           display: [props.hideSidebarOnMobile ? 'none' : 'block', , 'block'],
           gridArea: 'sidebar',
+          height: 'fit-content',
+          width: '100%',
 
           ...((props.sidebarSx ?? {}) as any),
 
@@ -168,6 +170,9 @@ export default function SidebarLayout(props: SidebarLayoutProps) {
         <Box
           data-id='SidebarLayout_Content'
           sx={{
+            height: 'fit-content',
+            width: '100%',
+
             ...(props.plainContentStyles
               ? {
                   backgroundColor: 'transparent',
