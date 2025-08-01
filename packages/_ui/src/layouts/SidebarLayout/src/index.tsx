@@ -22,8 +22,8 @@ export type SidebarLayoutProps = {
   }
   reverseSidebarPosition?: boolean
   //   TODO remove plainContentStyles, and plainSidebarStyles
-  plainContentStyles?: boolean
-  plainSidebarStyles?: boolean
+  plainContentStyles: boolean
+  plainSidebarStyles: boolean
   moveSidebarBelowContentOnMobile?: boolean
 }
 
