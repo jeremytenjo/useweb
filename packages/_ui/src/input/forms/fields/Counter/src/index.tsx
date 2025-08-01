@@ -166,11 +166,9 @@ export default function Counter<FormSchema>(defaultProps: CounterProps<FormSchem
           sx={{
             fontSize: '14px',
             color: 'neutral.600',
-            borderRight: '1px solid',
-            borderLeft: '1px solid',
           }}
         >
-          {value}
+          {value || props.min || 0}
         </Column>
 
         <Column>
