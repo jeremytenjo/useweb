@@ -60,7 +60,7 @@ export default function Counter<FormSchema>(defaultProps: CounterProps<FormSchem
         }
       : {}),
   })
-  const value = watch(name) || 0
+  const value = watch(name) || props.min || 0
   const error = errors[name]
   const showError =
     (error && !props.hideErrorMessage && Boolean(error?.message)) ||
@@ -123,7 +123,7 @@ export default function Counter<FormSchema>(defaultProps: CounterProps<FormSchem
         }}
       >
         <Column>
-          {!reachedMin && (
+          {!reachedMin && value != 0 && (
             <IconButton
               name='Minus'
               data-id='Minus'
@@ -168,7 +168,7 @@ export default function Counter<FormSchema>(defaultProps: CounterProps<FormSchem
             color: 'neutral.600',
           }}
         >
-          {value || props.min || 0}
+          {value}
         </Column>
 
         <Column>
