@@ -48,14 +48,10 @@ export default function Counter<FormSchema>(defaultProps: CounterProps<FormSchem
     watch,
     setValue,
     formState: { errors = {} },
-    getValues,
   } = useFormContext()
 
   register(name, {
     required: props.required,
-    onChange: () => {
-      return props.onChange && props.onChange({ value: getValues(name) })
-    },
     ...(props.registerProps || {}),
     validate: props.validate,
     ...(props.registerProps?.pattern
@@ -140,6 +136,9 @@ export default function Counter<FormSchema>(defaultProps: CounterProps<FormSchem
                 }
 
                 if (newValue > -1) {
+                  if (props.onChange) {
+                    props.onChange({ value: newValue })
+                  }
                   setValue(name, newValue, { shouldValidate: true, shouldDirty: true })
                 }
               }}
@@ -184,6 +183,10 @@ export default function Counter<FormSchema>(defaultProps: CounterProps<FormSchem
                 const newValue = value + 1
                 if (props.max && newValue > props.max) {
                   return null
+                }
+
+                if (props.onChange) {
+                  props.onChange({ value: newValue })
                 }
 
                 setValue(name, newValue, { shouldValidate: true, shouldDirty: true })
