@@ -1,0 +1,55 @@
+import React from 'react'
+import Box, { type BoxProps } from '@useweb/ui/Box'
+import Text from '@useweb/ui/Text'
+import type { SkeletonProps } from '@useweb/ui/Skeleton'
+import Skeleton from '@useweb/ui/Skeleton'
+
+export type TwoColumnLabelProps = {
+  title: string | number | undefined
+  value: string | number | undefined
+  titleSx?: BoxProps['sx']
+  valueSx?: BoxProps['sx']
+  sx?: BoxProps['sx']
+  textSx?: BoxProps['sx']
+  loading?: boolean
+  skeletonProps?: Partial<SkeletonProps>
+}
+
+export default function TwoColumnLabel(props: TwoColumnLabelProps) {
+  return (
+    <Skeleton loading={props.loading} {...props.skeletonProps}>
+      <Box
+        data-id='TwoColumnLabel'
+        sx={{
+          display: 'flex',
+          justifyContent: 'space-between',
+          gap: 2,
+
+          ...props.sx,
+        }}
+      >
+        <Text
+          text={props.title}
+          tag='p'
+          sx={{
+            color: 'neutral.150',
+            fontWeight: '500',
+
+            ...(props.textSx as any),
+            ...(props.titleSx || {}),
+          }}
+        />
+        <Text
+          text={props.value}
+          tag='p'
+          sx={{
+            fontWeight: '500',
+
+            ...(props.textSx as any),
+            ...(props.valueSx || {}),
+          }}
+        />
+      </Box>
+    </Skeleton>
+  )
+}
