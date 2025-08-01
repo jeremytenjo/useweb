@@ -21,9 +21,6 @@ export type SidebarLayoutProps = {
     loading: boolean
   }
   reverseSidebarPosition?: boolean
-  //   TODO remove plainContentStyles, and plainSidebarStyles
-  plainContentStyles: boolean
-  plainSidebarStyles: boolean
   moveSidebarBelowContentOnMobile?: boolean
 }
 
@@ -110,14 +107,6 @@ export default function SidebarLayout(props: SidebarLayoutProps) {
           width: '100%',
 
           ...((props.sidebarSx ?? {}) as any),
-
-          ...(props.plainSidebarStyles
-            ? {
-                backgroundColor: 'transparent',
-                border: 'none',
-                p: 0,
-              }
-            : {}),
         }}
       >
         {props.sidebarComponent}
@@ -173,13 +162,6 @@ export default function SidebarLayout(props: SidebarLayoutProps) {
             height: 'fit-content',
             width: '100%',
 
-            ...(props.plainContentStyles
-              ? {
-                  backgroundColor: 'transparent',
-                  border: 'none',
-                  p: 0,
-                }
-              : {}),
             ...((props.contentSx ?? {}) as any),
           }}
         >
