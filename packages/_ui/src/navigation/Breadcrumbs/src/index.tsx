@@ -31,7 +31,6 @@ export default function Breadcrumbs(defaultProps: BreadcrumbsProps) {
         display: 'flex',
         alignItems: 'center',
         gap: 1.5,
-        width: '100%',
         overflowX: 'auto',
 
         ...themeStyleOverrides,
