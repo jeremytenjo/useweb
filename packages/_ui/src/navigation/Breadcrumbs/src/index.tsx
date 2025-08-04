@@ -28,8 +28,10 @@ export default function Breadcrumbs(defaultProps: BreadcrumbsProps) {
     <Box
       data-id='Breadcrumbs'
       sx={{
-        display: 'flex',
+        display: 'grid',
         alignItems: 'center',
+        gridAutoFlow: 'column',
+        justifyContent: 'start',
         gap: 1.5,
         overflowX: 'auto',
 
@@ -64,12 +66,13 @@ export default function Breadcrumbs(defaultProps: BreadcrumbsProps) {
               >
                 {link.content || (
                   <Text
+                    title={link.label}
                     sx={{
                       color: 'text',
                       textDecoration: 'none',
                       fontSize: '14px',
                       transform: 'translateY(-1px)',
-                      maxWidth: '150px',
+                      maxWidth: '300px',
                       overflow: 'hidden',
                       textOverflow: 'ellipsis',
                       whiteSpace: 'nowrap',
