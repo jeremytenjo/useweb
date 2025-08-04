@@ -31,7 +31,9 @@ export default function Breadcrumbs(defaultProps: BreadcrumbsProps) {
         display: 'flex',
         alignItems: 'center',
         gap: 1.5,
-        width: 'fit-content',
+        width: '100%',
+        overflowX: 'auto',
+
         ...themeStyleOverrides,
         ...props.sx,
       }}
@@ -68,6 +70,10 @@ export default function Breadcrumbs(defaultProps: BreadcrumbsProps) {
                       textDecoration: 'none',
                       fontSize: '14px',
                       transform: 'translateY(-1px)',
+                      maxWidth: '150px',
+                      overflow: 'hidden',
+                      textOverflow: 'ellipsis',
+                      whiteSpace: 'nowrap',
 
                       ...(isLastItem && {
                         fontWeight: 'bold',
