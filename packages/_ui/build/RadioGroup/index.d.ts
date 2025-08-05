@@ -15,6 +15,9 @@ export type RadioGroupProps<FormSchema, ValueSchema = string> = {
     header?: FormFieldHeaderProps;
     positionRadioLeft?: boolean;
     isRequired?: boolean;
+    errorSx?: BoxProps['sx'];
+    hideErrorMessage?: boolean;
+    forcedErrorMessage?: string;
 };
 /**
  * @example

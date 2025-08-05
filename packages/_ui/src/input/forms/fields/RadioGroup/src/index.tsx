@@ -4,6 +4,7 @@ import { useFormContext } from 'react-hook-form'
 import { useComponentUiTheme } from '@useweb/ui-theme'
 import MuiRadio from '@mui/material/Radio'
 import FormFieldHeader, { type FormFieldHeaderProps } from '@useweb/ui/FormFieldHeader'
+import FormFieldError from '@useweb/ui/FormFieldError'
 
 export type RadioGroupProps<FormSchema, ValueSchema = string> = {
   name: keyof FormSchema
@@ -17,6 +18,9 @@ export type RadioGroupProps<FormSchema, ValueSchema = string> = {
   header?: FormFieldHeaderProps
   positionRadioLeft?: boolean
   isRequired?: boolean
+  errorSx?: BoxProps['sx']
+  hideErrorMessage?: boolean
+  forcedErrorMessage?: string
 }
 
 /**
@@ -60,6 +64,16 @@ export default function RadioGroup<FormSchema, ValueSchema = string>(
 
     props.onChange && props.onChange({ value: value })
   }
+
+  const error = formContext?.formState?.errors?.[name]
+  const showError =
+    (error && !props.hideErrorMessage && Boolean(error?.message)) ||
+    props.forcedErrorMessage
+  const errorMessage = !error?.message
+    ? props.forcedErrorMessage
+    : error?.message instanceof Error
+    ? String(error?.message).replace(/"/g, '')
+    : JSON.stringify(error?.message).replace(/"/g, '')
 
   return (
     <Box
@@ -113,6 +127,18 @@ export default function RadioGroup<FormSchema, ValueSchema = string>(
           </Box>
         )
       })}
+
+      {/* Error Message */}
+      {showError && (
+        <FormFieldError
+          errorMessage={errorMessage}
+          className='RadioGroup_ErrorMessage'
+          data-id={`RadioGroup_ErrorMessage`}
+          sx={{
+            ...(props.errorSx || {}),
+          }}
+        />
+      )}
     </Box>
   )
 }
