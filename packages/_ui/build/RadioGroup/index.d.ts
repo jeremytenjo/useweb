@@ -14,6 +14,7 @@ export type RadioGroupProps<FormSchema, ValueSchema = string> = {
     radioWrapperSx?: BoxProps['sx'];
     header?: FormFieldHeaderProps;
     positionRadioLeft?: boolean;
+    isRequired?: boolean;
 };
 /**
  * @example

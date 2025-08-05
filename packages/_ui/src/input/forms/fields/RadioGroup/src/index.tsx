@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react'
+import React, { useEffect, useMemo } from 'react'
 import Box, { type BoxProps } from '@mui/material/Box'
 import { useFormContext } from 'react-hook-form'
 import { useComponentUiTheme } from '@useweb/ui-theme'
@@ -16,6 +16,7 @@ export type RadioGroupProps<FormSchema, ValueSchema = string> = {
   radioWrapperSx?: BoxProps['sx']
   header?: FormFieldHeaderProps
   positionRadioLeft?: boolean
+  isRequired?: boolean
 }
 
 /**
@@ -32,17 +33,26 @@ export default function RadioGroup<FormSchema, ValueSchema = string>(
     componentName: 'RadioGroup',
   })
   const formContext = useFormContext()
-  const defaultValue = formContext?.formState?.defaultValues?.[props.name as string]
-  const selectedOption = formContext?.watch(props.name as string)
+  const name = useMemo(() => {
+    return props.name as string
+  }, [props.name])
+  const defaultValue = formContext?.formState?.defaultValues?.[name]
+  const selectedOption = formContext?.watch(name)
+
+  formContext.register(name, {
+    required: props.isRequired
+      ? `${props.header?.label || String(name)} is required`
+      : undefined,
+  })
 
   useEffect(() => {
     if (defaultValue && !selectedOption) {
-      formContext.setValue(props.name as string, defaultValue)
+      formContext.setValue(name as string, defaultValue)
     }
   }, [defaultValue])
 
   const handleChange = ({ value }) => {
-    formContext.setValue(props.name as string, value, {
+    formContext.setValue(name as string, value, {
       shouldValidate: true,
       shouldDirty: true,
       shouldTouch: true,
@@ -53,7 +63,7 @@ export default function RadioGroup<FormSchema, ValueSchema = string>(
 
   return (
     <Box
-      data-id={`RadioGroup_${props.name as string}`}
+      data-id={`RadioGroup_${name as string}`}
       data-field-value={selectedOption}
       sx={{
         display: 'grid',
@@ -89,10 +99,10 @@ export default function RadioGroup<FormSchema, ValueSchema = string>(
           >
             {option.component}
             <MuiRadio
-              data-id={`RadioGroup_${props.name as string}_inner`}
+              data-id={`RadioGroup_${name}_inner`}
               className='RadioGroup_inner'
               data-checked={String(option.value === selectedOption)}
-              name={props.name as string}
+              name={name}
               checked={option.value === selectedOption}
               onChange={() => {
                 return handleChange({
