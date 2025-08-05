@@ -1,5 +1,6 @@
 /// <reference types="react" />
 import { type BoxProps } from '@mui/material/Box';
+import { type FormFieldHeaderProps } from '@useweb/ui/FormFieldHeader';
 export type RadioGroupProps<FormSchema, ValueSchema = string> = {
     name: keyof FormSchema;
     options: {
@@ -11,6 +12,7 @@ export type RadioGroupProps<FormSchema, ValueSchema = string> = {
     }) => any;
     sx?: BoxProps['sx'];
     radioWrapperSx?: BoxProps['sx'];
+    header?: FormFieldHeaderProps;
 };
 /**
  * @example

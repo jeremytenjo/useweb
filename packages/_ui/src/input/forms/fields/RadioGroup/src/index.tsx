@@ -3,6 +3,7 @@ import Box, { type BoxProps } from '@mui/material/Box'
 import { useFormContext } from 'react-hook-form'
 import { useComponentUiTheme } from '@useweb/ui-theme'
 import MuiRadio from '@mui/material/Radio'
+import FormFieldHeader, { type FormFieldHeaderProps } from '@useweb/ui/FormFieldHeader'
 
 export type RadioGroupProps<FormSchema, ValueSchema = string> = {
   name: keyof FormSchema
@@ -13,6 +14,7 @@ export type RadioGroupProps<FormSchema, ValueSchema = string> = {
   onChange?: (newValue: { value: ValueSchema }) => any
   sx?: BoxProps['sx']
   radioWrapperSx?: BoxProps['sx']
+  header?: FormFieldHeaderProps
 }
 
 /**
@@ -58,6 +60,7 @@ export default function RadioGroup<FormSchema, ValueSchema = string>(
         ...(props.sx || {}),
       }}
     >
+      {props.header && <FormFieldHeader {...props.header} />}
       {props.options.map((option) => {
         return (
           <Box
