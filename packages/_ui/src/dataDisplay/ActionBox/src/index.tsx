@@ -19,6 +19,7 @@ export type ActionBoxProps = {
   singleCTA?: ActionBoxCtasProps['singleCTA']
   actionBoxCtasProps?: ActionBoxCtasProps
   wrapperProps?: Partial<BoxProps>
+  id?: string
 }
 
 export default function ActionBox(defaultProps: ActionBoxProps) {
@@ -30,6 +31,7 @@ export default function ActionBox(defaultProps: ActionBoxProps) {
   return (
     <Box
       data-id={props['data-id'] || 'ActionBox'}
+      id={props.id}
       sx={{
         borderRadius: '6px',
         border: `1px solid`,
