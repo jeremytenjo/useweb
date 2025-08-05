@@ -13,6 +13,7 @@ export type RadioGroupProps<FormSchema, ValueSchema = string> = {
     sx?: BoxProps['sx'];
     radioWrapperSx?: BoxProps['sx'];
     header?: FormFieldHeaderProps;
+    positionRadioLeft?: boolean;
 };
 /**
  * @example

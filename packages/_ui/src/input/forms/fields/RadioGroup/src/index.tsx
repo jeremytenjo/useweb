@@ -15,6 +15,7 @@ export type RadioGroupProps<FormSchema, ValueSchema = string> = {
   sx?: BoxProps['sx']
   radioWrapperSx?: BoxProps['sx']
   header?: FormFieldHeaderProps
+  positionRadioLeft?: boolean
 }
 
 /**
@@ -73,6 +74,12 @@ export default function RadioGroup<FormSchema, ValueSchema = string>(
               width: '100%',
               cursor: 'pointer',
               ...(props.radioWrapperSx || {}),
+
+              ...(props.positionRadioLeft && {
+                flexDirection: 'row-reverse',
+                width: 'fit-content',
+                ml: '-11px',
+              }),
             }}
             onClick={() => {
               return handleChange({
