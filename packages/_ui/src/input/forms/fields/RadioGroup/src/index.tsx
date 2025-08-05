@@ -52,7 +52,7 @@ export default function RadioGroup<FormSchema, ValueSchema = string>(
   }, [defaultValue])
 
   const handleChange = ({ value }) => {
-    formContext.setValue(name as string, value, {
+    formContext.setValue(name, value, {
       shouldValidate: true,
       shouldDirty: true,
       shouldTouch: true,
@@ -63,7 +63,7 @@ export default function RadioGroup<FormSchema, ValueSchema = string>(
 
   return (
     <Box
-      data-id={`RadioGroup_${name as string}`}
+      data-id={`RadioGroup_${name}`}
       data-field-value={selectedOption}
       sx={{
         display: 'grid',
