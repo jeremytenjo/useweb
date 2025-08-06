@@ -1,0 +1,129 @@
+import React from 'react'
+import Box from '@useweb/ui/Box'
+import Text from '@useweb/ui/Text'
+import type { BoxProps } from '@useweb/ui/Box'
+import Skeleton from '@useweb/ui/Skeleton'
+import Button from '@useweb/ui/Button'
+import Link from '@useweb/ui/Link'
+
+export type TitleHeadingProps = {
+  title: string | React.ReactNode
+  subTitle?: string | React.ReactNode
+  size?: 1 | 2 | 3 | 4
+  sx?: BoxProps['sx']
+  loading?: boolean
+  titleSx?: BoxProps['sx']
+  subTitleSx?: BoxProps['sx']
+  link?: {
+    href: string
+    label: string
+  }
+  titleIconPrefix?: React.ReactNode
+  titleIconAffix?: React.ReactNode
+}
+
+export default function TitleHeading(props: TitleHeadingProps) {
+  const { size = 1 } = props
+
+  return (
+    <Box
+      data-id='TitleHeading'
+      sx={{
+        display: 'grid',
+        gap: 0.6,
+        mb: '24px',
+        position: 'relative',
+        ...(props.sx || {}),
+      }}
+    >
+      <Skeleton
+        loading={props.loading}
+        sx={{
+          width: '200px',
+        }}
+      >
+        <Box
+          data-id='TitleHeadingTitle'
+          sx={{
+            ...((props.titleIconPrefix || props.titleIconAffix) && {
+              display: 'flex',
+              alignItems: 'center',
+              gap: '10px',
+            }),
+          }}
+        >
+          {props.titleIconPrefix || null}
+          {typeof props.title === 'string' ? (
+            <Text
+              data-id='TitleHeading_title'
+              text={props.title}
+              tag={`h${size}`}
+              sx={{
+                color: 'neutral.100',
+                fontSize: TitleHeading_fontSize.title[size],
+                fontWeight: '600',
+                ...(props.titleSx || {}),
+              }}
+            />
+          ) : (
+            props.title
+          )}
+          {props.titleIconAffix || null}
+        </Box>
+      </Skeleton>
+
+      {props.subTitle && (
+        <Skeleton
+          loading={props.loading}
+          sx={{
+            width: '100px',
+          }}
+        >
+          {typeof props.subTitle === 'string' ? (
+            <Text
+              data-id='TitleHeading_subTitle'
+              text={props.subTitle}
+              tag='p'
+              sx={{
+                maxWidth: '600px',
+                color: 'neutral.150',
+                ...(props.subTitleSx || {}),
+              }}
+            />
+          ) : (
+            props.subTitle
+          )}
+        </Skeleton>
+      )}
+
+      {props.link && (
+        <Link
+          href={props?.link?.href}
+          sx={{
+            position: 'absolute',
+            top: ['0', , '7px'],
+            right: '0',
+            height: 'fit-content',
+          }}
+        >
+          <Button name={props.link?.label} variant='outlined' sx={{}}>
+            {props?.link?.label}
+          </Button>
+        </Link>
+      )}
+    </Box>
+  )
+}
+
+export const TitleHeading_fontSize = {
+  title: {
+    1: ['21px', , '30px'],
+    2: ['18px', , '21px'],
+    3: ['16px', , '16px'],
+    4: ['13px', , '12px'],
+  },
+  subTitle: {
+    1: ['12px', , '16px'],
+    2: ['12px', , '14px'],
+  },
+}
