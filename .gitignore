@@ -5,6 +5,7 @@ lerna-debug.log
 firebase-debug.log
 .env.local
 .next
+.DS_Store
 next-app/.next
 
 # exclude 
