@@ -290,6 +290,7 @@ export default function TextField<FormSchema>(defaultProps: TextFieldProps<FormS
             display: 'grid',
             justifyContent: 'end',
             mt: '5px',
+            mb: '-20px',
           }}
         >
           <Text
