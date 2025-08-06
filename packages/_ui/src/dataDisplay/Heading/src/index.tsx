@@ -36,6 +36,7 @@ export default function Heading(props: HeadingProps) {
         ...(props.sx || {}),
       }}
     >
+      {/* Title */}
       <Skeleton
         loading={props.loading}
         sx={{
@@ -72,6 +73,7 @@ export default function Heading(props: HeadingProps) {
         </Box>
       </Skeleton>
 
+      {/* Subtitle */}
       {props.subTitle && (
         <Skeleton
           loading={props.loading}
@@ -96,6 +98,7 @@ export default function Heading(props: HeadingProps) {
         </Skeleton>
       )}
 
+      {/* Link */}
       {props.link && (
         <Link
           href={props?.link?.href}
