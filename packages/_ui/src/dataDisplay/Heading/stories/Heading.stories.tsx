@@ -1,21 +1,21 @@
 //https://storybook.js.org/docs/react/writing-docs/docs-page
 import React from 'react'
 
-import TitleHeading, { type TitleHeadingProps } from '../src/index'
+import Heading, { type HeadingProps } from '../src/index'
 
-const defaultArgs: TitleHeadingProps = {
-  name: 'TitleHeading',
+const defaultArgs: HeadingProps = {
+  title: 'Title',
 }
 
 export default {
-  title: 'dataDisplay/TitleHeading',
+  title: 'dataDisplay/Heading',
   args: defaultArgs,
 }
 
-const Template = (args: TitleHeadingProps) => {
+const Template = (args: HeadingProps) => {
   return (
     <>
-      <TitleHeading {...args} />
+      <Heading {...args} />
     </>
   )
 }
@@ -26,7 +26,7 @@ export const Default = {
   },
 }
 
-// const variantArgs: TitleHeadingProps = {
+// const variantArgs: HeadingProps = {
 //  name: 'World',
 // }
 

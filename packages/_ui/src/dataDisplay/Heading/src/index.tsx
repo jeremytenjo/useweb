@@ -6,7 +6,7 @@ import Skeleton from '@useweb/ui/Skeleton'
 import Button from '@useweb/ui/Button'
 import Link from '@useweb/ui/Link'
 
-export type TitleHeadingProps = {
+export type HeadingProps = {
   title: string | React.ReactNode
   subTitle?: string | React.ReactNode
   size?: 1 | 2 | 3 | 4
@@ -22,12 +22,12 @@ export type TitleHeadingProps = {
   titleIconAffix?: React.ReactNode
 }
 
-export default function TitleHeading(props: TitleHeadingProps) {
+export default function Heading(props: HeadingProps) {
   const { size = 1 } = props
 
   return (
     <Box
-      data-id='TitleHeading'
+      data-id='Heading'
       sx={{
         display: 'grid',
         gap: 0.6,
@@ -43,7 +43,7 @@ export default function TitleHeading(props: TitleHeadingProps) {
         }}
       >
         <Box
-          data-id='TitleHeadingTitle'
+          data-id='HeadingTitle'
           sx={{
             ...((props.titleIconPrefix || props.titleIconAffix) && {
               display: 'flex',
@@ -55,12 +55,12 @@ export default function TitleHeading(props: TitleHeadingProps) {
           {props.titleIconPrefix || null}
           {typeof props.title === 'string' ? (
             <Text
-              data-id='TitleHeading_title'
+              data-id='Heading_title'
               text={props.title}
               tag={`h${size}`}
               sx={{
                 color: 'neutral.100',
-                fontSize: TitleHeading_fontSize.title[size],
+                fontSize: Heading_fontSize.title[size],
                 fontWeight: '600',
                 ...(props.titleSx || {}),
               }}
@@ -81,7 +81,7 @@ export default function TitleHeading(props: TitleHeadingProps) {
         >
           {typeof props.subTitle === 'string' ? (
             <Text
-              data-id='TitleHeading_subTitle'
+              data-id='Heading_subTitle'
               text={props.subTitle}
               tag='p'
               sx={{
@@ -115,7 +115,7 @@ export default function TitleHeading(props: TitleHeadingProps) {
   )
 }
 
-export const TitleHeading_fontSize = {
+export const Heading_fontSize = {
   title: {
     1: ['21px', , '30px'],
     2: ['18px', , '21px'],
