@@ -185,7 +185,7 @@ export const Snackbar = (defaultProps: SnackbarProps) => {
             sx={{
               color: 'neutral.600',
               fontSize: '14px',
-              fontWeight: '500',
+              fontWeight: '700',
               mb: !isSimple ? '3px' : '0',
             }}
           />
