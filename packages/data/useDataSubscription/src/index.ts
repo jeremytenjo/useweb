@@ -111,7 +111,7 @@ export type UseDataSubscriptionPropsReturn<
 
 export default function useDataSubscription<
   DataSchema extends {
-    id: string
+    id: string | number
   },
   CreatorMetadataSchema extends object = any,
   UpdaterMetadataSchema extends object = any,
