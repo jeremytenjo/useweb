@@ -39,7 +39,7 @@ export type UseDataSubscriptionProps<
 > = {
   id: string | undefined
   get: {
-    fetcher?: (props: { next: SWRSubscriptionOptions<DataSchema>['next'] }) => {
+    fetcher?: (props: { next: SWRSubscriptionOptions<DataSchema | null>['next'] }) => {
       unsubscribe: () => any
     }
     onGet?: UseAsyncProps<any, DataSchema>['onResult']
