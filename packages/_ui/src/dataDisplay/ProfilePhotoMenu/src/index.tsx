@@ -5,7 +5,7 @@ import Menu, { MenuProps } from '@useweb/ui/Menu'
 import IconButton from '@useweb/ui/IconButton'
 
 export type ProfilePhotoMenuProps = {
-  photoUrl: string | undefined
+  photoUrl: string | null | undefined
   alt: string | undefined
   items: MenuProps['items']
   triggerSx?: BoxProps['sx']
