@@ -45,6 +45,7 @@ export default function PriceDetailsLabel(defaultProps: PriceDetailsLabelProps) 
           : `"PriceDetailsLabelPrice"`,
         justifyItems: props.row ? 'end' : 'start',
         textAlign: props.row ? 'right' : 'left',
+        justifyContent: props.row ? 'end' : 'start',
 
         ...themeStyleOverrides,
         ...props.sx,
