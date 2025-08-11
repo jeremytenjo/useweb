@@ -22,12 +22,14 @@ export type SidebarLayoutProps = {
   }
   reverseSidebarPosition?: boolean
   moveSidebarBelowContentOnMobile?: boolean
+  sidebarWidth?: string | number
 }
 
 const bannerHeight = '180px'
 
 export default function SidebarLayout(props: SidebarLayoutProps) {
   const hasSidebar = Boolean(props.sidebarComponent)
+  const sidebarWidth = props.sidebarWidth || '300px'
 
   return (
     <Box
@@ -35,7 +37,7 @@ export default function SidebarLayout(props: SidebarLayoutProps) {
       sx={{
         display: 'grid',
         gap: props.hideSidebarOnMobile ? ['0', , '20px'] : '20px',
-        gridTemplateColumns: hasSidebar ? [, , '300px 1fr'] : [, , '1fr'],
+        gridTemplateColumns: hasSidebar ? [, , `${sidebarWidth} 1fr`] : [, , '1fr'],
 
         // Add grid template areas based on moveSidebarBelowContentOnMobile
         gridTemplateAreas: hasSidebar
@@ -52,7 +54,7 @@ export default function SidebarLayout(props: SidebarLayoutProps) {
 
         ...(props.reverseSidebarPosition &&
           hasSidebar && {
-            gridTemplateColumns: [, , '1fr 300px'],
+            gridTemplateColumns: [, , `1fr ${sidebarWidth}`],
           }),
 
         ...((props.sx ?? {}) as any),
