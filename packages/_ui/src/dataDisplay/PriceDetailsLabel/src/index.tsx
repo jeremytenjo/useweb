@@ -36,15 +36,39 @@ export default function PriceDetailsLabel(defaultProps: PriceDetailsLabelProps) 
         ...props.sx,
       }}
     >
-      <Text
+      <Box
         data-id='PriceDetailsLabelPrice'
-        text={`$${priceDollars.toFixed(2).toLocaleString()}`}
-        tag='p'
         sx={{
-          fontSize: '24px',
-          fontWeight: '500',
+          display: 'flex',
+          alignItems: 'flex-start',
         }}
-      />
+      >
+        <Text
+          text='$'
+          tag='span'
+          sx={{
+            fontSize: '24px',
+            fontWeight: '500',
+          }}
+        />
+        <Text
+          text={Math.floor(priceDollars).toString()}
+          tag='span'
+          sx={{
+            fontSize: '24px',
+            fontWeight: '500',
+          }}
+        />
+        <Text
+          text={`${(priceDollars % 1).toFixed(2).slice(2)}`}
+          tag='span'
+          sx={{
+            fontSize: '14px',
+            fontWeight: '500',
+            lineHeight: 1,
+          }}
+        />
+      </Box>
 
       {hasSale && (
         <>
