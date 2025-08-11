@@ -4,6 +4,7 @@ export type PriceDetailsLabelProps = {
     priceDollars: number;
     comparisonPriceDollars?: number;
     sx?: BoxProps['sx'];
+    row?: boolean;
 };
 /**
  * @example
