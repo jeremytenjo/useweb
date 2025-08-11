@@ -40,3 +40,19 @@ export const Row = {
   },
   args: rowArgs,
 }
+
+const discountLabelArgs: PriceDetailsLabelProps = {
+  priceDollars: 29.99,
+  comparisonPriceDollars: 59.99,
+  row: true,
+  discountLabel: (
+    <span style={{ color: '#ff4444', fontWeight: 'bold' }}>Limited Time!</span>
+  ),
+}
+
+export const WithDiscountLabel = {
+  render: (args) => {
+    return <Template {...args} />
+  },
+  args: discountLabelArgs,
+}
