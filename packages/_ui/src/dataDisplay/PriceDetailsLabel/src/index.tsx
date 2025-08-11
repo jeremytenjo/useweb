@@ -7,6 +7,7 @@ export type PriceDetailsLabelProps = {
   priceDollars: number
   comparisonPriceDollars?: number
   sx?: BoxProps['sx']
+  row?: boolean
 }
 
 /**
@@ -29,46 +30,35 @@ export default function PriceDetailsLabel(defaultProps: PriceDetailsLabelProps) 
     <Box
       data-id='PriceDetailsLabel'
       sx={{
-        display: 'flex',
+        display: 'grid',
         gap: 1,
         alignItems: 'center',
+        gridTemplateAreas: props.row
+          ? hasSale
+            ? `"PriceDetailsLabelSalePercentage"
+               "PriceDetailsLabelPrice"
+               "PriceDetailsLabelComparisonPrice"
+               `
+            : `"PriceDetailsLabelPrice"`
+          : hasSale
+          ? `"PriceDetailsLabelPrice" "PriceDetailsLabelComparisonPrice PriceDetailsLabelSalePercentage"`
+          : `"PriceDetailsLabelPrice"`,
+        justifyItems: props.row ? 'end' : 'start',
+        textAlign: props.row ? 'right' : 'left',
+
         ...themeStyleOverrides,
         ...props.sx,
       }}
     >
-      <Box
+      <Text
         data-id='PriceDetailsLabelPrice'
+        text={`$${priceDollars.toFixed(2).toLocaleString()}`}
+        tag='span'
         sx={{
-          display: 'flex',
-          alignItems: 'flex-start',
+          fontSize: '22px',
+          fontWeight: '500',
         }}
-      >
-        <Text
-          text='$'
-          tag='span'
-          sx={{
-            fontSize: '22px',
-            fontWeight: '500',
-          }}
-        />
-        <Text
-          text={Math.floor(priceDollars).toString()}
-          tag='span'
-          sx={{
-            fontSize: '22px',
-            fontWeight: '500',
-          }}
-        />
-        <Text
-          text={`${(priceDollars % 1).toFixed(2).slice(2)}`}
-          tag='span'
-          sx={{
-            fontSize: '13px',
-            fontWeight: '500',
-            lineHeight: 1,
-          }}
-        />
-      </Box>
+      />
 
       {hasSale && (
         <>
@@ -77,10 +67,12 @@ export default function PriceDetailsLabel(defaultProps: PriceDetailsLabelProps) 
             text={`$${comparisonPriceDollars.toFixed(2).toLocaleString()}`}
             tag='p'
             sx={{
-              fontSize: '13px',
+              gridArea: 'PriceDetailsLabelComparisonPrice',
+              fontSize: props.row ? '15px' : '13px',
               fontWeight: '500',
               color: 'neutral.200',
               textDecoration: 'line-through',
+              mt: props.row ? '-10px' : 0,
             }}
           />
 
@@ -89,6 +81,7 @@ export default function PriceDetailsLabel(defaultProps: PriceDetailsLabelProps) 
             text={`${saleDiscountPercentage}% off`}
             tag='p'
             sx={{
+              gridArea: 'PriceDetailsLabelSalePercentage',
               fontSize: '13px',
               fontWeight: '700',
               backgroundColor: '#A0E193',
