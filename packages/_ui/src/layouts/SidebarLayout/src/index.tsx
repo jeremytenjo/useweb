@@ -27,28 +27,33 @@ export type SidebarLayoutProps = {
 const bannerHeight = '180px'
 
 export default function SidebarLayout(props: SidebarLayoutProps) {
+  const hasSidebar = Boolean(props.sidebarComponent)
+
   return (
     <Box
       data-id='SidebarLayout'
       sx={{
         display: 'grid',
         gap: props.hideSidebarOnMobile ? ['0', , '20px'] : '20px',
-        gridTemplateColumns: [, , '300px 1fr'],
+        gridTemplateColumns: hasSidebar ? [, , '300px 1fr'] : [, , '1fr'],
 
         // Add grid template areas based on moveSidebarBelowContentOnMobile
-        gridTemplateAreas: props.moveSidebarBelowContentOnMobile
-          ? [
-              '"content" "sidebar"',
-              ,
-              props.reverseSidebarPosition ? '"content sidebar"' : '"sidebar content"',
-            ]
-          : props.reverseSidebarPosition
-          ? ['"sidebar" "content"', , '"content sidebar"']
-          : ['"sidebar" "content"', , '"sidebar content"'],
+        gridTemplateAreas: hasSidebar
+          ? props.moveSidebarBelowContentOnMobile
+            ? [
+                '"content" "sidebar"',
+                ,
+                props.reverseSidebarPosition ? '"content sidebar"' : '"sidebar content"',
+              ]
+            : props.reverseSidebarPosition
+            ? ['"sidebar" "content"', , '"content sidebar"']
+            : ['"sidebar" "content"', , '"sidebar content"']
+          : '"content"',
 
-        ...(props.reverseSidebarPosition && {
-          gridTemplateColumns: [, , '1fr 300px'],
-        }),
+        ...(props.reverseSidebarPosition &&
+          hasSidebar && {
+            gridTemplateColumns: [, , '1fr 300px'],
+          }),
 
         ...((props.sx ?? {}) as any),
       }}
@@ -96,21 +101,23 @@ export default function SidebarLayout(props: SidebarLayoutProps) {
       ) : null}
 
       {/* Sidebar */}
-      <Box
-        data-id='SidebarLayout_Sidebar'
-        sx={{
-          maxWidth: [, , '600px'],
-          m: '0 auto',
-          display: [props.hideSidebarOnMobile ? 'none' : 'block', , 'block'],
-          gridArea: 'sidebar',
-          height: 'fit-content',
-          width: '100%',
+      {hasSidebar && (
+        <Box
+          data-id='SidebarLayout_Sidebar'
+          sx={{
+            maxWidth: [, , '600px'],
+            m: '0 auto',
+            display: [props.hideSidebarOnMobile ? 'none' : 'block', , 'block'],
+            gridArea: 'sidebar',
+            height: 'fit-content',
+            width: '100%',
 
-          ...((props.sidebarSx ?? {}) as any),
-        }}
-      >
-        {props.sidebarComponent}
-      </Box>
+            ...((props.sidebarSx ?? {}) as any),
+          }}
+        >
+          {props.sidebarComponent}
+        </Box>
+      )}
       {/* Content */}
       <Box
         data-id='SidebarLayout_ContentWrapper'
