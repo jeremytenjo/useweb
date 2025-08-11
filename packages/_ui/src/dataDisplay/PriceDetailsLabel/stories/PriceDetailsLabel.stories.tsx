@@ -7,6 +7,9 @@ const defaultArgs: PriceDetailsLabelProps = {
   priceDollars: 100,
   comparisonPriceDollars: 150,
   row: false,
+  discountLabel: (
+    <span style={{ color: '#ff4444', fontWeight: 'bold' }}>Limited Time!</span>
+  ),
 }
 
 export default {

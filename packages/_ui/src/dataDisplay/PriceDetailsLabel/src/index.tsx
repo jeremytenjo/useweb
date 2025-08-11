@@ -8,6 +8,7 @@ export type PriceDetailsLabelProps = {
   comparisonPriceDollars?: number
   sx?: BoxProps['sx']
   row?: boolean
+  discountLabel?: React.ReactNode
 }
 
 /**
@@ -35,13 +36,28 @@ export default function PriceDetailsLabel(defaultProps: PriceDetailsLabelProps) 
         alignItems: 'center',
         gridTemplateAreas: props.row
           ? hasSale
-            ? `"PriceDetailsLabelSalePercentage"
-               "PriceDetailsLabelPrice"
-               "PriceDetailsLabelComparisonPrice"
-               `
+            ? props.discountLabel
+              ? `"PriceDetailsLabelSalePercentage"
+                 "PriceDetailsLabelDiscountLabel"
+                 "PriceDetailsLabelPrice"
+                 "PriceDetailsLabelComparisonPrice"
+                 `
+              : `"PriceDetailsLabelSalePercentage"
+                 "PriceDetailsLabelPrice"
+                 "PriceDetailsLabelComparisonPrice"
+                 `
+            : props.discountLabel
+            ? `"PriceDetailsLabelPrice"
+               "PriceDetailsLabelDiscountLabel"`
             : `"PriceDetailsLabelPrice"`
           : hasSale
-          ? `"PriceDetailsLabelPrice PriceDetailsLabelComparisonPrice PriceDetailsLabelSalePercentage"`
+          ? props.discountLabel
+            ? `"PriceDetailsLabelPrice PriceDetailsLabelComparisonPrice PriceDetailsLabelSalePercentage"
+               "PriceDetailsLabelDiscountLabel PriceDetailsLabelDiscountLabel PriceDetailsLabelDiscountLabel"`
+            : `"PriceDetailsLabelPrice PriceDetailsLabelComparisonPrice PriceDetailsLabelSalePercentage"`
+          : props.discountLabel
+          ? `"PriceDetailsLabelPrice"
+             "PriceDetailsLabelDiscountLabel"`
           : `"PriceDetailsLabelPrice"`,
         justifyItems: props.row ? 'end' : 'start',
         textAlign: props.row ? 'right' : 'left',
@@ -95,6 +111,19 @@ export default function PriceDetailsLabel(defaultProps: PriceDetailsLabelProps) 
             }}
           />
         </>
+      )}
+
+      {props.discountLabel && (
+        <Box
+          data-id='PriceDetailsLabelDiscountLabel'
+          sx={{
+            gridArea: 'PriceDetailsLabelDiscountLabel',
+            justifySelf: props.row ? 'end' : 'start',
+            mt: !props.row ? '-5px' : 0,
+          }}
+        >
+          {props.discountLabel}
+        </Box>
       )}
     </Box>
   )
