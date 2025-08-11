@@ -56,7 +56,7 @@ export default function PriceDetailsLabel(defaultProps: PriceDetailsLabelProps) 
         text={`$${priceDollars.toFixed(2).toLocaleString()}`}
         tag='span'
         sx={{
-          fontSize: '22px',
+          fontSize: '20px',
           fontWeight: '500',
         }}
       />
