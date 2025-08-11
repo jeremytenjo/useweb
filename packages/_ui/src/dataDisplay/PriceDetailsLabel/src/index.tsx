@@ -26,6 +26,7 @@ export default function PriceDetailsLabel(defaultProps: PriceDetailsLabelProps) 
   const saleDiscountPercentage = hasSale
     ? Math.round(((comparisonPriceDollars - priceDollars) / comparisonPriceDollars) * 100)
     : 0
+  const showDiscountLabel = Boolean(props.discountLabel && props.comparisonPriceDollars)
 
   return (
     <Box
@@ -36,7 +37,7 @@ export default function PriceDetailsLabel(defaultProps: PriceDetailsLabelProps) 
         alignItems: 'center',
         gridTemplateAreas: props.row
           ? hasSale
-            ? props.discountLabel
+            ? showDiscountLabel
               ? `"PriceDetailsLabelSalePercentage"
                  "PriceDetailsLabelDiscountLabel"
                  "PriceDetailsLabelPrice"
@@ -46,16 +47,16 @@ export default function PriceDetailsLabel(defaultProps: PriceDetailsLabelProps) 
                  "PriceDetailsLabelPrice"
                  "PriceDetailsLabelComparisonPrice"
                  `
-            : props.discountLabel
+            : showDiscountLabel
             ? `"PriceDetailsLabelPrice"
                "PriceDetailsLabelDiscountLabel"`
             : `"PriceDetailsLabelPrice"`
           : hasSale
-          ? props.discountLabel
+          ? showDiscountLabel
             ? `"PriceDetailsLabelPrice PriceDetailsLabelComparisonPrice PriceDetailsLabelSalePercentage"
                "PriceDetailsLabelDiscountLabel PriceDetailsLabelDiscountLabel PriceDetailsLabelDiscountLabel"`
             : `"PriceDetailsLabelPrice PriceDetailsLabelComparisonPrice PriceDetailsLabelSalePercentage"`
-          : props.discountLabel
+          : showDiscountLabel
           ? `"PriceDetailsLabelPrice"
              "PriceDetailsLabelDiscountLabel"`
           : `"PriceDetailsLabelPrice"`,
@@ -113,7 +114,7 @@ export default function PriceDetailsLabel(defaultProps: PriceDetailsLabelProps) 
         </>
       )}
 
-      {props.discountLabel && (
+      {showDiscountLabel && (
         <Box
           data-id='PriceDetailsLabelDiscountLabel'
           sx={{
