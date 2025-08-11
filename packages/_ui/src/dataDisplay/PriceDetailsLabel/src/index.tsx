@@ -97,6 +97,7 @@ export default function PriceDetailsLabel(defaultProps: PriceDetailsLabelProps) 
               py: 0.5,
               color: 'neutral.600',
               width: 'fit-content',
+              whiteSpace: 'nowrap',
             }}
           />
         </>
