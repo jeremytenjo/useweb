@@ -63,7 +63,7 @@ export default function PriceDetailsLabel(defaultProps: PriceDetailsLabelProps) 
           text={`${(priceDollars % 1).toFixed(2).slice(2)}`}
           tag='span'
           sx={{
-            fontSize: '14px',
+            fontSize: '13px',
             fontWeight: '500',
             lineHeight: 1,
           }}
