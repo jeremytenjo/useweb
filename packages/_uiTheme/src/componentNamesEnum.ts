@@ -23,6 +23,7 @@ const muiComponents = [
   'InfiniteTable', 
   'List', 
   'Pill', 
+  'PriceDetailsLabel', 
   'ProfilePhotoMenu', 
   'Rating', 
   'RouterLinkedSelect', 
