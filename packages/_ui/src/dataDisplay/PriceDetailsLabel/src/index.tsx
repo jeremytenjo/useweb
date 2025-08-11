@@ -47,7 +47,7 @@ export default function PriceDetailsLabel(defaultProps: PriceDetailsLabelProps) 
           text='$'
           tag='span'
           sx={{
-            fontSize: '24px',
+            fontSize: '22px',
             fontWeight: '500',
           }}
         />
@@ -55,7 +55,7 @@ export default function PriceDetailsLabel(defaultProps: PriceDetailsLabelProps) 
           text={Math.floor(priceDollars).toString()}
           tag='span'
           sx={{
-            fontSize: '24px',
+            fontSize: '22px',
             fontWeight: '500',
           }}
         />
