@@ -53,7 +53,7 @@ export default function ${namePascalCase}(defaultProps: ${namePascalCase}Props) 
 ]
 
 const template: SuperCodeGeneratorTemplateSchema = {
-  type: 'UI Component',
+  type: '@useweb/ui Component',
   files,
 }
 
