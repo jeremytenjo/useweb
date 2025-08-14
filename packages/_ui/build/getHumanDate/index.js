@@ -1,0 +1,1 @@
+import a,{formatDate as m}from"@useweb/date";function n(e){let t;return e.date&&(typeof e.date=="number"?t=m({date:e.date,format:`MMM DD, YYYY ${e.showTime?"h:mm a.":""}`}).date:t=a(e.date).format(`MMM DD, YYYY ${e.showTime?"h:mm a.":""}`)),{human:t}}export{n as default};

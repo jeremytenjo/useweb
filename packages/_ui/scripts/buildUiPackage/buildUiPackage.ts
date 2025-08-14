@@ -14,7 +14,9 @@ export default async function buildUiPackage() {
 
   let packagesToUpdate: string[] = unCommittedFiles
     .filter((file: string) => {
-      return file.includes('src/') && !file.includes('stories/')
+      return (
+        file.includes('src/') && !file.includes('stories/') && !file.includes('tests/')
+      )
     })
     .map((uncommitedFile: string) => {
       return getUiComponentNameFromPath({ filePath: uncommitedFile }).name
