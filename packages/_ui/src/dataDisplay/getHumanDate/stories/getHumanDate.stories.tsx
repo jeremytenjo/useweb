@@ -1,40 +1,48 @@
 //https://storybook.js.org/docs/react/writing-docs/docs-page
+// https://github.com/storybookjs/storybook/tree/next/code/frameworks/nextjs?ref=storybook-blog
 import React from 'react'
 import AsyncTester from '@useweb/async-tester'
+import { getToday } from '@useweb/date'
 
-import getHumanDate, { type GetHumanDateProps } from '../src/index'
+import getHumanDate, {
+  type GetHumanDateProps,
+  type GetHumanDateReturn,
+} from '../src/index.js'
 
 const defaultArgs: GetHumanDateProps = {
-  name: 'getHumanDate',
+  date: getToday(),
 }
 
 export default {
   title: 'dataDisplay/getHumanDate',
   args: defaultArgs,
-  component: getHumanDate,
+  parameters: {
+    signInAs: false,
+  },
 }
 
-const Template = (args: GetHumanDateProps) => {
-  const fn = async () => getHumanDate(args)
+// eslint-disable-next-line @typescript-eslint/no-unused-vars
+const Template = (args: typeof defaultArgs) => {
+  const fn = async (triggerProps = {}) => {
+    return getHumanDate({ ...args, ...triggerProps })
+  }
 
   return (
     <>
-      <AsyncTester fn={fn} autoExec />
+      <AsyncTester<GetHumanDateReturn, GetHumanDateProps> fn={fn} autoExec />
     </>
   )
 }
 
 export const Default = {
-  render: (args) => {
+  render: (args: GetHumanDateProps) => {
     return <Template {...args} />
   },
 }
 
-// const variantArgs: GetHumanDateProps = {
-//  name: 'World',
-// }
-
 // export const Variant = {
 //  ...Default,
-//  args: variantArgs
+//  args: {
+//  ...defaultArgs,
+// } satisfies GetHumanDateProps
 // }
