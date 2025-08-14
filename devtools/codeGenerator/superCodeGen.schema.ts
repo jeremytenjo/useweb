@@ -62,6 +62,7 @@ export const old = [
 ]
 
 import uiComponent from './templates/uiComponent.js'
+import uiFunction from './templates/uiFunction.js'
 import muiComponentPackage from './templates/muiComponent.js'
 import componentPackage from './templates/componentPackage.js'
 import functionPackage from './templates/functionPackage.js'
@@ -69,6 +70,7 @@ import functions from './templates/function.js'
 
 export default [
   uiComponent,
+  uiFunction,
   componentPackage,
   functionPackage,
   functions,
