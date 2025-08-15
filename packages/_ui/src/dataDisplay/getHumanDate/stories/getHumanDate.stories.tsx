@@ -3,11 +3,7 @@
 import React from 'react'
 import AsyncTester from '@useweb/async-tester'
 import { getToday } from '@useweb/date'
-
-import getHumanDate, {
-  type GetHumanDateProps,
-  type GetHumanDateReturn,
-} from '../src/index.js'
+import getHumanDate, { GetHumanDateProps, GetHumanDateReturn } from '../src'
 
 const defaultArgs: GetHumanDateProps = {
   date: getToday(),
