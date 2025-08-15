@@ -6,6 +6,9 @@ export type PriceDetailsLabelProps = {
     sx?: BoxProps['sx'];
     row?: boolean;
     discountLabel?: React.ReactNode;
+    priceSx?: BoxProps['sx'];
+    comparisonPriceSx?: BoxProps['sx'];
+    salePercentageSx?: BoxProps['sx'];
 };
 /**
  * @example

@@ -9,6 +9,9 @@ export type PriceDetailsLabelProps = {
   sx?: BoxProps['sx']
   row?: boolean
   discountLabel?: React.ReactNode
+  priceSx?: BoxProps['sx']
+  comparisonPriceSx?: BoxProps['sx']
+  salePercentageSx?: BoxProps['sx']
 }
 
 /**
@@ -75,6 +78,7 @@ export default function PriceDetailsLabel(defaultProps: PriceDetailsLabelProps) 
         sx={{
           fontSize: '18px',
           fontWeight: '500',
+          ...props.priceSx,
         }}
       />
 
@@ -91,6 +95,7 @@ export default function PriceDetailsLabel(defaultProps: PriceDetailsLabelProps) 
               color: 'neutral.200',
               textDecoration: 'line-through',
               mt: props.row ? '-10px' : 0,
+              ...props.comparisonPriceSx,
             }}
           />
 
@@ -109,6 +114,7 @@ export default function PriceDetailsLabel(defaultProps: PriceDetailsLabelProps) 
               color: 'neutral.600',
               width: 'fit-content',
               whiteSpace: 'nowrap',
+              ...props.salePercentageSx,
             }}
           />
         </>
