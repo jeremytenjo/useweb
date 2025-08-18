@@ -341,11 +341,11 @@ export async function getUserFromDatabase<UserSchema>(props: {
     throw new Error('Supabase client is required')
   }
 
-  // search by displayName
+  // search by username
   if (props.idIsDisplayName) {
     if (props.cachedUsers) {
       const cachedUser = props.cachedUsers.find((user: any) => {
-        return user?.displayName === props.id
+        return user?.username === props.id
       })
       if (cachedUser) {
         return cachedUser
@@ -355,7 +355,7 @@ export async function getUserFromDatabase<UserSchema>(props: {
     const { data: users, error } = await props.supabase
       .from(usersCollectionName)
       .select('*')
-      .eq('displayName', props.id)
+      .eq('username', props.id)
       .limit(1)
 
     if (error || !users?.length) {
@@ -452,7 +452,7 @@ export async function updateUserData<UserSchema>(props: UpdateUserDataProps<User
 export type UseUserProps<UserSchema = any> = {
   id?: string | undefined
   getOptions?: Omit<UseDataProps<UserSchema>['get'], 'fetcher'>
-  // search by displayName
+  // search by username
   idIsDisplayName?: boolean
   supabase?: SupabaseClient
 }
@@ -597,7 +597,7 @@ export function useUsers<
 
 export async function getIsUsernameTaken<
   UserSchema extends {
-    displayName: string
+    username: string
   },
 >(props: { username: string; supabase: SupabaseClient }) {
   if (!props.username) {
@@ -607,7 +607,7 @@ export async function getIsUsernameTaken<
   const { data: users, error } = await props.supabase
     .from(usersCollectionName)
     .select('id')
-    .eq('displayName', props.username)
+    .eq('username', props.username)
     .limit(1)
 
   if (error) {
