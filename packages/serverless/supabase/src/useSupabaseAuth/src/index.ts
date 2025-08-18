@@ -155,7 +155,7 @@ export default function useSupabaseAuth<
     if (auth) {
       const {
         data: { subscription },
-      } = auth.auth.onAuthStateChange(async (event, session) => {
+      } = auth.auth.onAuthStateChange(async (_, session) => {
         const userIsSignedIn = Boolean(session?.user?.id)
 
         if (!authStore.user && userIsSignedIn && !authStore.isSigningIn) {
@@ -595,11 +595,10 @@ export function useUsers<
   }
 }
 
-export async function getIsUsernameTaken<
-  UserSchema extends {
-    username: string
-  },
->(props: { username: string; supabase: SupabaseClient }) {
+export async function getIsUsernameTaken(props: {
+  username: string
+  supabase: SupabaseClient
+}) {
   if (!props.username) {
     throw new Error(`username is undefined`, { cause: {} })
   }
