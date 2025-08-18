@@ -4,7 +4,7 @@ export type FullLogoLinkProps = {
     width?: string;
     sx?: LinkProps['sx'];
     onClick?: () => void;
-    overrideHref?: string;
+    href?: string;
 };
 /**
  * @example

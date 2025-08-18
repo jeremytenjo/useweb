@@ -6,7 +6,7 @@ export type FullLogoLinkProps = {
   width?: string
   sx?: LinkProps['sx']
   onClick?: () => void
-  overrideHref?: string
+  href?: string
 }
 
 /**
@@ -22,7 +22,7 @@ export default function FullLogoLink(props: FullLogoLinkProps) {
         ...(props.sx ?? {}),
       }}
       onClick={props?.onClick}
-      href={props?.overrideHref || '/'}
+      href={props?.href || '/'}
     >
       <Image
         src={'/images/logo/logo-full.svg'}
