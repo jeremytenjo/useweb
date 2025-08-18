@@ -10,7 +10,7 @@ export type UseUserProps<UserSchema = any> = {
   getOptions?: Omit<UseDataProps<UserSchema>['get'], 'fetcher'>
   // search by username
   idIsDisplayName?: boolean
-  supabase?: SupabaseClient
+  supabaseClient?: SupabaseClient
 }
 
 export default function useUser<
@@ -28,7 +28,7 @@ export default function useUser<
         const user = await getUserFromDatabase<UserSchema>({
           id: props.id,
           idIsDisplayName: props.idIsDisplayName,
-          supabase: props.supabase,
+          supabaseClient: props.supabaseClient,
         })
         return user ? [user] : []
       },
@@ -61,7 +61,7 @@ export default function useUser<
   const getUser = async (props: {
     id: string
     debug?: boolean
-    supabase?: SupabaseClient
+    supabaseClient?: SupabaseClient
   }): Promise<UserSchema | undefined> => {
     const cachedUsers: any[] =
       dataCache.getData({
@@ -77,7 +77,7 @@ export default function useUser<
       const databaseUser = await getUserFromDatabase<UserSchema>({
         id: props.id,
         errorMessage: `Couldn't find other user in conversation with id ${props.id}`,
-        supabase: props.supabase,
+        supabaseClient: props.supabaseClient,
       })
 
       if (databaseUser) {
@@ -110,7 +110,7 @@ export default function useUser<
     const databaseUser = await getUserFromDatabase<UserSchema>({
       id: props.id,
       errorMessage: `Couldn't find other user in conversation with id ${props.id}`,
-      supabase: props.supabase,
+      supabaseClient: props.supabaseClient,
     })
 
     if (databaseUser) {

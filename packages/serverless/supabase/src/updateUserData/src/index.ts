@@ -8,19 +8,19 @@ export type UpdateUserDataProps<UserSchema> = {
   uid: string
   updatedData?: Partial<UserSchema>
   preventRefetchDatabaseUser?: boolean
-  supabase: SupabaseClient
+  supabaseClient: SupabaseClient
 }
 
 export default async function updateUserData<UserSchema>(
   props: UpdateUserDataProps<UserSchema>,
 ) {
-  assert({ props, requiredProps: ['uid', 'supabase'] })
+  assert({ props, requiredProps: ['uid', 'supabaseClient'] })
 
   if (!props.updatedData) {
     throw new Error('missing updatedData')
   }
 
-  const { error } = await props.supabase
+  const { error } = await props.supabaseClient
     .from(usersCollectionName)
     .update(props.updatedData as any)
     .eq('id', props.uid)
@@ -30,7 +30,9 @@ export default async function updateUserData<UserSchema>(
   }
 
   if (!props.preventRefetchDatabaseUser) {
-    await refetchDatabaseUser<UserSchema>()
+    await refetchDatabaseUser<UserSchema>({
+      supabaseClient: props.supabaseClient,
+    })
   }
 }
 

@@ -8,7 +8,7 @@ export type GetUserFromDatabaseProps = {
   errorMessage?: string
   cachedUsers?: any[] | undefined
   idIsDisplayName?: boolean
-  supabase?: SupabaseClient
+  supabaseClient: SupabaseClient
 }
 
 export default async function getUserFromDatabase<UserSchema>(
@@ -27,8 +27,8 @@ export default async function getUserFromDatabase<UserSchema>(
     }
   }
 
-  if (!props.supabase) {
-    throw new Error('Supabase client is required')
+  if (!props.supabaseClient) {
+    throw new Error('props.supabaseClient is undefined')
   }
 
   // search by username
@@ -42,7 +42,7 @@ export default async function getUserFromDatabase<UserSchema>(
       }
     }
 
-    const { data: users, error } = await props.supabase
+    const { data: users, error } = await props.supabaseClient
       .from(usersCollectionName)
       .select('*')
       .eq('username', props.id)
@@ -69,7 +69,7 @@ export default async function getUserFromDatabase<UserSchema>(
     }
   }
 
-  const { data: user, error } = await props.supabase
+  const { data: user, error } = await props.supabaseClient
     .from(usersCollectionName)
     .select('*')
     .eq('id', props.id)

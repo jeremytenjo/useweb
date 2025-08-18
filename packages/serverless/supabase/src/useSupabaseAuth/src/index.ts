@@ -163,6 +163,7 @@ export default function useSupabaseAuth<
             userDoc = await getUserFromDatabase<UserSchema>({
               id: session?.user?.id,
               supressError: true,
+              supabaseClient,
             })
 
             if (!userDoc && session?.user) {
