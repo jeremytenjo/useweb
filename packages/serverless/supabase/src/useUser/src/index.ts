@@ -13,7 +13,7 @@ export type UseUserProps<UserSchema = any> = {
   supabase?: SupabaseClient
 }
 
-export default function useUsers<
+export default function useUser<
   UserSchema extends {
     id: string
   },
@@ -150,4 +150,4 @@ export default function useUsers<
   }
 }
 
-export type UseUsersReturn = ReturnType<typeof useUsers>
+export type UseUserReturn = ReturnType<typeof useUser>
