@@ -1,11 +1,10 @@
 import { useEffect, useMemo } from 'react'
-import type { User, Session, SupabaseClient } from '@supabase/supabase-js'
+import type { User, SupabaseClient } from '@supabase/supabase-js'
 import create from 'zustand'
 import useAsync, { type UseAsyncProps } from '@useweb/use-async'
 import assert from '@useweb/assert'
 import useData, { type UseDataProps } from '@useweb/use-data'
 import useDataCache from '@useweb/use-data/useDataCache'
-import crossfetch from 'cross-fetch'
 
 const usersCollectionName = 'users'
 
