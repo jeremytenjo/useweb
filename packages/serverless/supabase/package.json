@@ -1,6 +1,6 @@
 {
   "name": "@useweb/supabase-builder",
-  "version": "1.1.4",
+  "version": "1.1.5",
   "author": "Jeremy Tenjo",
   "type": "module",
   "private": true,
@@ -16,7 +16,8 @@
     "@useweb/async-tester": "3.2.1",
     "@useweb/use-async": "7.14.1",
     "@useweb/use-data": "23.0.7",
-    "zustand": "4.1.1"
+    "zustand": "4.1.1",
+    "react": "^18.0.0"
   },
   "devDependencies": {
     "@supabase/postgrest-js": "1.19.4",
