@@ -234,7 +234,9 @@ export default function useSupabaseAuth<
       authStore.setWasUserSignedIn(false)
       localStorage.setItem(wasUserSignedInKey, 'false')
       authStore.setUser(undefined)
-      await supabaseClient.auth.signOut()
+      await supabaseClient.auth.signOut({
+        scope: 'local',
+      })
       onSignOut()
     }
   }
