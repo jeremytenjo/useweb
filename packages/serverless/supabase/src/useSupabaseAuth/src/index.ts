@@ -78,7 +78,7 @@ export type UseSupabaseAuthProps<
   SignUpFetcherProps,
   OnSignUpProps = any,
 > = {
-  auth: SupabaseClient
+  supabaseClient: SupabaseClient
   // sign in
   signInFetcher: UseAsyncProps<SignInFetcherProps>['fn']
   onSignIn?: (props: { result: UserSchema }) => any
@@ -108,7 +108,7 @@ export default function useSupabaseAuth<
   SignUpFetcherProps,
   OnSignUpProps = any,
 >({
-  auth,
+  supabaseClient,
 
   signInFetcher,
   onSignIn = () => {
@@ -152,10 +152,10 @@ export default function useSupabaseAuth<
       window.localStorage.getItem(wasUserSignedInKey) === 'true',
     )
 
-    if (auth) {
+    if (supabaseClient) {
       const {
         data: { subscription },
-      } = auth.auth.onAuthStateChange(async (_, session) => {
+      } = supabaseClient.auth.onAuthStateChange(async (_, session) => {
         const userIsSignedIn = Boolean(session?.user?.id)
 
         if (!authStore.user && userIsSignedIn && !authStore.isSigningIn) {
@@ -236,7 +236,7 @@ export default function useSupabaseAuth<
       authStore.setWasUserSignedIn(false)
       localStorage.setItem(wasUserSignedInKey, 'false')
       authStore.setUser(undefined)
-      await auth.auth.signOut()
+      await supabaseClient.auth.signOut()
       onSignOut()
     }
   }
@@ -279,7 +279,7 @@ export default function useSupabaseAuth<
     isSigningIn,
     signingInError: signIn.publicErrorMessage || signIn.error || authStore.signingInError,
     signOut,
-    auth,
+    supabaseClient,
     setUser,
     refetchDatabaseUser,
     refetchingDatabaseUser: authStore.refetchingFirestoreUser,
