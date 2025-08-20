@@ -5,6 +5,7 @@ import type { BoxProps } from '@useweb/ui/Box'
 import Skeleton from '@useweb/ui/Skeleton'
 import Button from '@useweb/ui/Button'
 import Link from '@useweb/ui/Link'
+import { useComponentUiTheme } from '@useweb/ui-theme'
 
 export type HeadingProps = {
   title: string | React.ReactNode
@@ -22,7 +23,11 @@ export type HeadingProps = {
   titleIconAffix?: React.ReactNode
 }
 
-export default function Heading(props: HeadingProps) {
+export default function Heading(defaultProps: HeadingProps) {
+  const { props, themeStyleOverrides } = useComponentUiTheme<HeadingProps>({
+    defaultProps,
+    componentName: 'Heading',
+  })
   const { size = 1 } = props
 
   return (
@@ -33,6 +38,7 @@ export default function Heading(props: HeadingProps) {
         gap: 0.6,
         mb: '24px',
         position: 'relative',
+        ...(themeStyleOverrides || {}),
         ...(props.sx || {}),
       }}
     >
