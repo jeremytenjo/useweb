@@ -142,6 +142,7 @@ export default function ConfirmationButton<
         ctas={
           <>
             <Button
+              data-id='ConfirmationButtonCancelButton'
               sx={{
                 width: 'fit-content',
               }}
@@ -156,6 +157,7 @@ export default function ConfirmationButton<
               {cancelText || 'Cancel'}
             </Button>
             <Button
+              data-id='ConfirmationButtonAcceptButton'
               name='accept'
               variant={acceptButtonVariant}
               {...acceptButtonProps}
