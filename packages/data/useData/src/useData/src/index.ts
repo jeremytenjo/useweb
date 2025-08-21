@@ -52,9 +52,9 @@ export { genDataId } from './handlers/useGet'
 export type UseDataProps<
   DataSchema,
   FetcherPayloadProps extends object = any,
-  CreatorPayloadProps extends object = any,
-  UpdaterPayloadProps extends object = any,
-  RemoverPayloadProps extends object = any,
+  CreatorPayloadProps extends object | void = any,
+  UpdaterPayloadProps extends object | void = any,
+  RemoverPayloadProps extends object | void = any,
   CreatorReturnExtraData = any,
 > = {
   id: string | undefined
@@ -72,9 +72,9 @@ export type UseDataProps<
 export type UseDataReturn<
   DataSchema,
   FetcherPayloadProps extends object,
-  CreatorPayloadProps extends object = any,
-  UpdaterPayloadProps extends object = any,
-  RemoverPayloadProps extends object = any,
+  CreatorPayloadProps extends object | void = any,
+  UpdaterPayloadProps extends object | void = any,
+  RemoverPayloadProps extends object | void = any,
   CreatorReturnExtraData = any,
 > = {
   get: GetReturn<DataSchema, FetcherPayloadProps>
