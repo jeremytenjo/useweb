@@ -32,6 +32,19 @@ export default function FullLogoLink(props: FullLogoLinkProps) {
         sx={{
           width: props.width || '200px',
           height: 'auto',
+          display: ['none', 'block'],
+        }}
+      />
+
+      <Image
+        src={'/images/logo/logo.svg'}
+        alt='Official Logo'
+        width={100}
+        height={100}
+        sx={{
+          width: props.width || '200px',
+          height: 'auto',
+          display: ['block', 'none'],
         }}
       />
     </Link>
