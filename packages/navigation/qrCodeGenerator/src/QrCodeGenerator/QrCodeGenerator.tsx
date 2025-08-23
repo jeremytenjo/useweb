@@ -34,6 +34,7 @@ export default function QrCodeGenerator(props: QrCodeGeneratorProps) {
   const [url, setUrl] = useState(defaultUrl)
   const [error, setError] = useState<string | null>(null)
   const [showQr, setShowQr] = useState(!!defaultUrl)
+  const [downloadFormat, setDownloadFormat] = useState<'svg' | 'png'>('svg')
 
   const handleGenerate = () => {
     if (!url.trim()) {
@@ -69,24 +70,49 @@ export default function QrCodeGenerator(props: QrCodeGeneratorProps) {
     const svgElement = qrRef.current?.querySelector('svg')
     if (!svgElement) return
 
-    // Get the SVG data
-    const svgData = new XMLSerializer().serializeToString(svgElement)
+    if (downloadFormat === 'svg') {
+      // Download as SVG
+      const svgData = new XMLSerializer().serializeToString(svgElement)
+      const svgBlob = new Blob([svgData], { type: 'image/svg+xml;charset=utf-8' })
 
-    // Create a blob with the SVG data
-    const svgBlob = new Blob([svgData], { type: 'image/svg+xml;charset=utf-8' })
+      const link = document.createElement('a')
+      link.download = `qr-code-${Date.now()}.svg`
+      link.href = URL.createObjectURL(svgBlob)
 
-    // Create download link
-    const link = document.createElement('a')
-    link.download = `qr-code-${Date.now()}.svg`
-    link.href = URL.createObjectURL(svgBlob)
+      document.body.appendChild(link)
+      link.click()
+      document.body.removeChild(link)
 
-    // Trigger download
-    document.body.appendChild(link)
-    link.click()
-    document.body.removeChild(link)
+      URL.revokeObjectURL(link.href)
+    } else {
+      // Download as PNG
+      const svgData = new XMLSerializer().serializeToString(svgElement)
+      const svgBlob = new Blob([svgData], { type: 'image/svg+xml;charset=utf-8' })
+      const url = URL.createObjectURL(svgBlob)
 
-    // Clean up the object URL
-    URL.revokeObjectURL(link.href)
+      const canvas = document.createElement('canvas')
+      canvas.width = size
+      canvas.height = size
+      const ctx = canvas.getContext('2d')
+
+      if (!ctx) return
+
+      const img = new Image()
+      img.onload = () => {
+        ctx.drawImage(img, 0, 0, size, size)
+
+        const link = document.createElement('a')
+        link.download = `qr-code-${Date.now()}.png`
+        link.href = canvas.toDataURL('image/png')
+
+        document.body.appendChild(link)
+        link.click()
+        document.body.removeChild(link)
+
+        URL.revokeObjectURL(url)
+      }
+      img.src = url
+    }
   }
 
   const handleKeyPress = (event: React.KeyboardEvent) => {
@@ -178,14 +204,39 @@ export default function QrCodeGenerator(props: QrCodeGeneratorProps) {
           />
 
           {showDownloadButton && (
-            <Button
-              name='download-qr-code'
-              onClick={handleDownload}
-              variant='outlined'
-              sx={{ marginTop: 1 }}
-            >
-              Download SVG
-            </Button>
+            <Box sx={{ display: 'grid', gap: 2, width: '100%' }}>
+              <Box sx={{ display: 'grid', gap: 1 }}>
+                <Text text='Download Format:' variant='body2' />
+                <Box
+                  component='select'
+                  sx={{
+                    padding: '8px 12px',
+                    border: '1px solid #ccc',
+                    borderRadius: '4px',
+                    fontSize: '14px',
+                    backgroundColor: '#fff',
+                    cursor: 'pointer',
+                  }}
+                  {...({
+                    value: downloadFormat,
+                    onChange: (e: React.ChangeEvent<HTMLSelectElement>) =>
+                      setDownloadFormat(e.target.value as 'svg' | 'png'),
+                  } as any)}
+                >
+                  <option value='svg'>SVG (Vector)</option>
+                  <option value='png'>PNG (Raster)</option>
+                </Box>
+              </Box>
+
+              <Button
+                name='download-qr-code'
+                onClick={handleDownload}
+                variant='outlined'
+                sx={{ width: '100%' }}
+              >
+                Download {downloadFormat.toUpperCase()}
+              </Button>
+            </Box>
           )}
         </Box>
       )}
