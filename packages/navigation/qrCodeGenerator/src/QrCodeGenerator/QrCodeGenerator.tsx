@@ -69,33 +69,24 @@ export default function QrCodeGenerator(props: QrCodeGeneratorProps) {
     const svgElement = qrRef.current?.querySelector('svg')
     if (!svgElement) return
 
-    // Convert SVG to canvas for download
-    const canvas = document.createElement('canvas')
-    canvas.width = size
-    canvas.height = size
-    const ctx = canvas.getContext('2d')
-
-    if (!ctx) return
-
+    // Get the SVG data
     const svgData = new XMLSerializer().serializeToString(svgElement)
+
+    // Create a blob with the SVG data
     const svgBlob = new Blob([svgData], { type: 'image/svg+xml;charset=utf-8' })
-    const url = URL.createObjectURL(svgBlob)
 
-    const img = new Image()
-    img.onload = () => {
-      ctx.drawImage(img, 0, 0, size, size)
+    // Create download link
+    const link = document.createElement('a')
+    link.download = `qr-code-${Date.now()}.svg`
+    link.href = URL.createObjectURL(svgBlob)
 
-      // Download the canvas as PNG
-      const link = document.createElement('a')
-      link.download = `qr-code-${Date.now()}.png`
-      link.href = canvas.toDataURL('image/png')
-      document.body.appendChild(link)
-      link.click()
-      document.body.removeChild(link)
+    // Trigger download
+    document.body.appendChild(link)
+    link.click()
+    document.body.removeChild(link)
 
-      URL.revokeObjectURL(url)
-    }
-    img.src = url
+    // Clean up the object URL
+    URL.revokeObjectURL(link.href)
   }
 
   const handleKeyPress = (event: React.KeyboardEvent) => {
@@ -193,7 +184,7 @@ export default function QrCodeGenerator(props: QrCodeGeneratorProps) {
               variant='outlined'
               sx={{ marginTop: 1 }}
             >
-              Download QR Code
+              Download SVG
             </Button>
           )}
         </Box>
