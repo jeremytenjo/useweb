@@ -36,6 +36,7 @@ export default function QrCodeGenerator(props: QrCodeGeneratorProps) {
   const [showQr, setShowQr] = useState(!!defaultUrl)
   const [downloadFormat, setDownloadFormat] = useState<'svg' | 'png'>('svg')
   const [selectedDevice, setSelectedDevice] = useState<string>('iphone-15-pro-max')
+  const [wallpaperStyle, setWallpaperStyle] = useState<string>('gradient-purple')
 
   // Device wallpaper dimensions
   const deviceDimensions = {
@@ -45,6 +46,50 @@ export default function QrCodeGenerator(props: QrCodeGeneratorProps) {
     'iphone-16-pro-max': { width: 1320, height: 2868 },
     'samsung-s24-ultra': { width: 1440, height: 3120 },
     'pixel-8-pro': { width: 1344, height: 2992 },
+  }
+
+  // Wallpaper style definitions
+  const wallpaperStyles = {
+    'solid-black': {
+      name: 'Solid Black',
+      type: 'solid',
+      colors: ['#000000'],
+    },
+    'gradient-purple': {
+      name: 'Purple Gradient',
+      type: 'gradient',
+      colors: ['#667eea', '#764ba2'],
+    },
+    'gradient-blue': {
+      name: 'Blue Gradient',
+      type: 'gradient',
+      colors: ['#4facfe', '#00f2fe'],
+    },
+    'gradient-sunset': {
+      name: 'Sunset Gradient',
+      type: 'gradient',
+      colors: ['#ff9a9e', '#fecfef'],
+    },
+    'gradient-ocean': {
+      name: 'Ocean Gradient',
+      type: 'gradient',
+      colors: ['#2193b0', '#6dd5ed'],
+    },
+    'gradient-forest': {
+      name: 'Forest Gradient',
+      type: 'gradient',
+      colors: ['#134e5e', '#71b280'],
+    },
+    'solid-white': {
+      name: 'Solid White',
+      type: 'solid',
+      colors: ['#ffffff'],
+    },
+    'solid-dark-blue': {
+      name: 'Dark Blue',
+      type: 'solid',
+      colors: ['#1a1a2e'],
+    },
   }
 
   const handleGenerate = () => {
@@ -138,13 +183,20 @@ export default function QrCodeGenerator(props: QrCodeGeneratorProps) {
 
     if (!ctx) return
 
-    // Create gradient background
-    const gradient = ctx.createLinearGradient(0, 0, 0, dimensions.height)
-    gradient.addColorStop(0, '#667eea')
-    gradient.addColorStop(1, '#764ba2')
+    const selectedStyle = wallpaperStyles[wallpaperStyle as keyof typeof wallpaperStyles]
+
+    // Create background based on style type
+    if (selectedStyle.type === 'gradient') {
+      const gradient = ctx.createLinearGradient(0, 0, 0, dimensions.height)
+      gradient.addColorStop(0, selectedStyle.colors[0])
+      gradient.addColorStop(1, selectedStyle.colors[1])
+      ctx.fillStyle = gradient
+    } else {
+      // Solid color
+      ctx.fillStyle = selectedStyle.colors[0]
+    }
 
     // Fill background
-    ctx.fillStyle = gradient
     ctx.fillRect(0, 0, dimensions.width, dimensions.height)
 
     // Convert SVG to image and draw centered
@@ -322,6 +374,35 @@ export default function QrCodeGenerator(props: QrCodeGeneratorProps) {
                 }}
               >
                 <Text text='Phone Wallpaper:' variant='body2' />
+
+                <Text text='Background Style:' variant='body2' />
+                <Box
+                  component='select'
+                  sx={{
+                    padding: '8px 12px',
+                    border: '1px solid #ccc',
+                    borderRadius: '4px',
+                    fontSize: '14px',
+                    backgroundColor: '#fff',
+                    cursor: 'pointer',
+                  }}
+                  {...({
+                    value: wallpaperStyle,
+                    onChange: (e: React.ChangeEvent<HTMLSelectElement>) =>
+                      setWallpaperStyle(e.target.value),
+                  } as any)}
+                >
+                  <option value='gradient-purple'>Purple Gradient</option>
+                  <option value='gradient-blue'>Blue Gradient</option>
+                  <option value='gradient-sunset'>Sunset Gradient</option>
+                  <option value='gradient-ocean'>Ocean Gradient</option>
+                  <option value='gradient-forest'>Forest Gradient</option>
+                  <option value='solid-black'>Solid Black</option>
+                  <option value='solid-white'>Solid White</option>
+                  <option value='solid-dark-blue'>Solid Dark Blue</option>
+                </Box>
+
+                <Text text='Device:' variant='body2' />
                 <Box
                   component='select'
                   sx={{

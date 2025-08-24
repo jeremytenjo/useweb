@@ -128,3 +128,22 @@ export const WithWallpaperFeature = {
     showDownloadButton: true,
   } as QrCodeGeneratorProps,
 }
+
+// Example showcasing wallpaper color customization with center logo
+export const WallpaperColorCustomization = {
+  ...Default,
+  args: {
+    ...defaultArgs,
+    defaultUrl: 'https://app.mycompany.com',
+    size: 300,
+    backgroundColor: '#ffffff',
+    foregroundColor: '#2563eb',
+    errorCorrectionLevel: 'H',
+    centerImage: {
+      src: 'https://placehold.co/70x70/2563eb/FFFFFF?text=APP',
+      size: 70,
+      borderRadius: 10,
+    },
+    showDownloadButton: true,
+  } as QrCodeGeneratorProps,
+}
