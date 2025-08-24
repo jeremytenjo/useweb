@@ -114,3 +114,17 @@ export const EmptyUrl = {
     defaultUrl: '',
   } as QrCodeGeneratorProps,
 }
+
+// Example with wallpaper feature
+export const WithWallpaperFeature = {
+  ...Default,
+  args: {
+    ...defaultArgs,
+    defaultUrl: 'https://mywebsite.com',
+    size: 280,
+    backgroundColor: '#ffffff',
+    foregroundColor: '#1a1a1a',
+    errorCorrectionLevel: 'H',
+    showDownloadButton: true,
+  } as QrCodeGeneratorProps,
+}

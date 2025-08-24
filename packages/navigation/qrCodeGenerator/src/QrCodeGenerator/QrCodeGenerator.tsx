@@ -35,6 +35,17 @@ export default function QrCodeGenerator(props: QrCodeGeneratorProps) {
   const [error, setError] = useState<string | null>(null)
   const [showQr, setShowQr] = useState(!!defaultUrl)
   const [downloadFormat, setDownloadFormat] = useState<'svg' | 'png'>('svg')
+  const [selectedDevice, setSelectedDevice] = useState<string>('iphone-15-pro-max')
+
+  // Device wallpaper dimensions
+  const deviceDimensions = {
+    'iphone-15-pro-max': { width: 1290, height: 2796 },
+    'iphone-16': { width: 1179, height: 2556 },
+    'iphone-16-pro': { width: 1206, height: 2622 },
+    'iphone-16-pro-max': { width: 1320, height: 2868 },
+    'samsung-s24-ultra': { width: 1440, height: 3120 },
+    'pixel-8-pro': { width: 1344, height: 2992 },
+  }
 
   const handleGenerate = () => {
     if (!url.trim()) {
@@ -113,6 +124,69 @@ export default function QrCodeGenerator(props: QrCodeGeneratorProps) {
       }
       img.src = url
     }
+  }
+
+  const handleDownloadWallpaper = () => {
+    const svgElement = qrRef.current?.querySelector('svg')
+    if (!svgElement) return
+
+    const dimensions = deviceDimensions[selectedDevice as keyof typeof deviceDimensions]
+    const canvas = document.createElement('canvas')
+    canvas.width = dimensions.width
+    canvas.height = dimensions.height
+    const ctx = canvas.getContext('2d')
+
+    if (!ctx) return
+
+    // Create gradient background
+    const gradient = ctx.createLinearGradient(0, 0, 0, dimensions.height)
+    gradient.addColorStop(0, '#667eea')
+    gradient.addColorStop(1, '#764ba2')
+
+    // Fill background
+    ctx.fillStyle = gradient
+    ctx.fillRect(0, 0, dimensions.width, dimensions.height)
+
+    // Convert SVG to image and draw centered
+    const svgData = new XMLSerializer().serializeToString(svgElement)
+    const svgBlob = new Blob([svgData], { type: 'image/svg+xml;charset=utf-8' })
+    const svgUrl = URL.createObjectURL(svgBlob)
+
+    const img = new Image()
+    img.onload = () => {
+      // Calculate QR code size (30% of screen width, max 400px)
+      const qrSize = Math.min(dimensions.width * 0.3, 400)
+      const qrX = (dimensions.width - qrSize) / 2
+      const qrY = (dimensions.height - qrSize) / 2
+
+      // Draw white background for QR code with padding
+      const padding = 20
+      ctx.fillStyle = '#ffffff'
+      ctx.fillRect(
+        qrX - padding,
+        qrY - padding,
+        qrSize + padding * 2,
+        qrSize + padding * 2,
+      )
+
+      // Draw QR code
+      ctx.drawImage(img, qrX, qrY, qrSize, qrSize)
+
+      // Download wallpaper
+      const link = document.createElement('a')
+      const deviceName = selectedDevice
+        .replace(/-/g, ' ')
+        .replace(/\b\w/g, (l) => l.toUpperCase())
+      link.download = `qr-wallpaper-${deviceName.replace(/\s/g, '-')}-${Date.now()}.png`
+      link.href = canvas.toDataURL('image/png')
+
+      document.body.appendChild(link)
+      link.click()
+      document.body.removeChild(link)
+
+      URL.revokeObjectURL(svgUrl)
+    }
+    img.src = svgUrl
   }
 
   const handleKeyPress = (event: React.KeyboardEvent) => {
@@ -236,6 +310,55 @@ export default function QrCodeGenerator(props: QrCodeGeneratorProps) {
               >
                 Download {downloadFormat.toUpperCase()}
               </Button>
+
+              {/* Wallpaper Download Section */}
+              <Box
+                sx={{
+                  display: 'grid',
+                  gap: 1,
+                  marginTop: 2,
+                  paddingTop: 2,
+                  borderTop: '1px solid #ddd',
+                }}
+              >
+                <Text text='Phone Wallpaper:' variant='body2' />
+                <Box
+                  component='select'
+                  sx={{
+                    padding: '8px 12px',
+                    border: '1px solid #ccc',
+                    borderRadius: '4px',
+                    fontSize: '14px',
+                    backgroundColor: '#fff',
+                    cursor: 'pointer',
+                  }}
+                  {...({
+                    value: selectedDevice,
+                    onChange: (e: React.ChangeEvent<HTMLSelectElement>) =>
+                      setSelectedDevice(e.target.value),
+                  } as any)}
+                >
+                  <option value='iphone-15-pro-max'>iPhone 15 Pro Max</option>
+                  <option value='iphone-16'>iPhone 16</option>
+                  <option value='iphone-16-pro'>iPhone 16 Pro</option>
+                  <option value='iphone-16-pro-max'>iPhone 16 Pro Max</option>
+                  <option value='samsung-s24-ultra'>Samsung S24 Ultra</option>
+                  <option value='pixel-8-pro'>Google Pixel 8 Pro</option>
+                </Box>
+
+                <Button
+                  name='download-wallpaper'
+                  onClick={handleDownloadWallpaper}
+                  variant='contained'
+                  sx={{
+                    width: '100%',
+                    backgroundColor: '#9c27b0',
+                    '&:hover': { backgroundColor: '#7b1fa2' },
+                  }}
+                >
+                  Download Wallpaper
+                </Button>
+              </Box>
             </Box>
           )}
         </Box>
