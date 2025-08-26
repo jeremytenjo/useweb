@@ -123,8 +123,16 @@ export default function useInfiniteListCache() {
   /**
    * Get data using id
    */
-  function getData<DataSchema>(props: { id: string }): DataSchema[] | undefined {
+  function getData<DataSchema>(props: { id: string }):
+    | {
+        data: DataSchema[]
+        nextCursor: string | number
+        totalSize: number
+        hasMoreData: boolean
+      }
+    | undefined {
     assert({ props })
+
     const currentData = cache.get(formatKey(props.id))?.data
 
     return currentData
