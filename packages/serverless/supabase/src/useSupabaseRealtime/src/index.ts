@@ -18,6 +18,10 @@ export type UseSupabaseRealtimeProps<T extends Record<string, any>> = {
   onError?: (props: UseAsyncOnErrorProps<any>) => void
 }
 
+/**
+ * Important:
+ * - Make sure realtime is enabled for the target table in your Supabase project, enable in the schema devSupabaseTableConfig export
+ */
 export default function useSupabaseRealtime<
   DataSchema extends { id: string | number } = any,
 >(props: UseSupabaseRealtimeProps<DataSchema>): UseSupabaseRealtimeReturn<DataSchema> {
