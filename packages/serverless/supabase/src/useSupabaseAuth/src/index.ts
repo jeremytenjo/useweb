@@ -265,10 +265,10 @@ export default function useSupabaseAuth<
 
   const user = useMemo(() => {
     return authStore?.user
-  }, [authStore?.user]) as any
+  }, [authStore?.user]) as PartialRequired<UserSchema>
 
   return {
-    user: user as PartialRequired<UserSchema>,
+    user,
     getIsSignedIn,
     signInRes: signIn,
     signIn: signIn.exec,
