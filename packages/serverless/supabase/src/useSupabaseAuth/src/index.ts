@@ -3,9 +3,19 @@ import type { SupabaseClient } from '@supabase/supabase-js'
 import create from 'zustand'
 import useAsync, { type UseAsyncProps } from '@useweb/use-async'
 
+type UserSchemaConstraints = {
+  id: string
+  email: string
+  username: string
+  photo_url: string
+  created_at: string
+}
+
+type UserType = object | false | undefined
+
 type StoreTypes = {
-  user: any
-  setUser: (newValue: any) => void
+  user: UserType
+  setUser: (newValue: UserType) => void
   isSigningIn: boolean
   setIsSigninIn: (newValue: any) => void
   signingInError: boolean
@@ -68,7 +78,7 @@ const wasUserSignedInKey = 'wasUserSignedIn'
 export const vanillaAuthStore = useAuthStore<any>
 
 export type UseSupabaseAuthProps<
-  UserSchema,
+  UserSchema extends UserSchemaConstraints,
   SignInFetcherProps,
   SignUpFetcherProps,
   OnSignUpProps = any,
@@ -94,7 +104,7 @@ export type UseSupabaseAuthProps<
  * [Supabase Auth docs](https://supabase.com/docs/reference/javascript/auth-onauthstatechange)
  */
 export default function useSupabaseAuth<
-  UserSchema,
+  UserSchema extends UserSchemaConstraints,
   SignInFetcherProps,
   SignUpFetcherProps,
   OnSignUpProps = any,
@@ -150,16 +160,20 @@ export default function useSupabaseAuth<
 
         if (!authStore.user && userIsSignedIn && !authStore.isSigningIn) {
           try {
-            let userDoc = session?.user?.user_metadata as UserSchema
+            let userData = {
+              ...session?.user?.user_metadata,
+              id: session?.user?.id,
+              email: session?.user?.email,
+            } as UserSchema
             authStore.setIsSigninIn(true)
 
             if (useAuthStore.getState().user === undefined) {
-              onSignInFirstTime({ result: userDoc as UserSchema })
+              onSignInFirstTime({ result: userData as UserSchema })
             }
 
             localStorage.setItem(wasUserSignedInKey, 'true')
-            authStore.setUser(userDoc)
-            onSignIn({ result: userDoc as UserSchema })
+            authStore.setUser(userData as any)
+            onSignIn({ result: userData as UserSchema })
           } catch (error) {
             authStore.setUser(false)
             authStore.setSigningInError(error)
@@ -218,7 +232,7 @@ export default function useSupabaseAuth<
   }
 
   const setUser = (newUser: UserSchema) => {
-    authStore.setUser(newUser)
+    authStore.setUser(newUser as any)
     onSignIn({ result: newUser })
   }
 
