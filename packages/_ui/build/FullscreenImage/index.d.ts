@@ -13,3 +13,4 @@ export type FullscreenImageProps = {
     };
 };
 export default function FullscreenImage(props: FullscreenImageProps): JSX.Element;
+export declare function FullscreenImageCloseIcon(props: SvgIconProps): JSX.Element;

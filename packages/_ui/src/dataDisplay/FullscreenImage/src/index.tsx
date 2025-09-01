@@ -86,7 +86,7 @@ export default function FullscreenImage(props: FullscreenImageProps) {
   )
 }
 
-function FullscreenImageCloseIcon(props: SvgIconProps) {
+export function FullscreenImageCloseIcon(props: SvgIconProps) {
   return (
     <SvgIcon
       {...(props || {})}
