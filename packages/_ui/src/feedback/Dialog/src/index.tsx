@@ -45,7 +45,7 @@ export default function Dialog(props: DialogProps) {
       open={props.open}
       onClose={props.onClose}
       sx={{
-        '& [class*="root-MuiDialog-root"].MuiPaper-root': {
+        '& .MuiDialog-paper': {
           width: '100%',
           ...(resetStyles ? resetStylesSx : {}),
         },
