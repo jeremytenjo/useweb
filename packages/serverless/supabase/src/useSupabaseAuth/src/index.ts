@@ -242,9 +242,9 @@ export default function useSupabaseAuth<
     return isSignedIn
   }
 
-  const user: UserSchema = useMemo(() => {
-    return authStore?.user
-  }, [authStore?.user]) as UserSchema
+  const user: UserSchema | undefined = useMemo(() => {
+    return authStore?.user as UserSchema | undefined
+  }, [authStore?.user])
 
   const isSigningIn = useMemo(() => {
     return Boolean(signIn.loading) || Boolean(authStore.isSigningIn)
