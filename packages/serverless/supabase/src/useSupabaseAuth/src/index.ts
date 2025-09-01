@@ -247,6 +247,11 @@ export default function useSupabaseAuth<
     )
   }, [authStore.wasUserSignedIn, authStore.user, isUserSignedOutAfterInitialAuthAttempt])
 
+  const signInAnonymously = async () => {
+    const res = await supabaseClient.auth.signInAnonymously()
+    return res
+  }
+
   return {
     user,
     getIsSignedIn,
@@ -263,6 +268,7 @@ export default function useSupabaseAuth<
     wasUserSignedIn: authStore.wasUserSignedIn,
     userWasSignedInOrIsSignedIn,
     signedOutThisSession: authStore.signedOutThisSession,
+    signInAnonymously,
   }
 }
 
