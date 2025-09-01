@@ -2,6 +2,7 @@ import { useEffect, useMemo } from 'react'
 import type { SupabaseClient } from '@supabase/supabase-js'
 import create from 'zustand'
 import useAsync, { type UseAsyncProps } from '@useweb/use-async'
+import { PartialRequired } from '@useweb/use-data'
 
 type UserSchemaConstraints = {
   id: string
@@ -242,10 +243,6 @@ export default function useSupabaseAuth<
     return isSignedIn
   }
 
-  const user: UserSchema | undefined = useMemo(() => {
-    return authStore?.user as UserSchema | undefined
-  }, [authStore?.user])
-
   const isSigningIn = useMemo(() => {
     return Boolean(signIn.loading) || Boolean(authStore.isSigningIn)
   }, [signIn.loading, authStore.isSigningIn])
@@ -266,8 +263,12 @@ export default function useSupabaseAuth<
     return res
   }
 
+  const user = useMemo(() => {
+    return authStore?.user
+  }, [authStore?.user]) as any
+
   return {
-    user,
+    user: user as PartialRequired<UserSchema>,
     getIsSignedIn,
     signInRes: signIn,
     signIn: signIn.exec,
