@@ -29,6 +29,7 @@ export default function Button(defaultProps: ButtonProps) {
   return (
     <MuiButton
       data-variant={props.variant}
+      data-size={props.size}
       {...rest}
       sx={{
         fontSize: '12px',
