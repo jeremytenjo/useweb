@@ -7,6 +7,7 @@ export type BreadcrumbsProps = {
         label: string;
         url: string;
         content?: React.ReactNode;
+        loading?: boolean;
     }[];
     sx?: BoxProps['sx'];
     separatorProps?: SeparatorIconProps;

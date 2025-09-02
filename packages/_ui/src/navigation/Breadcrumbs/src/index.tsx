@@ -11,6 +11,7 @@ export type BreadcrumbsProps = {
     label: string
     url: string
     content?: React.ReactNode
+    loading?: boolean
   }[]
   sx?: BoxProps['sx']
   separatorProps?: SeparatorIconProps
@@ -46,7 +47,7 @@ export default function Breadcrumbs(defaultProps: BreadcrumbsProps) {
           <React.Fragment key={index}>
             <Skeleton
               {...props.skeletonProps}
-              loading={props.loading}
+              loading={props.loading || link.loading}
               sx={{
                 width: '100px',
                 ...props.skeletonProps?.sx,
