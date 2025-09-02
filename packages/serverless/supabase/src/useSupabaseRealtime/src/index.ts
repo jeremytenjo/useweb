@@ -113,7 +113,7 @@ export default function useSupabaseRealtime<
 
 export type UseSupabaseRealtimeReturn<DataSchema extends { id: string | number } = any> =
   {
-    data: DataSchema | null
+    data: DataSchema | undefined
     loading: boolean
     error: any
   }
