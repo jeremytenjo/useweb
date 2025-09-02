@@ -50,9 +50,6 @@ export type InfiniteListProps<
   emptyMessageProps: EmptyMessageProps
   useInfiniteListProps?: Partial<UseInfiniteListProps<DataSchema>>
   hasDataSx?: ButtonProps['sx']
-  modifyData?: (props: { data: DataSchema[] }) => {
-    data: DataSchema[]
-  }
 }
 
 export default function InfiniteList<
@@ -123,17 +120,11 @@ export default function InfiniteList<
         }}
       >
         {!dataList.loading &&
-        !showError &&
-        !dataList.dataIsEmpty &&
-        // return modified data
-        props.modifyData
-          ? props.modifyData({ data: dataList.data }).data.map((data, index) => {
-              return <li key={data.id}>{props.itemComponent({ data, index })}</li>
-            })
-          : // return clean data
-            dataList.data.map((data, index) => {
-              return <li key={data.id}>{props.itemComponent({ data, index })}</li>
-            })}
+          !showError &&
+          !dataList.dataIsEmpty &&
+          dataList.data.map((data, index) => {
+            return <li key={data.id}>{props.itemComponent({ data, index })}</li>
+          })}
 
         {/* Loading */}
         {loading &&

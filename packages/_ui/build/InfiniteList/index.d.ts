@@ -31,11 +31,6 @@ export type InfiniteListProps<DataSchema, FetcherPayloadProps = any, CursorProps
     emptyMessageProps: EmptyMessageProps;
     useInfiniteListProps?: Partial<UseInfiniteListProps<DataSchema>>;
     hasDataSx?: ButtonProps['sx'];
-    modifyData?: (props: {
-        data: DataSchema[];
-    }) => {
-        data: DataSchema[];
-    };
 };
 export default function InfiniteList<DataSchema extends {
     id: string | number;
