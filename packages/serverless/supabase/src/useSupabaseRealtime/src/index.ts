@@ -105,7 +105,7 @@ export default function useSupabaseRealtime<
   })
 
   return {
-    data: subscription.get.data || null,
+    data: subscription.get.data || undefined,
     loading: subscription.get.fetching,
     error: subscription.get.error,
   }
