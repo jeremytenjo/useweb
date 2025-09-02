@@ -7,6 +7,7 @@ import Skeleton, { SkeletonProps } from '@useweb/ui/Skeleton'
 export type SectionHeaderProps = {
   title: string | React.ReactNode
   titleSx?: BoxProps['sx']
+  titleWrapperSx?: BoxProps['sx']
   subTitle?: string | React.ReactNode
   subTitleSx?: BoxProps['sx']
   icon?: React.ReactNode
@@ -37,6 +38,7 @@ export default function SectionHeader(defaultProps: SectionHeaderProps) {
             alignItems: 'center',
             gap: props.icon ? 1 : 0,
             mb: props.subTitle ? '3px' : '0',
+            ...(props.titleWrapperSx || {}),
           }}
         >
           {props.icon || null}

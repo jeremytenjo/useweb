@@ -4,6 +4,7 @@ import { SkeletonProps } from '@useweb/ui/Skeleton';
 export type SectionHeaderProps = {
     title: string | React.ReactNode;
     titleSx?: BoxProps['sx'];
+    titleWrapperSx?: BoxProps['sx'];
     subTitle?: string | React.ReactNode;
     subTitleSx?: BoxProps['sx'];
     icon?: React.ReactNode;
