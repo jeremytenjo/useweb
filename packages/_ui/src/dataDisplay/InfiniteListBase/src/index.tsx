@@ -22,7 +22,7 @@ export type InfiniteListBaseProps<DataSchema> = {
   loadingItemsLength?: number
   loadingButtonProps?: Partial<ButtonProps>
   hasDataSx?: ButtonProps['sx']
-  onLoadMore: () => void
+  onLoadMore?: () => void
 }
 
 export default function InfiniteListBase<DataSchema extends { id: string | number }>(
@@ -76,6 +76,7 @@ export default function InfiniteListBase<DataSchema extends { id: string | numbe
         {!props.loading &&
           !showError &&
           !props.dataIsEmpty &&
+          Boolean(props.data) &&
           props.data.map((data, index) => {
             return <li key={data.id}>{props.itemComponent({ data, index })}</li>
           })}

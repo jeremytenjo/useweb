@@ -19,7 +19,7 @@ export type InfiniteListBaseProps<DataSchema> = {
     loadingItemsLength?: number;
     loadingButtonProps?: Partial<ButtonProps>;
     hasDataSx?: ButtonProps['sx'];
-    onLoadMore: () => void;
+    onLoadMore?: () => void;
 };
 export default function InfiniteListBase<DataSchema extends {
     id: string | number;
