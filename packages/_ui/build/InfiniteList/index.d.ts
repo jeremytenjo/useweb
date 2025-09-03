@@ -1,7 +1,6 @@
-import React from 'react';
+/// <reference types="react" />
 import type { InfiniteListFetcherProps as UseInfiniteListFetcherProps, UseInfiniteListProps } from '@useweb/use-infinite-list';
-import type { EmptyMessageProps } from '@useweb/ui/EmptyMessage';
-import type { ButtonProps } from '@useweb/ui/Button';
+import { InfiniteListBaseProps } from '../../InfiniteListBase/src';
 export type InfiniteListFetcherProps<FetcherPayloadProps = any, CursorProps = any> = {
     totalSize: UseInfiniteListFetcherProps<FetcherPayloadProps, CursorProps>['totalSize'];
     latestCursor: UseInfiniteListFetcherProps<FetcherPayloadProps, CursorProps>['latestCursor'];
@@ -15,23 +14,19 @@ export type InfiniteListFetcherReturn<DataSchema> = {
 export type InfiniteListProps<DataSchema, FetcherPayloadProps = any, CursorProps = any> = {
     dataId: string | undefined;
     fetcher: (props: InfiniteListFetcherProps<FetcherPayloadProps, CursorProps>) => Promise<InfiniteListFetcherReturn<DataSchema>>;
-    itemComponent: (props: {
-        data: DataSchema;
-        index: number;
-    }) => any;
-    sx?: ButtonProps['sx'];
-    listSx?: ButtonProps['sx'];
+    itemComponent: InfiniteListBaseProps<DataSchema>['itemComponent'];
+    sx?: InfiniteListBaseProps<DataSchema>['sx'];
+    listSx?: InfiniteListBaseProps<DataSchema>['listSx'];
     loading: boolean;
-    loadingComponent: React.ReactNode;
-    loadingItemsLength?: number;
-    loadingButtonProps?: Partial<ButtonProps>;
+    loadingComponent: InfiniteListBaseProps<DataSchema>['loadingComponent'];
+    loadingItemsLength?: InfiniteListBaseProps<DataSchema>['loadingItemsLength'];
+    loadingButtonProps?: InfiniteListBaseProps<DataSchema>['loadingButtonProps'];
+    emptyMessageProps: InfiniteListBaseProps<DataSchema>['emptyMessageProps'];
+    useInfiniteListProps?: Partial<UseInfiniteListProps<DataSchema>>;
+    hasDataSx?: InfiniteListBaseProps<DataSchema>['hasDataSx'];
     onGetError: (props: {
         error: any;
     }) => any;
-    emptyMessageProps: EmptyMessageProps;
-    useInfiniteListProps?: Partial<UseInfiniteListProps<DataSchema>>;
-    hasDataSx?: ButtonProps['sx'];
-    defaultData?: DataSchema[];
 };
 export default function InfiniteList<DataSchema extends {
     id: string | number;
