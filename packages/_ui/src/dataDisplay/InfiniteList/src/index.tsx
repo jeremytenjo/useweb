@@ -4,8 +4,6 @@ import type {
   UseInfiniteListProps,
 } from '@useweb/use-infinite-list'
 import useInfiniteList from '@useweb/use-infinite-list'
-import type { EmptyMessageProps } from '@useweb/ui/EmptyMessage'
-import type { ButtonProps } from '@useweb/ui/Button'
 import InfiniteListBase, { InfiniteListBaseProps } from '../../InfiniteListBase/src'
 
 export type InfiniteListFetcherProps<FetcherPayloadProps = any, CursorProps = any> = {
@@ -35,17 +33,17 @@ export type InfiniteListProps<
   fetcher: (
     props: InfiniteListFetcherProps<FetcherPayloadProps, CursorProps>,
   ) => Promise<InfiniteListFetcherReturn<DataSchema>>
-  itemComponent: (props: { data: DataSchema; index: number }) => any
-  sx?: ButtonProps['sx']
-  listSx?: ButtonProps['sx']
+  itemComponent: InfiniteListBaseProps<DataSchema>['itemComponent']
+  sx?: InfiniteListBaseProps<DataSchema>['sx']
+  listSx?: InfiniteListBaseProps<DataSchema>['listSx']
   loading: boolean
-  loadingComponent: React.ReactNode
-  loadingItemsLength?: number
-  loadingButtonProps?: Partial<ButtonProps>
-  onGetError: (props: { error: any }) => any
-  emptyMessageProps: EmptyMessageProps
+  loadingComponent: InfiniteListBaseProps<DataSchema>['loadingComponent']
+  loadingItemsLength?: InfiniteListBaseProps<DataSchema>['loadingItemsLength']
+  loadingButtonProps?: InfiniteListBaseProps<DataSchema>['loadingButtonProps']
+  emptyMessageProps: InfiniteListBaseProps<DataSchema>['emptyMessageProps']
   useInfiniteListProps?: Partial<UseInfiniteListProps<DataSchema>>
   hasDataSx?: InfiniteListBaseProps<DataSchema>['hasDataSx']
+  onGetError: (props: { error: any }) => any
 }
 
 export default function InfiniteList<
