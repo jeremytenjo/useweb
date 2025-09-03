@@ -526,7 +526,6 @@ const FileWrapper = (props: FileWrapperProps) => {
 
       {!props.disabled && props.onRemove && (
         <RemoveIcon
-          data-id='InputFileClearButton'
           onClick={handleRemove}
           sx={{
             position: 'absolute',
@@ -544,6 +543,7 @@ const FileWrapper = (props: FileWrapperProps) => {
 
 const RemoveIcon = createSvgIcon(
   <svg
+    data-id='InputFileClearButton'
     width='20'
     height='20'
     viewBox='0 0 20 20'
