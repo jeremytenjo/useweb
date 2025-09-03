@@ -5,19 +5,19 @@ export type InfiniteListBaseProps<DataSchema> = {
     data: DataSchema[];
     error: any;
     loading: boolean;
-    loadingMore: boolean;
-    hasMoreData: boolean;
-    dataIsEmpty: boolean;
     itemComponent: (props: {
         data: DataSchema;
         index: number;
     }) => any;
+    loadingComponent: React.ReactNode;
+    emptyMessageProps: EmptyMessageProps;
+    dataIsEmpty: boolean;
+    loadingMore?: boolean;
+    hasMoreData?: boolean;
     sx?: ButtonProps['sx'];
     listSx?: ButtonProps['sx'];
-    loadingComponent: React.ReactNode;
     loadingItemsLength?: number;
     loadingButtonProps?: Partial<ButtonProps>;
-    emptyMessageProps: EmptyMessageProps;
     hasDataSx?: ButtonProps['sx'];
     onLoadMore: () => void;
 };
