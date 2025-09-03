@@ -6,7 +6,7 @@ import type {
 import useInfiniteList from '@useweb/use-infinite-list'
 import type { EmptyMessageProps } from '@useweb/ui/EmptyMessage'
 import type { ButtonProps } from '@useweb/ui/Button'
-import InfiniteListBase from '../../InfiniteListBase/src'
+import InfiniteListBase, { InfiniteListBaseProps } from '../../InfiniteListBase/src'
 
 export type InfiniteListFetcherProps<FetcherPayloadProps = any, CursorProps = any> = {
   totalSize: UseInfiniteListFetcherProps<FetcherPayloadProps, CursorProps>['totalSize']
@@ -45,7 +45,7 @@ export type InfiniteListProps<
   onGetError: (props: { error: any }) => any
   emptyMessageProps: EmptyMessageProps
   useInfiniteListProps?: Partial<UseInfiniteListProps<DataSchema>>
-  hasDataSx?: ButtonProps['sx']
+  hasDataSx?: InfiniteListBaseProps<DataSchema>['hasDataSx']
 }
 
 export default function InfiniteList<
