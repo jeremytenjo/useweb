@@ -50,6 +50,7 @@ export type InfiniteListProps<
   emptyMessageProps: EmptyMessageProps
   useInfiniteListProps?: Partial<UseInfiniteListProps<DataSchema>>
   hasDataSx?: ButtonProps['sx']
+  defaultData?: DataSchema[]
 }
 
 export default function InfiniteList<
@@ -119,8 +120,14 @@ export default function InfiniteList<
           ...(props.listSx || {}),
         }}
       >
+        {Boolean(props.defaultData?.length) &&
+          props.defaultData.map((data, index) => {
+            return <li key={data.id}>{props.itemComponent({ data, index })}</li>
+          })}
+
         {!dataList.loading &&
           !showError &&
+          !props.defaultData &&
           !dataList.dataIsEmpty &&
           dataList.data.map((data, index) => {
             return <li key={data.id}>{props.itemComponent({ data, index })}</li>
