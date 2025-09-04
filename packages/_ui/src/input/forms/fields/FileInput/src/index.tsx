@@ -239,7 +239,6 @@ export default function FileInput<FormSchema>(defaultProps: FileInputProps<FormS
         component='label'
         variant='white'
         disabled={props.disabled}
-        {...((props.buttonProps as any) || {})}
         sx={{
           width: 'fit-content',
           whiteSpace: 'nowrap',
@@ -248,8 +247,8 @@ export default function FileInput<FormSchema>(defaultProps: FileInputProps<FormS
                 p: 0,
               }
             : {}),
-          ...props.buttonProps?.sx,
         }}
+        {...((props.buttonProps as any) || {})}
         name='FileInput'
       >
         {props.label || 'Upload File'}
