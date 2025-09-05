@@ -11,6 +11,7 @@ export type AvatarProps = {
     size?: string;
     loading?: boolean;
     skeletonProps?: Partial<SkeletonProps>;
+    previewComponent?: any;
 };
 /**
  * [API](https://mui.com/material-ui/api/avatar/)

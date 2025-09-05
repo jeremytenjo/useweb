@@ -35,6 +35,8 @@ export type ImageInputProps<FormSchema> = {
     hint?: ReactElement | string;
     hintSx?: BoxProps['sx'];
     avatarProps?: Partial<AvatarProps>;
+    bottomContent?: any;
+    hideEditIcon?: boolean;
 };
 /**
  * @example

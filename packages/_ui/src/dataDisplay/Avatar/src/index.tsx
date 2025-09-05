@@ -14,6 +14,7 @@ export type AvatarProps = {
   size?: string
   loading?: boolean
   skeletonProps?: Partial<SkeletonProps>
+  previewComponent?: any
 }
 
 /**
@@ -83,6 +84,8 @@ export default function Avatar(props: AvatarProps) {
           }}
         />
       )}
+
+      {!src && (props.previewComponent || null)}
     </MuiAvatar>
   )
 }
