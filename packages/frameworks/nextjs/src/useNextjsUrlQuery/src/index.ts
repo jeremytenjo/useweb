@@ -9,6 +9,7 @@ export type UseNextjsUrlQueryProps<DataSchema> = {
     persistOnReset?: boolean // If true, this parameter will be included in the URL when resetting
   }[]
   onReset?: () => void
+  disableShallow?: boolean
 }
 
 export default function useNextjsUrlQuery<DataSchema>(
@@ -18,6 +19,20 @@ export default function useNextjsUrlQuery<DataSchema>(
   const pathname = usePathname()
   const searchParams = useSearchParams()
   const urlString = pathname ? pathname + '?' + searchParams.toString() : undefined
+
+  const push = (p: { params: string }) => {
+    let url = pathname
+
+    if (p.params) {
+      url = pathname + '?' + p.params
+    }
+
+    if (props.disableShallow) {
+      router.push(url)
+    } else {
+      window.history.pushState(null, '', url)
+    }
+  }
 
   const reset = () => {
     const persistedData = props.returnSchema.filter((d) => {
@@ -111,7 +126,7 @@ export default function useNextjsUrlQuery<DataSchema>(
       reset()
     } else {
       // if you want to call sever side data
-      if (p.disableShallow) {
+      if (p.disableShallow || props.disableShallow) {
         router.push(pathname + '?' + params)
       } else {
         window.history.pushState(null, '', pathname + '?' + params)
