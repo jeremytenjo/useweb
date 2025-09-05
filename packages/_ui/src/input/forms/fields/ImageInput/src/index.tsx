@@ -118,7 +118,7 @@ export default function ImageInput<FormSchema>(
                 sx={{
                   width: '80px',
                   height: '80px',
-                  ...(props.avatarProps.sx || {}),
+                  ...(props?.avatarProps?.sx || {}),
                 }}
               />
 
