@@ -30,6 +30,7 @@ export default function Button(defaultProps: ButtonProps) {
     <MuiButton
       data-variant={props.variant}
       data-size={props.size}
+      data-disabled={String(!!props.disabled)}
       {...rest}
       sx={{
         fontSize: '12px',
