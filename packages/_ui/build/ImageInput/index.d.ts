@@ -3,6 +3,7 @@ import { type BoxProps } from '@mui/material/Box';
 import { type RegisterOptions } from 'react-hook-form';
 import type { FormFieldHeaderProps } from '@useweb/ui/FormFieldHeader';
 import type { FileInputProps, FileInputValueSchema } from '@useweb/ui/FileInput';
+import { AvatarProps } from '@useweb/ui/Avatar';
 import { type SvgIconProps } from '@mui/material/SvgIcon';
 export type ImageInputProps<FormSchema> = {
     name: keyof FormSchema;
@@ -33,6 +34,7 @@ export type ImageInputProps<FormSchema> = {
     labelWrapperSx?: BoxProps['sx'];
     hint?: ReactElement | string;
     hintSx?: BoxProps['sx'];
+    avatarProps?: Partial<AvatarProps>;
 };
 /**
  * @example

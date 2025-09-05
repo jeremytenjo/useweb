@@ -6,7 +6,7 @@ import type { FormFieldHeaderProps } from '@useweb/ui/FormFieldHeader'
 import type { FileInputProps, FileInputValueSchema } from '@useweb/ui/FileInput'
 import FileInput from '@useweb/ui/FileInput'
 import Skeleton from '@useweb/ui/Skeleton'
-import Avatar from '@useweb/ui/Avatar'
+import Avatar, { AvatarProps } from '@useweb/ui/Avatar'
 import SvgIcon, { type SvgIconProps } from '@mui/material/SvgIcon'
 
 export type ImageInputProps<FormSchema> = {
@@ -37,6 +37,7 @@ export type ImageInputProps<FormSchema> = {
   labelWrapperSx?: BoxProps['sx']
   hint?: ReactElement | string
   hintSx?: BoxProps['sx']
+  avatarProps?: Partial<AvatarProps>
 }
 
 /**
@@ -113,9 +114,11 @@ export default function ImageInput<FormSchema>(
                 imgProps={{
                   unoptimized: true,
                 }}
+                {...props.avatarProps}
                 sx={{
                   width: '80px',
                   height: '80px',
+                  ...(props.avatarProps.sx || {}),
                 }}
               />
 

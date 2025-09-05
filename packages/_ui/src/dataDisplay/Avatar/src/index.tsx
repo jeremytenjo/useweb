@@ -7,6 +7,7 @@ import Skeleton from '@useweb/ui/Skeleton'
 export type AvatarProps = {
   src: string | undefined
   alt: string | undefined
+  'data-id'?: string
   sx?: MuiAvatarProps['sx']
   avatarProps?: Partial<MuiAvatarProps>
   imgProps?: Partial<NextImageProps>
@@ -61,6 +62,7 @@ export default function Avatar(props: AvatarProps) {
 
   return (
     <MuiAvatar
+      data-id={props['data-id'] || 'Avatar'}
       sx={{
         '& img': {
           objectFit: 'cover',

@@ -1,10 +1,10 @@
-/// <reference types="react" />
 import { type AvatarProps as MuiAvatarProps } from '@mui/material/Avatar';
 import { type ImageProps as NextImageProps } from 'next/image';
 import type { SkeletonProps } from '@useweb/ui/Skeleton';
 export type AvatarProps = {
     src: string | undefined;
     alt: string | undefined;
+    'data-id'?: string;
     sx?: MuiAvatarProps['sx'];
     avatarProps?: Partial<MuiAvatarProps>;
     imgProps?: Partial<NextImageProps>;
