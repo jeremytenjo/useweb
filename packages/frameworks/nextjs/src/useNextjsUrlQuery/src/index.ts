@@ -2,10 +2,6 @@
 import { usePathname, useRouter, useSearchParams } from 'next/navigation'
 import { useMemo } from 'react'
 
-type PartialRequired<T> = {
-  [P in keyof T]: T[P] | undefined
-}
-
 export type UseNextjsUrlQueryProps<DataSchema> = {
   returnSchema: {
     name: keyof DataSchema
@@ -17,7 +13,7 @@ export type UseNextjsUrlQueryProps<DataSchema> = {
 
 export default function useNextjsUrlQuery<DataSchema>(
   props: UseNextjsUrlQueryProps<DataSchema>,
-) {
+): UseNextjsUrlQueryReturn<DataSchema> {
   const router = useRouter()
   const pathname = usePathname()
   const searchParams = useSearchParams()
@@ -155,7 +151,7 @@ export default function useNextjsUrlQuery<DataSchema>(
   }
 
   const query = useMemo(() => {
-    const query: PartialRequired<DataSchema> = {} as any
+    const query = null
 
     searchParams.forEach((value, key) => {
       const data = props.returnSchema.find((d) => {
@@ -182,9 +178,19 @@ export default function useNextjsUrlQuery<DataSchema>(
     }
 
     return query
-  }, [urlString])
+  }, [urlString]) as DataSchema | undefined
 
   return { query, update, reset, urlString, updateMany, remove }
 }
 
-export type UseNextjsUrlQueryReturn = ReturnType<typeof useNextjsUrlQuery>
+export type UseNextjsUrlQueryReturn<DataSchema> = {
+  query: DataSchema | undefined
+  update: <DataItem extends keyof DataSchema>(p: {
+    name: DataItem
+    value: NonNullable<DataSchema>[DataItem]
+  }) => void
+  reset: () => void
+  urlString: string | undefined
+  updateMany: (p: { data: Partial<DataSchema> }) => void
+  remove: <DataItem extends keyof DataSchema>(p: { name: DataItem }) => void
+}
