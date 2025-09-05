@@ -276,6 +276,8 @@ export default function FileInput<FormSchema>(defaultProps: FileInputProps<FormS
           onRemove={({ updatedAddedFiles }) => {
             setAddedFiles(updatedAddedFiles)
           }}
+          imageFilePreviewProps={props.imageFilePreviewProps || {}}
+          docFilePreviewProps={props.docFilePreviewProps || {}}
         />
       )}
       {/* Error Message */}
@@ -297,8 +299,8 @@ export type FilesPreviewListProps = {
   files: AddedFilesProps[]
   onRemove?: FileWrapperProps['onRemove']
   disabled?: boolean
-  imageFilePreviewProps?: any
-  docFilePreviewProps?: any
+  imageFilePreviewProps?: Partial<ImageFileProps<any>>
+  docFilePreviewProps?: Partial<DocFileProps>
 }
 
 export function FilesPreviewList(props: FilesPreviewListProps) {
@@ -364,6 +366,7 @@ export function FilesPreviewList(props: FilesPreviewListProps) {
 // Image Preview
 export type ImageFileProps<FormSchema> = {
   src: string | undefined
+  overrideOnClick?: () => any
 } & FileInputProps<FormSchema>['imageFilePreviewProps']
 
 export function ImageFile<FormSchema>(props: ImageFileProps<FormSchema>) {
@@ -383,7 +386,11 @@ export function ImageFile<FormSchema>(props: ImageFileProps<FormSchema>) {
       <Box
         data-id='ImageFile'
         onClick={() => {
-          return setOpenDialog(true)
+          if (props.overrideOnClick) {
+            return props.overrideOnClick()
+          } else {
+            setOpenDialog(true)
+          }
         }}
         sx={{
           position: 'relative',

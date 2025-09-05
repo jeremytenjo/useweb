@@ -68,12 +68,13 @@ export type FilesPreviewListProps = {
     files: AddedFilesProps[];
     onRemove?: FileWrapperProps['onRemove'];
     disabled?: boolean;
-    imageFilePreviewProps?: any;
-    docFilePreviewProps?: any;
+    imageFilePreviewProps?: Partial<ImageFileProps<any>>;
+    docFilePreviewProps?: Partial<DocFileProps>;
 };
 export declare function FilesPreviewList(props: FilesPreviewListProps): JSX.Element;
 export type ImageFileProps<FormSchema> = {
     src: string | undefined;
+    overrideOnClick?: () => any;
 } & FileInputProps<FormSchema>['imageFilePreviewProps'];
 export declare function ImageFile<FormSchema>(props: ImageFileProps<FormSchema>): JSX.Element;
 export type DocFileProps = {
