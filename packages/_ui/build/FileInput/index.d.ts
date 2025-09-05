@@ -41,6 +41,7 @@ export type FileInputProps<FormSchema> = {
     imageFilePreviewProps?: {
         imageProps?: ImageProps;
         sx?: ButtonProps['sx'];
+        overrideOnClick?: () => any;
     };
     docFilePreviewProps?: {
         sx?: ButtonProps['sx'];
@@ -74,7 +75,6 @@ export type FilesPreviewListProps = {
 export declare function FilesPreviewList(props: FilesPreviewListProps): JSX.Element;
 export type ImageFileProps<FormSchema> = {
     src: string | undefined;
-    overrideOnClick?: () => any;
 } & FileInputProps<FormSchema>['imageFilePreviewProps'];
 export declare function ImageFile<FormSchema>(props: ImageFileProps<FormSchema>): JSX.Element;
 export type DocFileProps = {
