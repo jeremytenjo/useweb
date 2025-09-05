@@ -151,7 +151,7 @@ export default function useNextjsUrlQuery<DataSchema>(
   }
 
   const query = useMemo(() => {
-    const query = null
+    const query = {} as DataSchema
 
     searchParams.forEach((value, key) => {
       const data = props.returnSchema.find((d) => {
