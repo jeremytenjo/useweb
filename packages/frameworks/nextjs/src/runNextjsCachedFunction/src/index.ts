@@ -17,6 +17,10 @@ export default async function runNextjsCachedFunction<T>(
     requiredProps: ['fetcher', 'onError', 'tags', 'revalidate'],
   })
 
+  if (props.revalidate === 0) {
+    console.log('Warning: revalidate is set to 0, which breaks the loading page.')
+  }
+
   // In development, skip caching and call fetcher directly
   if (props.NODE_ENV !== 'production') {
     try {
