@@ -2,6 +2,10 @@
 import { usePathname, useRouter, useSearchParams } from 'next/navigation'
 import { useMemo } from 'react'
 
+type PartialRequired<T> = {
+  [P in keyof T]: T[P] | undefined
+}
+
 export type UseNextjsUrlQueryProps<DataSchema> = {
   returnSchema: {
     name: keyof DataSchema
@@ -151,7 +155,7 @@ export default function useNextjsUrlQuery<DataSchema>(
   }
 
   const query = useMemo(() => {
-    const query: DataSchema = {} as any
+    const query: PartialRequired<DataSchema> = {} as any
 
     searchParams.forEach((value, key) => {
       const data = props.returnSchema.find((d) => {
