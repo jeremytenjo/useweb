@@ -5,7 +5,7 @@ import { useMemo } from 'react'
 export type UseNextjsUrlQueryProps<DataSchema> = {
   returnSchema: {
     name: keyof DataSchema
-    type: 'string' | 'array' | 'boolean'
+    type: 'string' | 'array' | 'boolean' | 'number'
     persistOnReset?: boolean // If true, this parameter will be included in the URL when resetting
   }[]
   onReset?: () => void
@@ -97,6 +97,11 @@ export default function useNextjsUrlQuery<DataSchema>(
 
     if (dataInfo.type === 'boolean') {
       return value ? 'true' : null
+    }
+
+    if (dataInfo.type === 'number') {
+      const numValue = Number(value)
+      return isNaN(numValue) ? null : String(numValue)
     }
 
     return null
@@ -194,6 +199,11 @@ export default function useNextjsUrlQuery<DataSchema>(
 
         if (data.type === 'boolean') {
           query[key] = Boolean(value)
+        }
+
+        if (data.type === 'number') {
+          const numValue = Number(value)
+          query[key] = isNaN(numValue) ? undefined : numValue
         }
       }
     })
