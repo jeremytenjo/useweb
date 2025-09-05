@@ -20,15 +20,17 @@ export default function useNextjsUrlQuery<DataSchema>(
   const searchParams = useSearchParams()
   const urlString = pathname ? pathname + '?' + searchParams.toString() : undefined
 
-  const push = (p: { params: string }) => {
+  const push = (p: { params: string | URLSearchParams }) => {
     let url = pathname
 
     if (p.params) {
       url = pathname + '?' + p.params
     }
 
+    // if you want to call sever side data
     if (props.disableShallow) {
       router.push(url)
+      // otherwise, just update the URL without calling server side data
     } else {
       window.history.pushState(null, '', url)
     }
@@ -40,7 +42,7 @@ export default function useNextjsUrlQuery<DataSchema>(
     })
 
     if (persistedData.length === 0) {
-      router?.push(pathname)
+      push({ params: '' })
     } else {
       const params = new URLSearchParams()
 
@@ -58,9 +60,11 @@ export default function useNextjsUrlQuery<DataSchema>(
       })
 
       if (params.size === 0) {
-        router.push(pathname)
+        push({ params: '' })
       } else {
-        router.push(pathname + '?' + params.toString())
+        push({
+          params: params.toString(),
+        })
       }
     }
 
@@ -100,7 +104,6 @@ export default function useNextjsUrlQuery<DataSchema>(
   function update<DataItem extends keyof DataSchema>(p: {
     name: DataItem
     value: NonNullable<DataSchema>[DataItem]
-    disableShallow?: boolean
   }) {
     const params = new URLSearchParams(searchParams.toString())
     const name = String(p.name)
@@ -125,12 +128,7 @@ export default function useNextjsUrlQuery<DataSchema>(
     if (params.size === 0) {
       reset()
     } else {
-      // if you want to call sever side data
-      if (p.disableShallow || props.disableShallow) {
-        router.push(pathname + '?' + params)
-      } else {
-        window.history.pushState(null, '', pathname + '?' + params)
-      }
+      push({ params })
     }
   }
 
@@ -156,7 +154,9 @@ export default function useNextjsUrlQuery<DataSchema>(
     if (params.size === 0) {
       reset()
     } else {
-      router.push(pathname + '?' + params.toString())
+      push({
+        params: params.toString(),
+      })
     }
   }
 
@@ -167,7 +167,10 @@ export default function useNextjsUrlQuery<DataSchema>(
 
     if (params.has(name)) {
       params.delete(name)
-      router.push(pathname + '?' + params.toString())
+
+      push({
+        params: params.toString(),
+      })
     }
   }
 
@@ -209,7 +212,6 @@ export type UseNextjsUrlQueryReturn<DataSchema> = {
   update: <DataItem extends keyof DataSchema>(p: {
     name: DataItem
     value: NonNullable<DataSchema>[DataItem]
-    shallow?: boolean
   }) => void
   reset: () => void
   urlString: string | undefined
