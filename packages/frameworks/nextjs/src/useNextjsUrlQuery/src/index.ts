@@ -9,6 +9,7 @@ export type UseNextjsUrlQueryProps<DataSchema> = {
     persistOnReset?: boolean // If true, this parameter will be included in the URL when resetting
   }[]
   onReset?: () => void
+  // if you want to call sever side data or using it in pages directory
   disableShallow?: boolean
 }
 
