@@ -85,6 +85,7 @@ export default function useNextjsUrlQuery<DataSchema>(
   function update<DataItem extends keyof DataSchema>(p: {
     name: DataItem
     value: NonNullable<DataSchema>[DataItem]
+    disableShallow?: boolean
   }) {
     const params = new URLSearchParams(searchParams.toString())
     const name = String(p.name)
@@ -109,7 +110,12 @@ export default function useNextjsUrlQuery<DataSchema>(
     if (params.size === 0) {
       reset()
     } else {
-      router.push(pathname + '?' + params)
+      // if you want to call sever side data
+      if (p.disableShallow) {
+        router.push(pathname + '?' + params)
+      } else {
+        window.history.pushState(null, '', pathname + '?' + params)
+      }
     }
   }
 
@@ -188,6 +194,7 @@ export type UseNextjsUrlQueryReturn<DataSchema> = {
   update: <DataItem extends keyof DataSchema>(p: {
     name: DataItem
     value: NonNullable<DataSchema>[DataItem]
+    shallow?: boolean
   }) => void
   reset: () => void
   urlString: string | undefined
