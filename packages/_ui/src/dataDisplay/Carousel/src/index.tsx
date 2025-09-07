@@ -24,6 +24,7 @@ export type CarouselProps = {
     sx?: BoxProps['sx']
     thumbnailSx?: BoxProps['sx']
     position?: 'bottom' | 'left'
+    hideThumbnailPreviews?: boolean
   }
 }
 
@@ -329,7 +330,7 @@ export default function Carousel(defaultProps: CarouselProps) {
           data-id='CarouselThumbnails'
           gridArea='CarouselThumbnails'
           sx={{
-            display: 'flex',
+            display: props.thumbnails?.hideThumbnailPreviews ? 'none' : 'flex',
             gap: 2,
             overflowX: 'auto',
             width: '100%',
