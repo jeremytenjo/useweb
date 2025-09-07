@@ -1,6 +1,6 @@
 /// <reference types="react" />
 import type { InfiniteListFetcherProps as UseInfiniteListFetcherProps, UseInfiniteListProps } from '@useweb/use-infinite-list';
-import { InfiniteListBaseProps } from '../../InfiniteListBase/src';
+import { InfiniteListBaseProps } from '@useweb/ui/InfiniteListBase';
 export type InfiniteListFetcherProps<FetcherPayloadProps = any, CursorProps = any> = {
     totalSize: UseInfiniteListFetcherProps<FetcherPayloadProps, CursorProps>['totalSize'];
     latestCursor: UseInfiniteListFetcherProps<FetcherPayloadProps, CursorProps>['latestCursor'];
