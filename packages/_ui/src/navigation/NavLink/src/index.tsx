@@ -4,6 +4,7 @@ import { useRouter } from 'next/compat/router'
 import Text from '@useweb/ui/Text'
 import Link, { type LinkProps } from '@useweb/ui/Link'
 import { useComponentUiTheme } from '@useweb/ui-theme'
+import { usePathname } from 'next/navigation'
 
 export type NavLinkProps = {
   href: string
@@ -31,17 +32,21 @@ export default function NavLink(defaultProps: NavLinkProps) {
     componentName: 'NavLink',
   })
   const router = useRouter()
+  const pathname = usePathname()
 
   const isActive = useMemo(() => {
     return props.isActiveFn
       ? props.isActiveFn({ router }).isActive
       : getIsUrlActive({
           href: props.href,
-          pathname:
-            typeof window !== 'undefined' ? window.location.pathname : router?.pathname,
+          pathname: pathname
+            ? pathname
+            : typeof window !== 'undefined'
+            ? window.location.pathname
+            : router?.pathname,
           exact: props.exact,
         })
-  }, [props.isActiveFn, props.href, props.exact, router?.pathname])
+  }, [props.isActiveFn, props.href, props.exact, router?.pathname, pathname])
 
   const isActiveColor = props.isActiveColor || 'primary.dark'
   const isInactiveColor = props.isInactiveColor || 'gray.dark'
