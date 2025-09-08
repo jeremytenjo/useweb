@@ -7,7 +7,7 @@ export type CreateUseDataIdProps<DataSchema> = {
   // all props are required by default unless specified in optionalProps
   optionalProps?: (keyof DataSchema)[]
   overrideParamsKey?: keyof DataSchema
-  customIdFn?: (props: { props: PartialRequired<DataSchema> }) => {
+  customIdFn?: (props: { props: DataSchema }) => {
     customId: string | number | undefined
   }
   useFirstDefinedPropertyAsId?: boolean
