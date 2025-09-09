@@ -17,7 +17,7 @@ export default async function getSupabaseAuthFromServer(
     throw error
   }
 
-  return { auth: data || undefined }
+  return { auth: !data ? undefined : data }
 }
 
 export type GetSupabaseAuthFromSeverReturn = ReturnType<typeof getSupabaseAuthFromServer>
