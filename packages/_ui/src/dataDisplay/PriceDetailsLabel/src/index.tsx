@@ -73,7 +73,9 @@ export default function PriceDetailsLabel(defaultProps: PriceDetailsLabelProps) 
     >
       <Text
         data-id='PriceDetailsLabelPrice'
-        text={`$${priceDollars.toFixed(2).toLocaleString()}`}
+        text={
+          priceDollars === 0 ? 'Free' : `$${priceDollars.toFixed(2).toLocaleString()}`
+        }
         tag='span'
         sx={{
           fontSize: '18px',
