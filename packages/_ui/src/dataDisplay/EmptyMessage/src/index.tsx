@@ -7,6 +7,7 @@ import type { LinkProps } from '@useweb/ui/Link'
 import Link from '@useweb/ui/Link'
 import type { ButtonProps } from '@useweb/ui/Button'
 import Button from '@useweb/ui/Button'
+import Skeleton from '@useweb/ui/Skeleton'
 
 export type EmptyMessageProps = {
   title?: string
@@ -20,6 +21,7 @@ export type EmptyMessageProps = {
   }
   content?: any
   sx?: BoxProps['sx']
+  loading?: boolean
 }
 
 export default function EmptyMessage(defaultProps: EmptyMessageProps) {
@@ -37,59 +39,67 @@ export default function EmptyMessage(defaultProps: EmptyMessageProps) {
         ...(props.sx || {}),
       }}
     >
-      {props.icon && (
-        <Box data-id='EmptyMessageIcon' sx={{}}>
-          {props.icon}
-        </Box>
-      )}
+      <Skeleton loading={props.loading}>
+        {props.icon && (
+          <Box data-id='EmptyMessageIcon' sx={{}}>
+            {props.icon}
+          </Box>
+        )}
+      </Skeleton>
 
-      {props.title && (
-        <Text
-          data-id='EmptyMessageTitle'
-          text={props.title}
-          sx={{
-            color: 'neutral.600',
-            fontSize: '14px',
-            fontWeight: 600,
-          }}
-        />
-      )}
-
-      {props.subTitle && (
-        <Text
-          data-id='EmptyMessageSubTitle'
-          text={props.subTitle}
-          sx={{
-            color: 'neutral.600',
-            fontSize: '12px',
-          }}
-        />
-      )}
-
-      {props.link && (
-        <Link
-          href={props.link.href}
-          {...props.link.linkProps}
-          sx={{
-            mt: 2,
-            display: 'block',
-            ...props.link?.linkProps?.sx,
-          }}
-        >
-          <Button
-            name={props.link.label}
-            {...props.link.buttonProps}
+      <Skeleton loading={props.loading}>
+        {props.title && (
+          <Text
+            data-id='EmptyMessageTitle'
+            text={props.title}
             sx={{
-              width: 'fit-content',
-              ...props.link?.buttonProps?.sx,
+              color: 'neutral.600',
+              fontSize: '14px',
+              fontWeight: 600,
+            }}
+          />
+        )}
+      </Skeleton>
+
+      <Skeleton loading={props.loading}>
+        {props.subTitle && (
+          <Text
+            data-id='EmptyMessageSubTitle'
+            text={props.subTitle}
+            sx={{
+              color: 'neutral.600',
+              fontSize: '12px',
+            }}
+          />
+        )}
+      </Skeleton>
+
+      <Skeleton loading={props.loading}>
+        {props.link && (
+          <Link
+            href={props.link.href}
+            {...props.link.linkProps}
+            sx={{
+              mt: 2,
+              display: 'block',
+              ...props.link?.linkProps?.sx,
             }}
           >
-            {props.link.label}
-          </Button>
-        </Link>
-      )}
+            <Button
+              name={props.link.label}
+              {...props.link.buttonProps}
+              sx={{
+                width: 'fit-content',
+                ...props.link?.buttonProps?.sx,
+              }}
+            >
+              {props.link.label}
+            </Button>
+          </Link>
+        )}
+      </Skeleton>
 
-      {props.content || null}
+      <Skeleton loading={props.loading}>{props.content || null}</Skeleton>
     </Box>
   )
 }
