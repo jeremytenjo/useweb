@@ -98,9 +98,9 @@ export const ButtonSpinner = (props: {
             height: '15px',
             m: 'auto',
             borderRadius: '50%',
-            borderTop: `2.5px solid ${
+            borderTop: `2.5px solid var(--button-spinner-color, ${
               props?.variant?.includes('white') ? 'black' : props.color
-            }`,
+            })`,
             borderRight: '2.5px solid transparent',
             animation: 'spinner .6s linear infinite',
           },
