@@ -81,6 +81,7 @@ export const ButtonSpinner = (props: {
       }}
     >
       <Box
+        data-id='ButtonSpinnerInner'
         sx={{
           '@keyframes spinner': {
             to: { transform: 'rotate(360deg)' },
