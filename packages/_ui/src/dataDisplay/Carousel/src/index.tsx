@@ -212,7 +212,6 @@ export default function Carousel(defaultProps: CarouselProps) {
         >
           {props.slides}
         </Box>
-
         {Boolean(props?.thumbnails?.thumbnails?.length > 1) && (
           <Box
             data-id='CarouselPagination'
@@ -245,7 +244,7 @@ export default function Carousel(defaultProps: CarouselProps) {
             })}
           </Box>
         )}
-
+        //
         {Boolean(props.enableCornerShadows) && (
           <>
             <Box
@@ -278,7 +277,6 @@ export default function Carousel(defaultProps: CarouselProps) {
             />
           </>
         )}
-
         {!props.hideNavButtons && props?.slides?.length > 1 && (
           <>
             <NavigationButton

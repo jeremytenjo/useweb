@@ -19,6 +19,7 @@ export type CarouselProps = {
         sx?: BoxProps['sx'];
         thumbnailSx?: BoxProps['sx'];
         position?: 'bottom' | 'left';
+        hideThumbnailPreviews?: boolean;
     };
 };
 /**
