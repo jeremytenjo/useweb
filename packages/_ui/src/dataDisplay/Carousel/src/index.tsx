@@ -244,7 +244,7 @@ export default function Carousel(defaultProps: CarouselProps) {
             })}
           </Box>
         )}
-        //
+
         {Boolean(props.enableCornerShadows) && (
           <>
             <Box
