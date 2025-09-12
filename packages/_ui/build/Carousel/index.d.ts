@@ -21,6 +21,7 @@ export type CarouselProps = {
         position?: 'bottom' | 'left';
         hideThumbnailPreviews?: boolean;
     };
+    loading?: boolean;
 };
 /**
  * A carousel component that uses the Embla Carousel library.

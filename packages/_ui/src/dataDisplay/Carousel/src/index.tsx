@@ -26,6 +26,7 @@ export type CarouselProps = {
     position?: 'bottom' | 'left'
     hideThumbnailPreviews?: boolean
   }
+  loading?: boolean
 }
 
 /**
@@ -293,6 +294,10 @@ export default function Carousel(defaultProps: CarouselProps) {
 
                 ...props.navButtonsSx,
 
+                ...(props.loading && {
+                  display: 'none',
+                }),
+
                 '& .Carousel__NavigationButtonIcon': {
                   right: 'auto',
                   left: 0,
@@ -308,6 +313,10 @@ export default function Carousel(defaultProps: CarouselProps) {
                 display: ['none', , 'block'],
 
                 ...props.navButtonsSx,
+
+                ...(props.loading && {
+                  display: 'none',
+                }),
 
                 '& .Carousel__NavigationButtonIcon': {
                   transform: 'rotate(180deg)',
