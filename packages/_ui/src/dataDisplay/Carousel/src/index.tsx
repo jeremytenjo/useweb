@@ -174,10 +174,13 @@ export default function Carousel(defaultProps: CarouselProps) {
         },
 
         display: 'grid',
-        gridTemplateAreas: `
-        "Carousel_Wrapper"
-        "CarouselThumbnails"
-        `,
+
+        ...(Boolean(props.thumbnails?.thumbnails?.length) && {
+          gridTemplateAreas: `
+          "Carousel_Wrapper"
+          "CarouselThumbnails"
+          `,
+        }),
 
         ...(Boolean(props.thumbnails?.thumbnails?.length) &&
           props.thumbnails?.position === 'left' && {
