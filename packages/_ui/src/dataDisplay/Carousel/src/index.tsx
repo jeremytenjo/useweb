@@ -148,6 +148,8 @@ export default function Carousel(defaultProps: CarouselProps) {
     }
   }, [emblaApi, props.slides])
 
+  const hasActiveThumbnails = Boolean(props?.thumbnails?.thumbnails?.length > 1)
+
   return (
     <Box
       data-id='Carousel'
@@ -175,14 +177,14 @@ export default function Carousel(defaultProps: CarouselProps) {
 
         display: 'grid',
 
-        ...(Boolean(props.thumbnails?.thumbnails?.length) && {
+        ...(hasActiveThumbnails && {
           gridTemplateAreas: `
           "Carousel_Wrapper"
           "CarouselThumbnails"
           `,
         }),
 
-        ...(Boolean(props.thumbnails?.thumbnails?.length) &&
+        ...(hasActiveThumbnails &&
           props.thumbnails?.position === 'left' && {
             gridTemplateAreas: `
           "CarouselThumbnails Carousel_Wrapper"`,
@@ -195,11 +197,14 @@ export default function Carousel(defaultProps: CarouselProps) {
         data-id='Carousel_Wrapper'
         ref={emblaRef}
         style={{
-          gridArea: 'Carousel_Wrapper',
           overflow: 'hidden',
           position: 'relative',
           height: 'fit-content',
           display: 'grid',
+
+          ...(hasActiveThumbnails && {
+            gridArea: 'Carousel_Wrapper',
+          }),
         }}
       >
         <Box
@@ -338,7 +343,6 @@ export default function Carousel(defaultProps: CarouselProps) {
       {Boolean(props?.thumbnails?.thumbnails) && (
         <Box
           data-id='CarouselThumbnails'
-          gridArea='CarouselThumbnails'
           sx={{
             display: props.thumbnails?.hideThumbnailPreviews ? 'none' : 'flex',
             gap: 2,
@@ -346,6 +350,10 @@ export default function Carousel(defaultProps: CarouselProps) {
             width: '100%',
             overflowY: 'hidden',
             mt: 2,
+
+            ...(hasActiveThumbnails && {
+              gridArea: 'CarouselThumbnails',
+            }),
 
             ...(props.thumbnails?.position === 'left' && {
               display: 'grid',
