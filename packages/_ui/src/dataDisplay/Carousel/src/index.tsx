@@ -9,6 +9,7 @@ import { useComponentUiTheme } from '@useweb/ui-theme'
 export type CarouselProps = {
   id: string
   slides: any[]
+  slideWidth: string | number
   gap?: Omit<BoxProps['gap'], 'number'>
   emblaOptions?: EmblaOptionsType
   plugins?: EmblaPluginType[]
@@ -41,12 +42,7 @@ export default function Carousel(defaultProps: CarouselProps) {
   const reduceNavButtonDistance = props.reduceNavButtonDistance || 20
   const gap = props.gap || '16px'
   const maxWidth = props.maxWidth || '100%'
-  const slideWidth =
-    props.slideVariant === 'centered'
-      ? 'auto'
-      : props.slideVariant === 'fullWidth'
-      ? '100%'
-      : 'auto'
+  const slideWidth = props.slideWidth
 
   const [emblaRef, emblaApi] = useEmblaCarousel(
     {
@@ -221,6 +217,7 @@ export default function Carousel(defaultProps: CarouselProps) {
         >
           {props.slides}
         </Box>
+
         {Boolean(props?.thumbnails?.thumbnails?.length > 1) && (
           <Box
             data-id='CarouselPagination'
