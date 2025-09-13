@@ -4,7 +4,6 @@ import type { EmblaOptionsType, EmblaPluginType } from 'embla-carousel';
 export type CarouselProps = {
     id: string;
     slides: any[];
-    slideWidth: string | number;
     gap?: Omit<BoxProps['gap'], 'number'>;
     emblaOptions?: EmblaOptionsType;
     plugins?: EmblaPluginType[];
