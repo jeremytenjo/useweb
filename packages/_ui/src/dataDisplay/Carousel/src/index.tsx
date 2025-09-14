@@ -220,6 +220,7 @@ export default function Carousel(defaultProps: CarouselProps) {
           }}
         >
           {props.slides}
+          {/*  */}
         </Box>
         {Boolean(props?.thumbnails?.thumbnails?.length > 1) && (
           <Box
