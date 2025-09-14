@@ -288,7 +288,7 @@ export default function Carousel(defaultProps: CarouselProps) {
         )}
         {!props.hideNavButtons && props?.slides?.length > 1 && (
           <>
-            <NavigationButton
+            <CarouselNavigationButton
               data-id='PrevButton'
               onClick={scrollPrev}
               sx={{
@@ -314,7 +314,7 @@ export default function Carousel(defaultProps: CarouselProps) {
               }}
             />
 
-            <NavigationButton
+            <CarouselNavigationButton
               data-id='NextButton'
               onClick={scrollNext}
               sx={{
@@ -393,10 +393,12 @@ export default function Carousel(defaultProps: CarouselProps) {
   )
 }
 
-const NavigationButton = (props: {
+export const CarouselNavigationButton = (props: {
   ['data-id']: string
   onClick: () => any
   sx?: BoxProps['sx']
+  backgroundColor?: string
+  foregroundColor?: string
 }) => {
   return (
     <Box
@@ -435,13 +437,13 @@ const NavigationButton = (props: {
           width='41'
           height='41'
           y='41.656'
-          fill='#292C33'
+          fill={props.backgroundColor || '#292C33'}
           rx='20.5'
           transform='rotate(-90 0 41.656)'
         />
         <path
           fill='none'
-          stroke='#fff'
+          stroke={props.foregroundColor || '#fff'}
           strokeLinecap='round'
           strokeLinejoin='round'
           strokeWidth='2.257'

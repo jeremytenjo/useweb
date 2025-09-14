@@ -28,3 +28,10 @@ export type CarouselProps = {
  * @see [Docs](https://www.embla-carousel.com/api/options/)
  */
 export default function Carousel(defaultProps: CarouselProps): JSX.Element;
+export declare const CarouselNavigationButton: (props: {
+    ['data-id']: string;
+    onClick: () => any;
+    sx?: BoxProps['sx'];
+    backgroundColor?: string;
+    foregroundColor?: string;
+}) => JSX.Element;
