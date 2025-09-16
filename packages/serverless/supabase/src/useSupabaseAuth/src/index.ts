@@ -232,7 +232,7 @@ export default function useSupabaseAuth<
     }
   }
 
-  const setUser = (newUser: UserSchema) => {
+  const setUser = (newUser: UserSchema | undefined) => {
     authStore.setUser(newUser as any)
     onSignIn({ result: newUser })
   }
