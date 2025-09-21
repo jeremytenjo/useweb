@@ -5,7 +5,7 @@ export type MenuProps = Omit<MuiMenuProps, 'open' | 'onClose' | 'children'> & {
     triggerComponent: React.ReactNode;
     items: React.ReactElement<{
         key: string | number;
-        onClick?: (props: {
+        onClick: (props: {
             clickedItemProps: any;
         }) => any;
     }>[];

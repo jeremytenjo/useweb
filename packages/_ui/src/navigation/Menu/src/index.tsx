@@ -7,7 +7,8 @@ export type MenuProps = Omit<MuiMenuProps, 'open' | 'onClose' | 'children'> & {
   triggerComponent: React.ReactNode
   items: React.ReactElement<{
     key: string | number
-    onClick?: (props: { clickedItemProps: any }) => any
+    // required in order to close
+    onClick: (props: { clickedItemProps: any }) => any
   }>[]
   triggerWrapperSx?: MuiMenuProps['sx']
 }
