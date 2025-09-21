@@ -52,6 +52,11 @@ export default function Menu(props: MenuProps) {
       {/* Menu */}
       <MuiMenu
         {...muiMenuProps}
+        sx={{
+          '& > .MuiPaper-root': {
+            ...(props.sx as any),
+          },
+        }}
         anchorEl={anchorEl}
         open={open}
         onClose={handleClose}
