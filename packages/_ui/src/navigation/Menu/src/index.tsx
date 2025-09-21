@@ -44,7 +44,7 @@ export default function Menu(props: MenuProps) {
         aria-controls={open ? props.id : undefined}
         aria-haspopup='true'
         aria-expanded={open ? 'true' : undefined}
-        onClick={handleClick}
+        onClick={props.items?.length ? handleClick : undefined}
         sx={triggerWrapperSx}
       >
         {triggerComponent}
