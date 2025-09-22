@@ -15,5 +15,6 @@ export type EmptyMessageProps = {
     content?: any;
     sx?: BoxProps['sx'];
     loading?: boolean;
+    topContent?: any;
 };
 export default function EmptyMessage(defaultProps: EmptyMessageProps): JSX.Element;

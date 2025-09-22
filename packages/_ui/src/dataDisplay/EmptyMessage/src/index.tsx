@@ -22,6 +22,7 @@ export type EmptyMessageProps = {
   content?: any
   sx?: BoxProps['sx']
   loading?: boolean
+  topContent?: any
 }
 
 export default function EmptyMessage(defaultProps: EmptyMessageProps) {
@@ -39,6 +40,8 @@ export default function EmptyMessage(defaultProps: EmptyMessageProps) {
         ...(props.sx || {}),
       }}
     >
+      {props?.topContent || null}
+
       <Skeleton loading={props.loading}>
         {props.icon && (
           <Box data-id='EmptyMessageIcon' sx={{}}>
