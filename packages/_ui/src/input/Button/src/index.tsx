@@ -32,6 +32,7 @@ export default function Button(defaultProps: ButtonProps) {
       data-size={props.size}
       data-disabled={String(!!props.disabled)}
       {...rest}
+      data-id={props?.['data-id'] || props?.name}
       sx={{
         fontSize: '12px',
         ...(themeStyleOverrides || {}),
