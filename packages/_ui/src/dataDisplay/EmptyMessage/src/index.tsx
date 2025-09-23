@@ -16,7 +16,7 @@ export type EmptyMessageProps = {
   link?: {
     href: string
     label: string
-    linkProps?: LinkProps
+    linkProps?: Partial<LinkProps>
     buttonProps?: Partial<ButtonProps>
   }
   content?: any
