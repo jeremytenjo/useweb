@@ -17,7 +17,7 @@ export type EmptyMessageProps = {
     href: string
     label: string
     linkProps?: LinkProps
-    buttonProps?: ButtonProps
+    buttonProps?: Partial<ButtonProps>
   }
   content?: any
   sx?: BoxProps['sx']
