@@ -11,4 +11,4 @@ export type TwoColumnLabelProps = {
     loading?: boolean;
     skeletonProps?: Partial<SkeletonProps>;
 };
-export default function TwoColumnLabel(props: TwoColumnLabelProps): JSX.Element;
+export default function TwoColumnLabel(defaultProps: TwoColumnLabelProps): JSX.Element;

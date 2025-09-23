@@ -1,4 +1,5 @@
 import React from 'react'
+import { useComponentUiTheme } from '@useweb/ui-theme'
 import Box, { type BoxProps } from '@useweb/ui/Box'
 import Text from '@useweb/ui/Text'
 import type { SkeletonProps } from '@useweb/ui/Skeleton'
@@ -15,7 +16,12 @@ export type TwoColumnLabelProps = {
   skeletonProps?: Partial<SkeletonProps>
 }
 
-export default function TwoColumnLabel(props: TwoColumnLabelProps) {
+export default function TwoColumnLabel(defaultProps: TwoColumnLabelProps) {
+  const { props, themeStyleOverrides } = useComponentUiTheme<TwoColumnLabelProps>({
+    defaultProps,
+    componentName: 'TwoColumnLabel',
+  })
+
   return (
     <Skeleton loading={props.loading} {...props.skeletonProps}>
       <Box
@@ -25,6 +31,7 @@ export default function TwoColumnLabel(props: TwoColumnLabelProps) {
           justifyContent: 'space-between',
           gap: 2,
 
+          ...(themeStyleOverrides || {}),
           ...props.sx,
         }}
       >
