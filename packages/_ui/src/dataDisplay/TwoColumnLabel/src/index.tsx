@@ -48,7 +48,7 @@ export default function TwoColumnLabel(defaultProps: TwoColumnLabelProps) {
           }}
         />
         <Text
-          data-id='TwoColumnLabelTitleValue'
+          data-id='TwoColumnLabelValue'
           text={props.value}
           tag='p'
           sx={{
