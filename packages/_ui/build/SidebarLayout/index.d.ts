@@ -19,5 +19,6 @@ export type SidebarLayoutProps = {
     reverseSidebarPosition?: boolean;
     moveSidebarBelowContentOnMobile?: boolean;
     sidebarWidth?: string | number;
+    hideSidebar?: boolean;
 };
 export default function SidebarLayout(props: SidebarLayoutProps): JSX.Element;
