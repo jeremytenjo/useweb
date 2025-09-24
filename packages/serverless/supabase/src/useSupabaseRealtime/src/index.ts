@@ -39,11 +39,11 @@ export default function useSupabaseRealtime<
         if (!props.id) {
           throw new Error(`props.id is undefined`)
         }
+        console.log(`${props.id} props`, props)
 
         const channel = props.supabaseClient.channel(props.id)
 
         if (props.debug) {
-          console.log('subscription id', props.id)
           console.log('fetched channel', channel)
         }
 
