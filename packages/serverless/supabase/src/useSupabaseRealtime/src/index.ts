@@ -16,6 +16,7 @@ export type UseSupabaseRealtimeProps<T extends Record<string, any>> = {
   onDelete?: (props: { data: T; event: any }) => void
   onInsert?: (props: { data: T; event: any }) => void
   onError?: (props: UseAsyncOnErrorProps<any>) => void
+  debug?: boolean
 }
 
 /**
@@ -51,6 +52,10 @@ export default function useSupabaseRealtime<
               filter: props.filter,
             },
             (payload) => {
+              if (props.debug) {
+                console.log('Change received!', payload)
+              }
+
               if (payload.eventType === 'UPDATE') {
                 const data = payload.new as DataSchema
                 next(null, data)
@@ -79,6 +84,10 @@ export default function useSupabaseRealtime<
             },
           )
           .subscribe(async (status) => {
+            if (props.debug) {
+              console.log('status', status)
+            }
+
             if (status === 'SUBSCRIBED') {
               const { data, error } = await props.initialDataFetcher()
 
