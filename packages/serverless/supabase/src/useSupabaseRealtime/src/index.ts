@@ -39,7 +39,10 @@ export default function useSupabaseRealtime<
         if (!props.id) {
           throw new Error(`props.id is undefined`)
         }
-        console.log(`${props.id} props`, props)
+        if (props.debug) {
+          console.log(`${props.id} props`, props)
+          console.log(`Make sure realtime is enabled for the ${props.tableName} table`)
+        }
 
         const channel = props.supabaseClient.channel(props.id)
 
