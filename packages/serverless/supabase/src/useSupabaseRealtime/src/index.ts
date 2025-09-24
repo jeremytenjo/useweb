@@ -42,6 +42,11 @@ export default function useSupabaseRealtime<
 
         const channel = props.supabaseClient.channel(props.id)
 
+        if (props.debug) {
+          console.log('subscription id', props.id)
+          console.log('fetched channel', channel)
+        }
+
         channel
           .on(
             'postgres_changes',
