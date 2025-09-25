@@ -13,7 +13,7 @@ export type UseSupabaseRealtimeProps<T extends Record<string, any>> = {
   onUpdate?: (props: { data: T; event: any }) => void
   onDelete?: (props: { data: T; event: any }) => void
   onInsert?: (props: { data: T; event: any }) => void
-  onError?: (props: UseAsyncOnErrorProps<any>) => void
+  onError: (props: UseAsyncOnErrorProps<any>) => void
   debug?: boolean
 } & (
   | {
