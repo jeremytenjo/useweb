@@ -2,6 +2,7 @@ import useDataSubscription from '@useweb/use-data-subscription'
 import assert from '@useweb/assert'
 import type { RealtimeChannel, SupabaseClient } from '@supabase/supabase-js'
 import type { UseAsyncOnErrorProps } from '@useweb/use-async'
+import { useState } from 'react'
 
 export type UseSupabaseRealtimeProps<T extends Record<string, any>> = {
   supabaseClient: SupabaseClient
@@ -37,6 +38,9 @@ export default function useSupabaseRealtime<
     props,
     requiredProps: ['supabaseClient', 'tableName', 'triggerColumn'],
   })
+  const [channelSubscription, setChannelSubscription] = useState<
+    RealtimeChannel | undefined
+  >()
 
   const identifierValue = props.triggerColumn === 'id' ? props.id : props.uid
   const dataId = identifierValue
@@ -159,6 +163,8 @@ export default function useSupabaseRealtime<
             })
           })
 
+        setChannelSubscription(channelSub)
+
         return {
           unsubscribe: () => {
             if (channelSub) {
@@ -169,6 +175,7 @@ export default function useSupabaseRealtime<
       },
 
       onGetError: (error) => {
+        channelSubscription.unsubscribe()
         props.onError && props.onError(error)
       },
     },
