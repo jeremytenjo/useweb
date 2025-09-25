@@ -145,13 +145,16 @@ export default function useSupabaseRealtime<
                 .subscribe(async (status, error) => {
                   if (props.debug) {
                     console.log('status', status)
+                    console.log('channelSub', channelSub)
+                    console.log('error', error)
                   }
 
                   if (error) {
                     if (props.debug) {
-                      console.log('Supabase Realtime subscription error', error)
+                      console.log('Supabase Realtime subscription', error)
                     }
 
+                    channelSub.unsubscribe()
                     next(error, null)
                     return
                   }
