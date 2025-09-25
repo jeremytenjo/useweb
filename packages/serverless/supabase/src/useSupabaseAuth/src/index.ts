@@ -97,7 +97,6 @@ export type UseSupabaseAuthProps<
   onSignUpLoading?: (props: { loading: boolean }) => any
   onSignUpError?: UseAsyncProps['onError']
   onSignOut?: () => any
-  enableRealtimeAuth?: boolean
 }
 
 /**
@@ -141,8 +140,6 @@ export default function useSupabaseAuth<
   onSignOut = () => {
     return null
   },
-
-  enableRealtimeAuth,
 }: UseSupabaseAuthProps<
   UserSchema,
   SignInFetcherProps,
@@ -150,15 +147,6 @@ export default function useSupabaseAuth<
   OnSignUpProps
 >) {
   const authStore = useAuthStore()
-
-  useEffect(() => {
-    if (enableRealtimeAuth) {
-      const setRealtimeAuth = async () => {
-        await supabaseClient.realtime.setAuth()
-      }
-      setRealtimeAuth()
-    }
-  }, [enableRealtimeAuth])
 
   useEffect(() => {
     authStore.setWasUserSignedIn(

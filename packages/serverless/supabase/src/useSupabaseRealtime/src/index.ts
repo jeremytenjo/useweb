@@ -1,13 +1,11 @@
 import useDataSubscription from '@useweb/use-data-subscription'
 import assert from '@useweb/assert'
-import type { SupabaseClient } from '@supabase/supabase-js'
+import type { RealtimeChannel, SupabaseClient } from '@supabase/supabase-js'
 import type { UseAsyncOnErrorProps } from '@useweb/use-async'
 
 export type UseSupabaseRealtimeProps<T extends Record<string, any>> = {
   supabaseClient: SupabaseClient
-  id: string | undefined
   tableName: string
-  filter: string
   initialDataFetcher: () => Promise<{
     data: T | null
     error: any
@@ -17,7 +15,16 @@ export type UseSupabaseRealtimeProps<T extends Record<string, any>> = {
   onInsert?: (props: { data: T; event: any }) => void
   onError?: (props: UseAsyncOnErrorProps<any>) => void
   debug?: boolean
-}
+} & (
+  | {
+      triggerColumn: 'id'
+      id: string | number | undefined
+    }
+  | {
+      triggerColumn: 'uid'
+      uid: string | number | undefined
+    }
+)
 
 /**
  * Important:
@@ -28,89 +35,135 @@ export default function useSupabaseRealtime<
 >(props: UseSupabaseRealtimeProps<DataSchema>): UseSupabaseRealtimeReturn<DataSchema> {
   assert<UseSupabaseRealtimeProps<DataSchema>>({
     props,
-    requiredProps: ['supabaseClient', 'tableName', 'filter'],
+    requiredProps: ['supabaseClient', 'tableName', 'triggerColumn'],
   })
 
+  const identifierValue = props.triggerColumn === 'id' ? props.id : props.uid
+  const dataId = identifierValue
+    ? `${props.tableName}/${props.triggerColumn}/${identifierValue}`
+    : undefined
+
   const subscription = useDataSubscription<DataSchema, any, any, any>({
-    id: props.id,
+    id: dataId,
 
     get: {
       fetcher({ next }) {
-        if (!props.id) {
-          throw new Error(`props.id is undefined`)
+        if (!identifierValue) {
+          throw new Error(`props.${props.triggerColumn} is undefined`)
+        }
+        if (!dataId) {
+          throw new Error(`dataId is undefined`)
         }
         if (props.debug) {
-          console.log(`${props.id} props`, props)
+          console.log(`${identifierValue} props`, props)
           console.log(`Make sure realtime is enabled for the ${props.tableName} table`)
+          console.log(`dataId`, dataId)
         }
 
-        const channel = props.supabaseClient.channel(props.id)
+        let channelSub: RealtimeChannel = undefined as any
 
-        if (props.debug) {
-          console.log('fetched channel', channel)
-        }
-
-        channel
-          .on(
-            'postgres_changes',
-            {
-              event: '*',
-              schema: 'public',
-              table: props.tableName,
-              filter: props.filter,
-            },
-            (payload) => {
-              if (props.debug) {
-                console.log('Change received!', payload)
-              }
-
-              if (payload.eventType === 'UPDATE') {
-                const data = payload.new as DataSchema
-                next(null, data)
-                props.onUpdate &&
-                  props.onUpdate({
-                    data,
-                    event: payload,
-                  })
-              } else if (payload.eventType === 'DELETE') {
-                const data = payload.old as DataSchema
-                next(null, null)
-                props.onDelete &&
-                  props.onDelete({
-                    data,
-                    event: payload,
-                  })
-              } else if (payload.eventType === 'INSERT') {
-                const data = payload.new as DataSchema
-                next(null, data)
-                props.onInsert &&
-                  props.onInsert({
-                    data,
-                    event: payload,
-                  })
-              }
-            },
-          )
-          .subscribe(async (status) => {
-            if (props.debug) {
-              console.log('status', status)
-            }
-
-            if (status === 'SUBSCRIBED') {
-              const { data, error } = await props.initialDataFetcher()
-
-              if (error) {
-                next(error)
+        props
+          .initialDataFetcher()
+          .catch((error) => {
+            next(error, null)
+          })
+          .then(
+            (
+              fetchReturn: Awaited<
+                ReturnType<UseSupabaseRealtimeProps<any>['initialDataFetcher']>
+              >,
+            ) => {
+              if (fetchReturn?.error) {
+                next(fetchReturn.error)
                 return
               }
 
-              next(null, data)
-            }
+              next(null, fetchReturn?.data)
+            },
+          )
+          .then(() => {
+            props.supabaseClient.realtime.setAuth().then(() => {
+              const channel = props.supabaseClient.channel(dataId, {
+                config: {
+                  private: true,
+                },
+              })
+
+              if (props.debug) {
+                console.log('fetched channel', channel)
+              }
+
+              channelSub = channel
+                .on('broadcast', { event: 'INSERT' }, ({ payload }) => {
+                  const data = payload.record as DataSchema
+
+                  if (props.debug) {
+                    console.log('INSERT payload', { payload, data })
+                  }
+
+                  next(null, data)
+                  props.onInsert &&
+                    props.onInsert({
+                      data,
+                      event: payload,
+                    })
+                })
+                .on('broadcast', { event: 'UPDATE' }, ({ payload }) => {
+                  const data = payload.record as DataSchema
+
+                  if (props.debug) {
+                    console.log('UPDATE payload', {
+                      payload,
+                      data,
+                    })
+                  }
+
+                  next(null, data)
+                  props.onUpdate &&
+                    props.onUpdate({
+                      data,
+                      event: payload,
+                    })
+                })
+                .on('broadcast', { event: 'DELETE' }, ({ payload }) => {
+                  const data = payload.record as DataSchema
+
+                  if (props.debug) {
+                    console.log('DELETE payload', {
+                      payload,
+                      data,
+                    })
+                  }
+
+                  next(null, null)
+                  props.onDelete &&
+                    props.onDelete({
+                      data,
+                      event: payload,
+                    })
+                })
+                .subscribe(async (status, error) => {
+                  if (props.debug) {
+                    console.log('status', status)
+                  }
+
+                  if (error) {
+                    if (props.debug) {
+                      console.log('Supabase Realtime subscription error', error)
+                    }
+
+                    next(error, null)
+                    return
+                  }
+                })
+            })
           })
 
         return {
           unsubscribe: () => {
-            return props.supabaseClient.removeChannel(channel)
+            if (channelSub) {
+              return channelSub.unsubscribe()
+            }
           },
         }
       },
