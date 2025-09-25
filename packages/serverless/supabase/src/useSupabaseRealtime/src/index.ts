@@ -2,7 +2,7 @@ import useDataSubscription from '@useweb/use-data-subscription'
 import assert from '@useweb/assert'
 import type { RealtimeChannel, SupabaseClient } from '@supabase/supabase-js'
 import type { UseAsyncOnErrorProps } from '@useweb/use-async'
-import { useState } from 'react'
+import { useRef } from 'react'
 
 export type UseSupabaseRealtimeProps<T extends Record<string, any>> = {
   supabaseClient: SupabaseClient
@@ -38,9 +38,7 @@ export default function useSupabaseRealtime<
     props,
     requiredProps: ['supabaseClient', 'tableName', 'triggerColumn'],
   })
-  const [channelSubscription, setChannelSubscription] = useState<
-    RealtimeChannel | undefined
-  >()
+  const channelSubscription = useRef<RealtimeChannel | undefined>()
 
   const identifierValue = props.triggerColumn === 'id' ? props.id : props.uid
   const dataId = identifierValue
@@ -68,9 +66,6 @@ export default function useSupabaseRealtime<
 
         props
           .initialDataFetcher()
-          .catch((error) => {
-            next(error, null)
-          })
           .then(
             (
               fetchReturn: Awaited<
@@ -85,6 +80,9 @@ export default function useSupabaseRealtime<
               next(null, fetchReturn?.data)
             },
           )
+          .catch((error) => {
+            next(error, null)
+          })
           .then(() => {
             props.supabaseClient.realtime.setAuth().then(() => {
               const channel = props.supabaseClient.channel(dataId, {
@@ -163,7 +161,7 @@ export default function useSupabaseRealtime<
             })
           })
 
-        setChannelSubscription(channelSub)
+        channelSubscription.current = channelSub
 
         return {
           unsubscribe: () => {
@@ -175,7 +173,8 @@ export default function useSupabaseRealtime<
       },
 
       onGetError: (error) => {
-        channelSubscription.unsubscribe()
+        channelSubscription.current.unsubscribe()
+
         props.onError && props.onError(error)
       },
     },
