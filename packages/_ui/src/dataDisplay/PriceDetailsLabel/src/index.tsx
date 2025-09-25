@@ -25,7 +25,8 @@ export default function PriceDetailsLabel(defaultProps: PriceDetailsLabelProps) 
   })
   const priceDollars = props.priceDollars || 0
   const comparisonPriceDollars = props.comparisonPriceDollars || 0
-  const hasSale = Boolean(props.comparisonPriceDollars)
+  const hasSale =
+    Boolean(props.comparisonPriceDollars) && props.priceDollars < comparisonPriceDollars
   const saleDiscountPercentage = hasSale
     ? Math.round(((comparisonPriceDollars - priceDollars) / comparisonPriceDollars) * 100)
     : 0
