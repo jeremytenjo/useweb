@@ -122,7 +122,7 @@ export default function Counter<FormSchema>(defaultProps: CounterProps<FormSchem
           ...(props.innerSx || {}),
         }}
       >
-        <Column>
+        <CounterColumn>
           {!reachedMin && value != 0 && (
             <IconButton
               name='Minus'
@@ -159,9 +159,9 @@ export default function Counter<FormSchema>(defaultProps: CounterProps<FormSchem
               </svg>
             </IconButton>
           )}
-        </Column>
+        </CounterColumn>
 
-        <Column
+        <CounterColumn
           className='Counter_value'
           sx={{
             fontSize: '14px',
@@ -169,9 +169,9 @@ export default function Counter<FormSchema>(defaultProps: CounterProps<FormSchem
           }}
         >
           {value}
-        </Column>
+        </CounterColumn>
 
-        <Column>
+        <CounterColumn>
           {!reachedMax && (
             <IconButton
               name='Plus'
@@ -206,7 +206,7 @@ export default function Counter<FormSchema>(defaultProps: CounterProps<FormSchem
               </svg>
             </IconButton>
           )}
-        </Column>
+        </CounterColumn>
       </Box>
 
       {/* Error Message */}
@@ -224,10 +224,14 @@ export default function Counter<FormSchema>(defaultProps: CounterProps<FormSchem
   )
 }
 
-const Column = (props: { children: any; sx?: BoxProps['sx']; className?: string }) => {
+const CounterColumn = (props: {
+  children: any
+  sx?: BoxProps['sx']
+  className?: string
+}) => {
   return (
     <Box
-      data-id='Column'
+      data-id='CounterColumn'
       className={props.className}
       sx={{
         width: '40px',
