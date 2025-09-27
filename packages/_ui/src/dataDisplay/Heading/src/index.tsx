@@ -21,6 +21,8 @@ export type HeadingProps = {
   }
   titleIconPrefix?: React.ReactNode
   titleIconAffix?: React.ReactNode
+  onTitleClick?: () => void
+  onSubTitleClick?: () => void
 }
 
 export default function Heading(defaultProps: HeadingProps) {
@@ -71,6 +73,7 @@ export default function Heading(defaultProps: HeadingProps) {
                 fontWeight: '600',
                 ...(props.titleSx || {}),
               }}
+              onClick={props.onTitleClick}
             />
           ) : (
             props.title
@@ -97,6 +100,7 @@ export default function Heading(defaultProps: HeadingProps) {
                 color: 'neutral.150',
                 ...(props.subTitleSx || {}),
               }}
+              onClick={props.onSubTitleClick}
             />
           ) : (
             props.subTitle

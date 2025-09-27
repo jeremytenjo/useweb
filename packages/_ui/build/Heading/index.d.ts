@@ -14,6 +14,8 @@ export type HeadingProps = {
     };
     titleIconPrefix?: React.ReactNode;
     titleIconAffix?: React.ReactNode;
+    onTitleClick?: () => void;
+    onSubTitleClick?: () => void;
 };
 export default function Heading(defaultProps: HeadingProps): JSX.Element;
 export declare const Heading_fontSize: {
