@@ -11,6 +11,10 @@ export type NextjsRouteHandlerProps = {
  *
  */
 export default async function nextjsRouteHandler(props: NextjsRouteHandlerProps) {
+  if (props.debug) {
+    console.log('NextjsRouteHandler received request:', props.req)
+  }
+
   try {
     const res = await props.func({ req: props.req })
 
