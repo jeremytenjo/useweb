@@ -1,6 +1,7 @@
 export type NextjsRouteHandlerProps = {
   req: Request
   func: (props: { req: Request }) => Promise<any>
+  debug?: boolean
 }
 
 /**
@@ -13,8 +14,16 @@ export default async function nextjsRouteHandler(props: NextjsRouteHandlerProps)
   try {
     const res = await props.func({ req: props.req })
 
+    if (props.debug) {
+      console.log('NextjsRouteHandler response:', res)
+    }
+
     return Response.json(res)
   } catch (error: any) {
+    if (props.debug) {
+      console.error('NextjsRouteHandler error:', error)
+    }
+
     return Response.json({
       error: {
         ...error.cause,
