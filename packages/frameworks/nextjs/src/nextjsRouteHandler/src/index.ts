@@ -28,10 +28,12 @@ export default async function nextjsRouteHandler(props: NextjsRouteHandlerProps)
       console.error('NextjsRouteHandler error:', error)
     }
 
+    const isErrorInstance = error instanceof Error
+
     return Response.json({
       error: {
         ...error.cause,
-        ...error?.error,
+        ...(isErrorInstance ? { message: error?.message } : error?.error),
       },
     })
   }
