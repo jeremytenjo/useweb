@@ -218,7 +218,7 @@ export default function useSupabaseAuth<
 
       return { user }
     },
-    onResult: props.updateUserProps.onResult,
+    onResult: props?.updateUserProps?.onResult,
   })
 
   const getIsSignedIn = () => {
