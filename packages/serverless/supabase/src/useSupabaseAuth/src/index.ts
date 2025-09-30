@@ -31,9 +31,9 @@ type StoreTypes = {
 
 const useAuthStore = create<StoreTypes>((set) => {
   return {
-    // user can be UserProfileSchema, undefined, or false
+    // user can be UserProfileSchema, undefined, or null
     // undefined means we haven't checked auth yet
-    // false means we checked auth and the user is not signed in
+    // null means we checked auth and the user is not signed in
     // true (UserProfileSchema) means we checked auth and the user is signed in return
     user: undefined,
     setUser: (newValue) => {
