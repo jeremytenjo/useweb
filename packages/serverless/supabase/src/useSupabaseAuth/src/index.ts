@@ -132,12 +132,12 @@ export default function useSupabaseAuth<
             authStore.setIsSigninIn(true)
 
             if (useAuthStore.getState().user === undefined) {
-              props.onSignInFirstTime({ result: userData as UserType })
+              props?.onSignInFirstTime({ result: userData as UserType })
             }
 
             localStorage.setItem(wasUserSignedInKey, 'true')
             authStore.setUser(userData as any)
-            props.onSignIn({ result: userData as UserType })
+            props?.onSignIn({ result: userData as UserType })
           } catch (error) {
             authStore.setUser(null)
             authStore.setSigningInError(error)
@@ -162,23 +162,23 @@ export default function useSupabaseAuth<
   const signIn = useAsync({
     fn: props.signInFetcher,
     onLoading: (loading) => {
-      props.onSignInLoading(loading)
+      props?.onSignInLoading(loading)
     },
     onError: (error) => {
-      props.onSignInError(error)
+      props?.onSignInError(error)
     },
   })
 
   const signUp = useAsync({
-    fn: props.signUpFetcher,
+    fn: props?.signUpFetcher,
     onResult: (p) => {
-      props.onSignUp(p.result)
+      props?.onSignUp(p.result)
     },
     onLoading: (loading) => {
-      props.onSignUpLoading(loading)
+      props?.onSignUpLoading(loading)
     },
     onError: (error) => {
-      props.onSignUpError(error)
+      props?.onSignUpError(error)
     },
   })
 
@@ -188,21 +188,21 @@ export default function useSupabaseAuth<
       authStore.setWasUserSignedIn(false)
       localStorage.setItem(wasUserSignedInKey, 'false')
       authStore.setUser(undefined)
-      await props.supabaseClient.auth.signOut({
+      await props?.supabaseClient.auth.signOut({
         scope: 'local',
       })
-      props.onSignOut()
+      props?.onSignOut()
     }
   }
 
   const setUser = (newUser: UserType | undefined) => {
     authStore.setUser(newUser)
-    props.onSignIn({ result: newUser })
+    props?.onSignIn({ result: newUser })
   }
 
   const updateUser = useAsync({
     fn: async (p: { updates: UserAttributes }) => {
-      const { data, error } = await props.supabaseClient.auth.updateUser(p.updates)
+      const { data, error } = await props?.supabaseClient.auth.updateUser(p.updates)
 
       if (error) {
         throw new Error(error.message)
