@@ -97,7 +97,7 @@ export type UseSupabaseAuthProps<
   onSignUpLoading?: (props: { loading: boolean }) => any
   onSignUpError?: UseAsyncProps['onError']
   onSignOut?: () => any
-  onUserUpdated?: (props: { user: UserType | undefined }) => any
+  updateUserProps?: UseAsyncProps<{ updates: UserType }, { user: UserType }>
 }
 
 /**
@@ -138,13 +138,10 @@ export default function useSupabaseAuth<
     return null
   },
 
-  onUserUpdated = () => {
-    return null
-  },
-
   onSignOut = () => {
     return null
   },
+  updateUserProps,
 }: UseSupabaseAuthProps<
   UserSchema,
   SignInFetcherProps,
@@ -242,23 +239,22 @@ export default function useSupabaseAuth<
     onSignIn({ result: newUser })
   }
 
-  const updateUser = async (p: { updates: UserAttributes }) => {
-    const { data, error } = await supabaseClient.auth.updateUser(p.updates)
+  const updateUser = useAsync({
+    fn: async (p: { updates: UserAttributes }) => {
+      const { data, error } = await supabaseClient.auth.updateUser(p.updates)
 
-    if (error) {
-      throw new Error(error.message)
-    }
+      if (error) {
+        throw new Error(error.message)
+      }
 
-    const user = data.user
+      const user = data.user
 
-    authStore.setUser(user)
+      authStore.setUser(user)
 
-    if (onUserUpdated) {
-      onUserUpdated({ user })
-    }
-
-    return { user }
-  }
+      return { user }
+    },
+    ...updateUserProps,
+  })
 
   const getIsSignedIn = () => {
     // this ensures that it always return the latest user
