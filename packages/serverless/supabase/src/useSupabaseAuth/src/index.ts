@@ -132,7 +132,7 @@ export default function useSupabaseAuth<
             authStore.setIsSigninIn(true)
 
             if (useAuthStore.getState().user === undefined) {
-              props?.onSignInFirstTime({ result: userData as UserType })
+              props?.onSignInFirstTime?.({ result: userData as UserType })
             }
 
             localStorage.setItem(wasUserSignedInKey, 'true')
@@ -165,23 +165,23 @@ export default function useSupabaseAuth<
   const signIn = useAsync({
     fn: props.signInFetcher,
     onLoading: (loading) => {
-      props?.onSignInLoading(loading)
+      props?.onSignInLoading?.(loading)
     },
     onError: (error) => {
-      props?.onSignInError(error)
+      props?.onSignInError?.(error)
     },
   })
 
   const signUp = useAsync({
     fn: props?.signUpFetcher,
     onResult: (p) => {
-      props?.onSignUp(p.result)
+      props?.onSignUp?.(p.result)
     },
     onLoading: (loading) => {
-      props?.onSignUpLoading(loading)
+      props?.onSignUpLoading?.(loading)
     },
     onError: (error) => {
-      props?.onSignUpError(error)
+      props?.onSignUpError?.(error)
     },
   })
 
@@ -202,7 +202,7 @@ export default function useSupabaseAuth<
     authStore.setUser(newUser)
 
     if (props?.onSignIn) {
-      props?.onSignIn({ result: newUser })
+      props?.onSignIn?.({ result: newUser })
     }
   }
 
