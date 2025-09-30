@@ -12,7 +12,7 @@ import { PartialRequired } from '@useweb/use-data'
 //   created_at: string
 // }
 
-type UserType = User | false | undefined
+type UserType = User | null | undefined
 
 type StoreTypes = {
   user: UserType
@@ -139,7 +139,7 @@ export default function useSupabaseAuth<
             authStore.setUser(userData as any)
             props.onSignIn({ result: userData as UserType })
           } catch (error) {
-            authStore.setUser(false)
+            authStore.setUser(null)
             authStore.setSigningInError(error)
             throw new Error(error)
           } finally {
@@ -149,7 +149,7 @@ export default function useSupabaseAuth<
 
         if (!userIsSignedIn) {
           localStorage.setItem(wasUserSignedInKey, 'false')
-          authStore.user === undefined && authStore.setUser(false)
+          authStore.user === undefined && authStore.setUser(null)
         }
       })
 
@@ -232,7 +232,7 @@ export default function useSupabaseAuth<
   }, [signIn.loading, authStore.isSigningIn])
 
   const isUserSignedOutAfterInitialAuthAttempt = useMemo(() => {
-    return authStore.user === false
+    return authStore.user === null
   }, [authStore.user])
 
   const userWasSignedInOrIsSignedIn = useMemo(() => {
