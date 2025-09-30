@@ -201,8 +201,6 @@ export default function useSupabaseAuth<
   }
 
   const updateUser = useAsync({
-    ...props.updateUserProps,
-
     fn: async (p: { updates: UserAttributes }) => {
       const { data, error } = await props.supabaseClient.auth.updateUser(p.updates)
 
@@ -220,6 +218,7 @@ export default function useSupabaseAuth<
 
       return { user }
     },
+    onResult: props.updateUserProps.onResult,
   })
 
   const getIsSignedIn = () => {
