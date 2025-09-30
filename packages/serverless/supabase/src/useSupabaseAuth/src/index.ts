@@ -137,7 +137,10 @@ export default function useSupabaseAuth<
 
             localStorage.setItem(wasUserSignedInKey, 'true')
             authStore.setUser(userData as any)
-            props?.onSignIn({ result: userData as UserType })
+
+            if (props?.onSignIn) {
+              props?.onSignIn({ result: userData as UserType })
+            }
           } catch (error) {
             authStore.setUser(null)
             authStore.setSigningInError(error)
@@ -197,7 +200,10 @@ export default function useSupabaseAuth<
 
   const setUser = (newUser: UserType | undefined) => {
     authStore.setUser(newUser)
-    props?.onSignIn({ result: newUser })
+
+    if (props?.onSignIn) {
+      props?.onSignIn({ result: newUser })
+    }
   }
 
   const updateUser = useAsync({
