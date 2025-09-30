@@ -4,13 +4,13 @@ import create from 'zustand'
 import useAsync, { type UseAsyncProps } from '@useweb/use-async'
 import { PartialRequired } from '@useweb/use-data'
 
-type UserSchemaConstraints = {
-  id: string
-  email: string
-  username: string
-  photo_url: string
-  created_at: string
-}
+// type UserProfileSchemaConstraints = {
+//   id: string
+//   email: string
+//   username: string
+//   photo_url: string
+//   created_at: string
+// }
 
 type UserType = UserAttributes | false | undefined
 
@@ -31,10 +31,10 @@ type StoreTypes = {
 
 const useAuthStore = create<StoreTypes>((set) => {
   return {
-    // user can be UserSchema, undefined, or false
+    // user can be UserProfileSchema, undefined, or false
     // undefined means we haven't checked auth yet
     // false means we checked auth and the user is not signed in
-    // true (UserSchema) means we checked auth and the user is signed in return
+    // true (UserProfileSchema) means we checked auth and the user is signed in return
     user: undefined,
     setUser: (newValue) => {
       return set(() => {
@@ -79,7 +79,6 @@ const wasUserSignedInKey = 'wasUserSignedIn'
 export const vanillaAuthStore = useAuthStore<any>
 
 export type UseSupabaseAuthProps<
-  UserSchema extends UserSchemaConstraints,
   SignInFetcherProps,
   SignUpFetcherProps,
   OnSignUpProps = any,
@@ -87,17 +86,17 @@ export type UseSupabaseAuthProps<
   supabaseClient: SupabaseClient
   // sign in
   signInFetcher: UseAsyncProps<SignInFetcherProps>['fn']
-  onSignIn?: (props: { result: UserSchema }) => any
+  onSignIn?: (props: { result: UserType }) => any
   onSignInLoading?: (props: { loading: boolean }) => any
   onSignInError?: UseAsyncProps['onError']
-  onSignInFirstTime?: (props: { result: UserSchema }) => any
+  onSignInFirstTime?: (props: { result: UserType }) => any
   // sign up
   signUpFetcher: UseAsyncProps<SignUpFetcherProps, OnSignUpProps>['fn']
   onSignUp?: (props: OnSignUpProps) => any
   onSignUpLoading?: (props: { loading: boolean }) => any
   onSignUpError?: UseAsyncProps['onError']
   onSignOut?: () => any
-  updateUserProps?: UseAsyncProps<{ updates: UserType }, { user: UserType }>
+  updateUserProps?: Omit<UseAsyncProps<{ updates: UserType }, { user: UserType }>, 'fn'>
 }
 
 /**
@@ -106,48 +105,10 @@ export type UseSupabaseAuthProps<
  * [Supabase Auth docs](https://supabase.com/docs/reference/javascript/auth-onauthstatechange)
  */
 export default function useSupabaseAuth<
-  UserSchema extends UserSchemaConstraints,
   SignInFetcherProps,
   SignUpFetcherProps,
   OnSignUpProps = any,
->({
-  supabaseClient,
-
-  signInFetcher,
-  onSignIn = () => {
-    return null
-  },
-  onSignInLoading = () => {
-    return null
-  },
-  onSignInError = () => {
-    return null
-  },
-  onSignInFirstTime = () => {
-    return null
-  },
-
-  signUpFetcher,
-  onSignUp = () => {
-    return null
-  },
-  onSignUpLoading = () => {
-    return null
-  },
-  onSignUpError = () => {
-    return null
-  },
-
-  onSignOut = () => {
-    return null
-  },
-  updateUserProps,
-}: UseSupabaseAuthProps<
-  UserSchema,
-  SignInFetcherProps,
-  SignUpFetcherProps,
-  OnSignUpProps
->) {
+>(props: UseSupabaseAuthProps<SignInFetcherProps, SignUpFetcherProps, OnSignUpProps>) {
   const authStore = useAuthStore()
 
   useEffect(() => {
@@ -155,10 +116,10 @@ export default function useSupabaseAuth<
       window.localStorage.getItem(wasUserSignedInKey) === 'true',
     )
 
-    if (supabaseClient) {
+    if (props.supabaseClient) {
       const {
         data: { subscription },
-      } = supabaseClient.auth.onAuthStateChange(async (_, session) => {
+      } = props.supabaseClient.auth.onAuthStateChange(async (_, session) => {
         const userIsSignedIn = Boolean(session?.user?.id)
 
         if (!authStore.user && userIsSignedIn && !authStore.isSigningIn) {
@@ -167,16 +128,16 @@ export default function useSupabaseAuth<
               ...session?.user?.user_metadata,
               id: session?.user?.id,
               email: session?.user?.email,
-            } as UserSchema
+            }
             authStore.setIsSigninIn(true)
 
             if (useAuthStore.getState().user === undefined) {
-              onSignInFirstTime({ result: userData as UserSchema })
+              props.onSignInFirstTime({ result: userData as UserType })
             }
 
             localStorage.setItem(wasUserSignedInKey, 'true')
             authStore.setUser(userData as any)
-            onSignIn({ result: userData as UserSchema })
+            props.onSignIn({ result: userData as UserType })
           } catch (error) {
             authStore.setUser(false)
             authStore.setSigningInError(error)
@@ -199,25 +160,25 @@ export default function useSupabaseAuth<
   }, [])
 
   const signIn = useAsync({
-    fn: signInFetcher,
+    fn: props.signInFetcher,
     onLoading: (loading) => {
-      onSignInLoading(loading)
+      props.onSignInLoading(loading)
     },
     onError: (error) => {
-      onSignInError(error)
+      props.onSignInError(error)
     },
   })
 
   const signUp = useAsync({
-    fn: signUpFetcher,
+    fn: props.signUpFetcher,
     onResult: (p) => {
-      onSignUp(p.result)
+      props.onSignUp(p.result)
     },
     onLoading: (loading) => {
-      onSignUpLoading(loading)
+      props.onSignUpLoading(loading)
     },
     onError: (error) => {
-      onSignUpError(error)
+      props.onSignUpError(error)
     },
   })
 
@@ -227,21 +188,23 @@ export default function useSupabaseAuth<
       authStore.setWasUserSignedIn(false)
       localStorage.setItem(wasUserSignedInKey, 'false')
       authStore.setUser(undefined)
-      await supabaseClient.auth.signOut({
+      await props.supabaseClient.auth.signOut({
         scope: 'local',
       })
-      onSignOut()
+      props.onSignOut()
     }
   }
 
-  const setUser = (newUser: UserSchema | undefined) => {
+  const setUser = (newUser: UserType | undefined) => {
     authStore.setUser(newUser)
-    onSignIn({ result: newUser })
+    props.onSignIn({ result: newUser })
   }
 
   const updateUser = useAsync({
+    ...props.updateUserProps,
+
     fn: async (p: { updates: UserAttributes }) => {
-      const { data, error } = await supabaseClient.auth.updateUser(p.updates)
+      const { data, error } = await props.supabaseClient.auth.updateUser(p.updates)
 
       if (error) {
         throw new Error(error.message)
@@ -249,11 +212,14 @@ export default function useSupabaseAuth<
 
       const user = data.user
 
+      if (!user) {
+        throw new Error('No user returned from updateUser')
+      }
+
       authStore.setUser(user)
 
       return { user }
     },
-    ...updateUserProps,
   })
 
   const getIsSignedIn = () => {
@@ -278,13 +244,13 @@ export default function useSupabaseAuth<
   }, [authStore.wasUserSignedIn, authStore.user, isUserSignedOutAfterInitialAuthAttempt])
 
   const signInAnonymously = async () => {
-    const res = await supabaseClient.auth.signInAnonymously()
+    const res = await props.supabaseClient.auth.signInAnonymously()
     return res
   }
 
   const user = useMemo(() => {
     return authStore?.user
-  }, [authStore?.user]) as PartialRequired<UserSchema>
+  }, [authStore?.user]) as PartialRequired<UserType>
 
   return {
     user,
@@ -294,7 +260,7 @@ export default function useSupabaseAuth<
     isSigningIn,
     signingInError: signIn.publicErrorMessage || signIn.error || authStore.signingInError,
     signOut,
-    supabaseClient,
+    supabaseClient: props.supabaseClient,
     setUser,
     refetchingDatabaseUser: authStore.refetchingFirestoreUser,
     isUserSignedOutAfterInitialAuthAttempt,
