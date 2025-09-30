@@ -1,5 +1,5 @@
 import { useEffect, useMemo } from 'react'
-import type { SupabaseClient } from '@supabase/supabase-js'
+import type { SupabaseClient, UserAttributes } from '@supabase/supabase-js'
 import create from 'zustand'
 import useAsync, { type UseAsyncProps } from '@useweb/use-async'
 import { PartialRequired } from '@useweb/use-data'
@@ -12,7 +12,7 @@ type UserSchemaConstraints = {
   created_at: string
 }
 
-type UserType = object | false | undefined
+type UserType = UserAttributes | false | undefined
 
 type StoreTypes = {
   user: UserType
@@ -97,6 +97,7 @@ export type UseSupabaseAuthProps<
   onSignUpLoading?: (props: { loading: boolean }) => any
   onSignUpError?: UseAsyncProps['onError']
   onSignOut?: () => any
+  onUserUpdated?: (props: { user: UserType | undefined }) => any
 }
 
 /**
@@ -134,6 +135,10 @@ export default function useSupabaseAuth<
     return null
   },
   onSignUpError = () => {
+    return null
+  },
+
+  onUserUpdated = () => {
     return null
   },
 
@@ -233,8 +238,26 @@ export default function useSupabaseAuth<
   }
 
   const setUser = (newUser: UserSchema | undefined) => {
-    authStore.setUser(newUser as any)
+    authStore.setUser(newUser)
     onSignIn({ result: newUser })
+  }
+
+  const updateUser = async (p: { updates: UserAttributes }) => {
+    const { data, error } = await supabaseClient.auth.updateUser(p.updates)
+
+    if (error) {
+      throw new Error(error.message)
+    }
+
+    const user = data.user
+
+    authStore.setUser(user)
+
+    if (onUserUpdated) {
+      onUserUpdated({ user })
+    }
+
+    return { user }
   }
 
   const getIsSignedIn = () => {
@@ -284,6 +307,7 @@ export default function useSupabaseAuth<
     userWasSignedInOrIsSignedIn,
     signedOutThisSession: authStore.signedOutThisSession,
     signInAnonymously,
+    updateUser,
   }
 }
 
