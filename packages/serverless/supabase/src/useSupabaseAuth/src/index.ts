@@ -1,5 +1,5 @@
 import { useEffect, useMemo } from 'react'
-import type { SupabaseClient, UserAttributes } from '@supabase/supabase-js'
+import type { SupabaseClient, User, UserAttributes } from '@supabase/supabase-js'
 import create from 'zustand'
 import useAsync, { type UseAsyncProps } from '@useweb/use-async'
 import { PartialRequired } from '@useweb/use-data'
@@ -12,7 +12,7 @@ import { PartialRequired } from '@useweb/use-data'
 //   created_at: string
 // }
 
-type UserType = UserAttributes | false | undefined
+type UserType = User | false | undefined
 
 type StoreTypes = {
   user: UserType
