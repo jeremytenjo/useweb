@@ -24,9 +24,7 @@ export default async function nextjsRouteHandler(props: NextjsRouteHandlerProps)
 
     return Response.json(res)
   } catch (error: any) {
-    if (props.debug) {
-      console.log('NextjsRouteHandler error:', error)
-    }
+    console.log(error)
 
     const isErrorInstance = error instanceof Error
 
