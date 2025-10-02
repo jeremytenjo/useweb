@@ -71,26 +71,6 @@ export default function Dialog(props: DialogProps) {
           />
         )}
 
-        {props.forceShowCloseIcon && (
-          <IconButton
-            name='close modal'
-            onClick={(e) => {
-              props?.onClose?.(e, 'backdropClick')
-            }}
-            sx={{
-              padding: '0',
-              width: '25px',
-              height: '25px',
-              position: 'absolute',
-              right: '10px',
-              top: '10px',
-              zIndex: 1,
-            }}
-          >
-            <IconxSmall />
-          </IconButton>
-        )}
-
         <Box
           data-id='DialogContent'
           sx={{
@@ -100,6 +80,26 @@ export default function Dialog(props: DialogProps) {
           }}
         >
           {props.children}
+
+          {props.forceShowCloseIcon && (
+            <IconButton
+              name='close modal'
+              onClick={(e) => {
+                props?.onClose?.(e, 'backdropClick')
+              }}
+              sx={{
+                padding: '0',
+                width: '25px',
+                height: '25px',
+                position: 'absolute',
+                right: '10px',
+                top: '10px',
+                zIndex: 1,
+              }}
+            >
+              <IconxSmall />
+            </IconButton>
+          )}
         </Box>
 
         {props.ctas && (
