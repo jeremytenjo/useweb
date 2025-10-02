@@ -84,6 +84,7 @@ export default function Dialog(props: DialogProps) {
               position: 'absolute',
               right: '10px',
               top: '10px',
+              zIndex: 1,
             }}
           >
             <IconxSmall />
