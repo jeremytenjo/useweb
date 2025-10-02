@@ -18,6 +18,7 @@ export type DialogProps = {
     addWrapper?: boolean;
     hideXIcon?: boolean;
     resetStyles?: boolean;
+    forceShowCloseIcon?: boolean;
 };
 /**
  * [API](https://mui.com/material-ui/api/Dialog/)

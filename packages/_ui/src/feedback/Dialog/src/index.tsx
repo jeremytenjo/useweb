@@ -23,6 +23,7 @@ export type DialogProps = {
   addWrapper?: boolean
   hideXIcon?: boolean
   resetStyles?: boolean
+  forceShowCloseIcon?: boolean
 }
 
 /**
@@ -68,6 +69,25 @@ export default function Dialog(props: DialogProps) {
             sx={props.headerWrapperSx}
             hideXIcon={props.hideXIcon}
           />
+        )}
+
+        {props.forceShowCloseIcon && (
+          <IconButton
+            name='close modal'
+            onClick={(e) => {
+              props?.onClose?.(e, 'backdropClick')
+            }}
+            sx={{
+              padding: '0',
+              width: '25px',
+              height: '25px',
+              position: 'absolute',
+              right: '10px',
+              top: '10px',
+            }}
+          >
+            <IconxSmall />
+          </IconButton>
         )}
 
         <Box
