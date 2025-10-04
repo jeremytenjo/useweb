@@ -44,7 +44,7 @@ export const SnackbarProvider = (props: SnackbarProviderProps) => {
     anchorOrigin = 'top-right',
     hideOnClick = true,
     ctas = [],
-    autoHideDuration = 4000,
+    autoHideDuration = 5000,
     severity = defaultSeverity,
     disableAutoHide,
     hideSeverity,
