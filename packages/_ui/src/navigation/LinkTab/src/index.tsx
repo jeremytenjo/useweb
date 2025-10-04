@@ -3,10 +3,11 @@ import { useComponentUiTheme } from '@useweb/ui-theme'
 import Link, { type LinkProps } from '@useweb/ui/Link'
 import Box from '@useweb/ui/Box'
 import Text from '@useweb/ui/Text'
+import type { NextRouter } from 'next/router'
+import { useRouter } from 'next/router'
 import { paramCase } from 'change-case'
 import { replaceSlugsWithQueries } from '@useweb/ui/Link'
 import Skeleton from '@useweb/ui/Skeleton'
-import { usePathname } from 'next/navigation'
 
 export type LinkTabProps<MetadataSchema = any> = {
   label: string
@@ -21,6 +22,7 @@ export type LinkTabProps<MetadataSchema = any> = {
   preventRedirect?: boolean
   controlledValue?: string | number
   isActiveFn?: (props: { href: string; pathname: string }) => { isActive: boolean }
+  isDefaultFn?: (props: { router: NextRouter }) => { isDefault: boolean }
   onChange?: (props: {
     value: string
     linkProps: Omit<LinkTabProps<MetadataSchema>, 'onChange'>
@@ -51,31 +53,31 @@ export default function LinkTab(defaultProps: LinkTabProps) {
     urlBase: props.urlBase,
   })
 
-  const pathname = usePathname()
+  const router = useRouter()
 
   let isActive = props.isActiveFn
     ? props.isActiveFn({
         href,
-        pathname: pathname,
+        pathname: router.pathname,
       })?.isActive
-    : pathname.includes(href)
+    : router.pathname.includes(href)
 
   if (props.isExact) {
-    isActive = (props.hrefOverride || href) === pathname
+    isActive = (props.hrefOverride || href) === router.pathname
   }
 
   if (props.controlledValue) {
     isActive = props.controlledValue === href
   }
 
-  if (props?.dynamicHref?.pathname === pathname) {
+  if (props?.dynamicHref?.pathname === router?.pathname) {
     isActive = true
   }
 
   if (
     props?.forceInactive &&
     props?.forceInactive({
-      pathname,
+      pathname: router.pathname,
     }).isInactive
   ) {
     isActive = false
