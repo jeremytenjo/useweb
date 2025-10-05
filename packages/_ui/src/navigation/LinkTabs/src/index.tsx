@@ -3,7 +3,7 @@ import Box, { type BoxProps } from '@useweb/ui/Box'
 import { useComponentUiTheme } from '@useweb/ui-theme'
 import List from '@useweb/ui/List'
 import Text from '@useweb/ui/Text'
-import { useRouter } from 'next/router'
+import { useRouter, usePathname, useSearchParams } from 'next/navigation'
 import useMediaQuery from '@useweb/ui/useMediaQuery'
 import RouterLinkedSelect from '@useweb/ui/RouterLinkedSelect'
 import LinkTab, { cleanLink, type LinkTabProps } from '@useweb/ui/LinkTab'
@@ -37,6 +37,8 @@ export default function LinkTabs(defaultProps: LinkTabsProps) {
   const isMobile = useMediaQuery({ size: 'md', type: 'down' })
   const isTablet = useMediaQuery({ size: 'md', type: 'up' })
   const router = useRouter()
+  const pathname = usePathname()
+  const searchParams = useSearchParams()
 
   const linkSelectOptions = props.links.map((c) => {
     return {
@@ -74,9 +76,7 @@ export default function LinkTabs(defaultProps: LinkTabsProps) {
             }
             onChange={({ value }) => {
               if (!props.preventRedirect && !props.preventRouterLinkedSelectRedirect) {
-                router.push(value, undefined, {
-                  shallow: Boolean(props.shallow),
-                })
+                router.push(value)
               }
 
               if (props.onRouterLinkedSelectChange) {
@@ -88,22 +88,23 @@ export default function LinkTabs(defaultProps: LinkTabsProps) {
               }
             }}
             defaultValue={() => {
-              if (router.pathname) {
+              if (pathname) {
+                const query = Object.fromEntries(searchParams.entries())
                 let selectValue =
                   String(
                     cleanLink({
                       dynamicHref: {
-                        pathname: router.pathname,
-                        query: router.query,
+                        pathname,
+                        query,
                       },
-                      label: router.pathname.replace(`/${props.urlBase}`, ''),
+                      label: pathname.replace(`/${props.urlBase}`, ''),
                       urlBase: props.urlBase,
                     }),
                   ) || linkSelectOptions[0].value
 
                 linkSelectOptions.forEach((o) => {
                   if (o.isDefaultFn) {
-                    const isDefault = o.isDefaultFn({ router })?.isDefault
+                    const isDefault = o.isDefaultFn({ pathname })?.isDefault
 
                     if (isDefault) {
                       selectValue = o.value
