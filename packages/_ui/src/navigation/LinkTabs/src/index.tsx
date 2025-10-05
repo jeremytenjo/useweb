@@ -214,6 +214,7 @@ export const LinkTabsList = (props: LinkTabsListProps) => {
         borderColor: 'neutral.300',
         width: 'fit-content',
         borderRadius: '14px',
+        height: '36px',
 
         '& li:first-of-type a': {
           borderTopLeftRadius: '8px',
