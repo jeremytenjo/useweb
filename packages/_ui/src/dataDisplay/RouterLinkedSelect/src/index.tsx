@@ -36,6 +36,8 @@ export default function RouterLinkedSelect(defaultProps: RouterLinkedSelectProps
     <Form
       sx={{
         width: '100%',
+        '--RouterLinkedSelect-backgroundColor': 'white',
+
         ...themeStyleOverrides,
         ...(props.sx || {}),
       }}
@@ -68,7 +70,7 @@ const Fields = (props: RouterLinkedSelectProps) => {
         width: ['100%', , '220px'],
 
         '&.MuiInputBase-root': {
-          backgroundColor: 'neutral.600',
+          backgroundColor: 'var(--RouterLinkedSelect-backgroundColor)',
         },
       }}
     />
