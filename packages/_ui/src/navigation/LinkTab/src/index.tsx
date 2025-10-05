@@ -110,7 +110,7 @@ export default function LinkTab(defaultProps: LinkTabProps) {
         backgroundColor: isActive ? 'neutral.350' : 'neutral.600',
         gridAutoFlow: 'column',
         alignItems: 'center',
-        transition: '0.3s',
+        transition: 'background-color 0.2s',
         color: isActive ? 'neutral.100' : 'neutral.200',
         cursor: isActive ? 'default' : 'pointer',
         p: '8px 12px',
