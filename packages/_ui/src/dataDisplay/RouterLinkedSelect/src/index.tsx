@@ -34,9 +34,6 @@ export default function RouterLinkedSelect(defaultProps: RouterLinkedSelectProps
 
   return (
     <Form
-      onSubmit={() => {
-        return null
-      }}
       sx={{
         width: '100%',
         ...themeStyleOverrides,
