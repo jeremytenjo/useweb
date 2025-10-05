@@ -1,7 +1,6 @@
 import React, { useEffect } from 'react'
 import { useComponentUiTheme } from '@useweb/ui-theme'
 import type { BoxProps } from '@useweb/ui/Box'
-import Box from '@useweb/ui/Box'
 import Form, { useFormContext } from '@useweb/ui/Form'
 import { usePathname } from 'next/navigation'
 import Select from '@useweb/ui/Select'
@@ -34,31 +33,21 @@ export default function RouterLinkedSelect(defaultProps: RouterLinkedSelectProps
   }, [pathname, props.onRouteChange])
 
   return (
-    <>
-      <Box
-        sx={{
-          mb: '20px',
-          height: '47px',
-          ...themeStyleOverrides,
-          ...((props.sx as any) || {}),
-        }}
-      />
-
-      <Form
-        onSubmit={() => {
-          return null
-        }}
-        sx={{
-          width: '100%',
-          ...(props.sx || {}),
-        }}
-        defaultValues={{
-          select: props.defaultValue(),
-        }}
-      >
-        <Fields {...props} />
-      </Form>
-    </>
+    <Form
+      onSubmit={() => {
+        return null
+      }}
+      sx={{
+        width: '100%',
+        ...themeStyleOverrides,
+        ...(props.sx || {}),
+      }}
+      defaultValues={{
+        select: props.defaultValue(),
+      }}
+    >
+      <Fields {...props} />
+    </Form>
   )
 }
 
