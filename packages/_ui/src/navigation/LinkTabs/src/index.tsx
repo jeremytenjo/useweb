@@ -47,7 +47,7 @@ export default function LinkTabs(defaultProps: LinkTabsProps) {
         ...((props.sx as any) || {}),
       }}
     >
-      <React.Suspense fallback={'loading...'}>
+      <React.Suspense fallback={null}>
         <LinkTabsContent {...props} />
       </React.Suspense>
     </Box>
