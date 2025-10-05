@@ -41,11 +41,10 @@ export default function LinkTabs(defaultProps: LinkTabsProps) {
       sx={{
         position: 'relative',
         zIndex: '2',
+        height: ['42px', , '36px'],
 
         ...themeStyleOverrides,
         ...((props.sx as any) || {}),
-
-        height: ['42px', , '36px'],
       }}
     >
       <React.Suspense
