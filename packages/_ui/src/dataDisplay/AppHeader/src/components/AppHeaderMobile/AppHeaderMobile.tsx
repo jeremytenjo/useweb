@@ -48,6 +48,10 @@ export default function AppHeaderMobile(props: AppHeaderMobileProps) {
             width: 'fit-content',
             ...props.drawerProps?.sx?.['& .MuiPaper-root'],
           },
+
+          '& > div.MuiBackdrop-root': {
+            border: 'none !important',
+          },
         }}
       >
         {props.drawerContent}
