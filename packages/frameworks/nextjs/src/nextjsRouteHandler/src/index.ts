@@ -22,19 +22,26 @@ export default async function nextjsRouteHandler(props: NextjsRouteHandlerProps)
       console.log('NextjsRouteHandler response:', res)
     }
 
-    return Response.json(res)
+    return Response.json({
+      data: res,
+      error: null,
+    } satisfies NextjsRouteHandlerReturn)
   } catch (error: any) {
     console.log(error)
 
     const isErrorInstance = error instanceof Error
 
     return Response.json({
+      data: null,
       error: {
         ...error.cause,
         ...(isErrorInstance ? { message: error?.message } : error?.error),
       },
-    })
+    } satisfies NextjsRouteHandlerReturn)
   }
 }
 
-export type NextjsRouteHandlerReturn = ReturnType<typeof nextjsRouteHandler>
+export type NextjsRouteHandlerReturn = {
+  data: any
+  error: any
+}
