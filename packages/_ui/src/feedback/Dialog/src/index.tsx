@@ -47,6 +47,7 @@ export default function Dialog(props: DialogProps) {
       onClose={props.onClose}
       sx={{
         '& .MuiDialog-paper': {
+          minWidth: '350px',
           ...(resetStyles ? resetStylesSx : {}),
         },
 
