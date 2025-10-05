@@ -3,7 +3,7 @@ import { useComponentUiTheme } from '@useweb/ui-theme'
 import type { BoxProps } from '@useweb/ui/Box'
 import Box from '@useweb/ui/Box'
 import Form, { useFormContext } from '@useweb/ui/Form'
-import { useRouter } from 'next/router'
+import { usePathname } from 'next/navigation'
 import Select from '@useweb/ui/Select'
 
 export type RouterLinkedSelectProps = {
@@ -25,51 +25,39 @@ export default function RouterLinkedSelect(defaultProps: RouterLinkedSelectProps
     defaultProps,
     componentName: 'RouterLinkedSelect',
   })
-  const router = useRouter()
-
-  const handleOnRouteChange = (url) => {
-    props.onRouteChange && props.onRouteChange({ url })
-  }
+  const pathname = usePathname()
 
   useEffect(() => {
-    if (props.onRouteChange) {
-      router.events.on('routeChangeComplete', handleOnRouteChange)
-
-      return () => {
-        router.events.off('routeChangeComplete', handleOnRouteChange)
-      }
+    if (props.onRouteChange && pathname) {
+      props.onRouteChange({ url: pathname })
     }
-  }, [props.onRouteChange])
+  }, [pathname, props.onRouteChange])
 
   return (
     <>
-      {!router.isReady && (
-        <Box
-          sx={{
-            mb: '20px',
-            height: '47px',
-            ...themeStyleOverrides,
-            ...((props.sx as any) || {}),
-          }}
-        />
-      )}
+      <Box
+        sx={{
+          mb: '20px',
+          height: '47px',
+          ...themeStyleOverrides,
+          ...((props.sx as any) || {}),
+        }}
+      />
 
-      {router.isReady && (
-        <Form
-          onSubmit={() => {
-            return null
-          }}
-          sx={{
-            width: '100%',
-            ...(props.sx || {}),
-          }}
-          defaultValues={{
-            select: props.defaultValue(),
-          }}
-        >
-          <Fields {...props} />
-        </Form>
-      )}
+      <Form
+        onSubmit={() => {
+          return null
+        }}
+        sx={{
+          width: '100%',
+          ...(props.sx || {}),
+        }}
+        defaultValues={{
+          select: props.defaultValue(),
+        }}
+      >
+        <Fields {...props} />
+      </Form>
     </>
   )
 }
