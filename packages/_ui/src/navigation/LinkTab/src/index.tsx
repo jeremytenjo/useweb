@@ -59,7 +59,7 @@ export default function LinkTab(defaultProps: LinkTabProps) {
         href,
         pathname,
       })?.isActive
-    : pathname.includes(href)
+    : pathname?.includes(href)
 
   if (props.isExact) {
     isActive = (props.hrefOverride || href) === pathname
