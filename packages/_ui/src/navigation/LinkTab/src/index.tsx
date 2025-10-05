@@ -113,6 +113,7 @@ export default function LinkTab(defaultProps: LinkTabProps) {
         color: isActive ? 'neutral.100' : 'neutral.200',
         cursor: isActive ? 'default' : 'pointer',
         p: '8px 12px',
+        transition: '0.2s',
 
         ...themeStyleOverrides,
         ...(props.sx || {}),
