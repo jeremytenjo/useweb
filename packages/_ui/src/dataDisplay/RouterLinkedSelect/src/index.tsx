@@ -65,15 +65,12 @@ const Fields = (props: RouterLinkedSelectProps) => {
       placeholder={props.label}
       options={props.options}
       sx={{
-        ...selectCommonStyles,
+        width: ['100%', , '220px'],
+
+        '&.MuiInputBase-root': {
+          backgroundColor: 'neutral.600',
+        },
       }}
     />
   )
-}
-
-const selectCommonStyles = {
-  width: ['100%', , '220px'],
-  '&.MuiInputBase-root': {
-    backgroundColor: 'neutral.600',
-  },
 }
