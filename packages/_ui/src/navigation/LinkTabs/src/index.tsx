@@ -29,40 +29,52 @@ export type LinkTabsProps<LinksMetadata = any> = {
  * @example
  * <LinkTabs />
  */
-export default function LinkTabs(props: LinkTabsProps) {
-  const fallbackLinks = props.links.map((link) => {
-    return {
-      ...link,
-      loading: true,
-    }
-  })
-
-  return (
-    <React.Suspense
-      fallback={
-        <LinkTabsList
-          data-id='LinkTabsListFallback'
-          links={fallbackLinks}
-          urlBase={props.urlBase}
-          isActiveFn={props.isActiveFn}
-          sx={props.sx}
-          linksSx={props.linksSx}
-          preventRedirect={true}
-          controlledValue={props.controlledValue}
-          shallow={props.shallow}
-        />
-      }
-    >
-      <LinkTabsContent {...props} />
-    </React.Suspense>
-  )
-}
-
-function LinkTabsContent(defaultProps: LinkTabsProps) {
+export default function LinkTabs(defaultProps: LinkTabsProps) {
   const { props, themeStyleOverrides } = useComponentUiTheme<LinkTabsProps>({
     defaultProps,
     componentName: 'LinkTabs',
   })
+
+  return (
+    <Box
+      data-id='LinkTabs'
+      sx={{
+        position: 'relative',
+        zIndex: '2',
+
+        ...themeStyleOverrides,
+        ...((props.sx as any) || {}),
+
+        height: ['42px', , '36px'],
+      }}
+    >
+      <React.Suspense
+        fallback={
+          <LinkTabsList
+            data-id='LinkTabsListFallback'
+            links={props.links.map((link) => {
+              return {
+                ...link,
+                loading: true,
+              }
+            })}
+            urlBase={props.urlBase}
+            isActiveFn={props.isActiveFn}
+            sx={props.sx}
+            linksSx={props.linksSx}
+            preventRedirect={true}
+            controlledValue={props.controlledValue}
+            shallow={props.shallow}
+          />
+        }
+      >
+        <LinkTabsContent {...props} />
+      </React.Suspense>
+    </Box>
+  )
+}
+
+function LinkTabsContent(props: LinkTabsProps) {
   const isMobile = useMediaQuery({ size: 'md', type: 'down' })
   const isTablet = useMediaQuery({ size: 'md', type: 'up' })
   const router = useRouter()
@@ -79,15 +91,7 @@ function LinkTabsContent(defaultProps: LinkTabsProps) {
   })
 
   return (
-    <Box
-      data-id='LinkTabs'
-      sx={{
-        position: 'relative',
-        zIndex: '2',
-        ...themeStyleOverrides,
-        ...((props.sx as any) || {}),
-      }}
-    >
+    <>
       {isMobile.matches && (
         <Box
           component={'section'}
@@ -185,7 +189,7 @@ function LinkTabsContent(defaultProps: LinkTabsProps) {
           }}
         />
       )}
-    </Box>
+    </>
   )
 }
 
@@ -214,7 +218,6 @@ export const LinkTabsList = (props: LinkTabsListProps) => {
         borderColor: 'neutral.300',
         width: 'fit-content',
         borderRadius: '14px',
-        height: '36px',
 
         '& li:first-of-type a': {
           borderTopLeftRadius: '8px',
