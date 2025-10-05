@@ -47,26 +47,7 @@ export default function LinkTabs(defaultProps: LinkTabsProps) {
         ...((props.sx as any) || {}),
       }}
     >
-      <React.Suspense
-        fallback={
-          <LinkTabsList
-            data-id='LinkTabsListFallback'
-            links={props.links.map((link) => {
-              return {
-                ...link,
-                loading: true,
-              }
-            })}
-            urlBase={props.urlBase}
-            isActiveFn={props.isActiveFn}
-            sx={props.sx}
-            linksSx={props.linksSx}
-            preventRedirect={true}
-            controlledValue={props.controlledValue}
-            shallow={props.shallow}
-          />
-        }
-      >
+      <React.Suspense fallback={'loading...'}>
         <LinkTabsContent {...props} />
       </React.Suspense>
     </Box>
