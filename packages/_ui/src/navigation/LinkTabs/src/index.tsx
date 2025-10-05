@@ -77,7 +77,6 @@ function LinkTabsContent(props: LinkTabsProps) {
           component={'section'}
           sx={{
             pb: '20px',
-            mb: '-20px',
           }}
         >
           <RouterLinkedSelect
@@ -160,15 +159,7 @@ function LinkTabsContent(props: LinkTabsProps) {
         </Box>
       )}
 
-      {props.title && (
-        <Text
-          text={props.title}
-          tag='p'
-          sx={{
-            mb: 2,
-          }}
-        />
-      )}
+      {props.title && <Text text={props.title} tag='p' />}
     </>
   )
 }
