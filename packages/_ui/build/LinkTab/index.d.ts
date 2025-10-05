@@ -1,6 +1,5 @@
 /// <reference types="react" />
 import { type LinkProps } from '@useweb/ui/Link';
-import type { NextRouter } from 'next/router';
 export type LinkTabProps<MetadataSchema = any> = {
     label: string;
     labelOverride?: string;
@@ -20,7 +19,7 @@ export type LinkTabProps<MetadataSchema = any> = {
         isActive: boolean;
     };
     isDefaultFn?: (props: {
-        router: NextRouter;
+        pathname: string;
     }) => {
         isDefault: boolean;
     };
