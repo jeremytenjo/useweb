@@ -25,7 +25,7 @@ export type LinkTabsProps<LinksMetadata = any> = {
  * @example
  * <LinkTabs />
  */
-export default function LinkTabs(defaultProps: LinkTabsProps): JSX.Element;
+export default function LinkTabs(props: LinkTabsProps): JSX.Element;
 export type LinkTabsListProps = {
     links: LinkTabsProps['links'];
     urlBase?: LinkTabsProps['urlBase'];

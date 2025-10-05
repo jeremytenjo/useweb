@@ -29,7 +29,36 @@ export type LinkTabsProps<LinksMetadata = any> = {
  * @example
  * <LinkTabs />
  */
-export default function LinkTabs(defaultProps: LinkTabsProps) {
+export default function LinkTabs(props: LinkTabsProps) {
+  const fallbackLinks = props.links.map((link) => {
+    return {
+      ...link,
+      loading: true,
+    }
+  })
+
+  return (
+    <React.Suspense
+      fallback={
+        <LinkTabsList
+          data-id='LinkTabsListFallback'
+          links={fallbackLinks}
+          urlBase={props.urlBase}
+          isActiveFn={props.isActiveFn}
+          sx={props.sx}
+          linksSx={props.linksSx}
+          preventRedirect={true}
+          controlledValue={props.controlledValue}
+          shallow={props.shallow}
+        />
+      }
+    >
+      <LinkTabsContent {...props} />
+    </React.Suspense>
+  )
+}
+
+function LinkTabsContent(defaultProps: LinkTabsProps) {
   const { props, themeStyleOverrides } = useComponentUiTheme<LinkTabsProps>({
     defaultProps,
     componentName: 'LinkTabs',
