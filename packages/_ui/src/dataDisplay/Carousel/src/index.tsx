@@ -27,6 +27,7 @@ export type CarouselProps = {
     hideThumbnailPreviews?: boolean
   }
   loading?: boolean
+  customSlideWidth?: `${string}%`[]
 }
 
 /**
@@ -214,6 +215,9 @@ export default function Carousel(defaultProps: CarouselProps) {
             touchAction: 'pan-y pinch-zoom',
             '& > *': {
               flex: `0 0 ${slideWidth}`,
+              ...(props.customSlideWidth && {
+                flex: props.customSlideWidth.map((w) => `0 0 ${w}`),
+              }),
               maxWidth: '100%',
               mr: gap,
             },
