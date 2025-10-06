@@ -27,7 +27,7 @@ export type CarouselProps = {
     hideThumbnailPreviews?: boolean
   }
   loading?: boolean
-  customSlideWidth?: `${string}%`[]
+  customSlideWidth?: string[]
 }
 
 /**

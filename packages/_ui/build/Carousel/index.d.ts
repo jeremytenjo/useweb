@@ -22,7 +22,7 @@ export type CarouselProps = {
         hideThumbnailPreviews?: boolean;
     };
     loading?: boolean;
-    customSlideWidth?: `${string}%`[];
+    customSlideWidth?: string[];
 };
 /**
  * A carousel component that uses the Embla Carousel library.
