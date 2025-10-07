@@ -1,6 +1,7 @@
 export type NextjsRouteHandlerProps = {
   req: Request
   func: (props: { req: Request }) => Promise<any>
+  onError?: (p: { error: any }) => any
   debug?: boolean
 }
 
@@ -29,8 +30,15 @@ export default async function nextjsRouteHandler(props: NextjsRouteHandlerProps)
   } catch (error: any) {
     console.log(error)
 
-    const isErrorInstance = error instanceof Error
+    if (props?.onError) {
+      try {
+        await props.onError({ error })
+      } catch (error) {
+        console.log('Error in onError handler:', error)
+      }
+    }
 
+    const isErrorInstance = error instanceof Error
     return Response.json({
       data: null,
       error: {
