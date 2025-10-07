@@ -35,7 +35,7 @@ export default function getHumanDate(props: GetHumanDateProps) {
         format: `MMM DD, YYYY ${props.showTime ? 'h:mm a.' : ''}`,
       }).date
     } else {
-      human = date(props.date).format(`MMM DD, YYYY ${props.showTime ? 'h:mm a.' : ''}`)
+      human = date(props.date).format(`MMM DD, YYYY ${props.showTime ? 'h:mm a' : ''}`)
     }
   }
 
