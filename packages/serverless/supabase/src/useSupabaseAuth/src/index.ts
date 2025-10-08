@@ -124,11 +124,7 @@ export default function useSupabaseAuth<
 
         if (!authStore.user && userIsSignedIn && !authStore.isSigningIn) {
           try {
-            let userData = {
-              ...session?.user?.user_metadata,
-              id: session?.user?.id,
-              email: session?.user?.email,
-            }
+            let userData = session?.user
             authStore.setIsSigninIn(true)
 
             if (useAuthStore.getState().user === undefined) {
@@ -136,7 +132,7 @@ export default function useSupabaseAuth<
             }
 
             localStorage.setItem(wasUserSignedInKey, 'true')
-            authStore.setUser(userData as any)
+            authStore.setUser(userData)
 
             if (props?.onSignIn) {
               props?.onSignIn({ result: userData as UserType })
