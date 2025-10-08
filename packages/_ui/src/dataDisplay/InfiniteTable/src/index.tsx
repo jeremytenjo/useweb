@@ -1,5 +1,5 @@
 import React from 'react'
-import Box from '@useweb/ui/Box'
+import Box, { BoxProps } from '@useweb/ui/Box'
 import type {
   InfiniteListFetcherProps,
   UseInfiniteListProps,
@@ -44,6 +44,7 @@ export type InfiniteTableProps<
   onGetError: (props: { error: any }) => any
   useInfiniteListProps?: Partial<UseInfiniteListProps<DataSchema>>
   skeletonRowsCount?: number
+  sx?: BoxProps['sx']
 }
 
 export default function InfiniteTable<
@@ -84,6 +85,7 @@ export default function InfiniteTable<
         border: '1px solid #E7E7E7',
         overflow: 'hidden',
         ...(themeStyleOverrides ?? {}),
+        ...props.sx,
       }}
     >
       {/* Table */}

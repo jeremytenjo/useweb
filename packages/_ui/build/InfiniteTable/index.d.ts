@@ -1,4 +1,5 @@
 /// <reference types="react" />
+import { BoxProps } from '@useweb/ui/Box';
 import type { InfiniteListFetcherProps, UseInfiniteListProps } from '@useweb/use-infinite-list';
 import useInfiniteList from '@useweb/use-infinite-list';
 import { type TableRowProps } from '@useweb/ui/TableRow';
@@ -28,5 +29,6 @@ export type InfiniteTableProps<DataSchema, FetcherPayloadProps = any, CursorProp
     }) => any;
     useInfiniteListProps?: Partial<UseInfiniteListProps<DataSchema>>;
     skeletonRowsCount?: number;
+    sx?: BoxProps['sx'];
 };
 export default function InfiniteTable<DataSchema, FetcherPayloadProps = any, CursorProps = any>(defaultProps: InfiniteTableProps<DataSchema, FetcherPayloadProps, CursorProps>): JSX.Element;
