@@ -6,8 +6,8 @@ import type { SkeletonProps } from '@useweb/ui/Skeleton'
 import Skeleton from '@useweb/ui/Skeleton'
 
 export type TwoColumnLabelProps = {
-  title: string | number | undefined
-  value: string | number | undefined
+  title: string | number | undefined | React.ReactNode
+  value: string | number | undefined | React.ReactNode
   titleSx?: BoxProps['sx']
   valueSx?: BoxProps['sx']
   sx?: BoxProps['sx']
@@ -35,29 +35,38 @@ export default function TwoColumnLabel(defaultProps: TwoColumnLabelProps) {
           ...props.sx,
         }}
       >
-        <Text
-          data-id='TwoColumnLabelTitle'
-          text={props.title}
-          tag='p'
-          sx={{
-            color: 'neutral.150',
-            fontWeight: '500',
+        {typeof props.title === 'string' || typeof props.title === 'number' ? (
+          <Text
+            data-id='TwoColumnLabelTitle'
+            text={props.title}
+            tag='p'
+            sx={{
+              color: 'neutral.150',
+              fontWeight: '500',
 
-            ...(props.textSx as any),
-            ...(props.titleSx || {}),
-          }}
-        />
-        <Text
-          data-id='TwoColumnLabelValue'
-          text={props.value}
-          tag='p'
-          sx={{
-            fontWeight: '500',
+              ...(props.textSx as any),
+              ...(props.titleSx || {}),
+            }}
+          />
+        ) : (
+          props.title
+        )}
 
-            ...(props.textSx as any),
-            ...(props.valueSx || {}),
-          }}
-        />
+        {typeof props.value === 'string' || typeof props.value === 'number' ? (
+          <Text
+            data-id='TwoColumnLabelValue'
+            text={props.value}
+            tag='p'
+            sx={{
+              fontWeight: '500',
+
+              ...(props.textSx as any),
+              ...(props.valueSx || {}),
+            }}
+          />
+        ) : (
+          props.value
+        )}
       </Box>
     </Skeleton>
   )
