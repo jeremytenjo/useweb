@@ -24,7 +24,7 @@ export default function RouterLinkedSelect(defaultProps: RouterLinkedSelectProps
     defaultProps,
     componentName: 'RouterLinkedSelect',
   })
-  const pathname = usePathname()
+  const pathname = usePathname() || ''
 
   useEffect(() => {
     if (props.onRouteChange && pathname) {

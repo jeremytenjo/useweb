@@ -58,7 +58,7 @@ function LinkTabsContent(props: LinkTabsProps) {
   const isMobile = useMediaQuery({ size: 'md', type: 'down' })
   const isTablet = useMediaQuery({ size: 'md', type: 'up' })
   const router = useRouter()
-  const pathname = usePathname()
+  const pathname = usePathname() || ''
   const searchParams = useSearchParams()
 
   const linkSelectOptions = props.links.map((c) => {

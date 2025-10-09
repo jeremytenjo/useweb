@@ -17,7 +17,7 @@ export default function useNextjsUrlQuery<DataSchema>(
   props: UseNextjsUrlQueryProps<DataSchema>,
 ): UseNextjsUrlQueryReturn<DataSchema> {
   const router = useRouter()
-  const pathname = usePathname()
+  const pathname = usePathname() || ''
   const searchParams = useSearchParams()
   const urlString = pathname ? pathname + '?' + searchParams.toString() : undefined
 

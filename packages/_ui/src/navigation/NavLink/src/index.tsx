@@ -32,7 +32,7 @@ export default function NavLink(defaultProps: NavLinkProps) {
     componentName: 'NavLink',
   })
   const router = useRouter()
-  const pathname = usePathname()
+  const pathname = usePathname() || ''
 
   const isActive = useMemo(() => {
     return props.isActiveFn
