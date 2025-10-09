@@ -52,7 +52,7 @@ export default function LinkTab(defaultProps: LinkTabProps) {
     urlBase: props.urlBase,
   })
 
-  const pathname = usePathname()
+  const pathname = usePathname() || ''
 
   let isActive = props.isActiveFn
     ? props.isActiveFn({
