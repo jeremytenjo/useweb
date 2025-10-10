@@ -3,6 +3,7 @@ import React from 'react'
 import Form from '@useweb/ui/Form'
 import Button from '@useweb/ui/Button'
 import Box from '@useweb/ui/Box'
+import TextField from '@useweb/ui/TextField'
 
 import FileInput, { type FileInputProps } from '../src'
 
@@ -25,8 +26,13 @@ const Template = (args) => {
         console.log('formValues', formValues)
       }}
       defaultValues={args.formArgs?.defaultValues as any}
+      sx={{
+        display: 'grid',
+        gap: 2,
+      }}
     >
       <FileInput<any> {...args} />
+      <TextField name='name' label='' />
       <Box data-id='Hi' sx={{}}>
         <Button
           name='submit'
