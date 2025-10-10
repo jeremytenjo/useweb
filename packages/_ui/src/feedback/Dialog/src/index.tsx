@@ -66,7 +66,6 @@ export default function Dialog(props: DialogProps) {
             onClose={props.onClose}
             headerProps={props.headerProps}
             sx={props.headerWrapperSx}
-            hideXIcon={props.hideXIcon}
           />
         )}
 
@@ -119,7 +118,6 @@ const DialogHeader = (props: {
   headerProps: SectionHeaderProps
   onClose: DialogProps['onClose']
   sx: MuiDialogProps['sx']
-  hideXIcon: DialogProps['hideXIcon']
 }) => {
   return (
     <Box
@@ -139,22 +137,6 @@ const DialogHeader = (props: {
         }}
       >
         <SectionHeader {...props.headerProps} />
-
-        {!props.hideXIcon && (
-          <IconButton
-            name='close modal'
-            onClick={(e) => {
-              props?.onClose?.(e, 'backdropClick')
-            }}
-            sx={{
-              padding: '0',
-              width: '25px',
-              height: '25px',
-            }}
-          >
-            <IconxSmall />
-          </IconButton>
-        )}
       </Box>
     </Box>
   )
