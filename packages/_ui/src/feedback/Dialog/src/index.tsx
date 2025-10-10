@@ -23,7 +23,6 @@ export type DialogProps = {
   addWrapper?: boolean
   hideXIcon?: boolean
   resetStyles?: boolean
-  forceShowCloseIcon?: boolean
 }
 
 /**
@@ -81,7 +80,7 @@ export default function Dialog(props: DialogProps) {
         >
           {props.children}
 
-          {props.forceShowCloseIcon && (
+          {!props.hideXIcon && (
             <IconButton
               name='close modal'
               onClick={(e) => {
