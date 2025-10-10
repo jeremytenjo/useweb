@@ -305,6 +305,26 @@ export type FilesPreviewListProps = {
 }
 
 export function FilesPreviewList(props: FilesPreviewListProps) {
+  // Memoize object URLs to prevent re-creating them on every render
+  const fileUrls = useMemo(() => {
+    const urlMap = new Map<string, string>()
+    props.files.forEach((file) => {
+      if (file.file && !file.src) {
+        urlMap.set(file.id, URL.createObjectURL(file.file))
+      }
+    })
+    return urlMap
+  }, [props.files])
+
+  // Cleanup object URLs on unmount or when files change
+  useEffect(() => {
+    return () => {
+      fileUrls.forEach((url) => {
+        URL.revokeObjectURL(url)
+      })
+    }
+  }, [fileUrls])
+
   return (
     <Box
       data-id='FilesPreviewList'
@@ -326,6 +346,8 @@ export function FilesPreviewList(props: FilesPreviewListProps) {
         }
 
         if (isImage || file.type === 'image') {
+          const imageSrc = file.src || fileUrls.get(file.id)
+
           return (
             <FileWrapper
               key={file.id}
@@ -334,10 +356,7 @@ export function FilesPreviewList(props: FilesPreviewListProps) {
               disabled={props.disabled}
               onRemove={props.onRemove}
             >
-              <ImageFile
-                src={file.type === 'image' ? file.src : URL.createObjectURL(file.file)}
-                {...props.imageFilePreviewProps}
-              />
+              <ImageFile src={imageSrc} {...props.imageFilePreviewProps} />
             </FileWrapper>
           )
         } else {
@@ -369,59 +388,64 @@ export type ImageFileProps<FormSchema> = {
   src: string | undefined
 } & FileInputProps<FormSchema>['imageFilePreviewProps']
 
-export function ImageFile<FormSchema>(props: ImageFileProps<FormSchema>) {
-  const [openDialog, setOpenDialog] = React.useState(false)
+export const ImageFile = React.memo(
+  function ImageFile<FormSchema>(props: ImageFileProps<FormSchema>) {
+    const [openDialog, setOpenDialog] = React.useState(false)
 
-  return props.src ? (
-    <>
-      <FullscreenImage
-        src={props.src}
-        open={openDialog}
-        onClose={() => {
-          return setOpenDialog(false)
-        }}
-        imageProps={props?.imageProps || {}}
-      />
-
-      <Box
-        data-id='ImageFile'
-        onClick={() => {
-          if (props.overrideOnClick) {
-            return props.overrideOnClick()
-          } else {
-            setOpenDialog(true)
-          }
-        }}
-        sx={{
-          position: 'relative',
-          width: 'fit-content',
-          cursor: 'pointer',
-          '& img': {
-            width: '200px',
-            height: '200px',
-            objectFit: 'cover',
-          },
-        }}
-      >
-        <Image
-          width={100}
-          height={100}
-          {...(props?.imageProps || {})}
+    return props.src ? (
+      <>
+        <FullscreenImage
           src={props.src}
-          alt={`preview image`}
+          open={openDialog}
+          onClose={() => {
+            return setOpenDialog(false)
+          }}
+          imageProps={props?.imageProps || {}}
         />
-      </Box>
-    </>
-  ) : (
-    <PreviewIcon
-      sx={{
-        mt: '15px',
-        width: '200px',
-        height: '200px',
-      }}
-    />
-  )
-}
+
+        <Box
+          data-id='ImageFile'
+          onClick={() => {
+            if (props.overrideOnClick) {
+              return props.overrideOnClick()
+            } else {
+              setOpenDialog(true)
+            }
+          }}
+          sx={{
+            position: 'relative',
+            width: 'fit-content',
+            cursor: 'pointer',
+            '& img': {
+              width: '200px',
+              height: '200px',
+              objectFit: 'cover',
+            },
+          }}
+        >
+          <Image
+            width={100}
+            height={100}
+            {...(props?.imageProps || {})}
+            src={props.src}
+            alt={`preview image`}
+          />
+        </Box>
+      </>
+    ) : (
+      <PreviewIcon
+        sx={{
+          mt: '15px',
+          width: '200px',
+          height: '200px',
+        }}
+      />
+    )
+  },
+  (prevProps, nextProps) => {
+    return prevProps.src === nextProps.src
+  },
+)
 
 // File Attachment
 export type DocFileProps = {

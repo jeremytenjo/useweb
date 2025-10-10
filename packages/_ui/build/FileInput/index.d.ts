@@ -76,7 +76,7 @@ export declare function FilesPreviewList(props: FilesPreviewListProps): JSX.Elem
 export type ImageFileProps<FormSchema> = {
     src: string | undefined;
 } & FileInputProps<FormSchema>['imageFilePreviewProps'];
-export declare function ImageFile<FormSchema>(props: ImageFileProps<FormSchema>): JSX.Element;
+export declare const ImageFile: React.MemoExoticComponent<(<FormSchema>(props: ImageFileProps<FormSchema>) => JSX.Element)>;
 export type DocFileProps = {
     fileType: File['type'];
     fileName: string;
