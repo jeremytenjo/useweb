@@ -3,7 +3,7 @@ export type NextjsRouteHandlerProps = {
   func: (props: { req: Request }) => Promise<any>
   onError?: (p: { error: any }) => any
   debug?: boolean
-  customResponse?: (p: { funcResult: any; funcProps: { req: Request } }) => Response
+  customResponse?: (p: { funcResult: any; req: Request }) => Promise<Response>
 }
 
 /**
@@ -25,8 +25,7 @@ export default async function nextjsRouteHandler(props: NextjsRouteHandlerProps)
     }
 
     if (props.customResponse) {
-      const funcProps = await props.req.json()
-      return props.customResponse({ funcResult: res, funcProps })
+      return props.customResponse({ funcResult: res, req: props.req })
     }
 
     return Response.json({
