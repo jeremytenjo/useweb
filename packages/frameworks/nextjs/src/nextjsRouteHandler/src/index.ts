@@ -44,16 +44,13 @@ export default async function nextjsRouteHandler(props: NextjsRouteHandlerProps)
     }
 
     const isErrorInstance = error instanceof Error
-    return Response.json(
-      {
-        data: null,
-        error: {
-          ...error.cause,
-          ...(isErrorInstance ? { message: error?.message } : error?.error),
-        },
-      } satisfies NextjsRouteHandlerReturn,
-      { status: 500 },
-    )
+    return Response.json({
+      data: null,
+      error: {
+        ...error.cause,
+        ...(isErrorInstance ? { message: error?.message } : error?.error),
+      },
+    } satisfies NextjsRouteHandlerReturn)
   }
 }
 
