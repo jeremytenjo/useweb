@@ -22,6 +22,7 @@ export default function FullscreenImage(props: FullscreenImageProps) {
     <Dialog
       open={props.open}
       onClose={props.onClose}
+      hideXIcon
       resetStyles
       sx={{
         width: '100vw !important',
