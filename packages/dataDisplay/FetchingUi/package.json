@@ -1,6 +1,6 @@
 {
   "name": "@useweb/fetching-ui",
-  "version": "7.1.1",
+  "version": "7.1.2",
   "main": "./build/index.js",
   "author": "Jeremy Tenjo",
   "types": "./build/types/index.d.ts",

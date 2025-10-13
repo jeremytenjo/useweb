@@ -40,14 +40,6 @@ export default function FetchingUi<ResultProps = any, ExecProps = any>(
       data-id='FetchingUI'
       sx={{
         p: 2,
-        ...(!props.resultComponent && {
-          height: {
-            md: '100vh',
-          },
-          overflow: {
-            md: 'hidden',
-          },
-        }),
       }}
     >
       {props.triggerComponent ? (
