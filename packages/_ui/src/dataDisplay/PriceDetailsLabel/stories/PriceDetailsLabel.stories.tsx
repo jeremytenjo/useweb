@@ -4,7 +4,7 @@ import React from 'react'
 import PriceDetailsLabel, { type PriceDetailsLabelProps } from '../src/index'
 
 const defaultArgs: PriceDetailsLabelProps = {
-  priceDollars: 100,
+  priceDollars: 1000,
   comparisonPriceDollars: 150,
   row: false,
   discountLabel: (

@@ -75,7 +75,12 @@ export default function PriceDetailsLabel(defaultProps: PriceDetailsLabelProps) 
       <Text
         data-id='PriceDetailsLabelPrice'
         text={
-          priceDollars === 0 ? 'Free' : `$${priceDollars.toFixed(2).toLocaleString()}`
+          priceDollars === 0
+            ? 'Free'
+            : `$${priceDollars.toLocaleString('en-US', {
+                minimumFractionDigits: 2,
+                maximumFractionDigits: 2,
+              })}`
         }
         tag='span'
         sx={{
@@ -89,7 +94,10 @@ export default function PriceDetailsLabel(defaultProps: PriceDetailsLabelProps) 
         <>
           <Text
             data-id='PriceDetailsLabelComparisonPrice'
-            text={`$${comparisonPriceDollars.toFixed(2).toLocaleString()}`}
+            text={`$${comparisonPriceDollars.toLocaleString('en-US', {
+              minimumFractionDigits: 2,
+              maximumFractionDigits: 2,
+            })}`}
             tag='p'
             sx={{
               gridArea: 'PriceDetailsLabelComparisonPrice',
