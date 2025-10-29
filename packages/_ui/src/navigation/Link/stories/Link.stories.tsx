@@ -2,13 +2,14 @@
 import React from 'react'
 
 import { Link, type LinkProps } from './component'
+import Box from '@useweb/ui/Box'
 
 const defaultArgs: LinkProps = {
   href: '#',
   children: 'link',
   newTab: true,
   sx: {
-    color: 'red',
+    color: 'blue',
   },
 }
 
@@ -19,9 +20,14 @@ export default {
 
 const Template = (args) => {
   return (
-    <>
+    <Box
+      sx={{
+        display: 'grid',
+        gap: 2,
+      }}
+    >
       <Link {...args} />
-    </>
+    </Box>
   )
 }
 

@@ -33,21 +33,27 @@ export const NextLinkComposed = React.forwardRef<
     ...other
   } = props
 
+  const href = dynamicHref || to
+
   return (
-    <NextLink
-      href={dynamicHref || to}
-      prefetch={prefetch}
-      as={linkAs}
-      replace={replace}
-      scroll={scroll}
-      shallow={shallow}
-      onNavigate={props.onNavigate}
-      passHref
-      locale={locale}
-      legacyBehavior
-    >
-      <Anchor ref={ref} {...other} />
-    </NextLink>
+    <Anchor
+      ref={ref}
+      href={href}
+      {...other}
+      component={
+        <NextLink
+          href={href}
+          prefetch={prefetch}
+          as={linkAs}
+          replace={replace}
+          scroll={scroll}
+          shallow={shallow}
+          onNavigate={props.onNavigate}
+          passHref
+          locale={locale}
+        />
+      }
+    />
   )
 })
 
