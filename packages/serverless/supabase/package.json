@@ -1,6 +1,6 @@
 {
   "name": "@useweb/supabase-builder",
-  "version": "2.1.14",
+  "version": "2.2.0",
   "author": "Jeremy Tenjo",
   "type": "module",
   "private": true,

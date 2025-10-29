@@ -15,6 +15,7 @@ export type UseSupabaseRealtimeProps<T extends Record<string, any>> = {
   onInsert?: (props: { data: T; event: any }) => void
   onError: (props: UseAsyncOnErrorProps<any>) => void
   debug?: boolean
+  extraId?: string
 } & (
   | {
       triggerColumn: 'id'
@@ -44,7 +45,7 @@ export default function useSupabaseRealtime<
     : undefined
 
   const subscription = useDataSubscription<DataSchema, any, any, any>({
-    id: dataId,
+    id: dataId ? `${dataId}${props.extraId ? `/${props.extraId}` : ''}` : undefined,
 
     get: {
       fetcher({ next }) {
