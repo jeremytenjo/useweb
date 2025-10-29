@@ -34,7 +34,7 @@
     "lerna:audit-fix": "lerna exec 'npm audit fix' --no-bail",
     "prettify": "tsx ./devtools/prettier/scripts/runPrettier/runPrettier.ts",
     "tests:lint": "eslint ./ --fix",
-    "helpers:updateDepAndPublish": "node  --experimental-json-modules --loader ts-node/esm ./scripts/packages/updateDepAndPublish/run.ts",
+    "helpers:updateDepAndPublish": "tsx ./scripts/packages/updateDepAndPublish/run.ts",
     "helpers:remove-empty-folders": "tsx ././scripts/helpers/files/removeEmptyFoldersInSrc/run.ts",
     "helpers:update-useweb-deps": "npm-check-updates -f /@useweb/*/ -u && npm i",
     "prepare": "husky install"

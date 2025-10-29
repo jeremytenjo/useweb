@@ -5,7 +5,7 @@
   "type": "module",
   "private": true,
   "scripts": {
-    "build": "node  --experimental-json-modules --loader ts-node/esm ./scripts/buildServices/run.ts",
+    "build": "tsx ./scripts/buildServices/run.ts",
     "deploy:patch": "npm version patch && npm run build && cd build && npm publish --access public",
     "deploy:minor": "npm version minor && npm run build && cd build && npm publish --access public",
     "deploy:major": "npm version major && npm run build && cd build && npm publish --access public"
