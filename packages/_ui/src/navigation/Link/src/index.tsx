@@ -33,8 +33,6 @@ export const NextLinkComposed = React.forwardRef<
     ...other
   } = props
 
-  const href = dynamicHref || to
-
   return (
     <NextLink
       href={dynamicHref || to}
