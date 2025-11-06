@@ -3,7 +3,7 @@ export type NextjsRouteHandlerProps<FuncReturnSchema = any> = {
   func: (props: { req: Request }) => Promise<FuncReturnSchema>
   onError?: (p: { error: any }) => any
   debug?: boolean
-  customResponse?: (p: { funcResult: FuncReturnSchema }) => Promise<Response>
+  customResponse?: (p: { funcResult: FuncReturnSchema }) => Promise<Response> | void
 }
 
 /**
