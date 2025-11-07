@@ -1,6 +1,6 @@
 {
   "name": "@useweb/ui-builder",
-  "version": "21.58.12",
+  "version": "21.59.0",
   "description": "UI components to speed up app development",
   "main": "index.js",
   "type": "module",
@@ -25,7 +25,7 @@
     "@useweb/date": "1.2.1",
     "@useweb/firebase": "*",
     "@useweb/ui": "*",
-    "@useweb/ui-theme": "2.100.0",
+    "@useweb/ui-theme": "2.108.0",
     "@useweb/use-data": "*",
     "@useweb/use-event-listener": "^1.0.0",
     "@useweb/use-infinite-list": "^1.0.0",
