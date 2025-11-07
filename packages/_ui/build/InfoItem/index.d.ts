@@ -10,6 +10,7 @@ export type InfoItemProps = {
     children?: any;
     subTitleSx?: BoxProps['sx'];
     loading?: boolean;
+    reverseTextStyles?: boolean;
     sx?: BoxProps['sx'];
 };
 export default function InfoItem(defaultProps: InfoItemProps): JSX.Element;

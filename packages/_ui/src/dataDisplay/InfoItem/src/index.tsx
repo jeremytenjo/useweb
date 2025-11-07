@@ -15,6 +15,7 @@ export type InfoItemProps = {
   children?: any
   subTitleSx?: BoxProps['sx']
   loading?: boolean
+  reverseTextStyles?: boolean
   sx?: BoxProps['sx']
 }
 
@@ -45,8 +46,11 @@ export default function InfoItem(defaultProps: InfoItemProps) {
               tag='p'
               sx={{
                 mb: '2px',
-                fontWeight: '500',
-                fontSize: '13px',
+
+                ...(!props.reverseTextStyles
+                  ? (titleDefaultStyles as any)
+                  : (subTitleDefaultStyles as any)),
+
                 ...(props.titleSx as any),
               }}
             />
@@ -62,8 +66,10 @@ export default function InfoItem(defaultProps: InfoItemProps) {
                 text={props.subTitle}
                 tag='p'
                 sx={{
-                  fontSize: '12px',
-                  color: 'neutral.250',
+                  ...(!props.reverseTextStyles
+                    ? (subTitleDefaultStyles as any)
+                    : (titleDefaultStyles as any)),
+
                   ...(props.subTitleSx || {}),
                 }}
               />
@@ -74,4 +80,14 @@ export default function InfoItem(defaultProps: InfoItemProps) {
       </Box>
     </Box>
   )
+}
+
+const titleDefaultStyles: BoxProps['sx'] = {
+  fontWeight: '500',
+  fontSize: '13px',
+}
+
+const subTitleDefaultStyles: BoxProps['sx'] = {
+  fontSize: '12px',
+  color: 'neutral.250',
 }
