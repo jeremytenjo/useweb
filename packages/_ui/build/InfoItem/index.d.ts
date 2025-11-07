@@ -12,4 +12,4 @@ export type InfoItemProps = {
     loading?: boolean;
     sx?: BoxProps['sx'];
 };
-export default function InfoItem(props: InfoItemProps): JSX.Element;
+export default function InfoItem(defaultProps: InfoItemProps): JSX.Element;
