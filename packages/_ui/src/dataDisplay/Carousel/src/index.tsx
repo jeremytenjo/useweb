@@ -201,7 +201,10 @@ export default function Carousel(defaultProps: CarouselProps) {
           overflow: 'hidden',
           position: 'relative',
           height: 'fit-content',
-          display: 'grid',
+
+          ...(props.slideVariant === 'centered' && {
+            display: 'grid',
+          }),
 
           ...(hasActiveThumbnails && {
             gridArea: 'Carousel_Wrapper',
