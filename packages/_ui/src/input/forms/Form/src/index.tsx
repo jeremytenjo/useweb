@@ -86,7 +86,6 @@ function FormElement<FormSchema>(props: FormProps<FormSchema>) {
                 ...{
                   ...(child?.props || {}),
                   key: 'submit-button',
-                  disabled: child?.props?.disabled || !formContext.formState?.isDirty,
                 },
               })
             }
