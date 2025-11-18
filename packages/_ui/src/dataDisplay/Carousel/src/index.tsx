@@ -202,7 +202,7 @@ export default function Carousel(defaultProps: CarouselProps) {
           position: 'relative',
           height: 'fit-content',
 
-          ...(props.slideVariant === 'centered' && {
+          ...(props.slideVariant !== 'centered' && {
             display: 'grid',
           }),
 
