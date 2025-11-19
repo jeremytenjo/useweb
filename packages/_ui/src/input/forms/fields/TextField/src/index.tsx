@@ -363,6 +363,11 @@ export const DefaultTextFieldClearComponent = (props: {
         alignSelf: 'start',
         transform: props.RightIcon ? 'translateY(3px)' : 'none',
         ...(props.sx || {}),
+
+        '& path': {
+          fill: 'var(--form_field_clear_icon_path_fill, #515C6D)',
+          ...props?.sx?.['& path'],
+        },
       }}
     >
       {props.resetIcon || (
