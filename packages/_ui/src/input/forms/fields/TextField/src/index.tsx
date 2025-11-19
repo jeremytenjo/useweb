@@ -365,7 +365,7 @@ export const DefaultTextFieldClearComponent = (props: {
         ...(props.sx || {}),
 
         '& path': {
-          fill: 'var(--form_field_clear_icon_path_fill, #515C6D)',
+          fill: 'var(--form_field_clear_icon_path_fill, #515C6D) !important',
           ...props?.sx?.['& path'],
         },
       }}
