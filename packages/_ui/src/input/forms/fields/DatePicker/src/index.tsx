@@ -158,6 +158,11 @@ export default function DatePicker<FormSchema>(
                 color: '#BCBEC0',
               }),
             },
+
+            '& .MuiInputBase-root': {
+              paddingRight: '0 !important',
+            },
+
             ...(muiDatePickerProps.sx || {}),
           }}
           slots={{
@@ -175,7 +180,7 @@ export default function DatePicker<FormSchema>(
             position: 'absolute',
             right: '8px',
             top: '50%',
-            transform: 'translate(-15px, -50%)',
+            transform: 'translate(0px, -50%)',
             cursor: 'pointer',
           }}
           value={value}
