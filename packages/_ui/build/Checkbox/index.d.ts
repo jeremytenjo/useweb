@@ -31,7 +31,7 @@ export type CheckboxProps<FormSchema> = {
     enableControlledValue?: {
         value: boolean;
     };
-    rectRadius?: string;
+    rectradius?: string;
 };
 /**
  * @example

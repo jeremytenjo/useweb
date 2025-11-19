@@ -36,7 +36,7 @@ export type CheckboxProps<FormSchema> = {
   enableControlledValue?: {
     value: boolean
   }
-  rectRadius?: string
+  rectradius?: string
 }
 
 /**
@@ -200,7 +200,7 @@ export default function Checkbox<FormSchema>(defaultProps: CheckboxProps<FormSch
                   x='.5'
                   y='.5'
                   stroke='#646464'
-                  rx={props.rectRadius || '5.5'}
+                  rx={props.rectradius || '5.5'}
                 />
               </svg>
             }
@@ -219,7 +219,7 @@ export default function Checkbox<FormSchema>(defaultProps: CheckboxProps<FormSch
                   x='.5'
                   y='.5'
                   fill='#0E0E0E'
-                  rx={props.rectRadius || '5.5'}
+                  rx={props.rectradius || '5.5'}
                 />
                 <rect
                   width='17'
@@ -227,7 +227,7 @@ export default function Checkbox<FormSchema>(defaultProps: CheckboxProps<FormSch
                   x='.5'
                   y='.5'
                   stroke='#646464'
-                  rx={props.rectRadius || '5.5'}
+                  rx={props.rectradius || '5.5'}
                 />
                 <path
                   fill='#fff'
