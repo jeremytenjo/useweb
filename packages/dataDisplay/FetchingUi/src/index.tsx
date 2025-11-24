@@ -57,6 +57,7 @@ export default function FetchingUi<ResultProps = any, ExecProps = any>(
               sx: {
                 color: 'neutral.600',
                 backgroundColor: 'neutral.100',
+                border: 'none !important',
                 boxShadow:
                   '0px 17px 80px rgba(0, 0, 0, 0.07), 0px 2.12866px 10.0172px rgba(0, 0, 0, 0.035)',
                 '&:hover': {
