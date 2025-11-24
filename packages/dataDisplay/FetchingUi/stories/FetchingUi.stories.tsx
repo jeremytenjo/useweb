@@ -101,3 +101,19 @@ export const WithTriggerComponent = {
   ...Default,
   args: withTriggerComponent,
 }
+
+// use to show confirmation dialog before executing
+const withExecuteConfirmation: FetchingUiProps = {
+  ...defaultArgs,
+  onClick: async () => {
+    await new Promise((resolve) => setTimeout(resolve, 1000))
+    return { confirmed: true }
+  },
+  enableExecuteConfirmation: true,
+  triggerLabel: 'Yes',
+}
+
+export const WithExecuteConfirmation = {
+  ...Default,
+  args: withExecuteConfirmation,
+}

@@ -6,6 +6,7 @@ import Tabs from '@mui/material/Tabs'
 import Tab from '@mui/material/Tab'
 import Alert from '@mui/material/Alert'
 
+import ConfirmationButton from '@useweb/ui/ConfirmationButton'
 import ReactJson from './ReactJson/ReactJson'
 import JSONToTS from './JSONToTS/JSONToTS'
 
@@ -19,6 +20,7 @@ export type FetchingUiProps<ResultProps = any, ExecProps = any> = {
   resultComponent?: (props: { result: ResultProps }) => any
   triggerComponent?: (props: { exec: (props: ExecProps) => any }) => any
   func?: any
+  enableExecuteConfirmation?: boolean
 }
 
 export default function FetchingUi<ResultProps = any, ExecProps = any>(
@@ -45,6 +47,37 @@ export default function FetchingUi<ResultProps = any, ExecProps = any>(
       {props.triggerComponent ? (
         <Box sx={{ mb: 2 }}>
           <props.triggerComponent exec={props.onClick} />
+        </Box>
+      ) : props.enableExecuteConfirmation ? (
+        <Box sx={{ mb: 2 }}>
+          <ConfirmationButton
+            triggerButtonProps={{
+              name: 'Execute Button',
+              label: props.triggerLabel || 'Execute',
+              sx: {
+                color: 'neutral.600',
+                backgroundColor: 'neutral.100',
+                boxShadow:
+                  '0px 17px 80px rgba(0, 0, 0, 0.07), 0px 2.12866px 10.0172px rgba(0, 0, 0, 0.035)',
+                '&:hover': {
+                  boxShadow:
+                    '0px 17px 80px rgba(0, 0, 0, 0.07), 0px 2.12866px 10.0172px rgba(0, 0, 0, 0.035)',
+                  backgroundColor: 'neutral.100',
+                },
+              },
+            }}
+            acceptButtonProps={{
+              acceptText: props.triggerLabel || 'Execute',
+            }}
+            fn={{
+              fn: async () => {
+                return props.onClick(undefined)
+              },
+            }}
+            dialogProps={{
+              children: 'Are you sure you want to execute this action?',
+            }}
+          />
         </Box>
       ) : (
         <Button
