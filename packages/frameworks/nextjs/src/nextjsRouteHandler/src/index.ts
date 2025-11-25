@@ -4,6 +4,7 @@ export type NextjsRouteHandlerProps<FuncReturnSchema = any> = {
   onError?: (p: { error: any }) => any
   debug?: boolean
   customResponse?: (p: { funcResult: FuncReturnSchema }) => Promise<Response> | void
+  onSuccess?: (p: { result: FuncReturnSchema }) => any
 }
 
 /**
@@ -28,6 +29,14 @@ export default async function nextjsRouteHandler<FuncReturnSchema = any>(
 
     if (props.customResponse) {
       return props.customResponse({ funcResult: res })
+    }
+
+    if (props.onSuccess) {
+      try {
+        await props.onSuccess({ result: res })
+      } catch (error) {
+        console.log('Error in onSuccess handler:', error)
+      }
     }
 
     return Response.json({
