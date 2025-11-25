@@ -1,6 +1,6 @@
 {
   "name": "@useweb/use-key-press",
-  "version": "1.6.3",
+  "version": "1.6.4",
   "main": "./build/index.js",
   "author": "Jeremy Tenjo",
   "types": "./build/types/index.d.ts",

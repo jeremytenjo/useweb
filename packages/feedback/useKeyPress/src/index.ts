@@ -9,6 +9,7 @@ import { useEffect, useRef } from 'react'
     console.log('onPress!')
   }
  * useKeyPress('a', onPress)
+ * useKeyPress('shift a', onPress)
  * @description WARNING - if `onPress` function updates state, ensure to track that state in useRef and useState to keep state up to date. See `Carousel` for example.
  */
 export default function useKeyPress(keys: string, onPress: () => void) {
