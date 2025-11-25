@@ -1,4 +1,4 @@
-export type NextjsRouteHandlerProps<FuncReturnSchema = any> = {
+export type NextjsRouteHandlerProps<FuncReturnSchema> = {
   req: Request
   func: (props: { req: Request }) => Promise<FuncReturnSchema>
   onError?: (p: { error: any }) => any
