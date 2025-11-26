@@ -14,6 +14,7 @@ export type RouterLinkedSelectProps = {
     onRouteChange?: (props: {
         url: string;
     }) => any;
+    queryParamName?: string;
     sx?: BoxProps['sx'];
 };
 /**

@@ -12,6 +12,7 @@ export type RouterLinkedSelectProps = {
   defaultValue: () => string
   onChange: (props: { value: any }) => any
   onRouteChange?: (props: { url: string }) => any
+  queryParamName?: string
   sx?: BoxProps['sx']
 }
 
@@ -49,23 +50,30 @@ export default function RouterLinkedSelect(defaultProps: RouterLinkedSelectProps
         select: props.defaultValue(),
       }}
     >
-      <Fields {...props} />
+      <Fields {...props} searchParams={searchParams} />
     </Form>
   )
 }
 
-const Fields = (props: RouterLinkedSelectProps) => {
+const Fields = (props: RouterLinkedSelectProps & { searchParams?: any }) => {
   const formContext = useFormContext()
   const selectFieldName = 'select'
+  const queryParamName = props.queryParamName || 'filter'
 
   useEffect(() => {
-    console.log('props.controlledValue', props.controlledValue)
-
     if (props.controlledValue) {
-      console.log('update', selectFieldName, props.controlledValue)
       formContext.setValue(selectFieldName, props.controlledValue)
     }
-  }, [props.controlledValue])
+  }, [props.controlledValue, formContext])
+
+  useEffect(() => {
+    if (props.searchParams) {
+      const queryValue = props.searchParams.get(queryParamName)
+      if (queryValue) {
+        formContext.setValue(selectFieldName, queryValue)
+      }
+    }
+  }, [props.searchParams, queryParamName, formContext])
 
   return (
     <Select
