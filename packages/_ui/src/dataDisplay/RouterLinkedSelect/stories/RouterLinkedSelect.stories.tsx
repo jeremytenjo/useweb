@@ -33,11 +33,7 @@ const Template = (args: RouterLinkedSelectProps) => {
 
 export const Default = {
   render: (args) => {
-    return (
-      <Form onSubmit={() => {}}>
-        <Template {...args} />
-      </Form>
-    )
+    return <Template {...args} />
   },
 }
 
