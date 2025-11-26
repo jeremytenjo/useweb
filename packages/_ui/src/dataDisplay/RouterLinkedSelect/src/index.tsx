@@ -2,7 +2,7 @@ import React, { useEffect } from 'react'
 import { useComponentUiTheme } from '@useweb/ui-theme'
 import type { BoxProps } from '@useweb/ui/Box'
 import Form, { useFormContext } from '@useweb/ui/Form'
-import { usePathname } from 'next/navigation'
+import { usePathname, useSearchParams } from 'next/navigation'
 import Select from '@useweb/ui/Select'
 
 export type RouterLinkedSelectProps = {
@@ -25,15 +25,16 @@ export default function RouterLinkedSelect(defaultProps: RouterLinkedSelectProps
     componentName: 'RouterLinkedSelect',
   })
   const pathname = usePathname() || ''
+  const searchParams = useSearchParams()
 
-  console.log('usePathname', usePathname)
-  console.log('pathname', pathname)
+  const queryString = searchParams?.toString() || ''
 
   useEffect(() => {
     if (props.onRouteChange && pathname) {
-      props.onRouteChange({ url: pathname })
+      const url = queryString ? `${pathname}?${queryString}` : pathname
+      props.onRouteChange({ url })
     }
-  }, [pathname, props.onRouteChange])
+  }, [pathname, queryString, props.onRouteChange])
 
   return (
     <Form
