@@ -2,7 +2,7 @@ import React, { useEffect } from 'react'
 import { useComponentUiTheme } from '@useweb/ui-theme'
 import type { BoxProps } from '@useweb/ui/Box'
 import Form, { useFormContext } from '@useweb/ui/Form'
-import { usePathname, useSearchParams } from 'next/navigation'
+import { usePathname } from 'next/navigation'
 import Select from '@useweb/ui/Select'
 
 export type RouterLinkedSelectProps = {
@@ -12,7 +12,6 @@ export type RouterLinkedSelectProps = {
   defaultValue: () => string
   onChange: (props: { value: any }) => any
   onRouteChange?: (props: { url: string }) => any
-  queryParamName?: string
   sx?: BoxProps['sx']
 }
 
@@ -26,16 +25,12 @@ export default function RouterLinkedSelect(defaultProps: RouterLinkedSelectProps
     componentName: 'RouterLinkedSelect',
   })
   const pathname = usePathname() || ''
-  const searchParams = useSearchParams()
-
-  const queryString = searchParams?.toString() || ''
 
   useEffect(() => {
     if (props.onRouteChange && pathname) {
-      const url = queryString ? `${pathname}?${queryString}` : pathname
-      props.onRouteChange({ url })
+      props.onRouteChange({ url: pathname })
     }
-  }, [pathname, queryString, props.onRouteChange])
+  }, [pathname, props.onRouteChange])
 
   return (
     <Form
@@ -50,30 +45,20 @@ export default function RouterLinkedSelect(defaultProps: RouterLinkedSelectProps
         select: props.defaultValue(),
       }}
     >
-      <Fields {...props} searchParams={searchParams} />
+      <Fields {...props} />
     </Form>
   )
 }
 
-const Fields = (props: RouterLinkedSelectProps & { searchParams?: any }) => {
+const Fields = (props: RouterLinkedSelectProps) => {
   const formContext = useFormContext()
   const selectFieldName = 'select'
-  const queryParamName = props.queryParamName || 'filter'
 
   useEffect(() => {
     if (props.controlledValue) {
       formContext.setValue(selectFieldName, props.controlledValue)
     }
-  }, [props.controlledValue, formContext])
-
-  useEffect(() => {
-    if (props.searchParams) {
-      const queryValue = props.searchParams.get(queryParamName)
-      if (queryValue) {
-        formContext.setValue(selectFieldName, queryValue)
-      }
-    }
-  }, [props.searchParams, queryParamName, formContext])
+  }, [props.controlledValue])
 
   return (
     <Select
