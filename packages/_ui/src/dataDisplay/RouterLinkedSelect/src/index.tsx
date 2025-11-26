@@ -26,6 +26,9 @@ export default function RouterLinkedSelect(defaultProps: RouterLinkedSelectProps
   })
   const pathname = usePathname() || ''
 
+  console.log('usePathname', usePathname)
+  console.log('pathname', pathname)
+
   useEffect(() => {
     if (props.onRouteChange && pathname) {
       props.onRouteChange({ url: pathname })
@@ -55,7 +58,10 @@ const Fields = (props: RouterLinkedSelectProps) => {
   const selectFieldName = 'select'
 
   useEffect(() => {
+    console.log('props.controlledValue', props.controlledValue)
+
     if (props.controlledValue) {
+      console.log('update', selectFieldName, props.controlledValue)
       formContext.setValue(selectFieldName, props.controlledValue)
     }
   }, [props.controlledValue])
