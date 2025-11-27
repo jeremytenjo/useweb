@@ -102,8 +102,6 @@ function LinkTabsContent(props: LinkTabsProps) {
             defaultValue={() => {
               if (pathname) {
                 const query = Object.fromEntries(searchParams.entries())
-                console.log('searchParams', searchParams)
-                console.log('query', query)
 
                 let selectValue =
                   String(
@@ -116,22 +114,6 @@ function LinkTabsContent(props: LinkTabsProps) {
                       urlBase: props.urlBase,
                     }),
                   ) || linkSelectOptions[0].value
-
-                console.log(
-                  'clealink return ',
-                  String(
-                    cleanLink({
-                      dynamicHref: {
-                        pathname,
-                        query,
-                      },
-                      label: pathname.replace(`/${props.urlBase}`, ''),
-                      urlBase: props.urlBase,
-                    }),
-                  ),
-                )
-
-                console.log('selectValue', selectValue)
 
                 linkSelectOptions.forEach((o) => {
                   if (o.isDefaultFn) {
