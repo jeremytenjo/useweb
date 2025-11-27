@@ -60,6 +60,7 @@
     "@useweb/animate-number-counter": "0.2.0",
     "@useweb/array-db": "1.5.0",
     "@useweb/assert": "2.2.4",
+    "next": "15.3.4",
     "@useweb/date": "2.8.0",
     "@useweb/fetch-tester": "1.31.0",
     "@useweb/fetching-ui": "7.2.2",
