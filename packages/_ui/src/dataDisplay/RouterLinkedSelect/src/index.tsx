@@ -60,8 +60,6 @@ const Fields = (props: RouterLinkedSelectProps) => {
     }
   }, [props.controlledValue])
 
-  console.log('props.options', props.options)
-
   return (
     <Select
       name={selectFieldName}

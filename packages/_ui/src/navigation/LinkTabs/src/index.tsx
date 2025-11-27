@@ -64,7 +64,9 @@ function LinkTabsContent(props: LinkTabsProps) {
   const linkSelectOptions = props.links.map((c) => {
     return {
       label: c.label.charAt(0).toUpperCase() + c.label.slice(1),
-      value: c.overrideSelectOptionValue || cleanLink({ ...c, urlBase: props.urlBase }),
+      value:
+        c.overrideSelectOptionValue ||
+        cleanLink({ ...c, urlBase: props.urlBase }).replace('/?', '?'),
       dynamicHref: c.dynamicHref,
       isDefaultFn: c.isDefaultFn,
     }
@@ -103,39 +105,10 @@ function LinkTabsContent(props: LinkTabsProps) {
               if (pathname) {
                 const query = Object.fromEntries(searchParams.entries())
 
-                let selectValue =
-                  String(
-                    cleanLink({
-                      dynamicHref: {
-                        pathname,
-                        query,
-                      },
-                      label: pathname.replace(`/${props.urlBase}`, ''),
-                      urlBase: props.urlBase,
-                    }),
-                  ) || linkSelectOptions[0].value
-
-                linkSelectOptions.forEach((o) => {
-                  if (o.isDefaultFn) {
-                    const isDefault = o.isDefaultFn({ pathname })?.isDefault
-
-                    if (isDefault) {
-                      selectValue = o.value
-                    }
-                  }
-                })
-
-                const selectValueNotInOptions = !linkSelectOptions.find((o) => {
-                  return o.value === selectValue
-                })
-
-                if (selectValueNotInOptions) {
-                  selectValue = linkSelectOptions.find((o) => {
-                    return selectValue.includes(o.value)
-                  })?.value
+                if (query && Object.keys(query).length > 0) {
+                  const fullUrl = `${pathname}?${new URLSearchParams(query).toString()}`
+                  return fullUrl
                 }
-
-                return selectValue
               }
 
               return linkSelectOptions[0].value
