@@ -84,6 +84,7 @@ function LinkTabsContent(props: LinkTabsProps) {
         >
           <RouterLinkedSelect
             label='Link Tabs Select'
+            // ensures to reset value when user changes pages with browser back/forward
             key={`${pathname}?${new URLSearchParams(query).toString()}`}
             options={linkSelectOptions}
             sx={props.selectSx || {}}
