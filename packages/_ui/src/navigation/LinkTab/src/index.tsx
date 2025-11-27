@@ -1,12 +1,11 @@
-import React from 'react'
-import { useComponentUiTheme } from '@useweb/ui-theme'
-import Link, { type LinkProps } from '@useweb/ui/Link'
 import Box from '@useweb/ui/Box'
-import Text from '@useweb/ui/Text'
-import { usePathname } from 'next/navigation'
-import { paramCase } from 'change-case'
-import { replaceSlugsWithQueries } from '@useweb/ui/Link'
+import Link, { type LinkProps, replaceSlugsWithQueries } from '@useweb/ui/Link'
 import Skeleton from '@useweb/ui/Skeleton'
+import Text from '@useweb/ui/Text'
+import { useComponentUiTheme } from '@useweb/ui-theme'
+import { paramCase } from 'change-case'
+import { usePathname } from 'next/navigation'
+import React from 'react'
 
 export type LinkTabProps<MetadataSchema = any> = {
   label: string
@@ -20,7 +19,9 @@ export type LinkTabProps<MetadataSchema = any> = {
   labelPrefix?: any
   preventRedirect?: boolean
   controlledValue?: string | number
-  isActiveFn?: (props: { href: string; pathname: string }) => { isActive: boolean }
+  isActiveFn?: (props: { href: string; pathname: string }) => {
+    isActive: boolean
+  }
   isDefaultFn?: (props: { pathname: string }) => { isDefault: boolean }
   onChange?: (props: {
     value: string

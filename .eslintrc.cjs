@@ -49,7 +49,6 @@ module.exports = {
     'react-hooks/exhaustive-deps': 0,
     'no-useless-catch': 1,
     'no-async-promise-executor': 0,
-    'react/react-in-jsx-scope': 0,
     'react/react-in-jsx-scope': 2,
     'react/jsx-uses-react': 0,
     'react/jsx-no-undef': [
