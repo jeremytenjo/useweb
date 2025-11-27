@@ -102,16 +102,15 @@ function LinkTabsContent(props: LinkTabsProps) {
               }
             }}
             defaultValue={() => {
-              if (pathname) {
-                const query = Object.fromEntries(searchParams.entries())
-
-                if (query && Object.keys(query).length > 0) {
-                  const fullUrl = `${pathname}?${new URLSearchParams(query).toString()}`
-                  return fullUrl
-                }
+              const query = Object.fromEntries(searchParams.entries())
+              // if url has hello?name=world, we want to keep the query params
+              if (query && Object.keys(query).length > 0) {
+                const fullUrl = `${pathname}?${new URLSearchParams(query).toString()}`
+                return fullUrl
               }
 
-              return linkSelectOptions[0].value
+              // else return just pathname
+              return pathname
             }}
           />
         </Box>
