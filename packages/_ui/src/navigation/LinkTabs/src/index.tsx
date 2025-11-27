@@ -60,6 +60,7 @@ function LinkTabsContent(props: LinkTabsProps) {
   const router = useRouter()
   const pathname = usePathname() || ''
   const searchParams = useSearchParams()
+  const query = Object.fromEntries(searchParams.entries())
 
   const linkSelectOptions = props.links.map((c) => {
     return {
@@ -83,6 +84,7 @@ function LinkTabsContent(props: LinkTabsProps) {
         >
           <RouterLinkedSelect
             label='Link Tabs Select'
+            key={`${pathname}?${new URLSearchParams(query).toString()}`}
             options={linkSelectOptions}
             sx={props.selectSx || {}}
             controlledValue={
