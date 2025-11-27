@@ -56,7 +56,6 @@ const Fields = (props: RouterLinkedSelectProps) => {
 
   useEffect(() => {
     if (props.controlledValue) {
-      console.log('props.controlledValue',props.controlledValue);
       formContext.setValue(selectFieldName, props.controlledValue)
     }
   }, [props.controlledValue])

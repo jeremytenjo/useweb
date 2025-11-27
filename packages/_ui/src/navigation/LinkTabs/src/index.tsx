@@ -102,6 +102,9 @@ function LinkTabsContent(props: LinkTabsProps) {
             defaultValue={() => {
               if (pathname) {
                 const query = Object.fromEntries(searchParams.entries())
+                console.log('searchParams', searchParams)
+                console.log('query', query)
+
                 let selectValue =
                   String(
                     cleanLink({
