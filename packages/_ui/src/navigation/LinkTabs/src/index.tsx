@@ -117,6 +117,22 @@ function LinkTabsContent(props: LinkTabsProps) {
                     }),
                   ) || linkSelectOptions[0].value
 
+                console.log(
+                  'clealink return ',
+                  String(
+                    cleanLink({
+                      dynamicHref: {
+                        pathname,
+                        query,
+                      },
+                      label: pathname.replace(`/${props.urlBase}`, ''),
+                      urlBase: props.urlBase,
+                    }),
+                  ),
+                )
+
+                console.log('selectValue', selectValue)
+
                 linkSelectOptions.forEach((o) => {
                   if (o.isDefaultFn) {
                     const isDefault = o.isDefaultFn({ pathname })?.isDefault
