@@ -117,7 +117,6 @@
     "zustand": "4.2.0"
   },
   "devDependencies": {
-    "@biomejs/biome": "2.2.0",
     "@chromatic-com/storybook": "3.2.5",
     "@next/bundle-analyzer": "15.3.4",
     "@types/glob": "8.1.0",

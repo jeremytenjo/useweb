@@ -8,7 +8,6 @@
   "prettier.configPath": "devtools/prettier/prettierConfig.js",
   "superCodeGenerator.prettierConfigFilePath": "devtools/prettier/prettierConfig.js",
   "superCodeGenerator.schemaFilePath": "devtools/codeGenerator/superCodeGen.schema.ts",
-  "storyExplorer.storybookConfigDir": "./devtools/storybook",
   "search.exclude": {
     "packages/_ui/build": true,
     "packages/design/figma/figmaToCode/generatedComponents": true
