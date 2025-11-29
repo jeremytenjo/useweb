@@ -1,8 +1,8 @@
 import React from 'react'
-import MuiAvatar, { type AvatarProps as MuiAvatarProps } from '@mui/material/Avatar'
 import Image, { type ImageProps as NextImageProps } from 'next/image'
 import type { SkeletonProps } from '@useweb/ui/Skeleton'
 import Skeleton from '@useweb/ui/Skeleton'
+import MuiAvatar, { type AvatarProps as MuiAvatarProps } from '@mui/material/Avatar'
 
 export type AvatarProps = {
   src: string | undefined

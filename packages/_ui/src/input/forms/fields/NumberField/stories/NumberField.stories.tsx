@@ -1,8 +1,8 @@
 //https://storybook.js.org/docs/react/writing-docs/docs-page
 // https://github.com/storybookjs/storybook/tree/next/code/frameworks/nextjs?ref=storybook-blog
-import React from 'react'
-import Form from '@useweb/ui/Form'
+
 import Button from '@useweb/ui/Button'
+import Form from '@useweb/ui/Form'
 
 import NumberField, { type NumberFieldProps } from '../src'
 

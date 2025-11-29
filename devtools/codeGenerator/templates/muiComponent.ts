@@ -1,6 +1,6 @@
 import type {
-  SuperCodeGeneratorTemplateSchema,
   SuperCodeGeneratorFilesSchema,
+  SuperCodeGeneratorTemplateSchema,
 } from '@jeremytenjo/super-code-generator'
 
 import getPackagejson from '../utils/getPackageJsonCommon.js'
@@ -16,7 +16,7 @@ const files: SuperCodeGeneratorFilesSchema = [
     template: ({ name, helpers }) => {
       const namePascalCase = helpers.changeCase.pascalCase(name)
       const propsName = `${namePascalCase}Props`
-      return `import React from 'react'
+      return `
       import Mui${name}, { type ${propsName} as Mui${propsName} } from '@mui/material/${name}'
       
       export type ${propsName} = Mui${propsName} 

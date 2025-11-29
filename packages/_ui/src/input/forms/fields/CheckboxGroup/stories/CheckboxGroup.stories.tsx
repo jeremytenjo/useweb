@@ -1,10 +1,10 @@
 //https://storybook.js.org/docs/react/writing-docs/docs-page
-import React from 'react'
-import Form from '../../../Form/src'
+
+import { ResetForm } from '@useweb/ui/Form'
 import Button from '@mui/material/Button'
 
+import Form from '../../../Form/src'
 import CheckboxGroup, { type CheckboxGroupProps } from '../src/index'
-import { ResetForm } from '@useweb/ui/Form'
 
 type FormSchema = {
   categories: string[]

@@ -1,5 +1,3 @@
-import React from 'react'
-
 import B from '../../../../sb/variationBlock/index'
 import useFetch from '../src/index'
 

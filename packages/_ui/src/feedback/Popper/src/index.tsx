@@ -1,4 +1,3 @@
-import React from 'react'
 import MuiPopper, { type PopperProps as MuiPopperProps } from '@mui/material/Popper'
 
 export type PopperProps = MuiPopperProps

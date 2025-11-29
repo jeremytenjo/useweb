@@ -1,5 +1,4 @@
 //https://storybook.js.org/docs/react/writing-docs/docs-page
-import React from 'react'
 
 import { Typography, type TypographyProps } from './component'
 import * as Typo from './typography'

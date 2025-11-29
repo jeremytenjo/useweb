@@ -1,8 +1,8 @@
 //https://storybook.js.org/docs/react/writing-docs/docs-page
-import React from 'react'
+
+import Box from '@useweb/ui/Box'
 
 import { Link, type LinkProps } from './component'
-import Box from '@useweb/ui/Box'
 
 const defaultArgs: LinkProps = {
   href: '#',

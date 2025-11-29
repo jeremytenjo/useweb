@@ -1,8 +1,7 @@
-import React from 'react'
-import Button from '@useweb/ui/Button'
 import Box from '@useweb/ui/Box'
+import Button from '@useweb/ui/Button'
 
-import useSnackbar, { SnackbarProvider, Snackbar } from '../src'
+import useSnackbar, { Snackbar, SnackbarProvider } from '../src'
 
 export default {
   title: 'Feedback/Snackbar',

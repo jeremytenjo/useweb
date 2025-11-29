@@ -1,10 +1,9 @@
-import React from 'react'
+import type { SkeletonProps } from '@useweb/ui/Skeleton'
+import Skeleton from '@useweb/ui/Skeleton'
 import type { AlertColor as MuiAlertColor } from '@mui/material/Alert'
 import MuiAlert, { type AlertProps as MuiAlertProps } from '@mui/material/Alert'
 import type { AlertTitleProps } from '@mui/material/AlertTitle'
 import AlertTitle from '@mui/material/AlertTitle'
-import type { SkeletonProps } from '@useweb/ui/Skeleton'
-import Skeleton from '@useweb/ui/Skeleton'
 
 export type AlertProps = MuiAlertProps & {
   titleProps?: Partial<AlertTitleProps> & {

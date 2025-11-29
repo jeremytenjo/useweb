@@ -1,9 +1,9 @@
 //https://storybook.js.org/docs/react/writing-docs/docs-page
-import React from 'react'
+
 import AsyncTester from '@useweb/async-tester'
 import FileInput from '@useweb/ui/FileInput'
 
-import { uploadFile, type UploadFileProps, type UploadFileReturn } from '../index'
+import { type UploadFileProps, type UploadFileReturn, uploadFile } from '../index'
 
 const defaultArgs: UploadFileProps = {
   storageFolder: 'testFiles',

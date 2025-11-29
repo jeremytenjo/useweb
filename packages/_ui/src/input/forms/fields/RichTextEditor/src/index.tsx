@@ -1,21 +1,20 @@
-import React from 'react'
-import type { Descendant } from 'slate'
-import { createEditor, Transforms } from 'slate'
-import type { ReactEditor } from 'slate-react'
-import { Slate, withReact } from 'slate-react'
-import { withHistory } from 'slate-history'
 import type { BoxProps } from '@useweb/ui/Box'
 import Box from '@useweb/ui/Box'
 import type { CustomFieldProps } from '@useweb/ui/CustomField'
 import CustomField, { useCustomField } from '@useweb/ui/CustomField'
+import type { Descendant } from 'slate'
+import { createEditor, Transforms } from 'slate'
+import { withHistory } from 'slate-history'
+import type { ReactEditor } from 'slate-react'
+import { Slate, withReact } from 'slate-react'
 
-import RichTextEditorEditable from './RichTextEditorEditable/RichTextEditorEditable'
 import type { RichTextEditorImageUploadElementCustomPublicProps } from './RichTextEditorEditable/customElements/RichTextEditorImageUpload/RichTextEditorImageUpload'
 import {
   RichTextEditorImageUploadTriggerButton,
   withImages,
 } from './RichTextEditorEditable/customElements/RichTextEditorImageUpload/RichTextEditorImageUpload'
 import { RichTextEditorBoldTriggerButton } from './RichTextEditorEditable/customFormatting/RichTextEditorBold/RichTextEditorBold'
+import RichTextEditorEditable from './RichTextEditorEditable/RichTextEditorEditable'
 import RichTextEditorViewer from './RichTextEditorViewer/RichTextEditorViewer'
 
 export { RichTextEditorEditable, RichTextEditorViewer }

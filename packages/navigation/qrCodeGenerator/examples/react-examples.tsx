@@ -1,4 +1,3 @@
-import React from 'react'
 import QrCodeGenerator from '../src/QrCodeGenerator/QrCodeGenerator'
 
 // Basic usage example

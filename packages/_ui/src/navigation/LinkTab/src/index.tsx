@@ -1,11 +1,10 @@
-import React from 'react'
+import { usePathname } from 'next/navigation'
 import Box from '@useweb/ui/Box'
 import Link, { type LinkProps, replaceSlugsWithQueries } from '@useweb/ui/Link'
 import Skeleton from '@useweb/ui/Skeleton'
 import Text from '@useweb/ui/Text'
 import { useComponentUiTheme } from '@useweb/ui-theme'
 import { paramCase } from 'change-case'
-import { usePathname } from 'next/navigation'
 
 export type LinkTabProps<MetadataSchema = any> = {
   label: string

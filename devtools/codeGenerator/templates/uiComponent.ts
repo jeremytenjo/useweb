@@ -1,6 +1,6 @@
 import type {
-  SuperCodeGeneratorTemplateSchema,
   SuperCodeGeneratorFilesSchema,
+  SuperCodeGeneratorTemplateSchema,
 } from '@jeremytenjo/super-code-generator'
 
 import { componentStoryFiles } from './story.js'
@@ -14,7 +14,7 @@ const files: SuperCodeGeneratorFilesSchema = [
     template: ({ name, helpers }) => {
       const namePascalCase = helpers.changeCase.pascalCase(name)
 
-      return `import React from 'react'
+      return `
 import Box, { type BoxProps } from '@useweb/ui/Box'
 import { useComponentUiTheme } from '@useweb/ui-theme'
 

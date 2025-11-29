@@ -1,5 +1,3 @@
-import React from 'react'
-
 import Box from '../../_ui/src/dataDisplay/Box/src'
 import Text from '../../_ui/src/dataDisplay/Text/src'
 

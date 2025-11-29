@@ -1,8 +1,6 @@
-import React from 'react'
-
-import IconLoading from '../../../Icon/library/IconLoadingFeather'
 import IconCheckmark from '../../../Icon/library/IconCheckmarkFeather'
 import IconClose from '../../../Icon/library/IconCloseFilled'
+import IconLoading from '../../../Icon/library/IconLoadingFeather'
 
 export default function getTextAndIcon(props) {
   const data = map(props)[props.state]

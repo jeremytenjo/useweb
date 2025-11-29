@@ -1,8 +1,9 @@
-import React from 'react'
 import Box, { type BoxProps } from '@useweb/ui/Box'
 import Checkbox from '@useweb/ui/Checkbox'
-import CustomField, { type CustomFieldProps } from '@useweb/ui/CustomField'
-import { useCustomField } from '@useweb/ui/CustomField'
+import CustomField, {
+  type CustomFieldProps,
+  useCustomField,
+} from '@useweb/ui/CustomField'
 
 export type CheckboxGroupProps<FormSchema, DataSchema extends string[]> = {
   name: keyof FormSchema

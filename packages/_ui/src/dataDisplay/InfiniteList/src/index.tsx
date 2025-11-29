@@ -1,11 +1,9 @@
-import React from 'react'
+import InfiniteListBase, { type InfiniteListBaseProps } from '@useweb/ui/InfiniteListBase'
 import type {
   InfiniteListFetcherProps as UseInfiniteListFetcherProps,
   UseInfiniteListProps,
 } from '@useweb/use-infinite-list'
 import useInfiniteList from '@useweb/use-infinite-list'
-
-import InfiniteListBase, { type InfiniteListBaseProps } from '@useweb/ui/InfiniteListBase'
 
 export type InfiniteListFetcherProps<FetcherPayloadProps = any, CursorProps = any> = {
   totalSize: UseInfiniteListFetcherProps<FetcherPayloadProps, CursorProps>['totalSize']

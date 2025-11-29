@@ -1,7 +1,5 @@
-import React from 'react'
-
-import B from '../../../../sb/variationBlock/index'
 import Tabs from '../../../../navigation/tabs/styles/1'
+import B from '../../../../sb/variationBlock/index'
 import sticky from '../index'
 
 export default {

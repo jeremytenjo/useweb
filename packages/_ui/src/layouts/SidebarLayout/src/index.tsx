@@ -1,4 +1,3 @@
-import React from 'react'
 import type { BoxProps } from '@useweb/ui/Box'
 import Box from '@useweb/ui/Box'
 import Image from '@useweb/ui/Image'
@@ -49,8 +48,8 @@ export default function SidebarLayout(props: SidebarLayoutProps) {
                 props.reverseSidebarPosition ? '"content sidebar"' : '"sidebar content"',
               ]
             : props.reverseSidebarPosition
-              ? ['"sidebar" "content"', , '"content sidebar"']
-              : ['"sidebar" "content"', , '"sidebar content"']
+            ? ['"sidebar" "content"', , '"content sidebar"']
+            : ['"sidebar" "content"', , '"sidebar content"']
           : '"content"',
 
         ...(props.reverseSidebarPosition &&

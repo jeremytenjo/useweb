@@ -1,7 +1,6 @@
-import React from 'react'
-import { createSvgIcon } from '@mui/material'
-import Disclaimer from '@useweb/ui/Disclaimer'
 import type { DisclaimerProps } from '@useweb/ui/Disclaimer'
+import Disclaimer from '@useweb/ui/Disclaimer'
+import { createSvgIcon } from '@mui/material'
 
 export type InfoDisclaimerProps = {
   id: string

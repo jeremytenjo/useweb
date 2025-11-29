@@ -1,9 +1,7 @@
-import React from 'react'
-
 import Box from '../../../_ui/src/dataDisplay/Box/src'
 
-import TopBar from './TopBar'
 import Response from './Response'
+import TopBar from './TopBar'
 
 export default function Ui(data) {
   return (

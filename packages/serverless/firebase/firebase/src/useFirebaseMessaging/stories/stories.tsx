@@ -1,13 +1,12 @@
-import React from 'react'
+import type { Meta } from '@storybook/react'
 import { initializeApp } from 'firebase/app'
 import { getMessaging } from 'firebase/messaging'
-import type { Meta } from '@storybook/react'
 
+import { firebaseConfig } from '../../../firebase.config'
 import { FirebaseProvider } from '../../useFirebase/src'
 
-import ReceiveNotificationStory from './examples/ReceiveNotificationStory'
 import Docs from './docs.mdx'
-import { firebaseConfig } from '../../../firebase.config'
+import ReceiveNotificationStory from './examples/ReceiveNotificationStory'
 
 const firebaseApp = initializeApp(firebaseConfig)
 const messaging = getMessaging()

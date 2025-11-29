@@ -1,4 +1,3 @@
-import React from 'react'
 import MuiLinearProgress, {
   type LinearProgressProps as MuiLinearProgressProps,
 } from '@mui/material/LinearProgress'

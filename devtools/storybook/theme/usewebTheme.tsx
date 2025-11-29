@@ -1,8 +1,7 @@
-import React from 'react'
-import { ThemeProvider, createTheme } from '@useweb/ui-theme'
-import MuiCssBaseline from '@mui/material/CssBaseline'
 // https://nextjs.org/docs/basic-features/font-optimization
 import { Inter } from 'next/font/google'
+import { createTheme, ThemeProvider } from '@useweb/ui-theme'
+import MuiCssBaseline from '@mui/material/CssBaseline'
 
 export const interFont = Inter({ subsets: ['latin'] })
 

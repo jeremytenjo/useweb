@@ -1,5 +1,5 @@
 //https://storybook.js.org/docs/react/writing-docs/docs-page
-import React from 'react'
+
 import AsyncTester from '@useweb/async-tester'
 
 import task, { type TaskProps } from '../src/index'

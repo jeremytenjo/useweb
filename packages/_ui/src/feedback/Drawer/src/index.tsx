@@ -1,4 +1,3 @@
-import React from 'react'
 import MuiDrawer, { type DrawerProps as MuiDrawerProps } from '@mui/material/Drawer'
 
 export type DrawerProps = MuiDrawerProps

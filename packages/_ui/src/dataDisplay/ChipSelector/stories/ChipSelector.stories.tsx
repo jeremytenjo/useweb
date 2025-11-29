@@ -1,5 +1,5 @@
 //https://storybook.js.org/docs/react/writing-docs/docs-page
-import React from 'react'
+
 import Form from '@useweb/ui/Form'
 
 import { ChipSelector, type ChipSelectorProps } from './component'

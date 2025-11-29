@@ -1,7 +1,6 @@
-import React from 'react'
-import Dialog from '@useweb/ui/Dialog'
 import type { BoxProps } from '@useweb/ui/Box'
 import Box from '@useweb/ui/Box'
+import Dialog from '@useweb/ui/Dialog'
 import type { ImageProps } from '@useweb/ui/Image'
 import Image from '@useweb/ui/Image'
 import SvgIcon, { type SvgIconProps } from '@mui/material/SvgIcon'

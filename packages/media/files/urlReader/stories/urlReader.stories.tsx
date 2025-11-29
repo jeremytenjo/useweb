@@ -1,8 +1,7 @@
 //https://storybook.js.org/docs/react/writing-docs/docs-page
-import React from 'react'
 
+import { type UrlReaderProps, useUrlReader } from '../src'
 import ReactJson from '../src/ReactJson/ReactJson'
-import { useUrlReader, type UrlReaderProps } from '../src'
 
 const defaultArgs: UrlReaderProps = {
   url: 'https://assets.website-files.com/6230cce907f5a55f9a4b0e6f/6230cce907f5a50b984b1855_tiktok1.PNG',

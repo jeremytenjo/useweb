@@ -1,5 +1,4 @@
-import type { ReactElement, PropsWithChildren } from 'react'
-import React from 'react'
+import type { PropsWithChildren, ReactElement } from 'react'
 
 import type { SkeletonStyleProps } from './SkeletonStyleProps'
 import { SkeletonThemeContext } from './SkeletonThemeContext'

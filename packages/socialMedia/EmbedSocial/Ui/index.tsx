@@ -1,5 +1,3 @@
-import React from 'react'
-
 import EmbedTweet from '../../twitter/EmbedTweet'
 import EmbedYoutube from '../../youtube/EmbedYoutube'
 

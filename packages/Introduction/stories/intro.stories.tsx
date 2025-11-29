@@ -1,4 +1,3 @@
-import React from 'react'
 import type { Meta } from '@storybook/react'
 
 import Text from '../../_ui/src/dataDisplay/Text/src'

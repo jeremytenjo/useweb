@@ -1,7 +1,7 @@
 import React from 'react'
 import Box, { type BoxProps } from '@useweb/ui/Box'
-import Text from '@useweb/ui/Text'
 import Link from '@useweb/ui/Link'
+import Text from '@useweb/ui/Text'
 
 export type TextWithLinksProps = {
   content: (Partial<TextWithLinksTextSchema> & Partial<TextWithLinksLinkSchema>)[]

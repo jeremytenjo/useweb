@@ -1,9 +1,8 @@
-import React from 'react'
 import type { BoxProps } from '@useweb/ui/Box'
 import Box from '@useweb/ui/Box'
 import Text from '@useweb/ui/Text'
-import MuiRating, { type RatingProps as MuiRatingProps } from '@mui/material/Rating'
 import { useComponentUiTheme } from '@useweb/ui-theme'
+import MuiRating, { type RatingProps as MuiRatingProps } from '@mui/material/Rating'
 
 export type RatingProps = MuiRatingProps & {
   shortStyle?: boolean

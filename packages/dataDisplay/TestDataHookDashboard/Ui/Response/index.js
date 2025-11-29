@@ -1,7 +1,5 @@
-import React from 'react'
-
-import Code from '../../../Code'
 import Box from '../../../../_ui/src/dataDisplay/Box/src'
+import Code from '../../../Code'
 
 export default function Response({ fetch, validation }) {
   let fetchCode = ''

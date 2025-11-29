@@ -1,5 +1,3 @@
-import React from 'react'
-
 import filter from './functions/array.func'
 
 export default {

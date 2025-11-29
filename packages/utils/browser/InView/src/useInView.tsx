@@ -1,9 +1,8 @@
 /* eslint-disable @typescript-eslint/ban-ts-comment */
 import * as React from 'react'
 
+import type { IntersectionOptions, InViewHookResponse } from './index'
 import { observe } from './observe'
-
-import type { InViewHookResponse, IntersectionOptions } from './index'
 
 type State = {
   inView: boolean
@@ -20,7 +19,7 @@ type State = {
  *
  * @example
  * ```jsx
- * import React from 'react';
+ * ;
  * import { useInView } from 'react-intersection-observer';
  *
  * const Component = () => {

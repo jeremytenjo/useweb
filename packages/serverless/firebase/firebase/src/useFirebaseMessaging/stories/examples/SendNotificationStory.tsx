@@ -1,10 +1,9 @@
-import React from 'react'
-import { motion, AnimatePresence } from 'framer-motion'
 import Button from '@useweb/ui/Button'
+import { AnimatePresence, motion } from 'framer-motion'
 
-import useFirebaseFunction from '../../../useFirebaseFunction/src'
-import useToast from '../../../../../../../feedback/useToast'
 import ErrorMessage from '../../../../../../../_ui/src/dataDisplay/ErrorMessage/src'
+import useToast from '../../../../../../../feedback/useToast'
+import useFirebaseFunction from '../../../useFirebaseFunction/src'
 
 export default function SendNotificationStory({ fcmRegistrationToken }) {
   const toast = useToast()

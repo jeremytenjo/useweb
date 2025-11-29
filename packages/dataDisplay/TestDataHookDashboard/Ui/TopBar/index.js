@@ -1,8 +1,6 @@
-import React from 'react'
-
-import StatusBadge from '../../../StatusBadge'
-import RefreshButton from '../../../../input/RefreshButton'
 import Box from '../../../../_ui/src/dataDisplay/Box/src'
+import RefreshButton from '../../../../input/RefreshButton'
+import StatusBadge from '../../../StatusBadge'
 
 import * as styles from './styles'
 
@@ -11,22 +9,22 @@ export default function TopBar({ fetch, validation, props }) {
     !fetch.loading && !fetch.error && !fetch.result
       ? 'disabled'
       : fetch.loading
-        ? 'loading'
-        : fetch.error
-          ? 'error'
-          : fetch.result
-            ? 'success'
-            : 'loading'
+      ? 'loading'
+      : fetch.error
+      ? 'error'
+      : fetch.result
+      ? 'success'
+      : 'loading'
 
   const valiadtingstate = fetch.loading
     ? 'disabled'
     : validation.validating
-      ? 'loading'
-      : validation.error
-        ? 'error'
-        : validation.result
-          ? 'success'
-          : 'disabled'
+    ? 'loading'
+    : validation.error
+    ? 'error'
+    : validation.result
+    ? 'success'
+    : 'disabled'
 
   const handleRefresh = () => {
     fetch.exec(props.dataHookExecData)

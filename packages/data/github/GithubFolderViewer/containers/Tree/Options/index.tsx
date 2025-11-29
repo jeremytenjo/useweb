@@ -1,5 +1,3 @@
-import React from 'react'
-
 import Box from '../../../../../../_ui/src/dataDisplay/Box/src'
 import Button from '../../../../../../_ui/src/input/Button/src'
 // import IconGithub from '../../../../../../dataDisplay/Icon/library/IconGithub1'

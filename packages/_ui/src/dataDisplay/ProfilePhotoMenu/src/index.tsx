@@ -1,8 +1,8 @@
 import React from 'react'
-import Box, { type BoxProps } from '@useweb/ui/Box'
 import Avatar from '@useweb/ui/Avatar'
-import Menu, { type MenuProps } from '@useweb/ui/Menu'
+import Box, { type BoxProps } from '@useweb/ui/Box'
 import IconButton from '@useweb/ui/IconButton'
+import Menu, { type MenuProps } from '@useweb/ui/Menu'
 
 export type ProfilePhotoMenuProps = {
   photoUrl: string | null | undefined

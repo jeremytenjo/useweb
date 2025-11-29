@@ -1,7 +1,5 @@
-import React from 'react'
-
-import Icon from '../../dataDisplay/Icon/library/IconRefreshFilled'
 import Text from '../../_ui/src/dataDisplay/Text/src'
+import Icon from '../../dataDisplay/Icon/library/IconRefreshFilled'
 import useKeyPress from '../../feedback/useKeyPress/src'
 
 import Styles from './styles'

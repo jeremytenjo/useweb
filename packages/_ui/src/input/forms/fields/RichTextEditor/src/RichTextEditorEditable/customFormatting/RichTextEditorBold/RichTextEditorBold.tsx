@@ -1,14 +1,13 @@
-import React from 'react'
+import IconButton from '@useweb/ui/IconButton'
+import SvgIcon, { type SvgIconProps } from '@mui/material/SvgIcon'
 import type { BaseEditor } from 'slate'
 import { Editor } from 'slate'
 import { useSlate } from 'slate-react'
-import IconButton from '@useweb/ui/IconButton'
-import SvgIcon, { type SvgIconProps } from '@mui/material/SvgIcon'
 
-import type { RichTextCustomElementTypesSchema } from '../../RichTextEditorEditable'
 import richTextEditorAddMark, {
   richTextEditorRemoveMark,
 } from '../../../utils/richTextEditorAddMark/richTextEditorAddMark'
+import type { RichTextCustomElementTypesSchema } from '../../RichTextEditorEditable'
 
 export type RichTextEditorBoldProps = { text: any; attributes: any }
 

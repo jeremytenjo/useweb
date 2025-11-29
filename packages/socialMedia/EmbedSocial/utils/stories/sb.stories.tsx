@@ -1,5 +1,3 @@
-import React from 'react'
-
 import getSocialMediaNameFromUrl from '../getSocialMediaNameFromUrl'
 
 export default {

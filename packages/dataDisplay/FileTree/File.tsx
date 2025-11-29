@@ -1,4 +1,3 @@
-import React from 'react'
 import CloudDownloadIcon from '@material-ui/icons/CloudDownload'
 
 import Box from '../../_ui/src/dataDisplay/Box/src'

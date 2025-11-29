@@ -1,6 +1,4 @@
-import React from 'react'
-
-import { Wrapper, Title, Content } from './styles'
+import { Content, Title, Wrapper } from './styles'
 
 const VariationBlock = ({
   children,

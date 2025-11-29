@@ -1,4 +1,3 @@
-import React from 'react'
 import MuiTooltip, { type TooltipProps as MuiTooltipProps } from '@mui/material/Tooltip'
 
 export type TooltipProps = MuiTooltipProps

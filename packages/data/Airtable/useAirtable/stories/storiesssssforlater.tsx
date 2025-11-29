@@ -1,7 +1,5 @@
-import React from 'react'
-
-import useAirtable from '../index'
 import TestDataHookDashboard from '../../../../dataDisplay/TestDataHookDashboard/index'
+import useAirtable from '../index'
 
 const projectId = 'appNRsEx9kiYMQxrI'
 const tableId = 'Links'

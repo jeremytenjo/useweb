@@ -1,4 +1,3 @@
-import React from 'react'
 import ParticlesLib from 'react-tsparticles'
 
 import { defaultProps, propTypes } from './props'

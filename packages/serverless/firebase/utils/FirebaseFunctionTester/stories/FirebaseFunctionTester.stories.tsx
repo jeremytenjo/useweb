@@ -1,11 +1,12 @@
 //https://storybook.js.org/docs/react/writing-docs/docs-page
-import React from 'react'
+
+import { initializeApp } from 'firebase/app'
+import { getFunctions } from 'firebase/functions'
+
+import { firebaseConfig } from '../../../firebase/firebase.config'
+import { FirebaseProvider } from '../../../firebase/src/useFirebase/src'
 
 import { FirebaseFunctionTester, type FirebaseFunctionTesterProps } from './component'
-import { FirebaseProvider } from '../../../firebase/src/useFirebase/src'
-import { firebaseConfig } from '../../../firebase/firebase.config'
-import { getFunctions } from 'firebase/functions'
-import { initializeApp } from 'firebase/app'
 
 const firebaseApp = initializeApp(firebaseConfig)
 const functions = getFunctions()

@@ -1,7 +1,7 @@
 //https://storybook.js.org/docs/react/writing-docs/docs-page
-import React from 'react'
-import Button from '@useweb/ui/Button'
+
 import Box from '@useweb/ui/Box'
+import Button from '@useweb/ui/Button'
 import Text from '@useweb/ui/Text'
 
 import useInfiniteList, { useInfiniteListCache } from '../src/index'

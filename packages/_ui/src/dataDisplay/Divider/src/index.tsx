@@ -1,6 +1,5 @@
-import React from 'react'
-import MuiDivider, { type DividerProps as MuiDividerProps } from '@mui/material/Divider'
 import { useComponentUiTheme } from '@useweb/ui-theme'
+import MuiDivider, { type DividerProps as MuiDividerProps } from '@mui/material/Divider'
 
 export type DividerProps = MuiDividerProps
 

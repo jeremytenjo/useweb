@@ -1,4 +1,3 @@
-import React from 'react'
 import MuiAvatarGroup, {
   type AvatarGroupProps as MuiAvatarGroupProps,
 } from '@mui/material/AvatarGroup'

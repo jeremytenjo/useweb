@@ -1,12 +1,11 @@
-import React from 'react'
-import ExpandMoreIcon from '@material-ui/icons/ExpandMore'
 import ChevronRightIcon from '@material-ui/icons/ChevronRight'
+import ExpandMoreIcon from '@material-ui/icons/ExpandMore'
 
 import TreeView from '../TreeView'
 import TreeItem from '../TreeView/TreeItem'
 
-import Styles from './styles'
 import File from './File'
+import Styles from './styles'
 
 export default function FileTree({
   files,

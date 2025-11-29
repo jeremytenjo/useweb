@@ -1,6 +1,5 @@
-import React from 'react'
-import useFetch, { type RequestProps } from '@useweb/use-fetch'
 import FetchingUi, { type FetchingUiProps } from '@useweb/fetching-ui'
+import useFetch, { type RequestProps } from '@useweb/use-fetch'
 
 export type FetchTesterProps<ResultProps = any, ExecProps = any> = {
   url: string

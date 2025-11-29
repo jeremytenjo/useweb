@@ -1,8 +1,7 @@
 //https://storybook.js.org/docs/react/writing-docs/docs-page
 // https://github.com/storybookjs/storybook/tree/next/code/frameworks/nextjs?ref=storybook-blog
-import React from 'react'
 
-import TableRow, { TableRowSkeletons, type TableRowProps } from '../src/index'
+import TableRow, { type TableRowProps, TableRowSkeletons } from '../src/index'
 
 const defaultArgs: TableRowProps = {
   gridTemplateColumns: 'minmax(100px, 1fr) 100px 125px 150px 200px',

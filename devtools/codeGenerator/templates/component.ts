@@ -1,6 +1,6 @@
 import type {
-  SuperCodeGeneratorTemplateSchema,
   SuperCodeGeneratorFilesSchema,
+  SuperCodeGeneratorTemplateSchema,
 } from '@jeremytenjo/super-code-generator'
 
 const files: SuperCodeGeneratorFilesSchema = [
@@ -12,7 +12,7 @@ const files: SuperCodeGeneratorFilesSchema = [
       const namePascalCase = helpers.changeCase.pascalCase(name)
       const propsName = `${namePascalCase}Props`
       return `'use client'
-    import React from 'react'       
+           
     import Box from '@mui/material/Box'
 
     export type ${propsName} = { name: string }

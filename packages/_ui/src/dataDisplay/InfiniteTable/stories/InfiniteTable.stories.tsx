@@ -1,8 +1,8 @@
 //https://storybook.js.org/docs/react/writing-docs/docs-page
 // https://github.com/storybookjs/storybook/tree/next/code/frameworks/nextjs?ref=storybook-blog
-import React from 'react'
-import Text from '@useweb/ui/Text'
+
 import TableRow from '@useweb/ui/TableRow'
+import Text from '@useweb/ui/Text'
 
 import InfiniteTable, { type InfiniteTableProps } from '../src'
 

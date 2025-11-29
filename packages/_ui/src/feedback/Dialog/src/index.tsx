@@ -1,10 +1,10 @@
 import React from 'react'
-import MuiDialog, { type DialogProps as MuiDialogProps } from '@mui/material/Dialog'
+import Box from '@useweb/ui/Box'
 import IconButton from '@useweb/ui/IconButton'
-import { createSvgIcon } from '@mui/material'
 import type { SectionHeaderProps } from '@useweb/ui/SectionHeader'
 import SectionHeader from '@useweb/ui/SectionHeader'
-import Box from '@useweb/ui/Box'
+import { createSvgIcon } from '@mui/material'
+import MuiDialog, { type DialogProps as MuiDialogProps } from '@mui/material/Dialog'
 
 export type DialogProps = {
   open: MuiDialogProps['open']
@@ -155,13 +155,13 @@ const DialogCTAs = ({
         display: forceTwoColumCtasOnMobile
           ? 'flex'
           : ctasPrefix
-            ? ['grid', 'flex']
-            : 'flex',
+          ? ['grid', 'flex']
+          : 'flex',
         justifyContent: forceTwoColumCtasOnMobile
           ? 'space-between'
           : ctasPrefix
-            ? ['center', 'space-between']
-            : 'space-between',
+          ? ['center', 'space-between']
+          : 'space-between',
         p: '12px 15px',
         backgroundColor: '#F9FAFB',
         alignItems: 'center',

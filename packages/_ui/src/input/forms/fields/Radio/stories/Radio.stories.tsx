@@ -1,5 +1,4 @@
 //https://storybook.js.org/docs/react/writing-docs/docs-page
-import React from 'react'
 
 import Form from '../../../Form/src'
 import Radio, { type RadioProps } from '../src/index'

@@ -6,7 +6,7 @@ const getStoryTemplate = ({ name, type = 'component', helpers, folderPath }) => 
   storyPrefix = storyPrefix.substring(1)
 
   return `//https://storybook.js.org/docs/react/writing-docs/docs-page
-import React from 'react'
+
 ${isFunction ? `import AsyncTester from '@useweb/async-tester'` : ''}
 
 import ${name}, { type ${propsName} } from '../src/index'

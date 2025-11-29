@@ -1,9 +1,8 @@
-import React from 'react'
 import SyntaxHighlighter from 'react-syntax-highlighter'
 import { atomOneLight } from 'react-syntax-highlighter/dist/esm/styles/hljs'
 
-import CopyButton from '../../_ui/src/input/CopyButton/src'
 import Box from '../../_ui/src/dataDisplay/Box/src'
+import CopyButton from '../../_ui/src/input/CopyButton/src'
 
 import * as styles from './styles'
 

@@ -1,12 +1,11 @@
-import React from 'react'
+import { usePathname, useRouter, useSearchParams } from 'next/navigation'
 import Box, { type BoxProps } from '@useweb/ui/Box'
-import { useComponentUiTheme } from '@useweb/ui-theme'
-import List from '@useweb/ui/List'
-import Text from '@useweb/ui/Text'
-import { useRouter, usePathname, useSearchParams } from 'next/navigation'
-import useMediaQuery from '@useweb/ui/useMediaQuery'
-import RouterLinkedSelect from '@useweb/ui/RouterLinkedSelect'
 import LinkTab, { cleanLink, type LinkTabProps } from '@useweb/ui/LinkTab'
+import List from '@useweb/ui/List'
+import RouterLinkedSelect from '@useweb/ui/RouterLinkedSelect'
+import Text from '@useweb/ui/Text'
+import useMediaQuery from '@useweb/ui/useMediaQuery'
+import { useComponentUiTheme } from '@useweb/ui-theme'
 
 export type LinkTabsProps<LinksMetadata = any> = {
   links: LinkTabProps<LinksMetadata>[]

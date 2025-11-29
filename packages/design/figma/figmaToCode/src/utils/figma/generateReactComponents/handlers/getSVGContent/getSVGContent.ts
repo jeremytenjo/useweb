@@ -1,8 +1,8 @@
 import fetch from 'node-fetch'
 
+import type FigmaNodeProps from '../../../../../data/FigmaNodeProps.js'
 import type { GlobalDataProps } from '../../../../../generateCodeFromFigma/generateCodeFromFigma.js'
 import convertSVGToReactSVG from '../../../../convertSVGToReactSVG.js'
-import type FigmaNodeProps from '../../../../../data/FigmaNodeProps.js'
 import figmaApiFetchApi from '../../../figmaApi/figmaApiFetchApi/figmaApiFetchApi.js'
 
 export type GetSvgContentProps = {
@@ -28,7 +28,7 @@ export default async function getSVGContent(props: GetSvgContentProps) {
       svgString: imageContent,
     })
 
-    const svgContent = `import React from 'react'
+    const svgContent = `
   import { createSvgIcon } from '@mui/material'
   
   export default createSvgIcon(
@@ -39,7 +39,7 @@ export default async function getSVGContent(props: GetSvgContentProps) {
 
     return { svgContent }
   } catch (error) {
-    const svgContent = `import React from 'react'
+    const svgContent = `
     import { createSvgIcon } from '@mui/material'
     
     export default createSvgIcon(

@@ -1,4 +1,3 @@
-import React from 'react'
 import Image from '@useweb/ui/Image'
 import Link, { type LinkProps } from '@useweb/ui/Link'
 

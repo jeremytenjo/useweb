@@ -1,8 +1,7 @@
-import React from 'react'
-import Box, { type BoxProps } from '@mui/material/Box'
 import Backdrop, { type BackdropProps } from '@mui/material/Backdrop'
-import MuiModal from '@mui/material/Modal'
+import Box, { type BoxProps } from '@mui/material/Box'
 import Fade from '@mui/material/Fade'
+import MuiModal from '@mui/material/Modal'
 
 export type ModalProps = {
   open: boolean | undefined

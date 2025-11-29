@@ -1,24 +1,23 @@
-import React from 'react'
-import type { RenderElementProps } from 'slate-react'
-import { ReactEditor, useFocused, useSelected, useSlateStatic } from 'slate-react'
+import FileInput from '@useweb/ui/FileInput'
+import { ignoreFormValueName } from '@useweb/ui/Form'
+import FullscreenImage from '@useweb/ui/FullscreenImage'
+import IconButton from '@useweb/ui/IconButton'
+import Image from '@useweb/ui/Image'
+import useData from '@useweb/use-data'
+import SvgIcon, { type SvgIconProps } from '@mui/material/SvgIcon'
+import isUrl from 'is-url'
 import type { BaseEditor } from 'slate'
 import { Transforms } from 'slate'
-import isUrl from 'is-url'
-import SvgIcon, { type SvgIconProps } from '@mui/material/SvgIcon'
-import FileInput from '@useweb/ui/FileInput'
-import Image from '@useweb/ui/Image'
-import IconButton from '@useweb/ui/IconButton'
-import useData from '@useweb/use-data'
-import FullscreenImage from '@useweb/ui/FullscreenImage'
-import { ignoreFormValueName } from '@useweb/ui/Form'
+import type { RenderElementProps } from 'slate-react'
+import { ReactEditor, useFocused, useSelected, useSlateStatic } from 'slate-react'
 
 import richTextEditorInsertNode from '../../../utils/richTextEditorInsertNode/richTextEditorInsertNode'
 
 import { imageExtensions } from './utils/imageExtensions'
 import {
-  richTextEditorImageUploadStore,
   getRichTextEditorImageUploadStoreFileByBlobUrl,
   getRichTextEditorImageUploadStoreFileByUrl,
+  richTextEditorImageUploadStore,
 } from './utils/richTextEditorImageUploadStore/richTextEditorImageUploadStore'
 
 type OnImageAddedDataSchema = {

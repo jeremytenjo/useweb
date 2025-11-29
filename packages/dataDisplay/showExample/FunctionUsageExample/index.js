@@ -1,7 +1,5 @@
-import React from 'react'
-
-import Code from '../../Code'
 import Button from '../../../input/Button/src'
+import Code from '../../Code'
 
 /**
  * @example 

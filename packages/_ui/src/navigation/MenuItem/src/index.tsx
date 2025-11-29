@@ -1,4 +1,3 @@
-import React from 'react'
 import MuiMenuItem, {
   type MenuItemProps as MuiMenuItemProps,
 } from '@mui/material/MenuItem'

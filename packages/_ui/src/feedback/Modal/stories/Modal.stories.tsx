@@ -1,5 +1,5 @@
 //https://storybook.js.org/docs/react/writing-docs/docs-page
-import React, { useState } from 'react'
+import { useState } from 'react'
 
 import { Modal, type ModalProps } from './component'
 

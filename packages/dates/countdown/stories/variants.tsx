@@ -1,6 +1,5 @@
-import React from 'react'
-
 import B from '../../../sb/variationBlock/index'
+
 import Countdown from '..'
 
 function addSeconds(days) {

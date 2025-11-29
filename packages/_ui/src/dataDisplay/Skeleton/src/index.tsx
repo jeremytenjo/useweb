@@ -1,6 +1,5 @@
-import React from 'react'
-import Box, { type BoxProps } from '@mui/material/Box'
 import { useComponentUiTheme } from '@useweb/ui-theme'
+import Box, { type BoxProps } from '@mui/material/Box'
 
 import {
   Skeleton as SkeletonRaw,

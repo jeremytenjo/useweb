@@ -1,4 +1,3 @@
-import React from 'react'
 import JSONToTSLib from 'json-to-ts'
 import { CopyBlock, dracula } from 'react-code-blocks'
 

@@ -1,16 +1,15 @@
-import React from 'react'
 import Box, { type BoxProps } from '@useweb/ui/Box'
+import Button from '@useweb/ui/Button'
+import type { EmptyMessageProps } from '@useweb/ui/EmptyMessage'
+import EmptyMessage from '@useweb/ui/EmptyMessage'
+import ErrorMessage from '@useweb/ui/ErrorMessage'
+import TableRow, { type TableRowProps, TableRowSkeletons } from '@useweb/ui/TableRow'
+import { useComponentUiTheme } from '@useweb/ui-theme'
 import type {
   InfiniteListFetcherProps,
   UseInfiniteListProps,
 } from '@useweb/use-infinite-list'
 import useInfiniteList from '@useweb/use-infinite-list'
-import TableRow, { TableRowSkeletons, type TableRowProps } from '@useweb/ui/TableRow'
-import ErrorMessage from '@useweb/ui/ErrorMessage'
-import type { EmptyMessageProps } from '@useweb/ui/EmptyMessage'
-import EmptyMessage from '@useweb/ui/EmptyMessage'
-import Button from '@useweb/ui/Button'
-import { useComponentUiTheme } from '@useweb/ui-theme'
 
 export type InfiniteTableFetcherProps<
   FetcherPayloadProps = any,

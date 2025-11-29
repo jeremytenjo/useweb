@@ -1,10 +1,9 @@
-import React from 'react'
-import type { BoxProps } from '@mui/material/Box'
-import { useComponentUiTheme } from '@useweb/ui-theme'
 import Popper from '@useweb/ui/Popper'
+import { useComponentUiTheme } from '@useweb/ui-theme'
 import MuiAutocomplete, {
   type AutocompleteProps as MuiAutocompleteProps,
 } from '@mui/material/Autocomplete'
+import type { BoxProps } from '@mui/material/Box'
 import TextField, { type TextFieldProps } from '@mui/material/TextField'
 
 export type AutocompleteProps<

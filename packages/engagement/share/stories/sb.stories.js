@@ -1,5 +1,3 @@
-import React from 'react'
-
 import ShareExample from './example'
 
 export default {

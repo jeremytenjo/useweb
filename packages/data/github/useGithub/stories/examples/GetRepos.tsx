@@ -1,7 +1,5 @@
-import React from 'react'
-
-import useGithub from '../..'
 import TestDataHookDashboard from '../../../../../dataDisplay/TestDataHookDashboard'
+import useGithub from '../..'
 
 export default function GetRepos() {
   const github = useGithub()

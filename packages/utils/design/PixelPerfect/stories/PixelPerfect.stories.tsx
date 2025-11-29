@@ -1,9 +1,8 @@
 //https://storybook.js.org/docs/react/writing-docs/docs-page
-import React from 'react'
 
 import { PixelPerfect, type PixelPerfectProps } from './component'
-import designImage from './Home-Page-Mobile.png'
 import designImageDesktop from './Home-Page-Desktop.png'
+import designImage from './Home-Page-Mobile.png'
 
 const defaultArgs: PixelPerfectProps = {
   assets: [

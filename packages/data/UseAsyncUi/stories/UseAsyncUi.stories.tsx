@@ -1,6 +1,5 @@
 //https://storybook.js.org/docs/react/writing-docs/docs-page
 import useAsync from '@useweb/use-async'
-import React from 'react'
 
 import sleep from '../../../utils/misc/sleep/sleep'
 import UseAsyncUi from '../src/index'

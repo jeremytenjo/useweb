@@ -1,4 +1,3 @@
-import React from 'react'
 import type { BoxProps } from '@useweb/ui/Box'
 import Box from '@useweb/ui/Box'
 import Skeleton from '@useweb/ui/Skeleton'

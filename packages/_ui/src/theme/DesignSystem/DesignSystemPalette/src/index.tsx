@@ -1,8 +1,7 @@
-import React from 'react'
-import Box from '@mui/material/Box'
-import objectToArray from '@useweb/object-to-array'
 import flattenObject from '@useweb/flatten-object'
+import objectToArray from '@useweb/object-to-array'
 import type { BoxProps } from '@useweb/ui/Box'
+import Box from '@mui/material/Box'
 
 import Swatch from './Swatch/Swatch'
 import * as styles from './styles'

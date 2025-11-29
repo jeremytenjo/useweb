@@ -1,7 +1,5 @@
-import React from 'react'
-
-import sortArray from '../index'
 import B from '../../../../../sb/variationBlock'
+import sortArray from '../index'
 
 import mockData from './mockData'
 

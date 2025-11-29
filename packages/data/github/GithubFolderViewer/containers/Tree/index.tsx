@@ -1,8 +1,6 @@
-import React from 'react'
-
 import FileTree from '../../../../../dataDisplay/FileTree'
-import useGithubFolderViewerProps from '../../DataProvider/useGithubFolderViewerProps'
 import useGithubFolderViewerData from '../../DataProvider/useGithubFolderViewerData'
+import useGithubFolderViewerProps from '../../DataProvider/useGithubFolderViewerProps'
 
 import Options from './Options'
 import Styles from './styles'

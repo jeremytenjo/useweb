@@ -1,12 +1,11 @@
-import React from 'react'
-import type { AlertColor } from '@mui/material/Alert'
-import { createSvgIcon } from '@mui/material'
-import Text from '@useweb/ui/Text'
 import Box from '@useweb/ui/Box'
 import IconButton from '@useweb/ui/IconButton'
-import { Toaster, toast } from 'sonner'
+import Text from '@useweb/ui/Text'
 import { useComponentUiTheme } from '@useweb/ui-theme'
+import { createSvgIcon } from '@mui/material'
+import type { AlertColor } from '@mui/material/Alert'
 import SvgIcon from '@mui/material/SvgIcon'
+import { Toaster, toast } from 'sonner'
 
 type Return = {
   show: (props: ShowProps) => any

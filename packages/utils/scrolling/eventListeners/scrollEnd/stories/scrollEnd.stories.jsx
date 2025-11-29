@@ -1,7 +1,5 @@
-import React from 'react'
-
-import B from '../../../../../sb/variationBlock/index'
 import List from '../../../../../dataDisplay/List'
+import B from '../../../../../sb/variationBlock/index'
 
 export default {
   name: 'DOM/EventListeners/Scroll',

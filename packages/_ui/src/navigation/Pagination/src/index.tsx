@@ -1,4 +1,3 @@
-import React from 'react'
 import MuiPagination, {
   type PaginationProps as MuiPaginationProps,
 } from '@mui/material/Pagination'

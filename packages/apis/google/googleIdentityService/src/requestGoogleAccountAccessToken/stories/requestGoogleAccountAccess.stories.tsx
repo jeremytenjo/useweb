@@ -1,12 +1,12 @@
 //https://storybook.js.org/docs/react/writing-docs/docs-page
-import React from 'react'
+
 import AsyncTester from '@useweb/async-tester'
 
 import requestGoogleAccountAccessToken, {
-  revokeGoogleAccountAccess,
   getHasGrantedAllScopes,
   type RequestGoogleAccountAccessTokenProps,
   type RequestGoogleAccountAccessTokenReturn,
+  revokeGoogleAccountAccess,
 } from '../src/index'
 
 const scopes = [

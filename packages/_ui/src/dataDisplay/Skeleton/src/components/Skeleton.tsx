@@ -1,9 +1,8 @@
 /* eslint-disable react/no-array-index-key */
 import type { CSSProperties, PropsWithChildren, ReactElement } from 'react'
-import React from 'react'
 
-import { SkeletonThemeContext } from './SkeletonThemeContext'
 import type { SkeletonStyleProps } from './SkeletonStyleProps'
+import { SkeletonThemeContext } from './SkeletonThemeContext'
 
 const defaultEnableAnimation = true
 

@@ -1,8 +1,7 @@
-import React from 'react'
-import useData from '@useweb/use-data'
+import { downloadFile } from '@useweb/firebase/useFirebaseStorage'
 import type { LinkProps } from '@useweb/ui/Link'
 import Link from '@useweb/ui/Link'
-import { downloadFile } from '@useweb/firebase/useFirebaseStorage'
+import useData from '@useweb/use-data'
 
 export type FirebaseStorageFileLinkProps = {
   path: string

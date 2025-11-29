@@ -1,5 +1,4 @@
 //https://storybook.js.org/docs/react/writing-docs/docs-page
-import React from 'react'
 
 import sleep from '../../../../../utils/misc/sleep/sleep'
 

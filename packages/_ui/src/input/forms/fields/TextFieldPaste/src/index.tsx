@@ -1,9 +1,8 @@
-import React from 'react'
 import Box from '@mui/material/Box'
 import { useFormContext } from 'react-hook-form'
 
-import TextField from '../../TextField/src'
 import PasteButton from '../../../../PasteButton/src'
+import TextField from '../../TextField/src'
 
 export type TextFieldPasteProps = {
   onPaste?: (clipboardData: { clipboardData: any }) => any

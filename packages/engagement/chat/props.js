@@ -1,14 +1,13 @@
-import React from 'react'
 import {
-  func,
   array,
   arrayOf,
-  object,
-  shape,
   bool,
-  string,
+  func,
   number,
+  object,
   oneOfType,
+  shape,
+  string,
 } from 'prop-types'
 
 import Input from '../../input/Form/TextField/styles/1'

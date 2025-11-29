@@ -1,5 +1,5 @@
 //https://storybook.js.org/docs/react/writing-docs/docs-page
-import React from 'react'
+
 import Avatar from '@useweb/ui/Avatar'
 
 import AvatarGroup, { type AvatarGroupProps } from '../src/index'

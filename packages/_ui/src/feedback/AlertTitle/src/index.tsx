@@ -1,4 +1,3 @@
-import React from 'react'
 import MuiAlertTitle, {
   type AlertTitleProps as MuiAlertTitleProps,
 } from '@mui/material/AlertTitle'

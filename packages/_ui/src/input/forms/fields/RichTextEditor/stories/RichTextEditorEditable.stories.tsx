@@ -1,18 +1,18 @@
-import React from 'react'
+import Box from '@useweb/ui/Box'
+import Form from '@useweb/ui/Form'
 import type { Descendant } from 'slate'
 import { createEditor, Transforms } from 'slate'
-import { Slate, withReact } from 'slate-react'
 import { withHistory } from 'slate-history'
-import RichTextEditorEditable, {
-  type RichTextEditorEditableProps,
-} from '../src/RichTextEditorEditable/RichTextEditorEditable'
+import { Slate, withReact } from 'slate-react'
+
 import {
   RichTextEditorImageUploadTriggerButton,
   withImages,
 } from '../src/RichTextEditorEditable/customElements/RichTextEditorImageUpload/RichTextEditorImageUpload'
 import { RichTextEditorBoldTriggerButton } from '../src/RichTextEditorEditable/customFormatting/RichTextEditorBold/RichTextEditorBold'
-import Box from '@useweb/ui/Box'
-import Form from '@useweb/ui/Form'
+import RichTextEditorEditable, {
+  type RichTextEditorEditableProps,
+} from '../src/RichTextEditorEditable/RichTextEditorEditable'
 
 const defaultArgs: RichTextEditorEditableProps<any> = {
   placeholder: 'Write your content here...',

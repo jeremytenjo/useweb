@@ -1,6 +1,5 @@
 //https://storybook.js.org/docs/react/writing-docs/docs-page
 // https://github.com/storybookjs/storybook/tree/next/code/frameworks/nextjs?ref=storybook-blog
-import React from 'react'
 
 import SectionHeader, { type SectionHeaderProps } from '../src'
 

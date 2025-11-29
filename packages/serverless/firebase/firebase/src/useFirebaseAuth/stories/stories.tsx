@@ -1,5 +1,3 @@
-import React from 'react'
-
 import { useUsers } from '../src'
 
 export default {

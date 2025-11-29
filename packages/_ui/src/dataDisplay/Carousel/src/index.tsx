@@ -1,10 +1,10 @@
 import React from 'react'
 import type { BoxProps } from '@useweb/ui/Box'
 import Box from '@useweb/ui/Box'
-import useEmblaCarousel from 'embla-carousel-react'
+import { useComponentUiTheme } from '@useweb/ui-theme'
 import SvgIcon from '@mui/material/SvgIcon'
 import type { EmblaCarouselType, EmblaOptionsType, EmblaPluginType } from 'embla-carousel'
-import { useComponentUiTheme } from '@useweb/ui-theme'
+import useEmblaCarousel from 'embla-carousel-react'
 
 export type CarouselProps = {
   id: string
@@ -46,8 +46,8 @@ export default function Carousel(defaultProps: CarouselProps) {
     props.slideVariant === 'centered'
       ? 'auto'
       : props.slideVariant === 'fullWidth'
-        ? '100%'
-        : 'auto'
+      ? '100%'
+      : 'auto'
 
   const [emblaRef, emblaApi] = useEmblaCarousel(
     {

@@ -1,4 +1,3 @@
-import React from 'react'
 import ReactJsonView from 'react-json-view'
 
 /**

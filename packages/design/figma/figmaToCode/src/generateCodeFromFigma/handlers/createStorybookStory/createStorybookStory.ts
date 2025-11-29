@@ -1,9 +1,9 @@
+import type FigmaNodeProps from '../../../data/FigmaNodeProps.js'
 import figmaApiFetchApi from '../../../utils/figma/figmaApi/figmaApiFetchApi/figmaApiFetchApi.js'
+import getIsComponentVariant from '../../../utils/figma/generateReactComponents/utils/componentVariants/getIsComponentVariant/getIsComponentVariant.js'
+import genComponentName from '../../../utils/figma/generateReactComponents/utils/genComponentName/genComponentName.js'
 import createFile from '../../../utils/fileSystem/createFile.js'
 import type { GlobalDataProps } from '../../generateCodeFromFigma.js'
-import type FigmaNodeProps from '../../../data/FigmaNodeProps.js'
-import genComponentName from '../../../utils/figma/generateReactComponents/utils/genComponentName/genComponentName.js'
-import getIsComponentVariant from '../../../utils/figma/generateReactComponents/utils/componentVariants/getIsComponentVariant/getIsComponentVariant.js'
 
 export type CreateStorybookStoryProps = {
   globalData: GlobalDataProps
@@ -27,7 +27,7 @@ export default async function createStorybookStory(props: CreateStorybookStoryPr
   const [imageUrl] = Object.values(images.images)
   const storyFilePath = `${props.componentOutputDir}/${childNameUpper}/stories/${childNameUpper}.stories.tsx`
   const storyFileContent = `//https://storybook.js.org/docs/react/writing-docs/docs-page
-    import React from 'react'
+    
     import PixelPerfect from '@useweb/pixel-perfect'
     
     import ${childNameUpper}Component from '../${childNameUpper}'

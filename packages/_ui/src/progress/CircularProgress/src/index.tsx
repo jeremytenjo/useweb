@@ -1,4 +1,3 @@
-import React from 'react'
 import MuiCircularProgress, {
   type CircularProgressProps as MuiCircularProgressProps,
 } from '@mui/material/CircularProgress'

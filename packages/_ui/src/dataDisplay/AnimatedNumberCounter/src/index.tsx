@@ -1,8 +1,7 @@
-import React from 'react'
-import Text from '@useweb/ui/Text'
-import { inView } from 'motion'
 import animateNumberCounter from '@useweb/animate-number-counter'
 import formatToUnits from '@useweb/format-to-units'
+import Text from '@useweb/ui/Text'
+import { inView } from 'motion'
 
 export type AnimatedNumberCounterProps = {
   number: number | undefined

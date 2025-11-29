@@ -1,8 +1,6 @@
-import React from 'react'
-
+import { B } from '../../../sb/ui'
 import IconBellFeather from '../library/IconBellFeather/index'
 import IconCameraFeatherStroke from '../library/IconCameraFeather/index'
-import { B } from '../../../sb/ui'
 
 export default {
   title: 'Data Display/Icon',

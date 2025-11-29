@@ -1,7 +1,5 @@
-import React from 'react'
-
-import useFirebaseFunction from '../../../../serverless/firebase/firebase/src/useFirebaseFunction/src'
 import TestDataHookDashboard from '../../../../dataDisplay/TestDataHookDashboard'
+import useFirebaseFunction from '../../../../serverless/firebase/firebase/src/useFirebaseFunction/src'
 
 export function AddEntryFromUrl() {
   const url =

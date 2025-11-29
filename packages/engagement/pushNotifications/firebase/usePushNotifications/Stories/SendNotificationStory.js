@@ -1,9 +1,8 @@
-import React from 'react'
-import { motion, AnimatePresence } from 'framer-motion'
+import { AnimatePresence, motion } from 'framer-motion'
 
-import useFirebaseFunction from '../../../../../utils/cloud/functions/firebase/useFirebaseFunction'
-import Button from '../../../../../input/Button/src'
 import useToast from '../../../../../feedback/useToast'
+import Button from '../../../../../input/Button/src'
+import useFirebaseFunction from '../../../../../utils/cloud/functions/firebase/useFirebaseFunction'
 import useOnTrue from '../../../../../utils/hooks/useOnTrue'
 
 export default function SendNotificationStory({ fcmRegistrationToken }) {

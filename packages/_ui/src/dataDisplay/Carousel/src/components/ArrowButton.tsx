@@ -1,4 +1,3 @@
-import React from 'react'
 import Box from '@mui/material/Box'
 
 export default function ArrowButton({ type, hidden = false, CustomBtn, onClick }) {

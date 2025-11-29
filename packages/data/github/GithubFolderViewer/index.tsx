@@ -1,9 +1,7 @@
-import React from 'react'
-
-import Styles from './styles'
-import DataProvider from './DataProvider'
-import Tree from './containers/Tree'
 import FilePreview from './containers/FilePreview'
+import Tree from './containers/Tree'
+import DataProvider from './DataProvider'
+import Styles from './styles'
 
 /**
  * @param {{

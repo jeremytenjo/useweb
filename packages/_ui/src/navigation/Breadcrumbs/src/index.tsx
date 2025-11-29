@@ -1,10 +1,9 @@
-import React from 'react'
 import Box, { type BoxProps } from '@useweb/ui/Box'
-import Text from '@useweb/ui/Text'
 import Link from '@useweb/ui/Link'
 import Skeleton, { type SkeletonProps } from '@useweb/ui/Skeleton'
-import SvgIcon, { type SvgIconProps } from '@mui/material/SvgIcon'
+import Text from '@useweb/ui/Text'
 import { useComponentUiTheme } from '@useweb/ui-theme'
+import SvgIcon, { type SvgIconProps } from '@mui/material/SvgIcon'
 
 export type BreadcrumbsProps = {
   links: {

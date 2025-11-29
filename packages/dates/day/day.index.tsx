@@ -1,7 +1,5 @@
-import React from 'react'
-
 import { defaultProps, propTypes } from './day.props'
-import { Wrapper, DayCon, StatusCon } from './day.styles'
+import { DayCon, StatusCon, Wrapper } from './day.styles'
 
 const CircleIcon = ({ circleWidthHeight, cicleCCyx, circleRadius, color }) => {
   return (
