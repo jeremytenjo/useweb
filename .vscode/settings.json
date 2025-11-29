@@ -11,5 +11,9 @@
   "search.exclude": {
     "packages/_ui/build": true,
     "packages/design/figma/figmaToCode/generatedComponents": true
+  },
+  "editor.codeActionsOnSave": {
+    "source.organizeImports.biome": "explicit",
+    "source.fixAll.biome": "explicit"
   }
 }
