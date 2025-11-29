@@ -21,7 +21,7 @@ export type FetchingUiProps<ResultProps = any, ExecProps = any> = {
   triggerComponent?: (props: { exec: (props: ExecProps) => any }) => any
   func?: any
   enableExecuteConfirmation?: {
-    message: string
+    message: any
   }
 }
 
@@ -78,7 +78,7 @@ export default function FetchingUi<ResultProps = any, ExecProps = any>(
               },
             }}
             dialogProps={{
-              children: 'Are you sure you want to execute this action?',
+              children: props.enableExecuteConfirmation.message,
             }}
           />
         </Box>
