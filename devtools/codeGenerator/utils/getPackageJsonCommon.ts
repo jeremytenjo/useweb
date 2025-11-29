@@ -1,4 +1,4 @@
-import packageJson from '../../../package.json' assert { type: 'json' }
+import packageJson from '../../../package.json' with { type: 'json' }
 import compilerPackageJson from '../../../packages/devtools/compiler/package.json'
 
 export default function getPackageJsonCommon({

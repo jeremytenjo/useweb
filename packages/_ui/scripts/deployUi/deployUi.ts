@@ -1,10 +1,10 @@
 import { modifyJsonFile } from 'modify-json-file'
 
-import shell from '../../../node/shell/shell.js'
-import deployUiTheme from '../../../_uiTheme/scripts/deployUiTheme/deployUiTheme.js'
-import sleep from '../../../utils/misc/sleep/sleep.js'
 import log from '../../../../devtools/utils/log.js'
-import pkgJson from '../../package.json' assert { type: 'json' }
+import deployUiTheme from '../../../_uiTheme/scripts/deployUiTheme/deployUiTheme.js'
+import shell from '../../../node/shell/shell.js'
+import sleep from '../../../utils/misc/sleep/sleep.js'
+import pkgJson from '../../package.json' with { type: 'json' }
 
 export default async function deployUi() {
   const { newPackageVersion } = await deployUiTheme({ bumpMinorVersion: true })
