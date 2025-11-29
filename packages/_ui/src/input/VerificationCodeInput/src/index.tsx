@@ -1,7 +1,6 @@
-import React from 'react'
 import Box, { type BoxProps } from '@useweb/ui/Box'
-import ReactCodeInput from 'react-verification-code-input'
 import { useComponentUiTheme } from '@useweb/ui-theme'
+import ReactCodeInput from 'react-verification-code-input'
 
 export type VerificationCodeInputProps = {
   sx?: BoxProps['sx']

@@ -1,5 +1,3 @@
-import React from 'react'
-
 import { UiLocalizationProvider } from '../../packages/_ui/src/input/forms/fields/DatePicker/src'
 
 import UsewebTheme from './theme/usewebTheme'
