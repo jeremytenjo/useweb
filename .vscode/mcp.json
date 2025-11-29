@@ -1,9 +1,0 @@
-{
-  "servers": {
-    "Slate": {
-      "url": "https://docs.slatejs.org/~gitbook/mcp",
-      "type": "http"
-    }
-  },
-  "inputs": []
-}

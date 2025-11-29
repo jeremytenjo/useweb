@@ -11,7 +11,7 @@
     "npm": ">=6.0.0"
   },
   "scripts": {
-    "dev": "tsx ./scripts/dev/run.ts --refresh-stories-list",
+    "dev": "storybook dev -c ./devtools/storybook -p 7001 --quiet --no-open",
     "next-app:dev": "cd next-app && next dev --port 3002",
     "dev:with-firebase-functions": "concurrently 'npm run dev' 'npm run functions:build:watch' 'npm run functions:serve'",
     "build": "tsx ./scripts/buildApp/run.ts",
