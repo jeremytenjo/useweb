@@ -2,7 +2,7 @@ import { defineMain } from '@storybook/nextjs-vite/node'
 import { codeInspectorPlugin } from 'code-inspector-plugin'
 
 export default defineMain({
-  stories: ['../../**/*.stories.@(jsx|tsx)'],
+  stories: ['../../**/*.stories.tsx'],
   staticDirs: ['./public'],
   framework: {
     name: '@storybook/nextjs-vite',
