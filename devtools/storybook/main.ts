@@ -1,4 +1,4 @@
-import { defineMain } from '@storybook/nextjs'
+import { defineMain } from '@storybook/nextjs-vite/node'
 import { codeInspectorPlugin } from 'code-inspector-plugin'
 
 export default defineMain({
