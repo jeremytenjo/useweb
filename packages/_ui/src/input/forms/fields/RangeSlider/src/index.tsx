@@ -1,16 +1,16 @@
-import React, { type ReactElement, useMemo, useState } from 'react'
-import Box, { type BoxProps } from '@mui/material/Box'
-import { useFormContext, type RegisterOptions } from 'react-hook-form'
-import Text from '@useweb/ui/Text'
-import Dialog from '@useweb/ui/Dialog'
+import { type ReactElement, useMemo, useState } from 'react'
 import Button from '@useweb/ui/Button'
+import Dialog from '@useweb/ui/Dialog'
+import FormFieldError from '@useweb/ui/FormFieldError'
+import type { FormFieldHeaderProps } from '@useweb/ui/FormFieldHeader'
+import FormFieldHeader from '@useweb/ui/FormFieldHeader'
+import Text from '@useweb/ui/Text'
 import { useComponentUiTheme } from '@useweb/ui-theme'
+import Box, { type BoxProps } from '@mui/material/Box'
 import MuiRangeSlider, {
   type SliderProps as MuiRangeSliderProps,
 } from '@mui/material/Slider'
-import type { FormFieldHeaderProps } from '@useweb/ui/FormFieldHeader'
-import FormFieldHeader from '@useweb/ui/FormFieldHeader'
-import FormFieldError from '@useweb/ui/FormFieldError'
+import { type RegisterOptions, useFormContext } from 'react-hook-form'
 
 export type RangeSliderProps<FormSchema> = {
   minName: keyof FormSchema

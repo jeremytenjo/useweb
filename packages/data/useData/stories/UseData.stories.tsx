@@ -1,12 +1,11 @@
-import * as React from 'react'
 import create from 'zustand'
 
+import UseDataUi from '../../UseDataUi/src'
 import useData, {
   type CreatorProps,
-  type UpdaterProps,
   type RemoverProps,
+  type UpdaterProps,
 } from '../src/useData/src'
-import UseDataUi from '../../UseDataUi/src'
 
 export default {
   title: 'Data/useData',
@@ -53,7 +52,9 @@ const creator = async (props: CreatorProps<DataSchema>) => {
 const updater = async (props: UpdaterProps<DataSchema>) => {
   // make database call here
   console.log(props.value, props.payload)
-  return ''
+  return {
+    updatedItem: props.value,
+  }
 }
 
 const remover = (props: RemoverProps<DataSchema>) => {
@@ -99,7 +100,7 @@ const Template = () => {
         <button
           onClick={() => {
             return latestMovies.create.exec({
-              value: { id: Math.random(), name: 'Tenjo' },
+              newItem: { id: Math.random(), name: 'Tenjo' },
             })
           }}
         >
@@ -108,7 +109,6 @@ const Template = () => {
         <button
           onClick={() => {
             return latestMovies.update.exec({
-              id: 1,
               value: { id: 1, name: 'New Jeremy' },
             })
           }}
@@ -168,14 +168,20 @@ const useCreatorStore = create<UseNameStoreProps>((set) => {
   }
 })
 
-type FetcherPayloadPropsDynamiId = {
+type CreatorDataSchema = {
+  id: string
+  category: string
+}
+
+type CreatorPayloadSchema = {
   category: string
 }
 
 const useCreators = () => {
-  const fetcher = async (payload: FetcherPayloadPropsDynamiId = { category: '' }) => {
+  const fetcher = async (payload: CreatorPayloadSchema = { category: '' }) => {
     return [
       {
+        id: 'creator-1',
         category: payload.category,
       },
     ]
@@ -183,7 +189,7 @@ const useCreators = () => {
 
   const creatorStore = useCreatorStore()
 
-  const creators = useData<FetcherPayloadPropsDynamiId, FetcherPayloadPropsDynamiId>({
+  const creators = useData<CreatorDataSchema, CreatorPayloadSchema>({
     id: `creatorsList/${creatorStore.category}`,
     get: {
       fetcher,

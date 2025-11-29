@@ -1,9 +1,9 @@
-import React, { useEffect, useState } from 'react'
+import { useEffect, useState } from 'react'
 // https://github.com/capaj/react-tweet-embed
 import TweetEmbed from 'react-tweet-embed'
 
-import getTweetIdFromUrl from './utils/getTweetIdFromUrl'
 import Styles from './styles'
+import getTweetIdFromUrl from './utils/getTweetIdFromUrl'
 
 export default function EmbedTweet(props) {
   const [tweetId, setTweetId] = useState(props.id)

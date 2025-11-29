@@ -1,6 +1,6 @@
-import React, { useEffect } from 'react'
-import useAsync, { type UseAsyncProps } from '@useweb/use-async'
+import { useEffect } from 'react'
 import FetchingUi, { type FetchingUiProps } from '@useweb/fetching-ui'
+import useAsync, { type UseAsyncProps } from '@useweb/use-async'
 
 export type AsyncTesterProps<ResultProps = any, ExecProps = any> = UseAsyncProps &
   FetchingUiProps<ResultProps, ExecProps>

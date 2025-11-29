@@ -1,7 +1,7 @@
-import React, { useEffect, useState } from 'react'
+import { useEffect, useState } from 'react'
 
-import useFirebaseStorage from '../../useFirebaseStorage'
 import FileUpload from '../../../../../media/files/fileInput'
+import useFirebaseStorage from '../../useFirebaseStorage'
 
 export default function UploadFileStory() {
   const [fileToUpload, setFileToUpload] = useState({})

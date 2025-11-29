@@ -1,7 +1,8 @@
-import React, { useRef, useState } from 'react'
+import { useRef, useState } from 'react'
 import Box from '@mui/material/Box'
 
 import Image from '../../../images/Image'
+
 import fileReader from '..'
 
 const ColorExtractorExample = () => {

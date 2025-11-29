@@ -1,10 +1,11 @@
-import React, { useEffect } from 'react'
+import { useEffect } from 'react'
 
-import usePushNotifications, { PushNotificationsProvider } from '..'
-import CopyToClipboard from '../../../../../input/CopyToClipboard'
 import Code from '../../../../../dataDisplay/Code'
 import Text from '../../../../../dataDisplay/Text'
 import showNotification from '../../../../../feedback/notification/showNotification'
+import CopyToClipboard from '../../../../../input/CopyToClipboard'
+
+import usePushNotifications, { PushNotificationsProvider } from '..'
 
 const Child = () => {
   const {

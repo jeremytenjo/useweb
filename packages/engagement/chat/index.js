@@ -1,13 +1,13 @@
-import React, { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 
 /* eslint-disable react-hooks/exhaustive-deps */
 import { defaultProps, propTypes } from './props'
 import {
-  ChatWrapper,
   ChatList,
+  ChatWrapper,
   CurrentUserCompWrapper,
-  OtherUserCompWrapper,
   InputCompWrapper,
+  OtherUserCompWrapper,
 } from './styles'
 
 // Main

@@ -46,8 +46,8 @@ export default function Carousel(defaultProps: CarouselProps) {
     props.slideVariant === 'centered'
       ? 'auto'
       : props.slideVariant === 'fullWidth'
-      ? '100%'
-      : 'auto'
+        ? '100%'
+        : 'auto'
 
   const [emblaRef, emblaApi] = useEmblaCarousel(
     {

@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { useUrlReader } from '@useweb/url-reader'
 import useEventListener from '@useweb/use-event-listener'
 import useKeyPress from '@useweb/use-key-press'

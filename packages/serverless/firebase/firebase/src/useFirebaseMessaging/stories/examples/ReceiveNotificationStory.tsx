@@ -1,11 +1,11 @@
-import React, { useEffect, useState } from 'react'
+import { useEffect, useState } from 'react'
 
-import CopyToClipboard from '../../../../../../../input/CopyToClipboard'
-import Code from '../../../../../../../dataDisplay/Code/index'
-import Text from '../../../../../../../_ui/src/dataDisplay/Text/src'
-import showNotification from '../../../../../../../feedback/notification/showNotification'
 import ErrorMessage from '../../../../../../../_ui/src/dataDisplay/ErrorMessage/src'
+import Text from '../../../../../../../_ui/src/dataDisplay/Text/src'
 import Button from '../../../../../../../_ui/src/input/Button/src'
+import Code from '../../../../../../../dataDisplay/Code/index'
+import showNotification from '../../../../../../../feedback/notification/showNotification'
+import CopyToClipboard from '../../../../../../../input/CopyToClipboard'
 import useFirebaseMessaging from '../../src'
 
 export default function ReceiveNotificationStory() {

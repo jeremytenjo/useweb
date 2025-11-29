@@ -1,9 +1,9 @@
-import React, { Fragment, useState } from 'react'
+import { Fragment, useState } from 'react'
 import Box from '@mui/material/Box'
 
 import Text from '../../_ui/src/dataDisplay/Text/src'
-import useTimeout from '../timeout/useTimeout'
 import makeTwoDigit from '../../utils/numbers/makeTwoDigit'
+import useTimeout from '../timeout/useTimeout'
 
 import { defaultProps, propTypes } from './props'
 import * as styles from './styles'

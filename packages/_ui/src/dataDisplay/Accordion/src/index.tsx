@@ -1,3 +1,4 @@
+import React from 'react'
 import Box, { type BoxProps } from '@useweb/ui/Box'
 import { useComponentUiTheme } from '@useweb/ui-theme'
 

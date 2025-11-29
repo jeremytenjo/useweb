@@ -1,9 +1,9 @@
-import React, { useEffect } from 'react'
-import { useComponentUiTheme } from '@useweb/ui-theme'
+import { useEffect } from 'react'
+import { usePathname } from 'next/navigation'
 import type { BoxProps } from '@useweb/ui/Box'
 import Form, { useFormContext } from '@useweb/ui/Form'
-import { usePathname } from 'next/navigation'
 import Select from '@useweb/ui/Select'
+import { useComponentUiTheme } from '@useweb/ui-theme'
 
 export type RouterLinkedSelectProps = {
   label: string

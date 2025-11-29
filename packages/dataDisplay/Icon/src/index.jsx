@@ -1,7 +1,7 @@
-import React, { memo } from 'react'
+import { memo } from 'react'
 
-import { WrapperIcon, Wrapper } from './styles'
 import { defaultProps, propTypes } from './props'
+import { Wrapper, WrapperIcon } from './styles'
 
 const Icon = ({
   children,

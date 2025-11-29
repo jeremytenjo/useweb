@@ -38,7 +38,7 @@ export default async function getSVGContent(props: GetSvgContentProps) {
   `
 
     return { svgContent }
-  } catch (error) {
+  } catch {
     const svgContent = `
     import { createSvgIcon } from '@mui/material'
     

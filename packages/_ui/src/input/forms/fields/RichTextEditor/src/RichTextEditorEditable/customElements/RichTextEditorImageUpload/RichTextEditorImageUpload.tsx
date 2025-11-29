@@ -1,3 +1,4 @@
+import React from 'react'
 import FileInput from '@useweb/ui/FileInput'
 import { ignoreFormValueName } from '@useweb/ui/Form'
 import FullscreenImage from '@useweb/ui/FullscreenImage'

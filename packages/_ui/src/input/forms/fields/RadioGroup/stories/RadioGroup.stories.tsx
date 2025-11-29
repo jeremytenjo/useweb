@@ -1,5 +1,5 @@
 //https://storybook.js.org/docs/react/writing-docs/docs-page
-import React, { useEffect, useState } from 'react'
+import { useEffect, useState } from 'react'
 import Box from '@useweb/ui/Box'
 
 import Form, { ResetForm } from '../../../Form/src'

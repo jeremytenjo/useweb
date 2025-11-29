@@ -1,13 +1,13 @@
-import React, { createContext, useContext, useMemo } from 'react'
+import { createContext, useContext, useMemo } from 'react'
 import type { ThemeOptions as MuiThemeOptions } from '@mui/material/styles'
 import { ThemeProvider as MuiThemeProvider } from '@mui/material/styles'
 
 import createThemeFunction, {
-  getComponentName,
-  type ComponentProps,
-  type CreateThemeProps as CreateThemePropsD,
-  type ComponentsProps as ComponentsPropsD,
   type ComponentNamesEnum,
+  type ComponentProps,
+  type ComponentsProps as ComponentsPropsD,
+  type CreateThemeProps as CreateThemePropsD,
+  getComponentName,
 } from './createTheme'
 
 export type ComponentDefaultsProps<ComponentPropsTypes> =

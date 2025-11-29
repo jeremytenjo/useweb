@@ -1,7 +1,8 @@
+import React from 'react'
 import Box from '@useweb/ui/Box'
 import Form from '@useweb/ui/Form'
 import type { Descendant } from 'slate'
-import { createEditor, Transforms } from 'slate'
+import { createEditor } from 'slate'
 import { withHistory } from 'slate-history'
 import { Slate, withReact } from 'slate-react'
 

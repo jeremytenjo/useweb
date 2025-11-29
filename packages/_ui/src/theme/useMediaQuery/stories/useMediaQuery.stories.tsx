@@ -1,8 +1,8 @@
-import React, { useState } from 'react'
+import { useState } from 'react'
 
 import useEventListener from '../../../../../utils/browser/useEventListener/src'
 
-import { useMediaQuery, type UseMediaQueryProps } from './component'
+import { type UseMediaQueryProps, useMediaQuery } from './component'
 
 export default {
   title: 'Theme/useMediaQuery',

@@ -1,3 +1,4 @@
+import React from 'react'
 import type { RenderElementProps } from 'slate-react'
 import { Editable, useEditor } from 'slate-react'
 

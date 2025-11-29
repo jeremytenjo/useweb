@@ -1,3 +1,4 @@
+import React from 'react'
 import { usePathname, useRouter, useSearchParams } from 'next/navigation'
 import Box, { type BoxProps } from '@useweb/ui/Box'
 import LinkTab, { cleanLink, type LinkTabProps } from '@useweb/ui/LinkTab'

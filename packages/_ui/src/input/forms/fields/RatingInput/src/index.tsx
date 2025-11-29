@@ -1,12 +1,12 @@
-import React, { type ReactElement, useMemo } from 'react'
-import Box, { type BoxProps } from '@mui/material/Box'
-import { useFormContext, type RegisterOptions } from 'react-hook-form'
+import { type ReactElement, useMemo } from 'react'
+import FormFieldError from '@useweb/ui/FormFieldError'
+import FormFieldHeader from '@useweb/ui/FormFieldHeader'
 import { useComponentUiTheme } from '@useweb/ui-theme'
+import Box, { type BoxProps } from '@mui/material/Box'
 import MuiRatingInput, {
   type RatingProps as MuiRatingInputProps,
 } from '@mui/material/Rating'
-import FormFieldHeader from '@useweb/ui/FormFieldHeader'
-import FormFieldError from '@useweb/ui/FormFieldError'
+import { type RegisterOptions, useFormContext } from 'react-hook-form'
 
 export type RatingInputProps<FormSchema> = {
   name: keyof FormSchema

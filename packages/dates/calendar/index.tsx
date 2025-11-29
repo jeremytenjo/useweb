@@ -1,14 +1,14 @@
-import React, { useEffect, useState } from 'react'
+import { useEffect, useState } from 'react'
 import getDaysInMonth from 'date-fns/getDaysInMonth'
 import isSameDay from 'date-fns/isSameDay'
 
+import DatePicker from '../datePicker'
+import Day from '../day/day.index'
 import daysList from '../utils/daysList'
 import monthList from '../utils/monthList'
-import Day from '../day/day.index'
-import DatePicker from '../datePicker'
 
 import { defaultProps, propTypes } from './props'
-import { Wrapper, WeekDaysTitles, DayGrid, DatePickersCon } from './styles'
+import { DatePickersCon, DayGrid, WeekDaysTitles, Wrapper } from './styles'
 
 const Calendar = ({ onDateSelect, yearRange, events }) => {
   const currentYear = new Date().getFullYear()

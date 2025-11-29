@@ -1,7 +1,7 @@
 // https://buildui.com/recipes/animated-tabs
-import React, { useState } from 'react'
-import { motion } from 'framer-motion'
+import { useState } from 'react'
 import Box from '@useweb/ui/Box'
+import { motion } from 'framer-motion'
 
 export type TabsProps = {
   tabs: {

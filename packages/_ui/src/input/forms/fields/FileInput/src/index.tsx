@@ -1,15 +1,15 @@
-import React, { type ReactElement, useEffect, useRef, useMemo } from 'react'
-import { useFormContext, type RegisterOptions } from 'react-hook-form'
-import Button, { type ButtonProps } from '@mui/material/Button'
-import { useComponentUiTheme } from '@useweb/ui-theme'
+import React, { type ReactElement, useEffect, useMemo, useRef } from 'react'
 import Box, { type BoxProps } from '@useweb/ui/Box'
+import FormFieldError from '@useweb/ui/FormFieldError'
+import FormFieldHeader from '@useweb/ui/FormFieldHeader'
+import FullscreenImage from '@useweb/ui/FullscreenImage'
 import Image, { type ImageProps } from '@useweb/ui/Image'
 import Text from '@useweb/ui/Text'
-import { createSvgIcon } from '@mui/material'
-import FormFieldHeader from '@useweb/ui/FormFieldHeader'
-import FormFieldError from '@useweb/ui/FormFieldError'
-import FullscreenImage from '@useweb/ui/FullscreenImage'
+import { useComponentUiTheme } from '@useweb/ui-theme'
 import useEventListener from '@useweb/use-event-listener'
+import { createSvgIcon } from '@mui/material'
+import Button, { type ButtonProps } from '@mui/material/Button'
+import { type RegisterOptions, useFormContext } from 'react-hook-form'
 
 export type FileInputValueSchema = {
   id?: string

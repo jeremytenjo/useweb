@@ -1,4 +1,4 @@
-import React, { useState, createContext, useContext, useEffect } from 'react'
+import { createContext, useContext, useEffect, useState } from 'react'
 
 import getAllGithubFiles from '../../../getAllGithubFiles'
 import useGithubFolderViewerProps from '../useGithubFolderViewerProps'

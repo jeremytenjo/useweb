@@ -1,5 +1,4 @@
 import assert from '@useweb/assert'
-import crossfetch from 'cross-fetch'
 
 export type GenerateQrCodeProps = {
   url: string

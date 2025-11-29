@@ -1,3 +1,4 @@
+import React from 'react'
 import animateNumberCounter from '@useweb/animate-number-counter'
 import formatToUnits from '@useweb/format-to-units'
 import Text from '@useweb/ui/Text'

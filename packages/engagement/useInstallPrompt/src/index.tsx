@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useRef, useState } from 'react'
+import { createContext, useContext, useRef, useState } from 'react'
 import useEventListener from '@useweb/use-event-listener'
 
 export const UseInstallPromptContext = createContext(null)

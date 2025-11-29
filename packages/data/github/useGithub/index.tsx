@@ -1,7 +1,7 @@
-import React, { createContext, useContext } from 'react'
+import { createContext, useContext } from 'react'
 
-import useSignInToGithub from './methods/useSignInToGithub'
 import useOktokit from './methods/useOctokit'
+import useSignInToGithub from './methods/useSignInToGithub'
 
 export const GithubContext = createContext(null)
 

@@ -1,13 +1,13 @@
-import React, { type ReactElement, useMemo } from 'react'
-import Box, { type BoxProps } from '@mui/material/Box'
-import { useFormContext, type RegisterOptions } from 'react-hook-form'
-import { useComponentUiTheme } from '@useweb/ui-theme'
-import type { FormFieldHeaderProps } from '@useweb/ui/FormFieldHeader'
+import { type ReactElement, useMemo } from 'react'
+import Avatar, { type AvatarProps } from '@useweb/ui/Avatar'
 import type { FileInputProps, FileInputValueSchema } from '@useweb/ui/FileInput'
 import FileInput from '@useweb/ui/FileInput'
+import type { FormFieldHeaderProps } from '@useweb/ui/FormFieldHeader'
 import Skeleton from '@useweb/ui/Skeleton'
-import Avatar, { type AvatarProps } from '@useweb/ui/Avatar'
+import { useComponentUiTheme } from '@useweb/ui-theme'
+import Box, { type BoxProps } from '@mui/material/Box'
 import SvgIcon, { type SvgIconProps } from '@mui/material/SvgIcon'
+import { type RegisterOptions, useFormContext } from 'react-hook-form'
 
 export type ImageInputProps<FormSchema> = {
   name: keyof FormSchema

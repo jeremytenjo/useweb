@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react'
+import { useEffect } from 'react'
 import FetchingUi, { type FetchingUiProps } from '@useweb/fetching-ui'
 import useFirebaseFunction, {
   type UseFirebaseFunctionProps,

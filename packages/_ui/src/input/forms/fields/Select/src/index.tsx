@@ -1,9 +1,9 @@
-import React, { useMemo, type ReactElement } from 'react'
-import { Controller, useFormContext } from 'react-hook-form'
+import { type ReactElement, useMemo } from 'react'
 import Box, { type BoxProps } from '@useweb/ui/Box'
-import NativeSelect, { type NativeSelectProps } from '@mui/material/NativeSelect'
 import FormFieldHeader from '@useweb/ui/FormFieldHeader'
 import { useComponentUiTheme } from '@useweb/ui-theme'
+import NativeSelect, { type NativeSelectProps } from '@mui/material/NativeSelect'
+import { Controller, useFormContext } from 'react-hook-form'
 
 export type OptionProps<OptionValueSchema = string | number> = {
   label: string

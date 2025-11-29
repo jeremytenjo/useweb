@@ -1,4 +1,5 @@
-import React, { type ReactElement } from 'react'
+import type { ReactElement } from 'react'
+import React from 'react'
 import FormFieldError from '@useweb/ui/FormFieldError'
 import FormFieldHeader from '@useweb/ui/FormFieldHeader'
 import Pill, { type PillProps } from '@useweb/ui/Pill'

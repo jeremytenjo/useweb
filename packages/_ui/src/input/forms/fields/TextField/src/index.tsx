@@ -1,11 +1,11 @@
-import React, { type ReactElement, useRef, useState, useMemo } from 'react'
+import { type ReactElement, useMemo, useRef, useState } from 'react'
+import FormFieldError from '@useweb/ui/FormFieldError'
+import FormFieldHeader from '@useweb/ui/FormFieldHeader'
+import Text from '@useweb/ui/Text'
+import { useComponentUiTheme } from '@useweb/ui-theme'
 import Box, { type BoxProps } from '@mui/material/Box'
 import IconButton from '@mui/material/IconButton'
-import { useFormContext, type RegisterOptions } from 'react-hook-form'
-import { useComponentUiTheme } from '@useweb/ui-theme'
-import Text from '@useweb/ui/Text'
-import FormFieldHeader from '@useweb/ui/FormFieldHeader'
-import FormFieldError from '@useweb/ui/FormFieldError'
+import { type RegisterOptions, useFormContext } from 'react-hook-form'
 
 export type TextFieldProps<FormSchema> = {
   name: keyof FormSchema
