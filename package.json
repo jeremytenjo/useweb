@@ -10,7 +10,6 @@
     "node": ">=20.18.2",
     "npm": ">=6.0.0"
   },
-  "main": "firebase/functions/build/index.js",
   "scripts": {
     "dev": "tsx ./scripts/dev/run.ts --refresh-stories-list",
     "next-app:dev": "cd next-app && next dev --port 3002",
