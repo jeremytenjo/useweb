@@ -112,8 +112,8 @@ export default function NumberField<FormSchema>(
           gridTemplateColumns: leftIcon
             ? 'fit-content(100%) 1fr fit-content(100%)'
             : props.RightIcon
-            ? '1fr fit-content(100%) fit-content(100%)'
-            : '1fr fit-content(100%)',
+              ? '1fr fit-content(100%) fit-content(100%)'
+              : '1fr fit-content(100%)',
           gap: 1,
 
           ...(props.innerSx || {}),

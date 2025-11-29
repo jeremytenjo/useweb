@@ -52,18 +52,18 @@ export default function PriceDetailsLabel(defaultProps: PriceDetailsLabelProps) 
                  "PriceDetailsLabelComparisonPrice"
                  `
             : showDiscountLabel
-            ? `"PriceDetailsLabelPrice"
+              ? `"PriceDetailsLabelPrice"
                "PriceDetailsLabelDiscountLabel"`
-            : `"PriceDetailsLabelPrice"`
+              : `"PriceDetailsLabelPrice"`
           : hasSale
-          ? showDiscountLabel
-            ? `"PriceDetailsLabelPrice PriceDetailsLabelComparisonPrice PriceDetailsLabelSalePercentage"
+            ? showDiscountLabel
+              ? `"PriceDetailsLabelPrice PriceDetailsLabelComparisonPrice PriceDetailsLabelSalePercentage"
                "PriceDetailsLabelDiscountLabel PriceDetailsLabelDiscountLabel PriceDetailsLabelDiscountLabel"`
-            : `"PriceDetailsLabelPrice PriceDetailsLabelComparisonPrice PriceDetailsLabelSalePercentage"`
-          : showDiscountLabel
-          ? `"PriceDetailsLabelPrice"
+              : `"PriceDetailsLabelPrice PriceDetailsLabelComparisonPrice PriceDetailsLabelSalePercentage"`
+            : showDiscountLabel
+              ? `"PriceDetailsLabelPrice"
              "PriceDetailsLabelDiscountLabel"`
-          : `"PriceDetailsLabelPrice"`,
+              : `"PriceDetailsLabelPrice"`,
         justifyItems: props.row ? 'end' : 'start',
         textAlign: props.row ? 'right' : 'left',
         justifyContent: props.row ? 'end' : 'start',

@@ -6,17 +6,15 @@ import { Wrapper } from './styles'
 // import { Wrapper, titleStyle } from './styles'
 // import FunctionVariationComponent from './utils/functionVariationComponent'
 
-export default function SbVariants(
-  {
-    // styles,
-    // Variants,
-    // dir,
-    // type = 'styles/',
-    // getSpecTestValue = false,
-    // onlyBase = false,
-    // noBase = false,
-  },
-) {
+export default function SbVariants({
+  // styles,
+  // Variants,
+  // dir,
+  // type = 'styles/',
+  // getSpecTestValue = false,
+  // onlyBase = false,
+  // noBase = false,
+}) {
   const [Components, setComponents] = useState(null)
   // const stylesPath = styles?.keys()
 

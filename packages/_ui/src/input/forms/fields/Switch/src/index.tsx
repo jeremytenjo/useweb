@@ -62,8 +62,8 @@ export default function Switch<FormSchema>(defaultProps: SwitchProps<FormSchema>
   const errorMessage = !error?.message
     ? props.forcedErrorMessage
     : error?.message instanceof Error
-    ? String(error?.message).replace(/"/g, '')
-    : JSON.stringify(error?.message).replace(/"/g, '')
+      ? String(error?.message).replace(/"/g, '')
+      : JSON.stringify(error?.message).replace(/"/g, '')
 
   const handleChange = (p: { newValue: boolean }) => {
     setValue(name, Boolean(p.newValue))

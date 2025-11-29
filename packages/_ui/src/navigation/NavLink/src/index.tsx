@@ -42,8 +42,8 @@ export default function NavLink(defaultProps: NavLinkProps) {
           pathname: pathname
             ? pathname
             : typeof window !== 'undefined'
-            ? window.location.pathname
-            : router?.pathname,
+              ? window.location.pathname
+              : router?.pathname,
           exact: props.exact,
         })
   }, [props.isActiveFn, props.href, props.exact, router?.pathname, pathname])

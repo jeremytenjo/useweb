@@ -95,8 +95,8 @@ export default function DatePicker<FormSchema>(
   const errorMessage = !error?.message
     ? forcedErrorMessage
     : error?.message instanceof Error
-    ? String(error?.message).replace(/"/g, '')
-    : JSON.stringify(error?.message).replace(/"/g, '')
+      ? String(error?.message).replace(/"/g, '')
+      : JSON.stringify(error?.message).replace(/"/g, '')
 
   // methods
   const handleOnChange = (newValue: DateReturn) => {

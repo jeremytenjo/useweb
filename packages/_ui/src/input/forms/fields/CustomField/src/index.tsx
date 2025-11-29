@@ -44,8 +44,8 @@ export default function CustomField<FormSchema, Name extends keyof FormSchema>(
   const errorMessage = !error?.message
     ? props.forcedErrorMessage
     : error?.message instanceof Error
-    ? String(error?.message).replace(/"/g, '')
-    : JSON.stringify(error?.message).replace(/"/g, '')
+      ? String(error?.message).replace(/"/g, '')
+      : JSON.stringify(error?.message).replace(/"/g, '')
 
   const showError = (error && Boolean(error?.message)) || props.forcedErrorMessage
 

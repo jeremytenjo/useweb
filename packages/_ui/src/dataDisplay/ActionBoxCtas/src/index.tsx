@@ -35,13 +35,13 @@ export default function ActionBoxCtas(defaultProps: ActionBoxCtasProps) {
         justifyContent: props.forceColumnsOnMobile
           ? 'space-between'
           : props.title
-          ? [mobileJustifyContent, 'space-between']
-          : [mobileJustifyContent, 'end'],
+            ? [mobileJustifyContent, 'space-between']
+            : [mobileJustifyContent, 'end'],
         gridAutoFlow: props.forceColumnsOnMobile
           ? 'column'
           : props.title
-          ? ['row', 'column']
-          : 'column',
+            ? ['row', 'column']
+            : 'column',
         borderTopStyle: 'solid',
         borderTopWidth: '1px',
         borderBottomLeftRadius: '6px',
