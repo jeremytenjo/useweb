@@ -27,16 +27,16 @@ export default async function nextjsRouteHandler<FuncReturnSchema = any>(
       console.log('NextjsRouteHandler response:', res)
     }
 
-    if (props.customResponse) {
-      return props.customResponse({ funcResult: res })
-    }
-
     if (props.onSuccess) {
       try {
         await props.onSuccess({ result: res })
       } catch (error) {
         console.log('Error in onSuccess handler:', error)
       }
+    }
+
+    if (props.customResponse) {
+      return props.customResponse({ funcResult: res })
     }
 
     return Response.json({
