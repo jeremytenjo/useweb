@@ -1,12 +1,13 @@
+import type React from 'react'
 import type { ReactElement } from 'react'
-import React, { useRef } from 'react'
+import { useRef } from 'react'
+import type { BoxProps } from '@useweb/ui/Box'
+import Box from '@useweb/ui/Box'
 import type { CustomFieldProps } from '@useweb/ui/CustomField'
 import CustomField, { useCustomField } from '@useweb/ui/CustomField'
-import { NumericFormat } from 'react-number-format'
-import type { BoxProps } from '@useweb/ui/Box'
 import { DefaultTextFieldClearComponent, inputFieldSx } from '@useweb/ui/TextField'
 import { useComponentUiTheme } from '@useweb/ui-theme'
-import Box from '@useweb/ui/Box'
+import { NumericFormat } from 'react-number-format'
 
 export type NumberFieldProps<FormSchema> = {
   name: keyof FormSchema

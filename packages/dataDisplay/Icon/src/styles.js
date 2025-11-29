@@ -115,15 +115,15 @@ export const WrapperIcon = styled.div`
       return color && !dark
         ? `var(--color-${color})`
         : color && dark
-        ? `var(--color-${color}Darker)`
-        : 'var(--color-white)'
+          ? `var(--color-${color}Darker)`
+          : 'var(--color-white)'
     }};
     fill: ${({ color, dark }) => {
       return color && !dark
         ? `var(--color-${color})`
         : color && dark
-        ? `var(--color-${color}Darker)`
-        : 'var(--color-white)'
+          ? `var(--color-${color}Darker)`
+          : 'var(--color-white)'
     }};
     
     align-self: center;

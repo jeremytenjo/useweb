@@ -49,8 +49,8 @@ export default function ErrorMessage(props: ErrorMessageProps) {
           props?.error?.cause?.publicErrorMessage
             ? props?.error?.cause?.publicErrorMessage
             : errorMessage === 'undefined'
-            ? 'Error, please try again later'
-            : errorMessage.replace(/"/g, '').replace('Error:', '') || 'Error'
+              ? 'Error, please try again later'
+              : errorMessage.replace(/"/g, '').replace('Error:', '') || 'Error'
         }
         sx={{
           color: 'semantic.error.200',

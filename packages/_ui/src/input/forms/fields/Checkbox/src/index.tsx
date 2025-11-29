@@ -82,8 +82,8 @@ export default function Checkbox<FormSchema>(defaultProps: CheckboxProps<FormSch
   const errorMessage = !error?.message
     ? props.forcedErrorMessage
     : error?.message instanceof Error
-    ? String(error?.message).replace(/"/g, '')
-    : JSON.stringify(error?.message).replace(/"/g, '')
+      ? String(error?.message).replace(/"/g, '')
+      : JSON.stringify(error?.message).replace(/"/g, '')
 
   const handleChange = (event: React.ChangeEvent<HTMLInputElement>) => {
     const newValue = event.target.checked

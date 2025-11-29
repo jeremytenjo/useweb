@@ -76,8 +76,8 @@ export default function CheckboxPill<FormSchema>(
   const errorMessage = !error?.message
     ? props.forcedErrorMessage
     : error?.message instanceof Error
-    ? String(error?.message).replace(/"/g, '')
-    : JSON.stringify(error?.message).replace(/"/g, '')
+      ? String(error?.message).replace(/"/g, '')
+      : JSON.stringify(error?.message).replace(/"/g, '')
 
   const handleChange = () => {
     const newValue = !value

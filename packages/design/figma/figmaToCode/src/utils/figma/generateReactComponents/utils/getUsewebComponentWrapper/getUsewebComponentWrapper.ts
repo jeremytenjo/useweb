@@ -17,28 +17,28 @@ export default function getUsewebComponentWrapper(props: GetUsewebComponentWrapp
   const wrapperComponentImport = isButton
     ? 'Button'
     : isForm
-    ? 'Form'
-    : isLink
-    ? 'Link'
-    : isModal
-    ? 'Modal'
-    : isAccordion
-    ? 'Accordion'
-    : 'Box'
+      ? 'Form'
+      : isLink
+        ? 'Link'
+        : isModal
+          ? 'Modal'
+          : isAccordion
+            ? 'Accordion'
+            : 'Box'
 
   const componentProps = isButton
     ? `name='${componentNameNoCase}'`
     : isForm
-    ? `onSubmit={((formProps)=> console.log(formProps))}`
-    : isLink
-    ? `href='/${changeCase.paramCase(
-        componentNameNoCase.toLowerCase().replace('link', ''),
-      )}'`
-    : isModal
-    ? 'open={openModal} onClose={() => setOpenModal(false)}'
-    : isAccordion
-    ? `header={{ children: '${props.name}' }}`
-    : ''
+      ? `onSubmit={((formProps)=> console.log(formProps))}`
+      : isLink
+        ? `href='/${changeCase.paramCase(
+            componentNameNoCase.toLowerCase().replace('link', ''),
+          )}'`
+        : isModal
+          ? 'open={openModal} onClose={() => setOpenModal(false)}'
+          : isAccordion
+            ? `header={{ children: '${props.name}' }}`
+            : ''
 
   const componentStates = {
     reactImports: isModal ? ', { useState }' : '',

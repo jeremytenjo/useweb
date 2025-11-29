@@ -1,11 +1,12 @@
-import React, { useMemo } from 'react'
+import type React from 'react'
+import { useMemo } from 'react'
 import type { BoxProps } from '@useweb/ui/Box'
 import Box from '@useweb/ui/Box'
-import { type RegisterOptions } from 'react-hook-form'
-import FormFieldHeader, { type FormFieldHeaderProps } from '@useweb/ui/FormFieldHeader'
+import { useFormContext } from '@useweb/ui/Form'
 import type { FormFieldErrorProps } from '@useweb/ui/FormFieldError'
 import FormFieldError from '@useweb/ui/FormFieldError'
-import { useFormContext } from '@useweb/ui/Form'
+import FormFieldHeader, { type FormFieldHeaderProps } from '@useweb/ui/FormFieldHeader'
+import type { RegisterOptions } from 'react-hook-form'
 
 export type CustomFieldProps<FormSchema, Name extends keyof FormSchema> = {
   name: Name

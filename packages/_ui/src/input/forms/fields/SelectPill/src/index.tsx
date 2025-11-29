@@ -1,10 +1,10 @@
 import React, { type ReactElement } from 'react'
-import Box, { type BoxProps } from '@mui/material/Box'
-import { useFormContext, type RegisterOptions } from 'react-hook-form'
-import { useComponentUiTheme } from '@useweb/ui-theme'
-import FormFieldHeader from '@useweb/ui/FormFieldHeader'
 import FormFieldError from '@useweb/ui/FormFieldError'
-import Pill, { PillProps } from '@useweb/ui/Pill'
+import FormFieldHeader from '@useweb/ui/FormFieldHeader'
+import Pill, { type PillProps } from '@useweb/ui/Pill'
+import { useComponentUiTheme } from '@useweb/ui-theme'
+import Box, { type BoxProps } from '@mui/material/Box'
+import { type RegisterOptions, useFormContext } from 'react-hook-form'
 
 export type SelectPillProps<FormSchema, OptionValueSchema = string> = {
   name: keyof FormSchema

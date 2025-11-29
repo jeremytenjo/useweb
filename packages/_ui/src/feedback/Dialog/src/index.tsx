@@ -155,13 +155,13 @@ const DialogCTAs = ({
         display: forceTwoColumCtasOnMobile
           ? 'flex'
           : ctasPrefix
-          ? ['grid', 'flex']
-          : 'flex',
+            ? ['grid', 'flex']
+            : 'flex',
         justifyContent: forceTwoColumCtasOnMobile
           ? 'space-between'
           : ctasPrefix
-          ? ['center', 'space-between']
-          : 'space-between',
+            ? ['center', 'space-between']
+            : 'space-between',
         p: '12px 15px',
         backgroundColor: '#F9FAFB',
         alignItems: 'center',

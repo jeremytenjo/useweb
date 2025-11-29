@@ -58,10 +58,10 @@ export default function styleSystem(props) {
       return index === 0
         ? property
         : _value
-        ? `@media (min-${type}: ${queries[index]}px) {
+          ? `@media (min-${type}: ${queries[index]}px) {
           ${property}
         }`
-        : ''
+          : ''
     }
 
     // handle min WIDTH

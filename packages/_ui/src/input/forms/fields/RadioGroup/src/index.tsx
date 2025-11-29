@@ -72,8 +72,8 @@ export default function RadioGroup<FormSchema, ValueSchema = string>(
   const errorMessage = !error?.message
     ? props.forcedErrorMessage
     : error?.message instanceof Error
-    ? String(error?.message).replace(/"/g, '')
-    : JSON.stringify(error?.message).replace(/"/g, '')
+      ? String(error?.message).replace(/"/g, '')
+      : JSON.stringify(error?.message).replace(/"/g, '')
 
   return (
     <Box

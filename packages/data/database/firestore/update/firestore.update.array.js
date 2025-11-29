@@ -8,8 +8,8 @@ export default async ({ collection, field, value, action, docId }) => {
     action === 'add'
       ? firebase.firestore.FieldValue.arrayUnion
       : action === 'remove'
-      ? firebase.firestore.FieldValue.arrayRemove
-      : null
+        ? firebase.firestore.FieldValue.arrayRemove
+        : null
 
   await db
     .collection(collection)

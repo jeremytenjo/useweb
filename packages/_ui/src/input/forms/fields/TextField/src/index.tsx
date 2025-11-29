@@ -102,8 +102,8 @@ export default function TextField<FormSchema>(defaultProps: TextFieldProps<FormS
   const errorMessage = !error?.message
     ? props.forcedErrorMessage
     : error?.message instanceof Error
-    ? String(error?.message).replace(/"/g, '')
-    : JSON.stringify(error?.message).replace(/"/g, '')
+      ? String(error?.message).replace(/"/g, '')
+      : JSON.stringify(error?.message).replace(/"/g, '')
 
   const clearInput = () => {
     setValue(name, '', { shouldValidate: true })
@@ -161,8 +161,8 @@ export default function TextField<FormSchema>(defaultProps: TextFieldProps<FormS
           gridTemplateColumns: props.LeftIcon
             ? 'fit-content(100%) 1fr fit-content(100%)'
             : props.RightIcon
-            ? '1fr fit-content(100%) fit-content(100%)'
-            : '1fr fit-content(100%)',
+              ? '1fr fit-content(100%) fit-content(100%)'
+              : '1fr fit-content(100%)',
           gap: 1,
 
           ...(props.innerSx || {}),

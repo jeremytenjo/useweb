@@ -60,10 +60,10 @@ export default function Image(props: ImageProps) {
                       }`
                 })
               : typeof sx.width === 'number'
-              ? `${sx.width}px !important`
-              : sx.width?.includes('!important')
-              ? sx.width
-              : `${sx.width} !important`,
+                ? `${sx.width}px !important`
+                : sx.width?.includes('!important')
+                  ? sx.width
+                  : `${sx.width} !important`,
           }),
 
           ...(sx?.height && {
@@ -78,10 +78,10 @@ export default function Image(props: ImageProps) {
                       }`
                 })
               : typeof sx.height === 'number'
-              ? `${sx.height}px !important`
-              : sx.height?.includes('!important')
-              ? sx.height
-              : `${sx.height} !important`,
+                ? `${sx.height}px !important`
+                : sx.height?.includes('!important')
+                  ? sx.height
+                  : `${sx.height} !important`,
           }),
         },
       }}

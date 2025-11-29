@@ -1,12 +1,10 @@
-import React from 'react'
-
-import List from '../../dataDisplay/List'
 import Avatar from '../../dataDisplay/Avatar'
 import SearchIcon from '../../dataDisplay/Icon/special/search/index'
+import List from '../../dataDisplay/List'
 import Text from '../../dataDisplay/Text/index'
 
 import { defaultProps, propTypes } from './props'
-import { Wrapper, ItemWrapper } from './styles'
+import { ItemWrapper, Wrapper } from './styles'
 
 const NavBar = ({ data, onInput, onSearchSubmit, router, styles }) => {
   return (

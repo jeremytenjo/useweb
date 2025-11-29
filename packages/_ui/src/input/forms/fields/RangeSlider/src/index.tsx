@@ -77,8 +77,8 @@ export default function RangeSlider<FormSchema>(
   const minErrorMessage = !minError?.message
     ? props.forcedErrorMessage
     : minError?.message instanceof Error
-    ? String(minError?.message).replace(/"/g, '')
-    : JSON.stringify(minError?.message).replace(/"/g, '')
+      ? String(minError?.message).replace(/"/g, '')
+      : JSON.stringify(minError?.message).replace(/"/g, '')
 
   // Max Value
   const maxName = useMemo(() => {
@@ -100,8 +100,8 @@ export default function RangeSlider<FormSchema>(
   const maxErrorMessage = !maxError?.message
     ? props.forcedErrorMessage
     : maxError?.message instanceof Error
-    ? String(maxError?.message).replace(/"/g, '')
-    : JSON.stringify(maxError?.message).replace(/"/g, '')
+      ? String(maxError?.message).replace(/"/g, '')
+      : JSON.stringify(maxError?.message).replace(/"/g, '')
 
   const handleChange = (_: any, newValue: MuiRangeSliderProps['value']) => {
     props.onChange && props.onChange({ value: newValue })

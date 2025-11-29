@@ -1,9 +1,9 @@
-import React from 'react'
-import { useComponentUiTheme } from '@useweb/ui-theme'
+import type React from 'react'
 import type { BoxProps } from '@useweb/ui/Box'
 import Box from '@useweb/ui/Box'
-import Text from '@useweb/ui/Text'
 import Skeleton from '@useweb/ui/Skeleton'
+import Text from '@useweb/ui/Text'
+import { useComponentUiTheme } from '@useweb/ui-theme'
 
 export type ActionBoxCtasProps = {
   title?: string | React.ReactNode

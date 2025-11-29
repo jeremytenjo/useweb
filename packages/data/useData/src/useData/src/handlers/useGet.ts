@@ -102,12 +102,12 @@ export default function useGet<DataSchema, FetcherPayloadProps extends object>(
         return undefined
       }
     : enableLocalStorage && id
-    ? () => {
-        return formatKey('localStorage_' + id)
-      }
-    : () => {
-        return undefined
-      }
+      ? () => {
+          return formatKey('localStorage_' + id)
+        }
+      : () => {
+          return undefined
+        }
 
   // https://swr.vercel.app/docs/mutation
   const { mutate: globalMutate, cache } = useSWRConfig()

@@ -1,12 +1,12 @@
-import React, { useMemo } from 'react'
-import MuiSwitch, { type SwitchProps as MuiSwitchProps } from '@mui/material/Switch'
-import { useFormContext } from 'react-hook-form'
-import { type RegisterOptions } from 'react-hook-form'
-import { useComponentUiTheme } from '@useweb/ui-theme'
+import type React from 'react'
+import { useMemo } from 'react'
 import type { BoxProps } from '@useweb/ui/Box'
 import Box from '@useweb/ui/Box'
 import FormFieldError from '@useweb/ui/FormFieldError'
 import FormFieldHeader from '@useweb/ui/FormFieldHeader'
+import { useComponentUiTheme } from '@useweb/ui-theme'
+import MuiSwitch, { type SwitchProps as MuiSwitchProps } from '@mui/material/Switch'
+import { type RegisterOptions, useFormContext } from 'react-hook-form'
 
 export type SwitchProps<FormSchema> = {
   name: keyof FormSchema

@@ -1,10 +1,10 @@
-import React, { useMemo } from 'react'
-import { type NextRouter } from 'next/router'
+import { useMemo } from 'react'
 import { useRouter } from 'next/compat/router'
-import Text from '@useweb/ui/Text'
-import Link, { type LinkProps } from '@useweb/ui/Link'
-import { useComponentUiTheme } from '@useweb/ui-theme'
 import { usePathname } from 'next/navigation'
+import type { NextRouter } from 'next/router'
+import Link, { type LinkProps } from '@useweb/ui/Link'
+import Text from '@useweb/ui/Text'
+import { useComponentUiTheme } from '@useweb/ui-theme'
 
 export type NavLinkProps = {
   href: string

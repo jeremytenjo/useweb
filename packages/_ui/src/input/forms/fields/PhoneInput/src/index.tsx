@@ -1,10 +1,10 @@
 import React, { type ReactElement, useMemo } from 'react'
-import Box, { type BoxProps } from '@mui/material/Box'
-import { useFormContext, type RegisterOptions } from 'react-hook-form'
-import { useComponentUiTheme } from '@useweb/ui-theme'
-import FormFieldHeader from '@useweb/ui/FormFieldHeader'
 import FormFieldError from '@useweb/ui/FormFieldError'
+import FormFieldHeader from '@useweb/ui/FormFieldHeader'
 import { inputFieldSx } from '@useweb/ui/TextField'
+import { useComponentUiTheme } from '@useweb/ui-theme'
+import Box, { type BoxProps } from '@mui/material/Box'
+import { type RegisterOptions, useFormContext } from 'react-hook-form'
 // https://gitlab.com/catamphetamine/react-phone-number-input
 import type { FeatureProps } from 'react-phone-number-input'
 import PhoneInputLib, { type Country } from 'react-phone-number-input'
@@ -153,7 +153,7 @@ export default function PhoneInput<FormSchema>(
         {...(props.phoneInputLibProps || {})}
         defaultCountry={props.defaultCountry || 'US'}
         placeholder={props.placeholder || name}
-        value={value}
+        value={value as any}
         onChange={(newValue) => {
           props.onChange && props.onChange({ value: newValue as any })
 

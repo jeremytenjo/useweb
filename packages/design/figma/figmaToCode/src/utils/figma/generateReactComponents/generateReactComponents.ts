@@ -1,30 +1,30 @@
-import createFile from '../../fileSystem/createFile.js'
-import { type GlobalDataProps } from '../../../generateCodeFromFigma/generateCodeFromFigma.js'
+import clipboardy from '../../../../../../../../devtools/utils/copyToClipboard/copyToClipboard.js'
 import log from '../../../../../../../../devtools/utils/log.js'
-import createStorybookStory from '../../../generateCodeFromFigma/handlers/createStorybookStory/createStorybookStory.js'
-import isFigmaNodeVisible from '../isFigmaNodeVisible/isFigmaNodeVisible.js'
-import type FigmaNodeProps from '../../../data/FigmaNodeProps.js'
-import type CreatedComponentsProps from '../../../data/CreatedComponentsProps.js'
-import doesFolderOrFileExist from '../../fileSystem/doesFolderOrFileExist.js'
-import readFile from '../../fileSystem/readFile.js'
+import shell from '../../../../../../../node/shell/shell.js'
 import groupArrayData from '../../../../../../../utils/array/groupArrayData/groupArrayData.js'
 import sleep from '../../../../../../../utils/misc/sleep/sleep.js'
+import type CreatedComponentsProps from '../../../data/CreatedComponentsProps.js'
+import type FigmaNodeProps from '../../../data/FigmaNodeProps.js'
+import type { GlobalDataProps } from '../../../generateCodeFromFigma/generateCodeFromFigma.js'
+import createStorybookStory from '../../../generateCodeFromFigma/handlers/createStorybookStory/createStorybookStory.js'
+import createFile from '../../fileSystem/createFile.js'
+import doesFolderOrFileExist from '../../fileSystem/doesFolderOrFileExist.js'
+import readFile from '../../fileSystem/readFile.js'
 import getIsComponentInLibFolder from '../../getIsComponentInLibFolder/getIsComponentInLibFolder.js'
-import shell from '../../../../../../../node/shell/shell.js'
-import clipboardy from '../../../../../../../../devtools/utils/copyToClipboard/copyToClipboard.js'
+import isFigmaNodeVisible from '../isFigmaNodeVisible/isFigmaNodeVisible.js'
 
+import getChildrenComponents from './handlers/getChildrenComponents/getChildrenComponents.js'
 import getComponentStyles from './handlers/getComponentStyles/getComponentStyles.js'
 import getSVGContent from './handlers/getSVGContent/getSVGContent.js'
-import getChildrenComponents from './handlers/getChildrenComponents/getChildrenComponents.js'
 import removeUnusedContainers from './handlers/removeUnusedContainers/removeUnusedContainers.js'
-import genComponentName from './utils/genComponentName/genComponentName.js'
 import getIsComponentVariant from './utils/componentVariants/getIsComponentVariant/getIsComponentVariant.js'
-import { global_getIdIsInFigmaNodeIdsNotToCreate } from './utils/global_figmaNodeIdsToNotCreate/global_figmaNodeIdsToNotCreate.js'
+import genComponentName from './utils/genComponentName/genComponentName.js'
 import getUsewebComponentWrapper from './utils/getUsewebComponentWrapper/getUsewebComponentWrapper.js'
 import {
   global_containersNotToCreate_add_children,
   global_containersNotToCreate_get,
 } from './utils/global_containersNotToCreate/global_containersNotToCreate.js'
+import { global_getIdIsInFigmaNodeIdsNotToCreate } from './utils/global_figmaNodeIdsToNotCreate/global_figmaNodeIdsToNotCreate.js'
 
 export type GenerateReactComponentProps = {
   globalData: GlobalDataProps
