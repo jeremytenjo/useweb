@@ -1,11 +1,11 @@
 // https://github.com/enquirer/enquirer
 import enquirer from 'enquirer'
 
-import buildSubPackages from '../../../devtools/compilePackages/utils/buildSubPackages/buildSubPackages.js'
-import getUsewebUiComponents from '../../utils/getUsewebUiComponents/getUsewebUiComponents.js'
-import getUiComponentNameFromPath from '../../utils/getUiComponentNameFromPath/getUiComponentNameFromPath.js'
 import log from '../../../../devtools/utils/log.js'
+import buildSubPackages from '../../../devtools/compilePackages/utils/buildSubPackages/buildSubPackages.js'
 import getUncommittedFiles from '../../../git/getUncommittedFiles/getUncommittedFiles.js'
+import getUiComponentNameFromPath from '../../utils/getUiComponentNameFromPath/getUiComponentNameFromPath.js'
+import getUsewebUiComponents from '../../utils/getUsewebUiComponents/getUsewebUiComponents.js'
 
 const { MultiSelect } = enquirer as any
 
