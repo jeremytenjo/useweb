@@ -20,6 +20,6 @@
     "swr": "2.0.4"
   },
   "devDependencies": {
-    "@useweb/compiler": "3.3.0"
+    "@useweb/compiler": "3.5.0"
   }
 }

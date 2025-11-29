@@ -25,7 +25,7 @@
     "@supabase/postgrest-js": "1.19.4",
     "@supabase/supabase-js": "2.55.0",
     "@useweb/async-tester": "3.2.1",
-    "@useweb/compiler": "3.4.0",
+    "@useweb/compiler": "3.5.0",
     "@useweb/use-async": "7.14.1",
     "@useweb/use-data": "23.0.7",
     "@useweb/use-data-subscription": "0.2.1",

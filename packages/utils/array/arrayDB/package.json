@@ -15,6 +15,6 @@
     "deploy:patch": "npm version patch && npm run build && npm publish --access public"
   },
   "devDependencies": {
-    "@useweb/compiler": "3.3.0"
+    "@useweb/compiler": "3.5.0"
   }
 }

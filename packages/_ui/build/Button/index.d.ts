@@ -1,6 +1,6 @@
 /// <reference types="react" />
-import { type ButtonProps as MuiButtonProps } from '@mui/material/Button';
 import type { BoxProps } from '@useweb/ui/Box';
+import { type ButtonProps as MuiButtonProps } from '@mui/material/Button';
 export type ButtonProps = MuiButtonProps & {
     name: string;
     component?: any;

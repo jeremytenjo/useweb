@@ -25,7 +25,7 @@
     "react-dom": "^18.0.0"
   },
   "devDependencies": {
-    "@useweb/compiler": "3.3.0",
+    "@useweb/compiler": "3.5.0",
     "@useweb/firebase": "^8.24.4"
   }
 }

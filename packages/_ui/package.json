@@ -1,6 +1,6 @@
 {
   "name": "@useweb/ui-builder",
-  "version": "21.63.25",
+  "version": "21.63.26",
   "description": "UI components to speed up app development",
   "main": "index.js",
   "type": "module",
@@ -46,7 +46,7 @@
     "motion": "12.11.3"
   },
   "devDependencies": {
-    "@useweb/compiler": "3.4.0",
+    "@useweb/compiler": "3.5.0",
     "is-url": "1.2.4",
     "react-phone-number-input": "3.3.7",
     "react-verification-code-input": "1.2.9"
