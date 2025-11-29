@@ -25,7 +25,7 @@ module.exports = async function generateTypes({
   const tscArgs = {
     esModuleInterop: true,
     isolatedModules: true,
-    jsx: 'react',
+    jsx: 'react-jsx',
     target,
     noImplicitAny: false,
     noImplicitReturns: false,
