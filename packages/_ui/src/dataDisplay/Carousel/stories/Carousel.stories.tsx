@@ -1,6 +1,6 @@
 //https://storybook.js.org/docs/react/writing-docs/docs-page
 import React from 'react'
-import Image, { ImageProps } from '@useweb/ui/Image'
+import Image, { type ImageProps } from '@useweb/ui/Image'
 
 import Carousel, { type CarouselProps } from '../src/index'
 

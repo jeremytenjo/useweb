@@ -1,5 +1,5 @@
-import React from 'react'
-import { type UseAsyncReturn } from '@useweb/use-async'
+import type React from 'react'
+import type { UseAsyncReturn } from '@useweb/use-async'
 
 type CommonProps = {
   exec: any

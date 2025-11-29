@@ -65,18 +65,7 @@
         "noUnsafeDeclarationMerging": "error"
       }
     },
-    "includes": [
-      "**",
-      "**/node_modules",
-      "**/build",
-      "**/.env",
-      "**/dist",
-      "**",
-      "**/node_modules",
-      "**/build",
-      "**/.env",
-      "**/dist"
-    ]
+    "includes": ["**"]
   },
   "javascript": {
     "formatter": {

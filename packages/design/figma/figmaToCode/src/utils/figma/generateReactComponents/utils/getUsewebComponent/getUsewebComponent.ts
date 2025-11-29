@@ -1,5 +1,5 @@
 import type FigmaNodeProps from '../../../../../data/FigmaNodeProps.js'
-import { type GlobalDataProps } from '../../../../../generateCodeFromFigma/generateCodeFromFigma.js'
+import type { GlobalDataProps } from '../../../../../generateCodeFromFigma/generateCodeFromFigma.js'
 
 export type GetUsewebComponentProps = {
   figmaNode: FigmaNodeProps

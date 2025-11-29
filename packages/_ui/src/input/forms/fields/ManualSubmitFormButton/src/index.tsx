@@ -1,4 +1,4 @@
-import React from 'react'
+import type React from 'react'
 import { useFormContext } from '@useweb/ui/Form'
 import type { ButtonProps } from '@useweb/ui/Button'
 import Button from '@useweb/ui/Button'

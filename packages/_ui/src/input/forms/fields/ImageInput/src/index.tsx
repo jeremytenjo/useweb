@@ -6,7 +6,7 @@ import type { FormFieldHeaderProps } from '@useweb/ui/FormFieldHeader'
 import type { FileInputProps, FileInputValueSchema } from '@useweb/ui/FileInput'
 import FileInput from '@useweb/ui/FileInput'
 import Skeleton from '@useweb/ui/Skeleton'
-import Avatar, { AvatarProps } from '@useweb/ui/Avatar'
+import Avatar, { type AvatarProps } from '@useweb/ui/Avatar'
 import SvgIcon, { type SvgIconProps } from '@mui/material/SvgIcon'
 
 export type ImageInputProps<FormSchema> = {

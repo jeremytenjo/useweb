@@ -1,4 +1,4 @@
-import React from 'react'
+import type React from 'react'
 import Box from '@useweb/ui/Box'
 import ErrorMessage from '@useweb/ui/ErrorMessage'
 import type { EmptyMessageProps } from '@useweb/ui/EmptyMessage'

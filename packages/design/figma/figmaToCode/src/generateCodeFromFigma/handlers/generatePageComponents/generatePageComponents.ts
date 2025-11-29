@@ -1,4 +1,4 @@
-import { type GlobalDataProps } from '../../generateCodeFromFigma.js'
+import type { GlobalDataProps } from '../../generateCodeFromFigma.js'
 import log from '../../../../../../../../devtools/utils/log.js'
 import generateReactComponents from '../../../utils/figma/generateReactComponents/generateReactComponents.js'
 

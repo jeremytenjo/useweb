@@ -1,6 +1,6 @@
 import type FigmaNodeProps from '../../../data/FigmaNodeProps.js'
 import figmaApiFetchApi from '../../../utils/figma/figmaApi/figmaApiFetchApi/figmaApiFetchApi.js'
-import { type GlobalDataProps } from '../../generateCodeFromFigma.js'
+import type { GlobalDataProps } from '../../generateCodeFromFigma.js'
 import log from '../../../../../../../../devtools/utils/log.js'
 import copyToClipboard from '../../../../../../../../devtools/utils/copyToClipboard/copyToClipboard.js'
 

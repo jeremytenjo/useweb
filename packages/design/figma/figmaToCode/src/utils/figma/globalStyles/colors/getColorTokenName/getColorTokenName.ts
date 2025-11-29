@@ -1,4 +1,4 @@
-import { type FigmaColorProps } from '../../../../../data/FigmaNodeProps.js'
+import type { FigmaColorProps } from '../../../../../data/FigmaNodeProps.js'
 import getHexFromObjectProps from '../../../getHexFromObjectProps/getHexFromObjectProps.js'
 import getRgbaFromObject from '../../../getRgbaFromObject/getRgbaFromObject.js'
 

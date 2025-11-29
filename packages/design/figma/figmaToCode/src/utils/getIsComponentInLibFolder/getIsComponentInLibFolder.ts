@@ -1,7 +1,7 @@
 import path from 'path'
 
 import glob from '../../../../../../../devtools/utils/glob.js'
-import { type GlobalDataProps } from '../../generateCodeFromFigma/generateCodeFromFigma.js'
+import type { GlobalDataProps } from '../../generateCodeFromFigma/generateCodeFromFigma.js'
 export type GetIsComponentInLibFolderProps = { globalData: GlobalDataProps; name: string }
 
 export default async function getIsComponentInLibFolder(

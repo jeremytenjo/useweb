@@ -4,7 +4,7 @@ import type { EmptyMessageProps } from '@useweb/ui/EmptyMessage'
 import EmptyMessage from '@useweb/ui/EmptyMessage'
 import ErrorMessage from '@useweb/ui/ErrorMessage'
 import type { UseDataReturn } from '@useweb/use-data'
-import React from 'react'
+import type React from 'react'
 
 export type UseDataListProps<DataSchema> = {
   asyncFunctionVariable: UseDataReturn<DataSchema, any, any>

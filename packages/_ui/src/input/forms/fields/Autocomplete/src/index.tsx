@@ -1,5 +1,5 @@
 import React from 'react'
-import { type BoxProps } from '@mui/material/Box'
+import type { BoxProps } from '@mui/material/Box'
 import { useComponentUiTheme } from '@useweb/ui-theme'
 import Popper from '@useweb/ui/Popper'
 import MuiAutocomplete, {

@@ -1,9 +1,8 @@
-import React from 'react'
-import { useComponentUiTheme } from '@useweb/ui-theme'
+import ActionBoxCtas, { type ActionBoxCtasProps } from '@useweb/ui/ActionBoxCtas'
 import type { BoxProps } from '@useweb/ui/Box'
 import Box from '@useweb/ui/Box'
 import SectionHeader, { type SectionHeaderProps } from '@useweb/ui/SectionHeader'
-import ActionBoxCtas, { type ActionBoxCtasProps } from '@useweb/ui/ActionBoxCtas'
+import { useComponentUiTheme } from '@useweb/ui-theme'
 
 export type ActionBoxProps = {
   children?: any

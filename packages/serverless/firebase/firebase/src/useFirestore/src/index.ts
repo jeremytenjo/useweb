@@ -1,5 +1,5 @@
 import type { DocumentReference, DocumentSnapshot } from 'firebase/firestore'
-import { type QueryDocumentSnapshot, type DocumentData } from 'firebase/firestore'
+import type { QueryDocumentSnapshot, DocumentData } from 'firebase/firestore'
 import {
   onSnapshot,
   collection,

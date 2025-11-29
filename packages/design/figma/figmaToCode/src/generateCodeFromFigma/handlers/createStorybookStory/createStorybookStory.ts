@@ -1,6 +1,6 @@
 import figmaApiFetchApi from '../../../utils/figma/figmaApi/figmaApiFetchApi/figmaApiFetchApi.js'
 import createFile from '../../../utils/fileSystem/createFile.js'
-import { type GlobalDataProps } from '../../generateCodeFromFigma.js'
+import type { GlobalDataProps } from '../../generateCodeFromFigma.js'
 import type FigmaNodeProps from '../../../data/FigmaNodeProps.js'
 import genComponentName from '../../../utils/figma/generateReactComponents/utils/genComponentName/genComponentName.js'
 import getIsComponentVariant from '../../../utils/figma/generateReactComponents/utils/componentVariants/getIsComponentVariant/getIsComponentVariant.js'

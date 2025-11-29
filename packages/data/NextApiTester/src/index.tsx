@@ -1,5 +1,5 @@
 import React from 'react'
-import { type RequestProps } from '@useweb/use-fetch'
+import type { RequestProps } from '@useweb/use-fetch'
 import FetchTester from '@useweb/fetch-tester'
 
 export type NextApiTesterProps = { name: string; payload?: RequestProps; port?: number }

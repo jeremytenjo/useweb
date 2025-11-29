@@ -1,8 +1,7 @@
-import React from 'react'
-import MuiButton, { type ButtonProps as MuiButtonProps } from '@mui/material/Button'
-import Box from '@mui/material/Box'
-import { useComponentUiTheme } from '@useweb/ui-theme'
 import type { BoxProps } from '@useweb/ui/Box'
+import { useComponentUiTheme } from '@useweb/ui-theme'
+import Box from '@mui/material/Box'
+import MuiButton, { type ButtonProps as MuiButtonProps } from '@mui/material/Button'
 
 export type ButtonProps = MuiButtonProps & {
   name: string

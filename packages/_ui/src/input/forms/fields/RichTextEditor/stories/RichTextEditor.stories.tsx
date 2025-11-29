@@ -1,5 +1,5 @@
 import Form from '../../../Form/src'
-import RichTextEditor, { RichTextEditorProps } from '../src'
+import RichTextEditor, { type RichTextEditorProps } from '../src'
 
 const defaultArgs: RichTextEditorProps<any> = {
   name: 'hello',

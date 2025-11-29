@@ -1,4 +1,4 @@
-import React from 'react'
+import type React from 'react'
 import MuiStepper, { type StepperProps as MuiStepperProps } from '@mui/material/Stepper'
 import Step from '@mui/material/Step'
 import StepLabel from '@mui/material/StepLabel'

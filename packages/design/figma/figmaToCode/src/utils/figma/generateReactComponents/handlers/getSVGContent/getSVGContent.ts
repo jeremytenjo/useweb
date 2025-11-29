@@ -1,6 +1,6 @@
 import fetch from 'node-fetch'
 
-import { type GlobalDataProps } from '../../../../../generateCodeFromFigma/generateCodeFromFigma.js'
+import type { GlobalDataProps } from '../../../../../generateCodeFromFigma/generateCodeFromFigma.js'
 import convertSVGToReactSVG from '../../../../convertSVGToReactSVG.js'
 import type FigmaNodeProps from '../../../../../data/FigmaNodeProps.js'
 import figmaApiFetchApi from '../../../figmaApi/figmaApiFetchApi/figmaApiFetchApi.js'

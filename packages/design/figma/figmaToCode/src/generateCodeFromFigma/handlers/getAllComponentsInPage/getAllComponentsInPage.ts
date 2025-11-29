@@ -1,5 +1,5 @@
 import type FigmaNodeProps from '../../../data/FigmaNodeProps.js'
-import { type CommandLineArgsProps } from '../getCommandLineArgs/getCommandLineArgs.js'
+import type { CommandLineArgsProps } from '../getCommandLineArgs/getCommandLineArgs.js'
 
 export type GetAllComponentsInPageProps = {
   figmaNode: FigmaNodeProps

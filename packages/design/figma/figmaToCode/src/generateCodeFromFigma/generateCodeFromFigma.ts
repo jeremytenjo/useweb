@@ -10,7 +10,7 @@ import getAllComponentsInPage from './handlers/getAllComponentsInPage/getAllComp
 import getCommandLineArgs, {
   type CommandLineArgsProps,
 } from './handlers/getCommandLineArgs/getCommandLineArgs.js'
-import { type FigmaToCodeConfigProps } from './handlers/getFigmaToCodeConfig/getFigmaToCodeConfig.js'
+import type { FigmaToCodeConfigProps } from './handlers/getFigmaToCodeConfig/getFigmaToCodeConfig.js'
 import getFigmaToCodeConfig from './handlers/getFigmaToCodeConfig/getFigmaToCodeConfig.js'
 import getFigmaNodeScreenshot from './handlers/getFigmaNodeScreenshot/getFigmaNodeScreenshot.js'
 

@@ -4,7 +4,7 @@ import chalk from 'chalk'
 
 import shell from '../../../../../packages/node/shell/shell.js'
 import glob from '../../../../../devtools/utils/glob.js'
-import { type EnquireDepReturn } from '../enquireDep/enquireDep'
+import type { EnquireDepReturn } from '../enquireDep/enquireDep'
 import log from '../../../../../devtools/utils/log.js'
 
 export type GetPackagesThatHaveDepProps = { depToUpdate: EnquireDepReturn }

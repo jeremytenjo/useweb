@@ -1,4 +1,4 @@
-import React from 'react'
+import type React from 'react'
 import Box from '@useweb/ui/Box'
 import type { DrawerProps } from '@useweb/ui/Drawer'
 import Drawer from '@useweb/ui/Drawer'

@@ -5,7 +5,7 @@ import type {
 } from '@useweb/use-infinite-list'
 import useInfiniteList from '@useweb/use-infinite-list'
 
-import InfiniteListBase, { InfiniteListBaseProps } from '@useweb/ui/InfiniteListBase'
+import InfiniteListBase, { type InfiniteListBaseProps } from '@useweb/ui/InfiniteListBase'
 
 export type InfiniteListFetcherProps<FetcherPayloadProps = any, CursorProps = any> = {
   totalSize: UseInfiniteListFetcherProps<FetcherPayloadProps, CursorProps>['totalSize']

@@ -1,5 +1,5 @@
 import React from 'react'
-import { type AlertColor } from '@mui/material/Alert'
+import type { AlertColor } from '@mui/material/Alert'
 import { createSvgIcon } from '@mui/material'
 import Text from '@useweb/ui/Text'
 import Box from '@useweb/ui/Box'

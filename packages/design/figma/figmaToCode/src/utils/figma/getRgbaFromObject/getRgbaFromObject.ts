@@ -1,4 +1,4 @@
-import { type FigmaColorProps } from '../../../data/FigmaNodeProps.js'
+import type { FigmaColorProps } from '../../../data/FigmaNodeProps.js'
 
 export type GetRgbaFromObjectProps = { figmaColor: FigmaColorProps }
 

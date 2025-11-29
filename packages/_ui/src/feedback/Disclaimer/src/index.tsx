@@ -1,4 +1,5 @@
-import React, { forwardRef, useState, useRef, cloneElement } from 'react'
+import type React from 'react'
+import { forwardRef, useState, useRef, cloneElement } from 'react'
 import Box from '@useweb/ui/Box'
 import Popper, { type PopperProps } from '@mui/material/Popper'
 import ClickAwayListener from '@mui/material/ClickAwayListener'

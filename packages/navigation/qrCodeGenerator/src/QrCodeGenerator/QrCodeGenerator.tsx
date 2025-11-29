@@ -1,4 +1,5 @@
-import React, { useState, useRef } from 'react'
+import type React from 'react'
+import { useState, useRef } from 'react'
 import Box from '@useweb/ui/Box'
 import Text from '@useweb/ui/Text'
 import Button from '@useweb/ui/Button'

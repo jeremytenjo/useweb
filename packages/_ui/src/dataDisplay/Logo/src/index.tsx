@@ -1,6 +1,6 @@
 import React from 'react'
 import Image from '@useweb/ui/Image'
-import { type BoxProps } from '@useweb/ui/Box'
+import type { BoxProps } from '@useweb/ui/Box'
 
 export type LogoProps = {
   width?: string

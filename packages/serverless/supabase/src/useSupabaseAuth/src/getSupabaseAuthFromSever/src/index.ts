@@ -1,4 +1,4 @@
-import { SupabaseClient } from '@supabase/supabase-js'
+import type { SupabaseClient } from '@supabase/supabase-js'
 import assert from '@useweb/assert'
 
 export type GetSupabaseAuthFromSeverProps = { supabaseServerClient: SupabaseClient }

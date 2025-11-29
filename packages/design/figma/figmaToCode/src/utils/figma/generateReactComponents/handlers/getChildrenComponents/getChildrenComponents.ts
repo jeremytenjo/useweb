@@ -1,6 +1,6 @@
 import path from 'path'
 
-import { type GlobalDataProps } from '../../../../../generateCodeFromFigma/generateCodeFromFigma.js'
+import type { GlobalDataProps } from '../../../../../generateCodeFromFigma/generateCodeFromFigma.js'
 import getImageFromImageRef from '../../../figmaApi/getImageFromImageRef/getImageFromImageRef.js'
 import getComponentStyles from '../getComponentStyles/getComponentStyles.js'
 import getIsShape from '../../../getIsShape/getIsShape.js'

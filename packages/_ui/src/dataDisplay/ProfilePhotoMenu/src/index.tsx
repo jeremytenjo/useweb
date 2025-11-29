@@ -1,7 +1,7 @@
 import React from 'react'
 import Box, { type BoxProps } from '@useweb/ui/Box'
 import Avatar from '@useweb/ui/Avatar'
-import Menu, { MenuProps } from '@useweb/ui/Menu'
+import Menu, { type MenuProps } from '@useweb/ui/Menu'
 import IconButton from '@useweb/ui/IconButton'
 
 export type ProfilePhotoMenuProps = {

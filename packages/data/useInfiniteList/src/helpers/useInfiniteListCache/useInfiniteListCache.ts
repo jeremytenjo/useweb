@@ -3,7 +3,7 @@ import type { UpdateTypes, RemoveTypes } from '@useweb/array-db'
 import arrayDB, { type AddTypes } from '@useweb/array-db'
 import assert from '@useweb/assert'
 
-import { type InternalFetcherReturn } from '../../'
+import type { InternalFetcherReturn } from '../../'
 import formatKey from '../../utils/formatKey'
 
 export type GlobalMutateProps<DataSchema> = {

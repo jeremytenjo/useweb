@@ -1,4 +1,5 @@
-import React, { useState } from 'react'
+import type React from 'react'
+import { useState } from 'react'
 import Button, { type ButtonProps } from '@useweb/ui/Button'
 import Dialog, { type DialogProps } from '@useweb/ui/Dialog'
 import ErrorMessage from '@useweb/ui/ErrorMessage'

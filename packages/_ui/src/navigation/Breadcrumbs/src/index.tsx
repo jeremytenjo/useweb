@@ -2,7 +2,7 @@ import React from 'react'
 import Box, { type BoxProps } from '@useweb/ui/Box'
 import Text from '@useweb/ui/Text'
 import Link from '@useweb/ui/Link'
-import Skeleton, { SkeletonProps } from '@useweb/ui/Skeleton'
+import Skeleton, { type SkeletonProps } from '@useweb/ui/Skeleton'
 import SvgIcon, { type SvgIconProps } from '@mui/material/SvgIcon'
 import { useComponentUiTheme } from '@useweb/ui-theme'
 

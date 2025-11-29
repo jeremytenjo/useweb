@@ -1,7 +1,7 @@
 import path from 'path'
 
 import createFile from '../../../../../../node/createFile/createFile.js'
-import { type PayloadProps } from '../../buildSubPackages'
+import type { PayloadProps } from '../../buildSubPackages'
 
 export type CreatePackageJsonProps = { payload: PayloadProps }
 

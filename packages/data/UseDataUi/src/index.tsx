@@ -1,5 +1,5 @@
-import React from 'react'
-import { type UseDataReturn } from '@useweb/use-data'
+import type React from 'react'
+import type { UseDataReturn } from '@useweb/use-data'
 
 type CommonProps<CommonPropsSchema> = {
   exec: any

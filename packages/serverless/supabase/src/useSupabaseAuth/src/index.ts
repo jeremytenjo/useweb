@@ -2,7 +2,7 @@ import { useEffect, useMemo } from 'react'
 import type { SupabaseClient, User, UserAttributes } from '@supabase/supabase-js'
 import create from 'zustand'
 import useAsync, { type UseAsyncProps } from '@useweb/use-async'
-import { PartialRequired } from '@useweb/use-data'
+import type { PartialRequired } from '@useweb/use-data'
 
 // type UserProfileSchemaConstraints = {
 //   id: string
@@ -124,7 +124,7 @@ export default function useSupabaseAuth<
 
         if (!authStore.user && userIsSignedIn && !authStore.isSigningIn) {
           try {
-            let userData = session?.user
+            const userData = session?.user
             authStore.setIsSigninIn(true)
 
             if (useAuthStore.getState().user === undefined) {

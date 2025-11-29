@@ -1,4 +1,4 @@
-import React from 'react'
+import type React from 'react'
 import Box from '@useweb/ui/Box'
 
 export type AppHeaderDesktopProps = {

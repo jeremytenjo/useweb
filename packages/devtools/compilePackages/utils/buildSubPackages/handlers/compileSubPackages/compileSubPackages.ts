@@ -2,7 +2,7 @@ import path from 'path'
 
 import chalk from 'chalk'
 
-import { type PayloadProps } from '../../buildSubPackages'
+import type { PayloadProps } from '../../buildSubPackages'
 import shell from '../../../../../../node/shell/shell.js'
 
 export default async function compileSubPackages({

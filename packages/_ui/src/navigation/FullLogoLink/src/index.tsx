@@ -1,6 +1,6 @@
 import React from 'react'
 import Image from '@useweb/ui/Image'
-import Link, { LinkProps } from '@useweb/ui/Link'
+import Link, { type LinkProps } from '@useweb/ui/Link'
 
 export type FullLogoLinkProps = {
   width?: string
