@@ -20,7 +20,9 @@ export type FetchingUiProps<ResultProps = any, ExecProps = any> = {
   resultComponent?: (props: { result: ResultProps }) => any
   triggerComponent?: (props: { exec: (props: ExecProps) => any }) => any
   func?: any
-  enableExecuteConfirmation?: boolean
+  enableExecuteConfirmation?: {
+    message: string
+  }
 }
 
 export default function FetchingUi<ResultProps = any, ExecProps = any>(
