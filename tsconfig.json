@@ -10,16 +10,15 @@
     "strict": false,
     "forceConsistentCasingInFileNames": true,
     "module": "ESNext",
-    "moduleResolution": "Node",
+    "moduleResolution": "bundler",
     "resolveJsonModule": true,
     "isolatedModules": true,
     "noImplicitAny": false,
     "noEmit": true,
     "jsx": "react-jsx",
-    "baseUrl": "./",
     "paths": {
-      "@/*": ["*"],
-      "*": ["devtools/ts/declaredModules/*"]
+      "@/*": ["./*"],
+      "*": ["./devtools/ts/declaredModules/*"]
     }
   },
   "incremental": true,

@@ -1,34 +1,67 @@
-<meta
-  name="description"
-  content="A component and utility library to speed up app development"
-/>
-<link rel="shortcut icon" href="/images/storybook.ico" />
-<link rel="icon" type="image/png" href="/images/storybook.png" sizes="192x192" />
-<link rel="manifest" href="/manifest.json" />
-<meta
-  name="viewport"
-  content="width=device-width,initial-scale=1,shrink-to-fit=no,user-scalable=0"
-/>
-<meta name="theme-color" content="#0A1930" />
-<link rel="apple-touch-icon" href="/images/storybook.png" />
-
-<!-- Facebook -->
-<meta property="og:url" content="http://useweb.dev" />
-<meta property="og:type" content="website" />
-<meta property="og:title" content="useweb.dev" />
-<meta
-  property="og:description"
-  content="A component and utility library to speed up app development"
-/>
-<meta property="og:image" content="https://useweb-lib.web.app/logo.png" />
+<link rel="icon" type="image/svg+xml" href="/images/logo/logo-storybook.svg" />
+<link rel="apple-touch-icon" href="/images/logo/logo-storybook.svg" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link
   href="https://fonts.googleapis.com/css2?family=Inter&display=swap"
   rel="stylesheet"
 />
+
 <style>
+  /* global */
   * {
     font-family: Inter !important;
+    border-radius: 0 !important;
+  }
+
+  /* siebar component search field */
+  .search-field {
+    outline: none !important;
+    background: #1b1c1d !important;
+  }
+
+  [aria-label='Tag filters'] {
+    background: #1b1c1d !important;
+  }
+
+  /* checkboxes */
+  input:checked {
+    background-color: #000 !important;
+  }
+
+  /* folder icons */
+  svg[type='group'],
+  /* story name icons */
+  svg[type='story'] {
+    color: #fff;
+  }
+
+  /* sidebar */
+  nav {
+    background-color: #000 !important;
+  }
+
+  nav div.sidebar-item[data-selected='true'],
+  nav div.sidebar-item:hover {
+    background-color: transparent !important;
+  }
+
+  nav button[data-testid='context-menu'] {
+    background: transparent !important;
+    box-shadow: none !important;
+  }
+
+  [data-trigger='DialogTrigger'] .sb-list {
+    background: #1b1c1d !important;
+  }
+
+  .list-item-open-in-editor:hover {
+    background: #3b3c3d !important;
+  }
+
+  /* error modal  */
+  #sidebar-bottom-wrapper {
+    display: none !important;
   }
 </style>

@@ -1,14 +1,16 @@
-// https://storybook.js.org/docs/react/configure/features-and-behavior
-import { addons } from '@storybook/manager-api'
-
-import theme from './theme/storybookTheme'
-
-const isProd = process.env.NODE_ENV === 'production'
+import { addons } from 'storybook/manager-api'
+import { create } from 'storybook/theming/create'
 
 addons.setConfig({
-  theme: theme(),
-  previewTabs: {
-    'storybook/docs/panel': { index: isProd ? -1 : 0 },
-  },
-  panelPosition: 'right',
+  theme: create({
+    base: 'dark',
+    brandTitle: 'Useweb',
+    brandImage: undefined,
+    brandTarget: '_blank',
+
+    // styles
+    colorSecondary: '#fff',
+    appContentBg: '#000',
+    barBg: '#000',
+  }),
 })
