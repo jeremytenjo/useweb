@@ -1,7 +1,7 @@
 import path from 'path'
 
-import getScriptCallArgs from './handlers/getScriptCallArgs/getScriptCallArgs.js'
 import generateStoriesList from './handlers/generateStoriesList/generateStoriesList.js'
+import getScriptCallArgs from './handlers/getScriptCallArgs/getScriptCallArgs.js'
 import runStorybookStartCli from './handlers/runStorybookStartCli/runStorybookStartCli.js'
 
 export type PayloadTypes = {
