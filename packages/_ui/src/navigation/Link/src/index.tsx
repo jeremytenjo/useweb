@@ -75,6 +75,10 @@ export type LinkProps = {
 } & Omit<NextLinkComposedProps, 'to' | 'linkAs' | 'href'> &
   Omit<MuiLinkProps, 'href' | 'nonce' | 'onResize' | 'onResizeCapture'>
 
+export type LinkComponent = React.ForwardRefExoticComponent<
+  LinkProps & React.RefAttributes<HTMLAnchorElement>
+>
+
 // A styled version of the Next.js Link component:
 // https://nextjs.org/docs/api-reference/next/link
 // https://github.com/mui/material-ui/blob/461c04bad5e1c840a5c51193fe5a6a699725f877/examples/nextjs-with-typescript/src/Link.tsx
@@ -121,7 +125,7 @@ const Link = React.forwardRef<HTMLAnchorElement, LinkProps>(function Link(props,
       {...other}
     />
   )
-})
+}) as LinkComponent
 
 export default Link
 
