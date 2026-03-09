@@ -3,7 +3,7 @@
 import Drawer, { type DrawerProps } from '../src/index'
 
 const defaultArgs: DrawerProps = {
-  name: 'Drawer',
+  open: false,
 }
 
 export default {

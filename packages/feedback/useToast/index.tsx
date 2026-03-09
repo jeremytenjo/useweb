@@ -1,7 +1,5 @@
 import { createContext, useContext, useState } from 'react'
 
-import Animation from '../../utils/Animation'
-
 export const ToastContext = createContext(null)
 
 export const ToastProvider = ({ children }) => {
@@ -34,9 +32,7 @@ export const ToastProvider = ({ children }) => {
       }}
     >
       {children}
-      <Animation name='outmostIn' returnsOnEnd style={{ zIndex: 999 }} show={Toast}>
-        {Toast && Toast}
-      </Animation>
+      <div style={{ zIndex: 999 }}>{Toast && Toast}</div>
     </ToastContext.Provider>
   )
 }

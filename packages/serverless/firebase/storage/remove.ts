@@ -15,13 +15,13 @@ export default async (_userId, _payload, _savePath) => {
     }
     return resultsDocs
   } else {
-    throw new Error(`Parameters with false need a value ${(userId, savePath)}`)
+    throw new Error(`Parameters with false need a value userId=${userId} savePath=${savePath}`)
   }
 }
 
 const one = async (userId, payload) => {
   return new Promise(async (resolve, reject) => {
-    const storageRef = firebase.storage().ref()
+    const storageRef = (firebase as any).storage().ref()
     const fileRef = storageRef.child(`users/${userId}/${payload}`)
 
     try {
@@ -33,7 +33,7 @@ const one = async (userId, payload) => {
   })
 }
 
-const mulitple = () => {
+const mulitple = (_payload) => {
   return new Promise(async () => {
     return ''
   })

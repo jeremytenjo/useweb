@@ -33,7 +33,7 @@ const Countdown = ({
   }
 
   const [timeLeft, setTimeLeft] = useState(calculateTimeLeft())
-  const [timerComponents, setTimerComponents] = useState()
+  const [timerComponents, setTimerComponents] = useState<JSX.Element[]>([])
   const timeLeftKeys = Object.keys(timeLeft)
   const seconds = 1000
 
@@ -70,8 +70,8 @@ const Countdown = ({
 
       newTimerComponents.push(
         <Fragment key={key}>
-          <Text styles={mergedTypographyStyles} text={`${timeLeftInterval} ${name}`} />
-          <Text styles={mergedTypographyStyles} text={`${separatorString}`} />
+          <Text style={mergedTypographyStyles} text={`${timeLeftInterval} ${name}`} />
+          <Text style={mergedTypographyStyles} text={`${separatorString}`} />
         </Fragment>,
       )
     })
@@ -83,7 +83,7 @@ const Countdown = ({
 
   return (
     <Box sx={{ ...styles.wrapper, ...wrapperStyles }}>
-      {timerComponents && timerComponents.length && timerComponents}
+      {timerComponents.length > 0 ? timerComponents : null}
     </Box>
   )
 }

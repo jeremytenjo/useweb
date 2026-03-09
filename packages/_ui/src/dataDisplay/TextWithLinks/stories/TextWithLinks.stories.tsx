@@ -3,7 +3,17 @@
 import TextWithLinks, { type TextWithLinksProps } from '../src/index'
 
 const defaultArgs: TextWithLinksProps = {
-  name: 'TextWithLinks',
+  content: [
+    {
+      text: {
+        text: 'Read the',
+      },
+      link: {
+        href: '#',
+        text: 'documentation',
+      },
+    },
+  ],
 }
 
 export default {

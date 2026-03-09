@@ -16,7 +16,7 @@ export default function SendNotificationStory({ fcmRegistrationToken }) {
 
   const send = () => {
     sendPushNotification.exec({
-      data: fcmRegistrationToken,
+      payload: fcmRegistrationToken,
     })
   }
 

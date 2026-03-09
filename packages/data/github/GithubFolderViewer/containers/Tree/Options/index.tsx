@@ -15,7 +15,9 @@ export default function Options() {
         marginBottom: 'xs',
       }}
     >
-      <Button text='Download' onClick={props.onDownloadAllFiles} size='small' />
+      <Button name='Download' onClick={props.onDownloadAllFiles} size='small'>
+        Download
+      </Button>
       {props.githubLink && (
         <a
           href={props.githubLink}

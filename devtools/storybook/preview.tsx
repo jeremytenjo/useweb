@@ -4,7 +4,7 @@ import { UiLocalizationProvider } from '../../packages/_ui/src/input/forms/field
 
 import UsewebTheme from './theme/usewebTheme'
 
-export default definePreview({
+export default definePreview<[]>({
   parameters: {
     controls: {
       matchers: {

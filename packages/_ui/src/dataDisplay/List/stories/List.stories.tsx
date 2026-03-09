@@ -2,7 +2,7 @@
 
 import { List, type ListProps } from './component'
 
-const defaultArgs: ListProps = {
+const defaultArgs: ListProps<JSX.Element> = {
   data: [<p key='1'>hola</p>, <p key='2'>hola</p>],
   ListItemComponent: () => {
     return <p>hola</p>
@@ -28,7 +28,7 @@ export const Default = {
   },
 }
 
-const variantArgs: ListProps = {
+const variantArgs: ListProps<JSX.Element> = {
   data: [<p key='1'>hola</p>, <p key='2'>hola</p>],
   ListItemComponent: () => {
     return (

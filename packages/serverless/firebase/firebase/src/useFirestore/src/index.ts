@@ -35,7 +35,7 @@ export function useFirestoreListener<
         const unsubscribe = onSnapshot(
           props.query,
           (doc) => {
-            next(null, doc.data())
+            next(null, doc.data() as DataSchema)
             props.onChange({ data: doc.data() as DataSchema, doc })
           },
           (error) => {

@@ -10,7 +10,9 @@ const defaultArgs: DialogProps = {
     console.log('onClose', { event, reason })
   },
   children: null,
-  title: 'Deactivate Account',
+  headerProps: {
+    title: 'Deactivate Account',
+  },
   ctas: (
     <>
       <Button

@@ -110,6 +110,7 @@ const Calendar = ({ onDateSelect, yearRange, events }) => {
               onClick={handleDaySelect}
               isCurrentDay={isCurrentDay}
               isActive={active}
+              gray={false}
               statuses={statuses}
               events={filterDate}
             />

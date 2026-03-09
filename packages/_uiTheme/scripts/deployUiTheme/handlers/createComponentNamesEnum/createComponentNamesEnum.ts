@@ -1,5 +1,5 @@
 import glob from '../../../../../../devtools/utils/glob.js'
-import createFile from '../../../../../design/figma/figmaToCode/src/utils/fileSystem/createFile.js'
+import createFile from '../../../../../node/createFile/createFile'
 import log from '../../../../../../devtools/utils/log.js'
 
 export default async function createComponentNamesEnum() {
@@ -31,7 +31,7 @@ export { muiComponents }
 export type ComponentNamesEnum = typeof muiComponents[number]`
   const filePath = `${rootPath}packages/_uiTheme/src/componentNamesEnum.ts`
 
-  await createFile({ filePath, fileContent, nojs: true, overwrite: true })
+  await createFile(filePath, fileContent, { nojs: true, noTimestamp: true })
   log.success(`Created Compoent names`)
   console.log(names.sort())
 }

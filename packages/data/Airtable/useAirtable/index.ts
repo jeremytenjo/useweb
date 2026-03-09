@@ -9,9 +9,16 @@ import create from './handlers/create'
 import update from './handlers/update'
 import remove from './handlers/remove'
 
+type UseAirtableOptions = {
+  method?: 'getPage' | 'find' | 'create' | 'update' | 'delete' | 'select'
+  data?: any
+  apiKey?: string
+  onSubmitSuccess?: (response: any) => any
+}
+
 export default function useAirtable(
-  baseId,
-  table,
+  baseId: string,
+  table: string,
   {
     method = 'select',
     data: initialData,
@@ -19,7 +26,7 @@ export default function useAirtable(
     onSubmitSuccess = () => {
       return null
     },
-  } = {},
+  }: UseAirtableOptions = {},
 ) {
   const fetchNextPageRef = useRef(null)
 
@@ -33,9 +40,9 @@ export default function useAirtable(
 
   const fetcher = (data = initialData) => {
     return new Promise(async (resolve, reject) => {
-      let mutlipleData = ''
+      let mutlipleData: any = null
       try {
-        let response = null
+        let response: any = null
         switch (method) {
           case 'getPage':
             mutlipleData = await getMultiple({ base, data })
@@ -64,10 +71,14 @@ export default function useAirtable(
       }
     })
   }
-  const dataHook = useAsync(fetcher)
+  const dataHook = useAsync({
+    fn: fetcher,
+  })
 
   const fetchNextPage = () => {
-    fetchNextPageRef.current()
+    if (typeof fetchNextPageRef.current === 'function') {
+      fetchNextPageRef.current()
+    }
   }
 
   return { ...dataHook, fetchNextPage }

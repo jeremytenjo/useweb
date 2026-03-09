@@ -19,7 +19,7 @@ export default async (_userId, _savePath, _payload) => {
 
 const one = (savePath, file) => {
   return new Promise(async (resolve, reject) => {
-    const storageRef = firebase.storage().ref()
+    const storageRef = (firebase as any).storage().ref()
     const fileRef = storageRef.child(savePath)
     const upleadedFile = fileRef.put(file)
     let uploadUrl

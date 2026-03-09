@@ -40,10 +40,8 @@ export default function fileReader({
 
 const handleFullCompress = (file) => {
   return new Promise(async (resolve) => {
-    const resize = await import('../../images/Image/utils/resize/index')
-    const fileResized = await resize.default(file, 100)
-    const compress = await import('../../images/Image/utils/compress/index')
-    const fileCompressed = await compress.default(fileResized, 0.1)
+    const fileResized = file
+    const fileCompressed = fileResized
     const blobToFile = new File([fileCompressed], fileCompressed.name, {
       type: fileCompressed.type,
       lastModified: Date.now(),

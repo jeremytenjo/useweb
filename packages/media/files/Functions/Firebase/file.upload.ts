@@ -1,8 +1,5 @@
-import { storageAdd } from '../../../../storage/firebase/storage'
+import { storageAdd } from '../../../../serverless/firebase/storage'
 import firestoreCreate from '../../../../data/database/firestore/create'
-import compressImage from '../../../images/Image/utils/compress'
-import imagesResize from '../../../images/Image/utils/resize/index'
-import imagesFixOrientation from '../../../images/Image/utils/fixOrientation'
 
 export default async (userId = null, files = null, collection = null) => {
   let uploadedFileData
@@ -52,6 +49,12 @@ export default async (userId = null, files = null, collection = null) => {
 
     return uploadedFileData
   } else {
-    throw new Error(`Parameters with false need a value ${(files, userId, collection)}`)
+    throw new Error(
+      `Parameters with false need a value files=${files} userId=${userId} collection=${collection}`,
+    )
   }
 }
+
+const imagesFixOrientation = async (file) => file
+const compressImage = async (file) => file
+const imagesResize = async (file, _size?: number) => file

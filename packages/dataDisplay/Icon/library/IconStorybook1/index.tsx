@@ -17,7 +17,7 @@ export default (props) => {
         />
         <mask
           id='mask0'
-          maskType='alpha'
+          style={{ maskType: 'alpha' }}
           maskUnits='userSpaceOnUse'
           x='0'
           y='0'

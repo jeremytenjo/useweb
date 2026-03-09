@@ -2,7 +2,22 @@
 
 import UseDataUi, { type UseDataUiProps } from '../src/index'
 
-const defaultArgs: UseDataUiProps<any> = {}
+const defaultArgs: UseDataUiProps<any> = {
+  asyncFunctionVariable: {
+    get: {
+      data: [],
+      fetching: false,
+      error: null,
+      exec: () => {
+        return null
+      },
+      dataIsEmpty: true,
+    },
+  } as any,
+  data: () => <div>data</div>,
+  loading: () => <div>loading</div>,
+  error: () => <div>error</div>,
+}
 
 export default {
   title: 'Data/UseDataUi',

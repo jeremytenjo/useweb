@@ -3,6 +3,7 @@
 import { GoogleAdUnit, type GoogleAdUnitProps } from './component'
 
 const defaultArgs: GoogleAdUnitProps = {
+  'data-id': 'GoogleAdUnitStory',
   isProd: false,
   dataAdClient: '',
   dataAdFormat: '',

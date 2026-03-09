@@ -27,7 +27,6 @@ const useSignInToGithub = () => {
         `https://github.com/login/oauth/access_token?client_secret=${client_secret}&client_id=${client_id}&code=${code}`,
         {
           credentials: 'same-origin',
-          'Access-Control-Allow-Origin': '*',
           headers: {
             Accept: 'application/json',
           },
@@ -45,7 +44,7 @@ const useSignInToGithub = () => {
       credentials: 'include',
       mode: 'no-cors',
     })
-    window.location = url
+    window.location.href = url
   }
 
   return {

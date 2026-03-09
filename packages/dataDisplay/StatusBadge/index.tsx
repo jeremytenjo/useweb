@@ -19,7 +19,7 @@ export default function StatusBadge(props) {
         backgroundColor: `--${data.backgroundColor}`,
       }}
     >
-      <Text text={data.text} styles={{ color: `--${data.foregroundColor}` }} />
+      <Text text={data.text} style={{ color: `--${data.foregroundColor}` }} />
       {data.icon}
     </Box>
   )

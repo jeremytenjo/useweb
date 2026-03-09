@@ -1,4 +1,4 @@
 export const hideSplashPage = () => {
-  const splashPage = document.querySelector('#splashPage')
-  if (splashPage) splashPage.style.opacity = 0
+  const splashPage = document.querySelector<HTMLElement>('#splashPage')
+  if (splashPage) splashPage.style.opacity = '0'
 }

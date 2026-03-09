@@ -65,7 +65,7 @@ const withComponent: FetchingUiProps = {
   result: {
     name: 'hello',
   },
-  component: ({ result }) => {
+  resultComponent: ({ result }) => {
     return <div>{result.name}</div>
   },
 }
@@ -108,7 +108,9 @@ const withExecuteConfirmation: FetchingUiProps = {
     await new Promise((resolve) => setTimeout(resolve, 1000))
     return { confirmed: true }
   },
-  enableExecuteConfirmation: true,
+  enableExecuteConfirmation: {
+    message: 'Are you sure?',
+  },
   triggerLabel: 'Yes',
 }
 

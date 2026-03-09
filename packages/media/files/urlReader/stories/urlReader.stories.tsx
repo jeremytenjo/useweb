@@ -23,7 +23,7 @@ const Template = (args) => {
       <ReactJson json={data.result} />
 
       <br />
-      {data.result?.file && <img src={data.result.file} />}
+      {data.result?.src && <img src={data.result.src} />}
     </>
   )
 }

@@ -65,12 +65,12 @@ export const StatusCon = styled.div`
 `
 
 // Variants
-const isCurrentDay = ({ isCurrentDay }, styles) => {
+const isCurrentDay = ({ isCurrentDay }: any, styles: any) => {
   return isCurrentDay && styles
 }
-const isgray = ({ gray }, styles) => {
+const isgray = ({ gray }: any, styles: any) => {
   return gray && styles
 }
-const isActive = ({ isActive }, styles) => {
+const isActive = ({ isActive }: any, styles: any) => {
   return isActive && styles
 }

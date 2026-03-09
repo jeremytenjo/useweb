@@ -13,11 +13,11 @@ const Wrapper = styled.div`
 const Variants = ({ Component: Toast }) => {
   return (
     <Wrapper>
-      <B title={`type = success`} noBackground>
+      <B title={`type = success`}>
         <Toast />
       </B>
 
-      <B title={`type = error`} noBackground>
+      <B title={`type = error`}>
         <Toast type='error' />
       </B>
     </Wrapper>
@@ -27,7 +27,7 @@ const Variants = ({ Component: Toast }) => {
 export default ({ onlyBase }) => {
   return V({
     dir: 'feedback/useToast',
-    styles: require.context('../styles', true, /index.js$/),
+    styles: (require as any).context('../styles', true, /index.js$/),
     Variants,
     onlyBase,
     noBase: true,

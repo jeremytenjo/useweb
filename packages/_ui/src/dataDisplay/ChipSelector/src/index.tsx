@@ -130,7 +130,6 @@ export default function ChipSelector<FormSchema>(
           setopenSelection(true)
         }}
         name={name}
-        placeholder={props.placeholder || name}
         displayEmpty
         multiple
         value={selectValues}

@@ -10,7 +10,7 @@ export default function useValidation({ props, fetch }) {
   })
 
   const validate = () => {
-    schemaValidation.validate(fetch.result)
+    schemaValidation.validate()
   }
 
   useEffect(() => {

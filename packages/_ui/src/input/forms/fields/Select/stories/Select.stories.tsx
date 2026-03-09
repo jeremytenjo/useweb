@@ -6,7 +6,11 @@ import Form from '../../../Form/src'
 
 import { Select, type SelectProps } from './component'
 
-const defaultArgs: SelectProps = {
+type StorySchema = {
+  season: number
+}
+
+const defaultArgs: SelectProps<StorySchema, number> = {
   name: 'season',
   label: 'Season',
   options: [

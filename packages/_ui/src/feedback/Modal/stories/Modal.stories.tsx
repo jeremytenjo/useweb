@@ -19,17 +19,15 @@ const Template = (props) => {
 
   return (
     <>
-      {!props.trigger && (
-        <button
-          onClick={() => {
-            return setOpen((s) => {
-              return !s
-            })
-          }}
-        >
-          Toggle
-        </button>
-      )}
+      <button
+        onClick={() => {
+          return setOpen((s) => {
+            return !s
+          })
+        }}
+      >
+        Toggle
+      </button>
 
       <Modal
         {...props}
@@ -55,7 +53,7 @@ const Hleoo = () => {
 const variantArgs: ModalProps = {
   open: false,
   onClose: undefined,
-  trigger: <Hleoo />,
+  children: <Hleoo />,
 }
 
 export const WithButton = {

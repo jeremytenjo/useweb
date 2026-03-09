@@ -1,7 +1,6 @@
 import fetch from 'node-fetch'
 
-import log from '../../../../../utils/log'
-import createFile from '../../../../../utils/files/createFile'
+import createFile from '../../../node/createFile/createFile'
 
 /**
  * @example
@@ -12,8 +11,8 @@ export default async function downloadImage(url, dest) {
     const res = await fetch(url)
     const fileContent = await res.text()
 
-    createFile(dest, fileContent, { nojs: true })
+    await createFile(dest, fileContent, { nojs: true, noTimestamp: true })
   } catch (error) {
-    log(`Error downloading image from ${url} \n ${error}`, { error: true })
+    console.error(`Error downloading image from ${url} \n ${error}`)
   }
 }

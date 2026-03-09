@@ -3,7 +3,7 @@
 import Countdown, { type CountdownProps } from '../src/index'
 
 const defaultArgs: CountdownProps = {
-  name: 'Countdown',
+  sx: {},
 }
 
 export default {

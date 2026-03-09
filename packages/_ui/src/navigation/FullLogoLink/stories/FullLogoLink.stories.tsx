@@ -3,7 +3,7 @@
 import FullLogoLink, { type FullLogoLinkProps } from '../src/index'
 
 const defaultArgs: FullLogoLinkProps = {
-  name: 'FullLogoLink',
+  href: '/',
 }
 
 export default {

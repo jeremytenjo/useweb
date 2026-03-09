@@ -6,7 +6,11 @@ import Form from '../../../Form/src'
 
 import { Switch, type SwitchProps } from './component'
 
-const defaultArgs: SwitchProps = {
+type StorySchema = {
+  isCreator: boolean
+}
+
+const defaultArgs: SwitchProps<StorySchema> = {
   name: 'isCreator',
 }
 

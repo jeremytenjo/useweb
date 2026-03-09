@@ -4,7 +4,11 @@ import Form from '@useweb/ui/Form'
 
 import { ChipSelector, type ChipSelectorProps } from './component'
 
-const defaultArgs: ChipSelectorProps = {
+type StorySchema = {
+  cate: string[]
+}
+
+const defaultArgs: ChipSelectorProps<StorySchema> = {
   name: 'cate',
   placeholder: 'categories',
   options: [

@@ -67,6 +67,5 @@ export function CreateARecord() {
 // }
 
 export default {
-  name: 'packages/airtable',
-  component: <div>hello</div>,
+  title: 'Data/Airtable',
 }
