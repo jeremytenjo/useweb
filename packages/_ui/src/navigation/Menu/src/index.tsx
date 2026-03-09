@@ -1,7 +1,7 @@
 import type React from 'react'
 import { cloneElement, useState } from 'react'
-import MuiMenu, { type MenuProps as MuiMenuProps } from '@mui/material/Menu'
 import Box from '@useweb/ui/Box'
+import MuiMenu, { type MenuProps as MuiMenuProps } from '@mui/material/Menu'
 
 export type MenuProps = Omit<MuiMenuProps, 'open' | 'onClose' | 'children'> & {
   id: string

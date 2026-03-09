@@ -1,6 +1,6 @@
 import type {
-  SuperCodeGeneratorTemplateSchema,
   SuperCodeGeneratorFilesSchema,
+  SuperCodeGeneratorTemplateSchema,
 } from '@jeremytenjo/super-code-generator'
 
 import { functionStoryFiles } from './story.js'

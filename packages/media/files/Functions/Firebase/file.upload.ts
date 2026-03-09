@@ -1,5 +1,5 @@
-import { storageAdd } from '../../../../serverless/firebase/storage'
 import firestoreCreate from '../../../../data/database/firestore/create'
+import { storageAdd } from '../../../../serverless/firebase/storage'
 
 export default async (userId = null, files = null, collection = null) => {
   let uploadedFileData

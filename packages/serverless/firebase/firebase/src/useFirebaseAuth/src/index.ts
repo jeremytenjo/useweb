@@ -1,9 +1,13 @@
 import { useEffect, useMemo } from 'react'
+import assert from '@useweb/assert'
+import useAsync, { type UseAsyncProps } from '@useweb/use-async'
+import useData, { type UseDataProps } from '@useweb/use-data'
+import useDataCache from '@useweb/use-data/useDataCache'
 import type { User } from 'firebase/auth'
 import {
+  type Auth as AuthInterface,
   onAuthStateChanged,
   signOut as signOutFromFirebase,
-  type Auth as AuthInterface,
 } from 'firebase/auth'
 import {
   collection,
@@ -18,10 +22,6 @@ import {
   where,
 } from 'firebase/firestore'
 import create from 'zustand'
-import useAsync, { type UseAsyncProps } from '@useweb/use-async'
-import assert from '@useweb/assert'
-import useData, { type UseDataProps } from '@useweb/use-data'
-import useDataCache from '@useweb/use-data/useDataCache'
 
 const usersCollectionName = 'users'
 

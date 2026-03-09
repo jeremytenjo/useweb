@@ -1,8 +1,8 @@
 import type React from 'react'
-import Box, { type BoxProps } from '@mui/material/Box'
-import { useComponentUiTheme } from '@useweb/ui-theme'
-import Text from '@useweb/ui/Text'
 import Skeleton, { type SkeletonProps } from '@useweb/ui/Skeleton'
+import Text from '@useweb/ui/Text'
+import { useComponentUiTheme } from '@useweb/ui-theme'
+import Box, { type BoxProps } from '@mui/material/Box'
 
 export type SectionHeaderProps = {
   title: string | React.ReactNode

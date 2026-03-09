@@ -1,5 +1,5 @@
 import assert from '@useweb/assert'
-import { Editor, type BaseEditor } from 'slate'
+import { type BaseEditor, Editor } from 'slate'
 
 import type { RichTextCustomElementTypesSchema } from '../../RichTextEditorEditable/RichTextEditorEditable.js'
 

@@ -1,6 +1,6 @@
 import type React from 'react'
-import create from 'zustand'
 import Box, { type BoxProps } from '@useweb/ui/Box'
+import create from 'zustand'
 
 import type { AppHeaderDesktopProps } from './components/AppHeaderDesktop/AppHeaderDesktop'
 import AppHeaderDesktop from './components/AppHeaderDesktop/AppHeaderDesktop'

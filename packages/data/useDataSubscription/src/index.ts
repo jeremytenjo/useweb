@@ -1,6 +1,6 @@
+import { useEffect } from 'react'
 import type { UseAsyncProps, UseAsyncReturn } from '@useweb/use-async'
 import useAsync from '@useweb/use-async'
-import { useEffect } from 'react'
 import useSWRSubscription, { type SWRSubscriptionOptions } from 'swr/subscription'
 
 type DataSchemaRoot = {

@@ -3,8 +3,8 @@ import { useState } from 'react'
 import Button, { type ButtonProps } from '@useweb/ui/Button'
 import Dialog, { type DialogProps } from '@useweb/ui/Dialog'
 import ErrorMessage from '@useweb/ui/ErrorMessage'
-import useAsync, { type UseAsyncProps } from '@useweb/use-async'
 import { useComponentUiTheme } from '@useweb/ui-theme'
+import useAsync, { type UseAsyncProps } from '@useweb/use-async'
 
 export type ConfirmationButtonProps<
   FetcherReturn = any,

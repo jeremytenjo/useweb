@@ -1,6 +1,6 @@
 import type {
-  SuperCodeGeneratorTemplateSchema,
   SuperCodeGeneratorFilesSchema,
+  SuperCodeGeneratorTemplateSchema,
 } from '@jeremytenjo/super-code-generator'
 
 // https://github.com/jeremytenjo/super-code-generator/tree/master#component-type-properties

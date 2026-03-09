@@ -2,9 +2,9 @@ import shell from 'child_process'
 
 import type { SuperCodeGeneratorTemplateSchema } from '@jeremytenjo/super-code-generator'
 
+import getNpmrc from '../utils/getNpmrc.js'
 import getPackageJsonCommon from '../utils/getPackageJsonCommon.js'
 import getReadme from '../utils/getReadme.js'
-import getNpmrc from '../utils/getNpmrc.js'
 
 import component from './component.js'
 import { componentStoryFiles } from './story.js'

@@ -1,10 +1,10 @@
 import type React from 'react'
 import Box from '@useweb/ui/Box'
-import ErrorMessage from '@useweb/ui/ErrorMessage'
-import type { EmptyMessageProps } from '@useweb/ui/EmptyMessage'
-import EmptyMessage from '@useweb/ui/EmptyMessage'
 import type { ButtonProps } from '@useweb/ui/Button'
 import Button from '@useweb/ui/Button'
+import type { EmptyMessageProps } from '@useweb/ui/EmptyMessage'
+import EmptyMessage from '@useweb/ui/EmptyMessage'
+import ErrorMessage from '@useweb/ui/ErrorMessage'
 import { useComponentUiTheme } from '@useweb/ui-theme'
 
 export type InfiniteListBaseProps<DataSchema> = {

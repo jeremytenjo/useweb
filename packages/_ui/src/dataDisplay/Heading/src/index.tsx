@@ -1,10 +1,10 @@
 import type React from 'react'
-import Box from '@useweb/ui/Box'
-import Text from '@useweb/ui/Text'
 import type { BoxProps } from '@useweb/ui/Box'
-import Skeleton from '@useweb/ui/Skeleton'
+import Box from '@useweb/ui/Box'
 import Button from '@useweb/ui/Button'
 import Link from '@useweb/ui/Link'
+import Skeleton from '@useweb/ui/Skeleton'
+import Text from '@useweb/ui/Text'
 import { useComponentUiTheme } from '@useweb/ui-theme'
 
 export type HeadingProps = {

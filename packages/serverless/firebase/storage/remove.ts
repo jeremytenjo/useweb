@@ -15,7 +15,9 @@ export default async (_userId, _payload, _savePath) => {
     }
     return resultsDocs
   } else {
-    throw new Error(`Parameters with false need a value userId=${userId} savePath=${savePath}`)
+    throw new Error(
+      `Parameters with false need a value userId=${userId} savePath=${savePath}`,
+    )
   }
 }
 

@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import useSWR, { mutate as swrMutate, useSWRConfig, type MutatorOptions } from 'swr'
+import useSWR, { type MutatorOptions, mutate as swrMutate, useSWRConfig } from 'swr'
 
 import formatKey from './utils/formatKey'
 

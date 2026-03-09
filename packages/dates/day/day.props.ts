@@ -1,4 +1,4 @@
-import { array, string, func, bool, number } from 'prop-types'
+import { array, bool, func, number, string } from 'prop-types'
 
 export const defaultProps = {
   number: 0,

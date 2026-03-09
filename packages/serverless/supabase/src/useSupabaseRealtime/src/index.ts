@@ -1,7 +1,7 @@
-import useDataSubscription from '@useweb/use-data-subscription'
 import assert from '@useweb/assert'
-import type { RealtimeChannel, SupabaseClient } from '@supabase/supabase-js'
 import type { UseAsyncOnErrorProps } from '@useweb/use-async'
+import useDataSubscription from '@useweb/use-data-subscription'
+import type { RealtimeChannel, SupabaseClient } from '@supabase/supabase-js'
 
 export type UseSupabaseRealtimeProps<T extends Record<string, any>> = {
   supabaseClient: SupabaseClient

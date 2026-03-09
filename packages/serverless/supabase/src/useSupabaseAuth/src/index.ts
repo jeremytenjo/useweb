@@ -1,8 +1,8 @@
 import { useEffect, useMemo } from 'react'
-import type { SupabaseClient, User, UserAttributes } from '@supabase/supabase-js'
-import create from 'zustand'
 import useAsync, { type UseAsyncProps } from '@useweb/use-async'
 import type { PartialRequired } from '@useweb/use-data'
+import type { SupabaseClient, User, UserAttributes } from '@supabase/supabase-js'
+import create from 'zustand'
 
 // type UserProfileSchemaConstraints = {
 //   id: string

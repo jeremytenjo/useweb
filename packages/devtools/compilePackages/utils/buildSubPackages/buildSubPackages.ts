@@ -2,9 +2,9 @@ import path from 'path'
 
 import chalk from 'chalk'
 
-import getSubPackagesList from './handlers/getSubPackagesList/getSubPackagesList.js'
 import compileSubPackages from './handlers/compileSubPackages/compileSubPackages.js'
 import createPackageJson from './handlers/createPackageJson/createPackageJson.js'
+import getSubPackagesList from './handlers/getSubPackagesList/getSubPackagesList.js'
 
 type BuildSubPackagesProps = {
   rootPackageName: string

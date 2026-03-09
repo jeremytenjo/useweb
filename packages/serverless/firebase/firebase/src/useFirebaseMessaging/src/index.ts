@@ -1,11 +1,11 @@
 import { useEffect, useRef, useState } from 'react'
-import {
-  getToken,
-  onMessage as messagingOnMessage,
-  isSupported,
-  getMessaging,
-} from 'firebase/messaging'
 import useAsync from '@useweb/use-async'
+import {
+  getMessaging,
+  getToken,
+  isSupported,
+  onMessage as messagingOnMessage,
+} from 'firebase/messaging'
 
 import useFirebase from '../../useFirebase/src'
 

@@ -1,10 +1,10 @@
 import type React from 'react'
-import { useComponentUiTheme } from '@useweb/ui-theme'
-import Box, { type BoxProps } from '@useweb/ui/Box'
-import Text from '@useweb/ui/Text'
 import type { AvatarProps } from '@useweb/ui/Avatar'
 import Avatar from '@useweb/ui/Avatar'
+import Box, { type BoxProps } from '@useweb/ui/Box'
 import Skeleton from '@useweb/ui/Skeleton'
+import Text from '@useweb/ui/Text'
+import { useComponentUiTheme } from '@useweb/ui-theme'
 
 export type InfoItemProps = {
   title: string | React.ReactNode

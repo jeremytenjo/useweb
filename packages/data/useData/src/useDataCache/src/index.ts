@@ -1,7 +1,8 @@
-import { mutate as swrMutate, type Cache, type MutatorOptions, useSWRConfig } from 'swr'
-import type { UpdateTypes, RemoveTypes } from '@useweb/array-db'
+import type { RemoveTypes, UpdateTypes } from '@useweb/array-db'
 import arrayDB, { type AddTypes } from '@useweb/array-db'
 import assert from '@useweb/assert'
+import { type Cache, type MutatorOptions, mutate as swrMutate, useSWRConfig } from 'swr'
+
 import formatKey from '../../useData/src/utils/formatKey'
 
 export type GlobalMutateProps<DataSchema> = {

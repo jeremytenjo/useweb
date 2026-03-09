@@ -1,5 +1,5 @@
-import JsFileDownloader from 'js-file-downloader'
 import useAsync, { type UseAsyncReturn } from '@useweb/use-async'
+import JsFileDownloader from 'js-file-downloader'
 
 type UseDownloadFromUrlProps = {
   url: string

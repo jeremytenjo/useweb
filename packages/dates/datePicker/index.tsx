@@ -1,5 +1,5 @@
-import Select from '@mui/material/Select'
 import MenuItem from '@mui/material/MenuItem'
+import Select from '@mui/material/Select'
 
 import monthList from '../utils/monthList'
 
@@ -13,7 +13,10 @@ export default function DatePicker({ type, onSelect, yearRange }: DatePickerProp
   const currentYear = new Date().getFullYear()
   const years =
     yearRange && yearRange.length === 2
-      ? Array.from({ length: yearRange[1] - yearRange[0] + 1 }, (_, i) => yearRange[0] + i)
+      ? Array.from(
+          { length: yearRange[1] - yearRange[0] + 1 },
+          (_, i) => yearRange[0] + i,
+        )
       : Array.from({ length: 20 }, (_, i) => currentYear - 10 + i)
 
   const options = type === 'month' ? monthList : years

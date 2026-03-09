@@ -3,11 +3,11 @@ import Airtable from 'airtable'
 
 import useAsync from '../../useAsync/src'
 
-import getSingle from './handlers/getSingle'
-import getMultiple from './handlers/getMultiple'
 import create from './handlers/create'
-import update from './handlers/update'
+import getMultiple from './handlers/getMultiple'
+import getSingle from './handlers/getSingle'
 import remove from './handlers/remove'
+import update from './handlers/update'
 
 type UseAirtableOptions = {
   method?: 'getPage' | 'find' | 'create' | 'update' | 'delete' | 'select'

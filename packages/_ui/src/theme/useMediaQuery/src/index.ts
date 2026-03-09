@@ -1,5 +1,5 @@
-import useTheme from '@mui/system/useTheme'
 import useMediaQueryMui from '@mui/material/useMediaQuery'
+import useTheme from '@mui/system/useTheme'
 
 export type UseMediaQueryProps = {
   type?: 'up' | 'down' | 'only' | 'not' | 'between'

@@ -1,7 +1,8 @@
+import Box from '@useweb/ui/Box'
+
 import RichTextEditorViewer, {
   type RichTextEditorViewerProps,
 } from '../src/RichTextEditorViewer/RichTextEditorViewer'
-import Box from '@useweb/ui/Box'
 
 const sampleContent = JSON.stringify([
   {

@@ -1,19 +1,19 @@
-import useGet, { type GetOptions, type GetReturn } from './handlers/useGet'
 import useCreate, {
   type CreateOptions,
   type CreateReturn,
   type CreatorProps as Creator,
 } from './handlers/useCreate'
-import useUpdate, {
-  type UpdateOptions,
-  type UpdateReturn,
-  type UpdaterProps as Updater,
-} from './handlers/useUpdate'
+import useGet, { type GetOptions, type GetReturn } from './handlers/useGet'
 import useRemove, {
   type RemoveOptions,
   type RemoveReturn,
   type RemoverProps as Remover,
 } from './handlers/useRemove'
+import useUpdate, {
+  type UpdateOptions,
+  type UpdateReturn,
+  type UpdaterProps as Updater,
+} from './handlers/useUpdate'
 
 export type PartialRequired<T> = { [P in keyof T]: T[P] | undefined }
 

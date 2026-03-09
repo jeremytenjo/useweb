@@ -1,3 +1,5 @@
+import assert from '@useweb/assert'
+import useAsync from '@useweb/use-async'
 import type { StorageReference } from 'firebase/storage'
 import {
   deleteObject,
@@ -6,8 +8,6 @@ import {
   ref,
   uploadBytes,
 } from 'firebase/storage'
-import assert from '@useweb/assert'
-import useAsync from '@useweb/use-async'
 
 export type UploadFileProps = { file: File; storageFolder: string }
 

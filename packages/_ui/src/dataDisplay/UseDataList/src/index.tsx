@@ -1,10 +1,10 @@
+import type React from 'react'
 import type { BoxProps } from '@useweb/ui/Box'
 import Box from '@useweb/ui/Box'
 import type { EmptyMessageProps } from '@useweb/ui/EmptyMessage'
 import EmptyMessage from '@useweb/ui/EmptyMessage'
 import ErrorMessage from '@useweb/ui/ErrorMessage'
 import type { UseDataReturn } from '@useweb/use-data'
-import type React from 'react'
 
 export type UseDataListProps<DataSchema> = {
   asyncFunctionVariable: UseDataReturn<DataSchema, any, any>

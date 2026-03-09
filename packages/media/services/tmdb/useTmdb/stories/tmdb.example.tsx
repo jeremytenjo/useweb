@@ -1,8 +1,8 @@
 import { useEffect } from 'react'
 
+import Image from '../../../../../_ui/src/dataDisplay/Image/src'
 import Text from '../../../../../_ui/src/dataDisplay/Text/src'
 import B from '../../../../../sb/variationBlock/index'
-import Image from '../../../../../_ui/src/dataDisplay/Image/src'
 
 import useTmdb from '..'
 

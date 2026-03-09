@@ -1,11 +1,11 @@
-import type { Object as TSObject } from 'ts-toolbelt'
+import type { BoxProps } from '@mui/material/Box'
 import type { ThemeOptions as MuiThemeOptions } from '@mui/material/styles'
 import { createTheme as createMuiTheme } from '@mui/material/styles'
-import type { BoxProps } from '@mui/material/Box'
+import type { Object as TSObject } from 'ts-toolbelt'
 
 import {
-  muiComponents,
   type ComponentNamesEnum as ComponentNamesEnumInit,
+  muiComponents,
 } from './componentNamesEnum'
 
 export type ComponentProps<ComponentPropsTypes = any> = {

@@ -1,4 +1,4 @@
-import { string, func, object, bool } from 'prop-types'
+import { bool, func, object, string } from 'prop-types'
 
 export const defaultProps = {
   style: {},

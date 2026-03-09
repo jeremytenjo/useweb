@@ -1,14 +1,18 @@
-import type { DocumentReference, DocumentSnapshot } from 'firebase/firestore'
-import type { QueryDocumentSnapshot, DocumentData } from 'firebase/firestore'
+import useDataSubscription from '@useweb/use-data-subscription'
+import type {
+  DocumentData,
+  DocumentReference,
+  DocumentSnapshot,
+  QueryDocumentSnapshot,
+} from 'firebase/firestore'
 import {
-  onSnapshot,
   collection,
   doc as firebaseDoc,
-  setDoc,
   getFirestore,
+  onSnapshot,
+  setDoc,
   updateDoc,
 } from 'firebase/firestore'
-import useDataSubscription from '@useweb/use-data-subscription'
 
 export type FirestoreDocumentType = QueryDocumentSnapshot<DocumentData>
 

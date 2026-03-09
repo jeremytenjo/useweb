@@ -1,9 +1,10 @@
 import { useEffect, useMemo } from 'react'
-import useSWR, { useSWRConfig, type MutatorOptions } from 'swr'
 import useLocalStorage from '@useweb/use-local-storage'
+import useSWR, { type MutatorOptions, useSWRConfig } from 'swr'
+
+import formatKey from '../utils/formatKey'
 
 import type { HandlerPayloadType } from '..'
-import formatKey from '../utils/formatKey'
 
 export type LocalStorageOptionsTypes = {
   getterFunction?: (options: { key: string }) => any

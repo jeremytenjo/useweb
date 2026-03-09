@@ -1,6 +1,7 @@
-import type { SupabaseClient } from '@supabase/supabase-js'
 import useData, { type UseDataProps } from '@useweb/use-data'
 import useDataCache from '@useweb/use-data/useDataCache'
+import type { SupabaseClient } from '@supabase/supabase-js'
+
 import getUserFromDatabase from '../../getUserFromDatabase/src/index'
 
 const usersCollectionName = 'users'

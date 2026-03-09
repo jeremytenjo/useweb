@@ -4,8 +4,8 @@ import ptrAnimatesMaterial from 'mobile-pull-to-refresh/dist/styles/material/ani
 
 import isTouchScreen from '../../../../screen/isTouchScreen'
 
-import createRefreshElement from './handlers/createRefreshElement'
 import addStylesToHead from './handlers/addStylesToHead'
+import createRefreshElement from './handlers/createRefreshElement'
 import vibrate from './utils/vibrate'
 
 type Options = {

@@ -2,8 +2,8 @@ import path from 'path'
 
 import chalk from 'chalk'
 
-import shell from '../../../../packages/node/shell/shell.js'
 import removeFolder from '../../../../packages/devtools/compiler/src/utils/removeFolder.js'
+import shell from '../../../../packages/node/shell/shell.js'
 
 export default async function buildStorybook() {
   const buildDirRoot = 'devtools/storybook/build'

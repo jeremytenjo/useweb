@@ -1,10 +1,10 @@
 import type React from 'react'
-import { useState, useRef } from 'react'
-import Box from '@useweb/ui/Box'
-import Text from '@useweb/ui/Text'
-import Button from '@useweb/ui/Button'
-import QRCode from 'react-qr-code'
+import { useRef, useState } from 'react'
 import assert from '@useweb/assert'
+import Box from '@useweb/ui/Box'
+import Button from '@useweb/ui/Button'
+import Text from '@useweb/ui/Text'
+import QRCode from 'react-qr-code'
 
 export type QrCodeGeneratorProps = {
   defaultUrl?: string

@@ -1,5 +1,5 @@
-import type { Object as TSObject } from 'ts-toolbelt'
 import useAsync, { type UseAsyncReturn } from '@useweb/use-async'
+import type { Object as TSObject } from 'ts-toolbelt'
 
 export type UrlReaderProps = { url: string }
 

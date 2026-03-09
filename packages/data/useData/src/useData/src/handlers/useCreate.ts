@@ -1,6 +1,6 @@
-import useAsync, { type UseAsyncReturn } from '@useweb/use-async'
 import arrayDB, { type AddTypes } from '@useweb/array-db'
 import type { UseAsyncOnErrorProps, UseAsyncOnLoadingProps } from '@useweb/use-async'
+import useAsync, { type UseAsyncReturn } from '@useweb/use-async'
 
 import type { HandlerPayloadType } from '..'
 

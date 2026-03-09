@@ -1,4 +1,4 @@
-import { string, bool, func, object, instanceOf, oneOfType } from 'prop-types'
+import { bool, func, instanceOf, object, oneOfType, string } from 'prop-types'
 
 export const defaultProps = {
   endDate: '2021-01-01',

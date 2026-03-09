@@ -31,8 +31,8 @@
     "lerna:soft-install-deps": "lerna exec 'npm i' --no-bail",
     "lerna:minor-update": "lerna exec 'npm i && npm version minor && npm run deploy' --no-bail",
     "lerna:audit-fix": "lerna exec 'npm audit fix' --no-bail",
-    "prettify": "biome format --write",
-    "tests:lint": "biome lint --write",
+    "prettify": "biome format --write && biome check --write",
+    "tests:lint": "biome lint --write && biome check --write",
     "helpers:updateDepAndPublish": "tsx ./scripts/packages/updateDepAndPublish/run.ts",
     "helpers:remove-empty-folders": "tsx ././scripts/helpers/files/removeEmptyFoldersInSrc/run.ts",
     "helpers:update-useweb-deps": "npm-check-updates -f /@useweb/*/ -u && npm i"

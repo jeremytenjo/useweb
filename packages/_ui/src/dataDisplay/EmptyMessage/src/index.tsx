@@ -1,13 +1,13 @@
 // https://i.pinimg.com/564x/ac/a1/97/aca197b1c56066f9b1fa303b7f394b74.jpg
 import type React from 'react'
-import Box, { type BoxProps } from '@mui/material/Box'
-import Text from '@useweb/ui/Text'
-import { useComponentUiTheme } from '@useweb/ui-theme'
-import type { LinkProps } from '@useweb/ui/Link'
-import Link from '@useweb/ui/Link'
 import type { ButtonProps } from '@useweb/ui/Button'
 import Button from '@useweb/ui/Button'
+import type { LinkProps } from '@useweb/ui/Link'
+import Link from '@useweb/ui/Link'
 import Skeleton from '@useweb/ui/Skeleton'
+import Text from '@useweb/ui/Text'
+import { useComponentUiTheme } from '@useweb/ui-theme'
+import Box, { type BoxProps } from '@mui/material/Box'
 
 export type EmptyMessageProps = {
   title?: string

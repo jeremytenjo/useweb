@@ -1,9 +1,9 @@
 import type React from 'react'
-import MuiStepper, { type StepperProps as MuiStepperProps } from '@mui/material/Stepper'
-import Step from '@mui/material/Step'
-import StepLabel from '@mui/material/StepLabel'
 import Text from '@useweb/ui/Text'
 import { useComponentUiTheme } from '@useweb/ui-theme'
+import Step from '@mui/material/Step'
+import StepLabel from '@mui/material/StepLabel'
+import MuiStepper, { type StepperProps as MuiStepperProps } from '@mui/material/Stepper'
 
 export type StepperProps = {
   steps: {
