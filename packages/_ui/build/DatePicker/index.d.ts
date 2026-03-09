@@ -1,4 +1,4 @@
-import React from 'react';
+import type React from 'react';
 import type { BoxProps } from '@useweb/ui/Box';
 import { MobileDatePicker as MuiDatePicker } from '@mui/x-date-pickers/MobileDatePicker';
 import { type RegisterOptions } from 'react-hook-form';

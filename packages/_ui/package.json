@@ -1,6 +1,6 @@
 {
   "name": "@useweb/ui-builder",
-  "version": "21.63.28",
+  "version": "21.64.0",
   "description": "UI components to speed up app development",
   "main": "index.js",
   "type": "module",
@@ -19,9 +19,9 @@
   "peerDependencies": {
     "@emotion/react": "^11.0.0",
     "@emotion/styled": "^11.0.0",
-    "@mui/material": "5.10.1",
-    "@mui/system": "^5.0.0",
-    "@mui/x-date-pickers": "6.0.4",
+    "@mui/material": "7.3.9",
+    "@mui/system": "7.3.9",
+    "@mui/x-date-pickers": "8.8.0",
     "@useweb/date": "1.2.1",
     "@useweb/firebase": "*",
     "@useweb/ui": "*",

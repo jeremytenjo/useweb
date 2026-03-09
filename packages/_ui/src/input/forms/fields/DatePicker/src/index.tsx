@@ -10,9 +10,10 @@ import FormFieldHeader from '@useweb/ui/FormFieldHeader'
 import { DefaultTextFieldClearComponent } from '@useweb/ui/TextField'
 import { useComponentUiTheme } from '@useweb/ui-theme'
 import { AdapterDayjs } from '@mui/x-date-pickers/AdapterDayjs'
+import { usePickerActionsContext } from '@mui/x-date-pickers/hooks'
 import { LocalizationProvider as MuiLocalizationProvider } from '@mui/x-date-pickers/LocalizationProvider'
-import type { MobileDatePickerProps as MuiMobileDatePickerProps } from '@mui/x-date-pickers/MobileDatePicker'
 import { MobileDatePicker as MuiDatePicker } from '@mui/x-date-pickers/MobileDatePicker'
+import type { PickersActionBarProps } from '@mui/x-date-pickers/PickersActionBar'
 import { type RegisterOptions, useFormContext } from 'react-hook-form'
 
 // Value is a string in ISO format
@@ -218,9 +219,9 @@ export const UiLocalizationProvider = (props: { children: any }) => {
 const acceptButtonVariant = 'black' as any
 const cancelButtonVariant = 'white' as any
 
-const ActionBar = (
-  props: MuiMobileDatePickerProps<any>['slots']['actionBar']['defaultProps'],
-) => {
+const ActionBar = (_props: PickersActionBarProps) => {
+  const { acceptValueChanges, cancelValueChanges } = usePickerActionsContext()
+
   return (
     <Box
       sx={{
@@ -237,7 +238,7 @@ const ActionBar = (
         data-id='DatePickerCancelButton'
         name='DatePickerCancelButton'
         variant={cancelButtonVariant}
-        onClick={props.onCancel}
+        onClick={cancelValueChanges}
         sx={{}}
       >
         Cancel
@@ -247,7 +248,7 @@ const ActionBar = (
         data-id='DatePickerOkButton'
         name='DatePickerOkButton'
         variant={acceptButtonVariant}
-        onClick={props.onAccept}
+        onClick={acceptValueChanges}
         sx={{}}
       >
         OK
