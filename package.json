@@ -70,7 +70,7 @@
     "@useweb/url-reader": "1.2.1",
     "@useweb/use-data": "23.0.10",
     "@useweb/use-data-subscription": "0.2.1",
-    "@storybook/nextjs-vite": "10.1.0-alpha.14",
+    "@storybook/nextjs-vite": "10.2.16",
     "@useweb/use-event-listener": "1.4.0",
     "@useweb/use-fetch": "1.6.0",
     "@useweb/use-infinite-list": "2.5.3",
@@ -115,7 +115,7 @@
   },
   "devDependencies": {
     "@next/bundle-analyzer": "15.3.4",
-    "@storybook/test-runner": "0.24.1-next.0",
+    "@storybook/test-runner": "0.24.2",
     "@types/glob": "8.1.0",
     "@types/node": "^20",
     "@types/react": "18.0.17",
@@ -135,7 +135,7 @@
     "esbuild": "0.16.17",
     "firebase-tools": "11.1.0",
     "framer-motion": "5.4.4",
-    "storybook": "10.1.0-alpha.14",
+    "storybook": "10.2.16",
     "fs-extra": "10.0.0",
     "glob": "7.2.0",
     "modify-json-file": "1.2.2",
@@ -146,6 +146,6 @@
     "tsx": "4.19.2",
     "typescript": "5.2.2",
     "vitest": "3.2.4",
-    "@storybook/nextjs-vite": "10.1.2"
+    "@storybook/nextjs-vite": "10.2.16"
   }
 }

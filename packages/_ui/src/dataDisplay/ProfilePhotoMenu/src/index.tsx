@@ -44,7 +44,6 @@ export default function ProfilePhotoMenu(props: ProfilePhotoMenuProps) {
                 sx={{
                   width: '40px',
                   height: '40px',
-                  borderRadius: '16px',
                   border: '2px solid',
                   borderColor: 'neutral.300',
                 }}

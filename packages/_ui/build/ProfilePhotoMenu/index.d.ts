@@ -1,6 +1,6 @@
 /// <reference types="react" />
 import { type BoxProps } from '@useweb/ui/Box';
-import { MenuProps } from '@useweb/ui/Menu';
+import { type MenuProps } from '@useweb/ui/Menu';
 export type ProfilePhotoMenuProps = {
     photoUrl: string | null | undefined;
     alt: string | undefined;
