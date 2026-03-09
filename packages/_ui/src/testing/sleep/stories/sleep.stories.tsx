@@ -13,7 +13,7 @@ const Template = () => {
   return (
     <button
       onClick={async () => {
-        await Component(500)
+        await Component({ ms: 500 })
       }}
     >
       Run sleep(500)
