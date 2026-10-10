@@ -1,7 +1,7 @@
 # Share
 
 ```js
-import { Share } from '@bit/tenjojeremy.web-features.share'
+import { Share } from '@bit/tenjojeremy.web-features.share';
 ```
 
 ##### Properties

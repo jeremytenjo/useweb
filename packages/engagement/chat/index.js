@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 
-/* eslint-disable react-hooks/exhaustive-deps */
+/* oxlint-disable react-hooks/exhaustive-deps */
 import { defaultProps, propTypes } from './props'
 import {
   ChatList,

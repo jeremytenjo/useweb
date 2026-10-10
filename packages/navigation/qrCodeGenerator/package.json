@@ -2,20 +2,20 @@
   "name": "@useweb/qr-code-generator",
   "version": "1.0.0",
   "description": "QR code generator that links to websites with support for center images",
+  "keywords": [
+    "generator",
+    "image",
+    "qr",
+    "qrcode",
+    "url",
+    "website"
+  ],
   "main": "build/index.js",
   "types": "build/index.d.ts",
   "scripts": {
     "build": "tsc",
     "dev": "tsc --watch"
   },
-  "keywords": [
-    "qr",
-    "qrcode",
-    "generator",
-    "website",
-    "url",
-    "image"
-  ],
   "dependencies": {
     "@useweb/assert": "*",
     "cross-fetch": "*",

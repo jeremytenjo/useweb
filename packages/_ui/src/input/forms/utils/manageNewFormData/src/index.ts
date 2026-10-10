@@ -36,7 +36,7 @@ export default function manageNewFormData<DataSchema extends object>() {
       requiredProps: ['formData'],
     })
 
-    if (!Boolean(p.formData instanceof FormData)) {
+    if (!(p.formData instanceof FormData)) {
       throw new Error('Expected formData to be an instance of FormData')
     }
 

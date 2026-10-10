@@ -1,12 +1,12 @@
 {
   "name": "@useweb/use-data-ui",
   "version": "1.10.0",
-  "main": "./build/index.js",
   "author": "Jeremy Tenjo",
-  "types": "./build/types/index.d.ts",
   "files": [
     "build"
   ],
+  "main": "./build/index.js",
+  "types": "./build/types/index.d.ts",
   "scripts": {
     "build": "node ./node_modules/@useweb/compiler/build --addUseClientDirective",
     "build:watch": "node ./node_modules/@useweb/compiler/build --watch",
@@ -14,12 +14,12 @@
     "deploy:minor": "npm run build && npm version minor && npm publish --access public",
     "deploy:patch": "npm run build && npm version patch && npm publish --access public"
   },
-  "peerDependencies": {
-    "react": "18.1.0",
-    "react-dom": "18.1.0",
-    "@useweb/use-data": "latest"
-  },
   "devDependencies": {
     "@useweb/compiler": "3.5.0"
+  },
+  "peerDependencies": {
+    "@useweb/use-data": "latest",
+    "react": "18.1.0",
+    "react-dom": "18.1.0"
   }
 }

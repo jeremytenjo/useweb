@@ -1,13 +1,13 @@
 {
   "name": "@useweb/throw-error",
   "version": "1.0.0",
-  "main": "./build/index.js",
-  "type": "module",
   "author": "Jeremy Tenjo",
-  "types": "./build/types/index.d.ts",
   "files": [
     "build"
   ],
+  "type": "module",
+  "main": "./build/index.js",
+  "types": "./build/types/index.d.ts",
   "scripts": {
     "build": "node ./node_modules/@useweb/compiler/build",
     "build:watch": "node ./node_modules/@useweb/compiler/build --watch",

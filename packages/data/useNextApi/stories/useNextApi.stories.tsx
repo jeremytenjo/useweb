@@ -11,7 +11,7 @@ export default {
   args: defaultArgs,
 }
 
-// eslint-disable-next-line @typescript-eslint/no-unused-vars
+// oxlint-disable-next-line typescript/no-unused-vars
 const Template = (args) => {
   return <>Next js api{/* <useNextApi {...args} /> */}</>
 }

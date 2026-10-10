@@ -1,0 +1,77 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": ["oxc", "typescript", "react"],
+  "jsPlugins": [
+    {
+      "name": "arrow-body-style",
+      "specifier": "oxlint-plugin-arrow-body-style"
+    }
+  ],
+  "ignorePatterns": [
+    "**/node_modules/**",
+    "**/.next/**",
+    "**/dist/**",
+    "**/build/**",
+    "**/build-ios/**",
+    "**/build-web/**",
+    "**/xcuserdata/**",
+    "website-cleaner-suite-chrome/*.js",
+    "website-cleaner-suite-chrome/*.css",
+    "website-cleaner-suite-chrome/build-marker.json",
+    "website-cleaner-suite-chrome/defaults.json",
+    "website-cleaner-suite-safari/web/*.js",
+    "convex/_generated/**",
+    "integrations/Convex/data/_generated/**",
+    "integrations/Convex/data/_generated",
+    "integrations/ComfyUI/workflows/**"
+  ],
+  "rules": {
+    "react/static-components": "off",
+
+    "eslint/no-unused-expressions": "off",
+
+    "eslint/no-sparse-arrays": "off",
+
+    "react/preserve-manual-memoization": "off",
+
+    "react/refs": "off",
+    "react/purity": "off",
+
+    "react-hooks/exhaustive-deps": "off",
+    "react/set-state-in-effect": "off",
+    "react/immutability": "off",
+
+    "no-const-assign": "warn",
+    "no-console": "off",
+    "no-debugger": "warn",
+    "no-duplicate-case": "error",
+    "no-extra-non-null-assertion": "error",
+    "no-unneeded-ternary": "error",
+    "no-unreachable": "error",
+    "no-unused-vars": "warn",
+    "no-undef": "error",
+    "no-unsafe-finally": "error",
+    "no-useless-catch": "warn",
+    "react/jsx-key": "error",
+    "react/no-children-prop": "error",
+    "react/no-danger-with-children": "error",
+    "react/jsx-no-target-blank": "error",
+    "typescript/no-empty-object-type": "error",
+    "typescript/no-explicit-any": "off",
+    "typescript/no-import-type-side-effects": "error",
+    "typescript/no-namespace": "off",
+    "typescript/no-unsafe-declaration-merging": "error",
+    "typescript/prefer-as-const": "error",
+    "typescript/no-useless-empty-export": "off",
+    "arrow-body-style/always": "error"
+  },
+  "env": {
+    "builtin": true,
+    "browser": true,
+    "node": true
+  },
+  "globals": {
+    "browser": "readonly",
+    "chrome": "readonly"
+  }
+}

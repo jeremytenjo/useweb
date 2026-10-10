@@ -23,31 +23,31 @@ npm install @useweb/qr-code-generator
 ### Function API
 
 ```typescript
-import { generateQrCode } from '@useweb/qr-code-generator'
+import { generateQrCode } from '@useweb/qr-code-generator';
 
 // Basic QR code generation
 const result = await generateQrCode({
   url: 'https://example.com',
-})
+});
 
-console.log(result.dataUrl) // Base64 data URL
-console.log(result.buffer) // PNG Buffer
+console.log(result.dataUrl); // Base64 data URL
+console.log(result.buffer); // PNG Buffer
 ```
 
 ### React Component
 
 ```tsx
-import { QrCodeGenerator } from '@useweb/qr-code-generator'
+import { QrCodeGenerator } from '@useweb/qr-code-generator';
 
 function App() {
   return (
     <QrCodeGenerator
-      defaultUrl='https://example.com'
+      defaultUrl="https://example.com"
       onGenerate={({ dataUrl, url }) => {
-        console.log('Generated QR code for:', url)
+        console.log('Generated QR code for:', url);
       }}
     />
-  )
+  );
 }
 ```
 
@@ -67,7 +67,7 @@ const result = await generateQrCode({
   },
   backgroundColor: '#ffffff',
   foregroundColor: '#000000',
-})
+});
 ```
 
 ### Custom Styled QR Code
@@ -79,25 +79,25 @@ const result = await generateQrCode({
   backgroundColor: '#f8f9fa',
   foregroundColor: '#212529',
   errorCorrectionLevel: 'M',
-})
+});
 ```
 
 ### React Component with Center Image
 
 ```tsx
 <QrCodeGenerator
-  defaultUrl='https://useweb.org'
+  defaultUrl="https://useweb.org"
   size={350}
   centerImage={{
     src: 'https://placehold.co/70x70/4285F4/FFFFFF?text=LOGO',
     size: 70,
     borderRadius: 12,
   }}
-  errorCorrectionLevel='H'
-  backgroundColor='#ffffff'
-  foregroundColor='#000000'
+  errorCorrectionLevel="H"
+  backgroundColor="#ffffff"
+  foregroundColor="#000000"
   showDownloadButton={true}
-/>
+/>;
 ```
 
 ## API Reference
@@ -122,10 +122,10 @@ Generates a QR code with the specified options.
 
 ```typescript
 {
-  dataUrl: string // Base64 data URL
-  buffer: Buffer // PNG buffer
-  canvas: Canvas // Canvas object
-  size: number // Final size
+  dataUrl: string; // Base64 data URL
+  buffer: Buffer; // PNG buffer
+  canvas: Canvas; // Canvas object
+  size: number; // Final size
 }
 ```
 

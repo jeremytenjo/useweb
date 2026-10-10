@@ -58,7 +58,7 @@ export default function CheckboxGroup<FormSchema, DataSchema extends string[]>(
                 if (e.value) {
                   newValues = [...currentValues, option.value]
                 } else {
-                  newValues = currentValues.filter((value) => value !== option.value)
+                  newValues = currentValues.filter((value) => { return value !== option.value })
                 }
 
                 field.setValue({

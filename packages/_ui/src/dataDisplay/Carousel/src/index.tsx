@@ -219,7 +219,7 @@ export default function Carousel(defaultProps: CarouselProps) {
             '& > *': {
               flex: `0 0 ${slideWidth}`,
               ...(props.customSlideWidth && {
-                flex: props.customSlideWidth.map((w) => `0 0 ${w}`),
+                flex: props.customSlideWidth.map((w) => { return `0 0 ${w}` }),
               }),
               maxWidth: '100%',
               mr: gap,
@@ -243,7 +243,7 @@ export default function Carousel(defaultProps: CarouselProps) {
                 <Box
                   key={index}
                   data-id={`CarouselPagination_${index}`}
-                  onClick={() => scrollTo({ scrollTo: index })}
+                  onClick={() => { return scrollTo({ scrollTo: index }) }}
                   sx={{
                     width: '8px',
                     height: '8px',

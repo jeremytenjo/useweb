@@ -5,7 +5,7 @@ export default function getUncommittedFiles() {
 
   try {
     const output = execSync(command).toString()
-    const unCommittedFiles = output.split('\n').filter((file) => file.trim() !== '')
+    const unCommittedFiles = output.split('\n').filter((file) => { return file.trim() !== '' })
 
     return { unCommittedFiles }
   } catch (error) {

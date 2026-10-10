@@ -1,4 +1,4 @@
-/* eslint-disable @typescript-eslint/ban-ts-comment */
+/* oxlint-disable typescript/ban-ts-comment */
 import * as React from 'react'
 // https://nextjs.org/docs/api-reference/next/link
 import type { LinkProps as NextLinkProps } from 'next/link'
@@ -10,8 +10,10 @@ import { styled } from '@mui/material/styles'
 // Add support for the sx prop for consistency with the other branches.
 const Anchor = styled('a')({})
 
-interface NextLinkComposedProps
-  extends Omit<NextLinkProps, 'href' | 'as' | 'onClick' | 'onMouseEnter'> {
+interface NextLinkComposedProps extends Omit<
+  NextLinkProps,
+  'href' | 'as' | 'onClick' | 'onMouseEnter'
+> {
   to: NextLinkProps['href']
   linkAs?: NextLinkProps['as']
   dynamicHref?: DynamicHrefProps
@@ -118,7 +120,7 @@ const Link = React.forwardRef<HTMLAnchorElement, LinkProps>(function Link(props,
         '&:active': {
           color: 'currentColor',
         },
-        pointerEvents: Boolean(nextjsProps?.to) ? 'auto' : 'none',
+        pointerEvents: nextjsProps?.to ? 'auto' : 'none',
         ...sx,
       }}
       {...newTabProps}

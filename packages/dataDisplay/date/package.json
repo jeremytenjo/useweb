@@ -1,13 +1,13 @@
 {
   "name": "@useweb/date",
   "version": "2.8.0",
-  "main": "./build/index.js",
   "author": "Jeremy Tenjo",
-  "types": "./build/types/index.d.ts",
-  "type": "module",
   "files": [
     "build"
   ],
+  "type": "module",
+  "main": "./build/index.js",
+  "types": "./build/types/index.d.ts",
   "scripts": {
     "build": "node ./node_modules/@useweb/compiler/build",
     "build:watch": "node ./node_modules/@useweb/compiler/build --watch",
@@ -15,12 +15,12 @@
     "deploy:minor": "npm run build && npm version minor && npm publish --access public",
     "deploy:patch": "npm run build && npm version patch && npm publish --access public"
   },
+  "dependencies": {
+    "dayjs": "1.11.7"
+  },
   "devDependencies": {
     "@useweb/async-tester": "2.32.0",
     "@useweb/compiler": "3.5.0",
     "@useweb/use-async": "7.4.0"
-  },
-  "dependencies": {
-    "dayjs": "1.11.7"
   }
 }

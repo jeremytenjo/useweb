@@ -15,9 +15,9 @@ export default function DatePicker({ type, onSelect, yearRange }: DatePickerProp
     yearRange && yearRange.length === 2
       ? Array.from(
           { length: yearRange[1] - yearRange[0] + 1 },
-          (_, i) => yearRange[0] + i,
+          (_, i) => { return yearRange[0] + i },
         )
-      : Array.from({ length: 20 }, (_, i) => currentYear - 10 + i)
+      : Array.from({ length: 20 }, (_, i) => { return currentYear - 10 + i })
 
   const options = type === 'month' ? monthList : years
 

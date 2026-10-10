@@ -18,7 +18,7 @@ export default {
   },
 }
 
-// eslint-disable-next-line @typescript-eslint/no-unused-vars
+// oxlint-disable-next-line typescript/no-unused-vars
 const Template = (args: typeof defaultArgs) => {
   const fn = async (triggerProps = {}) => {
     return getHumanDate({ ...args, ...triggerProps })

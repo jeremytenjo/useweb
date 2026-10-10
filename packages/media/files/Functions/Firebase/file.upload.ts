@@ -55,6 +55,6 @@ export default async (userId = null, files = null, collection = null) => {
   }
 }
 
-const imagesFixOrientation = async (file) => file
-const compressImage = async (file) => file
-const imagesResize = async (file, _size?: number) => file
+const imagesFixOrientation = async (file) => { return file }
+const compressImage = async (file) => { return file }
+const imagesResize = async (file, _size?: number) => { return file }

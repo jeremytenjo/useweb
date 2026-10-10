@@ -3,7 +3,7 @@
  * This file is auto generated
  */
 
-/* eslint-disable react/no-unknown-property */
+/* oxlint-disable react/no-unknown-property */
 import Icon from '../../src'
 
 export default (props) => {

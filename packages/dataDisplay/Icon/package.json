@@ -1,22 +1,22 @@
 {
   "name": "@useweb/icon",
   "version": "0.5.0",
-  "main": "./build/index.js",
   "author": "Jeremy Tenjo",
-  "types": "./build/types/index.d.ts",
   "files": [
     "build"
   ],
+  "main": "./build/index.js",
+  "types": "./build/types/index.d.ts",
   "scripts": {
     "build": "node ./node_modules/@useweb/compiler/build",
     "build:watch": "node ./node_modules/@useweb/compiler/build --watch",
     "deploy": "npm run build && npm publish --access public"
   },
+  "devDependencies": {
+    "@useweb/compiler": "3.5.0"
+  },
   "peerDependencies": {
     "react": "^18.0.0",
     "styled-components": "^5.3.3"
-  },
-  "devDependencies": {
-    "@useweb/compiler": "3.5.0"
   }
 }

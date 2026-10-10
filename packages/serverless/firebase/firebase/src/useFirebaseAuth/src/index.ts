@@ -464,7 +464,7 @@ export function useUsers<
 >(props: UseUserProps<UserSchema> = {}) {
   // hook
   const users = useData<UserSchema>({
-    id: Boolean(props?.id)
+    id: props?.id
       ? `${usersCollectionName}/${props?.id.includes('undefined') ? '_' : props.id}`
       : undefined,
     get: {

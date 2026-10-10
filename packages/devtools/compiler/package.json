@@ -1,11 +1,11 @@
 {
   "name": "@useweb/compiler",
   "version": "3.5.0",
-  "main": "./build/index.js",
   "author": "Jeremy Tenjo",
   "files": [
     "build"
   ],
+  "main": "./build/index.js",
   "scripts": {
     "build": "node ./src/index --node",
     "build:watch": "node ./src/index --node --watch",
@@ -13,13 +13,13 @@
     "minor": "npm run build && npm version minor && npm publish --access public",
     "patch": "npm run build && npm version patch && npm publish --access public"
   },
-  "peerDependencies": {
-    "esbuild": "^0.14.38",
-    "typescript": "^5.2.2"
-  },
   "dependencies": {
     "command-line-args": "^5.2.0",
     "concurrently": "^6.4.0",
     "glob": "^7.2.0"
+  },
+  "peerDependencies": {
+    "esbuild": "^0.14.38",
+    "typescript": "^5.2.2"
   }
 }

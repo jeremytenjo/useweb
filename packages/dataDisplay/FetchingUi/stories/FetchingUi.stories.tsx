@@ -105,7 +105,7 @@ export const WithTriggerComponent = {
 const withExecuteConfirmation: FetchingUiProps = {
   ...defaultArgs,
   onClick: async () => {
-    await new Promise((resolve) => setTimeout(resolve, 1000))
+    await new Promise((resolve) => { return setTimeout(resolve, 1000) })
     return { confirmed: true }
   },
   enableExecuteConfirmation: {

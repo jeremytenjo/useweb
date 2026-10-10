@@ -1,12 +1,12 @@
 {
   "name": "@useweb/ui-builder",
   "version": "22.0.0",
-  "description": "UI components to speed up app development",
-  "main": "index.js",
-  "type": "module",
   "private": true,
-  "author": "Jeremy Tenjo",
+  "description": "UI components to speed up app development",
   "license": "ISC",
+  "author": "Jeremy Tenjo",
+  "type": "module",
+  "main": "index.js",
   "types": "index.d.ts",
   "scripts": {
     "build": "tsx ./scripts/buildUiPackage/run.ts",
@@ -16,14 +16,22 @@
     "deploy:patch": "npm version patch && npm run build && cd build && npm publish --access public",
     "deploy:with-ui-theme-update": "tsx ./scripts/deployUi/run.ts && npm run updateRootUsewebDeps"
   },
+  "devDependencies": {
+    "@useweb/compiler": "3.5.0",
+    "is-url": "1.2.4",
+    "react-phone-number-input": "3.3.7",
+    "react-verification-code-input": "1.2.9"
+  },
   "peerDependencies": {
     "@emotion/react": "^11.0.0",
     "@emotion/styled": "^11.0.0",
     "@mui/material": "7.3.9",
     "@mui/system": "7.3.9",
     "@mui/x-date-pickers": "8.8.0",
+    "@useweb/animate-number-counter": "0.2.0",
     "@useweb/date": "1.2.1",
     "@useweb/firebase": "*",
+    "@useweb/format-to-units": "1.0.6",
     "@useweb/ui": "*",
     "@useweb/ui-theme": "2.108.0",
     "@useweb/use-data": "*",
@@ -31,6 +39,7 @@
     "@useweb/use-infinite-list": "^1.0.0",
     "embla-carousel-autoplay": "^8.0.0",
     "embla-carousel-react": "^8.0.0",
+    "motion": "12.11.3",
     "next": "^13.0.0",
     "react": "^18.0.0",
     "react-dom": "^18.0.0",
@@ -40,16 +49,7 @@
     "slate-history": "0.109.0",
     "slate-react": "0.110.1",
     "ts-toolbelt": "^9.6.0",
-    "zustand": "4.*",
-    "@useweb/animate-number-counter": "0.2.0",
-    "@useweb/format-to-units": "1.0.6",
-    "motion": "12.11.3"
-  },
-  "devDependencies": {
-    "@useweb/compiler": "3.5.0",
-    "is-url": "1.2.4",
-    "react-phone-number-input": "3.3.7",
-    "react-verification-code-input": "1.2.9"
+    "zustand": "4.*"
   },
   "peerDependenciesMeta": {
     "next": {

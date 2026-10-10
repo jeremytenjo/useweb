@@ -43,7 +43,7 @@ export default function PixelPerfect(props: PixelPerfectProps) {
   const file = useUrlReader()
 
   useEffect(() => {
-    if (Boolean(url)) {
+    if (url) {
       file.exec({ url })
     }
   }, [url])

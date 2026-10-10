@@ -1,23 +1,23 @@
 {
   "name": "@useweb/base64-to-blob",
   "version": "1.0.0",
-  "main": "./build/index.js",
   "author": "Jeremy Tenjo",
-  "types": "./build/types/index.d.ts",
   "files": [
     "build"
   ],
+  "main": "./build/index.js",
+  "types": "./build/types/index.d.ts",
   "scripts": {
     "build": "node ./node_modules/@useweb/compiler/build",
     "build:watch": "node ./node_modules/@useweb/compiler/build --watch",
     "deploy": "npm run build && npm publish --access public"
   },
+  "devDependencies": {
+    "@useweb/compiler": "3.5.0"
+  },
   "peerDependencies": {
     "@useweb/use-async": "^4.4.2",
     "react-json-view": "^1.21.3",
     "ts-toolbelt": "^9.6.0"
-  },
-  "devDependencies": {
-    "@useweb/compiler": "3.5.0"
   }
 }

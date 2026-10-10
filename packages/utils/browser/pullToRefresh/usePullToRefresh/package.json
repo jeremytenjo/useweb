@@ -1,21 +1,21 @@
 {
   "name": "@useweb/use-pull-to-refresh",
   "version": "2.5.0",
-  "main": "./build/index.js",
   "author": "Jeremy Tenjo",
-  "types": "./build/types/index.d.ts",
   "files": [
     "build"
   ],
+  "main": "./build/index.js",
+  "types": "./build/types/index.d.ts",
   "scripts": {
     "build": "node ./node_modules/@useweb/compiler/build",
     "build:watch": "node ./node_modules/@useweb/compiler/build --watch",
     "deploy": "npm run build && npm publish --access public"
   },
-  "peerDependencies": {
-    "react": "^18.0.0"
-  },
   "devDependencies": {
     "mobile-pull-to-refresh": "^0.2.2"
+  },
+  "peerDependencies": {
+    "react": "^18.0.0"
   }
 }

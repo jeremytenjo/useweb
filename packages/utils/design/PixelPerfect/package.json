@@ -1,16 +1,21 @@
 {
   "name": "@useweb/pixel-perfect",
   "version": "6.2.0",
-  "main": "./build/index.js",
   "author": "Jeremy Tenjo",
-  "types": "./build/types/index.d.ts",
   "files": [
     "build"
   ],
+  "main": "./build/index.js",
+  "types": "./build/types/index.d.ts",
   "scripts": {
     "build": "node ./node_modules/@useweb/compiler/build",
     "build:watch": "node ./node_modules/@useweb/compiler/build --watch",
     "deploy": "npm run build && npm publish --access public"
+  },
+  "dependencies": {
+    "@useweb/url-reader": "^1.2.1",
+    "@useweb/use-event-listener": "^1.2.0",
+    "@useweb/use-key-press": "1.3.0"
   },
   "peerDependencies": {
     "@emotion/react": "^11.0.0",
@@ -19,10 +24,5 @@
     "@mui/system": "^5.0.0",
     "react": "^18.0.0",
     "react-dom": "^18.0.0"
-  },
-  "dependencies": {
-    "@useweb/url-reader": "^1.2.1",
-    "@useweb/use-event-listener": "^1.2.0",
-    "@useweb/use-key-press": "1.3.0"
   }
 }

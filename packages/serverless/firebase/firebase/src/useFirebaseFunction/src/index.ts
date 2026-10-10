@@ -4,7 +4,7 @@ import useFirebase from '../../useFirebase/src'
 
 export type UseFirebaseFunctionProps = {
   name: string
-  // eslint-disable-next-line no-undef
+  // oxlint-disable-next-line no-undef
   fetchOptions?: RequestInit
   onResult?: UseAsyncProps['onResult']
   onLoading?: UseAsyncProps['onLoading']
@@ -81,7 +81,7 @@ export type GoogleCloudFunctionProps<PayloadSchema = any> = {
     }
   }
   options?: UseFirebaseFunctionFetchProps<PayloadSchema>
-  // eslint-disable-next-line no-undef
+  // oxlint-disable-next-line no-undef
   fetchOptions?: RequestInit
   defaultProdUrl?: string
 }

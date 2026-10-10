@@ -1,5 +1,5 @@
-// eslint-disable-next-line no-extra-semi
-// eslint-disable-next-line @typescript-eslint/no-extra-semi
+// oxlint-disable-next-line no-extra-semi
+// oxlint-disable-next-line typescript/no-extra-semi
 ;(async () => {
   const path = require('path')
   const esbuild = require('esbuild')

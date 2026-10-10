@@ -1,4 +1,4 @@
-/* eslint-disable no-undef */
+/* oxlint-disable no-undef */
 type Props = {
   selector: string
   behavior?: ScrollBehavior

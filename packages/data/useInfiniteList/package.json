@@ -1,12 +1,12 @@
 {
   "name": "@useweb/use-infinite-list",
   "version": "2.5.3",
-  "main": "./build/index.js",
   "author": "Jeremy Tenjo",
-  "types": "./build/types/index.d.ts",
   "files": [
     "build"
   ],
+  "main": "./build/index.js",
+  "types": "./build/types/index.d.ts",
   "scripts": {
     "build": "node ./node_modules/@useweb/compiler/build --indexDtsDirPathFallback types",
     "build:watch": "node ./node_modules/@useweb/compiler/build --watch",
@@ -14,15 +14,15 @@
     "deploy:minor": "npm run build && npm version minor && npm publish --access public",
     "deploy:patch": "npm run build && npm version patch && npm publish --access public"
   },
-  "peerDependencies": {
-    "@useweb/use-async": "7.6.8",
+  "devDependencies": {
     "@useweb/async-tester": "3.2.1",
+    "@useweb/compiler": "3.5.0",
+    "@useweb/use-async": "7.6.8"
+  },
+  "peerDependencies": {
+    "@useweb/async-tester": "3.2.1",
+    "@useweb/use-async": "7.6.8",
     "react": "^18.0.0",
     "swr": "2.0.4"
-  },
-  "devDependencies": {
-    "@useweb/compiler": "3.5.0",
-    "@useweb/use-async": "7.6.8",
-    "@useweb/async-tester": "3.2.1"
   }
 }

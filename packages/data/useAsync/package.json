@@ -1,12 +1,12 @@
 {
   "name": "@useweb/use-async",
   "version": "7.14.1",
-  "main": "./build/index.js",
   "author": "Jeremy Tenjo",
-  "types": "./build/types/index.d.ts",
   "files": [
     "build"
   ],
+  "main": "./build/index.js",
+  "types": "./build/types/index.d.ts",
   "scripts": {
     "build": "node ./node_modules/@useweb/compiler/build",
     "build:watch": "node ./node_modules/@useweb/compiler/build --watch",
@@ -14,10 +14,10 @@
     "deploy:minor": "npm version minor && npm run build && npm publish --access public",
     "deploy:patch": "npm version patch && npm run build && npm publish --access public"
   },
-  "peerDependencies": {
-    "react": "^18.0.0"
-  },
   "devDependencies": {
     "@useweb/compiler": "3.5.0"
+  },
+  "peerDependencies": {
+    "react": "^18.0.0"
   }
 }

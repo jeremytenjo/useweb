@@ -22,7 +22,7 @@ type TokenResponseProps = {
 
 export type RequestGoogleAccountAccessTokenReturn = {
   tokenResponse: TokenResponseProps | undefined
-  // eslint-disable-next-line no-undef
+  // oxlint-disable-next-line no-undef
   client: ReturnType<typeof google.accounts.oauth2.initTokenClient> | undefined
 }
 
@@ -56,7 +56,7 @@ export default async function requestGoogleAccountAccessToken(
   assert({ props })
 
   return new Promise((resolve, reject) => {
-    // biome-ignore lint/correctness/noUndeclaredVariables: <needed for google identity>
+    // oxlint-disable-next-line no-undef
     const client = google.accounts.oauth2.initTokenClient({
       client_id: props.clientId,
       scope: props.scopes.join(' '),
@@ -84,7 +84,7 @@ export function revokeGoogleAccountAccess(props: RevokeGoogleAccountAccessProps)
 
   return new Promise((resolve) => {
     try {
-      // biome-ignore lint/correctness/noUndeclaredVariables: <needed for google identity>
+      // oxlint-disable-next-line no-undef
       google.accounts.oauth2.revoke(props.accessToken, () => {
         resolve(true)
       })
@@ -107,7 +107,7 @@ export const getHasGrantedAllScopes = (props: GetHasGrantedAllScopesProps) => {
   const [firstScope] = props.scopes
   props.scopes.shift()
 
-  // biome-ignore lint/correctness/noUndeclaredVariables: <needed for google identity>
+  // oxlint-disable-next-line no-undef
   const hasGrantedAllScopes = google.accounts.oauth2.hasGrantedAllScopes(
     props.tokenResponse,
     firstScope,
@@ -118,7 +118,7 @@ export const getHasGrantedAllScopes = (props: GetHasGrantedAllScopesProps) => {
 }
 
 const checkIfScriptLoaded = () => {
-  // biome-ignore lint/correctness/noUndeclaredVariables: <needed for google identity>
+  // oxlint-disable-next-line no-undef
   if (!google) {
     throw new Error(
       `Missing google identity script tag in <head> 'https://accounts.google.com/gsi/client'`,

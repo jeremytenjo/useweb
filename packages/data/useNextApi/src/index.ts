@@ -3,7 +3,7 @@ import useAsync, { type UseAsyncProps } from '@useweb/use-async'
 
 export type UseNextApiProps = Omit<UseAsyncProps, 'fn'> & {
   name: string
-  // eslint-disable-next-line no-undef
+  // oxlint-disable-next-line no-undef
   fetchOptions?: RequestInit
   onResult?: (result: any) => any
   onError?: (error: any) => any
@@ -29,12 +29,12 @@ export default function UseNextApi({
     body: {} as any,
   },
 }: UseNextApiProps): Omit<UseAsyncReturn, 'exec'> & {
-  // eslint-disable-next-line no-undef
+  // oxlint-disable-next-line no-undef
   fetcher: (fetchOptions: RequestInit) => Promise<any>
-  // eslint-disable-next-line no-undef
+  // oxlint-disable-next-line no-undef
   exec: (options?: RequestInit) => void
 } {
-  // eslint-disable-next-line no-undef
+  // oxlint-disable-next-line no-undef
   const fetcher = async (fetchOptions = {} as RequestInit) => {
     const options = { ...defaultFetchOptions, ...fetchOptions }
     const url = `api/${name}`
@@ -58,7 +58,7 @@ export default function UseNextApi({
     onLoading,
   })
 
-  // eslint-disable-next-line no-undef
+  // oxlint-disable-next-line no-undef
   const exec = (options = {} as RequestInit) => {
     cloudFunction.exec(options)
   }

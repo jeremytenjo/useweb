@@ -29,7 +29,7 @@ export default function Avatar(props: AvatarProps) {
   const [src, setSrc] = React.useState(undefined)
 
   React.useEffect(() => {
-    if (Boolean(props.src)) {
+    if (props.src) {
       setSrc(props.src)
     }
   }, [props.src])

@@ -229,7 +229,7 @@ export default function QrCodeGenerator(props: QrCodeGeneratorProps) {
       const link = document.createElement('a')
       const deviceName = selectedDevice
         .replace(/-/g, ' ')
-        .replace(/\b\w/g, (l) => l.toUpperCase())
+        .replace(/\b\w/g, (l) => { return l.toUpperCase() })
       link.download = `qr-wallpaper-${deviceName.replace(/\s/g, '-')}-${Date.now()}.png`
       link.href = canvas.toDataURL('image/png')
 
@@ -277,7 +277,7 @@ export default function QrCodeGenerator(props: QrCodeGeneratorProps) {
           }}
           {...({
             value: url,
-            onChange: (e: React.ChangeEvent<HTMLInputElement>) => setUrl(e.target.value),
+            onChange: (e: React.ChangeEvent<HTMLInputElement>) => { return setUrl(e.target.value) },
             onKeyPress: handleKeyPress,
           } as any)}
         />
@@ -347,7 +347,7 @@ export default function QrCodeGenerator(props: QrCodeGeneratorProps) {
                   {...({
                     value: downloadFormat,
                     onChange: (e: React.ChangeEvent<HTMLSelectElement>) =>
-                      setDownloadFormat(e.target.value as 'svg' | 'png'),
+                      { return setDownloadFormat(e.target.value as 'svg' | 'png') },
                   } as any)}
                 >
                   <option value='svg'>SVG (Vector)</option>
@@ -390,7 +390,7 @@ export default function QrCodeGenerator(props: QrCodeGeneratorProps) {
                   {...({
                     value: wallpaperStyle,
                     onChange: (e: React.ChangeEvent<HTMLSelectElement>) =>
-                      setWallpaperStyle(e.target.value),
+                      { return setWallpaperStyle(e.target.value) },
                   } as any)}
                 >
                   <option value='gradient-purple'>Purple Gradient</option>
@@ -417,7 +417,7 @@ export default function QrCodeGenerator(props: QrCodeGeneratorProps) {
                   {...({
                     value: selectedDevice,
                     onChange: (e: React.ChangeEvent<HTMLSelectElement>) =>
-                      setSelectedDevice(e.target.value),
+                      { return setSelectedDevice(e.target.value) },
                   } as any)}
                 >
                   <option value='iphone-15-pro-max'>iPhone 15 Pro Max</option>

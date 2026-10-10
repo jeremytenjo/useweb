@@ -8,7 +8,7 @@ export type UrlReaderReturn = {
 }
 
 export default async function urlReader(props: UrlReaderProps): Promise<UrlReaderReturn> {
-  if (!Boolean(props.url)) return { src: '' }
+  if (!props.url) return { src: '' }
 
   const file = await fetch(props?.url)
   const fileBlob = await file.blob()

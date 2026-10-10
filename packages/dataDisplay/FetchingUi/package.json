@@ -1,12 +1,12 @@
 {
   "name": "@useweb/fetching-ui",
   "version": "7.2.4",
-  "main": "./build/index.js",
   "author": "Jeremy Tenjo",
-  "types": "./build/types/index.d.ts",
   "files": [
     "build"
   ],
+  "main": "./build/index.js",
+  "types": "./build/types/index.d.ts",
   "scripts": {
     "build": "node ./node_modules/@useweb/compiler/build",
     "build:watch": "node ./node_modules/@useweb/compiler/build --watch",
@@ -14,18 +14,18 @@
     "deploy:minor": "npm run build && npm version minor && npm publish --access public",
     "deploy:patch": "npm run build && npm version patch && npm publish --access public"
   },
+  "devDependencies": {
+    "@useweb/compiler": "3.5.0"
+  },
   "peerDependencies": {
     "@emotion/react": "^11.0.0",
     "@emotion/styled": "^11.0.0",
     "@mui/material": "7.3.9",
     "@useweb/ui": "^21.0.0",
+    "json-to-ts": "^1.7.0",
     "react": "^18.0.0",
-    "react-dom": "^18.0.0",
-    "react-json-view": "^1.21.3",
     "react-code-blocks": "^0.0.9-0",
-    "json-to-ts": "^1.7.0"
-  },
-  "devDependencies": {
-    "@useweb/compiler": "3.5.0"
+    "react-dom": "^18.0.0",
+    "react-json-view": "^1.21.3"
   }
 }

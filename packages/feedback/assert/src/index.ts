@@ -59,7 +59,7 @@ export default function assert<PropsSchema = object>(props: AssertProps<PropsSch
     if (missingProps.length) {
       throw new Error(`Missing props: ${missingProps.join(',')}`, throwExtra)
     }
-  } else if (!Boolean(props.condition)) {
+  } else if (!props.condition) {
     throw new Error(`condition failed`, throwExtra)
   }
 }

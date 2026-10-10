@@ -1,35 +1,35 @@
 {
   "name": "@useweb/supabase-builder",
   "version": "2.2.1",
+  "private": true,
   "author": "Jeremy Tenjo",
   "type": "module",
-  "private": true,
   "scripts": {
     "build": "tsx ./scripts/buildServices/run.ts",
     "deploy:patch": "npm version patch && npm run build && cd build && npm publish --access public",
     "deploy:minor": "npm version minor && npm run build && cd build && npm publish --access public",
     "deploy:major": "npm version major && npm run build && cd build && npm publish --access public"
   },
-  "peerDependencies": {
-    "@supabase/postgrest-js": "1.19.4",
-    "@supabase/supabase-js": "^2.0.0",
-    "@useweb/async-tester": "3.2.1",
-    "@useweb/use-async": "7.14.1",
-    "@useweb/use-data": "23.0.7",
-    "@useweb/use-data-subscription": "0.2.1",
-    "react": "^18.0.0",
-    "zustand": "4.1.1",
-    "@useweb/assert": "2.2.4"
-  },
   "devDependencies": {
     "@supabase/postgrest-js": "1.19.4",
     "@supabase/supabase-js": "2.55.0",
+    "@useweb/assert": "2.2.4",
     "@useweb/async-tester": "3.2.1",
     "@useweb/compiler": "3.5.0",
     "@useweb/use-async": "7.14.1",
     "@useweb/use-data": "23.0.7",
     "@useweb/use-data-subscription": "0.2.1",
-    "zustand": "4.1.1",
-    "@useweb/assert": "2.2.4"
+    "zustand": "4.1.1"
+  },
+  "peerDependencies": {
+    "@supabase/postgrest-js": "1.19.4",
+    "@supabase/supabase-js": "^2.0.0",
+    "@useweb/assert": "2.2.4",
+    "@useweb/async-tester": "3.2.1",
+    "@useweb/use-async": "7.14.1",
+    "@useweb/use-data": "23.0.7",
+    "@useweb/use-data-subscription": "0.2.1",
+    "react": "^18.0.0",
+    "zustand": "4.1.1"
   }
 }

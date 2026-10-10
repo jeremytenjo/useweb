@@ -42,7 +42,7 @@ module.exports = function objectToCliArgs(object, options) {
     }
   }
 
-  // eslint-disable-next-line prefer-const
+  // oxlint-disable-next-line prefer-const
   for (let [key, value] of Object.entries(object)) {
     let pushArguments = makeArguments
 

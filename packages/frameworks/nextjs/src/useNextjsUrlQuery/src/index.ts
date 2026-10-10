@@ -143,7 +143,7 @@ export default function useNextjsUrlQuery<DataSchema>(
     const params = new URLSearchParams(searchParams.toString())
 
     Object.entries(p.data).forEach(([key, value]) => {
-      const dataInfo = props.returnSchema.find((d) => d.name === key)
+      const dataInfo = props.returnSchema.find((d) => { return d.name === key })
 
       if (!dataInfo) {
         return

@@ -33,7 +33,7 @@ const Ad = (props: GoogleAdUnitProps) => {
 
   useEffect(() => {
     if (typeof window !== 'undefined' && props.isProd) {
-      // eslint-disable-next-line @typescript-eslint/no-extra-semi
+      // oxlint-disable-next-line typescript/no-extra-semi
       ;(window.adsbygoogle = window.adsbygoogle || []).push({})
     }
   }, [])

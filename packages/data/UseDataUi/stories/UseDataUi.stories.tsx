@@ -14,9 +14,9 @@ const defaultArgs: UseDataUiProps<any> = {
       dataIsEmpty: true,
     },
   } as any,
-  data: () => <div>data</div>,
-  loading: () => <div>loading</div>,
-  error: () => <div>error</div>,
+  data: () => { return <div>data</div> },
+  loading: () => { return <div>loading</div> },
+  error: () => { return <div>error</div> },
 }
 
 export default {

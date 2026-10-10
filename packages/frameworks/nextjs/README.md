@@ -7,7 +7,7 @@
 ## Import
 
 ```typescript
-import useNextjsUrlQuery from '@useweb/nextjs/useNextjsUrlQuery'
+import useNextjsUrlQuery from '@useweb/nextjs/useNextjsUrlQuery';
 ```
 
 ## Basic Usage
@@ -24,10 +24,10 @@ const url = useNextjsUrlQuery<{ email: string }>({
       type: 'string',
     },
   ],
-})
+});
 
 // Access the parameter
-const email = url.query?.email
+const email = url.query?.email;
 ```
 
 **URL Example:** `https://example.com/page?email=user@example.com`
@@ -38,8 +38,8 @@ Extract multiple query parameters at once:
 
 ```typescript
 const url = useNextjsUrlQuery<{
-  code: string
-  state: string
+  code: string;
+  state: string;
 }>({
   returnSchema: [
     {
@@ -51,10 +51,10 @@ const url = useNextjsUrlQuery<{
       type: 'string',
     },
   ],
-})
+});
 
-const code = url.query?.code
-const state = url.query?.state
+const code = url.query?.code;
+const state = url.query?.state;
 ```
 
 **URL Example:** `https://example.com/callback?code=auth123&state=xyz789`
@@ -65,8 +65,8 @@ The hook supports multiple data types in the `returnSchema`:
 
 ```typescript
 const url = useNextjsUrlQuery<{
-  selectedPetId: number
-  category: string
+  selectedPetId: number;
+  category: string;
 }>({
   returnSchema: [
     {
@@ -78,7 +78,7 @@ const url = useNextjsUrlQuery<{
       type: 'string',
     },
   ],
-})
+});
 ```
 
 **URL Example:** `https://example.com/page?selectedPetId=42&category=fun-playful`
@@ -101,7 +101,7 @@ The hook returns an object with the following properties:
   - `value`: The new value for the parameter
 
 ```typescript
-url.update({ name: 'variantId', value: 'new-value' })
+url.update({ name: 'variantId', value: 'new-value' });
 ```
 
 ## Common Patterns
@@ -184,8 +184,8 @@ return <Button onClick={() => handleVariantChange('variant-123')}>Select</Button
 
 ```typescript
 const url = useNextjsUrlQuery<{
-  code: string
-  state: string
+  code: string;
+  state: string;
 }>({
   returnSchema: [
     {
@@ -197,7 +197,7 @@ const url = useNextjsUrlQuery<{
       type: 'string',
     },
   ],
-})
+});
 
 const res = useData({
   id: 'fetchToken',
@@ -206,18 +206,18 @@ const res = useData({
       const result = await exchangeCodeForToken({
         code: url.query?.code as string,
         state: url.query?.state as string,
-      })
-      return [result.data]
+      });
+      return [result.data];
     },
   },
-})
+});
 ```
 
 ### Pattern 5: Safe Access with Default Values
 
 ```typescript
 const url = useNextjsUrlQuery<{
-  selectedPetId?: number
+  selectedPetId?: number;
 }>({
   returnSchema: [
     {
@@ -225,14 +225,14 @@ const url = useNextjsUrlQuery<{
       type: 'number',
     },
   ],
-})
+});
 
 // Use optional chaining and nullish coalescing for safe access
-const petId = url.query?.selectedPetId || undefined
+const petId = url.query?.selectedPetId || undefined;
 
 const pet = useGetPetById({
   petId, // undefined if not provided in URL
-})
+});
 ```
 
 ## Type Safety
@@ -242,15 +242,15 @@ The hook uses TypeScript generics for type safety. Always define the query param
 ```typescript
 // ✅ Good - Type is defined
 const url = useNextjsUrlQuery<{
-  email: string
+  email: string;
 }>({
   returnSchema: [{ name: 'email', type: 'string' }],
-})
+});
 
 // ❌ Bad - No type definition
 const url = useNextjsUrlQuery({
   returnSchema: [{ name: 'email', type: 'string' }],
-})
+});
 ```
 
 ## Key Properties of returnSchema
@@ -269,7 +269,7 @@ Each schema item defines how to parse a query parameter:
 ```typescript
 // Selecting variant from URL parameter
 const url = useNextjsUrlQuery<{
-  variantId: string
+  variantId: string;
 }>({
   returnSchema: [
     {
@@ -277,17 +277,17 @@ const url = useNextjsUrlQuery<{
       type: 'string',
     },
   ],
-})
+});
 
 const { variant } = useGetProductVariantById({
   variantId: url.query?.variantId || productPortraits.variants[0].id,
-})
+});
 
 // Update URL when variant changes
 url.update({
   name: 'variantId',
   value: selectedProductVariant?.variant?.id,
-})
+});
 ```
 
 ### Example 2: Portrait Styles Category Filter
@@ -295,7 +295,7 @@ url.update({
 ```typescript
 // Filter portrait styles by category from URL
 const url = useNextjsUrlQuery<{
-  category: PortraitStyleSchema['category']
+  category: PortraitStyleSchema['category'];
 }>({
   returnSchema: [
     {
@@ -303,15 +303,15 @@ const url = useNextjsUrlQuery<{
       type: 'string',
     },
   ],
-})
+});
 
-const category = url.query?.category
+const category = url.query?.category;
 
 const filterDataFn = category
   ? ({ data }) => ({
       data: data.filter((style) => style.category === category),
     })
-  : undefined
+  : undefined;
 ```
 
 ### Example 3: OAuth Callback Flow
@@ -319,14 +319,14 @@ const filterDataFn = category
 ```typescript
 // Extract OAuth authorization code and state
 const url = useNextjsUrlQuery<{
-  code: string
-  state: string
+  code: string;
+  state: string;
 }>({
   returnSchema: [
     { name: 'code', type: 'string' },
     { name: 'state', type: 'string' },
   ],
-})
+});
 
 // Automatically fetch token when both parameters exist
 const res = useData({
@@ -335,10 +335,10 @@ const res = useData({
       return exchangeCodeForToken({
         code: url.query?.code as string,
         state: url.query?.state as string,
-      })
+      });
     },
   },
-})
+});
 ```
 
 ## Best Practices

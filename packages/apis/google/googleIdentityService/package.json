@@ -1,9 +1,9 @@
 {
   "name": "@useweb/google-identity-service-builder",
   "version": "2.1.1",
+  "private": true,
   "author": "Jeremy Tenjo",
   "type": "module",
-  "private": true,
   "main": "./requestGoogleAccountAccessToken/index.js",
   "types": "./requestGoogleAccountAccessToken/index.d.ts",
   "scripts": {
@@ -12,11 +12,11 @@
     "deploy:minor": "npm version minor && npm run build && cd build && npm publish --access public",
     "deploy:patch": "npm version patch && npm run build && cd build && npm publish --access public"
   },
+  "devDependencies": {
+    "@useweb/compiler": "3.5.0"
+  },
   "peerDependencies": {
     "next": "^13.0.0",
     "react": "^18.0.0"
-  },
-  "devDependencies": {
-    "@useweb/compiler": "3.5.0"
   }
 }

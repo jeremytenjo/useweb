@@ -3,7 +3,7 @@ import ParticlesLib from 'react-tsparticles'
 import { defaultProps, propTypes } from './props'
 
 const Particles = ({ color = 'green', params = {}, ...rest }) => (
-  <ParticlesLib
+  { return <ParticlesLib
     params={{
       particles: {
         number: {
@@ -114,7 +114,7 @@ const Particles = ({ color = 'green', params = {}, ...rest }) => (
       ...params,
     }}
     {...rest}
-  />
+  /> }
 )
 
 Particles.defaultProps = defaultProps

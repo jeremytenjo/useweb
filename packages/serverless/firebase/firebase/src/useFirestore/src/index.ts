@@ -33,7 +33,7 @@ export function useFirestoreListener<
   },
 >(props: UseFirestoreListenerProps<DataSchema>) {
   const data = useDataSubscription<DataSchema>({
-    id: Boolean(props.id) ? `useFirestoreListener/${props.id}` : undefined,
+    id: props.id ? `useFirestoreListener/${props.id}` : undefined,
     get: {
       fetcher({ next }) {
         const unsubscribe = onSnapshot(

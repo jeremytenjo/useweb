@@ -1,7 +1,5 @@
 import fs from 'fs-extra'
-import prettier from 'prettier'
-
-import prettierConfig from '../../../devtools/prettier/prettierConfig.js'
+import { format } from 'oxfmt'
 
 const addTimestamp = (fileContent: string) => {
   const fileContentWithTimestamp = `
@@ -27,13 +25,11 @@ export default async function createFile(
 ) {
   const formateed = options?.nojs
     ? fileContent
-    : await prettier.format(
+    : await format(
+        'generated.ts',
         options?.noTimestamp ? fileContent : addTimestamp(fileContent),
-        {
-          ...(prettierConfig as any),
-          parser: 'babel',
-        },
-      )
+        { singleQuote: true },
+      ).then((result) => { return result.code })
 
   fs.outputFileSync(filePath, formateed, (err) => {
     if (err) throw err

@@ -1,0 +1,32 @@
+{
+  "$schema": "./node_modules/oxfmt/configuration_schema.json",
+  "useTabs": false,
+  "tabWidth": 2,
+  "printWidth": 90,
+  "singleQuote": true,
+  "jsxSingleQuote": true,
+  "quoteProps": "as-needed",
+  "trailingComma": "all",
+  "semi": false,
+  "arrowParens": "always",
+  "bracketSameLine": false,
+  "bracketSpacing": true,
+  "ignorePatterns": [
+    "**/node_modules/**",
+    "**/.next/**",
+    "**/dist/**",
+    "**/build/**",
+    "**/build-ios/**",
+    "**/build-web/**",
+    "**/xcuserdata/**",
+    "website-cleaner-suite-chrome/*.js",
+    "website-cleaner-suite-chrome/*.css",
+    "website-cleaner-suite-chrome/build-marker.json",
+    "website-cleaner-suite-chrome/defaults.json",
+    "website-cleaner-suite-safari/web/*.js",
+    "convex/_generated/**",
+    "integrations/Convex/data/_generated/**",
+    "integrations/Convex/data/_generated",
+    "integrations/ComfyUI/workflows/**"
+  ]
+}

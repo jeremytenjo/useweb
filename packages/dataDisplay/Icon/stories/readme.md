@@ -1,7 +1,7 @@
 # Icon
 
 ```js
-import Icon from '@useweb/lib/dataDisplay/Icon/Icon.readme.md'
+import Icon from '@useweb/lib/dataDisplay/Icon/Icon.readme.md';
 ```
 
 #### Dynamic

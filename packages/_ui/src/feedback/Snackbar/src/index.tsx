@@ -126,7 +126,7 @@ export const Snackbar = (defaultProps: SnackbarProps) => {
   const { severity = defaultSeverity } = props
   const isSimple =
     Boolean(props.title) &&
-    !Boolean(props.message) &&
+    !props.message &&
     !props.ctas?.length &&
     !props.hideSeverity
 

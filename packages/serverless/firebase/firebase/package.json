@@ -1,9 +1,9 @@
 {
   "name": "@useweb/firebase-builder",
   "version": "14.4.2",
+  "private": true,
   "author": "Jeremy Tenjo",
   "type": "module",
-  "private": true,
   "main": "./useFirebase/index.js",
   "types": "./useFirebase/index.d.ts",
   "scripts": {
@@ -12,19 +12,19 @@
     "deploy:minor": "npm version minor && npm run build && cd build && npm publish --access public",
     "deploy:major": "npm version major && npm run build && cd build && npm publish --access public"
   },
-  "peerDependencies": {
-    "@useweb/assert": "^1.0.1",
-    "@useweb/object-to-array": "^2.0.0",
-    "@useweb/use-data": "20.0.14",
-    "firebase": "^9.6.0",
-    "react": "^18.0.0",
-    "zustand": "^3.7.1",
-    "@useweb/array-db": "1.4.0",
-    "@useweb/use-async": "7.12.0",
-    "@useweb/use-local-storage": "2.5.0",
-    "@useweb/use-data-subscription": "1.0.0"
-  },
   "devDependencies": {
     "@useweb/compiler": "3.5.0"
+  },
+  "peerDependencies": {
+    "@useweb/array-db": "1.4.0",
+    "@useweb/assert": "^1.0.1",
+    "@useweb/object-to-array": "^2.0.0",
+    "@useweb/use-async": "7.12.0",
+    "@useweb/use-data": "20.0.14",
+    "@useweb/use-data-subscription": "1.0.0",
+    "@useweb/use-local-storage": "2.5.0",
+    "firebase": "^9.6.0",
+    "react": "^18.0.0",
+    "zustand": "^3.7.1"
   }
 }

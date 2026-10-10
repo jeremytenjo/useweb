@@ -1,4 +1,4 @@
-/* eslint-disable react/no-array-index-key */
+/* oxlint-disable react/no-array-index-key */
 import type { CSSProperties, PropsWithChildren, ReactElement } from 'react'
 import React from 'react'
 

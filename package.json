@@ -1,15 +1,11 @@
 {
   "name": "useweb",
   "version": "1.0.0",
-  "description": "A component and utility library to speed up app development",
   "private": true,
-  "type": "module",
-  "author": "Jeremy Tenjo",
+  "description": "A component and utility library to speed up app development",
   "license": "ISC",
-  "engines": {
-    "node": ">=20.18.2",
-    "npm": ">=6.0.0"
-  },
+  "author": "Jeremy Tenjo",
+  "type": "module",
   "scripts": {
     "dev": "storybook dev -c ./devtools/storybook -p 7001 --no-open --quiet",
     "next-app:dev": "cd next-app && next dev --port 3002",
@@ -31,14 +27,14 @@
     "lerna:soft-install-deps": "lerna exec 'npm i' --no-bail",
     "lerna:minor-update": "lerna exec 'npm i && npm version minor && npm run deploy' --no-bail",
     "lerna:audit-fix": "lerna exec 'npm audit fix' --no-bail",
-    "prettify": "biome format --write && biome check --write",
-    "tests:lint": "biome lint --write && biome check --write",
+    "prettify": "oxfmt --write \"**/*.{ts,tsx,js,jsx,json,css}\"",
+    "tests:lint": "oxlint . --fix && oxfmt --write \"**/*.{ts,tsx,js,jsx,json,css}\"",
     "helpers:updateDepAndPublish": "tsx ./scripts/packages/updateDepAndPublish/run.ts",
     "helpers:remove-empty-folders": "tsx ././scripts/helpers/files/removeEmptyFoldersInSrc/run.ts",
-    "helpers:update-useweb-deps": "npm-check-updates -f /@useweb/*/ -u && npm i"
+    "helpers:update-useweb-deps": "npm-check-updates -f /@useweb/*/ -u && npm i",
+    "format:check": "oxfmt --check \"**/*.{ts,tsx,js,jsx,json,css}\"",
   },
   "dependencies": {
-    "@biomejs/biome": "2.3.7",
     "@emotion/cache": "11.10.5",
     "@emotion/react": "11.10.5",
     "@emotion/styled": "11.10.5",
@@ -143,12 +139,19 @@
     "glob": "7.2.0",
     "modify-json-file": "1.2.2",
     "npm-check-updates": "16.6.2",
-    "prettier": "3.0.3",
+    "oxfmt": "0.72.0",
+    "oxlint": "1.87.0",
+    "oxlint-plugin-arrow-body-style": "0.1.0",
+    "oxlint-plugin-require-js-extension": "0.1.1",
     "react-json-view": "1.21.3",
     "storybook": "10.2.16",
     "ts-toolbelt": "9.6.0",
     "tsx": "4.19.2",
     "typescript": "5.2.2",
     "vitest": "3.2.4"
+  },
+  "engines": {
+    "node": ">=20.18.2",
+    "npm": ">=6.0.0"
   }
 }

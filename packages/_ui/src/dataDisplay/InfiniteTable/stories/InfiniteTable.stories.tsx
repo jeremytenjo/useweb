@@ -99,7 +99,7 @@ export default {
   },
 }
 
-// eslint-disable-next-line @typescript-eslint/no-unused-vars
+// oxlint-disable-next-line typescript/no-unused-vars
 const Template = (args: InfiniteTableProps<any, any>) => {
   return (
     <>

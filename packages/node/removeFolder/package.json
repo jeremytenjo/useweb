@@ -1,13 +1,13 @@
 {
   "name": "@useweb/node-remove-folder",
   "version": "1.6.0",
-  "main": "./build/index.js",
   "author": "Jeremy Tenjo",
-  "types": "./build/types/index.d.ts",
-  "type": "module",
   "files": [
     "build"
   ],
+  "type": "module",
+  "main": "./build/index.js",
+  "types": "./build/types/index.d.ts",
   "scripts": {
     "build": "node ./node_modules/@useweb/compiler/build --node",
     "build:watch": "node ./node_modules/@useweb/compiler/build --node --watch",
