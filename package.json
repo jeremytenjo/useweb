@@ -32,7 +32,7 @@
     "helpers:updateDepAndPublish": "tsx ./scripts/packages/updateDepAndPublish/run.ts",
     "helpers:remove-empty-folders": "tsx ././scripts/helpers/files/removeEmptyFoldersInSrc/run.ts",
     "helpers:update-useweb-deps": "npm-check-updates -f /@useweb/*/ -u && npm i",
-    "format:check": "oxfmt --check \"**/*.{ts,tsx,js,jsx,json,css}\"",
+    "format:check": "oxfmt --check \"**/*.{ts,tsx,js,jsx,json,css}\""
   },
   "dependencies": {
     "@emotion/cache": "11.10.5",
