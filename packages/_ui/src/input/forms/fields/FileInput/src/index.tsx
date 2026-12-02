@@ -1,4 +1,4 @@
-import React, { type ReactElement, useEffect, useMemo, useRef } from 'react'
+import React, { type ReactElement, useEffect, useMemo, useRef, useState } from 'react'
 import Box, { type BoxProps } from '@useweb/ui/Box'
 import FormFieldError from '@useweb/ui/FormFieldError'
 import FormFieldHeader from '@useweb/ui/FormFieldHeader'
@@ -305,25 +305,28 @@ export type FilesPreviewListProps = {
 }
 
 export function FilesPreviewList(props: FilesPreviewListProps) {
-  // Memoize object URLs to prevent re-creating them on every render
-  const fileUrls = useMemo(() => {
+  // Object URLs are created and revoked by the same effect run. Creating them in a
+  // useMemo broke previews under React Strict Mode: the dev-only effect re-run revoked
+  // the URLs while the memo kept returning them (net::ERR_FILE_NOT_FOUND).
+  const [fileUrls, setFileUrls] = useState<Map<string, string>>(() => {
+    return new Map()
+  })
+
+  useEffect(() => {
     const urlMap = new Map<string, string>()
     props.files.forEach((file) => {
       if (file.file && !file.src) {
         urlMap.set(file.id, URL.createObjectURL(file.file))
       }
     })
-    return urlMap
-  }, [props.files])
+    setFileUrls(urlMap)
 
-  // Cleanup object URLs on unmount or when files change
-  useEffect(() => {
     return () => {
-      fileUrls.forEach((url) => {
+      urlMap.forEach((url) => {
         URL.revokeObjectURL(url)
       })
     }
-  }, [fileUrls])
+  }, [props.files])
 
   return (
     <Box
