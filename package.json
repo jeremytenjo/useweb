@@ -8,7 +8,6 @@
   "type": "module",
   "scripts": {
     "dev": "storybook dev -c ./devtools/storybook -p 7001 --no-open --quiet",
-    "next-app:dev": "cd next-app && next dev --port 3002",
     "dev:with-firebase-functions": "concurrently 'npm run dev' 'npm run functions:build:watch' 'npm run functions:serve'",
     "build": "tsx ./scripts/buildApp/run.ts",
     "deploy": "tsx ./scripts/deploy/run.ts",

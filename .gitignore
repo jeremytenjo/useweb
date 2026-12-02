@@ -6,7 +6,6 @@ firebase-debug.log
 .env.local
 .next
 .DS_Store
-next-app/.next
 
 # exclude 
 !packages/_ui/build

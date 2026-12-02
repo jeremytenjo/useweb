@@ -31,8 +31,7 @@
     "./devtools/**/*",
     "./scripts/**/*",
     "devtools/ts/declaredModules/*",
-    "packages",
-    "next-app"
+    "packages"
   ],
   "exclude": ["node_modules"]
 }
